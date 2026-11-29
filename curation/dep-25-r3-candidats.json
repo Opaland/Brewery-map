@@ -1,0 +1,48 @@
+[
+ {
+  "cle": "node/6532084908",
+  "nom": "Brasserie de Sochaux",
+  "communes": [
+   "Exincourt"
+  ],
+  "departement": "25",
+  "adresses": [
+   "72 Rue Edgar Faure, 25400 Exincourt"
+  ],
+  "sources": [
+   "osm"
+  ],
+  "personne": false,
+  "sirets": [],
+  "osm": [
+   "node/6532084908"
+  ],
+  "lat": 47.49613,
+  "lon": 6.82512,
+  "site": "https://brasseriedesochaux.fr",
+  "statut": "nouveau"
+ },
+ {
+  "cle": "way/104308091",
+  "nom": "Brasserie Fontaine de Jouvence",
+  "communes": [
+   "Badevel"
+  ],
+  "departement": "25",
+  "adresses": [
+   "8 Rue de Dampierre les Bois, 25490 Badevel"
+  ],
+  "sources": [
+   "osm"
+  ],
+  "personne": false,
+  "sirets": [],
+  "osm": [
+   "way/104308091"
+  ],
+  "lat": 47.50401,
+  "lon": 6.93839,
+  "site": "http://www.fontainesdejouvence.fr.sitew.com/",
+  "statut": "nouveau"
+ }
+]
