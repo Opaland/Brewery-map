@@ -11,10 +11,10 @@ où reprendre.
 
 | Champ | Valeur |
 |---|---|
-| Département en cours | aucun : la France métropolitaine est parcourue. Au tour des relances « à relancer » (`campagne.ts relancer <dép>-r2`), un département par jour, en commençant par le plus ancien |
+| Département en cours | relances, la plus ancienne d'abord : la prochaine est le Jura (`relancer 39-r3`, un candidat, site en 503 le 26/10), puis le Puy-de-Dôme (63-r3), la Haute-Savoie (74-r3), le Vaucluse (84-r3), le Nord (59-r2) |
 | Essais sur ce département | 0 |
-| Issue du département | à ouvrir pour la première relance (#308, le 90, attend Cédric) |
-| Dernier département terminé | 90 (28/11, aucune fiche : trois candidats sans source ; deux brasseries trouvées sur l'office, hors SIRENE et OSM, dans #308) |
+| Issue du département | aucune ouverte : une relance sans fiche n'en a pas (#308, le 90, attend Cédric) |
+| Dernier département terminé | relance du Doubs, 25-r3 (29/11, aucune fiche : Brasserie de Sochaux encore en 503, à relancer ; Fontaine de Jouvence disparue, site en 410) |
 
 **File** : les relances « à relancer », un département par jour, puis
 compléter les fiches existantes (téléphones, horaires, bières).

@@ -1,1 +1,4 @@
-{}
+{
+ "node/6532084908": "relu le 29/11 : le site répond encore 503 (Retry-After 3600) ; aucune autre source (ni Untappd ni office du Pays de Montbéliard ; les homonymes sont la brasserie historique de Sochaux, fermée en 1979, et un 3 Brasseurs) : à relancer si le site revient",
+ "way/104308091": "relu le 29/11 : l'ancien site répond 410 (disparu) ; seule une liste de presse cite « Brasserie des Fontaines de jouvence », sans commune ni contact ; ni Untappd ni office : existence non établie"
+}
