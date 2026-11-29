@@ -1,0 +1,36 @@
+[
+ [
+  {
+   "cle": "node/6532084908",
+   "enseigne": "Brasserie de Sochaux",
+   "dep": "25",
+   "communes": [
+    "Exincourt"
+   ],
+   "adresses": [
+    "72 Rue Edgar Faure, 25400 Exincourt"
+   ],
+   "osm": [
+    "node/6532084908"
+   ],
+   "site": "https://brasseriedesochaux.fr",
+   "statut": "nouveau"
+  },
+  {
+   "cle": "way/104308091",
+   "enseigne": "Brasserie Fontaine de Jouvence",
+   "dep": "25",
+   "communes": [
+    "Badevel"
+   ],
+   "adresses": [
+    "8 Rue de Dampierre les Bois, 25490 Badevel"
+   ],
+   "osm": [
+    "way/104308091"
+   ],
+   "site": "http://www.fontainesdejouvence.fr.sitew.com/",
+   "statut": "nouveau"
+  }
+ ]
+]
