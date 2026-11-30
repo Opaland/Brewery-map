@@ -229,16 +229,22 @@ describe('prochaineOuverture (S295, la fiche face à la concurrence)', () => {
     expect(prochaineOuverture(semaine, a('2026-10-18T10:00:00Z'))).toEqual({ etat: 'connue', jour: 'jeu', heure: '18:00', dansJours: 4, sousReserve: false })
   })
 
-  it('n’en déduit rien quand un jour d’avant n’est pas dit par la source', () => {
-    // Samedi 23 h : dimanche fermé, lundi inconnu : peut-être ouvert.
+  it('passe un jour que la source ne dit pas, et le signale (S384, #278)', () => {
+    // Samedi 23 h : dimanche fermé, lundi à mercredi non dits : peut-être ouverts.
     const h = [accueil] as unknown as Horaires
-    expect(prochaineOuverture(h, a('2026-10-17T21:00:00Z'))).toEqual({ etat: 'inconnue' })
+    expect(prochaineOuverture(h, a('2026-10-17T21:00:00Z'))).toEqual({ etat: 'connue', jour: 'jeu', heure: '18:00', dansJours: 5, sousReserve: false, joursNonPrecises: true })
     expect(prochaineOuverture(undefined, a('2026-10-17T21:00:00Z'))).toEqual({ etat: 'inconnue' })
   })
 
-  it('ni quand un jour est ouvert sans heures', () => {
+  it('le vendredi seul : le vendredi suivant, jours d’avant non précisés (S384, Tête de Mule)', () => {
+    const h = [{ nature: 'vente', ven: [['14:00', '18:00']] }] as unknown as Horaires
+    // Vendredi 16/10, 19 h à Paris.
+    expect(prochaineOuverture(h, a('2026-10-16T17:00:00Z'), 'vente')).toEqual({ etat: 'connue', jour: 'ven', heure: '14:00', dansJours: 7, sousReserve: false, joursNonPrecises: true })
+  })
+
+  it('passe aussi un jour ouvert sans heures, sans lui donner d’heure (S384)', () => {
     const h = [{ ...accueil, dim: 'heures-non-precisees', lun: [], mar: [], mer: [] }] as unknown as Horaires
-    expect(prochaineOuverture(h, a('2026-10-17T21:00:00Z'))).toEqual({ etat: 'inconnue' })
+    expect(prochaineOuverture(h, a('2026-10-17T21:00:00Z'))).toEqual({ etat: 'connue', jour: 'jeu', heure: '18:00', dansJours: 5, sousReserve: false, joursNonPrecises: true })
   })
 
   it('dit la réserve d’une remarque', () => {
@@ -264,6 +270,25 @@ describe('phraseProchaine', () => {
     expect(phraseProchaine([bloc], 'accueil', new Date('2026-10-17T10:00:00Z'))).toBe('Prochaine ouverture : aujourd’hui à 15 h.')
     expect(phraseProchaine([bloc], 'accueil', new Date('2026-10-17T21:00:00Z'))).toBe('Prochaine ouverture : jeudi à 18 h.')
     expect(phraseProchaine([bloc], 'accueil', new Date('2026-10-21T10:00:00Z'))).toBe('Prochaine ouverture : demain à 18 h.')
+  })
+
+  it('dit que les jours d’avant ne sont pas précisés (S384)', () => {
+    const vendredi = { nature: 'vente', ven: [['14:00', '18:00']] } as unknown as Horaires[number]
+    expect(phraseProchaine([vendredi], 'vente', new Date('2026-10-16T17:00:00Z'))).toBe(
+      'Prochaine ouverture connue : vendredi à 14 h ; les jours d’avant ne sont pas précisés par la source.',
+    )
+    const reserve = { ...vendredi, remarque: 'sur rendez-vous' } as unknown as Horaires[number]
+    expect(phraseProchaine([reserve], 'vente', new Date('2026-10-16T17:00:00Z'))).toBe(
+      'Prochaine ouverture connue : vendredi à 14 h, sous réserve ; les jours d’avant ne sont pas précisés par la source.',
+    )
+    choisirLangue('en')
+    try {
+      expect(phraseProchaine([vendredi], 'vente', new Date('2026-10-16T17:00:00Z'))).toBe(
+        'Next known opening: Friday at 14:00; the source does not say anything about the days before.',
+      )
+    } finally {
+      choisirLangue('fr')
+    }
   })
 
   it('en anglais, le jour garde sa majuscule', () => {

@@ -251,15 +251,17 @@ export function phraseSousReserve(m: Maintenant): string {
 }
 
 export type Prochaine =
-  | { etat: 'connue'; jour: CleJour; heure: string; dansJours: number; sousReserve: boolean; ferie?: string }
+  | { etat: 'connue'; jour: CleJour; heure: string; dansJours: number; sousReserve: boolean; ferie?: string; joursNonPrecises?: true }
   | { etat: 'inconnue' }
 
 /**
  * La prochaine ouverture d'après les créneaux publiés (S295 : « fermé »
  * seul ne disait pas quand revenir ; Google Maps le dit). On avance jour
- * par jour depuis maintenant ; un jour que la source ne dit pas, ou ouvert
- * sans heures, arrête tout : il pourrait être ouvert, rien ne se déduit au
- * delà. Une semaine entière sans créneau : rien à annoncer.
+ * par jour depuis maintenant. Un jour que la source ne dit pas, ou ouvert
+ * sans heures, ne s'annonce pas (il pourrait être ouvert, sans heure dite) :
+ * on le passe, et le créneau trouvé ensuite porte `joursNonPrecises` (S384,
+ * #278 : le vendredi seul de Tête de Mule n'était jamais annoncé). Une
+ * semaine entière sans créneau : rien à annoncer.
  */
 export function prochaineOuverture(
   horaires: Horaires | undefined,
@@ -272,12 +274,16 @@ export function prochaineOuverture(
   // matin, samedi après-midi doit dire « samedi » (revue adverse S295).
   // Chaque jour lit le bloc de sa saison ; hors de toute période, rien ne
   // s'annonce (S299).
+  let nonPrecis = false
   for (let n = 0; n <= 7; n++) {
     const cle = ORDRE[(depart + n) % 7] ?? 'lun'
     const { bloc } = blocDuJour(horaires, nature, mmjjDecale(instant, n))
     if (bloc === undefined) return { etat: 'inconnue' }
     const valeur = bloc[cle]
-    if (valeur === undefined || valeur === 'heures-non-precisees') return { etat: 'inconnue' }
+    if (valeur === undefined || valeur === 'heures-non-precisees') {
+      nonPrecis = true
+      continue
+    }
     const debut = valeur.map(([d]) => d).find((d) => n > 0 || d > hhmm)
     if (debut !== undefined) {
       const ferie = ferieDecale(instant, n)
@@ -288,6 +294,7 @@ export function prochaineOuverture(
         dansJours: n,
         sousReserve: bloc.remarque !== undefined || ferie !== undefined,
         ...(ferie === undefined ? {} : { ferie }),
+        ...(nonPrecis ? { joursNonPrecises: true as const } : {}),
       }
     }
   }
@@ -309,6 +316,14 @@ export function phraseProchaine(horaires: Horaires, nature: Bloc['nature'], inst
       : p.dansJours === 1
         ? t('demain à {heure}', { heure })
         : t('{jour} à {heure}', { jour: nomDuJour(p.jour), heure })
+  if (p.joursNonPrecises === true) {
+    // S384 : le créneau est publié, les jours d'avant ne le sont pas.
+    if (p.ferie !== undefined)
+      return t('Prochaine ouverture connue : {quand}, sous réserve ({ferie}, jour férié) ; les jours d’avant ne sont pas précisés par la source.', { quand, ferie: p.ferie })
+    return p.sousReserve
+      ? t('Prochaine ouverture connue : {quand}, sous réserve ; les jours d’avant ne sont pas précisés par la source.', { quand })
+      : t('Prochaine ouverture connue : {quand} ; les jours d’avant ne sont pas précisés par la source.', { quand })
+  }
   if (p.ferie !== undefined) return t('Prochaine ouverture : {quand}, sous réserve ({ferie}, jour férié).', { quand, ferie: p.ferie })
   return p.sousReserve ? t('Prochaine ouverture : {quand}, sous réserve.', { quand }) : t('Prochaine ouverture : {quand}.', { quand })
 }
