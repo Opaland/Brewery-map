@@ -42,9 +42,9 @@ Sources (vérifiée le 2026-11-30) : https://geotrek-cd39-aggregator.makina-corp
 
 Extrait lu : « Vente et fabrication de bières artisanales. »
 
-Choix du vérificateur : Catégorie 2 et non 1 : la dégustation n'est dite que dans une visite guidée sur réservation. Source : la fiche de l'office (API Geotrek du Jura), lisible en texte, plutôt que son PDF, que controler ne lit pas. Écartés : l'e-mail (pas un téléphone), le prénom du brasseur, les noms de recettes (format non dit).
+Choix du vérificateur : Catégorie 2 et non 1 : la dégustation n'est dite que dans une visite guidée sur réservation. Source : la fiche de l'office (API Geotrek du Jura), lisible en texte, plutôt que son PDF, que controler ne lit pas. Untappd : aucune page trouvée en deux recherches le 30/11. Écartés : l'e-mail (pas un téléphone), le prénom du brasseur, les noms de recettes (format non dit).
 
-**Aperçu de la fiche** (état du moment calculé le lundi 30 novembre 2026 à 07:56, heure de Paris) :
+**Aperçu de la fiche** (état du moment calculé le lundi 30 novembre 2026 à 08:04, heure de Paris) :
 
 > - Ce qu’on peut y faire
 > - Acheter seulement
@@ -57,4 +57,4 @@ Choix du vérificateur : Catégorie 2 et non 1 : la dégustation n'est dite que 
 > - [Site de la brasserie](https://brasserie-perle-noire.fr/)
 > - Lu sur [geotrek-cd39-aggregator.makina-corpus.net](https://geotrek-cd39-aggregator.makina-corpus.net/api/v2/touristiccontent/1400/?language=fr) le 30 novembre 2026. La source cite la vente ou l’accueil, avec des réserves ou des manques.
 
-Empreinte du lot : a38932e1e2f1
+Empreinte du lot : 6889c0823f8e

@@ -14,7 +14,7 @@ d’accueil. La définition revient à Cédric (`docs/DECISIONS.md`).
 
 | | Fiches | Complètes | Sans source | À confirmer | Sans site | Sans adresse vérifiée | Sans téléphone | Sans horaires | Sans bières |
 |---|---|---|---|---|---|---|---|---|---|
-| **Total** | 950 | 24 (3 %) | 42 | 348 | 292 | 360 | 501 | 626 | 762 |
+| **Total** | 951 | 24 (3 %) | 42 | 348 | 292 | 360 | 502 | 627 | 763 |
 | 01 · Ain | 14 | 0 (0 %) | 5 | 8 | 9 | 14 | 10 | 13 | 11 |
 | 02 · Aisne | 3 | 0 (0 %) | 0 | 0 | 0 | 1 | 0 | 2 | 3 |
 | 03 · Allier | 4 | 0 (0 %) | 0 | 0 | 0 | 0 | 0 | 2 | 4 |
@@ -54,7 +54,7 @@ d’accueil. La définition revient à Cédric (`docs/DECISIONS.md`).
 | 36 · Indre | 2 | 0 (0 %) | 0 | 0 | 0 | 1 | 1 | 1 | 2 |
 | 37 · Indre-et-Loire | 5 | 0 (0 %) | 0 | 3 | 2 | 0 | 3 | 5 | 2 |
 | 38 · Isère | 32 | 1 (3 %) | 7 | 22 | 17 | 30 | 26 | 28 | 24 |
-| 39 · Jura | 14 | 0 (0 %) | 0 | 9 | 10 | 2 | 8 | 11 | 13 |
+| 39 · Jura | 15 | 0 (0 %) | 0 | 9 | 10 | 2 | 9 | 12 | 14 |
 | 40 · Landes | 9 | 0 (0 %) | 0 | 5 | 2 | 2 | 3 | 8 | 9 |
 | 41 · Loir-et-Cher | 1 | 0 (0 %) | 0 | 0 | 0 | 0 | 1 | 0 | 1 |
 | 42 · Loire | 21 | 1 (5 %) | 4 | 9 | 10 | 16 | 14 | 17 | 15 |

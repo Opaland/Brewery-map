@@ -10,7 +10,7 @@
   "src": "https://geotrek-cd39-aggregator.makina-corpus.net/api/v2/touristiccontent/1400/?language=fr",
   "extrait": "Vente et fabrication de bières artisanales.",
   "beers": [],
-  "choix": "Catégorie 2 et non 1 : la dégustation n'est dite que dans une visite guidée sur réservation. Source : la fiche de l'office (API Geotrek du Jura), lisible en texte, plutôt que son PDF, que controler ne lit pas. Écartés : l'e-mail (pas un téléphone), le prénom du brasseur, les noms de recettes (format non dit).",
+  "choix": "Catégorie 2 et non 1 : la dégustation n'est dite que dans une visite guidée sur réservation. Source : la fiche de l'office (API Geotrek du Jura), lisible en texte, plutôt que son PDF, que controler ne lit pas. Untappd : aucune page trouvée en deux recherches le 30/11. Écartés : l'e-mail (pas un téléphone), le prénom du brasseur, les noms de recettes (format non dit).",
   "contact": {
    "site": "https://brasserie-perle-noire.fr/",
    "source": "https://geotrek-cd39-aggregator.makina-corpus.net/api/v2/touristiccontent/1400/?language=fr"
