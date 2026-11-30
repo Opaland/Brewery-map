@@ -140,6 +140,11 @@ pourquoi.
 - **`controler` ne lit pas les PDF** (12/11, Brasserie des Voûtes) : un
   extrait pris dans un PDF ressort « ABSENT ». Parade : chercher une page
   HTML de la même source ; sinon « à relancer ».
+- **Un office peut n'avoir que son PDF en page lisible** (30/11, Perle Noire :
+  le PDF d'une fiche Geotrek du Jura). Parade : la même fiche existe en texte
+  sur l'API Geotrek (`/api/v2/touristiccontent/<id>/?language=fr`), que
+  `controler` relit ; le dire dans le `choix`, et demander à Cédric si une
+  page de données peut être la source affichée (#311).
 - **`controler` ne décode pas toutes les entités HTML** (16/11, Brasserie
   Étienne : « c&oelig;ur ») : un extrait juste sur la page nettoyée ressort
   « ABSENT ». Parade : choisir un passage sans « œ » ni lettre rare, ou

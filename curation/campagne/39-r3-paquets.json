@@ -1,0 +1,20 @@
+[
+ [
+  {
+   "cle": "node/11328875090",
+   "enseigne": "Brasserie la Perle Noire",
+   "dep": "39",
+   "communes": [
+    "Balanod"
+   ],
+   "adresses": [
+    ""
+   ],
+   "osm": [
+    "node/11328875090"
+   ],
+   "site": "https://www.brasserie-perle-noire.fr",
+   "statut": "nouveau"
+  }
+ ]
+]

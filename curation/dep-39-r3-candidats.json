@@ -1,0 +1,25 @@
+[
+ {
+  "cle": "node/11328875090",
+  "nom": "Brasserie la Perle Noire",
+  "communes": [
+   "Balanod"
+  ],
+  "departement": "39",
+  "adresses": [
+   ""
+  ],
+  "sources": [
+   "osm"
+  ],
+  "personne": false,
+  "sirets": [],
+  "osm": [
+   "node/11328875090"
+  ],
+  "lat": 46.45276,
+  "lon": 5.34692,
+  "site": "https://www.brasserie-perle-noire.fr",
+  "statut": "nouveau"
+ }
+]
