@@ -1,0 +1,32 @@
+{
+ "candidat": "node/11328875090",
+ "ajout": {
+  "fiche": {
+   "n": "Brasserie la Perle Noire",
+   "c": "Balanod",
+   "d": "39",
+   "lat": 46.45194,
+   "lon": 5.34715,
+   "km": 97.8,
+   "cat": 2,
+   "conf": "moyenne",
+   "note": "Fiche de l'office de tourisme du Jura (mise à jour le 04/11/2026) : vente et fabrication de bières artisanales ; visite guidée avec dégustation, sur réservation. Le site de la brasserie répond « en maintenance » le 30/11 ; aucun téléphone ni horaire publié.",
+   "addr": "1529 route de Saint-Amour, 39160 Balanod",
+   "src": "https://geotrek-cd39-aggregator.makina-corpus.net/api/v2/touristiccontent/1400/?language=fr",
+   "coordPrecision": "address",
+   "beers": [],
+   "contact": {
+    "site": "https://brasserie-perle-noire.fr/",
+    "source": "https://geotrek-cd39-aggregator.makina-corpus.net/api/v2/touristiccontent/1400/?language=fr",
+    "verifieLe": "2026-11-30"
+   }
+  },
+  "verifieLe": "2026-11-30",
+  "sources": [
+   "https://geotrek-cd39-aggregator.makina-corpus.net/api/v2/touristiccontent/1400/?language=fr",
+   "https://data.geopf.fr/geocodage/search?q=1529+route+de+Saint-Amour%2C+39160+Balanod&limit=5"
+  ],
+  "extrait": "Vente et fabrication de bières artisanales.",
+  "choix": "Catégorie 2 et non 1 : la dégustation n'est dite que dans une visite guidée sur réservation. Source : la fiche de l'office (API Geotrek du Jura), lisible en texte, plutôt que son PDF, que controler ne lit pas. Écartés : l'e-mail (pas un téléphone), le prénom du brasseur, les noms de recettes (format non dit)."
+ }
+}
