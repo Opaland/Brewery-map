@@ -91,6 +91,6 @@ Les mêmes règles que la routine du matin :
 
 | Champ | Valeur |
 |---|---|
-| Dernier déclenchement | 27/11 |
-| Dernier item traité | S383, #281 (« ses horaires en tableau (la note en cite) ») |
+| Dernier déclenchement | 29/11 (fait le 30/11, après la routine du matin) |
+| Dernier item traité | S384, #278 (la prochaine ouverture connue, même après un jour non dit) |
 | Déclenchements sans item codable d'affilée | 0 |

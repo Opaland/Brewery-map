@@ -378,6 +378,7 @@ export const EN: Readonly<Record<string, string>> = {
   "aujourd’hui à {heure}": "today at {heure}",
   "demain à {heure}": "tomorrow at {heure}",
   "{jour} à {heure}": "{jour} at {heure}",
+  "{jour} prochain à {heure}": "next {jour} at {heure}",
   "Prochaine ouverture : {quand}, sous réserve.": "Next opening: {quand}, subject to the note.",
   "Prochaine ouverture : {quand}.": "Next opening: {quand}.",
   "Ouvert au public maintenant": "Open to visitors now",

@@ -3179,3 +3179,7 @@ Quota de recherches encore ouvert : quatre vagues de lecture (37 agents) sur les
 ## S383 — « ses horaires en tableau (la note en cite) » *(27/11, backlog autonome, #281)*
 
 `docs/stories/S383.md`. Deuxième passage du backlog autonome. Une fiche sans grille dont la note cite un jour (entier ou abrégé, « lun-ven ») et une heure ne dit plus « Pas encore dans la fiche : ses horaires » au-dessus de ces heures, mais « ses horaires en tableau (la note en cite) » (`citeDesHoraires`, manque `horairesEnNote`). 84 fiches sur 626 sans grille ; les comptes de complétude, qui comptent les grilles, ne changent pas. Revue adverse et persona Hugo : les jours abrégés, d'abord oubliés, sont lus.
+
+## S384 — La prochaine ouverture connue, même après un jour non dit *(30/11, backlog autonome, #278)*
+
+`docs/stories/S384.md`. Troisième passage du backlog autonome (déclenchement du 29/11, fait le 30/11 après la routine du matin). `prochaineOuverture` ne s'arrête plus au premier jour non dit, ou ouvert sans heures. Elle le passe, dans la même fenêtre d'une semaine, et le signale (`joursNonPrecises`). La fiche dit alors « Prochaine ouverture connue : vendredi prochain à 14 h ; les jours d'avant ne sont pas précisés par la source. » Avant, elle disait « La source ne dit pas quand elle rouvre », comme le vendredi seul de Tête de Mule. Revue adverse et persona Hugo : à 7 jours, le jour se dit « prochain » ; quatre trous de tests comblés.

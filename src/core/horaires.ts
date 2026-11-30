@@ -315,7 +315,10 @@ export function phraseProchaine(horaires: Horaires, nature: Bloc['nature'], inst
       ? t('aujourd’hui à {heure}', { heure })
       : p.dansJours === 1
         ? t('demain à {heure}', { heure })
-        : t('{jour} à {heure}', { jour: nomDuJour(p.jour), heure })
+        : p.dansJours === 7
+          ? // Le même jour de la semaine, la semaine suivante : « vendredi » seul, dit un vendredi soir, se lit « aujourd'hui » (S384, Hugo).
+            t('{jour} prochain à {heure}', { jour: nomDuJour(p.jour), heure })
+          : t('{jour} à {heure}', { jour: nomDuJour(p.jour), heure })
   if (p.joursNonPrecises === true) {
     // S384 : le créneau est publié, les jours d'avant ne le sont pas.
     if (p.ferie !== undefined)
