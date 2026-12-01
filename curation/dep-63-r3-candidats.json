@@ -1,0 +1,25 @@
+[
+ {
+  "cle": "node/9934130694",
+  "nom": "L'Artense",
+  "communes": [
+   "Saint-Sauves-d'Auvergne"
+  ],
+  "departement": "63",
+  "adresses": [
+   ""
+  ],
+  "sources": [
+   "osm"
+  ],
+  "personne": false,
+  "sirets": [],
+  "osm": [
+   "node/9934130694"
+  ],
+  "lat": 45.60893,
+  "lon": 2.6951,
+  "site": "http://lartensebrasserie.fr",
+  "statut": "nouveau"
+ }
+]
