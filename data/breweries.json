@@ -6095,19 +6095,44 @@
   "lon": 1.15941,
   "km": 462.7,
   "cat": 1,
-  "conf": "faible",
-  "note": "Brasserie coopérative avec taproom ouvert du jeudi au samedi, 16 h à minuit ; vente à emporter non lue.",
+  "conf": "moyenne",
+  "note": "Taproom ouvert du jeudi au samedi, 16 h à minuit ; bouteilles de 33 cl, packs et growlers à emporter, d'après le site de la brasserie.",
   "addr": "13 rue de la Mairie, 27930 Gravigny",
   "src": "https://www.brasserie-spore.com",
   "coordPrecision": "address",
   "beers": [],
-  "verifieLe": "2026-10-17",
+  "verifieLe": "2026-12-01",
   "contact": {
    "tel": "02 32 62 09 51",
    "site": "https://www.brasserie-spore.com",
    "source": "https://www.brasserie-spore.com",
    "verifieLe": "2026-10-19"
-  }
+  },
+  "horaires": [
+   {
+    "nature": "accueil",
+    "jeu": [
+     [
+      "16:00",
+      "00:00"
+     ]
+    ],
+    "ven": [
+     [
+      "16:00",
+      "00:00"
+     ]
+    ],
+    "sam": [
+     [
+      "16:00",
+      "00:00"
+     ]
+    ],
+    "source": "https://www.brasserie-spore.com/taproom/",
+    "verifieLe": "2026-12-01"
+   }
+  ]
  },
  {
   "n": "Brasserie Cotentine",
@@ -13776,7 +13801,12 @@
     "type": "ipa"
    }
   ],
-  "verifieLe": "2026-10-17"
+  "verifieLe": "2026-10-17",
+  "contact": {
+   "tel": "02 51 40 97 91",
+   "source": "https://www.guide-de-la-vendee.com/en/tourism/tasting/products-of-vendee/beers/bournezeau-23/l-eco-pain-4280.html",
+   "verifieLe": "2026-12-01"
+  }
  },
  {
   "n": "Tabernaude Brew",
@@ -13890,7 +13920,51 @@
   "src": "https://www.achards-tourisme.com/en/restaurants/beer-workshop/",
   "coordPrecision": "address",
   "beers": [],
-  "verifieLe": "2026-10-17"
+  "verifieLe": "2026-10-17",
+  "contact": {
+   "tel": "06 47 14 77 87",
+   "site": "https://beerworkshop.fr/",
+   "source": "https://beerworkshop.fr/",
+   "verifieLe": "2026-12-01"
+  },
+  "horaires": [
+   {
+    "nature": "accueil",
+    "lun": [
+     [
+      "11:00",
+      "21:00"
+     ]
+    ],
+    "mar": [
+     [
+      "11:00",
+      "21:00"
+     ]
+    ],
+    "mer": [
+     [
+      "11:00",
+      "21:00"
+     ]
+    ],
+    "jeu": [
+     [
+      "11:00",
+      "21:00"
+     ]
+    ],
+    "ven": [
+     [
+      "11:00",
+      "21:00"
+     ]
+    ],
+    "remarque": "Bar à bières, boutique et restaurant (site des Achards, La Mothe-Achard) ; fermé le week-end.",
+    "source": "https://beerworkshop.fr/",
+    "verifieLe": "2026-12-01"
+   }
+  ]
  },
  {
   "n": "Brasserie de la Pigeonnelle",
@@ -14667,6 +14741,11 @@
   "coordPrecision": "address",
   "beers": [],
   "verifieLe": "2026-10-21",
+  "contact": {
+   "tel": "06 17 62 11 67",
+   "source": "https://microbrasseriefunk.fr/contact/",
+   "verifieLe": "2026-12-01"
+  },
   "horaires": [
    {
     "nature": "accueil",

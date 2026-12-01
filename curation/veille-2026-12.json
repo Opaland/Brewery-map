@@ -1,0 +1,152 @@
+{
+  "lot": "veille-2026-12",
+  "propositions": [
+    {
+      "n": "Spore",
+      "changements": {
+        "conf": "moyenne",
+        "note": "Taproom ouvert du jeudi au samedi, 16 h à minuit ; bouteilles de 33 cl, packs et growlers à emporter, d'après le site de la brasserie.",
+        "horaires": [
+          {
+            "nature": "accueil",
+            "source": "https://www.brasserie-spore.com/taproom/",
+            "verifieLe": "2026-12-01",
+            "jeu": [
+              [
+                "16:00",
+                "00:00"
+              ]
+            ],
+            "ven": [
+              [
+                "16:00",
+                "00:00"
+              ]
+            ],
+            "sam": [
+              [
+                "16:00",
+                "00:00"
+              ]
+            ]
+          }
+        ]
+      },
+      "verifieLe": "2026-12-01",
+      "sources": [
+        "https://www.brasserie-spore.com/taproom/"
+      ],
+      "extrait": "Jeudi : 16h - 00h / Vendredi : 16h - 00h / Samedi : 16h - 00h ; « Vous souhaitez repartir avec nos bières ? Pas de soucis, vous pouvez acheter des bouteilles de 33cl à l'unité ou en pack de 6, 12 ou 24 bouteilles »",
+      "choix": "Confiance relevée de faible à moyenne : horaires du taproom et vente à emporter lus sur le site de la brasserie ; pas d'horaires de vente propres, donc un seul bloc « accueil »."
+    },
+    {
+      "n": "L'Éco-Pain",
+      "changements": {
+        "contact": {
+          "tel": "02 51 40 97 91",
+          "source": "https://www.guide-de-la-vendee.com/en/tourism/tasting/products-of-vendee/beers/bournezeau-23/l-eco-pain-4280.html",
+          "verifieLe": "2026-12-01"
+        }
+      },
+      "verifieLe": "2026-12-01",
+      "sources": [
+        "https://www.guide-de-la-vendee.com/en/tourism/tasting/products-of-vendee/beers/bournezeau-23/l-eco-pain-4280.html"
+      ],
+      "extrait": "Call L'Éco-Pain - Craft beers with 15% BREAD in Vendée! 02 51 40 97 91",
+      "choix": "Fixe lu sur le guide touristique de la Vendée, seul numéro de la page ; pas de site propre (le lien « Visit website » mène à Facebook). Horaires écartés : « 12:00 am » ambigu."
+    },
+    {
+      "n": "Beer Workshop",
+      "changements": {
+        "contact": {
+          "tel": "06 47 14 77 87",
+          "site": "https://beerworkshop.fr/",
+          "source": "https://beerworkshop.fr/",
+          "verifieLe": "2026-12-01"
+        },
+        "horaires": [
+          {
+            "nature": "accueil",
+            "source": "https://beerworkshop.fr/",
+            "verifieLe": "2026-12-01",
+            "lun": [
+              [
+                "11:00",
+                "21:00"
+              ]
+            ],
+            "mar": [
+              [
+                "11:00",
+                "21:00"
+              ]
+            ],
+            "mer": [
+              [
+                "11:00",
+                "21:00"
+              ]
+            ],
+            "jeu": [
+              [
+                "11:00",
+                "21:00"
+              ]
+            ],
+            "ven": [
+              [
+                "11:00",
+                "21:00"
+              ]
+            ],
+            "remarque": "Bar à bières, boutique et restaurant (site des Achards, La Mothe-Achard) ; fermé le week-end."
+          }
+        ]
+      },
+      "verifieLe": "2026-12-01",
+      "sources": [
+        "https://beerworkshop.fr/"
+      ],
+      "extrait": "Les Achards, La Mothe-Achard | Lun–Ven : 11h – 21h, Sam–Dim : fermé | 06 47 14 77 87 | « Bar à bières, boutique et restaurant. »",
+      "choix": "Portable publié par la brasserie sur son site, ligne des Achards (les autres numéros sont ceux d'autres bars du réseau). Confiance laissée à « faible »."
+    },
+    {
+      "n": "Micro Brasserie Funk",
+      "changements": {
+        "contact": {
+          "tel": "06 17 62 11 67",
+          "source": "https://microbrasseriefunk.fr/contact/",
+          "verifieLe": "2026-12-01"
+        }
+      },
+      "verifieLe": "2026-12-01",
+      "sources": [
+        "https://microbrasseriefunk.fr/contact/"
+      ],
+      "extrait": "brasseriefunk@gmail.com 06 17 62 11 67",
+      "choix": "Portable publié par la brasserie dans « Contactez-nous », sous son adresse à Bouglainval."
+    }
+  ],
+  "revues": [
+    "Brasserie La Bestiole",
+    "Brasserie Mortania",
+    "Spore",
+    "Le Bercail",
+    "L'Éco-Pain",
+    "La Côale",
+    "Beer Workshop",
+    "3 Brasseurs Saint-Sébastien-sur-Loire",
+    "Oiseau de Nuit, Fabrique de bières",
+    "Trip-Hop",
+    "Micro Brasserie Funk",
+    "Brasserie de France",
+    "Belenium",
+    "Brasserie Vachement Jura",
+    "Brasserie Doloise",
+    "Brasserie Bouillant",
+    "Les Brassages du Meix",
+    "Brasserie Sâdjé",
+    "Terra Comtix",
+    "Brasserie de la Quiotte"
+  ]
+}
