@@ -35,7 +35,7 @@ import {
   type Criteres,
 } from './core/recherche'
 import { libelleDepartement } from './core/departements'
-import { resumeDesFiltres, type EtatFiltres } from './core/filtres'
+import { phraseCarnetCacheParOsm, resumeDesFiltres, type EtatFiltres } from './core/filtres'
 import { libelleVerification } from './core/fiche'
 import { DONNEES, NOUVEAUTES } from './core/nouveautes'
 import { lireRaccourci } from './core/raccourcis'
@@ -1138,6 +1138,7 @@ export function App({
             osm.brasseries.length,
           )}
           {carnetSeulement && resultats.length > 0 ? ` ${t('(de votre carnet)')}` : ''}
+          {carnetSeulement && resultats.length > 0 && nbCarnetSansOsm > 0 ? ` ${phraseCarnetCacheParOsm(nbCarnetSansOsm)}` : ''}
           {pasVisitees && resultats.length > 0 ? ` ${t('(pas encore visitées)')}` : ''}
         </p>
         {resultats.length > 0 && (
