@@ -3183,3 +3183,7 @@ Quota de recherches encore ouvert : quatre vagues de lecture (37 agents) sur les
 ## S384 — La prochaine ouverture connue, même après un jour non dit *(30/11, backlog autonome, #278)*
 
 `docs/stories/S384.md`. Troisième passage du backlog autonome (déclenchement du 29/11, fait le 30/11 après la routine du matin). `prochaineOuverture` ne s'arrête plus au premier jour non dit, ou ouvert sans heures. Elle le passe, dans la même fenêtre d'une semaine, et le signale (`joursNonPrecises`). La fiche dit alors « Prochaine ouverture connue : vendredi prochain à 14 h ; les jours d'avant ne sont pas précisés par la source. » Avant, elle disait « La source ne dit pas quand elle rouvre », comme le vendredi seul de Tête de Mule. Revue adverse et persona Hugo : à 7 jours, le jour se dit « prochain » ; quatre trous de tests comblés.
+
+## S385 — Le carnet en partie caché par la couche OSM le dit *(01/12, backlog autonome, reste de S357)*
+
+`docs/stories/S385.md`. Quatrième passage du backlog autonome. Avec « Seulement mon carnet » coché et la case OpenStreetMap décochée, le compte disait les fiches visibles et taisait les autres (Bernard, 27/10). Il dit maintenant « (de votre carnet, plus 1 cachée : cochez OpenStreetMap dans « Plus de filtres ») ». Le nombre est ce que la case, et elle seule, cache : c'est la différence des deux recherches (revue adverse). La phrase dit le geste (Bernard). Elle existe en anglais.

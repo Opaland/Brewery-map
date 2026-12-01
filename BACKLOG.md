@@ -555,11 +555,8 @@ Le détail et les preuves sont dans `docs/REVUE-ENSEMBLE.md`.
 
 ## Restes de S357 (27/10, revue de Bernard et revue adverse)
 
-- **Carnet en partie caché par la couche OSM.** Quand le carnet mêle des
-  fiches visibles et des fiches OSM cachées (couche décochée), le compte ne
-  dit rien des secondes : on les croit perdues. S357 ne couvre que le carnet
-  entièrement caché. Piste : une phrase « et N cachées par la couche
-  OpenStreetMap », avec son test e2e.
+- ~~**Carnet en partie caché par la couche OSM.**~~ Fait en S385 (01/12).
+- **Le compte à 320 px avec « (de votre carnet, plus N cachées : … ») »** (revue de Bernard, S385) : cet état n'est pas dans les règles d'écran de S287. La couche OSM qui ne charge pas (hors ligne sans cache) ne dit rien du carnet ; seul le bloc « couche absente » le signale.
 - **Couche OSM pas encore chargée, case décochée par l'URL ou les
   préférences.** `nbCarnetSansOsm` vaut 0 tant que la couche n'est pas là :
   « Votre carnet est vide » peut s'afficher un instant. Antérieur à S357,

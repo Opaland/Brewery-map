@@ -71,15 +71,15 @@ describe('seulement mon carnet (S350)', () => {
 
 describe('carnet en partie caché par la couche OSM (S385, Bernard)', () => {
   it('dit combien de brasseries du carnet la case OSM décochée cache, et rien quand aucune', () => {
-    expect(phraseCarnetCacheParOsm(0)).toBe('')
-    expect(phraseCarnetCacheParOsm(1)).toBe('(1 autre de votre carnet est cachée : la case OpenStreetMap est décochée)')
-    expect(phraseCarnetCacheParOsm(3)).toBe('(3 autres de votre carnet sont cachées : la case OpenStreetMap est décochée)')
+    expect(phraseCarnetCacheParOsm(0)).toBe('(de votre carnet)')
+    expect(phraseCarnetCacheParOsm(1)).toBe('(de votre carnet, plus 1 cachée : cochez OpenStreetMap dans « Plus de filtres »)')
+    expect(phraseCarnetCacheParOsm(3)).toBe('(de votre carnet, plus 3 cachées : cochez OpenStreetMap dans « Plus de filtres »)')
   })
   it('en anglais', () => {
     choisirLangue('en')
     try {
-      expect(phraseCarnetCacheParOsm(1)).toBe('(1 more from your logbook is hidden: the OpenStreetMap box is unticked)')
-      expect(phraseCarnetCacheParOsm(3)).toBe('(3 more from your logbook are hidden: the OpenStreetMap box is unticked)')
+      expect(phraseCarnetCacheParOsm(1)).toBe('(from your logbook, plus 1 hidden: tick OpenStreetMap in “More filters”)')
+      expect(phraseCarnetCacheParOsm(3)).toBe('(from your logbook, plus 3 hidden: tick OpenStreetMap in “More filters”)')
     } finally {
       choisirLangue('fr')
     }

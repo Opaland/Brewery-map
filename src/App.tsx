@@ -520,6 +520,17 @@ export function App({
     () => resultats.length === 0 && criteres.exclure !== undefined && videAussiSans(cherchees, criteres, 'exclure'),
     [resultats, cherchees, criteres],
   )
+  // Ce que la case OSM décochée, et elle seule, retire du carnet affiché
+  // (S385, revue adverse : compter les fiches OSM du carnet comptait aussi
+  // celles qu'un département ou un nom tapé écarte) : la différence des deux
+  // recherches, comme videAussiSans (S315).
+  const nbCarnetCacheParOsm = useMemo(
+    () =>
+      criteres.carnet !== undefined && !avecOsm && !lienVersOsm && osm.etat === 'pret' && resultats.length > 0
+        ? rechercher(toutes, criteres).length - resultats.length
+        : 0,
+    [criteres, avecOsm, lienVersOsm, osm.etat, resultats.length, toutes],
+  )
   const videSansCarnetSeul = useMemo(
     () => resultats.length === 0 && criteres.carnet !== undefined && videAussiSans(cherchees, criteres, 'carnet'),
     [resultats, cherchees, criteres],
@@ -1137,8 +1148,7 @@ export function App({
             nbCarnetSansOsm,
             osm.brasseries.length,
           )}
-          {carnetSeulement && resultats.length > 0 ? ` ${t('(de votre carnet)')}` : ''}
-          {carnetSeulement && resultats.length > 0 && nbCarnetSansOsm > 0 ? ` ${phraseCarnetCacheParOsm(nbCarnetSansOsm)}` : ''}
+          {carnetSeulement && resultats.length > 0 ? ` ${phraseCarnetCacheParOsm(nbCarnetCacheParOsm)}` : ''}
           {pasVisitees && resultats.length > 0 ? ` ${t('(pas encore visitées)')}` : ''}
         </p>
         {resultats.length > 0 && (

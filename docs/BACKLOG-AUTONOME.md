@@ -86,11 +86,13 @@ Les mêmes règles que la routine du matin :
 | #286 (point 1), #292 | Le texte à afficher attend son choix |
 | #189 | L'issue du département en cours : la routine du matin |
 | S380, S381 | Le secret `ANTHROPIC_API_KEY` et l'autorisation pour Actions d'ouvrir des PR |
+| #274 | Reprendre le point OSM quand l'IGN échoue : la précision `osm` est réservée aux fiches venues d'OpenStreetMap (revue adverse S54) ; en nommer une autre, ou lever la réserve, est à Cédric |
+| #294, #298, #302, #308, #311 | Les pistes écrites dans l'issue attendent son choix |
 
 ## État
 
 | Champ | Valeur |
 |---|---|
-| Dernier déclenchement | 29/11 (fait le 30/11, après la routine du matin) |
-| Dernier item traité | S384, #278 (la prochaine ouverture connue, même après un jour non dit) |
+| Dernier déclenchement | 01/12 |
+| Dernier item traité | S385, reste de S357 (le carnet en partie caché par la couche OSM le dit) |
 | Déclenchements sans item codable d'affilée | 0 |
