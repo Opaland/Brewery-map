@@ -14,7 +14,7 @@ d’accueil. La définition revient à Cédric (`docs/DECISIONS.md`).
 
 | | Fiches | Complètes | Sans source | À confirmer | Sans site | Sans adresse vérifiée | Sans téléphone | Sans horaires | Sans bières |
 |---|---|---|---|---|---|---|---|---|---|
-| **Total** | 951 | 24 (3 %) | 42 | 348 | 292 | 360 | 502 | 627 | 763 |
+| **Total** | 951 | 24 (3 %) | 42 | 348 | 291 | 360 | 499 | 625 | 763 |
 | 01 · Ain | 14 | 0 (0 %) | 5 | 8 | 9 | 14 | 10 | 13 | 11 |
 | 02 · Aisne | 3 | 0 (0 %) | 0 | 0 | 0 | 1 | 0 | 2 | 3 |
 | 03 · Allier | 4 | 0 (0 %) | 0 | 0 | 0 | 0 | 0 | 2 | 4 |
@@ -40,8 +40,8 @@ d’accueil. La définition revient à Cédric (`docs/DECISIONS.md`).
 | 24 · Dordogne | 10 | 0 (0 %) | 0 | 2 | 0 | 2 | 2 | 7 | 10 |
 | 25 · Doubs | 19 | 0 (0 %) | 0 | 8 | 5 | 2 | 7 | 11 | 19 |
 | 26 · Drôme | 7 | 0 (0 %) | 3 | 3 | 6 | 7 | 6 | 7 | 7 |
-| 27 · Eure | 4 | 1 (25 %) | 0 | 1 | 1 | 1 | 2 | 2 | 1 |
-| 28 · Eure-et-Loir | 4 | 0 (0 %) | 0 | 3 | 2 | 0 | 1 | 2 | 4 |
+| 27 · Eure | 4 | 1 (25 %) | 0 | 1 | 1 | 1 | 2 | 1 | 1 |
+| 28 · Eure-et-Loir | 4 | 0 (0 %) | 0 | 3 | 2 | 0 | 0 | 2 | 4 |
 | 29 · Finistère | 19 | 1 (5 %) | 0 | 8 | 4 | 8 | 14 | 11 | 4 |
 | 2A · Corse-du-Sud | 1 | 0 (0 %) | 0 | 1 | 0 | 1 | 0 | 1 | 1 |
 | 2B · Haute-Corse | 4 | 0 (0 %) | 0 | 0 | 4 | 4 | 4 | 4 | 4 |
@@ -99,7 +99,7 @@ d’accueil. La définition revient à Cédric (`docs/DECISIONS.md`).
 | 82 · Tarn-et-Garonne | 9 | 0 (0 %) | 0 | 1 | 4 | 3 | 5 | 6 | 7 |
 | 83 · Var | 15 | 0 (0 %) | 0 | 2 | 3 | 4 | 3 | 7 | 15 |
 | 84 · Vaucluse | 21 | 0 (0 %) | 0 | 10 | 9 | 8 | 13 | 15 | 21 |
-| 85 · Vendée | 17 | 4 (24 %) | 0 | 2 | 7 | 5 | 8 | 11 | 7 |
+| 85 · Vendée | 17 | 4 (24 %) | 0 | 2 | 6 | 5 | 6 | 10 | 7 |
 | 86 · Vienne | 4 | 0 (0 %) | 0 | 1 | 1 | 1 | 2 | 4 | 3 |
 | 87 · Haute-Vienne | 5 | 0 (0 %) | 0 | 1 | 4 | 2 | 3 | 5 | 5 |
 | 88 · Vosges | 7 | 0 (0 %) | 0 | 2 | 0 | 0 | 0 | 4 | 7 |
@@ -275,7 +275,7 @@ d’accueil. La définition revient à Cédric (`docs/DECISIONS.md`).
 ### 28 · Eure-et-Loir
 
 - Brasserie Bacquet et Cie (Pierres) : sans site, sans horaires, sans bières
-- Micro Brasserie Funk (Bouglainval) : sans site, sans téléphone, sans bières
+- Micro Brasserie Funk (Bouglainval) : sans site, sans bières
 - Brasserie delabonne (Gellainville) : sans horaires, sans bières
 
 ### 29 · Finistère
