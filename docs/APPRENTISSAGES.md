@@ -113,6 +113,12 @@ pourquoi.
   une commune de remplacement se choisit en calculant sa distance à toutes
   les fiches et à tous les points OSM, pas au jugé ; mieux, le test la
   calcule lui-même (`communeSeulementOsm`, 24/11).
+- **La sonde `page-publiee` peut tomber sur un 503 de GitHub Pages** (01/12,
+  après S385 : `brasseries-osm-….js` en 503, puis 200 à trois essais).
+  Parade : relire l'asset en échec avec `curl` ; s'il répond 200, relancer
+  une seule fois les jobs en échec (`gh api -X POST
+  repos/Opaland/Brewery-map/actions/runs/<run>/rerun-failed-jobs`), une fois
+  le run fini (sinon 403 « already running ») ; un second échec est réel.
 - **Une PR a deux runs** : attendre les deux lignes `porte` et les deux
   `visuel` avant de merger (§7bis). `navigateurs (firefox)` et
   `navigateurs (webkit)` sont informatifs et rouges partout (#250).
