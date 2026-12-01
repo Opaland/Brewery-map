@@ -324,3 +324,34 @@ test('carnet caché par la couche OSM : le compte ne le dit pas vide (S357)', as
   await expect(compte).toContainText(/sont cachées : elles viennent d’OpenStreetMap, et la case « Inclure les \d+ brasseries repérées sur OpenStreetMap \(non vérifiées\) » est décochée/)
   await expect(compte).not.toContainText('Votre carnet est vide')
 })
+
+// S385 (reste de S357, Bernard) : un carnet que la couche OSM décochée cache
+// en partie dit combien elle en cache.
+test('carnet en partie caché par la couche OSM : le compte dit combien (S385)', async ({ page }) => {
+  const { texte, libelle } = communeSeulementOsm()
+  await choisirCommune(page, texte, libelle)
+  const osm = page.locator('button.ligne').first()
+  await expect(osm.getByTestId('badge-osm')).toBeVisible()
+  await osm.click()
+  await page.getByTestId('bouton-visite').click()
+  await expect(page.getByTestId('marque-visite')).toHaveCount(1)
+  // Une fiche vérifiée dans le carnet aussi.
+  await page.getByTestId('recherche').fill('caribrew')
+  const verifiee = page.locator('button.ligne', { hasText: 'Caribrew' }).first()
+  await verifiee.click()
+  await page.getByTestId('bouton-visite').click()
+  await page.getByTestId('recherche').fill('')
+  await ouvrirFiltres(page)
+  await page.getByTestId('carnet-seulement').check()
+  const compte = page.getByTestId('compte')
+  await expect(compte).toContainText(/\(de votre carnet\)$/)
+  await page.getByTestId('avec-osm').uncheck()
+  await expect(compte).toContainText(/\(de votre carnet, plus 1 cachée : cochez OpenStreetMap dans « Plus de filtres »\)$/)
+  // Un nom tapé qui écarte la brasserie OSM : la case n'en cache rien de plus (revue adverse S385).
+  await page.getByTestId('recherche').fill('caribrew')
+  await expect(compte).toContainText(/\(de votre carnet\)$/)
+  await page.getByTestId('recherche').fill('')
+  await expect(compte).toContainText(/plus 1 cachée/)
+  await page.getByTestId('avec-osm').check()
+  await expect(compte).toContainText(/\(de votre carnet\)$/)
+})

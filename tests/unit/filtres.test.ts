@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { CATEGORIES, ORDRE_CATEGORIES } from '../../src/core/categories'
-import { filtresActifs, resumeDesFiltres } from '../../src/core/filtres'
+import { filtresActifs, phraseCarnetCacheParOsm, resumeDesFiltres } from '../../src/core/filtres'
+import { choisirLangue } from '../../src/i18n'
 
 describe('« Consommer sur place seulement » (S368, demande de Cédric du 28/10)', () => {
   it('vient juste après « Acheter et consommer sur place », et chaque catégorie a sa case', () => {
@@ -65,5 +66,22 @@ describe('seulement mon carnet (S350)', () => {
     expect(
       filtresActifs({ categories: [...ORDRE_CATEGORIES], favorisSeulement: false, sansOsm: false, carnetSeulement: true }),
     ).toEqual(['seulement mon carnet'])
+  })
+})
+
+describe('carnet en partie caché par la couche OSM (S385, Bernard)', () => {
+  it('dit combien de brasseries du carnet la case OSM décochée cache, et rien quand aucune', () => {
+    expect(phraseCarnetCacheParOsm(0)).toBe('(de votre carnet)')
+    expect(phraseCarnetCacheParOsm(1)).toBe('(de votre carnet, plus 1 cachée : cochez OpenStreetMap dans « Plus de filtres »)')
+    expect(phraseCarnetCacheParOsm(3)).toBe('(de votre carnet, plus 3 cachées : cochez OpenStreetMap dans « Plus de filtres »)')
+  })
+  it('en anglais', () => {
+    choisirLangue('en')
+    try {
+      expect(phraseCarnetCacheParOsm(1)).toBe('(from your logbook, plus 1 hidden: tick OpenStreetMap in “More filters”)')
+      expect(phraseCarnetCacheParOsm(3)).toBe('(from your logbook, plus 3 hidden: tick OpenStreetMap in “More filters”)')
+    } finally {
+      choisirLangue('fr')
+    }
   })
 })

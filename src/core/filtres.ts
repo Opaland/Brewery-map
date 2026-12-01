@@ -44,3 +44,16 @@ export function resumeDesFiltres(f: EtatFiltres, nbFavoris: number): string {
   if (nbFavoris > 0) morceaux.push(nbFavoris === 1 ? t('1 favori') : t('{n} favoris', { n: nbFavoris }))
   return morceaux.join(' · ')
 }
+
+/**
+ * Ce que la case OpenStreetMap décochée cache du carnet, quand une partie
+ * seulement en est cachée (S385, Bernard : on croyait les autres perdues).
+ * Dit à la place de « (de votre carnet) », avec le geste qui les rend
+ * (revue de Bernard). Le carnet entièrement caché a sa propre phrase (S357).
+ */
+export function phraseCarnetCacheParOsm(n: number): string {
+  if (n <= 0) return t('(de votre carnet)')
+  return n === 1
+    ? t('(de votre carnet, plus 1 cachée : cochez OpenStreetMap dans « Plus de filtres »)')
+    : t('(de votre carnet, plus {n} cachées : cochez OpenStreetMap dans « Plus de filtres »)', { n })
+}

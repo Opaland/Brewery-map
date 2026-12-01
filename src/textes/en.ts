@@ -75,6 +75,8 @@ export const EN: Readonly<Record<string, string>> = {
   "Aller à la carte": "Go to the map",
   "(pas encore visitées)": "(not yet visited)",
   "(de votre carnet)": "(from your logbook)",
+  "(de votre carnet, plus 1 cachée : cochez OpenStreetMap dans « Plus de filtres »)": "(from your logbook, plus 1 hidden: tick OpenStreetMap in “More filters”)",
+  "(de votre carnet, plus {n} cachées : cochez OpenStreetMap dans « Plus de filtres »)": "(from your logbook, plus {n} hidden: tick OpenStreetMap in “More filters”)",
   "Mon carnet : la case « Seulement mon carnet » montre les brasseries que vous avez visitées ou sur lesquelles vous avez écrit une note.": "My logbook: the “Only my logbook” box shows the breweries you have visited or written a note about.",
   "Seulement mon carnet : visitées ou notées ({n})": "Only my logbook: visited or with a note ({n})",
   "Les brasseries de votre carnet sont cachées : elles viennent d’OpenStreetMap, et la case « Inclure les {n} brasseries repérées sur OpenStreetMap (non vérifiées) » est décochée. Cochez-la dans « Plus de filtres » pour les revoir.": "The breweries in your logbook are hidden: they come from OpenStreetMap, and the “Include the {n} breweries found on OpenStreetMap (not checked)” box is unticked. Tick it in “More filters” to see them again.",
