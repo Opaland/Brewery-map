@@ -119,6 +119,12 @@ pourquoi.
   une seule fois les jobs en échec (`gh api -X POST
   repos/Opaland/Brewery-map/actions/runs/<run>/rerun-failed-jobs`), une fois
   le run fini (sinon 403 « already running ») ; un second échec est réel.
+- **Un site peut servir une vérification de l'âge à `controler` et son contenu à `curl`** (02/12,
+  Brasserie du Léman : `curl -sL` sans en-tête lit magasin, horaires et téléphone ;
+  `controler`, qui envoie `Mozilla/5.0 (MousseDePoche-curation)`, reçoit « ES-TU
+  MAJEUR•E ? »). Parade : relire la page brute avec l'en-tête de `controler`
+  (`curl -A "Mozilla/5.0 (MousseDePoche-curation)"`) avant d'écrire la lecture ;
+  ne pas changer l'en-tête pour passer : « à relancer ».
 - **Une PR a deux runs** : attendre les deux lignes `porte` et les deux
   `visuel` avant de merger (§7bis). `navigateurs (firefox)` et
   `navigateurs (webkit)` sont informatifs et rouges partout (#250).

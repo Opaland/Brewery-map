@@ -11,10 +11,10 @@ où reprendre.
 
 | Champ | Valeur |
 |---|---|
-| Département en cours | relances, la plus ancienne d'abord : la prochaine est la Haute-Savoie (`relancer 74-r3`, deux candidats), puis le Vaucluse (84-r3), le Nord (59-r2), le Val-d'Oise et l'Essonne… |
+| Département en cours | relances, la plus ancienne d'abord : la prochaine est le Vaucluse (`relancer 84-r3`), puis le Nord (59-r2), la Somme (80-r3), Paris et la petite couronne (75, 92, 93, 94)… |
 | Essais sur ce département | 0 |
 | Issue du département | aucune ouverte pour les relances sans fiche ; #311 (Jura) et #308 (le 90) attendent Cédric |
-| Dernier département terminé | relance du Puy-de-Dôme, 63-r3 (01/12, aucune fiche : L'Artense, site encore en 520, à relancer) |
+| Dernier département terminé | relance de la Haute-Savoie, 74-r3 (02/12, aucune fiche : le site du Léman sert une vérification de l'âge à `controler` ; BE HERE Factory encore en 503 ; les deux à relancer) |
 
 **File** : les relances « à relancer », un département par jour, puis
 compléter les fiches existantes (téléphones, horaires, bières).

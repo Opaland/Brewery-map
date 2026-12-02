@@ -1,1 +1,4 @@
-{}
+{
+ "sirene:500259270": "relu le 02/12 : le site répond 200 et publie magasin, TapRoom, horaires et téléphone, mais à `controler` (en-tête de navigateur) il sert une vérification de l'âge (« ES-TU MAJEUR•E ? ») : extrait, téléphone et horaires sortent ABSENTS ; ne pas contourner ; à relancer quand l'outil saura lire une page derrière une vérification de l'âge (BACKLOG)",
+ "way/158604347": "relu le 02/12 : le site be-here.fr répond encore 503 (déjà les 22/10 et 27/10) ; aucune trace ailleurs (Untappd, offices d'Annemasse) ; seul un homonyme bruxellois : à relancer si le site revient"
+}
