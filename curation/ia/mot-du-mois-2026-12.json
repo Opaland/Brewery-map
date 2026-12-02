@@ -1,0 +1,33 @@
+{
+  "mois": "2026-12",
+  "genereLe": "2026-12-02T11:00:13.192Z",
+  "modele": "claude-opus-5-5",
+  "redigePar": "IA (Claude), relu par Cédric avant toute publication",
+  "texte": "Chers amis de la mousse, ce mois-ci la carte n'accueille pas de nouvelle venue : la liste des nouveautés reste vide. Mais elle n'a rien perdu de son ampleur, avec 951 fiches réparties sur 94 départements, de quoi garder des envies de détours pour longtemps.\n\nLa fiche du mois nous emmène à Gravigny, chez Spore. Une seule adresse mise en avant cette fois. Si vous passez dans le coin, jetez un œil à sa fiche avant de prendre la route, et pensez à vérifier sur place ce qui vous attend. Nous vous souhaitons de belles découvertes et de bons moments à partager autour d'un verre. À très vite sur Mousse de Poche !",
+  "verifie": true,
+  "ecartsRestants": {
+    "nombres": [],
+    "noms": []
+  },
+  "faits": {
+    "mois": "2026-12",
+    "fichesEnTout": 951,
+    "departementsEnTout": 94,
+    "nouveautes": [],
+    "fichesDuMois": [
+      {
+        "nom": "Spore",
+        "commune": "Gravigny",
+        "departement": "27"
+      }
+    ],
+    "fichesDuMoisEnTout": 1
+  },
+  "usage": {
+    "requetes": 2,
+    "jetonsEntree": 1473,
+    "jetonsSortie": 830,
+    "jetonsCacheLus": 0,
+    "coutUsd": 0.0225
+  }
+}
