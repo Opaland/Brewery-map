@@ -1,9 +1,13 @@
 import { execFileSync } from 'node:child_process'
-import { existsSync, readFileSync, readdirSync } from 'node:fs'
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { fuitesDeCle } from '../../build/sans-cle'
+import { POLITIQUE } from '../../build/csp'
+import { fichiersAvecFuite, fuitesDeCle } from '../../build/sans-cle'
+import { versAnthropic } from '../setup-ia'
 import { avecPlafond, coutUsd, LIEN_CLE, messageSansCle, PLAFOND_USD, type Creer } from '../../outils/claude'
-import { VALIDATEURS_IA } from '../../outils/validateurs-ia'
+import { VALIDATEURS_IA, validerMotDuMois } from '../../outils/validateurs-ia'
 
 /**
  * S387 (#331, demande de Cédric du 02/12) : le harnais des appels à Claude.
@@ -33,15 +37,47 @@ describe('CA1 : la clé et l’API n’entrent jamais dans la page', () => {
     expect(fuitesDeCle('Mousse de Poche, 951 fiches')).toEqual([])
     expect(readFileSync('vite.config.ts', 'utf8')).toMatch(/sansCle\(\)/)
   })
+
+  it('après le build, tout dist/ est relu, fichiers copiés de public/ et sw.js compris (revue adverse, Léa)', () => {
+    const d = mkdtempSync(join(tmpdir(), 'sans-cle-'))
+    mkdirSync(join(d, 'assets'))
+    writeFileSync(join(d, 'theme-precoce.js'), '// sk-ant-api03-FAUX')
+    writeFileSync(join(d, 'sw.js'), 'fetch("https://api.anthropic.com/v1/messages")')
+    writeFileSync(join(d, 'assets', 'index.js'), 'const ok = 1')
+    writeFileSync(join(d, 'og.jpg'), 'sk-ant-')
+    expect(fichiersAvecFuite(d).sort()).toEqual(['sw.js (api.anthropic.com)', 'theme-precoce.js (sk-ant-)'])
+  })
+
+  it('la politique de sécurité de la page n’autorise aucune adresse d’Anthropic (Léa)', () => {
+    expect(POLITIQUE).not.toMatch(/anthropic/i)
+  })
 })
 
 describe('CA2 : un seul point d’appel, outils/claude.ts', () => {
-  it('seul outils/claude.ts crée un client et importe le SDK autrement qu’en type', () => {
-    const fichiers = [...suivis('outils/**'), ...suivis('src/**'), ...suivis('build/**'), ...suivis('scripts/**')].filter((f) => /\.(ts|tsx|mjs|js)$/.test(f))
-    const createurs = fichiers.filter((f) => /new\s+Anthropic\s*\(/.test(readFileSync(f, 'utf8')))
-    const importeurs = fichiers.filter((f) => /^import\s+(?!type\b)[^;]*from\s+['"]@anthropic-ai\/sdk['"]/m.test(readFileSync(f, 'utf8')))
-    expect(createurs).toEqual(['outils/claude.ts'])
-    expect(importeurs).toEqual(['outils/claude.ts'])
+  // Tout le code du dépôt, tests et crochets compris (revue adverse S387).
+  const code = suivis('*').filter((f) => /\.(ts|tsx|mjs|cjs|js)$/.test(f) && !f.startsWith('node_modules/'))
+  const SOI = new Set(['tests/unit/harnais-ia.test.ts'])
+
+  it('seul outils/claude.ts crée un client', () => {
+    expect(code.filter((f) => !SOI.has(f) && /new\s+Anthropic\w*\s*\(/.test(readFileSync(f, 'utf8')))).toEqual(['outils/claude.ts'])
+  })
+
+  it('seul outils/claude.ts touche au SDK autrement qu’en type : import, import(), require, export, sous-chemin, autre paquet', () => {
+    const utilise = (texte: string) =>
+      texte
+        .split('\n')
+        .filter((l) => /@anthropic-ai\//.test(l))
+        .some((l) => !/^import type [^;]+ from ['"]@anthropic-ai\/sdk['"]$/.test(l.trim()))
+    expect(code.filter((f) => !SOI.has(f) && utilise(readFileSync(f, 'utf8')))).toEqual(['outils/claude.ts'])
+    // La règle reconnaît les contournements connus.
+    for (const l of ['const A = (await import("@anthropic-ai/sdk")).default', 'const A = require("@anthropic-ai/sdk")', 'import A from "@anthropic-ai/sdk/index.mjs"', 'import B from "@anthropic-ai/bedrock-sdk"', 'export * from "@anthropic-ai/sdk"'])
+      expect(utilise(l), l).toBe(true)
+    expect(utilise("import type Anthropic from '@anthropic-ai/sdk'")).toBe(false)
+  })
+
+  it('aucun code n’appelle l’API par son adresse : tout passe par le SDK, dans outils/claude.ts', () => {
+    const permis = new Set([...SOI, 'build/sans-cle.ts', 'tests/setup-ia.ts'])
+    expect(code.filter((f) => !permis.has(f) && /anthropic\.com/i.test(readFileSync(f, 'utf8')))).toEqual([])
   })
 })
 
@@ -49,8 +85,9 @@ describe('CA3 : le plafond de dépense d’un lancement', () => {
   const reponse = (entree: number, sortie: number) =>
     ({ usage: { input_tokens: entree, output_tokens: sortie, cache_read_input_tokens: 0 } }) as unknown as Awaited<ReturnType<Creer>>
 
-  it('estime le coût à partir de l’usage rendu', () => {
+  it('estime le coût à partir de l’usage rendu, écritures en cache comprises', () => {
     expect(coutUsd({ jetonsEntree: 1473, jetonsSortie: 830, jetonsCacheLus: 0 })).toBe(0.0225)
+    expect(coutUsd({ jetonsEntree: 0, jetonsSortie: 0, jetonsCacheLus: 0, jetonsCacheEcrits: 1_000_000 })).toBe(5)
   })
 
   it('refuse l’appel suivant une fois le plafond atteint, avant qu’il parte', async () => {
@@ -75,6 +112,12 @@ describe('CA4 : aucun test n’appelle l’API pour de vrai', () => {
 
   it('un fetch vers api.anthropic.com est refusé', async () => {
     await expect(fetch('https://api.anthropic.com/v1/messages')).rejects.toThrow(/harnais IA/)
+  })
+
+  it('l’adresse est lue par URL : majuscules, port, point final, sans chemin (revue adverse)', () => {
+    for (const u of ['https://API.ANTHROPIC.COM/v1', 'https://api.anthropic.com:443/v1', 'https://api.anthropic.com./v1', 'https://api.anthropic.com?x=1', 'https://x@api.anthropic.com/v1'])
+      expect(versAnthropic(u), u).toBe(true)
+    for (const u of ['https://tile.openstreetmap.org/1/2/3.png', 'https://anthropic.com.exemple.fr/', 'pas une adresse']) expect(versAnthropic(u), u).toBe(false)
   })
 
   it('le réglage vit dans la configuration de vitest', () => {
@@ -115,7 +158,12 @@ describe('CA5 : les workflows qui reçoivent une clé', () => {
       expect(texte).toMatch(/^concurrency:\n {2}group: [\w-]+\n {2}cancel-in-progress: false$/m)
       expect(job).toMatch(/^ {4}needs: garde$/m)
       const garde = texte.slice(texte.indexOf('\n  garde:\n'), texte.indexOf('\n', texte.indexOf('\n  garde:\n') + 1) + 2000)
-      expect(garde).toMatch(/if: github\.actor != github\.repository_owner\n\s+run: \|\n[^\n]*\n\s+exit 1/)
+      // Le lanceur et celui qui relance (revue adverse S387).
+      expect(garde).toMatch(/if: github\.actor != github\.repository_owner \|\| github\.triggering_actor != github\.repository_owner\n\s+run: \|\n[^\n]*\n\s+exit 1/)
+      // Les relances comptent dans le plafond mensuel.
+      expect(garde).toMatch(/\[\.workflow_runs\[\]\.run_attempt\] \| add/)
+      // La sortie de l'IA passe par le validateur partagé avant d'être proposée.
+      expect(texte).toMatch(/npx tsx outils\/valider-ia\.ts /)
       expect(garde).toMatch(/LANCEMENTS_PAR_MOIS: \d+/)
       expect(garde).toMatch(/if \[ "\$\{N\}" -gt "\$\{LANCEMENTS_PAR_MOIS\}" \]; then[\s\S]*?exit 1/)
     },
@@ -131,6 +179,18 @@ describe('CA6 : ce que l’IA écrit passe par son validateur', () => {
       expect(v, `${f} : aucun validateur`).toBeDefined()
       expect(v?.valider(`curation/ia/${f}`), f).toEqual([])
     }
+  })
+
+  it('rien d’autre qu’un fichier JSON ne vit dans curation/ia/', () => {
+    const autres = existsSync('curation/ia') ? readdirSync('curation/ia').filter((f) => !f.endsWith('.json')) : []
+    expect(autres).toEqual([])
+  })
+
+  it('le validateur du mot du mois refuse un fichier faux (le dossier peut être vide : revue adverse)', () => {
+    const d = mkdtempSync(join(tmpdir(), 'ia-'))
+    const chemin = join(d, 'mot-du-mois-2026-12.json')
+    writeFileSync(chemin, JSON.stringify({ mois: '2026-12', texte: 'x' }))
+    expect(validerMotDuMois(chemin).length).toBeGreaterThan(0)
   })
 
   it('un nom inconnu n’a pas de validateur', () => {

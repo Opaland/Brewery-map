@@ -230,7 +230,7 @@ describe('S380 : le mot du mois rédigé par Claude', () => {
   })
 
   it('le job qui ouvre la PR valide le fichier par son schéma avant', () => {
-    const valider = proposer.indexOf('--valider')
+    const valider = proposer.indexOf('outils/valider-ia.ts')
     expect(valider).toBeGreaterThan(-1)
     expect(valider).toBeLessThan(proposer.indexOf('gh pr create'))
   })

@@ -17,10 +17,11 @@ export const LIEN_CLE = 'https://platform.claude.com/settings/keys'
 
 /**
  * Prix pour `claude-opus-5-5`, en dollars par million de jetons, lus le
- * 11/11/2026 (skill claude-api, table des modèles). Ils ne servent qu'à
+ * 11/11/2026 (skill claude-api, table des modèles ; l'écriture en cache vaut
+ * 1,25 fois l'entrée). Ils ne servent qu'à
  * estimer le coût affiché et à tenir le plafond ; la facture fait foi.
  */
-export const PRIX = { entree: 4, sortie: 20, lectureCache: 0.2 }
+export const PRIX = { entree: 4, sortie: 20, lectureCache: 0.2, ecritureCache: 5 }
 
 /**
  * Plafond de dépense d'un lancement, en dollars. Fixé le 02/12 à environ
@@ -38,10 +39,12 @@ export interface Jetons {
   jetonsEntree: number
   jetonsSortie: number
   jetonsCacheLus: number
+  jetonsCacheEcrits?: number
 }
 
 export function coutUsd(j: Jetons): number {
-  return Math.round(((j.jetonsEntree * PRIX.entree + j.jetonsSortie * PRIX.sortie + j.jetonsCacheLus * PRIX.lectureCache) / 1e6) * 10000) / 10000
+  const total = j.jetonsEntree * PRIX.entree + j.jetonsSortie * PRIX.sortie + j.jetonsCacheLus * PRIX.lectureCache + (j.jetonsCacheEcrits ?? 0) * PRIX.ecritureCache
+  return Math.round((total / 1e6) * 10000) / 10000
 }
 
 /** La clé est-elle là ? Sans elle, un outil s'arrête sans erreur (`messageSansCle`). */
@@ -58,10 +61,12 @@ export function messageSansCle(): string {
 
 /**
  * Enveloppe un appel : additionne le coût de chaque réponse, et refuse
- * l'appel suivant une fois le plafond atteint, avant qu'il parte.
+ * l'appel suivant une fois le plafond atteint, avant qu'il parte. Le coût
+ * n'est connu qu'après la réponse : un lancement peut dépasser le plafond
+ * d'au plus un appel, borné par son `max_tokens` (revue adverse S387).
  */
 export function avecPlafond(creer: Creer, plafond = PLAFOND_USD): Creer {
-  const j: Jetons = { jetonsEntree: 0, jetonsSortie: 0, jetonsCacheLus: 0 }
+  const j: Required<Jetons> = { jetonsEntree: 0, jetonsSortie: 0, jetonsCacheLus: 0, jetonsCacheEcrits: 0 }
   return async (params) => {
     const depense = coutUsd(j)
     if (depense >= plafond) throw new Error(`Plafond de dépense atteint : ${String(depense)} $ sur ${String(plafond)} $ pour ce lancement (outils/claude.ts).`)
@@ -69,6 +74,7 @@ export function avecPlafond(creer: Creer, plafond = PLAFOND_USD): Creer {
     j.jetonsEntree += m.usage.input_tokens
     j.jetonsSortie += m.usage.output_tokens
     j.jetonsCacheLus += m.usage.cache_read_input_tokens ?? 0
+    j.jetonsCacheEcrits += m.usage.cache_creation_input_tokens ?? 0
     return m
   }
 }

@@ -5,9 +5,19 @@
  */
 for (const k of Object.keys(process.env)) if (k.startsWith('ANTHROPIC_')) Reflect.deleteProperty(process.env, k)
 
+/** L'URL vise-t-elle Anthropic ? Lue par `URL` : majuscules, port et point final compris (revue adverse S387). */
+export function versAnthropic(url: string): boolean {
+  try {
+    const hote = new URL(url).hostname.toLowerCase().replace(/\.$/, '')
+    return hote === 'anthropic.com' || hote.endsWith('.anthropic.com')
+  } catch {
+    return false
+  }
+}
+
 const fetchReel = globalThis.fetch
 globalThis.fetch = (entree: Parameters<typeof fetch>[0], init?: Parameters<typeof fetch>[1]) => {
   const url = typeof entree === 'string' ? entree : entree instanceof URL ? entree.href : entree.url
-  if (/^https?:\/\/([^/]+\.)?anthropic\.com\//.test(url)) return Promise.reject(new Error(`harnais IA : appel réel refusé dans les tests (${url})`))
+  if (versAnthropic(url)) return Promise.reject(new Error(`harnais IA : appel réel refusé dans les tests (${url})`))
   return fetchReel(entree, init)
 }

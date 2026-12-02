@@ -3191,3 +3191,16 @@ Quota de recherches encore ouvert : quatre vagues de lecture (37 agents) sur les
 ## S386 — `controler` passe une vérification de l'âge *(02/12, décision de Cédric)*
 
 `docs/stories/S386.md`. Cédric l'a demandé le 02/12 (« oui, apprends-lui à passer la vérification de l'âge »). Quand une page est le formulaire « Age Gate » (WordPress), `controler` répond « +18 », garde le cookie rendu, puis relit la page (`outils/lire-page.ts`, `src/core/verification-age.ts`). Les deux lectures de `controler` passent par là. Un refus, à la page ou à la réponse, se rend tel quel. Une vérification qui reste après le cookie est dite « non lue » (revue adverse). Essai réel sur biere-leman.com. Quatre brasseries attendaient cette décision : le Léman, Respekt, La Goutte d'Or et Bellenaert.
+
+## S387 — Le harnais des appels à Claude *(02/12, demande de Cédric, #331)*
+
+`docs/stories/S387.md`, `AGENTS.md` §13. Tout appel à Claude respecte le même harnais, tenu par la porte (`tests/unit/harnais-ia.test.ts`) :
+- la clé, le SDK et l'API n'entrent jamais dans la page : `dist/` est relu après le build, et la politique de sécurité n'autorise pas Anthropic ;
+- un seul point d'appel, `outils/claude.ts`, plafonné à 1 $ par lancement ;
+- aucun test n'appelle l'API ;
+- les workflows : la clé passe à une seule étape, dans un job en lecture ; le job `garde` bloque tout autre que le propriétaire et plus de 4 lancements par mois, relances comprises ;
+- ce que l'IA écrit passe par un seul validateur ;
+- les agents qui lisent le web traitent ce qu'ils lisent comme une donnée.
+
+Absorbe #321 et #323. La revue adverse et Léa ont relevé six défauts, corrigés.
+
