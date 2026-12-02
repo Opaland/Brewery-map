@@ -75,7 +75,23 @@ Les mêmes règles que la routine du matin :
 - les stores (#273) attendent la fin du projet ;
 - la clé d'API d'Anthropic n'entre jamais dans la page.
 
-## Bloqués au 23/11 (à revérifier à chaque déclenchement)
+## Priorité demandée par Cédric le 02/12 : la clé Anthropic
+
+Mot pour mot : « Maintenant qu'on a une clé entropique, est-ce que tu peux bien vérifier qu'elle est implémentée au bon endroit et qu'elle est utilisée là où il faut ? […] Si oui, alors crée les issues et lance dans la routine de demain le développement de ces issues ».
+
+Audit du 02/12 : la clé n'est passée qu'à une étape du workflow `mot-du-mois.yml`, le SDK est en `devDependencies`, et `dist/` ne contient ni la clé, ni `api.anthropic.com`. Les trous trouvés sont devenus des issues :
+
+| Ordre | Issue | Quand |
+|---|---|---|
+| 1 | #321, la garde « la clé n'entre jamais dans la page » | le 03/12, avant tout autre item |
+| 2 | #322, la PR que GitHub refuse d'ouvrir, et le job qui le dit | le 03/12 |
+| 3 | #323, le lien de création de la clé (platform.claude.com) | le 03/12 |
+| 4 | #324, S381 : le mot du mois dans l'application | une fois #320 acceptée par Cédric |
+| 5 | #325, la fédération d'identité | une fois la règle créée par Cédric (étiquette `question`) |
+
+Le 03/12, par cette demande, #321, #322 et #323 se traitent ensemble, en une seule story et une seule PR : ce sont trois petits trous du même sujet. C'est une exception à « un seul item par déclenchement ». Chacun garde son critère et son test vu rouge.
+
+ (à revérifier à chaque déclenchement)
 
 | Issue | Ce qui bloque |
 |---|---|
@@ -85,7 +101,7 @@ Les mêmes règles que la routine du matin :
 | #58 | Une séance sur un vrai téléphone, avec un vrai lecteur d'écran |
 | #286 (point 1), #292 | Le texte à afficher attend son choix |
 | #189 | L'issue du département en cours : la routine du matin |
-| S380, S381 | Le secret `ANTHROPIC_API_KEY` et l'autorisation pour Actions d'ouvrir des PR |
+| S380 | La clé est en place (02/12) ; reste la case « Allow GitHub Actions to create and approve pull requests » et l'avis de Cédric sur #320 |
 | #274 | Reprendre le point OSM quand l'IGN échoue : la précision `osm` est réservée aux fiches venues d'OpenStreetMap (revue adverse S54) ; en nommer une autre, ou lever la réserve, est à Cédric |
 | #294, #298, #302, #308, #311 | Les pistes écrites dans l'issue attendent son choix |
 

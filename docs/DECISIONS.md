@@ -289,3 +289,14 @@ Mot pour mot : « oui, apprends-lui à passer la vérification de l'âge ». La 
 |---|---|
 | `controler` répond « +18 » à une vérification de l'âge | S386 : quand une page est un formulaire de vérification de l'âge, `controler` le soumet comme le ferait une personne majeure (bouton « +18 »), garde le cookie rendu, puis relit la page. L'en-tête de navigateur ne change pas. |
 | Ce qui n'en suit pas | Rien d'autre ne se contourne : un 403, un 429, une connexion exigée, un captcha restent « à relancer » (règle « un site qui refuse la lecture n'est pas contourné ») |
+
+## Demande de Cédric du 02/12 : vérifier l'usage de la clé Anthropic
+
+Mot pour mot : « Maintenant qu'on a une clé entropique, est-ce que tu peux bien vérifier qu'elle est implémentée au bon endroit et qu'elle est utilisée là où il faut ? Est-ce qu'aujourd'hui ? On a des trous qui manquent ? Si oui, alors crée les issues et lance dans la routine de demain le développement de ces issues ». Le même jour, la clé était en place : premier mot du mois rédigé (PR #320).
+
+| Ce qu'il demande | Ce qui en suit |
+|---|---|
+| Vérifier où la clé est utilisée | Audit du 02/12 : une seule étape du workflow la reçoit ; le SDK est en `devDependencies` ; `dist/` ne contient ni la clé, ni le SDK, ni `api.anthropic.com` |
+| Une issue par trou | #321 (garde de la page), #322 (PR refusée), #323 (lien de la clé), #324 (S381), #325 (fédération d'identité, à lui) |
+| Les développer dès demain | Le backlog autonome du 03/12 traite #321, #322 et #323 en premier, ensemble (`docs/BACKLOG-AUTONOME.md`, « Priorité demandée par Cédric le 02/12 ») |
+
