@@ -300,3 +300,5 @@ Mot pour mot : « Maintenant qu'on a une clé entropique, est-ce que tu peux bie
 | Une issue par trou | #321 (garde de la page), #322 (PR refusée), #323 (lien de la clé), #324 (S381), #325 (fédération d'identité, à lui) |
 | Les développer dès demain | Le backlog autonome du 03/12 traite #321, #322 et #323 en premier, ensemble (`docs/BACKLOG-AUTONOME.md`, « Priorité demandée par Cédric le 02/12 ») |
 
+Suite le même jour, mot pour mot : « Ma question était beaucoup plus large que ça. […] est-ce qu'il y a des endroits dans l'application, d'un point de vue utilisateur final, est-ce qu'il peut faire des appels à Claude […] Regarde sur le web aussi […] Les trous que l'on peut compléter et là où ça de la valeur ». Réponse : `docs/ETUDE-IA.md`, avec quatre questions à Cédric (#326 à #329).
+

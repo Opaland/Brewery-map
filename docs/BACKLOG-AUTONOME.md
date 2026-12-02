@@ -88,6 +88,7 @@ Audit du 02/12 : la clé n'est passée qu'à une étape du workflow `mot-du-mois
 | 3 | #323, le lien de création de la clé (platform.claude.com) | le 03/12 |
 | 4 | #324, S381 : le mot du mois dans l'application | une fois #320 acceptée par Cédric |
 | 5 | #325, la fédération d'identité | une fois la règle créée par Cédric (étiquette `question`) |
+| 6 | #327 (A2, grilles d'horaires des notes), #326 (A1, notes en anglais), #328 (B1, curation dans Actions) | dès la réponse de Cédric aux questions de `docs/ETUDE-IA.md` ; #329 (serveur) seulement s'il dit oui |
 
 Le 03/12, par cette demande, #321, #322 et #323 se traitent ensemble, en une seule story et une seule PR : ce sont trois petits trous du même sujet. C'est une exception à « un seul item par déclenchement ». Chacun garde son critère et son test vu rouge.
 
