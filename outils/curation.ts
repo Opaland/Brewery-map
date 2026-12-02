@@ -65,7 +65,7 @@ import { sansLesAppliquees, trierParRegle, type LotNomme } from '../src/core/reg
 import { execFileSync } from 'node:child_process'
 import { TSX_CLI } from './tsx'
 import { accordSchema, nomDAccord } from '../src/core/garde-donnees'
-import { fetchCompte } from './requetes'
+import { lirePage } from './lire-page'
 import { supprimerSync } from './supprimer'
 
 // `tsx` ne lit que le tsconfig.json de la racine, qui n'a pas d'options
@@ -131,8 +131,9 @@ async function controler(chemin: string | undefined) {
     const pages = new Map<string, string>()
     for (const url of p.sources) {
       try {
-        const r = await fetchCompte(url, { redirect: 'follow' })
-        pages.set(url, r.ok ? (await r.text()).replace(/<[^>]*>/g, ' ') : '')
+        // S386 : une vérification de l'âge reçoit « +18 » (décision de Cédric du 02/12).
+        const r = await lirePage(url, {})
+        pages.set(url, r.ok ? r.texte.replace(/<[^>]*>/g, ' ') : '')
         console.log(`${String(i + 1)}. ${p.n} — ${url} : ${String(r.status)}`)
         if (!r.ok) echecs++
       } catch (e) {
@@ -192,8 +193,8 @@ async function controler(chemin: string | undefined) {
     const lues = new Map<string, string>()
     for (const url of a.sources) {
       try {
-        const r = await fetchCompte(url, { redirect: 'follow', headers: { 'User-Agent': 'Mozilla/5.0 (MousseDePoche-curation)' } })
-        const page = r.ok ? await r.text() : ''
+        const r = await lirePage(url)
+        const page = r.texte
         lues.set(url, page)
         console.log(`${n} — ${url} : ${String(r.status)}`)
         if (!r.ok) echecs++
