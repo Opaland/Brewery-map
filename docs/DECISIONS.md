@@ -280,3 +280,12 @@ Mot pour mot : « met en place un backlog autonome complete tout les 2 jours (co
 | Un backlog autonome, comme Sentiers | Tâche planifiée « Backlog autonome (1 jour sur 2) », à 13 h 23 (heure de Paris), dans la même session que la routine du matin ; son déroulé et son état sont dans `docs/BACKLOG-AUTONOME.md` |
 | Un item à la fois | Un seul item strictement codable par déclenchement (ni décision de Cédric, ni séance humaine), story d'abord, revue adverse et persona, PR mergée verte, déploiement vérifié |
 | Rien à faire | Le dire en une phrase, sans committer ; pas d'audit ni de veille relancés de soi-même |
+
+## Réponse de Cédric du 02/12 : passer la vérification de l'âge
+
+Mot pour mot : « oui, apprends-lui à passer la vérification de l'âge ». La question venait du bilan de la routine du 02/12 : le site de la Brasserie du Léman montrait à `controler` une page « ES-TU MAJEUR•E ? » au lieu de ses horaires.
+
+| Ce qu'il décide | Ce qui en suit |
+|---|---|
+| `controler` répond « +18 » à une vérification de l'âge | S386 : quand une page est un formulaire de vérification de l'âge, `controler` le soumet comme le ferait une personne majeure (bouton « +18 »), garde le cookie rendu, puis relit la page. L'en-tête de navigateur ne change pas. |
+| Ce qui n'en suit pas | Rien d'autre ne se contourne : un 403, un 429, une connexion exigée, un captcha restent « à relancer » (règle « un site qui refuse la lecture n'est pas contourné ») |

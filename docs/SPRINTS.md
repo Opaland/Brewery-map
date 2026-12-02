@@ -3187,3 +3187,7 @@ Quota de recherches encore ouvert : quatre vagues de lecture (37 agents) sur les
 ## S385 — Le carnet en partie caché par la couche OSM le dit *(01/12, backlog autonome, reste de S357)*
 
 `docs/stories/S385.md`. Quatrième passage du backlog autonome. Avec « Seulement mon carnet » coché et la case OpenStreetMap décochée, le compte disait les fiches visibles et taisait les autres (Bernard, 27/10). Il dit maintenant « (de votre carnet, plus 1 cachée : cochez OpenStreetMap dans « Plus de filtres ») ». Le nombre est ce que la case, et elle seule, cache : c'est la différence des deux recherches (revue adverse). La phrase dit le geste (Bernard). Elle existe en anglais.
+
+## S386 — `controler` passe une vérification de l'âge *(02/12, décision de Cédric)*
+
+`docs/stories/S386.md`. Cédric l'a demandé le 02/12 (« oui, apprends-lui à passer la vérification de l'âge »). Quand une page est le formulaire « Age Gate » (WordPress), `controler` répond « +18 », garde le cookie rendu, puis relit la page (`outils/lire-page.ts`, `src/core/verification-age.ts`). Les deux lectures de `controler` passent par là. Un refus, à la page ou à la réponse, se rend tel quel. Une vérification qui reste après le cookie est dite « non lue » (revue adverse). Essai réel sur biere-leman.com. Quatre brasseries attendaient cette décision : le Léman, Respekt, La Goutte d'Or et Bellenaert.

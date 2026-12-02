@@ -124,7 +124,9 @@ pourquoi.
   `controler`, qui envoie `Mozilla/5.0 (MousseDePoche-curation)`, reçoit « ES-TU
   MAJEUR•E ? »). Parade : relire la page brute avec l'en-tête de `controler`
   (`curl -A "Mozilla/5.0 (MousseDePoche-curation)"`) avant d'écrire la lecture ;
-  ne pas changer l'en-tête pour passer : « à relancer ».
+  ne pas changer l'en-tête pour passer. Depuis S386 (décision de Cédric du
+  02/12), `controler` répond « +18 » au formulaire « Age Gate » : relancer ces
+  brasseries. Une autre forme de vérification reste « à relancer ».
 - **Une PR a deux runs** : attendre les deux lignes `porte` et les deux
   `visuel` avant de merger (§7bis). `navigateurs (firefox)` et
   `navigateurs (webkit)` sont informatifs et rouges partout (#250).
