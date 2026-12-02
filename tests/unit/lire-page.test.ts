@@ -46,4 +46,27 @@ describe('lirePageAvec (S386)', () => {
     expect(await lirePageAvec(f, 'https://brasserie.example/')).toEqual({ status: 403, ok: false, texte: '' })
     expect(appels).toHaveLength(1)
   })
+  it('un refus de la réponse « +18 » s’arrête là, sans relecture (revue adverse)', async () => {
+    const appels: Appel[] = []
+    const f = (url: string | URL, init?: RequestInit) => {
+      appels.push({ url: url.toString(), init })
+      return Promise.resolve(init?.method === 'POST' ? new Response('', { status: 429 }) : new Response(GATE, { status: 200 }))
+    }
+    expect(await lirePageAvec(f, 'https://brasserie.example/')).toEqual({ status: 429, ok: false, texte: '', raison: 'réponse à la vérification de l’âge refusée' })
+    expect(appels).toHaveLength(2)
+  })
+  it('une vérification toujours là après le cookie : non lue, et dit pourquoi (revue adverse)', async () => {
+    const f = (_url: string | URL, init?: RequestInit) =>
+      Promise.resolve(init?.method === 'POST' ? new Response('', { status: 302, headers: { 'set-cookie': 'age_gate=18' } }) : new Response(GATE, { status: 200 }))
+    expect(await lirePageAvec(f, 'https://brasserie.example/')).toEqual({ status: 200, ok: false, texte: '', raison: 'vérification de l’âge non passée' })
+  })
+  it('les sources d’une proposition se lisent sans en-tête (`{}`), comme avant S386', async () => {
+    const appels: Appel[] = []
+    const f = (url: string | URL, init?: RequestInit) => {
+      appels.push({ url: url.toString(), init })
+      return Promise.resolve(new Response(CONTENU, { status: 200 }))
+    }
+    await lirePageAvec(f, 'https://brasserie.example/', {})
+    expect(new Headers(appels[0]?.init?.headers).get('user-agent')).toBeNull()
+  })
 })

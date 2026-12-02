@@ -134,7 +134,7 @@ Demande de Cédric du 06/11 : chaque matin, la routine « Région du jour » (7 
 
 ## Restes de S365-S366 (27/10, issues #224 et #231)
 
-- `controler` ne sait pas lire un site derrière une page de vérification de l'âge (la Brasserie artisanale du Léman, biere-leman.com : la page renvoyée sans navigateur s'appelle « Vérification de l’âge »). Passer la page sans tricher sur l'âge demanderait un choix de Cédric ; en attendant, ces brasseries restent « à relancer ».
+- ~~`controler` ne sait pas lire un site derrière une page de vérification de l'âge~~ : fait en S386 (02/12, décision de Cédric) pour le formulaire « Age Gate ». Respekt, La Goutte d'Or, Bellenaert et le Léman se relisent à leur prochaine relance ; une autre forme de vérification se traitera quand une brasserie en aura besoin.
 - Encore « à relancer » : L'Artense (63, site en 520), BE HERE Factory (74, 503), Brasserie du Comtat (84, 503).
 
 ## Restes de S363 (27/10, issue #221)

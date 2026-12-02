@@ -8,6 +8,8 @@ export interface PageLue {
   status: number
   ok: boolean
   texte: string
+  /** Pourquoi une page servie n'a pas été lue (S386, revue adverse). */
+  raison?: string
 }
 
 type Lecteur = (url: string | URL, init?: RequestInit) => Promise<Response>
@@ -34,9 +36,15 @@ export async function lirePageAvec(
     headers: { ...entetes, 'Content-Type': 'application/x-www-form-urlencoded' },
     body: reponse.toString(),
   })
+  // Un refus de la réponse (403, 429…) ne se contourne pas non plus (revue adverse S386).
+  if (envoi.status >= 400) return { status: envoi.status, ok: false, texte: '', raison: 'réponse à la vérification de l’âge refusée' }
   const cookie = cookiesRendus(envoi.headers.getSetCookie())
   const relue = await lire(url, { redirect: 'follow', headers: cookie === '' ? entetes : { ...entetes, Cookie: cookie } })
-  return relue.ok ? { status: relue.status, ok: true, texte: await relue.text() } : { status: relue.status, ok: false, texte: '' }
+  if (!relue.ok) return { status: relue.status, ok: false, texte: '' }
+  const relu = await relue.text()
+  // Toujours la vérification : une porte fermée, pas une page qui a changé (revue adverse S386).
+  if (reponseVerificationAge(relu) !== null) return { status: relue.status, ok: false, texte: '', raison: 'vérification de l’âge non passée' }
+  return { status: relue.status, ok: true, texte: relu }
 }
 
 /**

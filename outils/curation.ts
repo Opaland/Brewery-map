@@ -134,7 +134,7 @@ async function controler(chemin: string | undefined) {
         // S386 : une vérification de l'âge reçoit « +18 » (décision de Cédric du 02/12).
         const r = await lirePage(url, {})
         pages.set(url, r.ok ? r.texte.replace(/<[^>]*>/g, ' ') : '')
-        console.log(`${String(i + 1)}. ${p.n} — ${url} : ${String(r.status)}`)
+        console.log(`${String(i + 1)}. ${p.n} — ${url} : ${String(r.status)}${r.raison === undefined ? '' : ` (${r.raison})`}`)
         if (!r.ok) echecs++
       } catch (e) {
         console.log(`${String(i + 1)}. ${p.n} — ${url} : injoignable (${String(e)})`)
@@ -196,7 +196,7 @@ async function controler(chemin: string | undefined) {
         const r = await lirePage(url)
         const page = r.texte
         lues.set(url, page)
-        console.log(`${n} — ${url} : ${String(r.status)}`)
+        console.log(`${n} — ${url} : ${String(r.status)}${r.raison === undefined ? '' : ` (${r.raison})`}`)
         if (!r.ok) echecs++
         else {
           if (url === a.fiche.src) {
