@@ -302,3 +302,15 @@ Mot pour mot : « Maintenant qu'on a une clé entropique, est-ce que tu peux bie
 
 Suite le même jour, mot pour mot : « Ma question était beaucoup plus large que ça. […] est-ce qu'il y a des endroits dans l'application, d'un point de vue utilisateur final, est-ce qu'il peut faire des appels à Claude […] Regarde sur le web aussi […] Les trous que l'on peut compléter et là où ça de la valeur ». Réponse : `docs/ETUDE-IA.md`, avec quatre questions à Cédric (#326 à #329).
 
+
+## Demande de Cédric du 02/12 : la refonte graphique et l'audit UX
+
+Mot pour mot : « il faudra également que tu mettes en place une refonte complète et graphique de l'application. L'objectif étant aujourd'hui que tu fasses passer un lead designer et également un UX entier sur l'application, que tu regardes également le design système utilisé, l'accessibilité des choses, la faisabilité, est-ce qu'aujourd'hui les informations se situent au bon endroit, les pages help au bon endroit, est-ce qu'aujourd'hui le workflow de travail il est facile à faire, et en fonction de ton audit tu crées les différents issues pour la routine. »
+
+| Ce qui est demandé | Ce qui est fait |
+|---|---|
+| Un lead designer et un UX sur l'application | Deux relectures de l'application réelle, le 02/12 : `docs/AUDIT-DESIGN-UX-2026-12-02.md`, captures dans `docs/captures/audit-2026-12/` |
+| Les issues pour la routine | #333 à #348, étiquette `refonte` : sept défauts réparables (R1 à R7), neuf chantiers de refonte (D1 à D9) |
+| Les développer dans la routine | `docs/BACKLOG-AUTONOME.md`, « Refonte du 02/12 », après #322 |
+
+Ce qui reste à lui : le choix du logo (#340), sur les pistes montrées dans la PR.
