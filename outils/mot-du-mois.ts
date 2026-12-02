@@ -9,10 +9,10 @@
  * part chez Anthropic : les faits agrégés du mois et des noms de brasseries
  * publics ; aucune position, aucune donnée de personne.
  */
-import Anthropic from '@anthropic-ai/sdk'
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { ecarts, faitsDuMois, motDuMoisSchema, sansEcart, type FicheDuMois, type MotDuMois } from '../src/core/mot-du-mois'
 import { NOUVEAUTES } from '../src/core/nouveautes'
+import { cleDisponible, clientClaude, messageSansCle } from './claude'
 import { rediger } from './mot-du-mois-redaction'
 
 const args = process.argv.slice(2)
@@ -55,11 +55,8 @@ if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(mois)) {
   process.exit(1)
 }
 
-if (!process.env.ANTHROPIC_API_KEY) {
-  console.log(
-    'Pas de clé ANTHROPIC_API_KEY : rien n’est rédigé. Pour l’ajouter : créer la clé sur console.anthropic.com ' +
-      '(avec un plafond de dépense), puis GitHub → Settings → Secrets and variables → Actions → New repository secret.',
-  )
+if (!cleDisponible()) {
+  console.log(messageSansCle())
   process.exit(0)
 }
 
@@ -70,8 +67,8 @@ if (faits.nouveautes.length === 0 && faits.fichesDuMoisEnTout === 0) {
   process.exit(0)
 }
 
-const client = new Anthropic()
-const resultat = await rediger((p) => client.beta.messages.create(p), faits, fiches)
+// Le seul point d'appel, plafonné (S387, AGENTS.md §13).
+const resultat = await rediger(clientClaude(), faits, fiches)
 
 if (resultat.statut === 'refus') {
   console.log(`Le modèle a décliné (catégorie : ${resultat.raison}) : rien n’est écrit.`)

@@ -33,7 +33,37 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # S387 (AGENTS.md §13), demande de Cédric du 02/12 : protections de budget
+  # en plus du plafond réglé dans la console Anthropic. Seul le propriétaire
+  # du dépôt lance un appel ; au plus LANCEMENTS_PAR_MOIS lancements par mois,
+  # échecs compris (des lancements à la suite sont bloqués) ; chacun plafonné
+  # à 1 $ par outils/claude.ts. Au pire : 4 × 1 $ par mois.
+  garde:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: read
+    steps:
+      - name: Seul le propriétaire du dépôt lance un appel à Claude
+        if: github.actor != github.repository_owner
+        run: |
+          echo "Refusé : ${GITHUB_ACTOR} n'est pas le propriétaire du dépôt (AGENTS.md §13)." >&2
+          exit 1
+      - name: Au plus 4 lancements par mois
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LANCEMENTS_PAR_MOIS: 4
+        run: |
+          DEBUT="$(date -u +%Y-%m-01)"
+          N="$(gh api -X GET "repos/${GITHUB_REPOSITORY}/actions/workflows/mot-du-mois.yml/runs" -f created=">=${DEBUT}" -f per_page=1 --jq '.total_count')"
+          echo "Lancements ce mois-ci, celui-ci compris : ${N} (plafond : ${LANCEMENTS_PAR_MOIS})."
+          if [ "${N}" -gt "${LANCEMENTS_PAR_MOIS}" ]; then
+            echo "Refusé : plus de ${LANCEMENTS_PAR_MOIS} lancements ce mois-ci (AGENTS.md §13)." >&2
+            exit 1
+          fi
+
   rediger:
+    needs: garde
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
