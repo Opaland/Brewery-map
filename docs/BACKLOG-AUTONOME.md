@@ -83,14 +83,14 @@ Audit du 02/12 : la clé n'est passée qu'à une étape du workflow `mot-du-mois
 
 | Ordre | Issue | Quand |
 |---|---|---|
-| 1 | #321, la garde « la clé n'entre jamais dans la page » | le 03/12, avant tout autre item |
+| 1 | #321, la garde « la clé n'entre jamais dans la page » | fait le 02/12 par S387 (#331) |
 | 2 | #322, la PR que GitHub refuse d'ouvrir, et le job qui le dit | le 03/12 |
-| 3 | #323, le lien de création de la clé (platform.claude.com) | le 03/12 |
+| 3 | #323, le lien de création de la clé (platform.claude.com) | fait le 02/12 par S387 (#331) |
 | 4 | #324, S381 : le mot du mois dans l'application | une fois #320 acceptée par Cédric |
 | 5 | #325, la fédération d'identité | une fois la règle créée par Cédric (étiquette `question`) |
 | 6 | #327 (A2, grilles d'horaires des notes), #326 (A1, notes en anglais), #328 (B1, curation dans Actions) | dès la réponse de Cédric aux questions de `docs/ETUDE-IA.md` ; #329 (serveur) seulement s'il dit oui |
 
-Le 03/12, par cette demande, #321, #322 et #323 se traitent ensemble, en une seule story et une seule PR : ce sont trois petits trous du même sujet. C'est une exception à « un seul item par déclenchement ». Chacun garde son critère et son test vu rouge.
+Le 03/12, il reste #322 (le 02/12, S387 a fait #321 et #323). Par cette demande, #322 se traite avant tout autre item, en une seule story et une seule PR : ce sont trois petits trous du même sujet. C'est une exception à « un seul item par déclenchement ». Chacun garde son critère et son test vu rouge.
 
  (à revérifier à chaque déclenchement)
 

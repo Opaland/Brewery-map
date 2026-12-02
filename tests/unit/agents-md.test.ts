@@ -10,7 +10,7 @@ import { describe, expect, it } from 'vitest'
 const AGENTS = readFileSync('AGENTS.md', 'utf8')
 const CLAUDE = readFileSync('CLAUDE.md', 'utf8')
 
-const SECTIONS = ['0', '1', '1bis', '2', '3', '4', '4bis', '4ter', '5', '6', '6bis', '6ter', '6quater', '6quinquies', '6sexies', '7', '7bis', '8', '9', '10', '10bis', '11', '12']
+const SECTIONS = ['0', '1', '1bis', '2', '3', '4', '4bis', '4ter', '5', '6', '6bis', '6ter', '6quater', '6quinquies', '6sexies', '7', '7bis', '8', '9', '10', '10bis', '11', '12', '13']
 const titre = (id: string) => new RegExp(`^## ${id}\\. `, 'm')
 
 describe('AGENTS.md, source unique des règles', () => {

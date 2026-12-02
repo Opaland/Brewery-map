@@ -9,40 +9,25 @@
  * part chez Anthropic : les faits agrégés du mois et des noms de brasseries
  * publics ; aucune position, aucune donnée de personne.
  */
-import Anthropic from '@anthropic-ai/sdk'
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
-import { ecarts, faitsDuMois, motDuMoisSchema, sansEcart, type FicheDuMois, type MotDuMois } from '../src/core/mot-du-mois'
+import { faitsDuMois, motDuMoisSchema, type FicheDuMois, type MotDuMois } from '../src/core/mot-du-mois'
 import { NOUVEAUTES } from '../src/core/nouveautes'
+import { cleDisponible, clientClaude, messageSansCle } from './claude'
 import { rediger } from './mot-du-mois-redaction'
+import { validerMotDuMois } from './validateurs-ia'
 
 const args = process.argv.slice(2)
 
 if (args[0] === '--valider') {
+  // Le validateur partagé (S387, outils/validateurs-ia.ts) : même liste que la porte.
   const chemin = args[1]
   if (!chemin || !/^curation\/ia\/mot-du-mois-\d{4}-\d{2}\.json$/.test(chemin)) {
     console.error('Chemin refusé : seul curation/ia/mot-du-mois-AAAA-MM.json est accepté.')
     process.exit(1)
   }
-  const r = motDuMoisSchema.safeParse(JSON.parse(readFileSync(chemin, 'utf8')))
-  if (!r.success) {
-    console.error(`Fichier invalide : ${r.error.message}`)
-    process.exit(1)
-  }
-  if (!chemin.endsWith(`mot-du-mois-${r.data.mois}.json`)) {
-    console.error('Le mois du fichier ne correspond pas à son nom.')
-    process.exit(1)
-  }
-  // Le job qui valide n'a ni clé ni modèle : il recalcule les faits depuis le
-  // dépôt et revérifie le texte, au lieu de croire le champ `verifie`.
-  const fichesDuDepot = JSON.parse(readFileSync('data/breweries.json', 'utf8')) as FicheDuMois[]
-  const faitsDuDepot = faitsDuMois(fichesDuDepot, NOUVEAUTES, r.data.mois)
-  if (JSON.stringify(faitsDuDepot) !== JSON.stringify(r.data.faits)) {
-    console.error('Les faits du fichier ne sont pas ceux que le dépôt donne pour ce mois.')
-    process.exit(1)
-  }
-  const e = ecarts(r.data.texte, faitsDuDepot, fichesDuDepot)
-  if (sansEcart(e) !== r.data.verifie) {
-    console.error('Le champ verifie ne dit pas ce que la vérification du texte trouve.')
+  const erreurs = validerMotDuMois(chemin)
+  if (erreurs.length > 0) {
+    console.error(`Fichier invalide : ${erreurs.join(' ; ')}`)
     process.exit(1)
   }
   console.log(`Fichier valide : ${chemin}`)
@@ -55,11 +40,8 @@ if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(mois)) {
   process.exit(1)
 }
 
-if (!process.env.ANTHROPIC_API_KEY) {
-  console.log(
-    'Pas de clé ANTHROPIC_API_KEY : rien n’est rédigé. Pour l’ajouter : créer la clé sur console.anthropic.com ' +
-      '(avec un plafond de dépense), puis GitHub → Settings → Secrets and variables → Actions → New repository secret.',
-  )
+if (!cleDisponible()) {
+  console.log(messageSansCle())
   process.exit(0)
 }
 
@@ -70,8 +52,8 @@ if (faits.nouveautes.length === 0 && faits.fichesDuMoisEnTout === 0) {
   process.exit(0)
 }
 
-const client = new Anthropic()
-const resultat = await rediger((p) => client.beta.messages.create(p), faits, fiches)
+// Le seul point d'appel, plafonné (S387, AGENTS.md §13).
+const resultat = await rediger(clientClaude(), faits, fiches)
 
 if (resultat.statut === 'refus') {
   console.log(`Le modèle a décliné (catégorie : ${resultat.raison}) : rien n’est écrit.`)

@@ -25,8 +25,8 @@ Dépôt lu : `Opaland/Netatmo` (commit `86f4723`, 10/11), en entier, en lecture 
 
 | Quoi | Où | Pour quelles idées | Obligatoire ? |
 |---|---|---|---|
-| `ANTHROPIC_API_KEY` | créer la clé sur console.anthropic.com, puis GitHub → Settings → Secrets and variables → Actions → New repository secret | 3 (veille par Claude en CI), 4 (texte du mois) | **non** : sans elle, ces deux workflows s'arrêtent avec un message clair, le reste marche |
-| Plafond de dépense | console.anthropic.com → Limits | 3, 4 | conseillé si la clé est créée |
+| `ANTHROPIC_API_KEY` | créer la clé sur https://platform.claude.com/settings/keys, puis GitHub → Settings → Secrets and variables → Actions → New repository secret | 3 (veille par Claude en CI), 4 (texte du mois) | **non** : sans elle, ces deux workflows s'arrêtent avec un message clair, le reste marche |
+| Plafond de dépense | la console Anthropic (platform.claude.com) → Limits | 3, 4 | conseillé si la clé est créée |
 | Rien d'autre | — | toutes les autres idées n'utilisent que `GITHUB_TOKEN`, fourni par GitHub | — |
 
 Pourquoi pas de clé dans le site lui-même : la page est statique (GitHub Pages) ; une clé dans
