@@ -92,6 +92,33 @@ Audit du 02/12 : la clé n'est passée qu'à une étape du workflow `mot-du-mois
 
 Le 03/12, il reste #322 (le 02/12, S387 a fait #321 et #323). Par cette demande, #322 se traite avant tout autre item, en une seule story et une seule PR : ce sont trois petits trous du même sujet. C'est une exception à « un seul item par déclenchement ». Chacun garde son critère et son test vu rouge.
 
+## Refonte du 02/12 : audit design et UX
+
+Demande de Cédric du 02/12 : « une refonte complète et graphique de l'application […] et en fonction de ton audit tu crées les différents issues pour la routine ». Audit : `docs/AUDIT-DESIGN-UX-2026-12-02.md`. Étiquette `refonte`.
+
+Ordre : après #322, un item par déclenchement. D'abord les défauts réparables sans décision (R), puis la refonte (D), dans l'ordre où chacune s'appuie sur la précédente. Chaque PR de refonte montre ses captures avant et après. Le budget du premier écran (S294) tient à chaque étape.
+
+| Ordre | Issue | Sujet |
+|---|---|---|
+| 1 | #336 (R4) | le signalement dit la confiance en phrases |
+| 2 | #334 (R2) | le nom exact de la commune d'abord |
+| 3 | #338 (R6) | lien d'évitement vers la liste |
+| 4 | #333 (R1) | contrôles natifs à la palette, cibles de 24 px |
+| 5 | #335 (R3) | filtres actifs nommés, « Tout afficher » |
+| 6 | #337 (R5) | état vide sans liste de codes |
+| 7 | #339 (R7) | jetons en une couche, DESIGN.md exact (socle de la refonte) |
+| 8 | #340 (D1) | logo : pistes montrées, **choix de Cédric** avant le merge |
+| 9 | #348 (D9) | icônes SVG |
+| 10 | #343 (D4) | fiche qui commence par les actions |
+| 11 | #344 (D5) | un seul champ « Où ? Quoi ? » (rejoint #294) |
+| 12 | #347 (D8) | catégories lisibles |
+| 13 | #341 (D2) | une brasserie dès le premier écran |
+| 14 | #342 (D3) | barre du bas et écran du carnet |
+| 15 | #345 (D6) | aide en un seul endroit |
+| 16 | #346 (D7) | ordinateur en trois zones |
+
+Au rythme d'un item tous les deux jours, il faut environ un mois. Les plus gros (D3, D5, D6) peuvent demander deux déclenchements : la story le dit, et le premier livre une partie utile seule.
+
  (à revérifier à chaque déclenchement)
 
 | Issue | Ce qui bloque |
