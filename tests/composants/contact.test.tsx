@@ -34,4 +34,30 @@ describe('Contact', () => {
     expect(screen.queryByText(/numéro cité par la source/)).toBeNull()
     expect(screen.getAllByRole('link')).toHaveLength(1)
   })
+
+  describe('horsActions (S399) : le téléphone et le site sont dans la rangée de tête', () => {
+    const avec = (contact: object, note = '') =>
+      ({ ...base, note, contact: { source: 'https://exemple.fr/', verifieLe: '2026-10-21', ...contact } }) as unknown as Brasserie
+
+    it('téléphone et site seuls : la partie se tait', () => {
+      const { container } = render(<Contact brasserie={avec({ tel: '04 72 00 00 00', site: 'https://exemple.fr/' })} horsActions />)
+      expect(container.innerHTML).toBe('')
+    })
+
+    it('Untappd seul reste, sans le site', () => {
+      render(<Contact brasserie={avec({ site: 'https://exemple.fr/', untappd: 'https://untappd.com/b/x/1' })} horsActions />)
+      expect(screen.getAllByRole('link')).toHaveLength(1)
+      expect(screen.getByRole('link').getAttribute('href')).toBe('https://untappd.com/b/x/1')
+    })
+
+    it('un numéro cité sans téléphone vérifié reste', () => {
+      render(<Contact brasserie={avec({ site: 'https://exemple.fr/' }, 'Contact : 04 72 00 00 00.')} horsActions />)
+      expect(screen.getByRole('link', { name: /numéro cité par la source/ }).getAttribute('href')).toBe('tel:+33472000000')
+    })
+
+    it('sans horsActions (aperçu des lots), tout est dit', () => {
+      render(<Contact brasserie={avec({ tel: '04 72 00 00 00', site: 'https://exemple.fr/' })} />)
+      expect(screen.getAllByRole('link')).toHaveLength(2)
+    })
+  })
 })

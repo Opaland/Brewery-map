@@ -2,7 +2,7 @@ import { type Page } from '@playwright/test'
 import { expect, test } from './position'
 import { readFileSync } from 'node:fs'
 import type { Brasserie } from '../../src/core/schema'
-import { sansTuiles, versLaCarte } from './reseau'
+import { ouvrirRepliFinal, sansTuiles, versLaCarte } from './reseau'
 
 const DONNEES = JSON.parse(readFileSync('data/breweries.json', 'utf8')) as Brasserie[]
 
@@ -38,6 +38,8 @@ test.describe('la fiche détaillée (Cédric)', () => {
     await ligne(page, /La Bière des Loups/).click()
     const fiche = page.getByTestId('fiche')
     await expect(fiche).toBeVisible()
+    // La provenance est dans le repli final (S399).
+    await ouvrirRepliFinal(page)
 
     const lien = fiche.getByTestId('fiche-source').getByRole('link')
     // Suivi de « (nouvel onglet) », dit au seul lecteur d'écran (S295).
@@ -145,6 +147,7 @@ test.describe('la fiche détaillée (Cédric)', () => {
     await ligne(page, /Bulles d'Orge/).click()
     const fiche = page.getByTestId('fiche')
     // Et dit à la brasserie quoi envoyer (S295).
+    await ouvrirRepliFinal(page)
     await expect(fiche.getByTestId('fiche-source')).toHaveText(
       'Source : aucune pour l’instant. Si c’est votre brasserie, envoyez le lien de votre site par « Signaler une erreur », plus bas.',
     )

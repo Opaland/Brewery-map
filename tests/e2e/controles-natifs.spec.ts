@@ -1,6 +1,6 @@
 import { type Page } from '@playwright/test'
 import { expect, test } from './position'
-import { sansTuiles, versLaCarte } from './reseau'
+import { ouvrirRepliFinal, sansTuiles, versLaCarte } from './reseau'
 
 /**
  * S392 (#333, audit design et UX du 02/12, constats 14 et 18) : les
@@ -20,6 +20,7 @@ async function ouvrirFiche(page: Page, recherche: string, nom: RegExp) {
 
 test('S392 (CA1) : le lien de source de la provenance mesure au moins 24 px de haut, au fil de la phrase', async ({ page }) => {
   await ouvrirFiche(page, 'gredam', /GreDam/)
+  await ouvrirRepliFinal(page)
   const lien = page.getByTestId('fiche-source').getByRole('link').first()
   await expect(lien).toBeAttached()
   await expect.poll(() => lien.evaluate((e) => e.getBoundingClientRect().height)).toBeGreaterThanOrEqual(24)

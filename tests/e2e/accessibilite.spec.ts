@@ -2,7 +2,7 @@ import AxeBuilder from '@axe-core/playwright'
 import { type Page } from '@playwright/test'
 import { expect, test } from './position'
 import { CATEGORIES } from '../../src/core/categories'
-import { sansTuiles, versLaCarte } from './reseau'
+import { ouvrirRepliFinal, sansTuiles, versLaCarte } from './reseau'
 
 /**
  * Accessibilité (S18, persona Inès) : ce qui se mesure se mesure
@@ -243,32 +243,33 @@ test('Inès : chercher, ouvrir la fiche et la parcourir au clavier seul', async 
   await expect(bouton).toHaveAttribute('aria-expanded', 'true')
   await expect(page.getByTestId('fiche')).toBeVisible()
 
-  // La fiche suit la ligne dans l'ordre du clavier (S295) : d'abord
-  // joindre la brasserie, puis les horaires, « Y aller », les bières, la
-  // source, ce qui est pour soi (favori, visite, partage, note), puis
-  // « Signaler ».
+  // La fiche suit la ligne dans l'ordre du clavier (S295). D'abord ses
+  // actions (S399 : Y aller, Appeler, Site, favori, visite, partage), puis
+  // les horaires, « Y aller », la note pour soi, et le repli final, qui
+  // s'ouvre au clavier et mène à « Signaler ».
   await page.keyboard.press('Tab')
   await expect.poll(() => page.evaluate(() => document.activeElement?.closest('[data-testid="fiche"]') !== null)).toBe(true)
   const vus: string[] = []
-  const signaler = page.getByRole('link', { name: /^Signaler une erreur sur cette fiche/ })
-  for (let i = 0; i < 30 && !(await signaler.evaluate((e) => e === document.activeElement)); i++) {
+  const resume = page.getByTestId('fiche-repli-final').locator('summary')
+  for (let i = 0; i < 30 && !(await resume.evaluate((e) => e === document.activeElement)); i++) {
     vus.push(await page.evaluate(() => document.activeElement?.getAttribute('data-testid') ?? ''))
     await page.keyboard.press('Tab')
   }
-  await expect(signaler).toBeFocused()
-  // Le favori est en chemin, après ce qui sert à y aller.
-  expect(vus).toContain('bouton-favori')
+  await expect(resume).toBeFocused()
+  // « Y aller » d'abord, puis le favori, avant la note pour soi.
   expect(vus.indexOf('bouton-favori')).toBeGreaterThan(0)
-  // La fiche a ses titres : un lecteur d'écran saute de l'une à l'autre
-  // (S295). Une partie sans contenu n'a pas de titre (S308) : Caribrew n'a
-  // pas encore de bière, « Ses bières » n'y est pas.
-  await expect(page.getByTestId('fiche').getByRole('heading', { level: 4 })).toHaveText([
-    'Joindre la brasserie',
-    'Horaires',
-    'Y aller',
-    'D’où vient cette fiche',
-    'Pour moi',
-  ])
+  expect(vus.indexOf('bouton-favori')).toBeLessThan(vus.indexOf('ma-note'))
+  await page.keyboard.press('Enter')
+  await expect(page.getByTestId('fiche-repli-final')).toHaveAttribute('open')
+  const signaler = page.getByRole('link', { name: /^Signaler une erreur sur cette fiche/ })
+  for (let i = 0; i < 6 && !(await signaler.evaluate((e) => e === document.activeElement)); i++) {
+    await page.keyboard.press('Tab')
+  }
+  await expect(signaler).toBeFocused()
+  // Depuis S399, le téléphone est dans les actions de tête : « Joindre la
+  // brasserie » se tait quand il n'a rien d'autre à dire, et la provenance
+  // est dans le repli final, dont le résumé se lit en fin de fiche.
+  await expect(page.getByTestId('fiche').getByRole('heading', { level: 4 })).toHaveText(['Horaires', 'Y aller', 'Pour moi'])
   await expect(page.getByRole('region', { name: 'Fiche de Caribrew' })).toHaveCount(1)
 
   // Échap n'est pas promis : la ligne se referme comme elle s'est ouverte.
@@ -292,6 +293,7 @@ test('Inès : depuis la fiche, « Appeler » se joint au clavier et dit le numé
   }
   await expect(appeler).toBeFocused()
   // Les liens qui quittent le site le disent à qui écoute (S295).
+  await ouvrirRepliFinal(page)
   await expect(page.getByTestId('fiche').getByRole('link', { name: /Signaler une erreur sur cette fiche \(nouvel onglet\)/ })).toHaveCount(1)
   await expect(page.getByTestId('bouton-partager')).toHaveAccessibleName('Partager GreDam')
 })

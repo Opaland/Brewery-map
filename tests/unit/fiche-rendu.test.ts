@@ -59,9 +59,9 @@ const rendu = (b: Brasserie) =>
  * inchangé) : sans ce qui n'est que pour le lecteur d'écran, ni le contenu
  * d'un repli fermé (§1bis : ce qui est peint, pas le `textContent`).
  */
-function texteVu(html: string): string {
-  return html
-    .split('<h4 class="fiche-titre">Pour moi</h4>')[0]
+function texteVu(html: string, { toute = false } = {}): string {
+  return (toute ? html.replace(/<summary[^>]*>[\s\S]*?<\/summary>/g, '').replace(/<\/?details[^>]*>/g, '') : html)
+    .split(toute ? /$^/ : '<h4 class="fiche-titre">Pour moi</h4>')[0]
     .replace(/<span class="lecteur-seul">[^<]*<\/span>/g, ' ')
     .replace(/<h3 class="lecteur-seul"[^>]*>[^<]*<\/h3>/g, ' ')
     .replace(/(<summary[^>]*>[\s\S]*?<\/summary>)[\s\S]*?<\/details>/g, '$1')
@@ -91,8 +91,13 @@ describe('la fiche (S308)', () => {
     expect(html).not.toContain('data-testid="fiche-horaires"')
     expect(html).not.toContain('data-testid="fiche-bieres"')
     const plein = rendu(complete)
-    expect(plein).toContain('data-testid="fiche-contact"')
-    expect(plein).toContain('Appeler le 04 00 00 00 00')
+    // Le téléphone vérifié est dans la rangée d'actions (S399) ; « Joindre »
+    // n'a alors rien d'autre à dire, et se tait.
+    expect(plein).toMatch(/data-testid="fiche-actions"[\s\S]*Appeler le 04 00 00 00 00/)
+    expect(plein).not.toContain('data-testid="fiche-contact"')
+    expect(rendu({ ...complete, contact: { ...complete.contact, untappd: 'https://untappd.com/b/x/1' } } as Brasserie)).toContain(
+      'data-testid="fiche-contact"',
+    )
     expect(plein).toContain('data-testid="fiche-horaires"')
     expect(plein).toContain('data-testid="fiche-bieres"')
     expect(plein).not.toContain('data-testid="fiche-manque"')
@@ -129,8 +134,9 @@ describe('la fiche (S308)', () => {
     expect(texteVu(provenance)).toMatch(
       /^Lu sur exemple\.test : la fiche le 17 octobre 2026, les coordonnées le 16 octobre 2026, les horaires le 18 octobre 2026\./,
     )
-    expect(texteVu(html).split('exemple.test').length - 1).toBe(1)
-    expect(texteVu(html)).not.toMatch(/Lus? le /)
+    // Toute la fiche, repli final compris (S399 : la provenance y est).
+    expect(texteVu(html, { toute: true }).split('exemple.test').length - 1).toBe(1)
+    expect(texteVu(html, { toute: true }).replace(texteVu(provenance), '')).not.toMatch(/Lus? le /)
   })
 
   it('CA4 : la provenance tient en un paragraphe ; la confiance est une phrase, sans volet (S320)', () => {

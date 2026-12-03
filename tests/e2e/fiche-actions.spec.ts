@@ -1,0 +1,122 @@
+import { type Locator, type Page } from '@playwright/test'
+import { expect, test } from './position'
+import { sansTuiles } from './reseau'
+
+/**
+ * S399 (#343, D4) : la fiche commence par ses actions. Sur le trottoir, Hugo
+ * trouve « Y aller », « Appeler » et le reste sans faire défiler.
+ */
+const NOM = 'Brasserie Georges' // un téléphone vérifié et un site (data/breweries.json)
+
+async function ouvrir(page: Page, recherche: string, nom: string) {
+  await sansTuiles(page)
+  await page.goto('/')
+  await page.getByTestId('recherche').fill(recherche)
+  await page.locator(`button.ligne[data-nom="${nom}"]`).click()
+  await expect(page.getByTestId('fiche')).toBeVisible()
+}
+
+/** Pour chaque élément : son centre est-il dans l'écran, et peint par lui ? */
+const peints = (l: Locator) =>
+  l.evaluateAll((els) =>
+    els.map((e) => {
+      const r = e.getBoundingClientRect()
+      const x = r.left + r.width / 2
+      const y = r.top + r.height / 2
+      if (y <= 0 || y >= window.innerHeight || x <= 0 || x >= window.innerWidth) return false
+      const p = document.elementFromPoint(x, y)
+      return p !== null && e.contains(p)
+    }),
+  )
+
+test.describe('à 390 × 844', () => {
+  test.use({ viewport: { width: 390, height: 844 } })
+
+  test('S399 : six actions en tête de fiche, dans l’ordre, peintes dans le premier écran', async ({ page }) => {
+    await ouvrir(page, 'georges', NOM)
+    const rangee = page.getByTestId('fiche-actions')
+    await expect(rangee).toHaveAttribute('role', 'group')
+    await expect(rangee).toHaveAccessibleName(`Actions pour ${NOM}`)
+    const actions = rangee.locator(':scope > a, :scope > button')
+    await expect(actions).toHaveText([
+      /^Y aller/,
+      /^Appeler le /,
+      /^Site/,
+      /^Ajouter à mes favoris/,
+      /^J’y suis allé·e/,
+      /^Partager/,
+    ])
+    // La rangée vient avant tout le reste de la fiche.
+    expect(await page.getByTestId('fiche').evaluate((f) => f.querySelector('[data-testid="fiche-actions"]') === f.querySelector(':scope > :not(h3)'))).toBe(true)
+    await expect.poll(() => peints(actions)).toEqual([true, true, true, true, true, true])
+    // Et l'état du moment reste dans ce premier écran, sous les actions (revue Hugo S399).
+    await expect.poll(() => peints(page.getByTestId('en-bref-maintenant'))).toEqual([true])
+  })
+
+  test('S399 : la catégorie n’est dite qu’une fois dans le premier écran de la fiche', async ({ page }) => {
+    await ouvrir(page, 'georges', NOM)
+    await expect(page.getByTestId('fiche-en-bref').getByTestId('en-bref-categorie')).toHaveCount(0)
+    const ouverte = page.locator('li.ouverte')
+    await expect(ouverte.getByText('Acheter et consommer sur place', { exact: false })).toHaveCount(1)
+  })
+})
+
+test('S399 : « Y aller » mène à la partie Y aller, qui garde le choix de l’application', async ({ page }) => {
+  await ouvrir(page, 'georges', NOM)
+  const avant = await page.getByTestId('fiche-y-aller').locator('a').evaluateAll((as) => as.map((a) => a.getAttribute('href')))
+  await page.getByTestId('fiche-actions').getByRole('link', { name: /^Y aller/ }).click()
+  await expect(page.getByTestId('fiche-y-aller-titre')).toBeFocused()
+  // Focalisé, et peint dans l'écran (§1bis, revue adverse S399).
+  await expect.poll(() => peints(page.getByTestId('fiche-y-aller-titre'))).toEqual([true])
+  await expect(page.getByTestId('y-aller-confidentialite')).toBeVisible()
+  const apres = await page.getByTestId('fiche-y-aller').locator('a').evaluateAll((as) => as.map((a) => a.getAttribute('href')))
+  expect(apres).toEqual(avant)
+  expect(apres.length).toBeGreaterThan(1)
+})
+
+test('S399 : rien en double, et la provenance dans un repli final', async ({ page }) => {
+  await ouvrir(page, 'georges', NOM)
+  const fiche = page.getByTestId('fiche')
+  await expect(fiche.getByTestId('bouton-favori')).toHaveCount(1)
+  await expect(fiche.getByTestId('bouton-visite')).toHaveCount(1)
+  await expect(fiche.getByTestId('bouton-partager')).toHaveCount(1)
+  await expect(fiche.locator('a[href^="tel:"]')).toHaveCount(1)
+  await expect(fiche.getByRole('link', { name: /^Site de la brasserie/ })).toHaveCount(1)
+  const repli = page.getByTestId('fiche-repli-final')
+  await expect(repli.locator('summary')).toHaveText('D’où vient cette fiche, la signaler, l’imprimer')
+  await expect(repli).not.toHaveAttribute('open')
+  // La confiance reste à la vue, hors du repli fermé (revue adverse S399).
+  // Amenée dans l'écran d'abord : sa hauteur dépend de l'heure (« Maintenant »,
+  // horaires du jour), le premier écran n'est pas ce qu'on prouve ici.
+  const confiance = fiche.getByTestId('fiche-confiance')
+  await confiance.evaluate((e) => {
+    e.scrollIntoView({ block: 'center' })
+  })
+  await expect.poll(() => peints(confiance)).toEqual([true])
+  await expect(repli.getByTestId('fiche-confiance')).toHaveCount(0)
+  for (const id of ['fiche-provenance', 'fiche-signaler', 'imprimer-affichette']) {
+    await expect(repli.getByTestId(id)).toHaveCount(1)
+  }
+})
+
+test('S399 : sans téléphone ni site, ni « Appeler » ni « Site »', async ({ page }) => {
+  await ouvrir(page, 'oullins', "Bulles d'Orge")
+  const actions = page.getByTestId('fiche-actions').locator(':scope > a, :scope > button')
+  await expect(actions).toHaveText([/^Y aller/, /^Ajouter à mes favoris/, /^J’y suis allé·e/, /^Partager/])
+})
+
+test.describe('en anglais', () => {
+  test.use({ locale: 'en-US' })
+  test('S399 : the same actions', async ({ page }) => {
+    await ouvrir(page, 'georges', NOM)
+    await expect(page.getByTestId('fiche-actions')).toHaveAccessibleName(`Actions for ${NOM}`)
+    await expect(page.getByTestId('fiche-actions').locator(':scope > a, :scope > button')).toHaveText([
+      /^Get there/,
+      /^Call /,
+      /^Website/,
+      /^Add to my favourites/,
+      /^I’ve been/,
+      /^Share/,
+    ])
+  })
+})

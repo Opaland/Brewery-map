@@ -3,6 +3,7 @@ import { t } from './i18n'
 import { EnFrancais } from './EnFrancais'
 import { LienExterne } from './LienExterne'
 import { Icone } from './Icone'
+import { mouvementReduit } from './mouvement'
 import { motsExpliques } from './core/lexique'
 import {
   avertissementHoraires,
@@ -12,6 +13,7 @@ import {
   lecturesDeLaFiche,
   type Lecture,
   libelleVerification,
+  lienTelephone,
   phraseConfiance,
   phraseDuManque,
 } from './core/fiche'
@@ -136,7 +138,7 @@ const CE_QUI_EST_LU: Readonly<Record<Lecture['quoi'], () => string>> = {
  * ce qu'on y a lu et quand (S312 ; revue Marie S308 : trois dates, le même
  * site trois fois). Aussi rendue par l'aperçu des lots (`src/apercu.ts`).
  */
-export function Provenance({ brasserie }: { brasserie: Brasserie }) {
+export function Provenance({ brasserie, sansConfiance = false }: { brasserie: Brasserie; sansConfiance?: boolean }) {
   const groupes = lecturesDeLaFiche(brasserie)
   const site = siteOsm(brasserie)
   return (
@@ -208,8 +210,13 @@ export function Provenance({ brasserie }: { brasserie: Brasserie }) {
             .
           </>
         )}
-      </span>{' '}
-      <span data-testid="fiche-confiance">{phraseConfiance(brasserie)}</span>
+      </span>
+      {!sansConfiance && (
+        <>
+          {' '}
+          <span data-testid="fiche-confiance">{phraseConfiance(brasserie)}</span>
+        </>
+      )}
     </p>
   )
 }
@@ -247,61 +254,56 @@ export function Fiche({
   // Le nom de la brasserie, pour qui parcourt les boutons sans la ligne (S295, Inès).
   const pour = <span className="lecteur-seul"> {brasserie.n}</span>
   const titre = `${idFiche(brasserie.n)}-titre`
+  const idYAller = `${idFiche(brasserie.n)}-y-aller`
   return (
     <section className="fiche" id={idFiche(brasserie.n)} aria-labelledby={titre} data-testid="fiche">
       <h3 className="lecteur-seul" id={titre}>
         {t('Fiche de {nom}', { nom: brasserie.n })}
       </h3>
-      <EnBref brasserie={brasserie} />
-      <CeQuiManque brasserie={brasserie} />
-      {/* Les mots du métier de la note, en langue courante (S295, Marie). */}
-      {motsExpliques(brasserie.note).length > 0 && (
-        <dl className="fiche-lexique" data-testid="fiche-lexique">
-          {motsExpliques(brasserie.note).map((m) => (
-            <div key={m.mot}>
-              <dt>{t('« {mot} »', { mot: m.mot })}</dt>
-              <dd>{t(m.sens)}</dd>
-            </div>
-          ))}
-        </dl>
-      )}
-      {/* Joindre, Horaires, Bières : chacune se tait sans rien à dire (S308).
-          Les horaires avant l'itinéraire : savoir si c'est ouvert avant d'y
-          aller (revue Hugo S19). */}
-      <Contact brasserie={brasserie} />
-      <Horaires brasserie={brasserie} />
-      <h4 className="fiche-titre">{t('Y aller')}</h4>
-      <YAller brasserie={brasserie} />
-      <Bieres brasserie={brasserie} />
-      <h4 className="fiche-titre">{t('D’où vient cette fiche')}</h4>
-      {/* La note entière d'une fiche OSM, que la ligne abrège (S25). */}
-      {estDeOsm(brasserie) && (
-        <p data-testid="fiche-note-osm-bloc">
-          <strong>{t('Pourquoi « À confirmer » : ')}</strong>
-          <EnFrancais testid="fiche-note-osm">{noteDeFiche(brasserie)}</EnFrancais>
-        </p>
-      )}
-      <Provenance brasserie={brasserie} />
-      {/* La confiance porte sur la catégorie, jamais sur les horaires (revue
-          métier S3) : dit en clair dès qu'il y a des horaires. Sans horaires,
-          rien à prévenir (revue Marie S308 : la phrase parlait d'horaires
-          absents). Pas dans le repli : la revue adverse S308 l'y a vue cachée. */}
-      {brasserie.horaires !== undefined && (
-        <p className="fiche-aide" data-testid="fiche-avertissement">
-          {avertissementHoraires(brasserie)}
-        </p>
-      )}
-      {brasserie.fermee !== undefined && (
-        <p data-testid="fiche-fermee">
-          {t('Fermée, selon')}{' '}
-          <LienExterne href={brasserie.fermee.source}>
-            {hoteDeSource(brasserie.fermee.source) ?? t('la source')}
+      {/* Les actions d'abord (S399, #343, audit du 02/12 : « J'y suis
+          allé·e » était à 1 434 px, sous l'affichette). Hugo, sur le trottoir,
+          les trouve sans défiler. Une action sans donnée n'est pas là. */}
+      <div
+        className="depart-actions fiche-actions"
+        role="group"
+        aria-label={t('Actions pour {nom}', { nom: brasserie.n })}
+        data-testid="fiche-actions"
+      >
+        <a
+          className="bouton-action bouton-principal"
+          href={`#${idYAller}`}
+          onClick={(e) => {
+            // Vers la partie « Y aller », qui garde le choix de l'application
+            // et dit que le lien n'emporte que la destination (S19).
+            e.preventDefault()
+            const cible = document.getElementById(idYAller)
+            cible?.focus({ preventScroll: true })
+            cible?.scrollIntoView({ block: 'start', behavior: mouvementReduit() ? 'auto' : 'smooth' })
+          }}
+        >
+          <Icone nom="itineraire" />
+          {t('Y aller')}
+          {/* Il mène au choix de l'application, il ne la lance pas : dit à
+              qui écoute (revue Hugo S399). */}
+          <span className="lecteur-seul">{t(' : choisir l’application pour {nom}', { nom: brasserie.n })}</span>
+        </a>
+        {brasserie.contact?.tel !== undefined && (
+          <a className="bouton-action" href={lienTelephone(brasserie.contact.tel)}>
+            <Icone nom="appeler" />
+            {t('Appeler le {tel}', { tel: brasserie.contact.tel })}
+          </a>
+        )}
+        {brasserie.contact?.site !== undefined && (
+          <LienExterne className="bouton-action" href={brasserie.contact.site}>
+            <Icone nom="site" />
+            {t('Site')}
+            <span className="lecteur-seul">
+              {' '}
+              {t('de la brasserie')}
+              {pour}
+            </span>
           </LienExterne>
-          {t(', lue le {date}.', { date: libelleVerification(brasserie.fermee.verifieLe) })}
-        </p>
-      )}
-      <h4 className="fiche-titre">{t('Pour moi')}</h4>
-      <div className="depart-actions">
+        )}
         {/*
           Le libellé dit l'action, sans `aria-pressed` : les deux ensemble
           s'annonçaient « Retirer…, activé », contradictoire (revue code S9).
@@ -321,6 +323,62 @@ export function Fiche({
         </button>
         <BoutonPartager nom={brasserie.n} />
       </div>
+      <EnBref brasserie={brasserie} sansCategorie />
+      <CeQuiManque brasserie={brasserie} />
+      {/* Les mots du métier de la note, en langue courante (S295, Marie). */}
+      {motsExpliques(brasserie.note).length > 0 && (
+        <dl className="fiche-lexique" data-testid="fiche-lexique">
+          {motsExpliques(brasserie.note).map((m) => (
+            <div key={m.mot}>
+              <dt>{t('« {mot} »', { mot: m.mot })}</dt>
+              <dd>{t(m.sens)}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
+      {/* Joindre, Horaires, Bières : chacune se tait sans rien à dire (S308).
+          Les horaires avant l'itinéraire : savoir si c'est ouvert avant d'y
+          aller (revue Hugo S19). */}
+      <Contact brasserie={brasserie} horsActions />
+      <Horaires brasserie={brasserie} />
+      <h4 className="fiche-titre" id={idYAller} tabIndex={-1} data-testid="fiche-y-aller-titre">
+        {t('Y aller')}
+      </h4>
+      <YAller brasserie={brasserie} />
+      <Bieres brasserie={brasserie} />
+      {/* La confiance porte sur la catégorie, jamais sur les horaires (revue
+          métier S3) : dit en clair dès qu'il y a des horaires. Sans horaires,
+          rien à prévenir (revue Marie S308 : la phrase parlait d'horaires
+          absents). Pas dans le repli : la revue adverse S308 l'y a vue cachée. */}
+      {/* Ce que vaut la fiche, en une phrase (S320) : à la vue, hors du repli
+          final où est la provenance (revue adverse S399 : une confiance
+          moyenne n'avait plus aucune réserve visible). */}
+      <p className="fiche-aide" data-testid="fiche-confiance">
+        {phraseConfiance(brasserie)}
+      </p>
+      {brasserie.horaires !== undefined && (
+        <p className="fiche-aide" data-testid="fiche-avertissement">
+          {avertissementHoraires(brasserie)}
+        </p>
+      )}
+      {brasserie.fermee !== undefined && (
+        <p data-testid="fiche-fermee">
+          {t('Fermée, selon')}{' '}
+          <LienExterne href={brasserie.fermee.source}>
+            {hoteDeSource(brasserie.fermee.source) ?? t('la source')}
+          </LienExterne>
+          {t(', lue le {date}.', { date: libelleVerification(brasserie.fermee.verifieLe) })}
+        </p>
+      )}
+      {/* La note entière d'une fiche OSM, que la ligne abrège (S25) ;
+          hors du repli : elle dit pourquoi la fiche n'est pas sûre (S399). */}
+      {estDeOsm(brasserie) && (
+        <p data-testid="fiche-note-osm-bloc">
+          <strong>{t('Pourquoi « À confirmer » : ')}</strong>
+          <EnFrancais testid="fiche-note-osm">{noteDeFiche(brasserie)}</EnFrancais>
+        </p>
+      )}
+      <h4 className="fiche-titre">{t('Pour moi')}</h4>
       {/* Ma note (S36) : pour soi, gardée à la saisie, jamais envoyée. */}
       <label className="champ fiche-note">
         <span>{t('Ma note (sur cet appareil seulement)')}</span>
@@ -335,30 +393,38 @@ export function Fiche({
           data-testid="ma-note"
         />
       </label>
-      <p className="fiche-signaler" data-testid="fiche-signaler">
-        <LienExterne href={lienSignalement(brasserie)}>
-          {t('Signaler une erreur sur cette fiche')}
-        </LienExterne>
-        <span className="fiche-aide">{aideSignalement()}</span>
-      </p>
-      {/* Une fiche OSM se corrige d'abord à la source, pour tout le monde
-          (revue persona S25 ; idée vue sur OpenBeerMap, veille S27). */}
-      {estDeOsm(brasserie) && (
-        <p className="fiche-aide" data-testid="corriger-osm">
-          {t('Elle vient d’OpenStreetMap : vous pouvez aussi la corriger à la source, sur')}{' '}
-          <LienExterne href={brasserie.src}>
-            openstreetmap.org
-          </LienExterne>{' '}
-          {t('(compte OpenStreetMap gratuit).')}
+      {/* Ce qui sert rarement, replié en fin de fiche (S399, #343) : d'où
+          vient la fiche, la signaler, la corriger sur OpenStreetMap,
+          l'affichette. L'avertissement sur les horaires et « Fermée » restent
+          dehors, à la vue (revue adverse S308). */}
+      <details className="fiche-repli-final" data-testid="fiche-repli-final">
+        <summary>{t('D’où vient cette fiche, la signaler, l’imprimer')}</summary>
+        <Provenance brasserie={brasserie} sansConfiance />
+        <p className="fiche-signaler" data-testid="fiche-signaler">
+          <LienExterne href={lienSignalement(brasserie)}>
+            {t('Signaler une erreur sur cette fiche')}
+          </LienExterne>
+          <span className="fiche-aide">{aideSignalement()}</span>
         </p>
-      )}
-      {/* L'affichette de comptoir (S38) : pour la brasserie elle-même. */}
-      <p className="fiche-aide">
-        <button type="button" className="bouton-lien" onClick={onImprimer} data-testid="imprimer-affichette">
-          {t('Imprimer une affichette avec QR code')}
-        </button>{' '}
-        {t('Pour le comptoir de la brasserie : ce que dit cette fiche, et un QR code qui l’ouvre.')}
-      </p>
+        {/* Une fiche OSM se corrige d'abord à la source, pour tout le monde
+            (revue persona S25 ; idée vue sur OpenBeerMap, veille S27). */}
+        {estDeOsm(brasserie) && (
+          <p className="fiche-aide" data-testid="corriger-osm">
+            {t('Elle vient d’OpenStreetMap : vous pouvez aussi la corriger à la source, sur')}{' '}
+            <LienExterne href={brasserie.src}>
+              openstreetmap.org
+            </LienExterne>{' '}
+            {t('(compte OpenStreetMap gratuit).')}
+          </p>
+        )}
+        {/* L'affichette de comptoir (S38) : pour la brasserie elle-même. */}
+        <p className="fiche-aide">
+          <button type="button" className="bouton-lien" onClick={onImprimer} data-testid="imprimer-affichette">
+            {t('Imprimer une affichette avec QR code')}
+          </button>{' '}
+          {t('Pour le comptoir de la brasserie : ce que dit cette fiche, et un QR code qui l’ouvre.')}
+        </p>
+      </details>
       {/* La fiche dépasse un écran : refermer sans remonter jusqu'à sa ligne
           (revue UI/UX du 16/10, 1 073 px pour 839). */}
       <div className="depart-actions fiche-refermer">

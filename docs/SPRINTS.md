@@ -3265,3 +3265,12 @@ Le lien de source de la provenance passe de 19 à 24 px de haut (WCAG 2.5.8). «
 
 Les captures avant et après sont dans `docs/captures/refonte/`. Le logo (#340) attend le choix de Cédric entre les trois pistes montrées le 03/12.
 
+## S399 — La fiche commence par les actions *(03/12, backlog autonome, #343, D4)*
+
+`docs/stories/S399.md`. Une fiche ouverte commence par une rangée d'actions : Y aller, Appeler, Site, Favori, J'y suis allé·e, Partager. Une action sans donnée n'y est pas.
+- « Y aller » mène à la partie itinéraire, qui garde le choix de l'application et sa phrase de confidentialité.
+- « En bref » ne répète plus la catégorie, déjà dite par la ligne juste au-dessus. « Joindre la brasserie » ne répète plus le téléphone ni le site.
+- La provenance, le signalement, la correction sur OpenStreetMap et l'affichette passent dans un repli final. L'avertissement sur les horaires, « Fermée » et la note d'une fiche OSM restent à la vue.
+
+À 390 × 844, les six actions et l'état du moment sont peints dans le premier écran (`tests/e2e/fiche-actions.spec.ts`). Les captures avant et après sont dans `docs/captures/refonte/`.
+

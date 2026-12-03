@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs'
 import { POLITIQUE } from '../../build/csp'
 import { expect, test } from './position'
 import { absentsDuCache, promessePrecache } from './precache'
+import { ouvrirRepliFinal } from './reseau'
 
 /**
  * La page réellement publiée, et non celle qu'on vient de construire.
@@ -84,6 +85,8 @@ test.describe('la page publiée', () => {
     await ligne.click()
     await expect(ligne).toHaveAttribute('aria-expanded', 'true')
     const fiche = page.getByTestId('fiche')
+    // La provenance est dans le repli final de la fiche (S399).
+    await ouvrirRepliFinal(page)
     await expect(fiche.getByTestId('fiche-source').getByRole('link')).toHaveAttribute('href', src)
     await expect(fiche.getByTestId('fiche-y-aller')).toBeVisible()
   })

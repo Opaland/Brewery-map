@@ -115,7 +115,7 @@ Ordre : après #322, un item par déclenchement. D'abord les défauts réparable
 | 8 | #359 | quinze sélecteurs encore écrits deux fois (suite de #339, revue adverse de S396) — fait le 03/12 par S397 |
 | 9 | #340 (D1) | logo : trois pistes montrées le 03/12 (A chope, B houblon, C épingle), **choix de Cédric** avant tout code |
 | 10 | #348 (D9) | icônes SVG — fait le 03/12 par S398 |
-| 11 | #343 (D4) | fiche qui commence par les actions |
+| 11 | #343 (D4) | fiche qui commence par les actions — fait le 03/12 par S399 |
 | 12 | #344 (D5) | un seul champ « Où ? Quoi ? » (rejoint #294) |
 | 13 | #347 (D8) | catégories lisibles |
 | 14 | #341 (D2) | une brasserie dès le premier écran |

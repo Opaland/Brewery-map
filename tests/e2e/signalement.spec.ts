@@ -1,5 +1,5 @@
 import { expect, test } from './position'
-import { sansTuiles } from './reseau'
+import { ouvrirRepliFinal, sansTuiles } from './reseau'
 
 const ANSE = { latitude: 45.9367, longitude: 4.7208 }
 
@@ -21,6 +21,7 @@ test.describe('« Signaler une erreur » (Une brasserie)', () => {
       await page.getByTestId('recherche').fill(nom)
       const ligne = page.locator(`button.ligne[data-nom="${nom}"]`)
       if ((await ligne.getAttribute('aria-expanded')) !== 'true') await ligne.click()
+      await ouvrirRepliFinal(page)
       return (await page.getByTestId('fiche-signaler').getByRole('link').getAttribute('href')) ?? ''
     }
     await page.goto('/')
@@ -37,6 +38,7 @@ test.describe('« Signaler une erreur » (Une brasserie)', () => {
   test('le lien part dans un nouvel onglet, sans adresse d’origine', async ({ page }) => {
     await page.goto('/')
     await page.locator('button.ligne').first().click()
+    await ouvrirRepliFinal(page)
     for (const lien of [
       page.getByTestId('fiche-signaler').getByRole('link'),
       page.getByTestId('signaler-absente').getByRole('link'),

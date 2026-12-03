@@ -38,6 +38,7 @@
     "src/LienExterne.tsx",
     "src/Icone.tsx",
     "src/icones.tsx",
+    "src/mouvement.ts",
     "src/EnFrancais.tsx",
     "src/EnBref.tsx",
     "src/Fiche.tsx",

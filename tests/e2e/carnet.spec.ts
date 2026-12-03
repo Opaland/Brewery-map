@@ -1,6 +1,6 @@
 import { attendreGarde } from './garde'
 import { expect, test } from './position'
-import { choisirCommune, communeSeulementOsm, derniereCopie, ouvrirFiltres, releverCopies, sansTuiles } from './reseau'
+import { choisirCommune, communeSeulementOsm, derniereCopie, ouvrirFiltres, ouvrirRepliFinal, releverCopies, sansTuiles } from './reseau'
 
 /** S35 — mon carnet : les brasseries visitées, sur l'appareil. */
 test.beforeEach(async ({ page }) => {
@@ -146,6 +146,7 @@ test('la date d’une visite ne part ni dans le signalement ni dans le partage (
   await releverCopies(page)
   await page.locator('button.ligne').first().click()
   await page.getByTestId('bouton-visite').click()
+  await ouvrirRepliFinal(page)
   const signaler = await page.getByRole('link', { name: 'Signaler une erreur sur cette fiche' }).getAttribute('href')
   expect(decodeURIComponent(signaler ?? '')).not.toMatch(/2026-10-17|17 octobre|visit|carnet/i)
   // Sans menu de partage, le lien est copié : on lit ce qui part vraiment.
@@ -217,6 +218,7 @@ test.describe('mes notes (S36)', () => {
     await releverCopies(page)
     await page.locator('button.ligne').first().click()
     await page.getByTestId('ma-note').fill('secret-de-bernard')
+    await ouvrirRepliFinal(page)
     const signaler = await page.getByRole('link', { name: 'Signaler une erreur sur cette fiche' }).getAttribute('href')
     expect(decodeURIComponent(signaler ?? '')).not.toContain('secret-de-bernard')
     await page.evaluate(() => {
