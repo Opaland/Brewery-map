@@ -3225,3 +3225,13 @@ La revue adverse a trouvé trois défauts, corrigés : le chemin « Compter depu
 ## S391 — Un lien d'évitement mène à la liste *(03/12, backlog autonome, refonte R6, #338)*
 
 `docs/stories/S391.md`. Au clavier, le premier arrêt est « Aller à la liste des brasseries » : Tab puis Entrée mènent au titre de la liste, et la première brasserie est à 4 touches au lieu de 24. La revue adverse et Inès ont vu la première brasserie écrêtée de 52 px après Entrée : au focus, le lien flotte maintenant hors du flux, et le test vérifie que la ligne est peinte.
+
+## S392 — Les contrôles natifs prennent la palette *(03/12, backlog autonome, refonte R1, #333)*
+
+`docs/stories/S392.md`. Ce qui passe à la palette :
+- les radios d'« Apparence » ;
+- la croix des champs de recherche ;
+- le zoom de la carte en thème sombre ;
+- le focus du zoom, qui prend le contour au cuivre.
+
+Le lien de source de la provenance passe de 19 à 24 px de haut (WCAG 2.5.8). « Appeler » a une marge intérieure et son texte est centré. Les captures avant et après sont dans `docs/captures/refonte/`. La revue adverse a renforcé le test du zoom. Inès a fait changer l'anneau de focus bleu de MapLibre.

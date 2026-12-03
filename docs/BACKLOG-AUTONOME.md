@@ -108,7 +108,7 @@ Ordre : après #322, un item par déclenchement. D'abord les défauts réparable
 | 1 | #336 (R4) | le signalement dit la confiance en phrases — fait le 03/12 par S389 |
 | 2 | #334 (R2) | le nom exact de la commune d'abord — fait le 03/12 par S390 |
 | 3 | #338 (R6) | lien d'évitement vers la liste — fait le 03/12 par S391 |
-| 4 | #333 (R1) | contrôles natifs à la palette, cibles de 24 px |
+| 4 | #333 (R1) | contrôles natifs à la palette, cibles de 24 px — fait le 03/12 par S392 |
 | 5 | #335 (R3) | filtres actifs nommés, « Tout afficher » |
 | 6 | #337 (R5) | état vide sans liste de codes |
 | 7 | #339 (R7) | jetons en une couche, DESIGN.md exact (socle de la refonte) |
