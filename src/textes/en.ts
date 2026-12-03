@@ -177,6 +177,8 @@ export const EN: Readonly<Record<string, string>> = {
   "La liste de toutes les communes n’a pas pu se charger (connexion ?).": "The list of all towns could not load (connection?).",
   "Les communes proches n’ont pas pu se charger (connexion ?).": "The nearby towns could not load (connection?).",
   "Aucune commune ne correspond.": "No town matches.",
+  "Aucune ne s’appelle exactement « {texte} » : choisissez dans la liste.": "None is called exactly “{texte}”: pick one from the list.",
+  "Aucune ne s’appelle exactement « {texte} » près du départ : Entrée cherche dans toute la France.": "None nearby is called exactly “{texte}”: press Enter to search all of France.",
   "{n} communes": "{n} towns",
   "{n} commune": "{n} town",
   "en France": "in France",

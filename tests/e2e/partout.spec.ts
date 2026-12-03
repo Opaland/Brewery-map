@@ -106,7 +106,11 @@ test.describe('chercher une commune de départ, partout en France', () => {
     const options = page.getByRole('option')
     await expect(options.nth(1)).toBeVisible()
     await expect(champ).toHaveAttribute('aria-expanded', 'true')
+    // S390 : « bri » n'est le nom exact d'aucune commune, rien n'est présélectionné.
+    await expect(champ).not.toHaveAttribute('aria-activedescendant')
     // La flèche déplace l'option active, annoncée par aria-activedescendant.
+    await champ.press('ArrowDown')
+    await expect(options.nth(0)).toHaveAttribute('aria-selected', 'true')
     await champ.press('ArrowDown')
     const deuxieme = (await options.nth(1).getAttribute('id')) ?? ''
     await expect(champ).toHaveAttribute('aria-activedescendant', deuxieme)
@@ -275,4 +279,22 @@ test('« Quoi de neuf ? » dit ce qui a changé, fiches comprises (S44, S266)', 
   await expect(bloc.locator('li').first()).toContainText(
     new Date(`${NOUVEAUTES[0]?.date ?? ''}T12:00:00`).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }),
   )
+})
+
+test('S390 (#334) : « paris » puis Entrée ne part pas de Paris-l’Hôpital, Paris arrive en tête', async ({ page }) => {
+  await page.goto('/')
+  const champ = page.getByTestId('commune-depart')
+  await champ.fill('paris')
+  const options = page.getByRole('option')
+  await expect(options.first()).toBeVisible()
+  // Près de Brignais, seul un nom voisin répond : rien n'est présélectionné, et l'écran le dit.
+  await expect(champ).not.toHaveAttribute('aria-activedescendant')
+  await expect(page.getByTestId('commune-statut')).toContainText('Aucune ne s’appelle exactement « paris » près du départ : Entrée cherche dans toute la France.')
+  await champ.press('Enter')
+  await expect(page.getByTestId('depart').locator('legend')).not.toContainText('Paris-l’Hôpital')
+  // Entrée a lancé la recherche dans toute la France : Paris (75) en tête, présélectionnée.
+  await expect(options.first()).toHaveText('Paris (75)')
+  await expect(options.first()).toHaveAttribute('aria-selected', 'true')
+  await champ.press('Enter')
+  await expect(page.getByTestId('depart').locator('legend')).toHaveText('Point de départ : Paris (75)')
 })

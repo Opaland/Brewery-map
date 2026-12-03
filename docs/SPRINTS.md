@@ -3212,3 +3212,12 @@ Absorbe #321 et #323. La revue adverse et Léa ont relevé six défauts, corrig�
 ## S389 — Le signalement dit la confiance en phrases *(03/12, backlog autonome, refonte R4, #336)*
 
 `docs/stories/S389.md`. Premier item de la refonte du 02/12. L'issue préremplie du signalement écrivait encore « Confiance : moyenne ». Elle reprend maintenant la phrase que la fiche affiche (`phraseConfiance`, S320), toujours en français, et la table en double est retirée. La revue adverse a vu que le fuzz de S282 tombait sur une note absente : c'est corrigé. La persona « une brasserie » a obtenu une étiquette plus claire, et un exemple qui dit que la phrase se corrige.
+
+## S390 — Le nom exact de la commune d'abord *(03/12, backlog autonome, refonte R2, #334)*
+
+`docs/stories/S390.md`. Taper « Paris » faisait partir de Paris-l'Hôpital, présélectionnée parce qu'elle est proche du départ. Désormais :
+- une commune n'est présélectionnée que si elle porte exactement le nom tapé (`nomExact`, sans accents, tirets ni apostrophes) ;
+- sinon, rien ne l'est ;
+- près du départ, le statut dit qu'Entrée cherche dans toute la France, où Paris (75) arrive en tête.
+
+La revue adverse a trouvé trois défauts, corrigés : le chemin « Compter depuis », « l abergement » écrit sans apostrophe, et un test de composant. Emma a obtenu un statut qui dit ce que fait Entrée.

@@ -44,8 +44,10 @@ describe('ChoixCommune au clavier (motif combobox)', () => {
     await userEvent.type(champ, 'lyo')
     const options = await screen.findAllByRole('option')
     expect(options[0]?.textContent).toContain('Lyon')
-    await userEvent.keyboard('{ArrowDown}{Enter}')
-    // Lyon, puis Lyons-la-Forêt : la flèche descend sur la seconde.
+    // S390 : « lyo » n'est le nom exact d'aucune commune, rien n'est présélectionné ;
+    // la première flèche va sur Lyon, la seconde sur Lyons-la-Forêt.
+    expect(champ.getAttribute('aria-activedescendant')).toBeNull()
+    await userEvent.keyboard('{ArrowDown}{ArrowDown}{Enter}')
     expect(options).toHaveLength(2)
     expect(choisir).toHaveBeenCalledExactlyOnceWith(COMMUNES[1])
     expect(champ).toHaveProperty('value', '')
@@ -78,5 +80,33 @@ describe('la position ne choisit pas les fichiers demandés (S21, CLAUDE.md §0)
     await waitFor(() => {
       expect(appels.proches).toBeGreaterThan(0)
     })
+  })
+})
+
+describe('S390 (#334) : la suggestion d’ailleurs ne présélectionne pas un nom voisin', () => {
+  it('« Compter depuis « lyo » » : aucune option active, Entrée ne choisit pas Lyon', async () => {
+    const choisir = vi.fn()
+    // La suggestion arrive après le premier rendu, comme depuis « Compter depuis ».
+    const { rerender } = render(<ChoixCommune depuis={DEPUIS} depuisPosition={false} onChoisir={choisir} />)
+    rerender(
+      <ChoixCommune depuis={DEPUIS} depuisPosition={false} onChoisir={choisir} suggestion={{ n: 1, texte: 'lyo' }} />,
+    )
+    const champ = screen.getByTestId('commune-depart')
+    await screen.findAllByRole('option')
+    expect(champ.getAttribute('aria-activedescendant')).toBeNull()
+    await userEvent.type(champ, '{Enter}')
+    expect(choisir).not.toHaveBeenCalled()
+  })
+
+  it('« Compter depuis « lyon » » : le nom exact reste présélectionné', async () => {
+    const choisir = vi.fn()
+    // La suggestion arrive après le premier rendu, comme depuis « Compter depuis ».
+    const { rerender } = render(<ChoixCommune depuis={DEPUIS} depuisPosition={false} onChoisir={choisir} />)
+    rerender(
+      <ChoixCommune depuis={DEPUIS} depuisPosition={false} onChoisir={choisir} suggestion={{ n: 1, texte: 'lyon' }} />,
+    )
+    const champ = screen.getByTestId('commune-depart')
+    await screen.findAllByRole('option')
+    expect(champ.getAttribute('aria-activedescendant')).not.toBeNull()
   })
 })
