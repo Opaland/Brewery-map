@@ -110,7 +110,7 @@ Ordre : après #322, un item par déclenchement. D'abord les défauts réparable
 | 3 | #338 (R6) | lien d'évitement vers la liste — fait le 03/12 par S391 |
 | 4 | #333 (R1) | contrôles natifs à la palette, cibles de 24 px — fait le 03/12 par S392 |
 | 5 | #335 (R3) | filtres actifs nommés, « Tout afficher » — fait le 03/12 par S393 |
-| 6 | #337 (R5) | état vide sans liste de codes |
+| 6 | #337 (R5) | état vide sans liste de codes — fait le 03/12 par S394 |
 | 7 | #339 (R7) | jetons en une couche, DESIGN.md exact (socle de la refonte) |
 | 8 | #340 (D1) | logo : pistes montrées, **choix de Cédric** avant le merge |
 | 9 | #348 (D9) | icônes SVG |

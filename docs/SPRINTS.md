@@ -3239,3 +3239,7 @@ Le lien de source de la provenance passe de 19 à 24 px de haut (WCAG 2.5.8). «
 ## S393 — Les filtres actifs se nomment, et « Tout afficher » les lève *(03/12, backlog autonome, refonte R3, #335)*
 
 `docs/stories/S393.md`. Le résumé replié compte puis nomme les filtres actifs (« 2 filtres actifs : 73 · Savoie, ce qu’on peut y faire (2 sur 5) »), trois au plus. « Tout afficher », visible sous le repli fermé, les remet par défaut sans toucher au carnet, au départ ni à la distance, et rend le focus au compte. La revue adverse a fait corriger le focus perdu, la longueur du résumé et un test trop étroit ; Marie, le numéro de département seul.
+
+## S394 — L'état vide propose un geste, pas une liste de codes *(03/12, backlog autonome, refonte R5, #337)*
+
+`docs/stories/S394.md`. Rien dans le rayon : l'écran dit la plus proche et le nombre de départements couverts, sans plus énumérer leurs codes. Il propose « Élargir à n km » (`rayonPourInclure`, arrondi au pas du curseur, rien au-delà de 100 km), qui règle le curseur et rend le focus au compte. La revue adverse a demandé un test qui prouve que la liste élargie rend bien la plus proche, filtres compris. Bernard trouve le bouton trop bas : c'est noté pour D2 (#341).
