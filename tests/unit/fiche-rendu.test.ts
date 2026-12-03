@@ -153,3 +153,13 @@ describe('la fiche (S308)', () => {
     expect(texteVu(rendu(vide))).toContain('L’itinéraire mène au centre de Brignais, pas à la brasserie.')
   })
 })
+
+describe('code review du 03/12 : une fiche fermée le dit avant ses actions', () => {
+  it('« Fermée » vient avant « Y aller »', () => {
+    const html = rendu({ ...complete, fermee: { source: 'https://exemple.test/', verifieLe: '2026-11-01' } })
+    const fermee = html.indexOf('data-testid="fiche-fermee"')
+    const actions = html.indexOf('data-testid="fiche-actions"')
+    expect(fermee).toBeGreaterThan(-1)
+    expect(fermee).toBeLessThan(actions)
+  })
+})

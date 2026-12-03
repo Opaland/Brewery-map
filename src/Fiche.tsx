@@ -260,6 +260,17 @@ export function Fiche({
       <h3 className="lecteur-seul" id={titre}>
         {t('Fiche de {nom}', { nom: brasserie.n })}
       </h3>
+      {/* Une fiche fermée le dit avant « Y aller » (code review du 03/12 :
+          sous les actions, on partait sans l'avoir vu). */}
+      {brasserie.fermee !== undefined && (
+        <p data-testid="fiche-fermee">
+          {t('Fermée, selon')}{' '}
+          <LienExterne href={brasserie.fermee.source}>
+            {hoteDeSource(brasserie.fermee.source) ?? t('la source')}
+          </LienExterne>
+          {t(', lue le {date}.', { date: libelleVerification(brasserie.fermee.verifieLe) })}
+        </p>
+      )}
       {/* Les actions d'abord (S399, #343, audit du 02/12 : « J'y suis
           allé·e » était à 1 434 px, sous l'affichette). Hugo, sur le trottoir,
           les trouve sans défiler. Une action sans donnée n'est pas là. */}
@@ -359,15 +370,6 @@ export function Fiche({
       {brasserie.horaires !== undefined && (
         <p className="fiche-aide" data-testid="fiche-avertissement">
           {avertissementHoraires(brasserie)}
-        </p>
-      )}
-      {brasserie.fermee !== undefined && (
-        <p data-testid="fiche-fermee">
-          {t('Fermée, selon')}{' '}
-          <LienExterne href={brasserie.fermee.source}>
-            {hoteDeSource(brasserie.fermee.source) ?? t('la source')}
-          </LienExterne>
-          {t(', lue le {date}.', { date: libelleVerification(brasserie.fermee.verifieLe) })}
         </p>
       )}
       {/* La note entière d'une fiche OSM, que la ligne abrège (S25) ;
