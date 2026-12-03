@@ -247,3 +247,84 @@ describe('S380 (suite) : un workflow que GitHub refuse ne tourne jamais', () => 
     expect(mal).toEqual([])
   })
 })
+
+describe('S388 (#322) : quand GitHub refuse la PR du mot du mois, le run dit quoi faire', () => {
+  const texte = readFileSync('.github/workflows/mot-du-mois.yml', 'utf8')
+  const depuis = texte.slice(texte.indexOf('- name: Ouvrir la PR'))
+  const bloc = depuis.slice(depuis.indexOf('run: |') + 'run: |'.length)
+  const lignes = bloc.split('\n').slice(1)
+  const fin = lignes.findIndex((l) => l !== '' && !l.startsWith(' '.repeat(10)))
+  const script = (fin === -1 ? lignes : lignes.slice(0, fin)).map((l) => l.slice(10)).join('\n')
+
+  const REFUS = 'GitHub Actions is not permitted to create or approve pull requests'
+
+  function lancer(erreurGh: string | null): { code: number; resume: string } {
+    const dossier = mkdtempSync(join(tmpdir(), 's388-'))
+    try {
+      const bin = join(dossier, 'bin')
+      mkdirSync(bin)
+      writeFileSync(join(bin, 'git'), '#!/bin/sh\nexit 0\n', { mode: 0o755 })
+      writeFileSync(
+        join(bin, 'gh'),
+        erreurGh === null
+          ? '#!/bin/sh\necho https://github.com/o/r/pull/1\n'
+          : `#!/bin/sh\necho "${erreurGh}" >&2\nexit 1\n`,
+        { mode: 0o755 },
+      )
+      const resume = join(dossier, 'resume.md')
+      writeFileSync(resume, '')
+      writeFileSync(join(dossier, 'etape.sh'), script)
+      let code = 0
+      try {
+        execFileSync('bash', ['-e', join(dossier, 'etape.sh')], {
+          stdio: 'pipe',
+          env: {
+            PATH: `${bin}:${process.env.PATH ?? ''}`,
+            MOIS: '2026-12',
+            GITHUB_RUN_ID: '42',
+            GITHUB_REPOSITORY: 'Opaland/Brewery-map',
+            GITHUB_SERVER_URL: 'https://github.com',
+            GITHUB_STEP_SUMMARY: resume,
+            RUNNER_TEMP: dossier,
+          },
+        })
+      } catch (e) {
+        code = (e as { status?: number }).status ?? 1
+      }
+      return { code, resume: readFileSync(resume, 'utf8') }
+    } finally {
+      rmSync(dossier, { recursive: true, force: true })
+    }
+  }
+
+  it('le script de l’étape est bien trouvé', () => {
+    expect(script).toContain('gh pr create')
+  })
+
+  it('refus : l’étape échoue, et le résumé donne le réglage et le lien vers la branche poussée', () => {
+    const { code, resume } = lancer(REFUS)
+    expect(code).not.toBe(0)
+    expect(resume).toContain(REFUS)
+    expect(resume).toContain('Allow GitHub Actions to create and approve pull requests')
+    expect(resume).toContain('nouveau lancement')
+    expect(resume).toContain('Settings → Actions → General')
+    expect(resume).toContain(
+      'https://github.com/Opaland/Brewery-map/compare/main...ia/mot-du-mois-2026-12-42?expand=1',
+    )
+  })
+
+  it('succès : l’étape réussit et le résumé ne parle pas du réglage', () => {
+    const { code, resume } = lancer(null)
+    expect(code).toBe(0)
+    expect(resume).not.toContain('Allow GitHub Actions')
+  })
+
+  it('autre échec : le résumé recopie l’erreur et ne fait pas cocher le réglage (revue adverse S388)', () => {
+    const { code, resume } = lancer('HTTP 502: Bad Gateway')
+    expect(code).not.toBe(0)
+    expect(resume).toContain('HTTP 502: Bad Gateway')
+    expect(resume).toContain('Cause non reconnue')
+    expect(resume).not.toContain('Allow GitHub Actions')
+    expect(resume).toContain('compare/main...ia/mot-du-mois-2026-12-42?expand=1')
+  })
+})

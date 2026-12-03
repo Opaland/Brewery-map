@@ -150,6 +150,30 @@ jobs:
           git add "curation/ia/mot-du-mois-$MOIS.json"
           git commit -m "Mot du mois $MOIS, rédigé par Claude (à relire)"
           git push origin "$BRANCHE"
-          gh pr create --base main --head "$BRANCHE" \
+          # S388 (#322) : si `gh pr create` échoue, le résumé du run recopie son
+          # erreur, donne le lien qui ouvre la PR depuis la branche poussée et,
+          # seulement si GitHub l'a dit, le réglage à cocher. L'étape reste en
+          # échec tant que la PR n'existe pas.
+          ERREUR="${RUNNER_TEMP:-/tmp}/gh-pr-create.err"
+          if ! gh pr create --base main --head "$BRANCHE" \
             --title "Mot du mois $MOIS, rédigé par Claude (à relire)" \
-            --body "Texte rédigé par Claude à partir des faits calculés par outils/mot-du-mois.ts (S380). Chaque nombre et chaque nom de brasserie a été comparé aux faits, puis revérifié sans clé par ce workflow : voir les champs verifie et ecartsRestants du fichier. Cédric décide. La CI ne se lance pas d’elle-même sur une PR ouverte par GitHub Actions : la fermer puis la rouvrir pour la lancer."
+            --body "Texte rédigé par Claude à partir des faits calculés par outils/mot-du-mois.ts (S380). Chaque nombre et chaque nom de brasserie a été comparé aux faits, puis revérifié sans clé par ce workflow : voir les champs verifie et ecartsRestants du fichier. Cédric décide. La CI ne se lance pas d’elle-même sur une PR ouverte par GitHub Actions : la fermer puis la rouvrir pour la lancer." 2>"$ERREUR"; then
+            cat "$ERREUR" >&2
+            LIEN="${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/compare/main...${BRANCHE}?expand=1"
+            {
+              echo "## La PR du mot du mois n'a pas pu être ouverte"
+              echo
+              echo "Le texte est poussé sur la branche \`${BRANCHE}\`. Pour ouvrir sa PR à la main : ${LIEN}"
+              echo
+              if grep -q "not permitted to create or approve pull requests" "$ERREUR"; then
+                echo "GitHub refuse que ses Actions ouvrent une PR. Pour les prochains mois : Settings → Actions → General, cocher « Allow GitHub Actions to create and approve pull requests », puis faire un nouveau lancement (« Re-run » repousserait la même branche, et chaque lancement appelle Claude)."
+              else
+                echo "Cause non reconnue : voir l'erreur ci-dessous et le journal de l'étape."
+              fi
+              echo
+              echo '```'
+              cat "$ERREUR"
+              echo '```'
+            } >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi

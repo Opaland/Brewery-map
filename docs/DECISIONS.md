@@ -314,3 +314,9 @@ Mot pour mot : « il faudra également que tu mettes en place une refonte compl�
 | Les développer dans la routine | `docs/BACKLOG-AUTONOME.md`, « Refonte du 02/12 », après #322 |
 
 Ce qui reste à lui : le choix du logo (#340), sur les pistes montrées dans la PR.
+
+## Demande de Cédric du 03/12 : enchaîner les issues aujourd'hui
+
+Mot pour mot : « continue d'etre autonome » ; « et de lancer la routine » ; puis : « Aujourd'hui je voudrai que tu enchaines les issues sans t'arreter en autnomie […] DEMAIN tu reprends le foncitonnelement normal du projet ».
+
+Le 03/12 seulement, le backlog autonome prend les items l'un après l'autre, dans l'ordre de `docs/BACKLOG-AUTONOME.md`, chacun avec sa story, ses tests vus rouges, sa revue, sa PR mergée verte et sa sonde. Dès le 04/12, retour au rythme normal : un département le matin, un item un jour sur deux.
