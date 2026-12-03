@@ -3247,3 +3247,8 @@ Le lien de source de la provenance passe de 19 à 24 px de haut (WCAG 2.5.8). «
 ## S395 — Les couleurs vivent dans les jetons, et DESIGN.md les dit toutes *(03/12, backlog autonome, refonte R7 partie 1, #339)*
 
 `docs/stories/S395.md`. Les couleurs de `src/index.css` ne s'écrivent plus en dur dans les règles : en-tête, marqueurs, groupe, départ, impression et ombres ont chacun un jeton à leur rôle. `DESIGN.md` cite tous les jetons de couleur du CSS, et `tests/unit/jetons-css.test.ts` vérifie que ni la feuille ni `DESIGN.md` ne s'en écartent. Rien ne change à l'écran : les styles calculés avant et après sont identiques, en clair comme en sombre. La revue de `DESIGN.md` y a ajouté deux exceptions au 3:1, connues mais pas encore écrites : la carte sur autoroute, et la légende en thème sombre. Reste S396 : fusionner les couches, dont la copie des catégories sur la carte, et poser l'échelle des tailles et des espacements.
+
+## S396 — Une définition par composant, une échelle de six tailles *(03/12, backlog autonome, refonte R7 partie 2, #339)*
+
+`docs/stories/S396.md`. Les trois couches de `src/index.css` ne font plus qu'une : un seul `:root` clair, un seul bloc sombre, une seule règle pour `.ligne`, `.ligne` ouverte, `.fiche`, `.compte`, `.categories` et leurs cases. Fusionner n'a rien changé à l'écran, sauf un `flex-wrap` mort sur une grille. Les tailles de texte passent de treize à six (`--taille-1` à `--taille-6`), et les espacements ne viennent plus que des six `--espace-*`, ce que tient `tests/unit/jetons-css.test.ts`. À la revue d'Inès, les sous-titres h5 de la fiche ont repris un pas sous les h4.
+

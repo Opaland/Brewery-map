@@ -89,3 +89,85 @@ describe('les couleurs vivent dans les jetons (S395)', () => {
     expect([...cites].filter((j) => !definis.has(j)).sort()).toEqual([])
   })
 })
+
+/** Les déclarations de chaque règle, avec la condition @media qui l'entoure. */
+function declarations(source: string): { selecteur: string; condition: string; decl: string[] }[] {
+  const sortie: { selecteur: string; condition: string; decl: string[] }[] = []
+  const pile: string[] = []
+  let tampon = ''
+  for (const c of source) {
+    if (c === '{') {
+      const tete = tampon.trim()
+      pile.push(tete)
+      tampon = ''
+    } else if (c === '}') {
+      const tete = pile.pop() ?? ''
+      if (!tete.startsWith('@')) {
+        sortie.push({
+          selecteur: tete,
+          condition: pile.join(' '),
+          decl: tampon.split(';').map((d) => d.trim()).filter(Boolean),
+        })
+      }
+      tampon = ''
+    } else tampon += c
+  }
+  return sortie
+}
+
+/**
+ * S396 (#339, seconde partie) : une seule règle par composant, une échelle de
+ * six tailles, des espacements tirés des six jetons `--espace-*`.
+ */
+describe('une couche, une échelle (S396)', () => {
+  const toutes = declarations(sansCommentaires)
+  it('chaque composant n’a qu’une règle hors @media, et :root qu’un bloc clair et un bloc sombre', () => {
+    const composants = [
+      '.ligne',
+      ".ligne[aria-expanded='true']",
+      '.fiche',
+      '.compte',
+      '.categories',
+      '.categories .case',
+      ':root',
+    ]
+    const comptes = Object.fromEntries(
+      composants.map((s) => [
+        s,
+        // Un sélecteur groupé (`.ligne, .fiche`) qui pose une déclaration du composant compte aussi.
+        toutes.filter((r) => r.condition === '' && r.selecteur.split(',').map((x) => x.trim()).includes(s)).length,
+      ]),
+    )
+    expect(comptes).toEqual(Object.fromEntries(composants.map((s) => [s, 1])))
+    const sombres = toutes.filter((r) => r.selecteur === ':root' && r.condition === '@media (prefers-color-scheme: dark)')
+    expect(sombres.length).toBe(1)
+  })
+
+  it('une taille de texte est l’un des six jetons --taille-*', () => {
+    const tailles = new Set([...sansCommentaires.matchAll(/(--taille-[\w-]+)\s*:/g)].map((m) => m[1]))
+    expect([...tailles].sort()).toEqual(['--taille-1', '--taille-2', '--taille-3', '--taille-4', '--taille-5', '--taille-6'])
+    const fautives = toutes
+      .filter((r) => !r.condition.includes('print'))
+      .flatMap((r) => r.decl.filter((d) => /^font(-size)?\s*:/.test(d)).map((d) => `${r.selecteur} { ${d} }`))
+      .filter((d) =>
+        d.includes('font-size')
+          ? !/font-size\s*:\s*(var\(--taille-[1-6]\)|inherit)\s*\}$/.test(d)
+          : /\d(px|rem|em|pt|%)(?![\w-])/.test(d),
+      )
+    expect(fautives).toEqual([])
+  })
+
+  it('marges, retraits et écarts ne sont tirés que des --espace-*', () => {
+    const espaces = new Set([...sansCommentaires.matchAll(/(--espace-[\w-]+)\s*:/g)].map((m) => m[1]))
+    expect(espaces.size).toBe(6)
+    const fautives = toutes
+      .filter((r) => !r.condition.includes('print'))
+      .flatMap((r) => r.decl.filter((d) => /^(margin|padding|gap|row-gap|column-gap)[\w-]*\s*:/.test(d)))
+      .filter((d) => {
+        // Une longueur dans un calc() qui part d'un --espace-* compense un bord : permise.
+        const reste = d.replace(/calc\([^()]*var\(--espace-[\w-]+\)[^()]*\)/g, '').replace(/^[\w-]+\s*:/, '')
+        return /(?<![\w-])-?(?!1px\b)\d*\.?\d+(px|rem|em)\b/.test(reste)
+      })
+    expect(fautives).toEqual([])
+  })
+})
