@@ -366,7 +366,7 @@ ul.fiche-liens { list-style: none; margin: var(--espace-2) 0 0; padding: 0; }
   cursor: pointer;
 }
 .depart-actions { display: flex; flex-wrap: wrap; gap: var(--espace-4); }
-.depart-actions button {
+.depart-actions button, .depart-actions .bouton-action {
   font: inherit;
   min-height: 44px;
   padding: 0 var(--espace-7);
@@ -382,6 +382,11 @@ ul.fiche-liens { list-style: none; margin: var(--espace-2) 0 0; padding: 0; }
 
 .fiche-signaler { margin: var(--espace-6) 0 0; }
 .fiche-refermer { margin-top: var(--espace-6); }
+/* La rangée d'actions en tête de fiche (S399, #343) : ses liens (Y aller,
+   Appeler, Site) ont l'allure des boutons voisins. */
+.fiche-actions { margin-bottom: var(--espace-6); }
+.depart-actions .bouton-action { text-decoration: none; gap: 0; }
+.fiche-repli-final { margin-top: var(--espace-6); }
 
 /* Nouvelle version prête (revue globale S22). */
 .bandeau-mise-a-jour {
@@ -563,7 +568,7 @@ ul.fiche-liens { list-style: none; margin: var(--espace-2) 0 0; padding: 0; }
 .depart-a-choisir legend { font-size: var(--taille-4); }
 
 /* Boutons : pilules. Le premier geste (« Autour de moi ») en plein. */
-.depart-actions button, .bandeau-mise-a-jour button {
+.depart-actions button, .bandeau-mise-a-jour button, .depart-actions .bouton-action {
   border-radius: var(--rayon-pilule);
   border: 1.5px solid var(--encre);
   font-weight: 600;
@@ -572,7 +577,7 @@ ul.fiche-liens { list-style: none; margin: var(--espace-2) 0 0; padding: 0; }
 /* Survols seulement là où le survol existe : au doigt, la couleur restait
    après le toucher (revue globale du 19/10, A27). */
 @media (hover: hover) {
-  .depart-actions button:hover { background: var(--cuivre-pale); }
+  .depart-actions button:hover, .depart-actions .bouton-action:hover { background: var(--cuivre-pale); }
 }
 @media (prefers-reduced-motion: no-preference) {
   .depart-actions button:active { transform: scale(0.98); }

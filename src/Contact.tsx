@@ -9,8 +9,12 @@ import { LienExterne } from './LienExterne'
  * Ce qui manque (le téléphone, et où le chercher) est dit une fois en tête
  * de fiche, pas ici ; sans rien à dire, la partie ne s'affiche pas (S308). Les liens externes s'ouvrent à part et
  * n'emportent rien de la personne (`noreferrer`).
+ *
+ * `horsActions` : dans la fiche, le téléphone vérifié et le site sont déjà
+ * dans la rangée d'actions de tête (S399, #343) ; ils ne se répètent pas
+ * ici. L'aperçu des lots (`src/apercu.ts`) les veut tous.
  */
-export function Contact({ brasserie }: { brasserie: Brasserie }) {
+export function Contact({ brasserie, horsActions = false }: { brasserie: Brasserie; horsActions?: boolean }) {
   const contact = brasserie.contact
   // Un numéro cité par la source, sans téléphone vérifié (revue métier S4) :
   // un lien « Appeler », qui dit qu'il n'est pas revérifié (S382, #288).
@@ -38,20 +42,23 @@ export function Contact({ brasserie }: { brasserie: Brasserie }) {
       </div>
     )
   }
+  const tel = horsActions ? undefined : contact.tel
+  const site = horsActions ? undefined : contact.site
+  if (tel === undefined && site === undefined && contact.untappd === undefined && numeroCite === null) return null
   return (
     <div className="fiche-contact" data-testid="fiche-contact">
       {titre}
-      {contact.tel !== undefined && (
-        <a className="bouton-appeler" href={lienTelephone(contact.tel)}>
+      {tel !== undefined && (
+        <a className="bouton-appeler" href={lienTelephone(tel)}>
           <Icone nom="appeler" />
-          {t('Appeler le {tel}', { tel: contact.tel })}
+          {t('Appeler le {tel}', { tel })}
         </a>
       )}
       {numeroCite}
-      {(contact.site !== undefined || contact.untappd !== undefined) && (
+      {(site !== undefined || contact.untappd !== undefined) && (
         <p className="fiche-liens">
-          {contact.site !== undefined && (
-            <LienExterne href={contact.site}>
+          {site !== undefined && (
+            <LienExterne href={site}>
               <Icone nom="site" />
               {t('Site de la brasserie')}
               {pour}

@@ -1,6 +1,6 @@
 import jsQR from 'jsqr'
 import { expect, test } from './position'
-import { sansTuiles } from './reseau'
+import { ouvrirRepliFinal, sansTuiles } from './reseau'
 
 /** S38 — l'affichette de comptoir : ce que dit la fiche, et un QR qui l'ouvre. */
 test.beforeEach(async ({ page }) => {
@@ -25,6 +25,7 @@ test('« Imprimer une affichette » imprime la fiche seule, avec un QR qui ouvre
   const ligne = page.locator('button.ligne').first()
   const nom = (await ligne.getAttribute('data-nom')) ?? ''
   await ligne.click()
+  await ouvrirRepliFinal(page)
   await page.getByTestId('imprimer-affichette').click()
   await expect.poll(() => page.evaluate(() => (window as unknown as { impressions: number }).impressions)).toBe(1)
   expect(requetes).toEqual([])
@@ -66,6 +67,7 @@ test('« Imprimer une affichette » imprime la fiche seule, avec un QR qui ouvre
 test('une fiche « À confirmer » le dit sur l’affichette, avec sa raison', async ({ page }) => {
   const ligne = page.locator('button.ligne.cat-0').first()
   await ligne.click()
+  await ouvrirRepliFinal(page)
   await page.getByTestId('imprimer-affichette').click()
   await page.emulateMedia({ media: 'print' })
   await expect(page.getByTestId('affichette')).toContainText('À confirmer')
@@ -80,8 +82,10 @@ test('Ctrl+P sans affichette imprime la page, pas une page blanche (revue advers
 
 test('un second clic sur la même brasserie réimprime', async ({ page }) => {
   await page.locator('button.ligne').first().click()
+  await ouvrirRepliFinal(page)
   await page.getByTestId('imprimer-affichette').click()
   await expect.poll(() => page.evaluate(() => (window as unknown as { impressions: number }).impressions)).toBe(1)
+  await ouvrirRepliFinal(page)
   await page.getByTestId('imprimer-affichette').click()
   await expect.poll(() => page.evaluate(() => (window as unknown as { impressions: number }).impressions)).toBe(2)
 })
@@ -91,6 +95,7 @@ test('si l’affichette ne se charge pas, la liste reste et la barre du compte l
   await page.route(/\/assets\/Affichette-[^/]*\.js$/, (route) => route.abort())
   const ligne = page.locator('button.ligne').first()
   await ligne.click()
+  await ouvrirRepliFinal(page)
   await page.getByTestId('imprimer-affichette').click()
   await expect(page.getByTestId('annonce')).toContainText('L’affichette n’a pas pu se charger')
   await expect(page.getByTestId('liste').getByRole('listitem').first()).toBeVisible()
@@ -105,6 +110,7 @@ test('si l’affichette ne se charge pas, la liste reste et la barre du compte l
 test('un second échec de l’affichette est annoncé de nouveau (S317)', async ({ page }) => {
   await page.route(/\/assets\/Affichette-[^/]*\.js$/, (route) => route.abort())
   await page.locator('button.ligne').first().click()
+  await ouvrirRepliFinal(page)
   await page.getByTestId('imprimer-affichette').click()
   const annonce = page.getByTestId('annonce')
   await expect(annonce).toContainText('L’affichette n’a pas pu se charger')
@@ -113,6 +119,7 @@ test('un second échec de l’affichette est annoncé de nouveau (S317)', async 
   await annonce.evaluate((e) => {
     e.setAttribute('data-premiere', 'oui')
   })
+  await ouvrirRepliFinal(page)
   await page.getByTestId('imprimer-affichette').click()
   await expect(page.locator('[data-testid="compte"] [data-premiere]')).toHaveCount(0)
   await expect(annonce).toContainText('L’affichette n’a pas pu se charger')

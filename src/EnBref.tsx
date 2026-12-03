@@ -12,19 +12,35 @@ import { t } from './i18n'
  * lignes, rien de nouveau calculé : la catégorie, l'état d'après les
  * horaires publiés, l'adresse — chacune seulement si elle est connue (S308).
  */
-export function EnBref({ brasserie, maintenant }: { brasserie: Brasserie; maintenant?: Date }) {
+export function EnBref({
+  brasserie,
+  maintenant,
+  sansCategorie = false,
+}: {
+  brasserie: Brasserie
+  maintenant?: Date
+  sansCategorie?: boolean
+}) {
   const horloge = useMinute()
   const instant = maintenant ?? horloge
   const bloc = blocPrincipal(brasserie)
+  if (sansCategorie && bloc === undefined && !adresseDeRue(brasserie)) return null
   return (
     <dl className="fiche-en-bref" data-testid="fiche-en-bref">
-      <dt>{t('Ce qu’on peut y faire')}</dt>
-      {/* Une catégorie déduite ne s'affirme pas en tête (revue Marie S308) :
-          la réserve est là, pas seulement dans la provenance en bas. */}
-      <dd data-testid="en-bref-categorie">
-        {t(CATEGORIES[brasserie.cat])}
-        {brasserie.conf === 'faible' && t(' (à vérifier)')}
-      </dd>
+      {/* Dans la fiche, la ligne juste au-dessus dit déjà la catégorie, et
+          « Vérifiez avant d'y aller. » pour une confiance faible : la fiche ne
+          la répète pas (S399, #343, audit du 02/12). L'aperçu des lots, sans
+          ligne, la garde. Une catégorie déduite ne s'affirme pas (revue Marie
+          S308) : la réserve est là, pas seulement dans la provenance en bas. */}
+      {!sansCategorie && (
+        <>
+          <dt>{t('Ce qu’on peut y faire')}</dt>
+          <dd data-testid="en-bref-categorie">
+            {t(CATEGORIES[brasserie.cat])}
+            {brasserie.conf === 'faible' && t(' (à vérifier)')}
+          </dd>
+        </>
+      )}
       {/* S308 : ce qui n'est pas connu n'a pas de ligne ; la fiche le dit
           une fois, juste dessous (`CeQuiManque`). */}
       {bloc !== undefined && (

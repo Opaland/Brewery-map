@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs'
 import { DONNEES, NOUVEAUTES } from '../../src/core/nouveautes'
 import { attendreGarde } from './garde'
 import { expect, test } from './position'
-import { choisirCommune, communeSeulementOsm, sansTuiles, versLaCarte, ouvrirFiltres } from './reseau'
+import { choisirCommune, communeSeulementOsm, ouvrirFiltres, ouvrirRepliFinal, sansTuiles, versLaCarte } from './reseau'
 
 /**
  * S21 — retours de Cédric du 16/10 : « Je veux pouvoir chercher partout »,
@@ -37,6 +37,7 @@ test.describe('chercher une commune de départ, partout en France', () => {
     await expect(page.getByTestId('compte')).toContainText(`brasseries à moins de 30 km de ${libelle}`)
     await page.locator('button.ligne').first().click()
     const fiche = page.getByTestId('fiche')
+    await ouvrirRepliFinal(page)
     await expect(fiche.getByTestId('fiche-source').getByRole('link')).toHaveText('openstreetmap.org (nouvel onglet)')
     await expect(page.locator('button.ligne').first()).toContainText('Repérée sur OpenStreetMap')
     // Distincte sans ouvrir la fiche ; la fiche dit où corriger, et où mène « Y aller ».

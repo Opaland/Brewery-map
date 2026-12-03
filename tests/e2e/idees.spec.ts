@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { expect, test } from './position'
-import { derniereCopie, ouvrirFiltres, releverCopies, sansTuiles, versLaCarte } from './reseau'
+import { derniereCopie, ouvrirFiltres, ouvrirRepliFinal, releverCopies, sansTuiles, versLaCarte } from './reseau'
 
 /** S27 — les meilleures idées de la veille concurrentielle (docs/VEILLE-CONCURRENCE.md). */
 test.beforeEach(async ({ page }) => {
@@ -49,6 +49,7 @@ test('la carte a sa légende, visible', async ({ page }) => {
 test('la provenance dit quoi faire avant de partir, selon la confiance', async ({ page }) => {
   await page.goto('/')
   await page.locator('button.ligne').first().click()
+  await ouvrirRepliFinal(page)
   await expect(page.getByTestId('fiche-provenance')).toBeVisible()
   await expect(page.getByTestId('fiche-confiance')).toHaveText(/^(La source décrit précisément ce qu’on peut faire sur place\.|La source cite la vente ou l’accueil, avec des réserves ou des manques.|Ce qu’on peut y faire est probable, pas établi par la source : .*avant d’y aller\.|Rien n’établit encore ce qu’on peut y faire\.)$/)
 })

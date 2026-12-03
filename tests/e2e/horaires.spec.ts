@@ -37,14 +37,19 @@ test('« En bref » dit ce qu’on peut y faire ; ce qui manque est dit une fois
   await page.getByTestId('recherche').fill('oullins')
   await page.locator('button.ligne', { hasText: 'Bulles d’Orge' }).or(page.locator('button.ligne', { hasText: "Bulles d'Orge" })).first().click()
   const bref = page.getByTestId('fiche-en-bref')
-  await expect(bref.getByTestId('en-bref-categorie')).toHaveText('À confirmer')
+  // La catégorie est dite par la ligne, pas répétée dans la fiche (S399).
+  await expect(bref.getByTestId('en-bref-categorie')).toHaveCount(0)
+  await expect(page.locator('li.ouverte .badge')).toContainText('À confirmer')
   // Ni adresse ni horaires : pas de ligne vide dans « En bref ».
   await expect(bref.getByTestId('en-bref-ou')).toHaveCount(0)
   await expect(bref.getByTestId('en-bref-maintenant')).toHaveCount(0)
   await expect(page.getByTestId('fiche-manque')).toContainText('Pas encore dans la fiche : son adresse, son téléphone, ses horaires')
-  // « En bref » vient avant tout le reste de la fiche, et avant la note pour soi.
+  // Sans adresse ni horaires, « En bref » n'a plus rien à dire et se tait
+  // (S399 : la catégorie est sur la ligne). Les actions, puis ce qui manque,
+  // viennent avant la note pour soi.
+  await expect(page.getByTestId('fiche-en-bref')).toHaveCount(0)
   const ordre = await page.getByTestId('fiche').evaluate((f) =>
-    ['fiche-en-bref', 'fiche-manque', 'ma-note'].map((id) => [...f.querySelectorAll('[data-testid]')].findIndex((e) => e.getAttribute('data-testid') === id)),
+    ['fiche-actions', 'fiche-manque', 'ma-note'].map((id) => [...f.querySelectorAll('[data-testid]')].findIndex((e) => e.getAttribute('data-testid') === id)),
   )
   expect(ordre).toEqual([...ordre].sort((a, b) => a - b))
   expect(ordre.every((i) => i >= 0)).toBe(true)
