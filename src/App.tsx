@@ -710,6 +710,19 @@ export function App({
     // `data-suite` : l'état de la suite des fiches (S294), lu par les tests
     // qui doivent la savoir arrivée avant de lire la liste.
     <div className="page" data-suite={suite.etat}>
+      {/* S391 (#338, audit du 02/12) : 24 arrêts de tabulation séparaient le
+          haut de la page de la première brasserie. Premier élément
+          focalisable, peint au focus seulement. */}
+      <a
+        className="evitement evitement-haut"
+        href="#titre-liste"
+        onClick={(e) => {
+          e.preventDefault()
+          allerA('titre-liste')
+        }}
+      >
+        {t('Aller à la liste des brasseries')}
+      </a>
       <header className="entete">
         <div className="marque">
           {/* Le logo en ligne, pour que sa mousse monte une fois à l'ouverture

@@ -73,6 +73,7 @@ export const EN: Readonly<Record<string, string>> = {
   "Un favori est fermé : {nom}. Il ne paraît plus dans la liste autour du départ ni dans la tournée ; son nom tapé dans la recherche rouvre sa fiche.": "One favourite has closed: {nom}. It no longer appears in the list around the starting point nor in the tour; typing its name in the search opens its page again.",
   "{n} favoris sont fermés : {liste}. Ils ne paraissent plus dans la liste autour du départ ni dans la tournée ; leur nom tapé dans la recherche rouvre leur fiche.": "{n} favourites have closed: {liste}. They no longer appear in the list around the starting point nor in the tour; typing their name in the search opens their page again.",
   "Aller à la carte": "Go to the map",
+  "Aller à la liste des brasseries": "Skip to the list of breweries",
   "(pas encore visitées)": "(not yet visited)",
   "(de votre carnet)": "(from your logbook)",
   "(de votre carnet, plus 1 cachée : cochez OpenStreetMap dans « Plus de filtres »)": "(from your logbook, plus 1 hidden: tick OpenStreetMap in “More filters”)",
