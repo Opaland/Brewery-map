@@ -316,8 +316,8 @@ a { color: inherit; }
   width: 24px;
   height: 24px;
   border-radius: 50%;
-  border: 2px solid #fff;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+  border: 2px solid var(--marqueur-bord);
+  box-shadow: var(--ombre-marqueur);
   padding: 0;
   cursor: pointer;
 }
@@ -345,14 +345,14 @@ a { color: inherit; }
    page, c'est lui qui la détache. */
 .carte, .legende-carte { --cat-0: #a35200; --cat-1: #2e7d32; --cat-2: #1d5f9a; --cat-3: #5f6368; --cat-4: #6a3d9a; --carte-encre: #241c14; --carte-focus: #7a3410; }
 @media (prefers-color-scheme: dark) {
-  .legende-carte [class^='cat-'] .pastille { border: 2px solid #fff; box-sizing: border-box; }
+  .legende-carte [class^='cat-'] .pastille { border: 2px solid var(--marqueur-bord); box-sizing: border-box; }
 }
 
 .marqueur-groupe {
   width: 34px;
   height: 34px;
-  background: #7a3410;
-  color: #fff;
+  background: var(--groupe-fond);
+  color: var(--texte-sur-groupe);
   font: 600 0.85rem var(--font-sans);
 }
 
@@ -360,8 +360,8 @@ a { color: inherit; }
   width: 14px;
   height: 14px;
   border-radius: 50%;
-  background: #fff;
-  border: 3px solid #1e2b23;
+  background: var(--depart-fond);
+  border: 3px solid var(--depart-bord);
   /* Au-dessus des marqueurs : un marqueur de la commune de départ le
      recouvrait en zoomant (S39). Il ne capte pas le toucher, pour que le
      marqueur dessous reste choisissable. 1 et pas plus : les contrôles de
@@ -546,8 +546,8 @@ ul.fiche-liens { list-style: none; margin: var(--espace-2) 0 0; padding: 0; }
 }
 .legende-carte li { display: inline-flex; align-items: center; gap: var(--espace-2); }
 /* Bord blanc comme le marqueur : visible aussi en thème sombre (audit S26, m2 : 1,17:1). */
-.pastille-groupe { background: #7a3410; border: 2px solid #fff; box-sizing: border-box; }
-.pastille-depart { background: #fff; border: 3px solid #1e2b23; box-sizing: border-box; }
+.pastille-groupe { background: var(--groupe-fond); border: 2px solid var(--marqueur-bord); box-sizing: border-box; }
+.pastille-depart { background: var(--depart-fond); border: 3px solid var(--depart-bord); box-sizing: border-box; }
 
 /* ════════════════════════════════════════════════════════════════════════
    Design system v2 « cuivre et houblon » (S28, demande de Cédric du 16/10 :
@@ -574,6 +574,24 @@ ul.fiche-liens { list-style: none; margin: var(--espace-2) 0 0; padding: 0; }
   --font-titre: 'Fraunces Variable', Georgia, 'Times New Roman', serif;
   --font-sans: 'Inter Variable', system-ui, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
   --texte-vedette: 2rem;
+  /* S395 (#339) : les couleurs qui ne suivent pas le thème, nommées par leur
+     rôle plutôt qu'écrites en dur (mêmes valeurs qu'avant). */
+  --entete-debut: #7a3410;
+  --entete-fin: #9c4a17;
+  --texte-sur-entete: #fff;
+  --entete-voile: rgba(255, 255, 255, 0.14);
+  --entete-voile-bord: rgba(255, 255, 255, 0.55);
+  --ombre-logo: 0 2px 8px rgba(0, 0, 0, 0.25);
+  --ombre-champ: inset 0 1px 2px rgba(60, 40, 20, 0.05);
+  --cuivre-appuye: #7a3410;
+  --marqueur-bord: #fff;
+  --ombre-marqueur: 0 1px 4px rgba(0, 0, 0, 0.35);
+  --groupe-fond: #7a3410;
+  --texte-sur-groupe: #fff;
+  --depart-fond: #fff;
+  --depart-bord: #1e2b23;
+  --impression-fond: #fff;
+  --impression-encre: #000;
 }
 @media (prefers-color-scheme: dark) {
   :root {
@@ -599,19 +617,19 @@ body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
 .entete {
   margin: 0 calc(-1 * var(--espace-7));
   padding: var(--espace-8) var(--espace-7) var(--espace-7);
-  background: linear-gradient(135deg, #7a3410 0%, #9c4a17 100%);
-  color: #fff;
+  background: linear-gradient(135deg, var(--entete-debut) 0%, var(--entete-fin) 100%);
+  color: var(--texte-sur-entete);
   border-radius: 0 0 var(--rayon-lg) var(--rayon-lg);
   box-shadow: var(--ombre);
 }
 .entete .marque { display: flex; align-items: center; gap: var(--espace-6); }
-.entete .logo { width: 48px; height: 48px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25); flex: none; }
+.entete .logo { width: 48px; height: 48px; border-radius: 12px; box-shadow: var(--ombre-logo); flex: none; }
 .entete h1 { font-family: var(--font-titre); font-weight: 700; font-size: var(--texte-vedette); line-height: 1.1; margin: 0; letter-spacing: -0.01em; }
-.entete .sous-titre { color: #fff; opacity: 1; margin-top: var(--espace-4); font-size: 1rem; }
-.entete .champ-aide, .entete a, .entete button { color: #fff; }
+.entete .sous-titre { color: var(--texte-sur-entete); opacity: 1; margin-top: var(--espace-4); font-size: 1rem; }
+.entete .champ-aide, .entete a, .entete button { color: var(--texte-sur-entete); }
 .entete button {
-  background: rgba(255, 255, 255, 0.14);
-  border: 1px solid rgba(255, 255, 255, 0.55);
+  background: var(--entete-voile);
+  border: 1px solid var(--entete-voile-bord);
   border-radius: var(--rayon-pilule);
   min-height: 44px;
   padding: 0 var(--espace-7);
@@ -669,7 +687,7 @@ button:disabled { opacity: 0.75; border-style: dashed; cursor: not-allowed; }
   border-radius: var(--rayon-md);
   border: 1.5px solid var(--gris-vert-clair);
   background: var(--blanc-carte);
-  box-shadow: inset 0 1px 2px rgba(60, 40, 20, 0.05);
+  box-shadow: var(--ombre-champ);
 }
 .champ input[type='search']:focus, .champ select:focus { border-color: var(--cuivre); outline: 3px solid var(--cuivre-pale); outline-offset: 0; }
 .champ > span { font-weight: 600; }
@@ -798,10 +816,10 @@ input[type='search']::-webkit-search-cancel-button {
 
 /* 1. Le focus sur l'en-tête cuivré : blanc (6,17:1 au moins), le cuivre vif
    y faisait 1,51:1. */
-.entete :focus-visible { outline-color: #fff; }
+.entete :focus-visible { outline-color: var(--texte-sur-entete); }
 /* Le texte centré dans ses 44 px : l'anneau de focus ne mord plus le sous-titre. */
 .installer-repli summary { min-height: 44px; display: list-item; padding: 12px 0; margin-top: var(--espace-2); cursor: pointer; font-size: var(--texte-secondaire); line-height: 20px; }
-.entete .installer-repli .champ-aide { color: #fff; margin-top: var(--espace-2); }
+.entete .installer-repli .champ-aide { color: var(--texte-sur-entete); margin-top: var(--espace-2); }
 
 /* 3. Le compte, plus discret. Sur un écran bas, il reste collé — décollé, il
    sortait de l'écran pendant qu'on réglait la distance (revue adverse S28 :
@@ -856,7 +874,7 @@ input[type='search']::-webkit-search-cancel-button {
 /* 9. Survol du bouton principal : un cuivre plus sombre (le cuivre vif
    faisait 4,09:1 sous le blanc), et seulement là où le survol existe. */
 @media (hover: hover) {
-  .depart-actions .bouton-principal:hover { background: #7a3410; border-color: #7a3410; }
+  .depart-actions .bouton-principal:hover { background: var(--cuivre-appuye); border-color: var(--cuivre-appuye); }
 }
 @media (hover: hover) and (prefers-color-scheme: dark) {
   .depart-actions .bouton-principal:hover { background: var(--cuivre-vif); border-color: var(--cuivre-vif); }
@@ -1048,10 +1066,10 @@ input[type='search']::-webkit-search-cancel-button {
 .affichette { display: none; }
 @media print {
   body.imprime-affichette > *:not(.affichette) { display: none !important; }
-  body.imprime-affichette { background: #fff; }
+  body.imprime-affichette { background: var(--impression-fond); }
   .imprime-affichette .affichette {
     display: block;
-    color: #000;
+    color: var(--impression-encre);
     font-family: 'Inter Variable', Arial, sans-serif;
     text-align: center;
     padding: 1cm;
@@ -1070,7 +1088,7 @@ input[type='search']::-webkit-search-cancel-button {
    marqueur choisi (anneau foncé sur blanc ; le cuivre vif du thème sombre
    ne faisait que 1,25:1 sur les tuiles, S307). */
 .marqueur-groupe.contient-choisie {
-  box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--carte-encre);
+  box-shadow: 0 0 0 3px var(--marqueur-bord), 0 0 0 6px var(--carte-encre);
 }
 
 /* S44 : « Quoi de neuf ? », replié dans le pied de page. */

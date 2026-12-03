@@ -61,3 +61,31 @@ describe('les survols et les appuis (A27)', () => {
     expect(toutes.some((r) => /button:disabled|:disabled/.test(r.selecteur))).toBe(true)
   })
 })
+
+/**
+ * S395 (#339, audit du 02/12, constat 13) : une couleur se change à un seul
+ * endroit, son jeton ; et DESIGN.md dit exactement les jetons de couleur.
+ */
+describe('les couleurs vivent dans les jetons (S395)', () => {
+  const COULEUR = /#[0-9a-fA-F]{3,8}\b|\b(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch)\(/
+  it('une couleur littérale n’est que la valeur d’une propriété personnalisée', () => {
+    const fautives = sansCommentaires
+      .split(/[;{}]/)
+      .map((d) => d.trim())
+      .filter((d) => COULEUR.test(d) && !/^--[\w-]+\s*:/.test(d))
+    expect(fautives).toEqual([])
+  })
+
+  it('DESIGN.md cite chaque jeton de couleur du CSS, et rien qui n’y soit pas', () => {
+    const design = readFileSync('docs/DESIGN.md', 'utf8')
+    const jetonsCouleur = new Set(
+      [...sansCommentaires.matchAll(/(--[\w-]+)\s*:\s*([^;{}]+)/g)]
+        .filter((m) => COULEUR.test(m[2]))
+        .map((m) => m[1]),
+    )
+    const cites = new Set([...design.matchAll(/`(--[\w-]+)`/g)].map((m) => m[1]))
+    const definis = new Set([...sansCommentaires.matchAll(/(--[\w-]+)\s*:/g)].map((m) => m[1]))
+    expect([...jetonsCouleur].filter((j) => !cites.has(j)).sort()).toEqual([])
+    expect([...cites].filter((j) => !definis.has(j)).sort()).toEqual([])
+  })
+})
