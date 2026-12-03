@@ -135,6 +135,14 @@ describe('S390 (#334) : le nom exact de la commune d’abord', () => {
     expect(nomExact(paris, 'pari')).toBe(false)
   })
 
+  it('ne colle pas deux mots en un (code review du 03/12)', () => {
+    const laBastide: CommuneFrance = ['La Bastide', '83', 43.73, 6.62]
+    const laroche: CommuneFrance = ['Laroche', '89', 47.98, 3.46]
+    expect(nomExact(laBastide, 'labastide')).toBe(false)
+    expect(nomExact(laroche, 'la roche')).toBe(false)
+    expect(nomExact(laBastide, 'la bastide')).toBe(true)
+  })
+
   it('un département tapé doit correspondre', () => {
     expect(nomExact(paris, 'Paris 75')).toBe(true)
     expect(nomExact(paris, 'Paris 71')).toBe(false)

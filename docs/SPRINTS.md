@@ -3281,3 +3281,11 @@ Les captures avant et après sont dans `docs/captures/refonte/`. Le logo (#340) 
 ## S401 — Une brasserie lisible dès le premier écran du téléphone *(03/12, backlog autonome, #341, D2)*
 
 `docs/stories/S401.md`. Sur téléphone, l'en-tête tient sur une ligne (le logo, le nom, « Installer »), et la phrase d'accroche reste au lecteur d'écran. Le champ de la commune de départ se replie derrière « Une commune » ; « Autour de moi » reste proposé d'emblée. À 390 × 844, la première brasserie passe de 739 à 482 px, et deux sont peintes au-dessus de la barre.
+
+## Code review du 03/12 *(fin de routine, demande de Cédric du 03/12)*
+
+Revue du code de tout ce qui a été mergé le 03/12 (#351 à #366). Corrigé, chacun avec un test vu rouge :
+- `nomExact` (`src/core/communes.ts`) collait les mots, et « labastide » désignait « La Bastide » ; les mots se comparent maintenant un à un.
+- Une fiche fermée dit « Fermée » avant sa rangée d'actions (`src/Fiche.tsx`).
+
+Le reste à faire et les défauts de faible gravité sont dans #367.

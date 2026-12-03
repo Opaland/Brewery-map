@@ -136,11 +136,14 @@ export function communeLaPlusProche(
  * pas Paris-l'Hôpital : sans nom exact, rien n'est choisi d'office.
  */
 export function nomExact(c: CommuneFrance, texte: string): boolean {
-  const { mots, dep } = lire(texte)
+  // L'apostrophe vaut une espace, des deux côtés : « l'abergement » et
+  // « l abergement » sont le même nom (revue adverse S390). Les mots se
+  // comparent un à un : coller « la bastide » en « labastide » désignait
+  // une autre commune (code review du 03/12).
+  const { mots, dep } = lire(texte.replace(APOSTROPHES, ' '))
   if (mots.length === 0) return false
   if (dep !== undefined && c[1] !== dep) return false
-  // Sans espaces : « l abergement » et « l'abergement » sont le même nom (revue adverse S390).
-  return normaliser(c[0].replace(APOSTROPHES, '')).replace(/ /g, '') === mots.join('')
+  return normaliser(c[0].replace(APOSTROPHES, ' ')).split(' ').filter((m) => m !== '').join(' ') === mots.join(' ')
 }
 
 /** Les communes au nom exact d'abord, les autres ensuite, chacune dans son ordre. */
