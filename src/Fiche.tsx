@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { t } from './i18n'
 import { EnFrancais } from './EnFrancais'
 import { LienExterne } from './LienExterne'
+import { Icone } from './Icone'
 import { motsExpliques } from './core/lexique'
 import {
   avertissementHoraires,
@@ -67,6 +68,7 @@ function BoutonPartager({ nom }: { nom: string }) {
   return (
     <>
       <button type="button" onClick={partager} data-testid="bouton-partager">
+        <Icone nom="partager" />
         {t('Partager')}
         <span className="lecteur-seul"> {nom}</span>
       </button>
@@ -305,14 +307,16 @@ export function Fiche({
           s'annonçaient « Retirer…, activé », contradictoire (revue code S9).
         */}
         <button type="button" onClick={onBasculerFavori} data-testid="bouton-favori">
-          {favori ? t('★ Retirer de mes favoris') : t('☆ Ajouter à mes favoris')}
+          <Icone nom={favori ? 'favori' : 'favori-vide'} />
+          {favori ? t('Retirer de mes favoris') : t('Ajouter à mes favoris')}
           {pour}
         </button>
         {/* Mon carnet (S35) : le jour seulement, gardé sur l'appareil. */}
         <button type="button" onClick={onBasculerVisite} data-testid="bouton-visite">
+          {visite !== undefined && <Icone nom="visite" />}
           {visite === undefined
             ? t('J’y suis allé·e')
-            : t('✓ Visitée le {date} — retirer du carnet', { date: libelleVerification(visite) })}
+            : t('Visitée le {date} — retirer du carnet', { date: libelleVerification(visite) })}
           {pour}
         </button>
         <BoutonPartager nom={brasserie.n} />
@@ -359,6 +363,7 @@ export function Fiche({
           (revue UI/UX du 16/10, 1 073 px pour 839). */}
       <div className="depart-actions fiche-refermer">
         <button type="button" onClick={onRefermer} data-testid="refermer-fiche">
+          <Icone nom="refermer" />
           {t('Refermer la fiche')}
         </button>
       </div>

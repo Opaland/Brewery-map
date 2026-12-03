@@ -23,7 +23,7 @@ test('S393 : « Tout afficher » lève les filtres, garde le favori et la distan
   const nom = await page.locator('button.ligne').nth(1).getAttribute('data-nom')
   await page.locator('button.ligne').nth(1).click()
   await page.getByTestId('bouton-favori').click()
-  await expect(page.getByTestId('bouton-favori')).toHaveText(/^★ Retirer de mes favoris /)
+  await expect(page.getByTestId('bouton-favori')).toHaveText(/^Retirer de mes favoris /)
   // Une distance choisie, qui doit rester.
   const rayon = page.getByTestId('rayon')
   await rayon.fill((await rayon.getAttribute('max')) ?? '')

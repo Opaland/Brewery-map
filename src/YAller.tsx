@@ -2,6 +2,7 @@ import { phrasePosition } from './core/fiche'
 import { liensItineraire, plateformeDe } from './core/itineraire'
 import type { Brasserie } from './core/schema'
 import { t } from './i18n'
+import { Icone } from './Icone'
 import { LienExterne } from './LienExterne'
 
 /**
@@ -24,6 +25,7 @@ export function YAller({ brasserie }: { brasserie: Brasserie }) {
         {liensItineraire(brasserie, plateformeDe(navigator.userAgent)).map((l) => (
           <li key={l.appli}>
             <LienExterne href={l.url}>
+              <Icone nom="itineraire" />
               {l.appli}
               <span className="lecteur-seul">{t(' : itinéraire vers {nom}', { nom: brasserie.n })}</span>
             </LienExterne>

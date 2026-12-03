@@ -1,3 +1,4 @@
+import { Icone } from './Icone'
 import { t } from './i18n'
 import { EnFrancais } from './EnFrancais'
 import { useEffect, useMemo, useRef } from 'react'
@@ -102,21 +103,21 @@ export function Liste({
                 {favori && (
                   <span className="ligne-favori" data-testid="marque-favori">
                     {' '}
-                    <span aria-hidden="true">★</span>
+                    <Icone nom="favori" />
                     <span className="lecteur-seul">{t('(favori)')}</span>
                   </span>
                 )}
                 {notes.has(brasserie.n) && (
                   <span className="ligne-visite" data-testid="marque-note">
                     {' '}
-                    <span aria-hidden="true">✎</span>
+                    <Icone nom="note" />
                     <span className="lecteur-seul">{t('(avec ma note)')}</span>
                   </span>
                 )}
                 {visite !== undefined && (
                   <span className="ligne-visite" data-testid="marque-visite">
                     {' '}
-                    <span aria-hidden="true">✓</span>
+                    <Icone nom="visite" />
                     <span className="lecteur-seul">{t('(visitée le {date})', { date: libelleVerification(visite) })}</span>
                   </span>
                 )}
