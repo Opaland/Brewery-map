@@ -36,6 +36,8 @@
     "src/Horaires.tsx",
     "src/YAller.tsx",
     "src/LienExterne.tsx",
+    "src/Icone.tsx",
+    "src/icones.tsx",
     "src/EnFrancais.tsx",
     "src/EnBref.tsx",
     "src/Fiche.tsx",

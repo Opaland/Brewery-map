@@ -3256,3 +3256,12 @@ Le lien de source de la provenance passe de 19 à 24 px de haut (WCAG 2.5.8). «
 
 `docs/stories/S397.md`. Quinze sélecteurs étaient écrits deux fois dans `src/index.css`, une fois dans la couche de S1 et une fois dans celle de S28. Ils sont fondus, et les déclarations mortes retirées, comme le `font-size` de `.fiche dt` ou les bords de `.bouton-lien` et `.depart-a-choisir`. `tests/unit/jetons-css.test.ts` vérifie qu'un même sélecteur n'ouvre qu'une règle hors `@media`. Les propriétés calculées n'ont pas bougé : aucune différence sur l'accueil, la recherche de commune, la fiche, un favori, à deux largeurs et dans les trois thèmes. Un premier essai avait déplacé la règle des légendes sous `.depart-a-choisir legend` : la comparaison l'a vu, et la règle a été remise avant.
 
+## S398 — Des icônes dessinées à côté des libellés *(03/12, backlog autonome, #348, D9)*
+
+`docs/stories/S398.md`. Les glyphes ★ ☆ ✎ ✓, dessinés par la police du téléphone, sont remplacés par dix icônes SVG en ligne (`src/Icone.tsx`, `src/icones.tsx`). Ces icônes sont cachées au lecteur d'écran et suivent la couleur du texte. Elles accompagnent aussi « Appeler », les liens d'itinéraire, le site, Untappd, « Partager » et « Refermer la fiche ». Les textes traduits ne portent plus d'icône. Trois tests tiennent le tout :
+- `tests/composants/icone.test.tsx` ;
+- `tests/unit/icones.test.ts`, qui ne trouve aucun glyphe dans `src/`, `index.html` ni le README ;
+- `tests/e2e/icones.spec.ts`, qui vérifie sur douze fiches réelles qu'aucune icône n'est sans libellé.
+
+Les captures avant et après sont dans `docs/captures/refonte/`. Le logo (#340) attend le choix de Cédric entre les trois pistes montrées le 03/12.
+

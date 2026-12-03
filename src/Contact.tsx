@@ -1,6 +1,7 @@
 import { lienTelephone, numerosAppelables } from './core/fiche'
 import type { Brasserie } from './core/schema'
 import { t } from './i18n'
+import { Icone } from './Icone'
 import { LienExterne } from './LienExterne'
 
 /**
@@ -19,6 +20,7 @@ export function Contact({ brasserie }: { brasserie: Brasserie }) {
       <>
         {cites.map((tel) => (
           <a key={tel} className="bouton-appeler" href={lienTelephone(tel)}>
+            <Icone nom="appeler" />
             {t('Appeler le {tel} (numéro cité par la source, non revérifié)', { tel })}
           </a>
         ))}
@@ -41,6 +43,7 @@ export function Contact({ brasserie }: { brasserie: Brasserie }) {
       {titre}
       {contact.tel !== undefined && (
         <a className="bouton-appeler" href={lienTelephone(contact.tel)}>
+          <Icone nom="appeler" />
           {t('Appeler le {tel}', { tel: contact.tel })}
         </a>
       )}
@@ -49,12 +52,14 @@ export function Contact({ brasserie }: { brasserie: Brasserie }) {
         <p className="fiche-liens">
           {contact.site !== undefined && (
             <LienExterne href={contact.site}>
+              <Icone nom="site" />
               {t('Site de la brasserie')}
               {pour}
             </LienExterne>
           )}
           {contact.untappd !== undefined && (
             <LienExterne href={contact.untappd}>
+              <Icone nom="bieres" />
               {t('Untappd (avis sur les bières)')}
               {pour}
             </LienExterne>

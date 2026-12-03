@@ -308,6 +308,19 @@ ul.fiche-liens { list-style: none; margin: var(--espace-2) 0 0; padding: 0; }
   border: 0;
 }
 
+/* Les icônes (S398, #348) : à la taille du texte qu'elles précèdent, dans sa
+   couleur (`currentColor`, posé par `src/Icone.tsx`). 1,15 em : à 1 em, l'étoile
+   et le globe paraissaient plus petits que les capitales voisines. */
+.icone {
+  width: 1.15em;
+  height: 1.15em;
+  flex: none;
+  vertical-align: -0.2em;
+  margin-inline-end: var(--espace-2);
+}
+/* Dans le nom d'une ligne, une espace sépare déjà la marque du nom. */
+.ligne-nom .icone { margin-inline-end: 0; }
+
 .fiche-bieres { margin-bottom: var(--espace-6); }
 .fiche-bieres p { margin: 0; }
 .fiche-bieres ul { margin: var(--espace-2) 0 0; padding-left: var(--espace-8); }

@@ -17,7 +17,7 @@ test('« J’y suis allé·e » note la visite du jour ; la ligne le dit ; un se
   // Le nom de la brasserie suit, pour un lecteur d'écran seulement (S295).
   await expect(bouton).toHaveText(/^J’y suis allé·e /)
   await bouton.click()
-  await expect(bouton).toHaveText(/^✓ Visitée le 17 octobre 2026 — retirer du carnet /)
+  await expect(bouton).toHaveText(/^Visitée le 17 octobre 2026 — retirer du carnet /)
   // Lu par le lecteur d'écran, pas seulement une coche.
   await expect(page.locator(`button.ligne[data-nom="${nom}"]`)).toHaveAccessibleName(
     /\(visitée le 17 octobre 2026\)/,
