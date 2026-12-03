@@ -35,7 +35,7 @@ import {
   type Criteres,
 } from './core/recherche'
 import { libelleDepartement } from './core/departements'
-import { phraseCarnetCacheParOsm, resumeDesFiltres, type EtatFiltres } from './core/filtres'
+import { filtresActifs, phraseCarnetCacheParOsm, resumeDesFiltres, type EtatFiltres } from './core/filtres'
 import { libelleVerification } from './core/fiche'
 import { DONNEES, NOUVEAUTES } from './core/nouveautes'
 import { lireRaccourci } from './core/raccourcis'
@@ -983,6 +983,33 @@ export function App({
             </MesFavoris>
           </div>
         </details>
+        {/* S393 (#335) : les filtres sont gardés d'une visite à l'autre ; un
+            geste les lève tous, sans toucher au carnet, au départ ni à la
+            distance. Hors du repli, pour qu'on le voie replié. */}
+        {filtresActifs(etatFiltres).length > 0 && (
+          <button
+            type="button"
+            className="tout-afficher"
+            onClick={() => {
+              const d = PREFERENCES_DEFAUT
+              setDepartement(undefined)
+              setCategories(d.categories)
+              setType(d.type)
+              setFavorisSeulement(d.favorisSeulement)
+              setFavorisParRaccourci(false)
+              setAvecOsm(d.avecOsm)
+              setPasVisitees(d.pasVisitees)
+              setCarnetSeulement(d.carnetSeulement)
+              setCeWeekEnd(false)
+              // Le bouton disparaît sous le focus : il va au compte, qui dit le
+              // nouveau nombre (revue adverse S393, WCAG 2.4.3 ; comme S319).
+              focusApresGeste(null)
+            }}
+            data-testid="tout-afficher"
+          >
+            {t('Tout afficher')}
+          </button>
+        )}
       </section>
 
       {/* Rien à portée (depuis Lille) : où est la plus proche, et ce que

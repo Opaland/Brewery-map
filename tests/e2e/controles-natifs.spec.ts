@@ -88,10 +88,14 @@ test('S392 (Inès) : le focus du zoom est le contour de l’application, pas l�
   await versLaCarte(page)
   const zoom = page.getByRole('button', { name: 'Zoomer', exact: true })
   await expect(zoom).toBeVisible()
+  // Une touche d'abord, puis le focus posé : le navigateur montre alors le
+  // focus comme au clavier. Maj+Tab puis Tab ne revenait pas toujours au zoom
+  // (des marqueurs arrivent entre-temps dans l'ordre de tabulation : porte
+  // instable sur #356).
+  await page.keyboard.press('Shift')
   await zoom.focus()
-  await page.keyboard.press('Shift+Tab')
-  await page.keyboard.press('Tab')
   await expect(zoom).toBeFocused()
+  expect(await zoom.evaluate((e) => e.matches(':focus-visible'))).toBe(true)
   const style = await zoom.evaluate((e) => {
     const s = getComputedStyle(e)
     return { outline: s.outlineStyle, largeur: s.outlineWidth, ombre: s.boxShadow }

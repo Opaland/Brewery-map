@@ -888,6 +888,18 @@ input[type='search']::-webkit-search-cancel-button {
 .plus-de-filtres > summary { display: list-item; min-height: 44px; padding: 12px 0; line-height: 20px; cursor: pointer; font-weight: 600; }
 .plus-de-filtres[open] > summary { margin-bottom: var(--espace-4); }
 .plus-de-filtres-corps { display: grid; gap: var(--espace-6); padding-bottom: var(--espace-6); }
+/* S393 (#335) : « Tout afficher », sous le repli, visible replié. */
+.tout-afficher {
+  font: inherit;
+  min-height: 44px;
+  margin-top: var(--espace-4);
+  padding: 0 var(--espace-7);
+  border-radius: var(--rayon-md);
+  border: 1px solid var(--cuivre);
+  background: var(--blanc-carte);
+  color: var(--encre);
+  cursor: pointer;
+}
 
 /* Aller de la liste à la carte et retour : sur téléphone seulement. */
 .aller-vers {

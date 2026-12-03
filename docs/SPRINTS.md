@@ -3235,3 +3235,7 @@ La revue adverse a trouvé trois défauts, corrigés : le chemin « Compter depu
 - le focus du zoom, qui prend le contour au cuivre.
 
 Le lien de source de la provenance passe de 19 à 24 px de haut (WCAG 2.5.8). « Appeler » a une marge intérieure et son texte est centré. Les captures avant et après sont dans `docs/captures/refonte/`. La revue adverse a renforcé le test du zoom. Inès a fait changer l'anneau de focus bleu de MapLibre.
+
+## S393 — Les filtres actifs se nomment, et « Tout afficher » les lève *(03/12, backlog autonome, refonte R3, #335)*
+
+`docs/stories/S393.md`. Le résumé replié compte puis nomme les filtres actifs (« 2 filtres actifs : 73 · Savoie, ce qu’on peut y faire (2 sur 5) »), trois au plus. « Tout afficher », visible sous le repli fermé, les remet par défaut sans toucher au carnet, au départ ni à la distance, et rend le focus au compte. La revue adverse a fait corriger le focus perdu, la longueur du résumé et un test trop étroit ; Marie, le numéro de département seul.

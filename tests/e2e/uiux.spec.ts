@@ -261,7 +261,7 @@ test.describe('premier écran sur téléphone (S29)', () => {
     await page.getByTestId('departement').selectOption('73')
     await resume.click()
     await expect(page.getByTestId('departement')).toBeHidden()
-    await expect(resume).toHaveText('Plus de filtres et mes favoris · 1 filtre actif')
+    await expect(resume).toHaveText('Plus de filtres et mes favoris · 1 filtre actif : 73 · Savoie')
   })
 
 })
