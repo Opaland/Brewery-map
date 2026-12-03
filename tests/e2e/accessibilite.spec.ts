@@ -369,6 +369,42 @@ test('au clavier, un lien évite la liste et mène à la carte (S29)', async ({ 
   await expect(page.locator('[data-testid="carte"], [data-testid="carte-absente"]')).toBeVisible()
 })
 
+test('S391 (#338) : la première tabulation mène à la liste, en deux touches', async ({ page }) => {
+  await ouvrir(page)
+  const lien = page.getByRole('link', { name: 'Aller à la liste des brasseries' })
+  // Hors focus, hors de l'écran : il ne décale rien.
+  await expect.poll(() => lien.evaluate((e) => e.getBoundingClientRect().right <= 0)).toBe(true)
+  await page.keyboard.press('Tab')
+  await expect(lien).toBeFocused()
+  await expect
+    .poll(() =>
+      lien.evaluate((e) => {
+        const r = e.getBoundingClientRect()
+        return document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2) === e
+      }),
+    )
+    .toBe(true)
+  await page.keyboard.press('Enter')
+  await expect(page.locator('#titre-liste')).toBeFocused()
+  // La première brasserie est peinte en haut de l'écran, pas écrêtée (revue
+  // adverse S391 : le lien sorti du flux faisait remonter la page de 52 px).
+  const premiere = page.getByTestId('liste').locator('button.ligne').first()
+  await expect
+    .poll(() =>
+      premiere.evaluate((e) => {
+        const r = e.getBoundingClientRect()
+        const peinte = document.elementFromPoint(r.left + r.width / 2, r.top + 4)
+        return r.top >= 0 && peinte !== null && e.contains(peinte)
+      }),
+    )
+    .toBe(true)
+  // La tabulation suivante entre dans la liste (le lien vers la carte, puis les lignes).
+  for (let i = 0; i < 3 && !(await page.evaluate(() => document.activeElement?.closest('[data-testid="liste"]') !== null)); i++) {
+    await page.keyboard.press('Tab')
+  }
+  expect(await page.evaluate(() => document.activeElement?.closest('[data-testid="liste"]') !== null)).toBe(true)
+})
+
 test('choisir un marqueur porte le focus sur la ligne ouverte', async ({ page }) => {
   await ouvrir(page)
   await versLaCarte(page)

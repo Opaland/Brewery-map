@@ -3221,3 +3221,7 @@ Absorbe #321 et #323. La revue adverse et Léa ont relevé six défauts, corrig�
 - près du départ, le statut dit qu'Entrée cherche dans toute la France, où Paris (75) arrive en tête.
 
 La revue adverse a trouvé trois défauts, corrigés : le chemin « Compter depuis », « l abergement » écrit sans apostrophe, et un test de composant. Emma a obtenu un statut qui dit ce que fait Entrée.
+
+## S391 — Un lien d'évitement mène à la liste *(03/12, backlog autonome, refonte R6, #338)*
+
+`docs/stories/S391.md`. Au clavier, le premier arrêt est « Aller à la liste des brasseries » : Tab puis Entrée mènent au titre de la liste, et la première brasserie est à 4 touches au lieu de 24. La revue adverse et Inès ont vu la première brasserie écrêtée de 52 px après Entrée : au focus, le lien flotte maintenant hors du flux, et le test vérifie que la ligne est peinte.

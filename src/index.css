@@ -919,6 +919,11 @@ input[type='range'], input[type='checkbox'] { accent-color: var(--cuivre); }
   color: var(--encre);
 }
 .evitement:focus { position: static; display: inline-block; margin-bottom: var(--espace-4); }
+/* Le lien vers la liste (S391) est tout en haut du flux : peint dans le flux,
+   il poussait la page de 52 px, qui remontait au départ du focus et écrêtait
+   la première brasserie (revue adverse S391). Au focus, il flotte, à 6 px
+   du bord pour que le contour du focus (3 px + 2 px) ne soit pas rogné (Inès). */
+.evitement-haut:focus { position: fixed; top: 6px; left: 6px; z-index: 10; margin: 0; box-shadow: var(--ombre); }
 
 /* S32 : l'aperçu d'une brasserie touchée sur la carte, sur téléphone.
    Posé au-dessus du bas de la carte, sans couvrir l'attribution
