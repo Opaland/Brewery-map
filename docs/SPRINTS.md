@@ -3277,3 +3277,7 @@ Les captures avant et après sont dans `docs/captures/refonte/`. Le logo (#340) 
 ## S400 — Deux raccourcis pour les catégories, des cases teintées *(03/12, backlog autonome, #347, D8, première partie)*
 
 `docs/stories/S400.md`. Sous « Ce qu'on peut y faire », « Boire sur place » coche les catégories 1 et 4, « Acheter » les catégories 1 et 2 : les deux sont tirés des noms des catégories. Un second appui rend toutes les catégories. Quand « À confirmer » n'est pas cochée, une phrase dit que ces fiches, dont celles d'OpenStreetMap, ne sont pas montrées. Une case cochée prend le bord de sa catégorie. Seconde partie, le pictogramme dans les marqueurs : #364.
+
+## S401 — Une brasserie lisible dès le premier écran du téléphone *(03/12, backlog autonome, #341, D2)*
+
+`docs/stories/S401.md`. Sur téléphone, l'en-tête tient sur une ligne (le logo, le nom, « Installer »), et la phrase d'accroche reste au lecteur d'écran. Le champ de la commune de départ se replie derrière « Une commune » ; « Autour de moi » reste proposé d'emblée. À 390 × 844, la première brasserie passe de 739 à 482 px, et deux sont peintes au-dessus de la barre.

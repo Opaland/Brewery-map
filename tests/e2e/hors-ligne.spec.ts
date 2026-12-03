@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { expect, test } from './position'
 import { absentsDuCache, promessePrecache } from './precache'
-import { sansTuiles, versLaCarte } from './reseau'
+import { ouvrirDepart, sansTuiles, versLaCarte } from './reseau'
 
 /**
  * Hors ligne (Bernard). `context.setOffline` ne s'applique pas aux requêtes
@@ -123,6 +123,7 @@ test('sans le fichier d’un département, une commune se trouve par le fichier 
   await sansTuiles(page)
   await page.route(/\/communes\/\d[\dAB]\.json$/, (route) => route.abort())
   await page.goto('/')
+  await ouvrirDepart(page)
   await page.getByTestId('commune-depart').fill('lyon')
   await expect(page.getByRole('option', { name: 'Lyon (69)', exact: true })).toBeVisible()
 })

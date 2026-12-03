@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs'
 import { DONNEES, NOUVEAUTES } from '../../src/core/nouveautes'
 import { attendreGarde } from './garde'
 import { expect, test } from './position'
-import { choisirCommune, communeSeulementOsm, ouvrirFiltres, ouvrirRepliFinal, sansTuiles, versLaCarte } from './reseau'
+import { choisirCommune, communeSeulementOsm, ouvrirDepart, ouvrirFiltres, ouvrirRepliFinal, sansTuiles, versLaCarte } from './reseau'
 
 /**
  * S21 — retours de Cédric du 16/10 : « Je veux pouvoir chercher partout »,
@@ -19,6 +19,7 @@ test.describe('chercher une commune de départ, partout en France', () => {
     await page.goto('/')
     // Lettre par lettre, comme une personne : chaque préfixe compte (revue
     // adverse S26, le remplissage d'un coup ne voyait pas les préfixes).
+    await ouvrirDepart(page)
     await page.getByTestId('commune-depart').pressSequentially('brign', { delay: 40 })
     await expect(page.getByRole('option').first()).toHaveText('Brignais (69)')
     await expect(page.getByTestId('commune-statut')).toContainText('à moins de 100 km')
@@ -89,6 +90,7 @@ test.describe('chercher une commune de départ, partout en France', () => {
 
   test('« Chercher dans toute la France » élargit sur demande', async ({ page }) => {
     await page.goto('/')
+    await ouvrirDepart(page)
     await page.getByTestId('commune-depart').fill('saint-etienne')
     await expect(page.getByRole('option').first()).toBeVisible()
     await page.getByTestId('chercher-partout').click()
@@ -109,6 +111,7 @@ test.describe('chercher une commune de départ, partout en France', () => {
 
   test('au clavier : flèches puis Entrée', async ({ page }) => {
     await page.goto('/')
+    await ouvrirDepart(page)
     const champ = page.getByTestId('commune-depart')
     await champ.fill('bri')
     const options = page.getByRole('option')
@@ -194,6 +197,7 @@ test.describe('« Autour de moi » ne demande rien qui dépende de la position (
     await expect(page.getByTestId('depart').locator('legend')).toHaveText(
       'Point de départ : votre position (près de Brest)',
     )
+    await ouvrirDepart(page)
     await page.getByTestId('commune-depart').fill('quimper')
     await expect(page.getByRole('option').first()).toHaveText('Quimper (29)')
     // Les fichiers par département désigneraient la zone de la personne au
@@ -291,6 +295,7 @@ test('« Quoi de neuf ? » dit ce qui a changé, fiches comprises (S44, S266)', 
 
 test('S390 (#334) : « paris » puis Entrée ne part pas de Paris-l’Hôpital, Paris arrive en tête', async ({ page }) => {
   await page.goto('/')
+  await ouvrirDepart(page)
   const champ = page.getByTestId('commune-depart')
   await champ.fill('paris')
   const options = page.getByRole('option')
