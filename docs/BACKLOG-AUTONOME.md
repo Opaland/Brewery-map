@@ -105,7 +105,7 @@ Ordre : après #322, un item par déclenchement. D'abord les défauts réparable
 
 | Ordre | Issue | Sujet |
 |---|---|---|
-| 1 | #336 (R4) | le signalement dit la confiance en phrases |
+| 1 | #336 (R4) | le signalement dit la confiance en phrases — fait le 03/12 par S389 |
 | 2 | #334 (R2) | le nom exact de la commune d'abord |
 | 3 | #338 (R6) | lien d'évitement vers la liste |
 | 4 | #333 (R1) | contrôles natifs à la palette, cibles de 24 px |

@@ -3208,3 +3208,7 @@ Absorbe #321 et #323. La revue adverse et Léa ont relevé six défauts, corrig�
 ## S388 — Quand GitHub refuse la PR du mot du mois, le run dit quoi faire *(03/12, backlog autonome, #322)*
 
 `docs/stories/S388.md`. Cinquième passage du backlog autonome, en tête de la priorité de Cédric du 02/12. Si `gh pr create` échoue, le résumé du run recopie l'erreur et donne le lien qui ouvre la PR depuis la branche poussée. Il ne cite le réglage « Allow GitHub Actions to create and approve pull requests » que si GitHub a dit ce refus. L'étape reste rouge. Le test exécute le script de l'étape avec de faux `git` et `gh` (`tests/unit/workflows.test.ts`). La revue adverse a vu qu'un autre échec faisait cocher le réglage à tort, et le relecteur de workflows que « Re-run » repousserait la même branche : les deux sont corrigés.
+
+## S389 — Le signalement dit la confiance en phrases *(03/12, backlog autonome, refonte R4, #336)*
+
+`docs/stories/S389.md`. Premier item de la refonte du 02/12. L'issue préremplie du signalement écrivait encore « Confiance : moyenne ». Elle reprend maintenant la phrase que la fiche affiche (`phraseConfiance`, S320), toujours en français, et la table en double est retirée. La revue adverse a vu que le fuzz de S282 tombait sur une note absente : c'est corrigé. La persona « une brasserie » a obtenu une étiquette plus claire, et un exemple qui dit que la phrase se corrige.
