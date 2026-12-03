@@ -3274,3 +3274,6 @@ Les captures avant et après sont dans `docs/captures/refonte/`. Le logo (#340) 
 
 À 390 × 844, les six actions et l'état du moment sont peints dans le premier écran (`tests/e2e/fiche-actions.spec.ts`). Les captures avant et après sont dans `docs/captures/refonte/`.
 
+## S400 — Deux raccourcis pour les catégories, des cases teintées *(03/12, backlog autonome, #347, D8, première partie)*
+
+`docs/stories/S400.md`. Sous « Ce qu'on peut y faire », « Boire sur place » coche les catégories 1 et 4, « Acheter » les catégories 1 et 2 : les deux sont tirés des noms des catégories. Un second appui rend toutes les catégories. Quand « À confirmer » n'est pas cochée, une phrase dit que ces fiches, dont celles d'OpenStreetMap, ne sont pas montrées. Une case cochée prend le bord de sa catégorie. Seconde partie, le pictogramme dans les marqueurs : #364.
