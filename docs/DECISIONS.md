@@ -314,3 +314,19 @@ Mot pour mot : « il faudra également que tu mettes en place une refonte compl�
 | Les développer dans la routine | `docs/BACKLOG-AUTONOME.md`, « Refonte du 02/12 », après #322 |
 
 Ce qui reste à lui : le choix du logo (#340), sur les pistes montrées dans la PR.
+
+## Demande de Cédric du 03/12 : enchaîner les issues aujourd'hui
+
+Mot pour mot : « continue d'etre autonome » ; « et de lancer la routine » ; puis : « Aujourd'hui je voudrai que tu enchaines les issues sans t'arreter en autnomie […] DEMAIN tu reprends le foncitonnelement normal du projet ».
+
+Le 03/12 seulement, le backlog autonome prend les items l'un après l'autre, dans l'ordre de `docs/BACKLOG-AUTONOME.md`, chacun avec sa story, ses tests vus rouges, sa revue, sa PR mergée verte et sa sonde. Dès le 04/12, retour au rythme normal : un département le matin, un item un jour sur deux.
+
+## Demande de Cédric du 03/12 : une code review à la fin de chaque routine
+
+Mot pour mot : « dans la routine il faut ajouter une étape de code review corrction de tout les retours high et medium création d'une issue avec le RAF et les low la CR se déclenche à la fin de chaque routine ».
+
+| Ce qui est demandé | Où c'est écrit |
+|---|---|
+| Une code review à la fin de chaque routine | `docs/ROUTINE.md` (étape 9) et `docs/BACKLOG-AUTONOME.md` (étape 7), et les prompts des deux tâches planifiées |
+| Corriger tous les retours high et medium | Le jour même, dans une PR à part |
+| Une issue avec le reste à faire et les low | « Code review du <date> : reste à faire », étiquette `code-review` |

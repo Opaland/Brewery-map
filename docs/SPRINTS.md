@@ -3204,3 +3204,7 @@ Quota de recherches encore ouvert : quatre vagues de lecture (37 agents) sur les
 
 Absorbe #321 et #323. La revue adverse et Léa ont relevé six défauts, corrigés.
 
+
+## S388 — Quand GitHub refuse la PR du mot du mois, le run dit quoi faire *(03/12, backlog autonome, #322)*
+
+`docs/stories/S388.md`. Cinquième passage du backlog autonome, en tête de la priorité de Cédric du 02/12. Si `gh pr create` échoue, le résumé du run recopie l'erreur et donne le lien qui ouvre la PR depuis la branche poussée. Il ne cite le réglage « Allow GitHub Actions to create and approve pull requests » que si GitHub a dit ce refus. L'étape reste rouge. Le test exécute le script de l'étape avec de faux `git` et `gh` (`tests/unit/workflows.test.ts`). La revue adverse a vu qu'un autre échec faisait cocher le réglage à tort, et le relecteur de workflows que « Re-run » repousserait la même branche : les deux sont corrigés.

@@ -52,10 +52,15 @@ fichier, puis les notifications.
    - Merge en squash quand les deux `porte` et les deux `visuel` sont verts
      (§7bis ; décision de Cédric du 15/10 : autonome dans les PR).
    - Vérifier ensuite le déploiement et la sonde `page-publiee`.
-7. **La trace.**
+7. **La code review de fin** *(demande de Cédric du 03/12)*. Elle se déclenche à la fin de chaque routine, une fois la PR mergée :
+   - lancer le skill `code-review` sur tout ce que la routine a mergé ce jour-là (`git diff <main du début>..origin/main`) ;
+   - corriger chaque retour **high** et **medium** dans une PR à part (story, tests vus rouges, CI verte, merge, sonde), avant le bilan ;
+   - ouvrir **une issue** « Code review du <date> : reste à faire », étiquetée `code-review`, avec deux listes : ce qui reste à faire (un high ou un medium qui n'a pas pu être corrigé, avec la raison) et les retours **low** ;
+   - sans retour low ni reste à faire, pas d'issue : le bilan le dit.
+8. **La trace.**
    - Une entrée dans `docs/SPRINTS.md`, et l'état ci-dessous mis à jour.
    - Toute erreur nouvelle va dans `docs/APPRENTISSAGES.md`, avec sa parade.
-   - Finir par un bilan de cinq lignes en français simple pour Cédric.
+   - Finir par un bilan de cinq lignes en français simple pour Cédric, qui dit ce que la code review a trouvé et corrigé.
 
 **Si aucun item n'est codable** : ne rien committer, et le dire en une phrase
 courte, avec la liste de ce qui attend Cédric. Ne pas relancer d'audit, de
@@ -84,13 +89,13 @@ Audit du 02/12 : la clé n'est passée qu'à une étape du workflow `mot-du-mois
 | Ordre | Issue | Quand |
 |---|---|---|
 | 1 | #321, la garde « la clé n'entre jamais dans la page » | fait le 02/12 par S387 (#331) |
-| 2 | #322, la PR que GitHub refuse d'ouvrir, et le job qui le dit | le 03/12 |
+| 2 | #322, la PR que GitHub refuse d'ouvrir, et le job qui le dit | fait le 03/12 par S388 |
 | 3 | #323, le lien de création de la clé (platform.claude.com) | fait le 02/12 par S387 (#331) |
 | 4 | #324, S381 : le mot du mois dans l'application | une fois #320 acceptée par Cédric |
 | 5 | #325, la fédération d'identité | une fois la règle créée par Cédric (étiquette `question`) |
 | 6 | #327 (A2, grilles d'horaires des notes), #326 (A1, notes en anglais), #328 (B1, curation dans Actions) | dès la réponse de Cédric aux questions de `docs/ETUDE-IA.md` ; #329 (serveur) seulement s'il dit oui |
 
-Le 03/12, il reste #322 (le 02/12, S387 a fait #321 et #323). Par cette demande, #322 se traite avant tout autre item, en une seule story et une seule PR : ce sont trois petits trous du même sujet. C'est une exception à « un seul item par déclenchement ». Chacun garde son critère et son test vu rouge.
+Le 03/12, S388 a fait #322 : la priorité du 02/12 est épuisée. Le passage suivant prend la refonte (#336 d'abord).
 
 ## Refonte du 02/12 : audit design et UX
 
