@@ -138,7 +138,7 @@ const CE_QUI_EST_LU: Readonly<Record<Lecture['quoi'], () => string>> = {
  * ce qu'on y a lu et quand (S312 ; revue Marie S308 : trois dates, le même
  * site trois fois). Aussi rendue par l'aperçu des lots (`src/apercu.ts`).
  */
-export function Provenance({ brasserie }: { brasserie: Brasserie }) {
+export function Provenance({ brasserie, sansConfiance = false }: { brasserie: Brasserie; sansConfiance?: boolean }) {
   const groupes = lecturesDeLaFiche(brasserie)
   const site = siteOsm(brasserie)
   return (
@@ -210,8 +210,13 @@ export function Provenance({ brasserie }: { brasserie: Brasserie }) {
             .
           </>
         )}
-      </span>{' '}
-      <span data-testid="fiche-confiance">{phraseConfiance(brasserie)}</span>
+      </span>
+      {!sansConfiance && (
+        <>
+          {' '}
+          <span data-testid="fiche-confiance">{phraseConfiance(brasserie)}</span>
+        </>
+      )}
     </p>
   )
 }
@@ -345,6 +350,12 @@ export function Fiche({
           métier S3) : dit en clair dès qu'il y a des horaires. Sans horaires,
           rien à prévenir (revue Marie S308 : la phrase parlait d'horaires
           absents). Pas dans le repli : la revue adverse S308 l'y a vue cachée. */}
+      {/* Ce que vaut la fiche, en une phrase (S320) : à la vue, hors du repli
+          final où est la provenance (revue adverse S399 : une confiance
+          moyenne n'avait plus aucune réserve visible). */}
+      <p className="fiche-aide" data-testid="fiche-confiance">
+        {phraseConfiance(brasserie)}
+      </p>
       {brasserie.horaires !== undefined && (
         <p className="fiche-aide" data-testid="fiche-avertissement">
           {avertissementHoraires(brasserie)}
@@ -388,7 +399,7 @@ export function Fiche({
           dehors, à la vue (revue adverse S308). */}
       <details className="fiche-repli-final" data-testid="fiche-repli-final">
         <summary>{t('D’où vient cette fiche, la signaler, l’imprimer')}</summary>
-        <Provenance brasserie={brasserie} />
+        <Provenance brasserie={brasserie} sansConfiance />
         <p className="fiche-signaler" data-testid="fiche-signaler">
           <LienExterne href={lienSignalement(brasserie)}>
             {t('Signaler une erreur sur cette fiche')}

@@ -1,6 +1,6 @@
 import { type Page } from '@playwright/test'
 import { expect, test } from './position'
-import { sansTuiles, versLaCarte } from './reseau'
+import { ouvrirRepliFinal, sansTuiles, versLaCarte } from './reseau'
 
 /**
  * S50 — l'interface en anglais, pour une visiteuse étrangère (epic E10).
@@ -45,6 +45,8 @@ test.describe('navigateur en anglais', () => {
     await expect(fiche.getByTestId('fiche-confiance')).toHaveText(
       /^(The source describes precisely what you can do there.|The source mentions sales or visits, with caveats or gaps.|What you can do there is likely, not established by the source: .* before you go.|Nothing establishes yet what you can do there.)$/,
     )
+    // Le repli final aussi parle anglais : ouvert pour être lu (revue adverse S399).
+    await ouvrirRepliFinal(page)
     const texte = await texteSansCitations(page, 'fiche')
     // Le nom de la brasserie et sa commune sont des noms propres.
     const nom = (await page.locator('button.ligne').first().getAttribute('data-nom')) ?? ''

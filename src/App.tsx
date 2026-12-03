@@ -1309,7 +1309,7 @@ export function App({
           {t('L’abus d’alcool est dangereux pour la santé, à consommer avec modération.')}
         </p>
         <p data-testid="signaler-erreur-aide">
-          {t('Une erreur sur une fiche ? Ouvrez-la dans la liste, puis « Signaler une erreur sur cette fiche ».')}
+          {t('Une erreur sur une fiche ? Ouvrez-la dans la liste, puis, tout en bas, « D’où vient cette fiche, la signaler, l’imprimer ».')}
         </p>
         <p data-testid="signaler-absente">
           {t('Une brasserie manque ?')}{' '}

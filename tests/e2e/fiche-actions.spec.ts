@@ -66,6 +66,8 @@ test('S399 : « Y aller » mène à la partie Y aller, qui garde le choix de l�
   const avant = await page.getByTestId('fiche-y-aller').locator('a').evaluateAll((as) => as.map((a) => a.getAttribute('href')))
   await page.getByTestId('fiche-actions').getByRole('link', { name: /^Y aller/ }).click()
   await expect(page.getByTestId('fiche-y-aller-titre')).toBeFocused()
+  // Focalisé, et peint dans l'écran (§1bis, revue adverse S399).
+  await expect.poll(() => peints(page.getByTestId('fiche-y-aller-titre'))).toEqual([true])
   await expect(page.getByTestId('y-aller-confidentialite')).toBeVisible()
   const apres = await page.getByTestId('fiche-y-aller').locator('a').evaluateAll((as) => as.map((a) => a.getAttribute('href')))
   expect(apres).toEqual(avant)
@@ -83,6 +85,9 @@ test('S399 : rien en double, et la provenance dans un repli final', async ({ pag
   const repli = page.getByTestId('fiche-repli-final')
   await expect(repli.locator('summary')).toHaveText('D’où vient cette fiche, la signaler, l’imprimer')
   await expect(repli).not.toHaveAttribute('open')
+  // La confiance reste à la vue, hors du repli fermé (revue adverse S399).
+  await expect.poll(() => peints(fiche.getByTestId('fiche-confiance'))).toEqual([true])
+  await expect(repli.getByTestId('fiche-confiance')).toHaveCount(0)
   for (const id of ['fiche-provenance', 'fiche-signaler', 'imprimer-affichette']) {
     await expect(repli.getByTestId(id)).toHaveCount(1)
   }
