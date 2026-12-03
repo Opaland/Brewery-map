@@ -75,6 +75,7 @@ export async function attendreSuite(page: Page): Promise<void> {
  * proposée. Remplace l'ancienne liste déroulante.
  */
 export async function choisirCommune(page: Page, texte: string, libelle: string): Promise<void> {
+  await ouvrirDepart(page)
   await page.getByTestId('commune-depart').fill(texte)
   await page.getByRole('option', { name: libelle, exact: true }).click()
 }
@@ -166,4 +167,20 @@ export function communeSeulementOsm(): { texte: string; libelle: string } {
     return { texte: nom.toLowerCase(), libelle: `${nom} (${dep})` }
   }
   throw new Error('Aucune commune sans fiche avec un point OpenStreetMap proche : le test n’a plus de cas à montrer.')
+}
+
+/**
+ * Ouvre le champ de la commune de départ, replié derrière « Une commune »
+ * depuis S401 (#341). Boucle sur l'état voulu (§6ter) : déjà ouvert, on n'y
+ * touche pas.
+ */
+export async function ouvrirDepart(page: Page): Promise<void> {
+  const bouton = page.getByTestId('depart-une-commune')
+  await expect
+    .poll(async () => {
+      if ((await bouton.getAttribute('aria-expanded')) !== 'true') await bouton.click()
+      return bouton.getAttribute('aria-expanded')
+    })
+    .toBe('true')
+  await expect(page.getByTestId('commune-depart')).toBeVisible()
 }

@@ -941,11 +941,39 @@ input[type='search']::-webkit-search-cancel-button {
 
 /* Sur téléphone, l'en-tête plus serré : chaque pixel gagné rapproche la
    première brasserie (S29). Titre à 28 px, toujours le plus grand texte. */
+/* S401 (#341) : une seule ligne, logo, nom et « Installer » ; la phrase
+   d'accroche reste au lecteur d'écran (elle prenait deux lignes). Déplié,
+   « Installer » prend la ligne entière sous la marque. */
 @media (max-width: 899.98px) {
-  .entete { padding: var(--espace-7) var(--espace-7) var(--espace-6); }
-  .entete .logo { width: 40px; height: 40px; }
+  .entete {
+    padding: var(--espace-4) var(--espace-7);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    column-gap: var(--espace-4);
+  }
+  .entete .logo { width: 36px; height: 36px; }
   .entete h1 { font-size: var(--taille-5); }
-  .entete .sous-titre { font-size: var(--taille-2); margin-top: var(--espace-2); }
+  .entete .sous-titre {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .entete .installer-complement,
+  .entete .installer .champ-aide {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .entete .installer-repli summary { margin-top: 0; }
+  .entete .installer-repli[open] { flex-basis: 100%; }
   .filtres { margin: var(--espace-4) 0; gap: var(--espace-4); }
 }
 

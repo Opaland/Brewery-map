@@ -54,7 +54,7 @@ export function Installer() {
           }}
           data-testid="bouton-installer"
         >
-          {t('Installer l’application')}
+          <LibelleInstaller />
         </button>
         <span className="champ-aide">
           {t('Une icône sur l’écran d’accueil ; les fiches restent lisibles sans réseau.')}
@@ -66,12 +66,28 @@ export function Installer() {
   // à chaque visite (revue UI/UX S28).
   return (
     <details className="installer-repli">
-      <summary>{t('Installer l’application')}</summary>
+      <summary>
+        <LibelleInstaller />
+      </summary>
       <p className="champ-aide installer" data-testid="installer-geste">
         {plateformeDe(navigator.userAgent) === 'ios'
           ? t('Pour l’installer sur iPhone : bouton Partager du navigateur (Safari, ou Chrome et Firefox récents), puis « Sur l’écran d’accueil ».')
           : t('Pour l’installer : menu du navigateur, puis « Installer l’application » ou « Ajouter à l’écran d’accueil ».')}
       </p>
     </details>
+  )
+}
+
+/**
+ * « Installer » à l'œil sur téléphone, « Installer l'application » en entier
+ * ailleurs et pour le lecteur d'écran : l'en-tête du téléphone tient sur une
+ * ligne (S401, #341).
+ */
+function LibelleInstaller() {
+  return (
+    <>
+      {t('Installer')}
+      <span className="installer-complement">{t(' l’application')}</span>
+    </>
   )
 }

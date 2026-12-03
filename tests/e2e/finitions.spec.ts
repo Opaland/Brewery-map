@@ -1,5 +1,5 @@
 import { expect, test } from './position'
-import { ouvrirFiltres, sansTuiles } from './reseau'
+import { ouvrirDepart, ouvrirFiltres, sansTuiles } from './reseau'
 
 /** S332 — les finitions d'écran de la revue globale du 19/10 (A20, A23, A25, A31). */
 test.beforeEach(async ({ page }) => {
@@ -8,6 +8,7 @@ test.beforeEach(async ({ page }) => {
 
 test('A20 : l’option active de la liste des communes se voit sans la couleur seule', async ({ page }) => {
   await page.goto('/')
+  await ouvrirDepart(page)
   await page.getByTestId('commune-depart').pressSequentially('lyo', { delay: 30 })
   await expect(page.getByRole('option').nth(1)).toBeVisible()
   await page.getByTestId('commune-depart').press('ArrowDown')

@@ -88,6 +88,8 @@ async function parcours(navigateur: Browser): Promise<void> {
   const page = await contexte.newPage()
   await attendreListe(page)
   await page.waitForTimeout(800)
+  // Le champ de la commune est replié derrière « Une commune » (S401).
+  await page.getByTestId('depart-une-commune').click()
   const champ = page.getByTestId('commune-depart')
   await champ.scrollIntoViewIfNeeded()
   await champ.pressSequentially('villefranche', { delay: 90 })

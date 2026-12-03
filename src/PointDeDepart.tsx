@@ -38,6 +38,26 @@ export function PointDeDepart({ origine, onChange, relocaliser = false, demander
   const [precision, setPrecision] = useState<string | null>(null)
   const [enCours, setEnCours] = useState(false)
   const [reprendre, setReprendre] = useState(false)
+  // Le champ de la commune, replié derrière « Une commune » (S401, #341) :
+  // déplié, le bloc prenait 343 px et repoussait la liste sous la barre.
+  const [communeOuverte, setCommuneOuverte] = useState(false)
+  // Une commune proposée depuis la recherche (S295) ouvre le champ dans le
+  // même rendu : le champ y prend le focus, il ne peut pas être caché à ce
+  // moment-là. Refermer note le numéro de la dernière proposition vue.
+  const [propositionVue, setPropositionVue] = useState(0)
+  const ouverte = communeOuverte || (suggestion !== undefined && suggestion.n > propositionVue)
+  const replier = useCallback(() => {
+    setCommuneOuverte(false)
+    setPropositionVue(suggestion?.n ?? 0)
+  }, [suggestion])
+  const boutonCommune = useRef<HTMLButtonElement>(null)
+  const champCommune = useRef<HTMLDivElement>(null)
+  const focusAOuvrir = useRef(false)
+  useEffect(() => {
+    if (!ouverte || !focusAOuvrir.current) return
+    focusAOuvrir.current = false
+    champCommune.current?.querySelector('input')?.focus()
+  }, [ouverte])
   const dejaRelocalise = useRef(false)
   // Chaque geste prend un numéro ; une réponse de localisation qui arrive
   // après un autre geste (une commune choisie entre-temps) est ignorée : le
@@ -134,11 +154,6 @@ export function PointDeDepart({ origine, onChange, relocaliser = false, demander
           {t('La dernière fois, vous partiez de votre position : touchez « Autour de moi » pour la reprendre.')}
         </p>
       )}
-      {rienChoisi && (
-        <p className="champ-aide" data-testid="depart-invitation">
-          {t('Partez de votre position, ou de votre commune. En attendant, les distances se comptent depuis Brignais.')}
-        </p>
-      )}
       {/*
         Avant le bouton, pour être lu avant le geste (revue Léa S8). Exact sur
         ce qui part : pas les coordonnées, mais les images de la carte, qui
@@ -164,6 +179,23 @@ export function PointDeDepart({ origine, onChange, relocaliser = false, demander
         >
           {enCours ? t('Localisation…') : t('Autour de moi')}
         </button>
+        <button
+          type="button"
+          ref={boutonCommune}
+          aria-expanded={ouverte}
+          aria-controls="depart-commune"
+          onClick={() => {
+            if (ouverte) {
+              replier()
+            } else {
+              focusAOuvrir.current = true
+              setCommuneOuverte(true)
+            }
+          }}
+          data-testid="depart-une-commune"
+        >
+          {t('Une commune')}
+        </button>
         {!rienChoisi && (
           <button
             type="button"
@@ -188,15 +220,21 @@ export function PointDeDepart({ origine, onChange, relocaliser = false, demander
       )}
       {/* Remonté à chaque nouveau départ : rien de l'ancien ne sert pendant
           le chargement du nouveau (revue code S21). */}
-      <ChoixCommune
-        key={`${String(origine.point.lat)},${String(origine.point.lon)}`}
-        depuis={origine.point}
-        depuisPosition={origine.type === 'position'}
-        suggestion={suggestion}
-        onChoisir={([nom, dep, lat, lon]) => {
-          changer({ type: 'commune', cle: `${nom}|${dep}`, nom, point: { lat, lon } })
-        }}
-      />
+      <div id="depart-commune" ref={champCommune} hidden={!ouverte} data-testid="depart-commune">
+        <ChoixCommune
+          key={`${String(origine.point.lat)},${String(origine.point.lon)}`}
+          depuis={origine.point}
+          depuisPosition={origine.type === 'position'}
+          suggestion={suggestion}
+          onChoisir={([nom, dep, lat, lon]) => {
+            changer({ type: 'commune', cle: `${nom}|${dep}`, nom, point: { lat, lon } })
+            // Le champ se replie ; le focus revient au bouton qui l'ouvrait,
+            // plutôt que de tomber en haut de la page.
+            replier()
+            boutonCommune.current?.focus()
+          }}
+        />
+      </div>
     </fieldset>
   )
 }
