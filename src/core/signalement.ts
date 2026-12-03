@@ -1,4 +1,5 @@
 import { CATEGORIES } from './categories'
+import { phraseConfiance } from './fiche'
 import type { Brasserie } from './schema'
 
 /**
@@ -44,7 +45,7 @@ function lien(titre: string, corps: string): string {
 
 const QUESTIONS = [
   '## Ce qui est faux',
-  '(par exemple : « on ne peut pas consommer sur place », « l’adresse a changé »)',
+  '(par exemple : « on ne peut pas consommer sur place », « l’adresse a changé », « la phrase sur la source est fausse »)',
   '',
   '',
   '## La bonne information',
@@ -64,12 +65,6 @@ const QUESTIONS = [
 ].join('\n')
 
 /** En français, quelle que soit la langue de l'interface : l'issue est lue par Cédric. */
-const CONFIANCE: Readonly<Record<Brasserie['conf'], string>> = {
-  solide: 'élevée',
-  moyenne: 'moyenne',
-  faible: 'faible',
-  '': 'non évaluée',
-}
 const PRECISION: Readonly<Record<Brasserie['coordPrecision'], string>> = {
   address: 'à l’adresse vérifiée',
   centre: 'au centre de la commune selon l’IGN',
@@ -115,7 +110,12 @@ export function lienSignalement(b: Brasserie): string {
       `- Vérifiée le : ${champs.verifie}`,
       // Ce qu'une brasserie vient le plus souvent corriger : sans ces lignes,
       // elle devait redire ce que la fiche affiche (S295).
-      `- Confiance : ${CONFIANCE[b.conf]}`,
+      // S389 (#336) : la phrase que la fiche montre (S320), pas « Confiance : moyenne ».
+      `- Ce que la fiche affiche sur la source ci-dessus : « ${phraseConfiance(
+        // Le fuzz (S282) passe des fiches hors schéma : une note absente ne doit pas tout faire tomber.
+        { conf: b.conf, note: typeof b.note === 'string' ? b.note : '', contact: b.contact },
+        'fr',
+      )} »`,
       `- Point sur la carte : ${PRECISION[b.coordPrecision]}`,
       ...(b.fermee === undefined ? [] : [`- Dite fermée, selon : ${champs.fermee}`]),
     ].join('\n')

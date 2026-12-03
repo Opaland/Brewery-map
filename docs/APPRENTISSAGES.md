@@ -133,6 +133,10 @@ pourquoi.
   pas même si le site revient muet. Parade : la raison dit tout ce qui manque
   (recoupements, portable lu sur un office non repris, S374), pas seulement
   « site en panne ».
+- **Le signalement ne doit contenir aucun mot proche de « visite »** (03/12, S389 :
+  l'étiquette « affiche aux visiteurs » a fait rougir `carnet.spec.ts:145`, qui
+  refuse `/visit/i` pour qu'aucune date de visite ne parte). Parade : avant de
+  changer un texte du signalement ou du partage, lancer ce test e2e.
 - **Une PR a deux runs** : attendre les deux lignes `porte` et les deux
   `visuel` avant de merger (§7bis). `navigateurs (firefox)` et
   `navigateurs (webkit)` sont informatifs et rouges partout (#250).

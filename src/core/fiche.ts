@@ -1,4 +1,6 @@
 import { langueCourante, t } from '../i18n'
+
+const traduire = t
 import { normaliser } from './recherche'
 import { TELEPHONE_APPELABLE, type Brasserie } from './schema'
 
@@ -118,7 +120,14 @@ export function phraseDuManque(manque: readonly Manque[]): string {
  * de la preuve sur ce qu'on peut faire sur place, jamais sur les horaires.
  * « Appelez » seulement si un numéro est connu (revue métier S17, Bernard).
  */
-export function phraseConfiance(b: Pick<Brasserie, 'conf' | 'note' | 'contact'>): string {
+export function phraseConfiance(
+  b: Pick<Brasserie, 'conf' | 'note' | 'contact'>,
+  langue: 'interface' | 'fr' = 'interface',
+): string {
+  // S389 (#336) : le signalement la veut en français, quelle que soit la
+  // langue de l'interface (l'issue est lue par Cédric). Les clés de
+  // traduction sont les phrases françaises : les rendre telles quelles.
+  const t = langue === 'fr' ? (fr: string): string => fr : traduire
   const telephone = b.contact?.tel !== undefined || citeUnNumero(b.note)
   switch (b.conf) {
     case 'solide':

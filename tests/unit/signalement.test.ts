@@ -8,6 +8,8 @@ import {
   SUITE_SIGNALEMENT,
 } from '../../src/core/signalement'
 import { LIGNES_REELLES } from './lignes-reelles'
+import { phraseConfiance } from '../../src/core/fiche'
+import { choisirLangue } from '../../src/i18n'
 
 const TOUTES = LIGNES_REELLES as unknown as Brasserie[]
 const B = TOUTES[0]
@@ -39,7 +41,7 @@ describe('le lien « Signaler une erreur »', () => {
       fermee: { source: 'https://exemple.fr/radiee', verifieLe: '2026-10-01' },
     }
     const corps = parametres(lienSignalement(fermee)).get('body') ?? ''
-    expect(corps).toContain('- Confiance : faible')
+    expect(corps).toContain(`- Ce que la fiche affiche sur la source ci-dessus : « ${phraseConfiance(fermee)} »`)
     expect(corps).toContain('- Point sur la carte : au centre de la commune selon l’IGN')
     expect(corps).toContain('- Dite fermée, selon : https://exemple.fr/radiee')
     expect(parametres(lienSignalement({ ...B, fermee: undefined })).get('body')).not.toContain('fermée')
@@ -108,5 +110,34 @@ describe('le lien « Signaler une brasserie absente »', () => {
     expect(p.get('title')).toBe('Brasserie absente : ')
     expect(p.get('body')).toMatch(/Nom/)
     expect(p.get('body')).toMatch(/Une source/)
+  })
+})
+
+describe('S389 (#336) : le signalement dit la confiance en phrases, comme la fiche', () => {
+  const niveaux: Brasserie['conf'][] = ['solide', 'moyenne', 'faible', '']
+
+  it.each(niveaux)('niveau « %s » : la phrase de la fiche, jamais « Confiance : »', (conf) => {
+    const b: Brasserie = { ...B, conf }
+    const corps = parametres(lienSignalement(b)).get('body') ?? ''
+    expect(corps).toContain(phraseConfiance(b))
+    expect(corps).not.toMatch(/Confiance\s*:/)
+  })
+
+  it('interface en anglais : l’issue reste en français, car Cédric la lit', () => {
+    const b: Brasserie = { ...B, conf: 'moyenne' }
+    const francais = phraseConfiance(b)
+    choisirLangue('en')
+    try {
+      expect(phraseConfiance(b)).not.toBe(francais)
+      const corps = parametres(lienSignalement(b)).get('body') ?? ''
+      expect(corps).toContain(francais)
+    } finally {
+      choisirLangue('fr')
+    }
+  })
+
+  it('une seule liste de phrases : plus de table de niveaux dans signalement.ts', () => {
+    const code = readFileSync('src/core/signalement.ts', 'utf8')
+    expect(code).not.toMatch(/'élevée'|solide:\s*'/)
   })
 })
