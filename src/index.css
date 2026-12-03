@@ -26,6 +26,7 @@ body {
   font-family: var(--font-sans);
   font-size: var(--taille-2);
   line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
 }
 
 a { color: inherit; }
@@ -39,7 +40,6 @@ a { color: inherit; }
   padding: 0 var(--espace-7);
 }
 
-.entete h1 { font-size: var(--taille-6); margin: var(--espace-8) 0 var(--espace-2); }
 .sous-titre { margin: 0; color: var(--encre-douce); }
 
 .pied {
@@ -161,22 +161,10 @@ a { color: inherit; }
   background: var(--blanc-carte);
 }
 
-.liste { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--espace-4); }
-
-
 .ligne-lieu { color: var(--encre-douce); font-size: var(--taille-1); }
 .ligne-note { font-size: var(--taille-1); }
 .badge-osm { color: var(--encre-douce); }
-.badge-verifier { color: var(--encre-douce); font-style: italic; }
 .badge-fermee { font-weight: 700; }
-
-.badge {
-  display: inline-flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--espace-4);
-  font-size: var(--taille-1);
-}
 
 @media (min-width: 900px) {
   .page { max-width: 72rem; }
@@ -274,7 +262,6 @@ a { color: inherit; }
 .ligne-note-titre { font-weight: 600; }
 
 .fiche dl { margin: 0; display: grid; gap: var(--espace-2); }
-.fiche dt { font-weight: 600; font-size: var(--taille-1); margin-top: var(--espace-4); }
 .fiche dt:first-child { margin-top: 0; }
 .fiche dd { margin: 0; }
 /* Cible de 44 px par la boîte, pas par la hauteur de ligne : un lien sur
@@ -308,7 +295,6 @@ ul.fiche-liens { list-style: none; margin: var(--espace-2) 0 0; padding: 0; }
 .fiche-y-aller { margin-bottom: var(--espace-6); }
 .fiche-y-aller p { margin: 0; }
 
-
 /* Lu par les lecteurs d'écran, invisible à l'œil (motif usuel « sr-only »). */
 .lecteur-seul {
   position: absolute;
@@ -326,7 +312,6 @@ ul.fiche-liens { list-style: none; margin: var(--espace-2) 0 0; padding: 0; }
 .fiche-bieres p { margin: 0; }
 .fiche-bieres ul { margin: var(--espace-2) 0 0; padding-left: var(--espace-8); }
 .fiche-bieres li { min-height: 32px; }
-.fiche-titre { font-weight: 600; }
 .fiche-aide-inline { color: var(--encre-douce); font-size: var(--taille-1); }
 .champ-aide { margin: 0; color: var(--encre-douce); font-size: var(--taille-1); }
 .champ select {
@@ -349,26 +334,13 @@ ul.fiche-liens { list-style: none; margin: var(--espace-2) 0 0; padding: 0; }
 .horaires-remarque { background: var(--attention-fond); border-left: 3px solid var(--attention-bord); padding: var(--espace-4) var(--espace-6); }
 .fiche-horaires caption { text-align: left; font-weight: 600; padding-bottom: var(--espace-2); }
 
-.depart { border: 1px solid var(--gris-vert-clair); border-radius: var(--rayon-md); padding: var(--espace-4) var(--espace-6); margin: 0; display: grid; gap: var(--espace-4); }
-.depart legend { font-weight: 600; }
-/* Rien de choisi : le bloc s'annonce comme la première étape (S21). */
-.depart-a-choisir { border: 2px solid var(--encre); }
 /* `display: list-item` garde le triangle qui dit « se déplie » ; `flex` le
    retirait (vu sur les captures de S23). */
 .confidentialite summary { display: list-item; padding: calc(var(--espace-6) - 2px) 0; min-height: 44px; cursor: pointer; color: var(--encre-douce); }
 
 /* La recherche de commune (S21) : une liste sous le champ, cibles de 44 px. */
 .choix-commune { display: grid; gap: var(--espace-2); }
-.choix-commune-liste {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  border: 1px solid var(--gris-vert-clair);
-  border-radius: var(--rayon-md);
-  background: var(--blanc-carte);
-}
 .choix-commune-liste li { min-height: 44px; display: flex; align-items: center; padding: 0 var(--espace-6); cursor: pointer; }
-.choix-commune-liste li.active { background: var(--gris-vert-clair); }
 .choix-commune-dep { color: var(--encre-douce); margin-left: var(--espace-2); }
 .lien-bouton {
   justify-self: start;
@@ -411,18 +383,6 @@ ul.fiche-liens { list-style: none; margin: var(--espace-2) 0 0; padding: 0; }
 }
 .bandeau-mise-a-jour button { min-height: 44px; }
 
-/* Un lien qui a l'allure d'un bouton : Ma tournée (S27). */
-.bouton-lien {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  padding: 0 var(--espace-6);
-  border: 1px solid var(--encre);
-  border-radius: var(--rayon-md);
-  color: var(--encre);
-  text-decoration: none;
-  font-weight: 600;
-}
 .tournee { display: grid; gap: var(--espace-2); }
 
 /* Légende de la carte (S27). */
@@ -543,7 +503,6 @@ ul.fiche-liens { list-style: none; margin: var(--espace-2) 0 0; padding: 0; }
   }
 }
 
-body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
 :focus-visible { outline: 3px solid var(--cuivre-vif); outline-offset: 2px; }
 
 /* L'en-tête : une bande cuivrée, la marque, la promesse. Blanc sur #7a3410
@@ -574,13 +533,19 @@ body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
 
 /* Cartes : départ, catégories, favoris, fiches. */
 .depart {
+  margin: 0;
+  padding: var(--espace-6) var(--espace-7);
+  display: grid;
+  gap: var(--espace-4);
   background: var(--blanc-carte);
   border: 1px solid var(--gris-vert-clair);
   border-radius: var(--rayon-lg);
   box-shadow: var(--ombre);
-  padding: var(--espace-6) var(--espace-7);
 }
-.depart legend, .categories legend { font-family: var(--font-titre); font-weight: 650; font-size: var(--taille-3); padding: 0 var(--espace-2); }
+/* La légende reste dans son cadre, même sur deux lignes (« Point de départ :
+   Saint-… ») : flottante, sur toute la largeur (revue S28, 4). */
+.depart legend, .categories legend { float: left; width: 100%; padding: 0; margin: 0 0 var(--espace-4); font-family: var(--font-titre); font-weight: 650; font-size: var(--taille-3); }
+/* Rien de choisi : le bloc s'annonce comme la première étape (S21). */
 .depart-a-choisir { border: 2px solid var(--cuivre); }
 .depart-a-choisir legend { font-size: var(--taille-4); }
 
@@ -609,21 +574,29 @@ button:disabled { opacity: 0.75; border-style: dashed; cursor: not-allowed; }
 @media (hover: hover) {
   .depart-actions .bouton-principal:hover { background: var(--cuivre-vif); border-color: var(--cuivre-vif); }
 }
+/* Un lien qui a l'allure d'un bouton : Ma tournée (S27), en pilule pleine. */
 .bouton-lien {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 var(--espace-6);
+  border: 1px solid var(--cuivre);
   border-radius: var(--rayon-pilule);
   background: var(--cuivre);
-  border-color: var(--cuivre);
   color: var(--texte-sur-cuivre);
+  text-decoration: none;
+  font-weight: 600;
 }
 
-/* Champs. */
+/* Champs. Bord à 3:1 au moins (WCAG 1.4.11) : 3,93:1 et 4,30:1 (revue S28,
+   jeton --bord-champ). Le focus, le même anneau que partout. */
 .champ input[type='search'], .champ select {
   border-radius: var(--rayon-md);
-  border: 1.5px solid var(--gris-vert-clair);
+  border: 1.5px solid var(--bord-champ);
   background: var(--blanc-carte);
   box-shadow: var(--ombre-champ);
 }
-.champ input[type='search']:focus, .champ select:focus { border-color: var(--cuivre); outline: 3px solid var(--cuivre-pale); outline-offset: 0; }
+.champ input[type='search']:focus, .champ select:focus { outline: 3px solid var(--cuivre-vif); outline-offset: 2px; border-color: var(--cuivre); }
 .champ > span { font-weight: 600; }
 input[type='range'], input[type='checkbox'], input[type='radio'] { accent-color: var(--cuivre); }
 /* S392 (#333) : la croix qui vide un champ de recherche, dessinée au cuivre
@@ -700,7 +673,7 @@ input[type='search']::-webkit-search-cancel-button {
 /* Les lignes : des cartes, une bande de la couleur de leur catégorie. La
    bande est un fond de 6 px, pas un bord : le bord de 6 px s'effilait dans
    l'arrondi (revue S28, 6). Sa couleur : `.ligne.cat-N`. */
-.liste { gap: var(--espace-6); }
+.liste { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--espace-6); }
 .ligne {
   width: 100%;
   min-width: 0;
@@ -736,7 +709,7 @@ input[type='search']::-webkit-search-cancel-button {
   font-size: var(--taille-1);
   font-weight: 700;
 }
-.badge { font-weight: 600; }
+.badge { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--espace-4); font-size: var(--taille-1); font-weight: 600; }
 
 .fiche {
   min-width: 0;
@@ -750,8 +723,8 @@ input[type='search']::-webkit-search-cancel-button {
   box-shadow: var(--ombre-forte);
   animation: fiche-ouvre 180ms ease-out;
 }
-.fiche dt { font-family: var(--font-titre); font-size: var(--taille-2); letter-spacing: 0.01em; }
-.fiche-titre { font-family: var(--font-titre); font-size: var(--taille-3); }
+.fiche dt { margin-top: var(--espace-4); font-family: var(--font-titre); font-size: var(--taille-2); font-weight: 600; letter-spacing: 0.01em; }
+.fiche-titre { font-family: var(--font-titre); font-size: var(--taille-3); font-weight: 600; }
 @keyframes fiche-ouvre {
   from { opacity: 0; transform: translateY(-4px); }
   to { opacity: 1; transform: none; }
@@ -760,7 +733,16 @@ input[type='search']::-webkit-search-cancel-button {
 /* La carte : un cadre arrondi, posé. */
 .carte, .carte-attente, .carte-absente { border-radius: var(--rayon-lg); box-shadow: var(--ombre); border-color: var(--gris-vert-clair); }
 
-.choix-commune-liste { border-radius: var(--rayon-md); box-shadow: var(--ombre-forte); overflow: hidden; }
+.choix-commune-liste {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--gris-vert-clair);
+  border-radius: var(--rayon-md);
+  background: var(--blanc-carte);
+  box-shadow: var(--ombre-forte);
+  overflow: hidden;
+}
 /* L'option active se voit sans la couleur seule : bord et graisse (A20 :
    le fond pâle faisait 1,20:1 avec ses voisines). */
 .choix-commune-liste li.active { background: var(--cuivre-pale); border-left: 3px solid var(--cuivre); padding-left: calc(var(--espace-6) - 3px); font-weight: 600; }
@@ -803,15 +785,8 @@ input[type='search']::-webkit-search-cancel-button {
    navigateur (revue adverse S28) ; l'encre douce, 7:1 et plus. */
 .champ input::placeholder { color: var(--encre-douce); opacity: 1; }
 
-/* 4. La légende reste dans son cadre, même sur deux lignes (« Point de
-   départ : Saint-… ») : flottante, sur toute la largeur. */
-.depart legend, .categories legend { float: left; width: 100%; padding: 0; margin: 0 0 var(--espace-4); }
+/* 4. Sous la légende flottante (voir `.depart legend`), le contenu passe dessous. */
 .depart legend + *, .categories legend + * { clear: both; }
-
-/* 5. Bord des champs à 3:1 au moins (WCAG 1.4.11) : 3,93:1 et 4,30:1
-   (calcul de la revue ; jeton --bord-champ). Le focus, le même anneau que partout. */
-.champ input[type='search'], .champ select { border-color: var(--bord-champ); }
-.champ input[type='search']:focus, .champ select:focus { outline: 3px solid var(--cuivre-vif); outline-offset: 2px; border-color: var(--cuivre); }
 
 /* 6 et 7. La bande de catégorie, rayée pour « À confirmer », dont l'orange
    se confondait avec le cuivre de la marque (1,11:1) : un second indice que
@@ -835,7 +810,7 @@ input[type='search']::-webkit-search-cancel-button {
   border-radius: var(--rayon-lg) var(--rayon-lg) 0 0;
   box-shadow: var(--ombre-forte);
 }
-.badge-verifier { display: block; }
+.badge-verifier { display: block; color: var(--encre-douce); font-style: italic; }
 
 /* 9. Survol du bouton principal : un cuivre plus sombre (le cuivre vif
    faisait 4,09:1 sous le blanc), et seulement là où le survol existe. */

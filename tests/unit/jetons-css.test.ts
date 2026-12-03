@@ -171,3 +171,20 @@ describe('une couche, une échelle (S396)', () => {
     expect(fautives).toEqual([])
   })
 })
+
+/**
+ * S397 (#359) : hors @media, un même sélecteur n'ouvre qu'une règle. Un groupe
+ * (`.carte, .carte-attente`) qui partage des déclarations reste permis : le
+ * défaire recopierait ces déclarations dans chaque règle.
+ */
+describe('aucun sélecteur écrit deux fois (S397)', () => {
+  it('le même sélecteur de premier niveau n’ouvre qu’une règle', () => {
+    const comptes = new Map<string, number>()
+    for (const r of declarations(sansCommentaires).filter((x) => x.condition === '' && !x.selecteur.startsWith('@'))) {
+      const s = r.selecteur.split(',').map((x) => x.replace(/\s+/g, ' ').trim()).join(', ')
+      comptes.set(s, (comptes.get(s) ?? 0) + 1)
+    }
+    expect([...comptes].filter(([, n]) => n > 1).map(([s]) => s)).toEqual([])
+  })
+})
+

@@ -19,7 +19,7 @@ qui vérifie aussi que ce tableau cite chaque jeton de couleur du CSS, et
 aucun qui n'y soit pas (S395, #339). Depuis S396, les jetons tiennent dans
 un `:root` clair et un bloc sombre, et sept composants n'ont qu'une règle
 (`.ligne`, la ligne ouverte, `.fiche`, `.compte`, `.categories` et ses
-cases) ; d'autres sélecteurs sont encore écrits deux fois (#359).
+cases) ; hors `@media`, aucun sélecteur n'ouvre deux règles (S397, #359).
 
 ### Thème
 
