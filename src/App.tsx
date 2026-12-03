@@ -15,6 +15,7 @@ import {
   origineDesPreferences,
   PREFERENCES_DEFAUT,
   RAYON,
+  rayonPourInclure,
   versStockage,
   type Preferences,
   VERSION_PREFERENCES,
@@ -1016,23 +1017,43 @@ export function App({
           couvre le fichier, plutôt qu'une liste vide (revue globale S22). */}
       {/* Sans la suite, les fiches ne sont que celles de la région : « la plus
           proche » et le nombre de départements seraient faux (revue adverse du 21/10). */}
-      {resultats.length === 0 && !favorisSeulement && !partout && suite.etat === 'pret' && (
-        <p className="champ-aide" data-testid="plus-proche">
-          {(() => {
-            const p = plusProche(cherchees, origine.point, criteres)
-            if (p === undefined) return ''
-            const v = { nom: p.brasserie.n, commune: p.brasserie.c, distance: formaterDistance(p.distanceKm) }
-            // Le carnet écarte les visitées : la plus proche est celle qui ne
-            // l'est pas, et la phrase le dit (S315 : sous « tout est dans votre
-            // carnet », « la plus proche » se lisait comme une contradiction).
-            return `${pasVisitees ? t('La plus proche pas encore visitée : {nom} ({commune}), à {distance}.', v) : t('La plus proche : {nom} ({commune}), à {distance}.', v)} `
-          })()}
-          {t('Les fiches vérifiées couvrent {n} départements : {liste}', { n: departements.length, liste: departements.join(', ') })}
-          {osm.etat === 'pret'
-            ? t(' ; ailleurs, {n} brasseries repérées sur OpenStreetMap, à confirmer.', { n: osm.brasseries.length })
-            : '.'}
-        </p>
-      )}
+      {resultats.length === 0 && !favorisSeulement && !partout && suite.etat === 'pret' && (() => {
+        const p = plusProche(cherchees, origine.point, criteres)
+        // S394 (#337) : un geste plutôt que la liste des codes de département.
+        const elargirA = p === undefined ? undefined : rayonPourInclure(p.distanceKm)
+        return (
+          <div className="champ-aide" data-testid="plus-proche">
+            <p>
+              {(() => {
+                if (p === undefined) return ''
+                const v = { nom: p.brasserie.n, commune: p.brasserie.c, distance: formaterDistance(p.distanceKm) }
+                // Le carnet écarte les visitées : la plus proche est celle qui ne
+                // l'est pas, et la phrase le dit (S315 : sous « tout est dans votre
+                // carnet », « la plus proche » se lisait comme une contradiction).
+                return `${pasVisitees ? t('La plus proche pas encore visitée : {nom} ({commune}), à {distance}.', v) : t('La plus proche : {nom} ({commune}), à {distance}.', v)} `
+              })()}
+              {t('Les fiches vérifiées couvrent {n} départements', { n: departements.length })}
+              {osm.etat === 'pret'
+                ? t(' ; ailleurs, {n} brasseries repérées sur OpenStreetMap, à confirmer.', { n: osm.brasseries.length })
+                : '.'}
+            </p>
+            {elargirA !== undefined && elargirA > rayonKm && (
+              <div className="depart-actions etat-vide-actions">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setRayonKm(elargirA)
+                    focusApresGeste(null)
+                  }}
+                  data-testid="elargir"
+                >
+                  {t('Élargir à {n} km', { n: elargirA })}
+                </button>
+              </div>
+            )}
+          </div>
+        )
+      })()}
       {suite.etat === 'echec' && (
         <div className="champ-aide" role="status" data-testid="suite-absente">
           <p>

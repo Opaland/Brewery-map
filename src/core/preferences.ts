@@ -19,6 +19,16 @@ import { categorieSchema, typeDeBiereSchema, type Categorie } from './schema'
 export const RAYON = { min: 5, max: 100, pas: 5, initial: 30 } as const
 
 /**
+ * La distance du curseur qui atteint une brasserie à `distanceKm` (S394,
+ * #337) : arrondie au pas, vers le haut. Au-delà du maximum, rien : le
+ * bouton « Élargir » ne rendrait aucune brasserie.
+ */
+export function rayonPourInclure(distanceKm: number): number | undefined {
+  const r = Math.max(RAYON.min, Math.ceil(distanceKm / RAYON.pas) * RAYON.pas)
+  return r > RAYON.max ? undefined : r
+}
+
+/**
  * Le départ gardé. **Jamais la position** (Léa, S8) : depuis S21, le *choix*
  * « autour de moi » se garde (`autour`, sans rien d'autre), parce qu'il
  * fallait le redemander à chaque ouverture (retour de Cédric du 16/10) ; la

@@ -73,10 +73,17 @@ test.describe('chercher une commune de départ, partout en France', () => {
     const departements = [
       ...new Set((JSON.parse(readFileSync('data/breweries.json', 'utf8')) as { d: string }[]).map((b) => b.d)),
     ].sort()
-    await expect(ailleurs).toContainText(
-      `Les fiches vérifiées couvrent ${String(departements.length)} départements : ${departements.join(', ')} ; ailleurs,`,
-    )
+    await expect(ailleurs).toContainText(`Les fiches vérifiées couvrent ${String(departements.length)} départements ; ailleurs,`)
     await expect(ailleurs).toContainText('brasseries repérées sur OpenStreetMap, à confirmer.')
+    // S394 (#337) : plus de mur de codes (« 01, 03, 04… »), mais un geste.
+    await expect(ailleurs).not.toContainText(/\b\d[\dAB], \d[\dAB], \d[\dAB]\b/)
+    const elargir = page.getByTestId('elargir')
+    await expect(elargir).toHaveText(/^Élargir à \d+ km$/)
+    const km = (await elargir.textContent())?.match(/\d+/)?.[0] ?? ''
+    await elargir.click()
+    await expect(page.locator('button.ligne').first()).toBeVisible()
+    await expect(page.getByTestId('rayon')).toHaveValue(km)
+    await expect(page.getByTestId('compte')).toBeFocused()
   })
 
   test('« Chercher dans toute la France » élargit sur demande', async ({ page }) => {
