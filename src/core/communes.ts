@@ -128,3 +128,22 @@ export function communeLaPlusProche(
   }
   return meilleure
 }
+
+/**
+ * S390 (#334, audit du 02/12) : la commune porte-t-elle exactement le nom
+ * tapé ? Accents, casse, tirets et apostrophes ne comptent pas ; un
+ * département tapé (« Paris 75 ») doit correspondre. « paris » ne désigne
+ * pas Paris-l'Hôpital : sans nom exact, rien n'est choisi d'office.
+ */
+export function nomExact(c: CommuneFrance, texte: string): boolean {
+  const { mots, dep } = lire(texte)
+  if (mots.length === 0) return false
+  if (dep !== undefined && c[1] !== dep) return false
+  // Sans espaces : « l abergement » et « l'abergement » sont le même nom (revue adverse S390).
+  return normaliser(c[0].replace(APOSTROPHES, '')).replace(/ /g, '') === mots.join('')
+}
+
+/** Les communes au nom exact d'abord, les autres ensuite, chacune dans son ordre. */
+export function exactDAbord(liste: readonly CommuneFrance[], texte: string): CommuneFrance[] {
+  return [...liste.filter((c) => nomExact(c, texte)), ...liste.filter((c) => !nomExact(c, texte))]
+}

@@ -1,7 +1,6 @@
 import { t } from './i18n'
 import { useEffect, useId, useMemo, useRef, useState } from 'react'
-import { chercherCommunes, type CommuneFrance, type CommuneIndexee } from './core/communes'
-import { normaliser } from './core/recherche'
+import { chercherCommunes, exactDAbord, nomExact, type CommuneFrance, type CommuneIndexee } from './core/communes'
 import type { Point } from './core/distance'
 import { communesDeFrance, communesProches, RAYON_PRES_KM } from './communesFrance'
 
@@ -43,7 +42,7 @@ export function ChoixCommune({ depuis, depuisPosition, onChoisir, suggestion }: 
   const [toutes, setToutes] = useState<CommuneIndexee[] | null>(null)
   const [echecToutes, setEchecToutes] = useState(false)
   const [partout, setPartout] = useState(false)
-  const [active, setActive] = useState(0)
+  const [active, setActive] = useState(-1)
   const [ouvert, setOuvert] = useState(false)
   const champ = useRef<HTMLInputElement>(null)
 
@@ -57,7 +56,8 @@ export function ChoixCommune({ depuis, depuisPosition, onChoisir, suggestion }: 
     setNVu(n)
     if (suggestion !== undefined) {
       setTexte(suggestion.texte)
-      setActive(0)
+      // S390 (revue adverse) : comme à la frappe, seul un nom exact est présélectionné.
+      setActive(-1)
       setOuvert(true)
     }
   }
@@ -112,24 +112,28 @@ export function ChoixCommune({ depuis, depuisPosition, onChoisir, suggestion }: 
   }, [chercherPartout, toutes, texte])
 
   const resultatsBruts = useMemo(() => {
-    if (!chercherPartout || toutes === null) return pres
+    if (!chercherPartout || toutes === null) return exactDAbord(pres, texte)
     const loin = chercherCommunes(toutes, texte, 8)
     const deja = new Set(pres.map((c) => `${c[0]}|${c[1]}`))
     const tous = [...pres, ...loin.filter((c) => !deja.has(`${c[0]}|${c[1]}`))]
     // Le nom exact d'abord, d'où qu'il soit : « Lyon » avant Lyons-la-Forêt.
-    const cible = normaliser(texte)
-    return [...tous.filter((c) => normaliser(c[0]) === cible), ...tous.filter((c) => normaliser(c[0]) !== cible)].slice(0, 8)
+    return exactDAbord(tous, texte).slice(0, 8)
   }, [chercherPartout, toutes, pres, texte])
   const resultats = resultatsBruts
+  // S390 (#334) : une commune n'est présélectionnée que si elle porte
+  // exactement le nom tapé ; sinon aucune (-1), et Entrée cherche partout
+  // au lieu de partir de Paris-l'Hôpital pour « Paris ».
+  const premiere = resultats[0]
+  const exact = premiere !== undefined && nomExact(premiere, texte)
   // L'option active reste dans la liste quand celle-ci rétrécit (revue code S21).
-  const actif = Math.min(active, Math.max(resultats.length - 1, 0))
+  const actif = active >= 0 ? Math.min(active, Math.max(resultats.length - 1, 0)) : exact ? 0 : -1
 
   // L'option active reste à l'écran : sur un petit écran, la liste s'ouvrait
   // sous le pli et sous le compte collant (revue adverse UI/UX, 320 px). Le
   // défilement respecte la marge du bas (`scroll-padding-bottom`).
   const montree = ouvert && texte.trim().length >= 2 && resultats.length > 0
   useEffect(() => {
-    if (!montree) return
+    if (!montree || actif < 0) return
     document.getElementById(`${id}-option-${String(actif)}`)?.scrollIntoView({ block: 'nearest' })
   }, [montree, actif, id])
 
@@ -159,7 +163,18 @@ export function ChoixCommune({ depuis, depuisPosition, onChoisir, suggestion }: 
           : // Les départements à moins de 100 km, pas chaque commune : la
             // Villefranche de l'Allier en est, à 150 km (vu en S23).
             t('dans les départements à moins de {km} km', { km: RAYON_PRES_KM })
-      }.`
+      }.${
+        exact
+          ? ''
+          : ` ${
+              // Persona Emma : dire ce que fait Entrée quand le nom exact peut être plus loin.
+              !chercherPartout && !depuisPosition
+                ? t('Aucune ne s’appelle exactement « {texte} » près du départ : Entrée cherche dans toute la France.', {
+                    texte: texte.trim(),
+                  })
+                : t('Aucune ne s’appelle exactement « {texte} » : choisissez dans la liste.', { texte: texte.trim() })
+            }`
+      }`
   }
 
   return (
@@ -173,13 +188,13 @@ export function ChoixCommune({ depuis, depuisPosition, onChoisir, suggestion }: 
           aria-expanded={montrer && resultats.length > 0}
           aria-controls={idListe}
           aria-autocomplete="list"
-          aria-activedescendant={montrer && resultats.length > 0 ? idOption(actif) : undefined}
+          aria-activedescendant={montrer && resultats.length > 0 && actif >= 0 ? idOption(actif) : undefined}
           value={texte}
           placeholder={t('ex. Lyon, Annecy, Lille…')}
           autoComplete="off"
           onChange={(e) => {
             setTexte(e.target.value)
-            setActive(0)
+            setActive(-1)
             setOuvert(true)
           }}
           onKeyDown={(e) => {
@@ -189,12 +204,16 @@ export function ChoixCommune({ depuis, depuisPosition, onChoisir, suggestion }: 
               setActive((actif + 1) % resultats.length)
             } else if (e.key === 'ArrowUp' && resultats.length > 0) {
               e.preventDefault()
-              setActive((actif - 1 + resultats.length) % resultats.length)
+              setActive(actif < 0 ? resultats.length - 1 : (actif - 1 + resultats.length) % resultats.length)
             } else if (e.key === 'Enter' && montrer) {
-              const c = resultats[actif]
+              const c = actif >= 0 ? resultats[actif] : undefined
               if (c !== undefined) {
                 e.preventDefault()
                 choisir(c)
+              } else if (!chercherPartout && !depuisPosition) {
+                // Aucun nom exact près du départ : chercher dans toute la France.
+                e.preventDefault()
+                setPartout(true)
               }
             } else if (e.key === 'Escape') {
               setOuvert(false)

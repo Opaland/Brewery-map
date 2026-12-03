@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import { readFileSync } from 'node:fs'
 import {
+  exactDAbord,
+  nomExact,
   chercherCommunes,
   communeLaPlusProche,
   departementsProches,
@@ -108,5 +110,38 @@ describe('chercher d’abord près du départ (demande de Cédric du 16/10)', ()
     const tassin = { lat: 45.762, lon: 4.78 }
     expect(communeLaPlusProche(LISTE, tassin)?.[0]).toBe('Lyon')
     expect(communeLaPlusProche([], tassin)).toBeUndefined()
+  })
+})
+
+describe('S390 (#334) : le nom exact de la commune d’abord', () => {
+  const paris: CommuneFrance = ['Paris', '75', 48.86, 2.35]
+  const parisHopital: CommuneFrance = ['Paris-l’Hôpital', '71', 46.91, 4.63]
+  const saintFlour: CommuneFrance = ['Saint-Flour', '15', 45.03, 3.09]
+  const saintFlourEtang: CommuneFrance = ['Saint-Flour-l’Étang', '63', 45.71, 3.51]
+  const lAbergement: CommuneFrance = ['L’Abergement-de-Varey', '01', 46.0, 5.4]
+
+  it('reconnaît le nom tapé, sans accents, casse, tirets ni apostrophes', () => {
+    expect(nomExact(paris, 'paris')).toBe(true)
+    expect(nomExact(paris, 'PARIS ')).toBe(true)
+    expect(nomExact(saintFlour, 'saint flour')).toBe(true)
+    expect(nomExact(saintFlour, 'St-Flour')).toBe(true)
+    expect(nomExact(lAbergement, "l'abergement de varey")).toBe(true)
+    expect(nomExact(lAbergement, 'l abergement de varey')).toBe(true)
+  })
+
+  it('refuse un nom qui seulement commence pareil', () => {
+    expect(nomExact(parisHopital, 'paris')).toBe(false)
+    expect(nomExact(saintFlourEtang, 'saint-flour')).toBe(false)
+    expect(nomExact(paris, 'pari')).toBe(false)
+  })
+
+  it('un département tapé doit correspondre', () => {
+    expect(nomExact(paris, 'Paris 75')).toBe(true)
+    expect(nomExact(paris, 'Paris 71')).toBe(false)
+  })
+
+  it('met les noms exacts en tête et garde l’ordre des autres', () => {
+    expect(exactDAbord([parisHopital, saintFlour, paris], 'paris')).toEqual([paris, parisHopital, saintFlour])
+    expect(exactDAbord([parisHopital, saintFlourEtang], 'paris')).toEqual([parisHopital, saintFlourEtang])
   })
 })
