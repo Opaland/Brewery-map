@@ -16,9 +16,10 @@ depuis S18.
 Les couleurs ne s'écrivent que dans les jetons : une couleur littérale
 ailleurs dans `src/index.css` fait rougir `tests/unit/jetons-css.test.ts`,
 qui vérifie aussi que ce tableau cite chaque jeton de couleur du CSS, et
-aucun qui n'y soit pas (S395, #339). Les valeurs sont celles qui
-s'appliquent : la feuille garde encore des couches plus anciennes, que S396
-fusionnera.
+aucun qui n'y soit pas (S395, #339). Depuis S396, les jetons tiennent dans
+un `:root` clair et un bloc sombre, et sept composants n'ont qu'une règle
+(`.ligne`, la ligne ouverte, `.fiche`, `.compte`, `.categories` et ses
+cases) ; d'autres sélecteurs sont encore écrits deux fois (#359).
 
 ### Thème
 
@@ -45,7 +46,8 @@ fusionnera.
 Jamais seules : chaque pastille a son libellé en clair ; 3:1 au moins
 contre le fond (WCAG 1.4.11), mesuré par `tests/e2e/accessibilite.spec.ts`.
 Sur la carte, dont le fond reste clair, `.carte` et `.legende-carte` reprennent
-les valeurs claires (une copie que S396 fera lire dans un seul jeton). Deux
+les valeurs claires ; `tests/unit/couleurs-carte.test.ts` tient cette copie
+d'accord avec le thème clair. Deux
 exceptions, connues : sur autoroute et voie rapide, les catégories tombent à
 2,2 à 3,2:1 (`tests/unit/couleurs-carte.test.ts`, BACKLOG) ; dans la légende
 en thème sombre, la couleur seule descend à 2,46:1 (`--cat-4`), et c'est son
@@ -83,6 +85,34 @@ Ces couleurs ne suivent pas le thème.
 | Jeton | Valeur | Usage |
 |---|---|---|
 | `--rayon-md` / `--rayon-lg` | 12 px / 18 px | champs / cartes |
+
+### Tailles de texte
+
+Six pas, et rien d'autre à l'écran (S396, même test). L'affichette imprimée
+garde ses points.
+
+| Jeton | Valeur | Usage |
+|---|---|---|
+| `--taille-1` | 0,85 rem | texte secondaire, puces, badges, compte sur écran bas |
+| `--taille-2` | 0,9375 rem | corps du texte, intitulés et sous-titres (h5) de la fiche |
+| `--taille-3` | 1 rem | compte, sous-titre, titres de la fiche, légendes des blocs |
+| `--taille-4` | 1,25 rem | nom d'une brasserie, « Point de départ » à choisir |
+| `--taille-5` | 1,75 rem | nom de l'application sur téléphone |
+| `--taille-6` | 2 rem | nom de l'application sur ordinateur |
+
+### Espacements
+
+Six pas : marges, retraits et écarts n'écrivent pas de longueur en dur, sauf
+0, ±1 px pour compenser un bord, ou un `calc()` qui part d'un pas (S396).
+
+| Jeton | Valeur |
+|---|---|
+| `--espace-1` | 2 px |
+| `--espace-2` | 4 px |
+| `--espace-4` | 8 px |
+| `--espace-6` | 12 px |
+| `--espace-7` | 16 px |
+| `--espace-8` | 24 px |
 
 - **Typographie** : Fraunces pour les titres, les noms de brasseries et le
   compte ; Inter pour le reste. Les deux sont hébergées par l'application

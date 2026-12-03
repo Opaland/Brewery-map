@@ -111,16 +111,17 @@ Ordre : après #322, un item par déclenchement. D'abord les défauts réparable
 | 4 | #333 (R1) | contrôles natifs à la palette, cibles de 24 px — fait le 03/12 par S392 |
 | 5 | #335 (R3) | filtres actifs nommés, « Tout afficher » — fait le 03/12 par S393 |
 | 6 | #337 (R5) | état vide sans liste de codes — fait le 03/12 par S394 |
-| 7 | #339 (R7) | jetons en une couche, DESIGN.md exact (socle de la refonte) — couleurs faites le 03/12 par S395 ; la fusion des couches et l'échelle restent (S396) |
-| 8 | #340 (D1) | logo : pistes montrées, **choix de Cédric** avant le merge |
-| 9 | #348 (D9) | icônes SVG |
-| 10 | #343 (D4) | fiche qui commence par les actions |
-| 11 | #344 (D5) | un seul champ « Où ? Quoi ? » (rejoint #294) |
-| 12 | #347 (D8) | catégories lisibles |
-| 13 | #341 (D2) | une brasserie dès le premier écran |
-| 14 | #342 (D3) | barre du bas et écran du carnet |
-| 15 | #345 (D6) | aide en un seul endroit |
-| 16 | #346 (D7) | ordinateur en trois zones |
+| 7 | #339 (R7) | jetons en une couche, DESIGN.md exact (socle de la refonte) — fait le 03/12 par S395 (couleurs) et S396 (une couche, l'échelle) |
+| 8 | #359 | quinze sélecteurs encore écrits deux fois (suite de #339, revue adverse de S396) |
+| 9 | #340 (D1) | logo : pistes montrées, **choix de Cédric** avant le merge |
+| 10 | #348 (D9) | icônes SVG |
+| 11 | #343 (D4) | fiche qui commence par les actions |
+| 12 | #344 (D5) | un seul champ « Où ? Quoi ? » (rejoint #294) |
+| 13 | #347 (D8) | catégories lisibles |
+| 14 | #341 (D2) | une brasserie dès le premier écran |
+| 15 | #342 (D3) | barre du bas et écran du carnet |
+| 16 | #345 (D6) | aide en un seul endroit |
+| 17 | #346 (D7) | ordinateur en trois zones |
 
 Au rythme d'un item tous les deux jours, il faut environ un mois. Les plus gros (D3, D5, D6) peuvent demander deux déclenchements : la story le dit, et le premier livre une partie utile seule.
 
