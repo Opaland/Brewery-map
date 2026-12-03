@@ -3252,3 +3252,7 @@ Le lien de source de la provenance passe de 19 à 24 px de haut (WCAG 2.5.8). «
 
 `docs/stories/S396.md`. Les trois couches de `src/index.css` ne font plus qu'une : un seul `:root` clair, un seul bloc sombre, une seule règle pour `.ligne`, `.ligne` ouverte, `.fiche`, `.compte`, `.categories` et leurs cases. Fusionner n'a rien changé à l'écran, sauf un `flex-wrap` mort sur une grille. Les tailles de texte passent de treize à six (`--taille-1` à `--taille-6`), et les espacements ne viennent plus que des six `--espace-*`, ce que tient `tests/unit/jetons-css.test.ts`. À la revue d'Inès, les sous-titres h5 de la fiche ont repris un pas sous les h4.
 
+## S397 — Plus aucun sélecteur écrit deux fois *(03/12, backlog autonome, suite de #339, #359)*
+
+`docs/stories/S397.md`. Quinze sélecteurs étaient écrits deux fois dans `src/index.css`, une fois dans la couche de S1 et une fois dans celle de S28. Ils sont fondus, et les déclarations mortes retirées, comme le `font-size` de `.fiche dt` ou les bords de `.bouton-lien` et `.depart-a-choisir`. `tests/unit/jetons-css.test.ts` vérifie qu'un même sélecteur n'ouvre qu'une règle hors `@media`. Les propriétés calculées n'ont pas bougé : aucune différence sur l'accueil, la recherche de commune, la fiche, un favori, à deux largeurs et dans les trois thèmes. Un premier essai avait déplacé la règle des légendes sous `.depart-a-choisir legend` : la comparaison l'a vu, et la règle a été remise avant.
+

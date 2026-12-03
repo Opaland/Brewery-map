@@ -112,7 +112,7 @@ Ordre : après #322, un item par déclenchement. D'abord les défauts réparable
 | 5 | #335 (R3) | filtres actifs nommés, « Tout afficher » — fait le 03/12 par S393 |
 | 6 | #337 (R5) | état vide sans liste de codes — fait le 03/12 par S394 |
 | 7 | #339 (R7) | jetons en une couche, DESIGN.md exact (socle de la refonte) — fait le 03/12 par S395 (couleurs) et S396 (une couche, l'échelle) |
-| 8 | #359 | quinze sélecteurs encore écrits deux fois (suite de #339, revue adverse de S396) |
+| 8 | #359 | quinze sélecteurs encore écrits deux fois (suite de #339, revue adverse de S396) — fait le 03/12 par S397 |
 | 9 | #340 (D1) | logo : pistes montrées, **choix de Cédric** avant le merge |
 | 10 | #348 (D9) | icônes SVG |
 | 11 | #343 (D4) | fiche qui commence par les actions |
