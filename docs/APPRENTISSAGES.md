@@ -127,6 +127,12 @@ pourquoi.
   ne pas changer l'en-tête pour passer. Depuis S386 (décision de Cédric du
   02/12), `controler` répond « +18 » au formulaire « Age Gate » : relancer ces
   brasseries. Une autre forme de vérification reste « à relancer ».
+- **Un candidat relancé trois fois sur la même cause n'attend pas que le site** (03/12,
+  Brasserie du Comtat, 84 : site en 503 les 27/10, 28/10 et 03/12). La persona
+  Cédric note que l'office seul, sans Untappd ni autre recoupement, ne suffit
+  pas même si le site revient muet. Parade : la raison dit tout ce qui manque
+  (recoupements, portable lu sur un office non repris, S374), pas seulement
+  « site en panne ».
 - **Une PR a deux runs** : attendre les deux lignes `porte` et les deux
   `visuel` avant de merger (§7bis). `navigateurs (firefox)` et
   `navigateurs (webkit)` sont informatifs et rouges partout (#250).

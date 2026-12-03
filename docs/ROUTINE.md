@@ -11,10 +11,10 @@ où reprendre.
 
 | Champ | Valeur |
 |---|---|
-| Département en cours | relances, la plus ancienne d'abord : la prochaine est le Vaucluse (`relancer 84-r3`), puis la Haute-Savoie (`relancer 74-r4` : le Léman passe désormais la vérification de l'âge, S386), puis le Nord (59-r2, dont Bellenaert), la Somme (80-r3), Paris et la petite couronne (75, 92, 93, 94, dont La Goutte d'Or), le Val-d'Oise (95, dont Respekt)… |
+| Département en cours | relances, la plus ancienne d'abord : la prochaine est la Haute-Savoie (`relancer 74-r4` : le Léman passe désormais la vérification de l'âge, S386), puis le Nord (59-r2, dont Bellenaert), la Somme (80-r3), Paris et la petite couronne (75, 92, 93, 94, dont La Goutte d'Or), le Val-d'Oise (95, dont Respekt)… |
 | Essais sur ce département | 0 |
 | Issue du département | aucune ouverte pour les relances sans fiche ; #311 (Jura) et #308 (le 90) attendent Cédric |
-| Dernier département terminé | relance de la Haute-Savoie, 74-r3 (02/12, aucune fiche : le site du Léman sert une vérification de l'âge à `controler` ; BE HERE Factory encore en 503 ; les deux à relancer) |
+| Dernier département terminé | relance du Vaucluse, 84-r3 (03/12, aucune fiche : la Brasserie du Comtat a toujours son site en panne, 503 puis 403 ; l'office seul ne dit ni accueil ni vente ; à relancer, troisième passage sur la même cause) |
 
 **File** : les relances « à relancer », un département par jour, puis
 compléter les fiches existantes (téléphones, horaires, bières).
