@@ -3243,3 +3243,7 @@ Le lien de source de la provenance passe de 19 à 24 px de haut (WCAG 2.5.8). «
 ## S394 — L'état vide propose un geste, pas une liste de codes *(03/12, backlog autonome, refonte R5, #337)*
 
 `docs/stories/S394.md`. Rien dans le rayon : l'écran dit la plus proche et le nombre de départements couverts, sans plus énumérer leurs codes. Il propose « Élargir à n km » (`rayonPourInclure`, arrondi au pas du curseur, rien au-delà de 100 km), qui règle le curseur et rend le focus au compte. La revue adverse a demandé un test qui prouve que la liste élargie rend bien la plus proche, filtres compris. Bernard trouve le bouton trop bas : c'est noté pour D2 (#341).
+
+## S395 — Les couleurs vivent dans les jetons, et DESIGN.md les dit toutes *(03/12, backlog autonome, refonte R7 partie 1, #339)*
+
+`docs/stories/S395.md`. Les couleurs de `src/index.css` ne s'écrivent plus en dur dans les règles : en-tête, marqueurs, groupe, départ, impression et ombres ont chacun un jeton à leur rôle. `DESIGN.md` cite tous les jetons de couleur du CSS, et `tests/unit/jetons-css.test.ts` vérifie que ni la feuille ni `DESIGN.md` ne s'en écartent. Rien ne change à l'écran : les styles calculés avant et après sont identiques, en clair comme en sombre. La revue de `DESIGN.md` y a ajouté deux exceptions au 3:1, connues mais pas encore écrites : la carte sur autoroute, et la légende en thème sombre. Reste S396 : fusionner les couches, dont la copie des catégories sur la carte, et poser l'échelle des tailles et des espacements.

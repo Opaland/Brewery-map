@@ -7,11 +7,20 @@ section « Design system v2 ».
 ## Intention
 
 Un bistrot cuivré plutôt qu'un formulaire. Chaleureux sans être criard, et
-lisible à vélo, en plein soleil. La marque est le cuivre ; les quatre
+lisible à vélo, en plein soleil. La marque est le cuivre ; les cinq
 catégories de vente gardent leurs couleurs et leurs contrastes, mesurés
 depuis S18.
 
 ## Jetons
+
+Les couleurs ne s'écrivent que dans les jetons : une couleur littérale
+ailleurs dans `src/index.css` fait rougir `tests/unit/jetons-css.test.ts`,
+qui vérifie aussi que ce tableau cite chaque jeton de couleur du CSS, et
+aucun qui n'y soit pas (S395, #339). Les valeurs sont celles qui
+s'appliquent : la feuille garde encore des couches plus anciennes, que S396
+fusionnera.
+
+### Thème
 
 | Jeton | Clair | Sombre | Usage |
 |---|---|---|---|
@@ -19,15 +28,62 @@ depuis S18.
 | `--blanc-carte` | `#fffdf9` | `#1f1a15` | cartes, champs |
 | `--encre` | `#241c14` | `#f3ece2` | texte |
 | `--encre-douce` | `#5f5447` | `#c4b8a7` | texte secondaire (6,86:1 et 9,63:1) |
+| `--gris-vert-clair` | `#eadfce` | `#3a3129` | bords et séparateurs discrets |
 | `--cuivre` | `#9c4a17` | `#e38a4c` | marque, bouton principal, sélection |
 | `--cuivre-vif` | `#c0652a` | `#f0a066` | anneau de focus |
 | `--cuivre-pale` | `#f6e6d6` | `#3a2617` | fonds de sélection, distance |
+| `--cuivre-appuye` | `#7a3410` | — | bouton principal survolé, en clair seulement (en sombre, le survol prend `--cuivre-vif`) |
+| `--texte-sur-cuivre` | `#fff` | `#1a120b` | texte posé sur le cuivre |
 | `--bord-champ` | `#8c7d6b` | `#8a7d6d` | bord des champs (3:1 au moins) |
-| `--rayon-md` / `--rayon-lg` | 12 px / 18 px | | champs / cartes |
-| `--ombre`, `--ombre-forte` | | | cartes au repos / ouvertes |
+| `--attention-fond` | `#fdf6e3` | `#332c16` | encadré d'avertissement |
+| `--attention-bord` | `#d9a400` | `#d9a400` | bord de l'encadré d'avertissement |
+| `--ombre`, `--ombre-forte` | ombres brunes | ombres noires | cartes au repos / ouvertes |
+| `--ombre-champ` | ombre intérieure | même | creux des champs |
 
-- **En-tête** : dégradé `#7a3410` → `#9c4a17`, texte blanc (9,03:1 et 6,17:1),
-  focus blanc.
+### Catégories de vente
+
+Jamais seules : chaque pastille a son libellé en clair ; 3:1 au moins
+contre le fond (WCAG 1.4.11), mesuré par `tests/e2e/accessibilite.spec.ts`.
+Sur la carte, dont le fond reste clair, `.carte` et `.legende-carte` reprennent
+les valeurs claires (une copie que S396 fera lire dans un seul jeton). Deux
+exceptions, connues : sur autoroute et voie rapide, les catégories tombent à
+2,2 à 3,2:1 (`tests/unit/couleurs-carte.test.ts`, BACKLOG) ; dans la légende
+en thème sombre, la couleur seule descend à 2,46:1 (`--cat-4`), et c'est son
+bord blanc de 2 px (`--marqueur-bord`) qui la détache du fond.
+
+| Jeton | Clair | Sombre | Catégorie |
+|---|---|---|---|
+| `--cat-1` | `#2e7d32` | `#7bc67e` | acheter et consommer sur place |
+| `--cat-4` | `#6a3d9a` | `#c7a6ec` | consommer sur place seulement |
+| `--cat-2` | `#1d5f9a` | `#7fb6e8` | acheter seulement |
+| `--cat-3` | `#5f6368` | `#b0b4b8` | pas de vente |
+| `--cat-0` | `#a35200` | `#f0a050` | à confirmer |
+| `--texte-sur-cat-1` | `#fff` | `#10240f` | texte du bouton « Appeler » |
+
+### En-tête, carte, impression
+
+Ces couleurs ne suivent pas le thème.
+
+| Jeton | Valeur | Usage |
+|---|---|---|
+| `--entete-debut`, `--entete-fin` | `#7a3410` → `#9c4a17` | dégradé de l'en-tête (texte blanc : 9,03:1 et 6,17:1) |
+| `--texte-sur-entete` | `#fff` | texte et focus de l'en-tête |
+| `--entete-voile`, `--entete-voile-bord` | blanc à 14 % et 55 % | boutons de l'en-tête |
+| `--ombre-logo` | ombre noire | logo |
+| `--carte-encre` | `#241c14` | texte et anneaux sur la carte |
+| `--carte-focus` | `#7a3410` | marqueur choisi |
+| `--marqueur-bord` | `#fff` | bord des marqueurs et des pastilles |
+| `--ombre-marqueur` | ombre noire | marqueurs |
+| `--groupe-fond`, `--texte-sur-groupe` | `#7a3410`, `#fff` | marqueur d'un groupe |
+| `--depart-fond`, `--depart-bord` | `#fff`, `#1e2b23` | point de départ |
+| `--impression-fond`, `--impression-encre` | `#fff`, `#000` | affichette imprimée |
+
+### Formes
+
+| Jeton | Valeur | Usage |
+|---|---|---|
+| `--rayon-md` / `--rayon-lg` | 12 px / 18 px | champs / cartes |
+
 - **Typographie** : Fraunces pour les titres, les noms de brasseries et le
   compte ; Inter pour le reste. Les deux sont hébergées par l'application
   (OFL), sous-ensemble latin seulement, soit environ 85 Ko.
