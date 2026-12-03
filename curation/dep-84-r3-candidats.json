@@ -1,0 +1,25 @@
+[
+ {
+  "cle": "sirene:834513327",
+  "nom": "BRASSERIE DU COMTAT",
+  "communes": [
+   "MALEMORT-DU-COMTAT"
+  ],
+  "departement": "84",
+  "adresses": [
+   "101 LE COURS 84570 MALEMORT-DU-COMTAT"
+  ],
+  "sources": [
+   "sirene"
+  ],
+  "personne": false,
+  "siren": "834513327",
+  "sirets": [
+   "83451332700017"
+  ],
+  "osm": [],
+  "lat": 44.019543801,
+  "lon": 5.1608086577,
+  "statut": "nouveau"
+ }
+]
