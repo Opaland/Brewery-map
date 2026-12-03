@@ -86,7 +86,13 @@ test('S399 : rien en double, et la provenance dans un repli final', async ({ pag
   await expect(repli.locator('summary')).toHaveText('D’où vient cette fiche, la signaler, l’imprimer')
   await expect(repli).not.toHaveAttribute('open')
   // La confiance reste à la vue, hors du repli fermé (revue adverse S399).
-  await expect.poll(() => peints(fiche.getByTestId('fiche-confiance'))).toEqual([true])
+  // Amenée dans l'écran d'abord : sa hauteur dépend de l'heure (« Maintenant »,
+  // horaires du jour), le premier écran n'est pas ce qu'on prouve ici.
+  const confiance = fiche.getByTestId('fiche-confiance')
+  await confiance.evaluate((e) => {
+    e.scrollIntoView({ block: 'center' })
+  })
+  await expect.poll(() => peints(confiance)).toEqual([true])
   await expect(repli.getByTestId('fiche-confiance')).toHaveCount(0)
   for (const id of ['fiche-provenance', 'fiche-signaler', 'imprimer-affichette']) {
     await expect(repli.getByTestId(id)).toHaveCount(1)
