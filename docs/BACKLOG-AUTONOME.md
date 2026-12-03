@@ -52,10 +52,15 @@ fichier, puis les notifications.
    - Merge en squash quand les deux `porte` et les deux `visuel` sont verts
      (§7bis ; décision de Cédric du 15/10 : autonome dans les PR).
    - Vérifier ensuite le déploiement et la sonde `page-publiee`.
-7. **La trace.**
+7. **La code review de fin** *(demande de Cédric du 03/12)*. Elle se déclenche à la fin de chaque routine, une fois la PR mergée :
+   - lancer le skill `code-review` sur tout ce que la routine a mergé ce jour-là (`git diff <main du début>..origin/main`) ;
+   - corriger chaque retour **high** et **medium** dans une PR à part (story, tests vus rouges, CI verte, merge, sonde), avant le bilan ;
+   - ouvrir **une issue** « Code review du <date> : reste à faire », étiquetée `code-review`, avec deux listes : ce qui reste à faire (un high ou un medium qui n'a pas pu être corrigé, avec la raison) et les retours **low** ;
+   - sans retour low ni reste à faire, pas d'issue : le bilan le dit.
+8. **La trace.**
    - Une entrée dans `docs/SPRINTS.md`, et l'état ci-dessous mis à jour.
    - Toute erreur nouvelle va dans `docs/APPRENTISSAGES.md`, avec sa parade.
-   - Finir par un bilan de cinq lignes en français simple pour Cédric.
+   - Finir par un bilan de cinq lignes en français simple pour Cédric, qui dit ce que la code review a trouvé et corrigé.
 
 **Si aucun item n'est codable** : ne rien committer, et le dire en une phrase
 courte, avec la liste de ce qui attend Cédric. Ne pas relancer d'audit, de

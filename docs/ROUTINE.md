@@ -49,10 +49,18 @@ compléter les fiches existantes (téléphones, horaires, bières).
 8. **Au dixième essai raté sur un même département** : ouvrir une issue
    « Département bloqué » qui dit ce qui échoue et ce qui a été tenté, et
    passer au suivant. Rien n'est appliqué d'un lot qui n'a pas passé la CI.
-9. **Ajouter à `docs/APPRENTISSAGES.md`** chaque erreur nouvelle du jour,
+9. **La code review de fin** *(demande de Cédric du 03/12)*, une fois la PR
+   mergée : le skill `code-review` sur tout ce que la routine a mergé ce
+   jour-là. Chaque retour **high** et **medium** se corrige le jour même,
+   dans une PR à part, CI verte et sonde comprises. Les retours **low** et ce
+   qui reste à faire vont dans **une issue** « Code review du <date> : reste à
+   faire », étiquetée `code-review`. Sans retour low ni reste à faire, pas
+   d'issue.
+10. **Ajouter à `docs/APPRENTISSAGES.md`** chaque erreur nouvelle du jour,
    avec sa parade.
-10. **Mettre à jour l'état ci-dessus**, et finir par un bilan de cinq
+11. **Mettre à jour l'état ci-dessus**, et finir par un bilan de cinq
     lignes en français simple pour Cédric : ce qui est entré sur la carte,
+    ce que la code review a trouvé et corrigé,
     les issues ouvertes ou fermées, l'essai en cours, ce qui attend sa
     décision.
 
