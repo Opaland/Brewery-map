@@ -199,6 +199,19 @@ pourquoi.
   (`git merge origin/<branche>`, conflits gardés « ours ») puis pousser
   normalement. Committer et pousser dans deux commandes séparées.
 
+- **Du JSX évalué au chargement d'un module casse les outils `tsx`** (03/12,
+  S398) : `outils/curation.ts` importe `src/Fiche.tsx` sans le runtime JSX
+  automatique, et une table d'icônes écrite en JSX au niveau du module a
+  fait rougir `outil-curation.test.ts` (« React is not defined »). Parade :
+  dans `src/`, une valeur de module qui contient du JSX est une fonction
+  appelée au rendu.
+- **Un test e2e qui lit le premier écran d'une fiche dépend de l'heure**
+  (03/12, S399) : « Maintenant » et les horaires du jour changent la hauteur
+  du haut de la fiche ; un test vert le matin a rougi à 14 h 30. Parade :
+  amener l'élément dans l'écran avant de demander s'il est peint, sauf si
+  c'est justement le premier écran qu'on prouve ; dans ce cas, figer
+  l'horloge (S349).
+
 ## La routine elle-même
 
 - **Une routine lancée dans une session neuve n'a pas accès au dépôt** :

@@ -662,6 +662,29 @@ input[type='search']::-webkit-search-cancel-button {
   overflow-wrap: break-word;
 }
 .categories .case:has(input:checked) { border-color: var(--cuivre); background: var(--cuivre-pale); }
+/* Une case cochée prend le bord de sa catégorie (S400, #347) : la case elle-
+   même dit l'état, la couleur dit laquelle. Plus spécifique que la règle
+   cuivre : l'ordre des règles n'y fait rien. */
+.categories .case.cat-0:has(input:checked) { border-color: var(--cat-0); }
+.categories .case.cat-1:has(input:checked) { border-color: var(--cat-1); }
+.categories .case.cat-2:has(input:checked) { border-color: var(--cat-2); }
+.categories .case.cat-3:has(input:checked) { border-color: var(--cat-3); }
+.categories .case.cat-4:has(input:checked) { border-color: var(--cat-4); }
+/* Les deux raccourcis : une ligne à eux, des pilules ; plein quand actif. */
+.raccourcis-categories { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: var(--espace-4); }
+.raccourci-note { grid-column: 1 / -1; }
+.raccourci-categorie {
+  font: inherit;
+  font-weight: 600;
+  min-height: 44px;
+  padding: 0 var(--espace-7);
+  border-radius: var(--rayon-pilule);
+  border: 1.5px solid var(--cuivre);
+  background: var(--blanc-carte);
+  color: var(--encre);
+  cursor: pointer;
+}
+.raccourci-categorie[aria-pressed='true'] { background: var(--cuivre); color: var(--texte-sur-cuivre); }
 .categories .case input { width: 18px; height: 18px; }
 /* Les cases au texte long (couche OSM, « ouvertes ce week-end » et son
    aide) prennent la ligne entière. Une classe, pas `:last-child` : S70 a

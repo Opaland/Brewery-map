@@ -20,3 +20,25 @@ export const CATEGORIES = {
  * établi. Le 4 suit le 1 : on y boit aussi sur place.
  */
 export const ORDRE_CATEGORIES = [1, 4, 2, 3, 0] as const
+
+type Code = (typeof ORDRE_CATEGORIES)[number]
+
+/**
+ * Deux raccourcis (S400, #347, audit du 02/12) : ils cochent en un geste les
+ * catégories que leur nom désigne. Tirés des noms ci-dessus, sans rien
+ * inventer : « consommer sur place » pour boire sur place, « Acheter » en
+ * tête pour acheter. Un nom qui change change le raccourci, et
+ * `tests/unit/categories.test.ts` le voit.
+ */
+export const RACCOURCIS_CATEGORIES = {
+  surPlace: ORDRE_CATEGORIES.filter((c) => /consommer sur place/i.test(CATEGORIES[c])),
+  acheter: ORDRE_CATEGORIES.filter((c) => /^Acheter/.test(CATEGORIES[c])),
+} as const satisfies Record<string, readonly Code[]>
+
+export type Raccourci = keyof typeof RACCOURCIS_CATEGORIES
+
+/** Le raccourci est actif quand les cases cochées sont exactement les siennes. */
+export function raccourciActif(r: Raccourci, cochees: readonly number[]): boolean {
+  const siennes: readonly number[] = RACCOURCIS_CATEGORIES[r]
+  return cochees.length === siennes.length && siennes.every((c) => cochees.includes(c))
+}
