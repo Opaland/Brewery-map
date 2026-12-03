@@ -1001,6 +1001,9 @@ export function App({
               setPasVisitees(d.pasVisitees)
               setCarnetSeulement(d.carnetSeulement)
               setCeWeekEnd(false)
+              // Le bouton disparaît sous le focus : il va au compte, qui dit le
+              // nouveau nombre (revue adverse S393, WCAG 2.4.3 ; comme S319).
+              focusApresGeste(null)
             }}
             data-testid="tout-afficher"
           >

@@ -34,7 +34,7 @@ describe('filtres repliés (S29)', () => {
         sansOsm: true,
       }),
     ).toEqual([
-      'département 73',
+      '73 · Savoie',
       'ce qu’on peut y faire (1 sur 5)',
       'type de bière : IPA',
       'seulement mes favoris',
@@ -48,10 +48,10 @@ describe('filtres repliés (S29)', () => {
 
   it('le résumé compte les filtres actifs et les favoris', () => {
     expect(resumeDesFiltres({ ...aucun, departement: '73' }, 0)).toBe(
-      'Plus de filtres et mes favoris · 1 filtre actif : département 73',
+      'Plus de filtres et mes favoris · 1 filtre actif : 73 · Savoie',
     )
     expect(resumeDesFiltres({ ...aucun, departement: '73', favorisSeulement: true }, 3)).toBe(
-      'Plus de filtres et mes favoris · 2 filtres actifs : département 73, seulement mes favoris · 3 favoris',
+      'Plus de filtres et mes favoris · 2 filtres actifs : 73 · Savoie, seulement mes favoris · 3 favoris',
     )
     expect(resumeDesFiltres(aucun, 1)).toBe('Plus de filtres et mes favoris · 1 favori')
   })
@@ -100,11 +100,17 @@ describe('les filtres actifs se nomment (S393)', () => {
 
   it('le résumé compte puis nomme les filtres', () => {
     expect(resumeDesFiltres({ ...aucun, departement: '73', categories: [1, 4] }, 0)).toBe(
-      'Plus de filtres et mes favoris · 2 filtres actifs : département 73, ce qu’on peut y faire (2 sur 5)',
+      'Plus de filtres et mes favoris · 2 filtres actifs : 73 · Savoie, ce qu’on peut y faire (2 sur 5)',
     )
     expect(resumeDesFiltres({ ...aucun, favorisSeulement: true }, 3)).toBe(
       'Plus de filtres et mes favoris · 1 filtre actif : seulement mes favoris · 3 favoris',
     )
+  })
+
+  it('au-delà de trois, les premiers puis « et n autres »', () => {
+    expect(
+      resumeDesFiltres({ ...aucun, departement: '73', categories: [1], favorisSeulement: true, sansOsm: true }, 0),
+    ).toBe('Plus de filtres et mes favoris · 4 filtres actifs : 73 · Savoie, ce qu’on peut y faire (1 sur 5) et 2 autres')
   })
 
   it('le type de bière dit lequel', () => {
@@ -115,7 +121,7 @@ describe('les filtres actifs se nomment (S393)', () => {
     choisirLangue('en')
     try {
       expect(resumeDesFiltres({ ...aucun, departement: '73', categories: [1, 4] }, 0)).toBe(
-        'More filters and my favourites · 2 active filters: département 73, what you can do there (2 of 5)',
+        'More filters and my favourites · 2 active filters: 73 · Savoie, what you can do there (2 of 5)',
       )
     } finally {
       choisirLangue('fr')

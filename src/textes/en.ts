@@ -311,7 +311,7 @@ export const EN: Readonly<Record<string, string>> = {
   "Tout afficher": "Show everything",
   "1 filtre actif : {noms}": "1 active filter: {noms}",
   "{n} filtres actifs : {noms}": "{n} active filters: {noms}",
-  "département {dep}": "département {dep}",
+  "{noms} et {n} autres": "{noms} and {n} more",
   "ce qu’on peut y faire ({n} sur {total})": "what you can do there ({n} of {total})",
   "type de bière : {type}": "beer type: {type}",
   "seulement mes favoris": "only my favourites",

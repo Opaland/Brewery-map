@@ -1,6 +1,7 @@
 import { t } from '../i18n'
 import { TYPES_BIERE, type TypeDeBiere } from './bieres'
 import { ORDRE_CATEGORIES } from './categories'
+import { libelleDepartement } from './departements'
 import type { Categorie } from './schema'
 
 /**
@@ -30,7 +31,8 @@ export interface EtatFiltres {
  */
 export function filtresActifs(f: EtatFiltres): string[] {
   const actifs: string[] = []
-  if (f.departement !== undefined) actifs.push(t('département {dep}', { dep: f.departement }))
+  // « 73 · Savoie », comme le menu : un numéro seul ne dit rien à Marie (revue S393).
+  if (f.departement !== undefined) actifs.push(libelleDepartement(f.departement))
   const cochees = ORDRE_CATEGORIES.filter((c) => f.categories.includes(c)).length
   if (cochees < ORDRE_CATEGORIES.length)
     actifs.push(t('ce qu’on peut y faire ({n} sur {total})', { n: cochees, total: ORDRE_CATEGORIES.length }))
@@ -46,12 +48,21 @@ export function filtresActifs(f: EtatFiltres): string[] {
   return actifs
 }
 
+/** Seuil de présentation seulement (AGENTS.md §2) : au-delà, « et n autres ». */
+const NOMS_AU_PLUS = 3
+
 export function resumeDesFiltres(f: EtatFiltres, nbFavoris: number): string {
   const actifs = filtresActifs(f)
   const n = actifs.length
   const morceaux = [t('Plus de filtres et mes favoris')]
-  if (n === 1) morceaux.push(t('1 filtre actif : {noms}', { noms: actifs.join(', ') }))
-  if (n > 1) morceaux.push(t('{n} filtres actifs : {noms}', { n, noms: actifs.join(', ') }))
+  // Trois noms au plus : à 320 px et 200 % de texte, sept noms faisaient un
+  // résumé de 304 px, la moitié de l'écran que S29 avait libéré (revue adverse S393).
+  const noms =
+    n > NOMS_AU_PLUS
+      ? t('{noms} et {n} autres', { noms: actifs.slice(0, NOMS_AU_PLUS - 1).join(', '), n: n - NOMS_AU_PLUS + 1 })
+      : actifs.join(', ')
+  if (n === 1) morceaux.push(t('1 filtre actif : {noms}', { noms }))
+  if (n > 1) morceaux.push(t('{n} filtres actifs : {noms}', { n, noms }))
   if (nbFavoris > 0) morceaux.push(nbFavoris === 1 ? t('1 favori') : t('{n} favoris', { n: nbFavoris }))
   return morceaux.join(' · ')
 }
