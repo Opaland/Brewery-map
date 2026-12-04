@@ -330,3 +330,28 @@ Mot pour mot : « dans la routine il faut ajouter une étape de code review corr
 | Une code review à la fin de chaque routine | `docs/ROUTINE.md` (étape 9) et `docs/BACKLOG-AUTONOME.md` (étape 7), et les prompts des deux tâches planifiées |
 | Corriger tous les retours high et medium | Le jour même, dans une PR à part |
 | Une issue avec le reste à faire et les low | « Code review du <date> : reste à faire », étiquette `code-review` |
+
+## Réponses de Cédric du 04/12 : ce que Claude fait dans le projet
+
+Mot pour mot : « Alors vas-y, on va démarrer. Passe en mode plan pour les questions 326 à 329. Et aujourd'hui, propose-moi la PR à relire. » Puis ses choix, dans le questionnaire du plan :
+
+| Question (`docs/ETUDE-IA.md` §6) | Son choix | Suite |
+|---|---|---|
+| #326 (A1) : traduire les notes en anglais | « Non, garder le français » | #326 fermée ; les notes restent en français avec « (in French) » |
+| #327 (A2) : grilles d'horaires tirées des notes | « Par ta règle du 21/10 » | S402 : workflow à la main, chaque heure relue par `controler`, persona Hugo, PR listant chaque fiche |
+| #328 (B1) : « À confirmer » et bières dans Actions | « Oui, à la main, chaque mois » | S403 : workflow à la main, plafond par lancement et par mois, lots de propositions |
+| #329 (C) : un serveur pour appeler Claude depuis la page | « Non pour l'instant » | #329 fermée ; aucun serveur, la page ne parle jamais à Claude |
+
+« La PR à relire » : le mot du mois de décembre, relancé le 04/12 pour que ses chiffres soient ceux du jour ; c'est Cédric qui le merge ou non.
+
+## Demande de Cédric du 04/12 : ce qui manque au-delà du besoin initial
+
+Mot pour mot : « Si aujourd'hui tu regardes ce que font nos principaux concurrents, alors c'est une application open source, donc c'est pas vraiment des concurrents, hein. Par rapport à la direction prise par l'application, par rapport à là où on veut aller, etc., qui va au-delà du besoin initial, qui je pense aujourd'hui est complètement résolu. Qu'est-ce qu'aujourd'hui il manquerait? Est-ce que tu peux faire une recherche sur le web et créer l'ensemble des issues manquantes et les planifier dans des sprints futurs dans les routines? »
+
+| Ce qui est demandé | Ce qui est fait |
+|---|---|
+| Une recherche sur le web | `docs/VEILLE-CONCURRENCE.md`, « Veille du 04/12 » |
+| Les issues manquantes | #373 à #391, étiquette `veille` ; un commentaire sur #61 |
+| Les planifier dans les routines | epic E39 (S404 à S421) dans `docs/EPICS.md` ; ordre du backlog autonome dans `docs/BACKLOG-AUTONOME.md`, « Veille du 04/12 » |
+
+Ce qui reste à lui : la décision posée dans chaque issue `question` (#377 à #391), et l'avis d'un juriste sur la Loi Évin (#391).

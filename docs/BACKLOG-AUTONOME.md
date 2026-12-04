@@ -91,11 +91,49 @@ Audit du 02/12 : la clé n'est passée qu'à une étape du workflow `mot-du-mois
 | 1 | #321, la garde « la clé n'entre jamais dans la page » | fait le 02/12 par S387 (#331) |
 | 2 | #322, la PR que GitHub refuse d'ouvrir, et le job qui le dit | fait le 03/12 par S388 |
 | 3 | #323, le lien de création de la clé (platform.claude.com) | fait le 02/12 par S387 (#331) |
-| 4 | #324, S381 : le mot du mois dans l'application | une fois #320 acceptée par Cédric |
+| 4 | #324, S381 : le mot du mois dans l'application | une fois le mot du mois accepté par Cédric (#372, qui remplace #320 le 04/12) |
 | 5 | #325, la fédération d'identité | une fois la règle créée par Cédric (étiquette `question`) |
-| 6 | #327 (A2, grilles d'horaires des notes), #326 (A1, notes en anglais), #328 (B1, curation dans Actions) | dès la réponse de Cédric aux questions de `docs/ETUDE-IA.md` ; #329 (serveur) seulement s'il dit oui |
+| 6 | #327 (A2) et #328 (B1) | réponses de Cédric du 04/12 : oui pour les deux (S402, S403, dans l'ordre ci-dessous) ; #326 (A1) et #329 (serveur) : non, fermées |
 
 Le 03/12, S388 a fait #322 : la priorité du 02/12 est épuisée. Le passage suivant prend la refonte (#336 d'abord).
+
+## Veille du 04/12 : ce qui manque au-delà du besoin initial
+
+Demande de Cédric du 04/12 (mot pour mot dans `docs/DECISIONS.md`) : chercher sur le web ce qui manque à l'application, créer les issues et les planifier dans les routines. Veille : `docs/VEILLE-CONCURRENCE.md`, « Veille du 04/12 ». Epic : E39 (`docs/EPICS.md`). Issues #373 à #391, étiquette `veille`.
+
+**L'ordre du backlog autonome à partir du 04/12.** Le premier item est légal et petit. Viennent ensuite les deux sprints d'IA acceptés le 04/12. La refonte reprend ensuite, entrecoupée des items de la veille codables sans décision.
+
+| Ordre | Issue | Sujet | Sprint |
+|---|---|---|---|
+| 1 | #373 (V1) | la mention sanitaire sur chaque image partagée | S404 |
+| 2 | #327 (A2) | grilles d'horaires tirées des notes, par Claude, dans Actions | S402 |
+| 3 | #328 (B1) | « À confirmer » et bières, par Claude, dans Actions, à la main chaque mois | S403 |
+| 4 | #342 (D3) | barre du bas et écran du carnet | — |
+| 5 | #374 (V2) | « Y aller » à pied, à vélo, en transports | S405 |
+| 6 | #345 (D6) | aide en un seul endroit | — |
+| 7 | #375 (V3) | page de couverture par département | S406 |
+| 8 | #346 (D7) | ordinateur en trois zones | — |
+| 9 | #376 (V4) | tournée : GPX, jours où tout est ouvert | S407 |
+
+**Elles attendent une décision de Cédric**, posée dans chaque issue (étiquette `question`) ; elles entrent dans l'ordre ci-dessus dès sa réponse :
+
+| Issue | Sprint | Ce qu'il décide |
+|---|---|---|
+| #377 (V5) | S408 | la licence des données ouvertes |
+| #378 (V6) | S409 | les tournures refusées dans les textes de l'IA |
+| #379 (V7) | S410 | la phrase de prévention, et son lien |
+| #380 (V8) | S411 | faire indexer les fiches (pages statiques, JSON-LD) ; dépend de #192 |
+| #381 (V9) | S412 | les champs `osm` et `wikidata` |
+| #382 (V10) | S413 | signaler par une note OpenStreetMap |
+| #383 (V11) | S414 | le champ d'accès (fauteuil), et une persona « mobilité réduite » |
+| #384 (V12) | S415 | le champ `visite` |
+| #385 (V13) | S416 | DATAtourisme comme source publique (comme #257, #311) |
+| #386 (V14) | S417 | un fichier d'événements |
+| #387 (V15) | S418 | l'Agence Bio, garder le SIRET |
+| #388 (V16) | S419 | les arrêts de transport (source expérimentale) |
+| #389 (V17) | S420 | un fichier de circuits |
+| #390 (V18) | S421 | le périmètre : cidre, spiritueux, vin |
+| #391 (V19) | — | l'avis d'un juriste sur la Loi Évin |
 
 ## Refonte du 02/12 : audit design et UX
 
@@ -138,6 +176,7 @@ Au rythme d'un item tous les deux jours, il faut environ un mois. Les plus gros 
 | S380 | La clé est en place (02/12) ; reste la case « Allow GitHub Actions to create and approve pull requests » et l'avis de Cédric sur #320 |
 | #274 | Reprendre le point OSM quand l'IGN échoue : la précision `osm` est réservée aux fiches venues d'OpenStreetMap (revue adverse S54) ; en nommer une autre, ou lever la réserve, est à Cédric |
 | #294, #298, #302, #308, #311 | Les pistes écrites dans l'issue attendent son choix |
+| #377 à #391 (veille du 04/12, sauf #373 à #376) | Sa décision, posée dans chaque issue (tableau « Veille du 04/12 ») |
 
 ## État
 
