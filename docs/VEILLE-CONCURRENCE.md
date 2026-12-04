@@ -69,3 +69,69 @@ de lisible.
 - Base SIRENE : Licence Ouverte 2.0 ; code NAF 11.05Z (fabrication de bière),
   non vérifié sur la nomenclature.
 - « Caves à bière » (data.gouv.fr) : Île-de-France, mise à jour de 2020.
+
+---
+
+# Veille du 04/12/2026 : ce qui manque au-delà du besoin initial
+
+Demande de Cédric du 04/12 : « Qu'est-ce qu'aujourd'hui il manquerait ? […] faire une recherche sur le web et créer l'ensemble des issues manquantes et les planifier dans des sprints futurs dans les routines ». Recherche faite par un agent, le 04/12. Les constats ont été vérifiés dans le code avant de créer les issues. Le lien `geo:` de « Y aller » existait déjà : la piste V2 a été corrigée en conséquence.
+
+## Sources lues
+
+| Source | Ce qui est notable |
+|---|---|
+| Brasseurs de France, *Livre blanc du tourisme brassicole* (01/2025) | Accessibilité des brasseries (PMR), circuits, mobilités douces (boucle vélo « Bières et houblonnières »), consommation responsable (transports, sans alcool), visites et ateliers, accords mets-bières ; la mention sanitaire en couverture |
+| Brasseurs de France, bilan du marché 2025 (03/02/2026) | 213 ouvertures et 209 fermetures en 2025 ; sans alcool +11,5 % |
+| Vin & Société, *Exemples concrets d'application de la loi Évin* | Un site internet est un support permis ; contenu objectif ; la mention sanitaire ; pas de pop-up |
+| Cass. crim. 20/01/2026, n° 24-83.474 (JurisMétiers) | Le nom d'un produit est permis sur un site ; les visuels et slogans restent limités |
+| schema.org/Brewery | Données structurées : horaires, position, téléphone, accès |
+| GéoGrappe, biere-tourisme.fr | Une page par lieu et par région, avec des compteurs |
+| OpenBeerMap | Un lieu manquant se signale par une note OSM, sans compte |
+| Antwerp Beer Guide (2026) | Navigation par ligne de tram |
+| *Lu seulement dans les résumés de recherche* : Untappd 2025, CoMaps, acceslibre, DATAtourisme, Agence Bio, « Arrêts de transport en France », OpenAgenda, passeports de brasseries (Raleigh, Québec), Moisson des Brasseurs | Événements, plus de 900 catégories, navigation hors ligne, données ouvertes d'accessibilité et de tourisme, bio, transports, agendas |
+
+## Les pistes et leur sort
+
+Les issues portent l'étiquette `veille`, et l'epic E39 les reprend. Elles sont rangées dans `docs/BACKLOG-AUTONOME.md`, « Veille du 04/12 ».
+
+| # | Piste | Issue | Sort |
+|---|---|---|---|
+| V1 | La mention sanitaire sur chaque image partagée | #373 | S404, en premier |
+| V2 | « Y aller » à pied, à vélo, en transports | #374 | S405 |
+| V3 | Une page de couverture par département | #375 | S406 |
+| V4 | Tournée : GPX, jours où tout est ouvert | #376 | S407 |
+| V5 | Données ouvertes (JSON, CSV, GeoJSON) | #377 | S408, licence à Cédric |
+| V6 | Grille « Loi Évin » pour les textes de l'IA | #378 | S409, décision |
+| V7 | Rentrer sans conduire | #379 | S410, décision |
+| V8 | Pages statiques par brasserie, JSON-LD | #380 | S411, décision ; #192 |
+| V9 | Identifiants OSM et Wikidata | #381 | S412, décision |
+| V10 | Signaler par une note OSM | #382 | S413, décision |
+| V11 | Accessibilité des lieux | #383 | S414, décision |
+| V12 | Visites et dégustations guidées | #384 | S415, décision |
+| V13 | DATAtourisme | #385 | S416, décision |
+| V14 | Événements, `.ics` | #386 | S417, décision |
+| V15 | Bio (Agence Bio) | #387 | S418, décision |
+| V16 | Arrêt de transport le plus proche | #388 | S419, décision |
+| V17 | Circuits balisés | #389 | S420, décision |
+| V18 | Cidre, spiritueux, vin | #390 | S421, décision de périmètre |
+| V19 | Loi Évin, avis d'un juriste | #391 | question |
+| — | Accords mets-bières | #61 | commentaire ajouté à l'issue existante |
+
+Les pistes déjà ouvertes ailleurs n'ont pas eu de nouvelle issue :
+- saisons (#302) et jours fériés (#298) ;
+- nouveautés du mois (#49) ;
+- canal hors GitHub (#38) ;
+- styles de bière (#50) ;
+- vrai téléphone (#58) ;
+- grilles tirées des notes (#327).
+
+## Écartées
+
+Écartées parce qu'elles violent une règle du projet :
+- **passeport ou check-in géolocalisé** : la position partirait sur un serveur, avec un compte, et les visites seraient suivies ;
+- **notes et avis à la Untappd** : il faudrait des comptes et un serveur ;
+- **traduction des notes** : décision du 04/12 ;
+- **chat d'IA** : #329, décision du 04/12 ;
+- **appels à acceslibre, DATAtourisme ou OpenAgenda depuis la page** : la clé se retrouverait dans la page, et la requête révélerait la zone consultée. Ces sources ne servent qu'au build ou dans les outils ;
+- **label Accueil Vélo** : aucun jeu de données ouvert trouvé ;
+- **fiches enrichies payantes** : à Cédric seul.

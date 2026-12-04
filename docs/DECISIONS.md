@@ -343,3 +343,15 @@ Mot pour mot : « Alors vas-y, on va démarrer. Passe en mode plan pour les ques
 | #329 (C) : un serveur pour appeler Claude depuis la page | « Non pour l'instant » | #329 fermée ; aucun serveur, la page ne parle jamais à Claude |
 
 « La PR à relire » : le mot du mois de décembre, relancé le 04/12 pour que ses chiffres soient ceux du jour ; c'est Cédric qui le merge ou non.
+
+## Demande de Cédric du 04/12 : ce qui manque au-delà du besoin initial
+
+Mot pour mot : « Si aujourd'hui tu regardes ce que font nos principaux concurrents, alors c'est une application open source, donc c'est pas vraiment des concurrents, hein. Par rapport à la direction prise par l'application, par rapport à là où on veut aller, etc., qui va au-delà du besoin initial, qui je pense aujourd'hui est complètement résolu. Qu'est-ce qu'aujourd'hui il manquerait? Est-ce que tu peux faire une recherche sur le web et créer l'ensemble des issues manquantes et les planifier dans des sprints futurs dans les routines? »
+
+| Ce qui est demandé | Ce qui est fait |
+|---|---|
+| Une recherche sur le web | `docs/VEILLE-CONCURRENCE.md`, « Veille du 04/12 » |
+| Les issues manquantes | #373 à #391, étiquette `veille` ; un commentaire sur #61 |
+| Les planifier dans les routines | epic E39 (S404 à S421) dans `docs/EPICS.md` ; ordre du backlog autonome dans `docs/BACKLOG-AUTONOME.md`, « Veille du 04/12 » |
+
+Ce qui reste à lui : la décision posée dans chaque issue `question` (#377 à #391), et l'avis d'un juriste sur la Loi Évin (#391).
