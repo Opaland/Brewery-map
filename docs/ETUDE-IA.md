@@ -112,6 +112,8 @@ d'abord donnera le vrai chiffre.
 
 Chaque question a son issue, étiquetée `question` : #326 (A1), #327 (A2), #328 (B1), #329 (famille C). A3 est #324.
 
+**Réponses de Cédric du 04/12** (`docs/DECISIONS.md`) : A1 écartée (les notes restent en français) ; A2 par sa règle du 21/10 (S402) ; B1 à la main, chaque mois (S403) ; famille C non pour l'instant. Ordre : A2, puis B1.
+
 
 1. **Traduction des notes (A1)** : afficher la traduction anglaise avec la
    mention « traduction automatique », la note française restant la référence ?

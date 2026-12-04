@@ -330,3 +330,16 @@ Mot pour mot : « dans la routine il faut ajouter une étape de code review corr
 | Une code review à la fin de chaque routine | `docs/ROUTINE.md` (étape 9) et `docs/BACKLOG-AUTONOME.md` (étape 7), et les prompts des deux tâches planifiées |
 | Corriger tous les retours high et medium | Le jour même, dans une PR à part |
 | Une issue avec le reste à faire et les low | « Code review du <date> : reste à faire », étiquette `code-review` |
+
+## Réponses de Cédric du 04/12 : ce que Claude fait dans le projet
+
+Mot pour mot : « Alors vas-y, on va démarrer. Passe en mode plan pour les questions 326 à 329. Et aujourd'hui, propose-moi la PR à relire. » Puis ses choix, dans le questionnaire du plan :
+
+| Question (`docs/ETUDE-IA.md` §6) | Son choix | Suite |
+|---|---|---|
+| #326 (A1) : traduire les notes en anglais | « Non, garder le français » | #326 fermée ; les notes restent en français avec « (in French) » |
+| #327 (A2) : grilles d'horaires tirées des notes | « Par ta règle du 21/10 » | S402 : workflow à la main, chaque heure relue par `controler`, persona Hugo, PR listant chaque fiche |
+| #328 (B1) : « À confirmer » et bières dans Actions | « Oui, à la main, chaque mois » | S403 : workflow à la main, plafond par lancement et par mois, lots de propositions |
+| #329 (C) : un serveur pour appeler Claude depuis la page | « Non pour l'instant » | #329 fermée ; aucun serveur, la page ne parle jamais à Claude |
+
+« La PR à relire » : le mot du mois de décembre, relancé le 04/12 pour que ses chiffres soient ceux du jour ; c'est Cédric qui le merge ou non.
