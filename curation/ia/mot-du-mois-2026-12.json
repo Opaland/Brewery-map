@@ -1,0 +1,43 @@
+{
+  "mois": "2026-12",
+  "genereLe": "2026-12-04T13:54:23.581Z",
+  "modele": "claude-opus-5-5",
+  "redigePar": "IA (Claude), relu par Cédric avant toute publication",
+  "texte": "Chers amis de la mousse, en décembre 2026, la carte de Mousse de Poche rassemble 952 fiches dans 94 départements. Le 4 décembre, une brasserie de plus est arrivée en Haute-Savoie, d'après son site, et nous sommes ravis de l'accueillir parmi les autres.\n\nCe mois-ci, deux fiches sont mises en avant : la Brasserie Artisanale du Léman, à Allinges, et Spore, à Gravigny. Si vos pas vous mènent de ce côté, pensez à vous renseigner avant de passer, puis levez un verre à toutes ces adresses qui font vivre la bière près de chez nous. Belles fêtes à toutes et à tous, et à très bientôt sur la carte !",
+  "verifie": true,
+  "ecartsRestants": {
+    "nombres": [],
+    "noms": []
+  },
+  "faits": {
+    "mois": "2026-12",
+    "fichesEnTout": 952,
+    "departementsEnTout": 94,
+    "nouveautes": [
+      {
+        "date": "2026-12-04",
+        "texte": "1 brasserie de plus en Haute-Savoie, d’après son site."
+      }
+    ],
+    "fichesDuMois": [
+      {
+        "nom": "Brasserie Artisanale du Léman",
+        "commune": "Allinges",
+        "departement": "74"
+      },
+      {
+        "nom": "Spore",
+        "commune": "Gravigny",
+        "departement": "27"
+      }
+    ],
+    "fichesDuMoisEnTout": 2
+  },
+  "usage": {
+    "requetes": 2,
+    "jetonsEntree": 1932,
+    "jetonsSortie": 1161,
+    "jetonsCacheLus": 0,
+    "coutUsd": 0.0309
+  }
+}
