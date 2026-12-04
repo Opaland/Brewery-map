@@ -354,4 +354,28 @@ Mot pour mot : « Si aujourd'hui tu regardes ce que font nos principaux concurre
 | Les issues manquantes | #373 à #391, étiquette `veille` ; un commentaire sur #61 |
 | Les planifier dans les routines | epic E39 (S404 à S421) dans `docs/EPICS.md` ; ordre du backlog autonome dans `docs/BACKLOG-AUTONOME.md`, « Veille du 04/12 » |
 
-Ce qui reste à lui : la décision posée dans chaque issue `question` (#377 à #391), et l'avis d'un juriste sur la Loi Évin (#391).
+Ce qui reste à lui : ses décisions sont venues le même jour (section suivante) ; l'avis d'un juriste sur la Loi Évin (#391) est remis à plus tard.
+
+## Réponses de Cédric du 04/12 : la veille
+
+Ses mots : « ok pour la 372 et on passe ne mode plan pour la 377 à 391 ». Les questions lui ont été posées en mode plan, une par issue ; ses choix :
+
+| Issue | Sprint | Sa décision |
+|---|---|---|
+| #377 (V5) données ouvertes | S408 | ODbL partout : l'export (JSON, CSV, GeoJSON) est publié sous ODbL, avec l'attribution OpenStreetMap |
+| #378 (V6) tournures refusées dans les textes de l'IA | S409 | la liste large |
+| #379 (V7) prévention | S410 | une phrase seule, près de « Y aller » et de la tournée (lue comme : sans lien) |
+| #380 (V8) pages statiques et JSON-LD | S411 | oui, après #192 |
+| #381 (V9) identifiants `osm` et `wikidata` | S412 | oui, par sa règle du 21/10, quand le rapprochement est sûr |
+| #382 (V10) note OpenStreetMap | S413 | sur les points de la couche OSM seulement ; la note à la position du point, jamais à celle de la personne |
+| #383 (V11) accès en fauteuil | S414 | oui, par sa règle du 21/10 (site officiel ou acceslibre), et une persona « mobilité réduite » |
+| #384 (V12) visites | S415 | oui, par sa règle du 21/10 |
+| #385 (V13) DATAtourisme | S416 | vaut un office de tourisme : mêmes règles que les offices, y compris ce qui reste ouvert pour leurs numéros (#257) |
+| #386 (V14) événements | S417 | oui, par sa règle du 21/10 ; un événement passé n'est plus affiché |
+| #387 (V15) Agence Bio | S418 | oui, ses conditions d'utilisation lues d'abord ; le SIRET d'une société seulement, jamais celui d'un entrepreneur individuel ; après #192 |
+| #388 (V16) arrêts de transport | S419 | oui, jusqu'à 500 m à vol d'oiseau ; licence et fraîcheur de la source vérifiées d'abord |
+| #389 (V17) circuits | S420 | oui, après l'export GPX (S407) ; chaque circuit attend son accord |
+| #390 (V18) périmètre | S421 | la bière seulement : écartée, issue fermée |
+| #391 (V19) Loi Évin, avis d'un juriste | — | plus tard |
+
+Deux lectures restent à confirmer par lui : « phrase seule » (#379) comprise comme une phrase sans lien ; « points OSM seulement » (#382) comprise comme le bouton sur les points de la couche OSM, pas sur les fiches. L'ordre qui en découle : `docs/BACKLOG-AUTONOME.md`, « Veille du 04/12 ».

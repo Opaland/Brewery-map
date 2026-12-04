@@ -596,28 +596,28 @@ Les idées 3 et 4 de `docs/ETUDE-NETATMO.md`. Claude n'est appelé que depuis un
 
 ### E39 — Au-delà de la carte *(persona : Cédric ; demande du 04/12 : « qu'est-ce qu'aujourd'hui il manquerait ? »)*
 
-La veille du 04/12 (`docs/VEILLE-CONCURRENCE.md`) : ce que font les projets proches, et ce qui manque une fois le besoin initial résolu. Chaque story a son issue (étiquette `veille`). Les stories **[C]** attendent la décision posée dans leur issue. Ordre dans le backlog autonome : `docs/BACKLOG-AUTONOME.md`, « Veille du 04/12 ».
+La veille du 04/12 (`docs/VEILLE-CONCURRENCE.md`) : ce que font les projets proches, et ce qui manque une fois le besoin initial résolu. Chaque story a son issue (étiquette `veille`). Les décisions de Cédric du 04/12 sont dans `docs/DECISIONS.md`, « Réponses de Cédric du 04/12 : la veille ». Ordre dans le backlog autonome : `docs/BACKLOG-AUTONOME.md`, « Veille du 04/12 ».
 
-| Sprint | Story | Issue |
-|---|---|---|
-| S404 | La mention sanitaire sur chaque image partagée, tenue par un test | #373 |
-| S405 | « Y aller » à pied, à vélo, en transports | #374 |
-| S406 | Une page de couverture par département | #375 |
-| S407 | La tournée : export GPX, jours où toutes les étapes sont ouvertes (S171, S173) | #376 |
-| S408 | Les données ouvertes : JSON, CSV, GeoJSON (S219) **[C]** | #377 |
-| S409 | Une grille « Loi Évin » dans le validateur de l'IA **[C]** | #378 |
-| S410 | Rentrer sans conduire : une phrase de prévention **[C]** | #379 |
-| S411 | Une page statique par brasserie et par département, JSON-LD **[C]** | #380 |
-| S412 | Les identifiants OpenStreetMap et Wikidata des fiches **[C]** | #381 |
-| S413 | Signaler une brasserie par une note OpenStreetMap **[C]** | #382 |
-| S414 | L'accessibilité des lieux (fauteuil) **[C]** | #383 |
-| S415 | Les visites et dégustations guidées **[C]** | #384 |
-| S416 | DATAtourisme comme source des campagnes **[C]** | #385 |
-| S417 | Les événements et portes ouvertes, `.ics` sans réseau **[C]** | #386 |
-| S418 | « Certifiée bio », d'après l'Agence Bio **[C]** | #387 |
-| S419 | L'arrêt de transport le plus proche **[C]** | #388 |
-| S420 | Les circuits balisés existants **[C]** | #389 |
-| S421 | Cidreries, distilleries, vignerons : une couche séparée **[C]** | #390 |
+| Sprint | Story | Issue | Décision |
+|---|---|---|---|
+| S404 | La mention sanitaire sur chaque image partagée, tenue par un test | #373 | — |
+| S405 | « Y aller » à pied, à vélo, en transports | #374 | — |
+| S406 | Une page de couverture par département | #375 | — |
+| S407 | La tournée : export GPX, jours où toutes les étapes sont ouvertes (S171, S173) | #376 | — |
+| S408 | Les données ouvertes : JSON, CSV, GeoJSON (S219) | #377 | ODbL partout |
+| S409 | Une grille « Loi Évin » dans le validateur de l'IA | #378 | liste large |
+| S410 | Rentrer sans conduire : une phrase de prévention | #379 | une phrase, sans lien |
+| S411 | Une page statique par brasserie et par département, JSON-LD | #380 | oui, après #192 |
+| S412 | Les identifiants OpenStreetMap et Wikidata des fiches | #381 | oui, règle du 21/10 |
+| S413 | Signaler une brasserie par une note OpenStreetMap | #382 | points OSM seulement |
+| S414 | L'accessibilité des lieux (fauteuil) | #383 | oui, règle du 21/10, et une persona |
+| S415 | Les visites et dégustations guidées | #384 | oui, règle du 21/10 |
+| S416 | DATAtourisme comme source des campagnes | #385 | comme un office de tourisme |
+| S417 | Les événements et portes ouvertes, `.ics` sans réseau | #386 | oui, règle du 21/10 |
+| S418 | « Certifiée bio », d'après l'Agence Bio | #387 | oui, conditions d'utilisation lues d'abord, après #192 |
+| S419 | L'arrêt de transport le plus proche | #388 | oui, à 500 m |
+| S420 | Les circuits balisés existants | #389 | oui, après S407 |
+| S421 | ~~Cidreries, distilleries, vignerons : une couche séparée~~ | #390 | écartée : la bière seulement |
 
 ## Compte
 
