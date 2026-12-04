@@ -35974,5 +35974,87 @@
    "source": "https://geotrek-cd39-aggregator.makina-corpus.net/api/v2/touristiccontent/1400/?language=fr",
    "verifieLe": "2026-11-30"
   }
+ },
+ {
+  "n": "Brasserie Artisanale du Léman",
+  "c": "Allinges",
+  "d": "74",
+  "lat": 46.33442,
+  "lon": 6.48851,
+  "km": 152.7,
+  "cat": 1,
+  "conf": "moyenne",
+  "note": "Le site de la brasserie publie les horaires de son magasin et ceux de sa TapRoom, le bar de la brasserie (bières à la pression et en bouteille, planches). Samedi et dimanche ne sont pas écrits sur le site.",
+  "addr": "670 Route des Blaves, 74200 Allinges",
+  "src": "https://www.biere-leman.com",
+  "coordPrecision": "address",
+  "beers": [],
+  "verifieLe": "2026-12-04",
+  "contact": {
+   "tel": "04 50 37 45 83",
+   "site": "https://www.biere-leman.com",
+   "source": "https://www.biere-leman.com",
+   "verifieLe": "2026-12-04"
+  },
+  "horaires": [
+   {
+    "nature": "vente",
+    "lun": [
+     [
+      "14:00",
+      "18:00"
+     ]
+    ],
+    "mar": [
+     [
+      "14:00",
+      "18:00"
+     ]
+    ],
+    "mer": [
+     [
+      "14:00",
+      "20:00"
+     ]
+    ],
+    "jeu": [
+     [
+      "14:00",
+      "20:00"
+     ]
+    ],
+    "ven": [
+     [
+      "14:00",
+      "22:00"
+     ]
+    ],
+    "source": "https://www.biere-leman.com",
+    "verifieLe": "2026-12-04"
+   },
+   {
+    "nature": "accueil",
+    "mer": [
+     [
+      "17:00",
+      "20:00"
+     ]
+    ],
+    "jeu": [
+     [
+      "17:00",
+      "20:00"
+     ]
+    ],
+    "ven": [
+     [
+      "17:00",
+      "22:00"
+     ]
+    ],
+    "source": "https://www.biere-leman.com",
+    "verifieLe": "2026-12-04"
+   }
+  ]
  }
 ]

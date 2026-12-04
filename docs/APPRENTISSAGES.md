@@ -69,6 +69,14 @@ pourquoi.
   l'office). `campagne.ts` n'a pas de candidat pour elles, et une fiche écrite à
   la main contournerait l'outil et la garde. Parade : les consigner dans
   l'issue du département avec la page lue, et demander à Cédric (#308).
+- **Une remarque de grille qui ne fait que nommer le lieu met tout « sous réserve »**
+  (04/12, Léman : « Horaires du magasin. », « TapRoom, le bar de la brasserie. ») :
+  `ouvertLe` rend « sous réserve » dès qu'une remarque existe, et la fiche
+  répète la nature déjà dite (persona Cédric). Parade : pas de remarque qui
+  ne nuance rien ; le nom du lieu va dans la note.
+- **La note ne cite que les sources de la fiche** (04/12, Léman :
+  l'office cité dans la note, absent des sources). Parade : la note ne cite
+  que `src` ; une autre page va dans le `choix`, avec son lien et sa date.
 - **Le géocodeur IGN échoue sur une rue écrite autrement que dans la BAN**
   (« rue du Port de Brouillac », 10/11) et sur un lieu-dit (« Roche
   Gabard ») : la fiche part au centre de la commune ; le noter au BACKLOG
