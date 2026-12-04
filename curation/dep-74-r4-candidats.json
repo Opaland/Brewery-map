@@ -1,0 +1,52 @@
+[
+ {
+  "cle": "sirene:500259270",
+  "nom": "BRASSERIE ARTISANALE DU LEMAN",
+  "communes": [
+   "ALLINGES"
+  ],
+  "departement": "74",
+  "adresses": [
+   "LIEUDIT LEYRIAT 670 ROUTE DES BLAVES 74200 ALLINGES"
+  ],
+  "sources": [
+   "sirene",
+   "osm"
+  ],
+  "personne": false,
+  "siren": "500259270",
+  "sirets": [
+   "50025927000030"
+  ],
+  "osm": [
+   "node/8923062535"
+  ],
+  "lat": 46.3347833716142,
+  "lon": 6.4885314021349,
+  "site": "https://www.biere-leman.com",
+  "statut": "nouveau"
+ },
+ {
+  "cle": "way/158604347",
+  "nom": "Brasserie BE HERE Factory",
+  "communes": [
+   "Ville-la-Grand"
+  ],
+  "departement": "74",
+  "adresses": [
+   "20 Rue du Bois de la Rose, 74100 Ville-la-Grand"
+  ],
+  "sources": [
+   "osm"
+  ],
+  "personne": false,
+  "sirets": [],
+  "osm": [
+   "way/158604347"
+  ],
+  "lat": 46.20525,
+  "lon": 6.27806,
+  "site": "https://www.be-here.fr/",
+  "statut": "nouveau"
+ }
+]

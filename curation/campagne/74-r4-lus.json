@@ -1,0 +1,80 @@
+[
+ {
+  "cle": "sirene:500259270",
+  "n": "Brasserie Artisanale du Léman",
+  "c": "Allinges",
+  "adresse": "670 Route des Blaves, 74200 Allinges",
+  "cat": 1,
+  "conf": "moyenne",
+  "note": "Le site de la brasserie publie les horaires de son magasin et ceux de sa TapRoom, le bar de la brasserie (bières à la pression et en bouteille, planches). Samedi et dimanche ne sont pas écrits sur le site.",
+  "src": "https://www.biere-leman.com",
+  "extrait": "la Léman TapRoom ouvre ses portes : un lieu de vie convivial avec vue sur les cuves",
+  "beers": [],
+  "choix": "Catégorie 1 : le site publie les horaires du magasin et ceux de la TapRoom (bar). Confiance moyenne : « à l'emporter » n'est écrit que par l'office de tourisme (https://hautesavoiemontblanc-tourisme.com/offres/brasserie-artisanale-du-leman-allinges-fr-6244078/, lu le 04/12 : « sur place dans notre TapRoom Bar ou à l'emporter dans notre magasin ») ; le site publie un magasin et ses horaires. Grilles sans remarque : une remarque met chaque créneau « sous réserve » (persona Cédric). Le site sert une vérification de l'âge, passée par controler (« +18 », S386). Untappd : une page existe, mais le site n'y renvoie pas ; ni lien ni bières repris. Écartés : les prénoms de l'équipe, les événements datés, l'adresse d'Untappd (600B) au profit de celle du site (670).",
+  "contact": {
+   "tel": "04 50 37 45 83",
+   "site": "https://www.biere-leman.com",
+   "source": "https://www.biere-leman.com"
+  },
+  "horaires": [
+   {
+    "nature": "vente",
+    "lun": [
+     [
+      "14:00",
+      "18:00"
+     ]
+    ],
+    "mar": [
+     [
+      "14:00",
+      "18:00"
+     ]
+    ],
+    "mer": [
+     [
+      "14:00",
+      "20:00"
+     ]
+    ],
+    "jeu": [
+     [
+      "14:00",
+      "20:00"
+     ]
+    ],
+    "ven": [
+     [
+      "14:00",
+      "22:00"
+     ]
+    ],
+    "source": "https://www.biere-leman.com",
+    "verifieLe": "2026-12-04"
+   },
+   {
+    "nature": "accueil",
+    "mer": [
+     [
+      "17:00",
+      "20:00"
+     ]
+    ],
+    "jeu": [
+     [
+      "17:00",
+      "20:00"
+     ]
+    ],
+    "ven": [
+     [
+      "17:00",
+      "22:00"
+     ]
+    ],
+    "source": "https://www.biere-leman.com",
+    "verifieLe": "2026-12-04"
+   }
+  ]
+ }
+]
