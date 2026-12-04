@@ -101,39 +101,41 @@ Le 03/12, S388 a fait #322 : la priorité du 02/12 est épuisée. Le passage sui
 
 Demande de Cédric du 04/12 (mot pour mot dans `docs/DECISIONS.md`) : chercher sur le web ce qui manque à l'application, créer les issues et les planifier dans les routines. Veille : `docs/VEILLE-CONCURRENCE.md`, « Veille du 04/12 ». Epic : E39 (`docs/EPICS.md`). Issues #373 à #391, étiquette `veille`.
 
-**L'ordre du backlog autonome à partir du 04/12.** Le premier item est légal et petit. Viennent ensuite les deux sprints d'IA acceptés le 04/12. La refonte reprend ensuite, entrecoupée des items de la veille codables sans décision.
+**L'ordre du backlog autonome à partir du 04/12**, revu le même jour avec les décisions de Cédric sur #377 à #391 (`docs/DECISIONS.md`, « Réponses de Cédric du 04/12 : la veille »). Un item par déclenchement, sa story d'abord (§10bis).
 
 | Ordre | Issue | Sujet | Sprint |
 |---|---|---|---|
 | 1 | #373 (V1) | la mention sanitaire sur chaque image partagée | S404 |
-| 2 | #327 (A2) | grilles d'horaires tirées des notes, par Claude, dans Actions | S402 |
-| 3 | #328 (B1) | « À confirmer » et bières, par Claude, dans Actions, à la main chaque mois | S403 |
-| 4 | #342 (D3) | barre du bas et écran du carnet | — |
-| 5 | #374 (V2) | « Y aller » à pied, à vélo, en transports | S405 |
-| 6 | #345 (D6) | aide en un seul endroit | — |
-| 7 | #375 (V3) | page de couverture par département | S406 |
-| 8 | #346 (D7) | ordinateur en trois zones | — |
-| 9 | #376 (V4) | tournée : GPX, jours où tout est ouvert | S407 |
+| 2 | #378 (V6) | la grille « Loi Évin » du validateur de l'IA (liste large), avant que l'IA écrive davantage | S409 |
+| 3 | #327 (A2) | grilles d'horaires tirées des notes, par Claude, dans Actions | S402 |
+| 4 | #328 (B1) | « À confirmer » et bières, par Claude, dans Actions, à la main chaque mois | S403 |
+| 5 | #324 | le mot du mois dans l'application (PR #372 mergée le 04/12) | S381 |
+| 6 | #342 (D3) | barre du bas et écran du carnet | — |
+| 7 | #374 (V2) et #379 (V7) | « Y aller » à pied, à vélo, en transports, et une phrase de prévention sans lien, une seule PR | S405, S410 |
+| 8 | #345 (D6) | aide en un seul endroit | — |
+| 9 | #375 (V3) | page de couverture par département | S406 |
+| 10 | #377 (V5) | données ouvertes sous ODbL : JSON, CSV, GeoJSON | S408 |
+| 11 | #346 (D7) | ordinateur en trois zones | — |
+| 12 | #376 (V4) | tournée : GPX, jours où tout est ouvert | S407 |
+| 13 | #382 (V10) | « Signaler sur OpenStreetMap », sur les points de la couche OSM seulement | S413 |
+| 14 | #381 (V9) | champs `osm` et `wikidata`, quand le rapprochement est sûr (règle du 21/10) | S412 |
+| 15 | #384 (V12) | champ `visite` et son filtre (règle du 21/10) | S415 |
+| 16 | #383 (V11) | champ d'accès (fauteuil) et persona « mobilité réduite » (règle du 21/10) | S414 |
+| 17 | #388 (V16) | l'arrêt de transport à 500 m à vol d'oiseau, licence de la source vérifiée d'abord | S419 |
+| 18 | #386 (V14) | `data/evenements.json` et `.ics` (règle du 21/10) | S417 |
+| 19 | #389 (V17) | circuits, chacun accepté par Cédric, après #376 | S420 |
 
-**Elles attendent une décision de Cédric**, posée dans chaque issue (étiquette `question`) ; elles entrent dans l'ordre ci-dessus dès sa réponse :
+Les champs ajoutés au schéma (#381, #383, #384) se remplissent ensuite pendant les relances de la routine « Département du jour ». Chaque champ ajouté se mesure contre le budget du premier écran (S294).
 
-| Issue | Sprint | Ce qu'il décide |
+**Hors de l'ordre :**
+
+| Issue | Sprint | Pourquoi |
 |---|---|---|
-| #377 (V5) | S408 | la licence des données ouvertes |
-| #378 (V6) | S409 | les tournures refusées dans les textes de l'IA |
-| #379 (V7) | S410 | la phrase de prévention, et son lien |
-| #380 (V8) | S411 | faire indexer les fiches (pages statiques, JSON-LD) ; dépend de #192 |
-| #381 (V9) | S412 | les champs `osm` et `wikidata` |
-| #382 (V10) | S413 | signaler par une note OpenStreetMap |
-| #383 (V11) | S414 | le champ d'accès (fauteuil), et une persona « mobilité réduite » |
-| #384 (V12) | S415 | le champ `visite` |
-| #385 (V13) | S416 | DATAtourisme comme source publique (comme #257, #311) |
-| #386 (V14) | S417 | un fichier d'événements |
-| #387 (V15) | S418 | l'Agence Bio, garder le SIRET |
-| #388 (V16) | S419 | les arrêts de transport (source expérimentale) |
-| #389 (V17) | S420 | un fichier de circuits |
-| #390 (V18) | S421 | le périmètre : cidre, spiritueux, vin |
-| #391 (V19) | — | l'avis d'un juriste sur la Loi Évin |
+| #380 (V8) | S411 | pages statiques et JSON-LD : après #192 (identifiant stable) |
+| #387 (V15) | S418 | « Certifiée bio » : après #192, et seulement si les conditions d'utilisation de l'Agence Bio le permettent (lues d'abord) |
+| #385 (V13) | S416 | pas de code : DATAtourisme vaut un office de tourisme, appliqué par les campagnes |
+| #390 (V18) | S421 | écartée : la bière seulement (issue fermée) |
+| #391 (V19) | — | Loi Évin et juriste : plus tard, sans sprint |
 
 ## Refonte du 02/12 : audit design et UX
 
@@ -176,7 +178,9 @@ Au rythme d'un item tous les deux jours, il faut environ un mois. Les plus gros 
 | S380 | La clé est en place (02/12) ; reste la case « Allow GitHub Actions to create and approve pull requests » et l'avis de Cédric sur #320 |
 | #274 | Reprendre le point OSM quand l'IGN échoue : la précision `osm` est réservée aux fiches venues d'OpenStreetMap (revue adverse S54) ; en nommer une autre, ou lever la réserve, est à Cédric |
 | #294, #298, #302, #308, #311 | Les pistes écrites dans l'issue attendent son choix |
-| #377 à #391 (veille du 04/12, sauf #373 à #376) | Sa décision, posée dans chaque issue (tableau « Veille du 04/12 ») |
+| #380, #387 | #192, l'identifiant stable (décision de Cédric du 04/12) |
+| #389 | #376, l'export GPX de la tournée |
+| #391 | « Plus tard » (Cédric, 04/12) |
 
 ## État
 
