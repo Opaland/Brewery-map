@@ -591,12 +591,39 @@ Les idées 3 et 4 de `docs/ETUDE-NETATMO.md`. Claude n'est appelé que depuis un
 | Sprint | Story | Origine |
 |---|---|---|
 | S380 | Le mot du mois, rédigé par Claude, chaque nombre et chaque nom vérifiés, proposé en PR | Netatmo `collector/insights.py`, `revue-agents.yml` |
+| S402 | Les grilles d'horaires tirées des notes : Claude propose, `controler` relit chaque heure sur la page source, persona Hugo, application par la règle du 21/10 (#327) | `docs/ETUDE-IA.md` A2 ; réponse de Cédric du 04/12 |
+| S403 | La curation dans Actions : « À confirmer » et bières, lancée à la main chaque mois, plafond par lancement et par mois, lots contrôlés (#328) | `docs/ETUDE-IA.md` B1 ; réponse de Cédric du 04/12 |
+
+### E39 — Au-delà de la carte *(persona : Cédric ; demande du 04/12 : « qu'est-ce qu'aujourd'hui il manquerait ? »)*
+
+La veille du 04/12 (`docs/VEILLE-CONCURRENCE.md`) : ce que font les projets proches, et ce qui manque une fois le besoin initial résolu. Chaque story a son issue (étiquette `veille`). Les stories **[C]** attendent la décision posée dans leur issue. Ordre dans le backlog autonome : `docs/BACKLOG-AUTONOME.md`, « Veille du 04/12 ».
+
+| Sprint | Story | Issue |
+|---|---|---|
+| S404 | La mention sanitaire sur chaque image partagée, tenue par un test | #373 |
+| S405 | « Y aller » à pied, à vélo, en transports | #374 |
+| S406 | Une page de couverture par département | #375 |
+| S407 | La tournée : export GPX, jours où toutes les étapes sont ouvertes (S171, S173) | #376 |
+| S408 | Les données ouvertes : JSON, CSV, GeoJSON (S219) **[C]** | #377 |
+| S409 | Une grille « Loi Évin » dans le validateur de l'IA **[C]** | #378 |
+| S410 | Rentrer sans conduire : une phrase de prévention **[C]** | #379 |
+| S411 | Une page statique par brasserie et par département, JSON-LD **[C]** | #380 |
+| S412 | Les identifiants OpenStreetMap et Wikidata des fiches **[C]** | #381 |
+| S413 | Signaler une brasserie par une note OpenStreetMap **[C]** | #382 |
+| S414 | L'accessibilité des lieux (fauteuil) **[C]** | #383 |
+| S415 | Les visites et dégustations guidées **[C]** | #384 |
+| S416 | DATAtourisme comme source des campagnes **[C]** | #385 |
+| S417 | Les événements et portes ouvertes, `.ics` sans réseau **[C]** | #386 |
+| S418 | « Certifiée bio », d'après l'Agence Bio **[C]** | #387 |
+| S419 | L'arrêt de transport le plus proche **[C]** | #388 |
+| S420 | Les circuits balisés existants **[C]** | #389 |
+| S421 | Cidreries, distilleries, vignerons : une couche séparée **[C]** | #390 |
 
 ## Compte
 
 E1 8 · E2 7 · E3 9 · E4 7 · E5 8 · E6 10 · E7 12 · E8 8 · E9 5 · E10 9 ·
 E11 7 · E12 10 = **100 stories**, S29 à S128 ; plus le plan v5 ci-dessous,
-S129 à S228 : **200 sprints** en tout ; plus S229 à S243, issues de la revue d'architecture ; plus S244 à S262, la France entière (E25) ; plus S264 à S272, la règle de Cédric (E26) ; plus S273 à S292, repris des dépôts frères (E27) ; plus S293 et S294, le premier écran quand le fichier grandit ; plus S295 et S296, la relecture d'ensemble ; S297 à S301, écrites hors de ce plan (`docs/stories/`) ; plus S302, la reprise sous Windows (E28) ; plus S303 à S306, les bugs de la revue du 19/10 (E29) ; S307 à S323, écrites hors de ce plan (`docs/stories/`, S321 sans fichier : ses données sont dans la PR #159) ; plus S324 à S328, ce que le PC connecté débloque (E30) ; plus S329 à S334, la suite de la revue de reprise du 21/10 (E31 à E35) ; S335 à S339, hors plan (règle de Cédric, points moins urgents) ; plus S340 à S348, la France entière (E36) ; S349 à S351, hors plan (réponses du 22/10) ; plus S352 à S354, le mode de développement d’ISTQBFinder (E37) ; plus S380, Claude dans le logiciel (E38).
+S129 à S228 : **200 sprints** en tout ; plus S229 à S243, issues de la revue d'architecture ; plus S244 à S262, la France entière (E25) ; plus S264 à S272, la règle de Cédric (E26) ; plus S273 à S292, repris des dépôts frères (E27) ; plus S293 et S294, le premier écran quand le fichier grandit ; plus S295 et S296, la relecture d'ensemble ; S297 à S301, écrites hors de ce plan (`docs/stories/`) ; plus S302, la reprise sous Windows (E28) ; plus S303 à S306, les bugs de la revue du 19/10 (E29) ; S307 à S323, écrites hors de ce plan (`docs/stories/`, S321 sans fichier : ses données sont dans la PR #159) ; plus S324 à S328, ce que le PC connecté débloque (E30) ; plus S329 à S334, la suite de la revue de reprise du 21/10 (E31 à E35) ; S335 à S339, hors plan (règle de Cédric, points moins urgents) ; plus S340 à S348, la France entière (E36) ; S349 à S351, hors plan (réponses du 22/10) ; plus S352 à S354, le mode de développement d’ISTQBFinder (E37) ; plus S380, Claude dans le logiciel (E38) ; S381 à S401, hors plan (backlog autonome et refonte) ; plus S402 et S403, Claude dans le logiciel (E38, réponses du 04/12) ; plus S404 à S421, au-delà de la carte (E39).
 
 ## Ordre d'exécution
 
