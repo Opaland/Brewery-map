@@ -8,6 +8,8 @@ import { fichiersAvecFuite, fuitesDeCle } from '../../build/sans-cle'
 import { versAnthropic } from '../setup-ia'
 import { avecPlafond, coutUsd, LIEN_CLE, messageSansCle, PLAFOND_USD, type Creer } from '../../outils/claude'
 import { VALIDATEURS_IA, validerMotDuMois } from '../../outils/validateurs-ia'
+import { faitsDuMois, type FicheDuMois } from '../../src/core/mot-du-mois'
+import { NOUVEAUTES } from '../../src/core/nouveautes'
 
 /**
  * S387 (#331, demande de Cédric du 02/12) : le harnais des appels à Claude.
@@ -177,7 +179,8 @@ describe('CA6 : ce que l’IA écrit passe par son validateur', () => {
     for (const f of fichiers) {
       const v = VALIDATEURS_IA.find((x) => x.motif.test(f))
       expect(v, `${f} : aucun validateur`).toBeDefined()
-      expect(v?.valider(`curation/ia/${f}`), f).toEqual([])
+      // Une archive relue et mergée : ses faits sont figés à sa rédaction (S422).
+      expect(v?.valider(`curation/ia/${f}`, 'archive'), f).toEqual([])
     }
   })
 
@@ -191,6 +194,88 @@ describe('CA6 : ce que l’IA écrit passe par son validateur', () => {
     const chemin = join(d, 'mot-du-mois-2026-12.json')
     writeFileSync(chemin, JSON.stringify({ mois: '2026-12', texte: 'x' }))
     expect(validerMotDuMois(chemin).length).toBeGreaterThan(0)
+  })
+
+  describe('S422 : la rédaction se vérifie contre le dépôt du jour, l’archive contre le dépôt de son commit', () => {
+    const fiches = JSON.parse(readFileSync('data/breweries.json', 'utf8')) as FicheDuMois[]
+    // Un petit dépôt git jetable : data/, « Quoi de neuf », et le mot du mois.
+    const depot = () => {
+      const d = mkdtempSync(join(tmpdir(), 'ia-depot-'))
+      const g = (...a: string[]) => execFileSync('git', ['-C', d, ...a], { stdio: 'ignore' })
+      g('init', '-q')
+      g('config', 'user.email', 'essai@exemple.invalid')
+      g('config', 'user.name', 'essai')
+      g('config', 'commit.gpgsign', 'false')
+      mkdirSync(join(d, 'data'))
+      mkdirSync(join(d, 'src/core'), { recursive: true })
+      mkdirSync(join(d, 'curation/ia'), { recursive: true })
+      writeFileSync(join(d, 'src/core/nouveautes.ts'), readFileSync('src/core/nouveautes.ts', 'utf8'))
+      const commit = (msg: string) => {
+        g('add', '-A')
+        g('commit', '-q', '-m', msg)
+      }
+      return { d, commit }
+    }
+    const motDuMois = (faits: object, texte: string, verifie = true) =>
+      JSON.stringify({
+        mois: '2026-12',
+        genereLe: '2026-12-04T13:54:23.581Z',
+        modele: 'claude-essai',
+        redigePar: 'IA (Claude), relu par Cédric avant toute publication',
+        texte,
+        verifie,
+        ecartsRestants: { nombres: [], noms: [] },
+        faits,
+        usage: { requetes: 1, jetonsEntree: 1, jetonsSortie: 1, jetonsCacheLus: 0, coutUsd: 0 },
+      })
+    // Le dépôt de la rédaction : une fiche de moins qu'aujourd'hui.
+    const hier = fiches.slice(1)
+    const faitsHier = faitsDuMois(hier, NOUVEAUTES, '2026-12')
+    const texteHier = `La carte rassemble ${String(faitsHier.fichesEnTout)} fiches.`
+    const redigeHierPuisChange = (contenu: string) => {
+      const { d, commit } = depot()
+      writeFileSync(join(d, 'data/breweries.json'), JSON.stringify(hier))
+      const chemin = join(d, 'curation/ia/mot-du-mois-2026-12.json')
+      writeFileSync(chemin, contenu)
+      commit('rédaction')
+      writeFileSync(join(d, 'data/breweries.json'), JSON.stringify(fiches))
+      commit('une fiche de plus')
+      return { d, chemin }
+    }
+
+    it('CA1 : une archive dont le dépôt a changé depuis son commit reste valide', () => {
+      const { d, chemin } = redigeHierPuisChange(motDuMois(faitsHier, texteHier))
+      expect(validerMotDuMois(chemin, 'archive', d)).toEqual([])
+    })
+    it('CA2 : à la rédaction, des faits qui ne sont pas ceux du dépôt du jour sont refusés', () => {
+      const { d, chemin } = redigeHierPuisChange(motDuMois(faitsHier, texteHier))
+      expect(validerMotDuMois(chemin, 'redaction', d)).toEqual(['les faits du fichier ne sont pas ceux que le dépôt donne pour ce mois'])
+      expect(validerMotDuMois(chemin, undefined, d)).not.toEqual([])
+    })
+    it('CA3 : une archive aux faits inventés, même cohérents avec son texte, est refusée (revue adverse)', () => {
+      const inventes = { ...faitsHier, fichesEnTout: 99999, departementsEnTout: 4242 }
+      const { d, chemin } = redigeHierPuisChange(motDuMois(inventes, 'La carte rassemble 99999 fiches dans 4242 départements.'))
+      expect(validerMotDuMois(chemin, 'archive', d)).toEqual(['les faits du fichier ne sont pas ceux que le dépôt donne pour ce mois'])
+    })
+    it('CA3 : un nombre absent des faits, ou un « verifie » qui ment, est refusé', () => {
+      const { d, chemin } = redigeHierPuisChange(motDuMois(faitsHier, 'La carte rassemble 12345 fiches.'))
+      expect(validerMotDuMois(chemin, 'archive', d)).toEqual(['le champ verifie ne dit pas ce que la vérification du texte trouve'])
+      const honnete = redigeHierPuisChange(motDuMois(faitsHier, 'La carte rassemble 12345 fiches.', false))
+      expect(validerMotDuMois(honnete.chemin, 'archive', honnete.d)).toEqual([])
+    })
+    it('un fichier changé depuis son commit se compare au dépôt du jour', () => {
+      const { d, chemin } = redigeHierPuisChange(motDuMois(faitsHier, texteHier))
+      writeFileSync(chemin, motDuMois(faitsHier, `${texteHier} `))
+      expect(validerMotDuMois(chemin, 'archive', d)).not.toEqual([])
+    })
+    it('sans historique, l’archive est refusée plutôt que crue', () => {
+      const d = mkdtempSync(join(tmpdir(), 'ia-sans-git-'))
+      mkdirSync(join(d, 'data'))
+      writeFileSync(join(d, 'data/breweries.json'), JSON.stringify(hier))
+      const chemin = join(d, 'mot-du-mois-2026-12.json')
+      writeFileSync(chemin, motDuMois(faitsHier, texteHier))
+      expect(validerMotDuMois(chemin, 'archive', d)).not.toEqual([])
+    })
   })
 
   it('un nom inconnu n’a pas de validateur', () => {

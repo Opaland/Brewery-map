@@ -148,6 +148,21 @@ export const sansEcart = (e: { nombres: string[]; noms: string[] }) =>
   e.nombres.length === 0 && e.noms.length === 0
 
 /**
+ * Les faits tels qu'un fichier les a figés (S422) : relus à part quand le
+ * dépôt a changé depuis la rédaction, pour vérifier le texte contre eux.
+ */
+export const faitsSchema = z
+  .object({
+    mois: z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/),
+    fichesEnTout: z.number().int().nonnegative(),
+    departementsEnTout: z.number().int().nonnegative(),
+    nouveautes: z.array(z.object({ date: z.string(), texte: z.string() }).strict()),
+    fichesDuMois: z.array(z.object({ nom: z.string(), commune: z.string(), departement: z.string() }).strict()),
+    fichesDuMoisEnTout: z.number().int().nonnegative(),
+  })
+  .strict()
+
+/**
  * Le fichier proposé (`curation/ia/mot-du-mois-AAAA-MM.json`). Le job du
  * workflow qui ouvre la PR, sans clé ni modèle, le valide par ce schéma
  * avant de rien écrire (S380, CA8).
