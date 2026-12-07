@@ -1,0 +1,92 @@
+[
+ [
+  {
+   "cle": "sirene:798950952",
+   "enseigne": "BRASSERIE LA PARISIENNE",
+   "dep": "93",
+   "communes": [
+    "PANTIN"
+   ],
+   "adresses": [
+    "29 RUE CARTIER BRESSON 93500 PANTIN"
+   ],
+   "osm": [],
+   "statut": "nouveau"
+  },
+  {
+   "cle": "sirene:751467457",
+   "enseigne": "BRASSERIE DE LA GOUTTE D'OR",
+   "dep": "93",
+   "communes": [
+    "AUBERVILLIERS"
+   ],
+   "adresses": [
+    "LOT 1 40 RUE HEMET 93300 AUBERVILLIERS"
+   ],
+   "osm": [],
+   "statut": "nouveau"
+  },
+  {
+   "cle": "sirene:799884630",
+   "enseigne": "LA MONTREUILLOISE",
+   "dep": "93",
+   "communes": [
+    "MONTREUIL"
+   ],
+   "adresses": [
+    "69 RUE FRANCOIS ARAGO 93100 MONTREUIL"
+   ],
+   "osm": [
+    "node/3765529089"
+   ],
+   "site": "https://la-montreuilloise.com/",
+   "statut": "nouveau"
+  },
+  {
+   "cle": "sirene:518903695",
+   "enseigne": "DPBC",
+   "dep": "93",
+   "communes": [
+    "SAINT-DENIS"
+   ],
+   "adresses": [
+    "137 AVENUE DU PRESIDENT WILSON 93210 SAINT-DENIS"
+   ],
+   "osm": [],
+   "statut": "nouveau"
+  },
+  {
+   "cle": "node/7632124298",
+   "enseigne": "Demory Paris",
+   "dep": "93",
+   "communes": [
+    "Bobigny"
+   ],
+   "adresses": [
+    "1, 93000 Bobigny"
+   ],
+   "osm": [
+    "node/7632124298"
+   ],
+   "site": "https://demoryparis.com/",
+   "statut": "nouveau"
+  }
+ ],
+ [
+  {
+   "cle": "node/7659450772",
+   "enseigne": "Paname Brewing Company",
+   "dep": "93",
+   "communes": [
+    "Pantin"
+   ],
+   "adresses": [
+    ""
+   ],
+   "osm": [
+    "node/7659450772"
+   ],
+   "statut": "nouveau"
+  }
+ ]
+]

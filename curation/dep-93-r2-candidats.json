@@ -1,0 +1,143 @@
+[
+ {
+  "cle": "sirene:798950952",
+  "nom": "BRASSERIE LA PARISIENNE",
+  "communes": [
+   "PANTIN"
+  ],
+  "departement": "93",
+  "adresses": [
+   "29 RUE CARTIER BRESSON 93500 PANTIN"
+  ],
+  "sources": [
+   "sirene"
+  ],
+  "personne": false,
+  "siren": "798950952",
+  "sirets": [
+   "79895095200027"
+  ],
+  "osm": [],
+  "lat": 48.902869643277,
+  "lon": 2.39724328260823,
+  "statut": "nouveau"
+ },
+ {
+  "cle": "sirene:751467457",
+  "nom": "BRASSERIE DE LA GOUTTE D'OR",
+  "communes": [
+   "AUBERVILLIERS"
+  ],
+  "departement": "93",
+  "adresses": [
+   "LOT 1 40 RUE HEMET 93300 AUBERVILLIERS"
+  ],
+  "sources": [
+   "sirene"
+  ],
+  "personne": false,
+  "siren": "751467457",
+  "sirets": [
+   "75146745700022"
+  ],
+  "osm": [],
+  "lat": 48.9183412623126,
+  "lon": 2.38907809365204,
+  "statut": "nouveau"
+ },
+ {
+  "cle": "sirene:799884630",
+  "nom": "LA MONTREUILLOISE",
+  "communes": [
+   "MONTREUIL"
+  ],
+  "departement": "93",
+  "adresses": [
+   "69 RUE FRANCOIS ARAGO 93100 MONTREUIL"
+  ],
+  "sources": [
+   "sirene",
+   "osm"
+  ],
+  "personne": false,
+  "siren": "799884630",
+  "sirets": [
+   "79988463000044"
+  ],
+  "osm": [
+   "node/3765529089"
+  ],
+  "lat": 48.8536458332252,
+  "lon": 2.42790955142516,
+  "site": "https://la-montreuilloise.com/",
+  "statut": "nouveau"
+ },
+ {
+  "cle": "sirene:518903695",
+  "nom": "DPBC",
+  "communes": [
+   "SAINT-DENIS"
+  ],
+  "departement": "93",
+  "adresses": [
+   "137 AVENUE DU PRESIDENT WILSON 93210 SAINT-DENIS"
+  ],
+  "sources": [
+   "sirene"
+  ],
+  "personne": false,
+  "siren": "518903695",
+  "sirets": [
+   "51890369500030"
+  ],
+  "osm": [],
+  "lat": 48.908707654684,
+  "lon": 2.35773228415017,
+  "statut": "nouveau"
+ },
+ {
+  "cle": "node/7632124298",
+  "nom": "Demory Paris",
+  "communes": [
+   "Bobigny"
+  ],
+  "departement": "93",
+  "adresses": [
+   "1, 93000 Bobigny"
+  ],
+  "sources": [
+   "osm"
+  ],
+  "personne": false,
+  "sirets": [],
+  "osm": [
+   "node/7632124298"
+  ],
+  "lat": 48.89562,
+  "lon": 2.42419,
+  "site": "https://demoryparis.com/",
+  "statut": "nouveau"
+ },
+ {
+  "cle": "node/7659450772",
+  "nom": "Paname Brewing Company",
+  "communes": [
+   "Pantin"
+  ],
+  "departement": "93",
+  "adresses": [
+   ""
+  ],
+  "sources": [
+   "osm"
+  ],
+  "personne": false,
+  "sirets": [],
+  "osm": [
+   "node/7659450772"
+  ],
+  "lat": 48.89893,
+  "lon": 2.39957,
+  "statut": "nouveau"
+ }
+]

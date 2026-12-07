@@ -1,0 +1,48 @@
+[
+ {
+  "cle": "sirene:751467457",
+  "nom": "BRASSERIE DE LA GOUTTE D'OR",
+  "communes": [
+   "PARIS"
+  ],
+  "departement": "75",
+  "adresses": [
+   "28 A 30 28 RUE DE LA GOUTTE D'OR 75018 PARIS"
+  ],
+  "sources": [
+   "sirene"
+  ],
+  "personne": false,
+  "siren": "751467457",
+  "sirets": [
+   "75146745700014"
+  ],
+  "osm": [],
+  "lat": 48.885222785,
+  "lon": 2.3525565562,
+  "statut": "nouveau"
+ },
+ {
+  "cle": "sirene:989325634",
+  "nom": "KINTSUGI",
+  "communes": [
+   "PARIS"
+  ],
+  "departement": "75",
+  "adresses": [
+   "49 QUAI DE VALMY 75010 PARIS"
+  ],
+  "sources": [
+   "sirene"
+  ],
+  "personne": false,
+  "siren": "989325634",
+  "sirets": [
+   "98932563400016"
+  ],
+  "osm": [],
+  "lat": 48.8701040259508,
+  "lon": 2.36579996100062,
+  "statut": "nouveau"
+ }
+]

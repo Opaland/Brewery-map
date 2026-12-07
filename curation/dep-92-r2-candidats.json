@@ -1,0 +1,25 @@
+[
+ {
+  "cle": "sirene:953013976",
+  "nom": "HOMING BIRDS",
+  "communes": [
+   "VILLENEUVE-LA-GARENNE"
+  ],
+  "departement": "92",
+  "adresses": [
+   "12 AVENUE MARC SANGNIER 92390 VILLENEUVE-LA-GARENNE"
+  ],
+  "sources": [
+   "sirene"
+  ],
+  "personne": false,
+  "siren": "953013976",
+  "sirets": [
+   "95301397600048"
+  ],
+  "osm": [],
+  "lat": 48.9266624817672,
+  "lon": 2.32585912127784,
+  "statut": "nouveau"
+ }
+]
