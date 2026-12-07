@@ -28,7 +28,7 @@ async function dessiner(etapes: readonly EtapeImage[]): Promise<Blob> {
   ]).catch(() => undefined)
   for (const ligne of plan.textes) {
     const famille =
-      ligne.role === 'lieu' || ligne.role === 'adresse'
+      ligne.role === 'lieu' || ligne.role === 'adresse' || ligne.role === 'mention'
         ? "'Inter Variable', Arial, sans-serif"
         : "'Fraunces Variable', Georgia, serif"
     // Mesuré, pas compté : la taille baisse jusqu'à tenir dans la largeur.
@@ -38,7 +38,7 @@ async function dessiner(etapes: readonly EtapeImage[]): Promise<Blob> {
       taille -= 2
       ctx.font = `${ligne.gras ? '700' : '400'} ${String(taille)}px ${famille}`
     }
-    ctx.fillStyle = ligne.role === 'lieu' || ligne.role === 'adresse' ? '#f6e6d6' : '#ffffff'
+    ctx.fillStyle = ligne.role === 'lieu' || ligne.role === 'adresse' || ligne.role === 'mention' ? '#f6e6d6' : '#ffffff'
     ctx.fillText(ligne.texte, ligne.x, ligne.y, ligne.largeurMax)
   }
   return new Promise((resolve, reject) => {

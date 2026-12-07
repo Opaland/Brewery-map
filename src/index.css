@@ -1090,6 +1090,7 @@ input[type='search']::-webkit-search-cancel-button {
   /* 6 cm : bien au-dessus des 3 cm d'un QR lu à un mètre (CA4). */
   .affichette-qr { width: 6cm; height: 6cm; display: block; margin: 0.5cm auto; }
   .affichette-lien { font-size: 9pt; overflow-wrap: anywhere; }
+  .affichette-mention { font-size: 9pt; margin-top: 0.4cm; }
 }
 
 /* S40 : un groupe qui contient la brasserie choisie, cerclé comme un

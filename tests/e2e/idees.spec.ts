@@ -159,6 +159,15 @@ test.describe('ma tournée en image (S34)', () => {
   test('sans menu de partage de fichiers, l’image se télécharge, sans requête réseau', async ({ page }) => {
     await page.addInitScript(() => {
       Object.defineProperty(navigator, 'canShare', { value: undefined })
+      // S404 : les textes vraiment dessinés sur le canvas.
+      const w = window as unknown as { dessines: string[] }
+      w.dessines = []
+      // eslint-disable-next-line @typescript-eslint/unbound-method -- rappelée avec son `this` par `call`
+      const fillText = CanvasRenderingContext2D.prototype.fillText
+      CanvasRenderingContext2D.prototype.fillText = function (texte: string, ...reste: [number, number, number?]) {
+        w.dessines.push(texte)
+        fillText.call(this, texte, ...reste)
+      }
     })
     await deuxFavoris(page)
     const requetes: string[] = []
@@ -176,6 +185,8 @@ test.describe('ma tournée en image (S34)', () => {
     expect(readFileSync(chemin).subarray(1, 4).toString()).toBe('PNG')
     expect(statSync(chemin).size).toBeGreaterThan(20_000)
     await expect(page.getByTestId('tournee-image-etat')).toHaveText('Image enregistrée dans vos téléchargements.')
+    const dessines = await page.evaluate(() => (window as unknown as { dessines: string[] }).dessines)
+    expect(dessines.at(-1)).toBe('L’abus d’alcool est dangereux pour la santé, à consommer avec modération.')
     expect(requetes).toEqual([])
   })
 

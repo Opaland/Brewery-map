@@ -22,7 +22,7 @@ export interface TexteImage {
   gras: boolean
   /** La largeur permise : le dessin réduit la taille jusqu'à tenir dedans. */
   largeurMax: number
-  role: 'titre' | 'etape' | 'lieu' | 'marque' | 'adresse'
+  role: 'titre' | 'etape' | 'lieu' | 'marque' | 'adresse' | 'mention'
 }
 
 export interface PlanImage {
@@ -79,15 +79,28 @@ export function planTournee(etapes: readonly EtapeImage[]): PlanImage {
     })
     y += 190
   })
-  textes.push({ texte: 'Mousse de Poche', x: MARGE, y: HAUTEUR - 150, taille: 52, gras: true, largeurMax: max(MARGE), role: 'marque' })
+  textes.push({ texte: 'Mousse de Poche', x: MARGE, y: HAUTEUR - 190, taille: 52, gras: true, largeurMax: max(MARGE), role: 'marque' })
   textes.push({
     texte: 'opaland.github.io/Brewery-map',
     x: MARGE,
-    y: HAUTEUR - 90,
+    y: HAUTEUR - 135,
     taille: 34,
     gras: false,
     largeurMax: max(MARGE),
     role: 'adresse',
+  })
+  // S404 (#373) : l'image quitte l'application, elle porte la mention du pied
+  // de page (Code de la santé publique, L3323-4), dans la langue de l'interface.
+  textes.push({
+    texte: t('L’abus d’alcool est dangereux pour la santé, à consommer avec modération.'),
+    x: MARGE,
+    y: HAUTEUR - 70,
+    // 24 px : la phrase française y tient dans 888 px (861 px mesurés sous
+    // Chromium, revue adverse S404) ; à 26, le dessin la réduisait de toute façon.
+    taille: 24,
+    gras: false,
+    largeurMax: max(MARGE),
+    role: 'mention',
   })
   return { largeur: LARGEUR, hauteur: HAUTEUR, textes }
 }
