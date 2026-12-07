@@ -6,6 +6,7 @@
 import { execFileSync } from 'node:child_process'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
+import ts from 'typescript'
 import { ecarts, faitsDuMois, faitsSchema, motDuMoisSchema, sansEcart, type FicheDuMois } from '../src/core/mot-du-mois'
 import { NOUVEAUTES } from '../src/core/nouveautes'
 
@@ -54,9 +55,11 @@ export function validerMotDuMois(chemin: string, moment: MomentIa = 'redaction',
 const git = (racine: string, args: string[]) => execFileSync('git', ['-C', racine, ...args], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] })
 
 /**
- * Le dépôt au dernier commit du fichier : `data/` relu dans git, et les
- * nouveautés d'aujourd'hui dont la ligne existait déjà dans
- * `src/core/nouveautes.ts` à ce commit (elles ne font que s'ajouter).
+ * Le dépôt au dernier commit du fichier : `data/` et « Quoi de neuf »
+ * (`src/core/nouveautes.ts`) relus dans git, tels qu'ils étaient alors. La
+ * liste se lit en exécutant le module de ce commit (il n'importe rien), pas
+ * en cherchant ses lignes : une entrée reformatée, corrigée ou retirée depuis
+ * ne change pas les faits de l'archive (code review du 07/12).
  */
 function depotAuCommit(
   chemin: string,
@@ -70,12 +73,24 @@ function depotAuCommit(
       return { fiches: duJour, nouveautes: NOUVEAUTES }
     }
     const fiches = JSON.parse(git(racine, ['show', `${commit}:data/breweries.json`])) as FicheDuMois[]
-    const source = git(racine, ['show', `${commit}:src/core/nouveautes.ts`])
-    const nouveautes = NOUVEAUTES.filter((n) => source.includes(`date: '${n.date}', texte: '${n.texte}'`))
+    const nouveautes = nouveautesDuSource(git(racine, ['show', `${commit}:src/core/nouveautes.ts`]))
     return { fiches, nouveautes }
   } catch {
     return 'historique git illisible : impossible de relire le dépôt au commit du fichier'
   }
+}
+
+function nouveautesDuSource(source: string): typeof NOUVEAUTES {
+  const js = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } }).outputText
+  const module = { exports: {} as { NOUVEAUTES?: unknown } }
+  // eslint-disable-next-line @typescript-eslint/no-implied-eval -- le module vient de l'historique git du dépôt, sans import
+  const executer = new Function('module', 'exports', 'require', js) as (m: typeof module, e: object, r: () => never) => void
+  executer(module, module.exports, () => {
+    throw new Error('nouveautes.ts ne doit rien importer')
+  })
+  const liste = module.exports.NOUVEAUTES
+  if (!Array.isArray(liste)) throw new Error('NOUVEAUTES absent du commit')
+  return liste as typeof NOUVEAUTES
 }
 
 export const VALIDATEURS_IA: readonly ValidateurIa[] = [{ motif: /^mot-du-mois-\d{4}-\d{2}\.json$/, valider: validerMotDuMois }]

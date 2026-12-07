@@ -252,6 +252,22 @@ describe('CA6 : ce que l’IA écrit passe par son validateur', () => {
       expect(validerMotDuMois(chemin, 'redaction', d)).toEqual(['les faits du fichier ne sont pas ceux que le dépôt donne pour ce mois'])
       expect(validerMotDuMois(chemin, undefined, d)).not.toEqual([])
     })
+    it('une nouveauté reformatée ou corrigée après la rédaction ne change pas les faits de l’archive (code review du 07/12)', () => {
+      // La rédaction voit une nouveauté de décembre écrite autrement qu'aujourd'hui.
+      const { d, commit } = depot()
+      const source = readFileSync('src/core/nouveautes.ts', 'utf8')
+      const ajoutee = `  {\n    date: "2026-12-31",\n    texte: "Une brasserie d\\u2019essai, retirée depuis.",\n  },\n`
+      writeFileSync(join(d, 'src/core/nouveautes.ts'), source.replace('NOUVEAUTES: readonly Nouveaute[] = [\n', `NOUVEAUTES: readonly Nouveaute[] = [\n${ajoutee}`))
+      writeFileSync(join(d, 'data/breweries.json'), JSON.stringify(hier))
+      const alors = [{ date: '2026-12-31', texte: 'Une brasserie d\u2019essai, retirée depuis.' }, ...NOUVEAUTES]
+      const chemin = join(d, 'curation/ia/mot-du-mois-2026-12.json')
+      writeFileSync(chemin, motDuMois(faitsDuMois(hier, alors, '2026-12'), texteHier))
+      commit('rédaction')
+      writeFileSync(join(d, 'src/core/nouveautes.ts'), source)
+      writeFileSync(join(d, 'data/breweries.json'), JSON.stringify(fiches))
+      commit('la nouveauté retirée, une fiche de plus')
+      expect(validerMotDuMois(chemin, 'archive', d)).toEqual([])
+    })
     it('CA3 : une archive aux faits inventés, même cohérents avec son texte, est refusée (revue adverse)', () => {
       const inventes = { ...faitsHier, fichesEnTout: 99999, departementsEnTout: 4242 }
       const { d, chemin } = redigeHierPuisChange(motDuMois(inventes, 'La carte rassemble 99999 fiches dans 4242 départements.'))
