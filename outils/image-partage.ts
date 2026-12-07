@@ -31,6 +31,7 @@ body { width: 1200px; height: 630px; overflow: hidden; font-family: I, sans-seri
 h1 { font-family: F; font-weight: 750; font-size: 76px; line-height: 1; letter-spacing: -0.01em; }
 .promesse { font-family: F; font-size: 40px; line-height: 1.2; font-weight: 600; max-width: 600px; }
 .preuves { font-size: 24px; line-height: 1.5; opacity: .95; }
+.mention { font-size: 20px; line-height: 1.35; max-width: 470px; margin-top: 8px; }
 .telephone { width: 380px; margin: 40px 70px 0 0; align-self: flex-start; border-radius: 36px 36px 0 0;
   overflow: hidden; box-shadow: 0 30px 60px rgba(0,0,0,.35); border: 10px solid #1f1a15; border-bottom: none; }
 .telephone img { width: 100%; display: block; }
@@ -39,6 +40,7 @@ h1 { font-family: F; font-weight: 750; font-size: 76px; line-height: 1; letter-s
   <div class="marque"><img src="data:image/svg+xml;base64,${logo}" alt=""><h1>Mousse de Poche</h1></div>
   <p class="promesse">Avant de faire 20 km : savoir si on peut y boire une bière.</p>
   <p class="preuves">Toute la France · chaque fiche avec sa source<br>Sans compte · sans traceur · hors connexion</p>
+  <p class="mention">L’abus d’alcool est dangereux pour la santé, à consommer avec modération.</p>
 </div>
 <div class="telephone"><img src="data:image/png;base64,${capture}" alt=""></div>
 </body></html>`

@@ -40,6 +40,18 @@ test('« Imprimer une affichette » imprime la fiche seule, avec un QR qui ouvre
   await expect(affichette.locator('h2')).toHaveText(nom)
   await expect(page.locator('#root')).toBeHidden()
 
+  // S404 : la mention sanitaire, en français, peinte (§1bis : elementFromPoint).
+  const mention = page.getByTestId('affichette-mention')
+  await expect(mention).toHaveText('L’abus d’alcool est dangereux pour la santé, à consommer avec modération.')
+  await expect
+    .poll(() =>
+      mention.evaluate((e) => {
+        const r = e.getBoundingClientRect()
+        return r.height > 0 && document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2) === e
+      }),
+    )
+    .toBe(true)
+
   // Le QR, relu par un décodeur indépendant, donne le lien de la fiche.
   const image = await page.getByTestId('affichette-qr').evaluate(async (svg) => {
     const xml = new XMLSerializer().serializeToString(svg)

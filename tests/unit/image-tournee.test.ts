@@ -8,7 +8,7 @@ describe('image de la tournée (S34)', () => {
     { nom: 'Tom & Co', commune: 'Lyon', departement: '69' },
   ]
 
-  it('ne porte que la marque, les étapes numérotées et l’adresse de l’application', () => {
+  it('ne porte que la marque, les étapes numérotées, l’adresse de l’application et la mention sanitaire (S404)', () => {
     const plan = planTournee(etapes)
     expect(plan.textes.map((t) => t.texte)).toEqual([
       'Ma tournée',
@@ -18,7 +18,17 @@ describe('image de la tournée (S34)', () => {
       'Lyon (69)',
       'Mousse de Poche',
       'opaland.github.io/Brewery-map',
+      'L’abus d’alcool est dangereux pour la santé, à consommer avec modération.',
     ])
+  })
+
+  it('S404 : la mention sanitaire est la dernière ligne, sous l’adresse', () => {
+    const plan = planTournee([...etapes, ...etapes])
+    const mention = plan.textes.find((t) => t.role === 'mention')
+    const adresse = plan.textes.find((t) => t.role === 'adresse')
+    expect(mention?.texte).toBe('L’abus d’alcool est dangereux pour la santé, à consommer avec modération.')
+    expect(mention?.y ?? 0).toBeGreaterThan((adresse?.y ?? Infinity) + 30)
+    expect(plan.textes.at(-1)).toBe(mention)
   })
 
   it('aucun texte ne parle du départ ni d’une distance', () => {

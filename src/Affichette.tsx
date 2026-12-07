@@ -73,6 +73,10 @@ export default function Affichette({ brasserie, onFin }: { brasserie: Brasserie;
         <path d={cheminSvgQr(m)} fill="#000" />
       </svg>
       <p className="affichette-lien">Scannez pour ouvrir la fiche : {lien}</p>
+      {/* S404 (#373) : l'affichette quitte l'écran ; elle porte la mention du pied de page. */}
+      <p className="affichette-mention" data-testid="affichette-mention">
+        L’abus d’alcool est dangereux pour la santé, à consommer avec modération.
+      </p>
     </section>,
     document.body,
   )

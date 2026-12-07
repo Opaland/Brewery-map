@@ -3289,3 +3289,7 @@ Revue du code de tout ce qui a été mergé le 03/12 (#351 à #366). Corrigé, c
 - Une fiche fermée dit « Fermée » avant sa rangée d'actions (`src/Fiche.tsx`).
 
 Le reste à faire et les défauts de faible gravité sont dans #367.
+
+## S404 — La mention sanitaire sur ce que l'application fait circuler *(07/12, backlog autonome, #373, V1)*
+
+« L’abus d’alcool est dangereux pour la santé, à consommer avec modération. » sur l'image d'aperçu `og.jpg` (regénérée, accroche inchangée), l'affichette de comptoir (en français) et l'image « Ma tournée » (dans la langue de l'interface). `tests/unit/mention-sanitaire.test.ts` tient la même phrase sur toutes les surfaces ; l'e2e de l'affichette la veut peinte, celui de la tournée la veut dessinée sur le canvas. Revue adverse : taille de la mention de la tournée fixée à 24 px, dessin prouvé. Persona Cédric : mention d'`og.jpg` grossie pour la vignette. Story : `docs/stories/S404.md`.
