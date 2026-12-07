@@ -1,0 +1,307 @@
+[
+ [
+  {
+   "cle": "sirene:433202892",
+   "enseigne": "LA MALTERIE",
+   "dep": "59",
+   "communes": [
+    "LE CATEAU-CAMBRESIS"
+   ],
+   "adresses": [
+    "11 RUE DU MARCHE AUX CHEVAUX 59360 LE CATEAU-CAMBRESIS",
+    "16 RUE DU MARCHE AUX CHEVAUX 59360 LE CATEAU-CAMBRESIS"
+   ],
+   "osm": [],
+   "statut": "ambigu"
+  },
+  {
+   "cle": "sirene:854024254",
+   "enseigne": "LA BRASSERIE DU GOULOT",
+   "dep": "59",
+   "communes": [
+    "ROUBAIX"
+   ],
+   "adresses": [
+    "91 BOULEVARD DE FOURMIES 59100 ROUBAIX"
+   ],
+   "osm": [
+    "node/9254514750"
+   ],
+   "statut": "nouveau"
+  },
+  {
+   "cle": "sirene:849903406",
+   "enseigne": "TRIPOINT BREW CO",
+   "dep": "59",
+   "communes": [
+    "TOURCOING"
+   ],
+   "adresses": [
+    "211 RUE INGRES 59200 TOURCOING"
+   ],
+   "osm": [],
+   "statut": "nouveau"
+  },
+  {
+   "cle": "sirene:887572196",
+   "enseigne": "LES TOURS DU MALT",
+   "dep": "59",
+   "communes": [
+    "HEM"
+   ],
+   "adresses": [
+    "36 RUE BRAQUAVAL 59510 HEM"
+   ],
+   "osm": [
+    "node/8705315658"
+   ],
+   "site": "https://www.lestoursdumalt.fr/",
+   "statut": "nouveau"
+  },
+  {
+   "cle": "sirene:938920220",
+   "enseigne": "BRASSERIE DES PACHAS",
+   "dep": "59",
+   "communes": [
+    "QUERENAING"
+   ],
+   "adresses": [
+    "61 RUE JEAN MONNET 59269 QUERENAING"
+   ],
+   "osm": [
+    "node/6129074102"
+   ],
+   "site": "https://terreettradition.fr/",
+   "statut": "nouveau"
+  }
+ ],
+ [
+  {
+   "cle": "sirene:922464227",
+   "enseigne": "BRASSERIE KMEHO",
+   "dep": "59",
+   "communes": [
+    "NIVELLE"
+   ],
+   "adresses": [
+    "985 RUE D'EN BAS 59230 NIVELLE"
+   ],
+   "osm": [],
+   "statut": "nouveau"
+  },
+  {
+   "cle": "sirene:458506870",
+   "enseigne": "BRASSERIE ANGELUS",
+   "dep": "59",
+   "communes": [
+    "DOUAI"
+   ],
+   "adresses": [
+    "185 RUE LEO LAGRANGE 59500 DOUAI"
+   ],
+   "osm": [],
+   "statut": "nouveau"
+  },
+  {
+   "cle": "sirene:824167787",
+   "enseigne": "BRASSERIE BELLENAERT",
+   "dep": "59",
+   "communes": [
+    "BAILLEUL"
+   ],
+   "adresses": [
+    "4662 ROUTE DE LA BELLE CROIX 59270 BAILLEUL"
+   ],
+   "osm": [],
+   "statut": "nouveau"
+  },
+  {
+   "cle": "sirene:401162201",
+   "enseigne": "BRASSERIE DUYCK",
+   "dep": "59",
+   "communes": [
+    "JENLAIN"
+   ],
+   "adresses": [
+    "ROUTE NATIONALE 59144 JENLAIN"
+   ],
+   "osm": [],
+   "statut": "nouveau"
+  },
+  {
+   "cle": "node/10186505081",
+   "enseigne": "Brasserie Historique de l'Abbaye du Cateau",
+   "dep": "59",
+   "communes": [
+    "Le Cateau-Cambrésis"
+   ],
+   "adresses": [
+    ""
+   ],
+   "osm": [
+    "node/10186505081"
+   ],
+   "statut": "nouveau"
+  }
+ ],
+ [
+  {
+   "cle": "node/10734692924",
+   "enseigne": "Kino Beer",
+   "dep": "59",
+   "communes": [
+    "Lille"
+   ],
+   "adresses": [
+    ""
+   ],
+   "osm": [
+    "node/10734692924"
+   ],
+   "site": "http://www.kinobeer.fr/",
+   "statut": "nouveau"
+  },
+  {
+   "cle": "node/10881748933",
+   "enseigne": "Brasserie de Wagnonville",
+   "dep": "59",
+   "communes": [
+    "Flers-en-Escrebieux"
+   ],
+   "adresses": [
+    "458 Rue de la Motte Julien, 59500"
+   ],
+   "osm": [
+    "node/10881748933"
+   ],
+   "site": "https://wagnonville.fr/exploitations-la-brasserie",
+   "statut": "nouveau"
+  },
+  {
+   "cle": "node/11366210064",
+   "enseigne": "Brasserie Deplus",
+   "dep": "59",
+   "communes": [
+    "Camphin-en-Carembault"
+   ],
+   "adresses": [
+    "19 Rue du Moulin, Camphin-en-Carembault"
+   ],
+   "osm": [
+    "node/11366210064"
+   ],
+   "statut": "nouveau"
+  },
+  {
+   "cle": "node/11518982458",
+   "enseigne": "Houblons-Nous",
+   "dep": "59",
+   "communes": [
+    "Lambersart"
+   ],
+   "adresses": [
+    "50 Rue de Cassel"
+   ],
+   "osm": [
+    "node/11518982458"
+   ],
+   "statut": "nouveau"
+  },
+  {
+   "cle": "node/6067309876",
+   "enseigne": "Brasserie Lepers",
+   "dep": "59",
+   "communes": [
+    "La Chapelle-d'Armentières"
+   ],
+   "adresses": [
+    ""
+   ],
+   "osm": [
+    "node/6067309876"
+   ],
+   "site": "http://brasserie-langelus.fr",
+   "statut": "nouveau"
+  }
+ ],
+ [
+  {
+   "cle": "node/9352179617",
+   "enseigne": "Brasserie La Gueule de",
+   "dep": "59",
+   "communes": [
+    "Templeuve-en-Pévèle"
+   ],
+   "adresses": [
+    ""
+   ],
+   "osm": [
+    "node/9352179617"
+   ],
+   "site": "https://lagueulede.fr",
+   "statut": "nouveau"
+  },
+  {
+   "cle": "node/9603320053",
+   "enseigne": "Brasserie Osseus",
+   "dep": "59",
+   "communes": [
+    "Dunkerque"
+   ],
+   "adresses": [
+    ""
+   ],
+   "osm": [
+    "node/9603320053"
+   ],
+   "site": "https://www.brasserie-osseus.fr/",
+   "statut": "nouveau"
+  },
+  {
+   "cle": "way/236993308",
+   "enseigne": "Brasserie Dreum",
+   "dep": "59",
+   "communes": [
+    "Neuville-en-Avesnois"
+   ],
+   "adresses": [
+    ""
+   ],
+   "osm": [
+    "way/236993308"
+   ],
+   "statut": "nouveau"
+  },
+  {
+   "cle": "way/75634475",
+   "enseigne": "Brasserie Forest",
+   "dep": "59",
+   "communes": [
+    "Monceau-Saint-Waast"
+   ],
+   "adresses": [
+    ""
+   ],
+   "osm": [
+    "way/75634475"
+   ],
+   "statut": "nouveau"
+  },
+  {
+   "cle": "way/81173253",
+   "enseigne": "Brasserie Bellenaert",
+   "dep": "59",
+   "communes": [
+    "Merris"
+   ],
+   "adresses": [
+    ""
+   ],
+   "osm": [
+    "way/81173253"
+   ],
+   "site": "http://www.bellenaert.beer",
+   "statut": "ambigu"
+  }
+ ]
+]

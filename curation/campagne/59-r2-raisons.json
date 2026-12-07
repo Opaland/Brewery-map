@@ -1,0 +1,21 @@
+{
+ "sirene:433202892": "lu le 05/12 : restaurant de la Brasserie du Cateau (Vivat), même SIREN ; annuaires seuls, le site de Vivat ne se résout pas depuis la session : à relancer avec elle",
+ "sirene:854024254": "lu le 05/12 : existe à Roubaix (91 bd de Fourmies) d'après la presse de 2020 seule ; le site répond 503 : à relancer quand le site répond",
+ "sirene:849903406": "lu le 05/12 : aucun lieu d'accueil ni de vente établi à Tourcoing d'après Untappd, qui la dit brasserie nomade (« on the look out for a permanent home », sans date)",
+ "sirene:938920220": "lu le 05/12 : le site refuse toujours la lecture (403), rien d'autre sous ce nom : à relancer quand le site répond",
+ "sirene:922464227": "lu le 05/12 : trois recherches sans aucune page sur elle (résultats de Nivelles, en Belgique) : existence non établie",
+ "sirene:458506870": "lu le 05/12 : existe (annuaire Gault&Millau, 185 rue Léo Lagrange) ; le site langelus.fr répond 503 : à relancer quand le site répond ; probablement le même lieu que node/6067309876, d'après des annuaires",
+ "sirene:824167787": "lu le 05/12 : le site s'arrête à une vérification de l'âge « Oui / Non » qui n'est pas le formulaire « Age Gate » (S386), non contournée ; Untappd ne dit pas l'usage ; même brasserie que way/81173253 ; question posée à Cédric : apprendre à controler cette autre forme",
+ "sirene:401162201": "lu le 05/12 : existe (Jenlain) ; le site renvoie vers un « site anniversaire » et sa page visite répond 404 ; annuaire seul : à relancer quand le nouveau site est connu",
+ "node/10186505081": "lu le 05/12 : existe (Vivat, 16 rue du Marché aux Chevaux) d'après des annuaires seuls ; le site de Vivat ne se résout pas depuis la session : à relancer",
+ "node/10734692924": "lu le 05/12 : kinobeer.fr ne se résout pas ; seule une carte de l'office de Lille (PDF 2023), sans description : à relancer",
+ "node/10881748933": "lu le 05/12 : le site répond toujours 503 ; annuaire seul : à relancer quand le site répond",
+ "node/11366210064": "lu le 05/12 : ni site ni Untappd ; une annonce légale du 30/06/2026 dit close la liquidation amiable de la société : point OSM probablement périmé, signalé à Cédric",
+ "node/11518982458": "lu le 05/12 : « Houblons Nous » est une association de plantation de houblon, pas une brasserie",
+ "node/6067309876": "lu le 05/12 : partie à Douai en 2012 d'après la presse et des annuaires (probablement sirene:458506870) ; site en 503 : à relancer avec elle",
+ "node/9352179617": "lu le 05/12 : le site ne montre que son menu, sans corps lisible ; aucune autre source directe : à relancer",
+ "node/9603320053": "lu le 05/12 : le site répond, mais sa page porte des paragraphes de casino sans rapport et un texte adressé aux assistants d'IA ; contenu peut-être détourné, aucune adresse ni horaire : pas de lecture, signalé à Cédric",
+ "way/236993308": "lu le 05/12 : le site officiel répond 503 ; agrégateurs seuls : à relancer quand le site répond",
+ "way/75634475": "lu le 05/12 : une fiche du Département de 2018 marquée « État incertain » et des annuaires ; aucun site officiel",
+ "way/81173253": "lu le 05/12 : même brasserie que sirene:824167787, à Bailleul (pas à Merris) ; même vérification de l'âge « Oui / Non » non passée"
+}

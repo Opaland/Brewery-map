@@ -1,0 +1,52 @@
+{
+ "candidat": "sirene:887572196",
+ "ajout": {
+  "fiche": {
+   "n": "Brasserie Les Tours du Malt",
+   "c": "Hem",
+   "d": "59",
+   "lat": 50.66151,
+   "lon": 3.20388,
+   "km": 566.3,
+   "cat": 1,
+   "conf": "solide",
+   "note": "Le site de la brasserie dit ses bières « à déguster au bar de la brasserie ou à emporter », et donne le bar ouvert vendredi et samedi de 16 h à 23 h. Le jeudi, le site écrit deux heures de fermeture différentes (21 h et 23 h) : jeudi à partir de 16 h, à confirmer. Visites sur réservation.",
+   "addr": "36 Rue Braquaval, 59510 Hem",
+   "src": "https://www.lestoursdumalt.fr/",
+   "coordPrecision": "address",
+   "beers": [],
+   "contact": {
+    "tel": "06 76 85 43 47",
+    "site": "https://www.lestoursdumalt.fr/",
+    "source": "https://www.lestoursdumalt.fr/",
+    "verifieLe": "2026-12-05"
+   },
+   "horaires": [
+    {
+     "nature": "accueil",
+     "source": "https://www.lestoursdumalt.fr/",
+     "ven": [
+      [
+       "16:00",
+       "23:00"
+      ]
+     ],
+     "sam": [
+      [
+       "16:00",
+       "23:00"
+      ]
+     ],
+     "verifieLe": "2026-12-05"
+    }
+   ]
+  },
+  "verifieLe": "2026-12-05",
+  "sources": [
+   "https://www.lestoursdumalt.fr/",
+   "https://data.geopf.fr/geocodage/search?q=36+Rue+Braquaval%2C+59510+Hem&limit=5"
+  ],
+  "extrait": "à déguster au bar de la brasserie ou à emporter.",
+  "choix": "Page relue brute le 05/12 avec l'en-tête de controler. Catégorie 1 : « à déguster au bar de la brasserie ou à emporter » écrit sur le site. Le seul numéro publié est un portable, retenu car c'est la seule ligne de la brasserie (règle du 21/10). Horaires : vendredi et samedi 16h-23h, identiques dans le bandeau et dans les données de la page ; le jeudi est écrit 16h-23h à trois endroits visibles (bandeau, section du bar, pied de page) et 16h-21h dans les données structurées de la page : retiré de la grille, dit dans la note (persona Cédric). Les horaires d'un annuaire (mer-sam) ne sont pas repris. Aucune page Untappd citée par le site : ni lien ni bières."
+ }
+}

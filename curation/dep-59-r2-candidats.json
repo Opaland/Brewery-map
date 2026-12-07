@@ -1,0 +1,472 @@
+[
+ {
+  "cle": "sirene:433202892",
+  "nom": "LA MALTERIE",
+  "communes": [
+   "LE CATEAU-CAMBRESIS"
+  ],
+  "departement": "59",
+  "adresses": [
+   "11 RUE DU MARCHE AUX CHEVAUX 59360 LE CATEAU-CAMBRESIS",
+   "16 RUE DU MARCHE AUX CHEVAUX 59360 LE CATEAU-CAMBRESIS"
+  ],
+  "sources": [
+   "sirene"
+  ],
+  "personne": false,
+  "siren": "433202892",
+  "sirets": [
+   "43320289200017",
+   "43320289200025"
+  ],
+  "osm": [],
+  "lat": 50.103581427,
+  "lon": 3.5457178291,
+  "statut": "ambigu",
+  "fiche": "Malterie-Brasserie Saint-Georges"
+ },
+ {
+  "cle": "sirene:854024254",
+  "nom": "LA BRASSERIE DU GOULOT",
+  "communes": [
+   "ROUBAIX"
+  ],
+  "departement": "59",
+  "adresses": [
+   "91 BOULEVARD DE FOURMIES 59100 ROUBAIX"
+  ],
+  "sources": [
+   "sirene",
+   "osm"
+  ],
+  "personne": false,
+  "siren": "854024254",
+  "sirets": [
+   "85402425400013"
+  ],
+  "osm": [
+   "node/9254514750"
+  ],
+  "lat": 50.6757672849303,
+  "lon": 3.18162736500039,
+  "statut": "nouveau"
+ },
+ {
+  "cle": "sirene:849903406",
+  "nom": "TRIPOINT BREW CO",
+  "communes": [
+   "TOURCOING"
+  ],
+  "departement": "59",
+  "adresses": [
+   "211 RUE INGRES 59200 TOURCOING"
+  ],
+  "sources": [
+   "sirene"
+  ],
+  "personne": false,
+  "siren": "849903406",
+  "sirets": [
+   "84990340600015"
+  ],
+  "osm": [],
+  "lat": 50.73660197,
+  "lon": 3.1541325694,
+  "statut": "nouveau"
+ },
+ {
+  "cle": "sirene:887572196",
+  "nom": "LES TOURS DU MALT",
+  "communes": [
+   "HEM"
+  ],
+  "departement": "59",
+  "adresses": [
+   "36 RUE BRAQUAVAL 59510 HEM"
+  ],
+  "sources": [
+   "sirene",
+   "osm"
+  ],
+  "personne": false,
+  "siren": "887572196",
+  "sirets": [
+   "88757219600012"
+  ],
+  "osm": [
+   "node/8705315658"
+  ],
+  "lat": 50.6609844302489,
+  "lon": 3.20361630222783,
+  "site": "https://www.lestoursdumalt.fr/",
+  "statut": "nouveau"
+ },
+ {
+  "cle": "sirene:938920220",
+  "nom": "BRASSERIE DES PACHAS",
+  "communes": [
+   "QUERENAING"
+  ],
+  "departement": "59",
+  "adresses": [
+   "61 RUE JEAN MONNET 59269 QUERENAING"
+  ],
+  "sources": [
+   "sirene",
+   "osm"
+  ],
+  "personne": false,
+  "siren": "938920220",
+  "sirets": [
+   "93892022000010"
+  ],
+  "osm": [
+   "node/6129074102"
+  ],
+  "lat": 50.2870217613765,
+  "lon": 3.51385140295595,
+  "site": "https://terreettradition.fr/",
+  "statut": "nouveau"
+ },
+ {
+  "cle": "sirene:922464227",
+  "nom": "BRASSERIE KMEHO",
+  "communes": [
+   "NIVELLE"
+  ],
+  "departement": "59",
+  "adresses": [
+   "985 RUE D'EN BAS 59230 NIVELLE"
+  ],
+  "sources": [
+   "sirene"
+  ],
+  "personne": false,
+  "siren": "922464227",
+  "sirets": [
+   "92246422700011"
+  ],
+  "osm": [],
+  "lat": 50.4636748223989,
+  "lon": 3.48395747305912,
+  "statut": "nouveau"
+ },
+ {
+  "cle": "sirene:458506870",
+  "nom": "BRASSERIE ANGELUS",
+  "communes": [
+   "DOUAI"
+  ],
+  "departement": "59",
+  "adresses": [
+   "185 RUE LEO LAGRANGE 59500 DOUAI"
+  ],
+  "sources": [
+   "sirene"
+  ],
+  "personne": false,
+  "siren": "458506870",
+  "sirets": [
+   "45850687000039"
+  ],
+  "osm": [],
+  "lat": 50.356228461195,
+  "lon": 3.08580605269454,
+  "statut": "nouveau"
+ },
+ {
+  "cle": "sirene:824167787",
+  "nom": "BRASSERIE BELLENAERT",
+  "communes": [
+   "BAILLEUL"
+  ],
+  "departement": "59",
+  "adresses": [
+   "4662 ROUTE DE LA BELLE CROIX 59270 BAILLEUL"
+  ],
+  "sources": [
+   "sirene"
+  ],
+  "personne": false,
+  "siren": "824167787",
+  "sirets": [
+   "82416778700012"
+  ],
+  "osm": [],
+  "lat": 50.713261342,
+  "lon": 2.684096401,
+  "statut": "nouveau"
+ },
+ {
+  "cle": "sirene:401162201",
+  "nom": "BRASSERIE DUYCK",
+  "communes": [
+   "JENLAIN"
+  ],
+  "departement": "59",
+  "adresses": [
+   "ROUTE NATIONALE 59144 JENLAIN"
+  ],
+  "sources": [
+   "sirene"
+  ],
+  "personne": false,
+  "siren": "401162201",
+  "sirets": [
+   "40116220100024"
+  ],
+  "osm": [],
+  "lat": 50.31422628,
+  "lon": 3.6261204624,
+  "statut": "nouveau"
+ },
+ {
+  "cle": "node/10186505081",
+  "nom": "Brasserie Historique de l'Abbaye du Cateau",
+  "communes": [
+   "Le Cateau-Cambrésis"
+  ],
+  "departement": "59",
+  "adresses": [
+   ""
+  ],
+  "sources": [
+   "osm"
+  ],
+  "personne": false,
+  "sirets": [],
+  "osm": [
+   "node/10186505081"
+  ],
+  "lat": 50.1034,
+  "lon": 3.54472,
+  "statut": "nouveau"
+ },
+ {
+  "cle": "node/10734692924",
+  "nom": "Kino Beer",
+  "communes": [
+   "Lille"
+  ],
+  "departement": "59",
+  "adresses": [
+   ""
+  ],
+  "sources": [
+   "osm"
+  ],
+  "personne": false,
+  "sirets": [],
+  "osm": [
+   "node/10734692924"
+  ],
+  "lat": 50.64398,
+  "lon": 3.05883,
+  "site": "http://www.kinobeer.fr/",
+  "statut": "nouveau"
+ },
+ {
+  "cle": "node/10881748933",
+  "nom": "Brasserie de Wagnonville",
+  "communes": [
+   "Flers-en-Escrebieux"
+  ],
+  "departement": "59",
+  "adresses": [
+   "458 Rue de la Motte Julien, 59500"
+  ],
+  "sources": [
+   "osm"
+  ],
+  "personne": false,
+  "sirets": [],
+  "osm": [
+   "node/10881748933"
+  ],
+  "lat": 50.39129,
+  "lon": 3.06688,
+  "site": "https://wagnonville.fr/exploitations-la-brasserie",
+  "statut": "nouveau"
+ },
+ {
+  "cle": "node/11366210064",
+  "nom": "Brasserie Deplus",
+  "communes": [
+   "Camphin-en-Carembault"
+  ],
+  "departement": "59",
+  "adresses": [
+   "19 Rue du Moulin, Camphin-en-Carembault"
+  ],
+  "sources": [
+   "osm"
+  ],
+  "personne": false,
+  "sirets": [],
+  "osm": [
+   "node/11366210064"
+  ],
+  "lat": 50.51472,
+  "lon": 2.98071,
+  "statut": "nouveau"
+ },
+ {
+  "cle": "node/11518982458",
+  "nom": "Houblons-Nous",
+  "communes": [
+   "Lambersart"
+  ],
+  "departement": "59",
+  "adresses": [
+   "50 Rue de Cassel"
+  ],
+  "sources": [
+   "osm"
+  ],
+  "personne": false,
+  "sirets": [],
+  "osm": [
+   "node/11518982458"
+  ],
+  "lat": 50.63382,
+  "lon": 3.02782,
+  "statut": "nouveau"
+ },
+ {
+  "cle": "node/6067309876",
+  "nom": "Brasserie Lepers",
+  "communes": [
+   "La Chapelle-d'Armentières"
+  ],
+  "departement": "59",
+  "adresses": [
+   ""
+  ],
+  "sources": [
+   "osm"
+  ],
+  "personne": false,
+  "sirets": [],
+  "osm": [
+   "node/6067309876"
+  ],
+  "lat": 50.6662,
+  "lon": 2.87336,
+  "site": "http://brasserie-langelus.fr",
+  "statut": "nouveau"
+ },
+ {
+  "cle": "node/9352179617",
+  "nom": "Brasserie La Gueule de",
+  "communes": [
+   "Templeuve-en-Pévèle"
+  ],
+  "departement": "59",
+  "adresses": [
+   ""
+  ],
+  "sources": [
+   "osm"
+  ],
+  "personne": false,
+  "sirets": [],
+  "osm": [
+   "node/9352179617"
+  ],
+  "lat": 50.52468,
+  "lon": 3.17651,
+  "site": "https://lagueulede.fr",
+  "statut": "nouveau"
+ },
+ {
+  "cle": "node/9603320053",
+  "nom": "Brasserie Osseus",
+  "communes": [
+   "Dunkerque"
+  ],
+  "departement": "59",
+  "adresses": [
+   ""
+  ],
+  "sources": [
+   "osm"
+  ],
+  "personne": false,
+  "sirets": [],
+  "osm": [
+   "node/9603320053"
+  ],
+  "lat": 51.03598,
+  "lon": 2.37409,
+  "site": "https://www.brasserie-osseus.fr/",
+  "statut": "nouveau"
+ },
+ {
+  "cle": "way/236993308",
+  "nom": "Brasserie Dreum",
+  "communes": [
+   "Neuville-en-Avesnois"
+  ],
+  "departement": "59",
+  "adresses": [
+   ""
+  ],
+  "sources": [
+   "osm"
+  ],
+  "personne": false,
+  "sirets": [],
+  "osm": [
+   "way/236993308"
+  ],
+  "lat": 50.19676,
+  "lon": 3.58444,
+  "statut": "nouveau"
+ },
+ {
+  "cle": "way/75634475",
+  "nom": "Brasserie Forest",
+  "communes": [
+   "Monceau-Saint-Waast"
+  ],
+  "departement": "59",
+  "adresses": [
+   ""
+  ],
+  "sources": [
+   "osm"
+  ],
+  "personne": false,
+  "sirets": [],
+  "osm": [
+   "way/75634475"
+  ],
+  "lat": 50.17407,
+  "lon": 3.8544,
+  "statut": "nouveau"
+ },
+ {
+  "cle": "way/81173253",
+  "nom": "Brasserie Bellenaert",
+  "communes": [
+   "Merris"
+  ],
+  "departement": "59",
+  "adresses": [
+   ""
+  ],
+  "sources": [
+   "osm"
+  ],
+  "personne": false,
+  "sirets": [],
+  "osm": [
+   "way/81173253"
+  ],
+  "lat": 50.71339,
+  "lon": 2.68419,
+  "site": "http://www.bellenaert.beer",
+  "statut": "ambigu",
+  "fiche": "BRASSERIE BELLENAERT"
+ }
+]

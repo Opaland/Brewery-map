@@ -14,7 +14,7 @@ d’accueil. La définition revient à Cédric (`docs/DECISIONS.md`).
 
 | | Fiches | Complètes | Sans source | À confirmer | Sans site | Sans adresse vérifiée | Sans téléphone | Sans horaires | Sans bières |
 |---|---|---|---|---|---|---|---|---|---|
-| **Total** | 952 | 24 (3 %) | 42 | 348 | 291 | 360 | 499 | 625 | 764 |
+| **Total** | 953 | 24 (3 %) | 42 | 348 | 291 | 360 | 499 | 625 | 765 |
 | 01 · Ain | 14 | 0 (0 %) | 5 | 8 | 9 | 14 | 10 | 13 | 11 |
 | 02 · Aisne | 3 | 0 (0 %) | 0 | 0 | 0 | 1 | 0 | 2 | 3 |
 | 03 · Allier | 4 | 0 (0 %) | 0 | 0 | 0 | 0 | 0 | 2 | 4 |
@@ -73,7 +73,7 @@ d’accueil. La définition revient à Cédric (`docs/DECISIONS.md`).
 | 56 · Morbihan | 25 | 1 (4 %) | 0 | 13 | 9 | 11 | 22 | 18 | 14 |
 | 57 · Moselle | 8 | 0 (0 %) | 0 | 3 | 1 | 2 | 2 | 4 | 8 |
 | 58 · Nièvre | 1 | 0 (0 %) | 0 | 0 | 0 | 1 | 1 | 1 | 0 |
-| 59 · Nord | 34 | 2 (6 %) | 0 | 5 | 3 | 7 | 9 | 15 | 31 |
+| 59 · Nord | 35 | 2 (6 %) | 0 | 5 | 3 | 7 | 9 | 15 | 32 |
 | 60 · Oise | 2 | 0 (0 %) | 0 | 0 | 0 | 0 | 0 | 1 | 2 |
 | 61 · Orne | 3 | 0 (0 %) | 0 | 2 | 2 | 2 | 2 | 3 | 3 |
 | 62 · Pas-de-Calais | 11 | 0 (0 %) | 0 | 4 | 3 | 2 | 5 | 8 | 11 |

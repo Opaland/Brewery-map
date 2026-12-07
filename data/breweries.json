@@ -36056,5 +36056,46 @@
     "verifieLe": "2026-12-04"
    }
   ]
+ },
+ {
+  "n": "Brasserie Les Tours du Malt",
+  "c": "Hem",
+  "d": "59",
+  "lat": 50.66151,
+  "lon": 3.20388,
+  "km": 566.3,
+  "cat": 1,
+  "conf": "solide",
+  "note": "Le site de la brasserie dit ses bières « à déguster au bar de la brasserie ou à emporter », et donne le bar ouvert vendredi et samedi de 16 h à 23 h. Le jeudi, le site écrit deux heures de fermeture différentes (21 h et 23 h) : jeudi à partir de 16 h, à confirmer. Visites sur réservation.",
+  "addr": "36 Rue Braquaval, 59510 Hem",
+  "src": "https://www.lestoursdumalt.fr/",
+  "coordPrecision": "address",
+  "beers": [],
+  "verifieLe": "2026-12-05",
+  "contact": {
+   "tel": "06 76 85 43 47",
+   "site": "https://www.lestoursdumalt.fr/",
+   "source": "https://www.lestoursdumalt.fr/",
+   "verifieLe": "2026-12-05"
+  },
+  "horaires": [
+   {
+    "nature": "accueil",
+    "ven": [
+     [
+      "16:00",
+      "23:00"
+     ]
+    ],
+    "sam": [
+     [
+      "16:00",
+      "23:00"
+     ]
+    ],
+    "source": "https://www.lestoursdumalt.fr/",
+    "verifieLe": "2026-12-05"
+   }
+  ]
  }
 ]
