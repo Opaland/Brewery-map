@@ -82,6 +82,11 @@ pourquoi.
   Gabard ») : la fiche part au centre de la commune ; le noter au BACKLOG
   sous #274.
 
+- **Une relance sans lecture peut n'avoir laissé aucun `<lot>-lus.json`** (07/12,
+  Somme : 80-r2 du 29/10 n'avait que ses raisons) ; `campagne.ts relancer 80-r3`
+  s'arrête alors sur ENOENT. Parade : écrire `[]` dans le `-lus.json` du
+  passage précédent (aucune lecture retenue, comme 25-r3), puis relancer.
+
 ## Le dépôt et la CI
 
 - **Ne jamais mettre `git add` dans la même commande que `git commit`** : le
