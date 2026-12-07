@@ -36097,5 +36097,47 @@
     "verifieLe": "2026-12-05"
    }
   ]
+ },
+ {
+  "n": "Demory Paris",
+  "c": "Saint-Denis",
+  "d": "93",
+  "lat": 48.90871,
+  "lon": 2.35781,
+  "km": 402.4,
+  "cat": 0,
+  "conf": "",
+  "note": "Le site officiel a une boutique en ligne et une rubrique « Les visites ».",
+  "addr": "137 avenue du Président Wilson, 93210 Saint-Denis",
+  "src": "https://demoryparis.com/",
+  "coordPrecision": "address",
+  "beers": [],
+  "verifieLe": "2026-12-07",
+  "contact": {
+   "site": "https://demoryparis.com/",
+   "source": "https://demoryparis.com/",
+   "verifieLe": "2026-12-07"
+  }
+ },
+ {
+  "n": "Brasserie 925",
+  "c": "Champigny-sur-Marne",
+  "d": "94",
+  "lat": 48.82973,
+  "lon": 2.50001,
+  "km": 389.9,
+  "cat": 0,
+  "conf": "",
+  "note": "Le site officiel dit que la brasserie se visite, sans dire quand ni à quelles conditions.",
+  "addr": "25 avenue La Fontaine, 94500 Champigny-sur-Marne",
+  "src": "https://www.brasserie925.com/brasserie-925-1",
+  "coordPrecision": "address",
+  "beers": [],
+  "verifieLe": "2026-12-07",
+  "contact": {
+   "site": "https://www.brasserie925.com/",
+   "source": "https://www.brasserie925.com/brasserie-925-1",
+   "verifieLe": "2026-12-07"
+  }
  }
 ]

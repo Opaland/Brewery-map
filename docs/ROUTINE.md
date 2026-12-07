@@ -11,10 +11,10 @@ où reprendre.
 
 | Champ | Valeur |
 |---|---|
-| Département en cours | relances, la plus ancienne d'abord : la prochaine est Paris et la petite couronne (75, 92, 93, 94, dont La Goutte d'Or), puis le Val-d'Oise (95, dont Respekt)… |
+| Département en cours | relances, la plus ancienne d'abord : la prochaine est le Val-d'Oise (95-r2, dont Respekt), puis la suite des relances de l'Île-de-France… |
 | Essais sur ce département | 0 |
 | Issue du département | aucune ouverte pour les relances sans fiche ; #311 (Jura) et #308 (le 90) attendent Cédric |
-| Dernier département terminé | relance de la Somme, 80-r3 (07/12) : aucune fiche ; la Brasserie à la Noye (Quiry-le-Sec) a son site en erreur pour la troisième fois, l'office d'Amiens en 404, aucun recoupement. Le même jour, relance du Nord (59-r2) mergée (PR #395, 953 fiches) et code review de #394 corrigée (PR #396) |
+| Dernier département terminé | relances de Paris et de la petite couronne, 75-r2 à 94-r2 (07/12, à la demande de Cédric après la Somme) : Demory Paris (Saint-Denis) et Brasserie 925 (Champigny-sur-Marne), toutes deux « À confirmer », 955 fiches, OSM à 534 ; huit candidats « à relancer » (lecteur limité en débit) ; Paname Brewing Company à Paris sans candidat (#400) |
 
 **File** : les relances « à relancer », un département par jour, puis
 compléter les fiches existantes (téléphones, horaires, bières).

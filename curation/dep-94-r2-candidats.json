@@ -1,0 +1,71 @@
+[
+ {
+  "cle": "sirene:844342907",
+  "nom": "ARTEMUS",
+  "communes": [
+   "LIMEIL BREVANNES"
+  ],
+  "departement": "94",
+  "adresses": [
+   "24 T AV DES DEUX CLOCHERS 94450 LIMEIL BREVANNES"
+  ],
+  "sources": [
+   "sirene"
+  ],
+  "personne": false,
+  "siren": "844342907",
+  "sirets": [
+   "84434290700012"
+  ],
+  "osm": [],
+  "lat": 48.753055785,
+  "lon": 2.4839365629,
+  "statut": "nouveau"
+ },
+ {
+  "cle": "sirene:838798692",
+  "nom": "BRASSERIE 3IENCHS",
+  "communes": [
+   "ST MAUR DES FOSSES"
+  ],
+  "departement": "94",
+  "adresses": [
+   "2 B RUE VASSAL 94100 ST MAUR DES FOSSES"
+  ],
+  "sources": [
+   "sirene"
+  ],
+  "personne": false,
+  "siren": "838798692",
+  "sirets": [
+   "83879869200029"
+  ],
+  "osm": [],
+  "lat": 48.793414101,
+  "lon": 2.4780051696,
+  "statut": "nouveau"
+ },
+ {
+  "cle": "node/13714542867",
+  "nom": "Brasserie 925 - Goub'z",
+  "communes": [
+   "Champigny-sur-Marne"
+  ],
+  "departement": "94",
+  "adresses": [
+   "23 Avenue de la Fontaine, 94500 Champigny-sur-Marne"
+  ],
+  "sources": [
+   "osm"
+  ],
+  "personne": false,
+  "sirets": [],
+  "osm": [
+   "node/13714542867"
+  ],
+  "lat": 48.82967,
+  "lon": 2.50012,
+  "site": "https://www.brasserie925.com/",
+  "statut": "nouveau"
+ }
+]

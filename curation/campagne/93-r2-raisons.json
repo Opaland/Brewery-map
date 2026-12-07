@@ -1,0 +1,7 @@
+{
+ "sirene:798950952": "relu le 07/12 (deuxième passage) : le site officiel n'a pas pu être ouvert (lecteur limité en débit) ; presse seule (Time Out 2017), sans adresse ni horaires actuels : à relancer",
+ "sirene:751467457": "relu le 07/12 : même entreprise que la Brasserie de la Goutte d'Or de Paris (dep-75-r2) ; aucune source lue ne dit que le lieu d'Aubervilliers accueille le public",
+ "sirene:799884630": "relu le 07/12 (deuxième passage) : le site la-montreuilloise.com ne répond pas (nom introuvable) ; un agrégateur et de la presse seuls, aux adresses contradictoires (un agrégateur la dit fermée) : à relancer",
+ "node/7632124298": "relu le 07/12 : même entreprise que Demory Paris, proposée à Saint-Denis (sirene:518903695) ; le site officiel ne parle pas de Bobigny, que seuls la presse de 2019 et des agrégateurs citent",
+ "node/7659450772": "relu le 07/12 : le site de Paname Brewing Company présente Pantin (Cité Fertile) comme « notre ancien site de production » ; ses lieux d'accueil (taprooms) sont ailleurs, dont le 41 bis quai de la Loire (Paris 19e), qu'aucun candidat SIRENE ni OSM du 75 ne porte"
+}

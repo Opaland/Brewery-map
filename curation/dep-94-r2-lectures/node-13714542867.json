@@ -1,0 +1,32 @@
+{
+ "candidat": "node/13714542867",
+ "ajout": {
+  "fiche": {
+   "n": "Brasserie 925",
+   "c": "Champigny-sur-Marne",
+   "d": "94",
+   "lat": 48.82973,
+   "lon": 2.50001,
+   "km": 389.9,
+   "cat": 0,
+   "conf": "",
+   "note": "Le site officiel dit que la brasserie se visite, sans dire quand ni à quelles conditions.",
+   "addr": "25 avenue La Fontaine, 94500 Champigny-sur-Marne",
+   "src": "https://www.brasserie925.com/brasserie-925-1",
+   "coordPrecision": "address",
+   "beers": [],
+   "contact": {
+    "site": "https://www.brasserie925.com/",
+    "source": "https://www.brasserie925.com/brasserie-925-1",
+    "verifieLe": "2026-12-07"
+   }
+  },
+  "verifieLe": "2026-12-07",
+  "sources": [
+   "https://www.brasserie925.com/brasserie-925-1",
+   "https://data.geopf.fr/geocodage/search?q=25+avenue+La+Fontaine%2C+94500+Champigny-sur-Marne&limit=5"
+  ],
+  "extrait": "La brasserie se visite",
+  "choix": "Catégorie 0 : une visite seule ne fait ni une catégorie 1 ni une 2 (persona Cédric, 06/11). L'accueil du site demande « + 18 ans » par deux liens ; le lien « + 18 » mène à cette page, sans rien contourner. Adresse prise sur le site (25 avenue La Fontaine), pas sur OSM. Ni téléphone ni horaires sur les pages lues. Extrait relu sur la page brute le 07/12. Nom pris sur le site (« Brasserie 925 ») ; « Goub'z », dans le nom du point OSM, est une de ses bières."
+ }
+}
