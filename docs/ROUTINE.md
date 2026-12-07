@@ -11,10 +11,10 @@ où reprendre.
 
 | Champ | Valeur |
 |---|---|
-| Département en cours | relances, la plus ancienne d'abord : la prochaine est le Nord (59-r2, dont Bellenaert), puis la Somme (80-r3), Paris et la petite couronne (75, 92, 93, 94, dont La Goutte d'Or), le Val-d'Oise (95, dont Respekt)… |
+| Département en cours | relances, la plus ancienne d'abord : la prochaine est la Somme (80-r3), puis Paris et la petite couronne (75, 92, 93, 94, dont La Goutte d'Or), le Val-d'Oise (95, dont Respekt)… |
 | Essais sur ce département | 0 |
 | Issue du département | aucune ouverte pour les relances sans fiche ; #311 (Jura) et #308 (le 90) attendent Cédric |
-| Dernier département terminé | relance de la Haute-Savoie, 74-r4 (04/12) : la Brasserie Artisanale du Léman (le site passe la vérification de l'âge, S386), 952 fiches ; Be Here (Ville-la-Grand) toujours sans source, certificat TLS refusé, à relancer |
+| Dernier département terminé | relance du Nord, 59-r2 (05/12, PR ouverte le 07/12 : la session s'était endormie) : Les Tours du Malt (Hem), 953 fiches, OSM à 536 ; Bellenaert derrière une vérification de l'âge « Oui / Non » (question à Cédric) ; Osseus (site détourné) et Deplus (liquidation close) signalés à Cédric ; la routine du 06/12 n'a pas tourné |
 
 **File** : les relances « à relancer », un département par jour, puis
 compléter les fiches existantes (téléphones, horaires, bières).
