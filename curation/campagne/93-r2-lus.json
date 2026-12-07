@@ -1,0 +1,19 @@
+[
+ {
+  "cle": "sirene:518903695",
+  "n": "Demory Paris",
+  "c": "Saint-Denis",
+  "adresse": "137 avenue du Président Wilson, 93210 Saint-Denis",
+  "cat": 0,
+  "conf": "",
+  "note": "Le site officiel a une boutique en ligne et une rubrique « Les visites ».",
+  "src": "https://demoryparis.com/",
+  "extrait": "137 Avenue du Président Wilson 93210 Saint-Denis",
+  "beers": [],
+  "choix": "DPBC (SIRENE) et Demory Paris sont la même entreprise : l'adresse lue sur demoryparis.com est celle de DPBC dans SIRENE. Une seule fiche, à Saint-Denis ; le point OSM de Bobigny (node/7632124298), sur lequel le site ne dit rien, va aux raisons. Catégorie 0 : aucun passage ne dit qu'on peut boire ou acheter sur place. Aucun téléphone publié. Aucune page Untappd trouvée. Extrait relu sur la page brute le 07/12.",
+  "contact": {
+   "site": "https://demoryparis.com/",
+   "source": "https://demoryparis.com/"
+  }
+ }
+]

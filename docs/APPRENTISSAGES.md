@@ -87,6 +87,15 @@ pourquoi.
   s'arrête alors sur ENOENT. Parade : écrire `[]` dans le `-lus.json` du
   passage précédent (aucune lecture retenue, comme 25-r3), puis relancer.
 
+- **Cinq lecteurs lancés ensemble saturent le lecteur de pages** (07/12, Île-de-France :
+  « contrôle de sécurité limité en débit » sur la plupart des sites, huit candidats
+  sur douze sans lecture). Parade : deux ou trois lecteurs à la fois sur une
+  relance, et la raison dit « lecteur limité en débit : à relancer », jamais
+  « rien trouvé ».
+- **Un nom de point OSM peut accoler une bière à la brasserie** (07/12, « Brasserie
+  925 - Goub'z » : la Goub'z est une de ses bières). Parade : le nom vient du site
+  officiel ; l'autre va dans le `choix`.
+
 ## Le dépôt et la CI
 
 - **Ne jamais mettre `git add` dans la même commande que `git commit`** : le

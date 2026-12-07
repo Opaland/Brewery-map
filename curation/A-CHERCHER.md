@@ -14,7 +14,7 @@ d’accueil. La définition revient à Cédric (`docs/DECISIONS.md`).
 
 | | Fiches | Complètes | Sans source | À confirmer | Sans site | Sans adresse vérifiée | Sans téléphone | Sans horaires | Sans bières |
 |---|---|---|---|---|---|---|---|---|---|
-| **Total** | 953 | 24 (3 %) | 42 | 348 | 291 | 360 | 499 | 625 | 765 |
+| **Total** | 955 | 24 (3 %) | 42 | 350 | 291 | 360 | 501 | 627 | 767 |
 | 01 · Ain | 14 | 0 (0 %) | 5 | 8 | 9 | 14 | 10 | 13 | 11 |
 | 02 · Aisne | 3 | 0 (0 %) | 0 | 0 | 0 | 1 | 0 | 2 | 3 |
 | 03 · Allier | 4 | 0 (0 %) | 0 | 0 | 0 | 0 | 0 | 2 | 4 |
@@ -106,13 +106,13 @@ d’accueil. La définition revient à Cédric (`docs/DECISIONS.md`).
 | 89 · Yonne | 9 | 0 (0 %) | 0 | 4 | 1 | 2 | 1 | 6 | 7 |
 | 91 · Essonne | 4 | 0 (0 %) | 0 | 2 | 0 | 1 | 1 | 2 | 4 |
 | 92 · Hauts-de-Seine | 3 | 0 (0 %) | 0 | 1 | 1 | 2 | 2 | 1 | 3 |
-| 93 · Seine-Saint-Denis | 3 | 0 (0 %) | 0 | 1 | 0 | 0 | 2 | 2 | 3 |
-| 94 · Val-de-Marne | 2 | 0 (0 %) | 0 | 0 | 0 | 0 | 0 | 0 | 2 |
+| 93 · Seine-Saint-Denis | 4 | 0 (0 %) | 0 | 2 | 0 | 0 | 3 | 3 | 4 |
+| 94 · Val-de-Marne | 3 | 0 (0 %) | 0 | 1 | 0 | 0 | 1 | 1 | 3 |
 | 95 · Val-d'Oise | 3 | 0 (0 %) | 0 | 0 | 0 | 0 | 0 | 0 | 3 |
 
 ## Les « À confirmer » à chercher
 
-348 fiches, par département, puis par ce qui manque en premier. Chacune manque de ce qu’on peut y faire ; la ligne dit le reste.
+350 fiches, par département, puis par ce qui manque en premier. Chacune manque de ce qu’on peut y faire ; la ligne dit le reste.
 
 ### 01 · Ain
 
@@ -697,5 +697,10 @@ d’accueil. La définition revient à Cédric (`docs/DECISIONS.md`).
 
 ### 93 · Seine-Saint-Denis
 
+- Demory Paris (Saint-Denis) : sans téléphone, sans horaires, sans bières
 - Frogbeer (Saint-Denis) : sans téléphone, sans horaires, sans bières
+
+### 94 · Val-de-Marne
+
+- Brasserie 925 (Champigny-sur-Marne) : sans téléphone, sans horaires, sans bières
 
