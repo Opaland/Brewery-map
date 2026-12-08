@@ -95,6 +95,10 @@ pourquoi.
 - **Un nom de point OSM peut accoler une bière à la brasserie** (07/12, « Brasserie
   925 - Goub'z » : la Goub'z est une de ses bières). Parade : le nom vient du site
   officiel ; l'autre va dans le `choix`.
+- **L'état de la routine peut ranger un candidat dans le mauvais département**
+  (08/12 : « 95-r2, dont Respekt », alors que Respekt est dans `dep-78.md`).
+  Parade : avant d'écrire un nom dans l'état, le chercher dans
+  `curation/dep-*.md` (`grep -il`).
 
 ## Le dépôt et la CI
 

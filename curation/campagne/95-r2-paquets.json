@@ -1,0 +1,35 @@
+[
+ [
+  {
+   "cle": "way/146734234",
+   "enseigne": "Brasserie du Château (Montmorency)",
+   "dep": "95",
+   "communes": [
+    "Montmorency"
+   ],
+   "adresses": [
+    "127 Boulevard de Montmorency, 95160 Montmorency"
+   ],
+   "osm": [
+    "way/146734234"
+   ],
+   "statut": "ambigu"
+  },
+  {
+   "cle": "way/63796844",
+   "enseigne": "Sapeur Brasseur",
+   "dep": "95",
+   "communes": [
+    "Sannois"
+   ],
+   "adresses": [
+    "99 Allée de Cormeilles, Sannois"
+   ],
+   "osm": [
+    "way/63796844"
+   ],
+   "site": "https://www.lesapeurbrasseur.com/",
+   "statut": "nouveau"
+  }
+ ]
+]
