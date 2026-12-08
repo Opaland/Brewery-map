@@ -1,0 +1,4 @@
+{
+ "way/146734234": "relu le 08/12 (deuxième passage) : aucun site propre trouvé, un annuaire (TripAligner) dit « Wine and Beer » sans dire qu’on y brasse, et renvoie à un compte Instagram non lu ; brasserie-restaurant au sens café, brassage non établi ; à relancer",
+ "way/63796844": "relu le 08/12 (deuxième passage) : le site officiel répond désormais, mais par un refus (403) pour curl comme pour le lecteur, non contourné ; aucune autre page publique trouvée ; à relancer quand le site se laisse lire"
+}

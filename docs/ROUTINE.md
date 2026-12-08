@@ -11,10 +11,10 @@ où reprendre.
 
 | Champ | Valeur |
 |---|---|
-| Département en cours | relances, la plus ancienne d'abord : la prochaine est le Val-d'Oise (95-r2, dont Respekt), puis la suite des relances de l'Île-de-France… |
+| Département en cours | relances, la plus ancienne d'abord : la prochaine est les Yvelines (78-r2, dont Respekt, derrière une vérification de l'âge que `controler` passe depuis S386), puis l'Essonne et la Seine-et-Marne… |
 | Essais sur ce département | 0 |
 | Issue du département | aucune ouverte pour les relances sans fiche ; #311 (Jura) et #308 (le 90) attendent Cédric |
-| Dernier département terminé | relances de Paris et de la petite couronne, 75-r2 à 94-r2 (07/12, à la demande de Cédric après la Somme) : Demory Paris (Saint-Denis) et Brasserie 925 (Champigny-sur-Marne), toutes deux « À confirmer », 955 fiches, OSM à 534 ; huit candidats « à relancer » (lecteur limité en débit) ; Paname Brewing Company à Paris sans candidat (#400) |
+| Dernier département terminé | relance du Val-d'Oise, 95-r2 (08/12) : aucune fiche ; Brasserie du Château (Montmorency) sans brassage établi, Sapeur Brasseur (Sannois) dont le site répond 403 ; 955 fiches, OSM à 534 |
 
 **File** : les relances « à relancer », un département par jour, puis
 compléter les fiches existantes (téléphones, horaires, bières).
