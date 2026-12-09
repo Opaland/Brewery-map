@@ -1,0 +1,52 @@
+{
+ "candidat": "sirene:890481096",
+ "ajout": {
+  "fiche": {
+   "n": "Brasserie Respekt",
+   "c": "Achères",
+   "d": "78",
+   "lat": 48.96513,
+   "lon": 2.05656,
+   "km": 418.6,
+   "cat": 2,
+   "conf": "moyenne",
+   "note": "La boutique de la brasserie ouvre le lundi et le vendredi de 16 h à 18 h. Sa TapRoom, ouverte en mai 2026, est fermée l'hiver, sauf événement.",
+   "addr": "11 rue des Maraîchers, 78260 Achères",
+   "src": "https://brasserie-respekt.fr/contact/",
+   "coordPrecision": "address",
+   "beers": [],
+   "contact": {
+    "tel": "06 84 22 87 90",
+    "site": "https://brasserie-respekt.fr/",
+    "source": "https://brasserie-respekt.fr/contact/",
+    "verifieLe": "2026-12-09"
+   },
+   "horaires": [
+    {
+     "nature": "vente",
+     "source": "https://brasserie-respekt.fr/contact/",
+     "lun": [
+      [
+       "16:00",
+       "18:00"
+      ]
+     ],
+     "ven": [
+      [
+       "16:00",
+       "18:00"
+      ]
+     ],
+     "verifieLe": "2026-12-09"
+    }
+   ]
+  },
+  "verifieLe": "2026-12-09",
+  "sources": [
+   "https://brasserie-respekt.fr/contact/",
+   "https://data.geopf.fr/geocodage/search?q=11+rue+des+Mara%C3%AEchers%2C+78260+Ach%C3%A8res&limit=5"
+  ],
+  "extrait": "la boutique est ouverte le lundi",
+  "choix": "Catégorie 2 : une boutique avec ses horaires ; la TapRoom (« Ouverture de la Taproom le Jeudi 7 mai 2026 ») est fermée l'hiver d'après la même page et n'a aucun horaire publié, donc la fiche ne promet pas de consommer sur place (persona Cédric, 09/12) ; la note la dit saisonnière. Confiance moyenne : la TapRoom rouvrira sans date écrite. Le site sert une vérification de l'âge (« Age Gate »), passée par controler après S423. Téléphone : un portable, seule ligne publiée par la brasserie (règle du 21/10). Horaires de la seule boutique ; aucun horaire de TapRoom publié. Relu brut le 09/12."
+ }
+}

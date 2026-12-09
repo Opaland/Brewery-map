@@ -14,7 +14,7 @@ d’accueil. La définition revient à Cédric (`docs/DECISIONS.md`).
 
 | | Fiches | Complètes | Sans source | À confirmer | Sans site | Sans adresse vérifiée | Sans téléphone | Sans horaires | Sans bières |
 |---|---|---|---|---|---|---|---|---|---|
-| **Total** | 955 | 24 (3 %) | 42 | 350 | 291 | 360 | 501 | 627 | 767 |
+| **Total** | 957 | 24 (3 %) | 42 | 350 | 291 | 360 | 501 | 627 | 769 |
 | 01 · Ain | 14 | 0 (0 %) | 5 | 8 | 9 | 14 | 10 | 13 | 11 |
 | 02 · Aisne | 3 | 0 (0 %) | 0 | 0 | 0 | 1 | 0 | 2 | 3 |
 | 03 · Allier | 4 | 0 (0 %) | 0 | 0 | 0 | 0 | 0 | 2 | 4 |
@@ -92,7 +92,7 @@ d’accueil. La définition revient à Cédric (`docs/DECISIONS.md`).
 | 75 · Paris | 3 | 0 (0 %) | 0 | 2 | 0 | 0 | 0 | 1 | 3 |
 | 76 · Seine-Maritime | 10 | 0 (0 %) | 0 | 5 | 4 | 6 | 9 | 8 | 8 |
 | 77 · Seine-et-Marne | 9 | 0 (0 %) | 0 | 0 | 2 | 0 | 5 | 3 | 9 |
-| 78 · Yvelines | 7 | 0 (0 %) | 0 | 1 | 0 | 0 | 0 | 2 | 7 |
+| 78 · Yvelines | 9 | 0 (0 %) | 0 | 1 | 0 | 0 | 0 | 2 | 9 |
 | 79 · Deux-Sèvres | 3 | 0 (0 %) | 0 | 1 | 0 | 2 | 0 | 1 | 3 |
 | 80 · Somme | 2 | 0 (0 %) | 0 | 0 | 0 | 1 | 1 | 0 | 2 |
 | 81 · Tarn | 11 | 0 (0 %) | 0 | 4 | 3 | 1 | 6 | 10 | 8 |

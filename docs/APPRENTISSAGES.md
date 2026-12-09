@@ -95,6 +95,17 @@ pourquoi.
 - **Un nom de point OSM peut accoler une bière à la brasserie** (07/12, « Brasserie
   925 - Goub'z » : la Goub'z est une de ses bières). Parade : le nom vient du site
   officiel ; l'autre va dans le `choix`.
+- **Un formulaire « Age Gate » peut exiger un champ hors `age_gate[…]`** (09/12,
+  Respekt : sans `action=age_gate_submit`, le site rend la porte encore). Parade :
+  quand `controler` dit « vérification de l’âge non passée », rejouer le formulaire
+  avec curl, champ par champ, pour trouver celui qui manque ; S423 envoie désormais
+  tous les champs nommés, comme un navigateur.
+- **Une TapRoom fermée l'hiver ne fait pas une catégorie 1** (09/12, persona
+  Cédric sur Respekt). Parade : la catégorie dit ce qu'on peut faire aujourd'hui
+  d'après la source ; la saison va dans la note.
+- **Un lecteur sous charge fait dépasser un test à 5 s** (09/12 : `fins-de-ligne`
+  a mis 8,6 s pendant que deux lecteurs tournaient). Parade : committer quand
+  les agents ont fini ; le même commit passe ensuite.
 - **L'état de la routine peut ranger un candidat dans le mauvais département**
   (08/12 : « 95-r2, dont Respekt », alors que Respekt est dans `dep-78.md`).
   Parade : avant d'écrire un nom dans l'état, le chercher dans

@@ -28,6 +28,44 @@ describe('reponseVerificationAge (S386, Cédric le 02/12)', () => {
     const sansOui = AGE_GATE.replace(/<button type="submit" class="age-gate-submit age-gate-submit-yes"[^>]*>\+18<\/button>/, '')
     expect(reponseVerificationAge(sansOui)).toBeNull()
   })
+  it('envoie tous les champs nommés du formulaire, comme un navigateur (S423, brasserie-respekt.fr le 09/12)', () => {
+    const respekt = `<form method="post" action="https://brasserie-respekt.fr" class="age-gate-form">
+<input type="checkbox" name="age_gate[remember]" value="1" checked="checked"  />
+<input type="hidden" name="age_gate[age]" value="TVRnPQ==" />
+<input type="hidden" name="action" value="age_gate_submit" />
+<input type="hidden"  name="age_gate[nonce]" value="1cd939173b" />
+<input type="hidden" name="_wp_http_referer" value="/" />
+<input type="hidden" name="confirm_action" value="0" />
+<button type="submit" value="0" name="age_gate[confirm]" class="age-gate-submit-no">Non</button>
+<button type="submit" value="1" name="age_gate[confirm]" class="age-gate-submit-yes">Oui</button>
+</form>`
+    expect(Object.fromEntries(reponseVerificationAge(respekt) ?? [])).toEqual({
+      'age_gate[remember]': '1',
+      'age_gate[age]': 'TVRnPQ==',
+      action: 'age_gate_submit',
+      'age_gate[nonce]': '1cd939173b',
+      _wp_http_referer: '/',
+      confirm_action: '0',
+      'age_gate[confirm]': '1',
+    })
+  })
+  it('comme un navigateur, n’envoie ni champ désactivé ni bouton, lit le vrai nom et décode les entités (S423, revue adverse)', () => {
+    const form = `<form method="post" class="age-gate-form">
+<input type="hidden" name="garde" value="1" disabled>
+<input type="submit" name="refus" value="Non">
+<input type="button" name="b" value="x"><input type="image" name="im" value="x"><input type="reset" name="r" value="x"><input type="file" name="fi">
+<input type="hidden" data-name="faux" name="vrai" data-value="mauvais" value="bon">
+<input type="hidden" name="etat" value="disabled">
+<input type="hidden" name="_wp_http_referer" value="/?a=1&#038;b=2&amp;c=&quot;3&quot;" />
+<button type="submit" value="1" name="age_gate[confirm]">Oui</button>
+</form>`
+    expect(Object.fromEntries(reponseVerificationAge(form) ?? [])).toEqual({
+      vrai: 'bon',
+      etat: 'disabled',
+      _wp_http_referer: '/?a=1&b=2&c="3"',
+      'age_gate[confirm]': '1',
+    })
+  })
   it('une case « se souvenir » non cochée n’est pas envoyée', () => {
     const r = reponseVerificationAge(AGE_GATE.replace(" checked='checked'", ''))
     expect(r?.has('age_gate[remember]')).toBe(false)

@@ -1,0 +1,73 @@
+[
+ [
+  {
+   "cle": "sirene:793900473",
+   "enseigne": "BRASSERIE DISTRIKT",
+   "dep": "78",
+   "communes": [
+    "MAULE"
+   ],
+   "adresses": [
+    "47 BOULEVARD PAUL BARRE 78580 MAULE",
+    "2 ROUTE D'HERBEVILLE 78580 MAULE"
+   ],
+   "osm": [],
+   "statut": "nouveau"
+  },
+  {
+   "cle": "sirene:920046893",
+   "enseigne": "THE CHUBBY BREWING COMPANY",
+   "dep": "78",
+   "communes": [
+    "BOUAFLE"
+   ],
+   "adresses": [
+    "30 RUE DES CHARNELLES 78410 BOUAFLE"
+   ],
+   "osm": [],
+   "statut": "nouveau"
+  },
+  {
+   "cle": "sirene:890481096",
+   "enseigne": "RESPEKT",
+   "dep": "78",
+   "communes": [
+    "ACHERES"
+   ],
+   "adresses": [
+    "11 RUE DES MARAICHERS 78260 ACHERES"
+   ],
+   "osm": [],
+   "statut": "nouveau"
+  },
+  {
+   "cle": "sirene:893014662",
+   "enseigne": "TRICYCLHOP",
+   "dep": "78",
+   "communes": [
+    "MANTES-LA-JOLIE"
+   ],
+   "adresses": [
+    "9 RUE COSTES ET BELLONTE 78200 MANTES-LA-JOLIE"
+   ],
+   "osm": [],
+   "statut": "nouveau"
+  },
+  {
+   "cle": "node/3512397640",
+   "enseigne": "Distrikt Beer",
+   "dep": "78",
+   "communes": [
+    "Thiverval-Grignon"
+   ],
+   "adresses": [
+    "50 Route de la Ferme, 78850"
+   ],
+   "osm": [
+    "node/3512397640"
+   ],
+   "site": "http://www.distriktbeer.com/",
+   "statut": "nouveau"
+  }
+ ]
+]
