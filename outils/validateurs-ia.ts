@@ -4,6 +4,7 @@
  * sortie s'ajoute ici avec le sien ; sans lui, la porte rougit.
  */
 import { execFileSync } from 'node:child_process'
+import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import ts from 'typescript'
@@ -27,12 +28,17 @@ import { erreursDeRegistre, nomsDesFaits } from '../src/core/registre-evin'
  */
 export type MomentIa = 'redaction' | 'archive'
 
+/** L'empreinte d'un texte : 16 chiffres hexadécimaux de son SHA-256. */
+export const empreinteDuTexte = (texte: string): string => createHash('sha256').update(texte).digest('hex').slice(0, 16)
+
 /**
- * La grille « Loi Évin » (S409) juge tout texte rédigé à partir de ce jour.
- * Une archive plus ancienne se juge aux règles de sa rédaction, comme ses
- * faits (S422) : le mot de décembre, rédigé le 04/12, n'est pas rejugé.
+ * La grille « Loi Évin » (S409) juge tout texte, sauf les archives relues
+ * avant elle, nommées ici par mois et par l'empreinte de leur texte : le mot
+ * de décembre, mergé le 04/12 avec l'accord de Cédric. Un texte modifié perd
+ * l'exemption ; une date `genereLe` ne la donne pas, car le fichier l'écrit
+ * lui-même (code review du 09/12).
  */
-export const GRILLE_EVIN_DEPUIS = '2026-12-09T00:00:00.000Z'
+export const ARCHIVES_AVANT_GRILLE: Readonly<Record<string, string>> = { '2026-12': '93e5cd674e142f36' }
 
 export interface ValidateurIa {
   motif: RegExp
@@ -57,7 +63,7 @@ export function validerMotDuMois(chemin: string, moment: MomentIa = 'redaction',
   const faits = faitsDuMois(depot.fiches, depot.nouveautes, r.data.mois)
   if (JSON.stringify(faits) !== JSON.stringify(r.data.faits)) return ['les faits du fichier ne sont pas ceux que le dépôt donne pour ce mois']
   if (sansEcart(ecarts(r.data.texte, figes.data, depot.fiches)) !== r.data.verifie) return ['le champ verifie ne dit pas ce que la vérification du texte trouve']
-  if (moment === 'redaction' || Date.parse(r.data.genereLe) >= Date.parse(GRILLE_EVIN_DEPUIS)) return erreursDeRegistre(r.data.texte, nomsDesFaits(figes.data))
+  if (moment === 'redaction' || ARCHIVES_AVANT_GRILLE[r.data.mois] !== empreinteDuTexte(r.data.texte)) return erreursDeRegistre(r.data.texte, nomsDesFaits(figes.data))
   return []
 }
 

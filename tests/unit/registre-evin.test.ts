@@ -60,9 +60,9 @@ describe('S409, revue adverse', () => {
 
   it('un nom de brasserie ou de commune des faits n’est pas jugé, le même mot ailleurs l’est', () => {
     const faits = { fichesDuMois: [{ nom: 'La Bonne Humeur - Brasserie Artisanale de Paimpol', commune: 'Paimpol' }, { nom: 'Brasserie Régal Potes', commune: 'Lyon' }] }
-    const texte = `À Paimpol, La Bonne Humeur - Brasserie Artisanale de Paimpol ; à Lyon, Brasserie Régal Potes. ${MENTION_SANITAIRE}`
-    expect(erreursDeRegistre(texte, nomsDesFaits(faits))).toEqual([])
-    expect(erreursDeRegistre(`${texte} Quelle bonne humeur !`, nomsDesFaits(faits))).toEqual(['tournure refusée (festif, Loi Évin) : « bonne humeur »'])
+    const texte = `À Paimpol, La Bonne Humeur - Brasserie Artisanale de Paimpol ; à Lyon, Brasserie Régal Potes.`
+    expect(erreursDeRegistre(`${texte} ${MENTION_SANITAIRE}`, nomsDesFaits(faits))).toEqual([])
+    expect(erreursDeRegistre(`${texte} Quelle bonne humeur ! ${MENTION_SANITAIRE}`, nomsDesFaits(faits))).toEqual(['tournure refusée (festif, Loi Évin) : « bonne humeur »'])
   })
 
   it('aucune commune de data/ n’est refusée (un nom de brasserie l’est parfois, d’où les exclus)', () => {
@@ -71,10 +71,36 @@ describe('S409, revue adverse', () => {
   })
 })
 
+describe('S409, code review du 09/12', () => {
+  it('un nom court des faits ne masque que lui-même, pas les mots qui le contiennent', () => {
+    const exclus = nomsDesFaits({ fichesDuMois: [{ nom: 'Y', commune: 'Eu' }] })
+    expect(erreursDeRegistre(`À Eu, une bière délicieuse et un accueil joyeux. ${MENTION_SANITAIRE}`, exclus)).toEqual([
+      'tournure refusée (incitation, Loi Évin) : « délicieuse »',
+      'tournure refusée (festif, Loi Évin) : « joyeux »',
+    ])
+  })
+  it.each([
+    ['À la vôtre !', 'incitation'],
+    ['À la tienne', 'incitation'],
+    ['Fêtez la fin d’année', 'festif'],
+    ['nous fêtons', 'festif'],
+    ['une bière célébrée', 'festif'],
+    ['on se régale', 'incitation'],
+    ['N‘hésitez pas à passer', 'incitation'],
+    ['jusqu′à plus soif', 'excès'],
+  ])('refuse « %s » (%s)', (texte, raison) => {
+    expect(tournuresRefusees(texte).map((t) => t.raison)).toContain(raison)
+  })
+})
+
 describe('porteLaMention (S409)', () => {
   it('accepte la mention mot pour mot, apostrophes droites ou courbes', () => {
     expect(porteLaMention(`Un texte. ${MENTION_SANITAIRE}`)).toBe(true)
     expect(porteLaMention(`Un texte. ${MENTION_SANITAIRE.replaceAll('’', "'")}`)).toBe(true)
+  })
+  it('la veut à la fin du texte, apostrophes ʼ comprises (code review du 09/12)', () => {
+    expect(porteLaMention(`${MENTION_SANITAIRE} Puis une phrase après.`)).toBe(false)
+    expect(porteLaMention(`Un texte. ${MENTION_SANITAIRE.replaceAll('’', 'ʼ')}\n`)).toBe(true)
   })
   it('refuse un texte sans elle, ou avec une mention tronquée', () => {
     expect(porteLaMention('Un texte.')).toBe(false)
