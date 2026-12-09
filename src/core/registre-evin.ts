@@ -14,7 +14,11 @@
  * - « dégustation » reste permis (une dégustation proposée est un fait) ;
  *   l'impératif « dégustez » ne l'est pas ;
  * - « festival » reste permis (un événement daté est un fait) ; « festif » non ;
- * - « mousse » reste permis : c'est le nom de l'application.
+ * - « mousse » reste permis : c'est le nom de l'application ;
+ * - « cuite » (une cuite de brassage), « soirée » (« ouvert en soirée ») et
+ *   « célèbre » restent permis : ce sont des faits (revue adverse) ;
+ * - un nom propre tiré des faits (« La Bonne Humeur », « Régal Potes ») n'est
+ *   pas jugé : le texte doit le citer tel quel (`exclus`).
  * L'avis d'un juriste est remis à plus tard (#391).
  */
 
@@ -33,7 +37,9 @@ const TOURNURES: readonly { motif: RegExp; raison: RaisonEvin }[] = [
   { motif: /\bsante\s*!/, raison: 'incitation' },
   { motif: /\bbuv(?:ez|ons)\b/, raison: 'incitation' },
   { motif: /\b(?:venez|allez|allons|viens)\s+(?:boire|gouter|deguster)\b/, raison: 'incitation' },
-  { motif: /\b(?:boire|prendre|siroter)\s+(?:un|une|des|quelques)\s+(?:coups?|verres?|pots?|godets?|mousses?|pintes?)\b/, raison: 'incitation' },
+  { motif: /\b(?:boire|buvons|prendre|prenez|prenons|siroter|sirotez)\s+(?:un|une|des|quelques|le|votre|vos)\s+(?:petits?\s+)?(?:coups?|verres?|pots?|godets?|mousses?|pintes?)\b/, raison: 'incitation' },
+  { motif: /\blev\w*\s+le\s+coude\b/, raison: 'incitation' },
+  { motif: /\bregal(?:ez|ons|er)(?:[-\s]vous|[-\s]nous)?\b/, raison: 'incitation' },
   { motif: /\blaissez[-\s]vous\s+tenter\b/, raison: 'incitation' },
   { motif: /\bfaites[-\s]vous\s+plaisir\b/, raison: 'incitation' },
   { motif: /\bn'hesitez\s+pas\s+a\s+(?:passer|venir|gouter|deguster|boire|vous\s+arreter)\b/, raison: 'incitation' },
@@ -46,17 +52,16 @@ const TOURNURES: readonly { motif: RegExp; raison: RaisonEvin }[] = [
   { motif: /\ba\s+gogo\b/, raison: 'excès' },
   { motif: /\ba\s+flots?\b/, raison: 'excès' },
   { motif: /\bjusqu'a\s+plus\s+soif\b/, raison: 'excès' },
-  { motif: /\b(?:ivresse|ivre|cuite|bourre|pompette|eme(?:che|chee))\b/, raison: 'excès' },
+  { motif: /\b(?:ivresse|ivre|bourre|pompette|eme(?:che|chee))\b/, raison: 'excès' },
   // Registre festif ou convivial
   { motif: /\bfetes?\b/, raison: 'festif' },
   { motif: /\bfesti(?:f|ve|fs|ves|vites?)\b/, raison: 'festif' },
   { motif: /\baperos?\b/, raison: 'festif' },
-  { motif: /\bsoirees?\b/, raison: 'festif' },
   { motif: /\bconvivia(?:l|le|les|ux|lite)\b/, raison: 'festif' },
   { motif: /\bbonne\s+humeur\b/, raison: 'festif' },
   { motif: /\bambiances?\b/, raison: 'festif' },
   { motif: /\bjoyeu(?:x|se|ses)\b/, raison: 'festif' },
-  { motif: /\b(?:celebr\w*|reveillons?)\b/, raison: 'festif' },
+  { motif: /\b(?:celebr(?:er|ons|ez|ation|ations)|reveillons?)\b/, raison: 'festif' },
   // Promotion
   { motif: /\bpromo(?:s|tions?)?\b/, raison: 'promotion' },
   { motif: /\boffert(?:e|s|es)?\b/, raison: 'promotion' },
@@ -66,33 +71,60 @@ const TOURNURES: readonly { motif: RegExp; raison: RaisonEvin }[] = [
 ]
 
 /**
- * Le texte sans accents, en minuscules, apostrophes droites, **à longueur
- * égale** : chaque caractère en donne un, pour rendre la tournure telle
- * qu'écrite.
+ * Le texte réduit pour la recherche : formes de compatibilité dépliées (NFKD :
+ * pleine chasse, ligatures), accents et caractères invisibles (catégories M et
+ * Cf) retirés, minuscules, apostrophes droites. `origine[i]` donne, pour chaque
+ * caractère réduit, l'indice du caractère écrit dont il vient, pour rendre la
+ * tournure telle qu'écrite (revue adverse : « féte » décomposé, espace de
+ * largeur nulle, « ＦＥＴＥ », « ﬁ » passaient).
  */
-function normaliser(texte: string): string {
-  let s = ''
+function normaliser(texte: string): { n: string; origine: number[] } {
+  let n = ''
+  const origine: number[] = []
+  let i = 0
   for (const c of texte) {
-    const base = c.normalize('NFD').charAt(0)
-    const un = c === '’' || c === 'ʼ' ? "'" : base.toLowerCase()
-    // Un caractère hors du plan de base occupe deux unités : garder l'égalité des longueurs.
-    s += c.length === 2 ? un.padEnd(2, ' ') : un.charAt(0)
+    const reduit = (c === '’' || c === 'ʼ' ? "'" : c).normalize('NFKD').replace(/[\p{M}\p{Cf}]/gu, '').toLowerCase()
+    for (const r of reduit) {
+      n += r
+      for (let k = 0; k < r.length; k++) origine.push(i)
+    }
+    i += c.length
   }
-  return s
+  origine.push(texte.length)
+  return { n, origine }
 }
 
-/** Les tournures refusées du texte, chacune une fois, telle qu'écrite, avec sa raison. */
-export function tournuresRefusees(texte: string): { tournure: string; raison: RaisonEvin }[] {
-  const n = normaliser(texte)
+/** Fin écrite du caractère réduit d'indice `j` : la fin du caractère écrit dont il vient. */
+function finEcrite(texte: string, origine: readonly number[], j: number): number {
+  const debut = origine[j] ?? texte.length
+  return debut + (texte.codePointAt(debut) !== undefined && (texte.codePointAt(debut) ?? 0) > 0xffff ? 2 : 1)
+}
+
+/**
+ * Les tournures refusées du texte, chacune une fois, telle qu'écrite, avec sa
+ * raison. Les noms d'`exclus` (les brasseries et communes des faits) ne sont
+ * pas jugés.
+ */
+export function tournuresRefusees(texte: string, exclus: readonly string[] = []): { tournure: string; raison: RaisonEvin }[] {
+  const { n: brut, origine } = normaliser(texte)
+  let n = brut
+  for (const nom of exclus) {
+    const cible = normaliser(nom).n.trim()
+    if (cible === '') continue
+    for (let k = n.indexOf(cible); k !== -1; k = n.indexOf(cible, k + cible.length)) {
+      n = n.slice(0, k) + ' '.repeat(cible.length) + n.slice(k + cible.length)
+    }
+  }
   const vues = new Set<string>()
   const trouvees: { debut: number; tournure: string; raison: RaisonEvin }[] = []
   for (const { motif, raison } of TOURNURES) {
     for (const m of n.matchAll(new RegExp(motif.source, 'g'))) {
-      const tournure = texte.slice(m.index, m.index + m[0].length)
-      const cle = `${n.slice(m.index, m.index + m[0].length)}|${raison}`
+      const debut = origine[m.index] ?? 0
+      const tournure = texte.slice(debut, finEcrite(texte, origine, m.index + m[0].length - 1))
+      const cle = `${m[0]}|${raison}`
       if (vues.has(cle)) continue
       vues.add(cle)
-      trouvees.push({ debut: m.index, tournure, raison })
+      trouvees.push({ debut, tournure, raison })
     }
   }
   return trouvees.sort((a, b) => a.debut - b.debut).map(({ tournure, raison }) => ({ tournure, raison }))
@@ -104,8 +136,12 @@ export function porteLaMention(texte: string): boolean {
 }
 
 /** Le registre d'un texte de l'IA, en phrases : tournures refusées, puis la mention si elle manque. */
-export function erreursDeRegistre(texte: string): string[] {
-  const erreurs = tournuresRefusees(texte).map((t) => `tournure refusée (${t.raison}, Loi Évin) : « ${t.tournure} »`)
+export function erreursDeRegistre(texte: string, exclus: readonly string[] = []): string[] {
+  const erreurs = tournuresRefusees(texte, exclus).map((t) => `tournure refusée (${t.raison}, Loi Évin) : « ${t.tournure} »`)
   if (!porteLaMention(texte)) erreurs.push('la mention sanitaire manque')
   return erreurs
 }
+
+/** Les noms propres d'un mot du mois, que la grille ne juge pas : brasseries et communes des faits. */
+export const nomsDesFaits = (faits: { fichesDuMois: readonly { nom: string; commune: string }[] }): string[] =>
+  faits.fichesDuMois.flatMap((f) => [f.nom, f.commune])

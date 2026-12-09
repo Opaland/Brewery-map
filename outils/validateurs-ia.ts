@@ -9,7 +9,7 @@ import { join } from 'node:path'
 import ts from 'typescript'
 import { ecarts, faitsDuMois, faitsSchema, motDuMoisSchema, sansEcart, type FicheDuMois } from '../src/core/mot-du-mois'
 import { NOUVEAUTES } from '../src/core/nouveautes'
-import { erreursDeRegistre } from '../src/core/registre-evin'
+import { erreursDeRegistre, nomsDesFaits } from '../src/core/registre-evin'
 
 /**
  * Quand on valide (S422) :
@@ -57,7 +57,7 @@ export function validerMotDuMois(chemin: string, moment: MomentIa = 'redaction',
   const faits = faitsDuMois(depot.fiches, depot.nouveautes, r.data.mois)
   if (JSON.stringify(faits) !== JSON.stringify(r.data.faits)) return ['les faits du fichier ne sont pas ceux que le dépôt donne pour ce mois']
   if (sansEcart(ecarts(r.data.texte, figes.data, depot.fiches)) !== r.data.verifie) return ['le champ verifie ne dit pas ce que la vérification du texte trouve']
-  if (moment === 'redaction' || Date.parse(r.data.genereLe) >= Date.parse(GRILLE_EVIN_DEPUIS)) return erreursDeRegistre(r.data.texte)
+  if (moment === 'redaction' || Date.parse(r.data.genereLe) >= Date.parse(GRILLE_EVIN_DEPUIS)) return erreursDeRegistre(r.data.texte, nomsDesFaits(figes.data))
   return []
 }
 

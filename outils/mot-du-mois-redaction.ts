@@ -5,7 +5,7 @@
  */
 import type Anthropic from '@anthropic-ai/sdk'
 import { ecarts, sansEcart, type Faits, type FicheDuMois } from '../src/core/mot-du-mois'
-import { erreursDeRegistre, MENTION_SANITAIRE } from '../src/core/registre-evin'
+import { erreursDeRegistre, MENTION_SANITAIRE, nomsDesFaits } from '../src/core/registre-evin'
 import { coutUsd, MODELE, type Creer } from './claude'
 
 export { MODELE, type Creer }
@@ -91,7 +91,7 @@ export async function rediger(creer: Creer, faits: Faits, fiches: readonly Fiche
   }
   let texte = texteDe(reponse)
   let e = ecarts(texte, faits, fiches)
-  let registre = erreursDeRegistre(texte)
+  let registre = erreursDeRegistre(texte, nomsDesFaits(faits))
 
   if (!sansEcart(e) || registre.length > 0) {
     messages.push({ role: 'assistant', content: reponse.content })
@@ -109,7 +109,7 @@ export async function rediger(creer: Creer, faits: Faits, fiches: readonly Fiche
     }
     texte = texteDe(reponse)
     e = ecarts(texte, faits, fiches)
-    registre = erreursDeRegistre(texte)
+    registre = erreursDeRegistre(texte, nomsDesFaits(faits))
   }
 
   return { statut: 'ecrit', texte, verifie: sansEcart(e), ecartsRestants: e, registreRestant: registre, modele: reponse.model, usage }

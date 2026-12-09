@@ -60,6 +60,16 @@ if (resultat.statut === 'refus') {
   process.exit(0)
 }
 
+// S409 : un registre encore refusé après la réécriture n'est pas écrit ; le run
+// échoue, visiblement (revue adverse). Le journal est public : un compte, pas le texte.
+if (resultat.registreRestant.length > 0) {
+  console.error(
+    `Grille « Loi Évin » : ${resultat.registreRestant.length} défaut(s) restant(s) après la réécriture ; rien n’est écrit ` +
+      `(${resultat.usage.requetes} requête(s), environ ${resultat.usage.coutUsd} $).`,
+  )
+  process.exit(1)
+}
+
 const fichier: MotDuMois = motDuMoisSchema.parse({
   mois,
   genereLe: new Date().toISOString(),
@@ -79,7 +89,3 @@ console.log(
   `${chemin} écrit : ${fichier.verifie ? 'vérifié' : 'NON vérifié (écarts restants)'}, ` +
     `${fichier.usage.requetes} requête(s), environ ${fichier.usage.coutUsd} $.`,
 )
-// S409 : un registre encore refusé arrête le fichier au validateur ; le journal le dit, en compte seulement.
-if (resultat.registreRestant.length > 0) {
-  console.log(`Grille « Loi Évin » : ${resultat.registreRestant.length} défaut(s) restant(s) après la réécriture ; le validateur refusera ce fichier.`)
-}
