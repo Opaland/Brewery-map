@@ -1,1 +1,5 @@
-{}
+{
+ "sirene:920046893": "relu le 09/12 (deuxième passage) : ni site officiel, ni page Untappd de la brasserie, ni office, ni mairie ; des revendeurs et des annuaires seuls, qui ne citent ni Bouafle ni les Yvelines ; à relancer",
+ "sirene:893014662": "relu le 09/12 (deuxième passage) : l'article de la ville de Mantes-la-Jolie (mars 2024) refuse toujours une connexion sûre (certificat), non contourné ; ni site officiel ni Untappd trouvés ; à relancer",
+ "node/3512397640": "même brasserie que sirene:793900473 (Distrikt), fiche à Maule d'après le site officiel ; le point OSM de Thiverval-Grignon et son ancien site (distriktbeer.com, sans DNS) ne sont pas repris"
+}

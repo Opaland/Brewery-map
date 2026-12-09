@@ -1,0 +1,109 @@
+{
+ "candidat": "sirene:793900473",
+ "ajout": {
+  "fiche": {
+   "n": "Brasserie Distrikt",
+   "c": "Maule",
+   "d": "78",
+   "lat": 48.91087,
+   "lon": 1.85388,
+   "km": 421.1,
+   "cat": 1,
+   "conf": "moyenne",
+   "note": "Le site de la brasserie publie ses horaires, du mercredi au samedi : le brewpub accueille midi et soir, fermé l'après-midi, et la boutique ouvre de 10 h à 21 h.",
+   "addr": "47 boulevard Paul Barré, 78580 Maule",
+   "src": "https://distriktbrewing.com/",
+   "coordPrecision": "address",
+   "beers": [],
+   "contact": {
+    "tel": "01 78 80 57 77",
+    "site": "https://distriktbrewing.com/",
+    "source": "https://distriktbrewing.com/",
+    "verifieLe": "2026-12-09"
+   },
+   "horaires": [
+    {
+     "nature": "vente",
+     "source": "https://distriktbrewing.com/",
+     "mer": [
+      [
+       "10:00",
+       "21:00"
+      ]
+     ],
+     "jeu": [
+      [
+       "10:00",
+       "21:00"
+      ]
+     ],
+     "ven": [
+      [
+       "10:00",
+       "21:00"
+      ]
+     ],
+     "sam": [
+      [
+       "10:00",
+       "21:00"
+      ]
+     ],
+     "verifieLe": "2026-12-09"
+    },
+    {
+     "nature": "accueil",
+     "source": "https://distriktbrewing.com/",
+     "mer": [
+      [
+       "11:30",
+       "14:00"
+      ],
+      [
+       "17:30",
+       "22:00"
+      ]
+     ],
+     "jeu": [
+      [
+       "11:30",
+       "14:00"
+      ],
+      [
+       "17:30",
+       "22:00"
+      ]
+     ],
+     "ven": [
+      [
+       "11:30",
+       "14:00"
+      ],
+      [
+       "17:30",
+       "22:30"
+      ]
+     ],
+     "sam": [
+      [
+       "11:30",
+       "14:00"
+      ],
+      [
+       "17:30",
+       "22:30"
+      ]
+     ],
+     "verifieLe": "2026-12-09"
+    }
+   ]
+  },
+  "verifieLe": "2026-12-09",
+  "sources": [
+   "https://distriktbrewing.com/",
+   "https://data.geopf.fr/geocodage/search?q=47+boulevard+Paul+Barr%C3%A9%2C+78580+Maule&limit=5"
+  ],
+  "extrait": "que ce soit pour manger au brewpub, chiller en terrasse ou boire un verre entre amis",
+  "choix": "Catégorie 1 : le site publie un brewpub (« boire un verre entre amis », salle « avec vue sur les cuves ») et une boutique avec ses horaires et un retrait « Click & Collect boutique ». Confiance moyenne : « à emporter » n'est écrit que pour la cuisine, la boutique ne dit pas en toutes lettres qu'elle vend la bière. Adresse, téléphone (fixe) et SIRET 79390047300026 lus dans le pied de page du site, relu brut le 09/12 ; le SIRET est celui du candidat SIRENE. Le point OSM « Distrikt Beer » (Thiverval-Grignon, ancien site distriktbeer.com qui ne répond plus) n'est pas repris : deux pages trouvées par recherche parlent d'une suite à la ferme de Grignon, mais le site officiel ne cite que Maule. Horaires de la cuisine non repris (c'est la cuisine, pas la bière)."
+ }
+}

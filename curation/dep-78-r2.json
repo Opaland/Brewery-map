@@ -1,0 +1,161 @@
+{
+ "lot": "dep-78-r2",
+ "propositions": [],
+ "ajouts": [
+  {
+   "fiche": {
+    "n": "Brasserie Distrikt",
+    "c": "Maule",
+    "d": "78",
+    "lat": 48.91087,
+    "lon": 1.85388,
+    "km": 421.1,
+    "cat": 1,
+    "conf": "moyenne",
+    "note": "Le site de la brasserie publie ses horaires, du mercredi au samedi : le brewpub accueille midi et soir, fermé l'après-midi, et la boutique ouvre de 10 h à 21 h.",
+    "addr": "47 boulevard Paul Barré, 78580 Maule",
+    "src": "https://distriktbrewing.com/",
+    "coordPrecision": "address",
+    "beers": [],
+    "contact": {
+     "tel": "01 78 80 57 77",
+     "site": "https://distriktbrewing.com/",
+     "source": "https://distriktbrewing.com/",
+     "verifieLe": "2026-12-09"
+    },
+    "horaires": [
+     {
+      "nature": "vente",
+      "mer": [
+       [
+        "10:00",
+        "21:00"
+       ]
+      ],
+      "jeu": [
+       [
+        "10:00",
+        "21:00"
+       ]
+      ],
+      "ven": [
+       [
+        "10:00",
+        "21:00"
+       ]
+      ],
+      "sam": [
+       [
+        "10:00",
+        "21:00"
+       ]
+      ],
+      "source": "https://distriktbrewing.com/",
+      "verifieLe": "2026-12-09"
+     },
+     {
+      "nature": "accueil",
+      "mer": [
+       [
+        "11:30",
+        "14:00"
+       ],
+       [
+        "17:30",
+        "22:00"
+       ]
+      ],
+      "jeu": [
+       [
+        "11:30",
+        "14:00"
+       ],
+       [
+        "17:30",
+        "22:00"
+       ]
+      ],
+      "ven": [
+       [
+        "11:30",
+        "14:00"
+       ],
+       [
+        "17:30",
+        "22:30"
+       ]
+      ],
+      "sam": [
+       [
+        "11:30",
+        "14:00"
+       ],
+       [
+        "17:30",
+        "22:30"
+       ]
+      ],
+      "source": "https://distriktbrewing.com/",
+      "verifieLe": "2026-12-09"
+     }
+    ]
+   },
+   "verifieLe": "2026-12-09",
+   "sources": [
+    "https://distriktbrewing.com/",
+    "https://data.geopf.fr/geocodage/search?q=47+boulevard+Paul+Barr%C3%A9%2C+78580+Maule&limit=5"
+   ],
+   "extrait": "que ce soit pour manger au brewpub, chiller en terrasse ou boire un verre entre amis",
+   "choix": "Catégorie 1 : le site publie un brewpub (« boire un verre entre amis », salle « avec vue sur les cuves ») et une boutique avec ses horaires et un retrait « Click & Collect boutique ». Confiance moyenne : « à emporter » n'est écrit que pour la cuisine, la boutique ne dit pas en toutes lettres qu'elle vend la bière. Adresse, téléphone (fixe) et SIRET 79390047300026 lus dans le pied de page du site, relu brut le 09/12 ; le SIRET est celui du candidat SIRENE. Le point OSM « Distrikt Beer » (Thiverval-Grignon, ancien site distriktbeer.com qui ne répond plus) n'est pas repris : deux pages trouvées par recherche parlent d'une suite à la ferme de Grignon, mais le site officiel ne cite que Maule. Horaires de la cuisine non repris (c'est la cuisine, pas la bière)."
+  },
+  {
+   "fiche": {
+    "n": "Brasserie Respekt",
+    "c": "Achères",
+    "d": "78",
+    "lat": 48.96513,
+    "lon": 2.05656,
+    "km": 418.6,
+    "cat": 2,
+    "conf": "moyenne",
+    "note": "La boutique de la brasserie ouvre le lundi et le vendredi de 16 h à 18 h. Sa TapRoom, ouverte en mai 2026, est fermée l'hiver, sauf événement.",
+    "addr": "11 rue des Maraîchers, 78260 Achères",
+    "src": "https://brasserie-respekt.fr/contact/",
+    "coordPrecision": "address",
+    "beers": [],
+    "contact": {
+     "tel": "06 84 22 87 90",
+     "site": "https://brasserie-respekt.fr/",
+     "source": "https://brasserie-respekt.fr/contact/",
+     "verifieLe": "2026-12-09"
+    },
+    "horaires": [
+     {
+      "nature": "vente",
+      "lun": [
+       [
+        "16:00",
+        "18:00"
+       ]
+      ],
+      "ven": [
+       [
+        "16:00",
+        "18:00"
+       ]
+      ],
+      "source": "https://brasserie-respekt.fr/contact/",
+      "verifieLe": "2026-12-09"
+     }
+    ]
+   },
+   "verifieLe": "2026-12-09",
+   "sources": [
+    "https://brasserie-respekt.fr/contact/",
+    "https://data.geopf.fr/geocodage/search?q=11+rue+des+Mara%C3%AEchers%2C+78260+Ach%C3%A8res&limit=5"
+   ],
+   "extrait": "la boutique est ouverte le lundi",
+   "choix": "Catégorie 2 : une boutique avec ses horaires ; la TapRoom (« Ouverture de la Taproom le Jeudi 7 mai 2026 ») est fermée l'hiver d'après la même page et n'a aucun horaire publié, donc la fiche ne promet pas de consommer sur place (persona Cédric, 09/12) ; la note la dit saisonnière. Confiance moyenne : la TapRoom rouvrira sans date écrite. Le site sert une vérification de l'âge (« Age Gate »), passée par controler après S423. Téléphone : un portable, seule ligne publiée par la brasserie (règle du 21/10). Horaires de la seule boutique ; aucun horaire de TapRoom publié. Relu brut le 09/12."
+  }
+ ]
+}

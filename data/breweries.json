@@ -36139,5 +36139,144 @@
    "source": "https://www.brasserie925.com/brasserie-925-1",
    "verifieLe": "2026-12-07"
   }
+ },
+ {
+  "n": "Brasserie Distrikt",
+  "c": "Maule",
+  "d": "78",
+  "lat": 48.91087,
+  "lon": 1.85388,
+  "km": 421.1,
+  "cat": 1,
+  "conf": "moyenne",
+  "note": "Le site de la brasserie publie ses horaires, du mercredi au samedi : le brewpub accueille midi et soir, fermé l'après-midi, et la boutique ouvre de 10 h à 21 h.",
+  "addr": "47 boulevard Paul Barré, 78580 Maule",
+  "src": "https://distriktbrewing.com/",
+  "coordPrecision": "address",
+  "beers": [],
+  "verifieLe": "2026-12-09",
+  "contact": {
+   "tel": "01 78 80 57 77",
+   "site": "https://distriktbrewing.com/",
+   "source": "https://distriktbrewing.com/",
+   "verifieLe": "2026-12-09"
+  },
+  "horaires": [
+   {
+    "nature": "vente",
+    "mer": [
+     [
+      "10:00",
+      "21:00"
+     ]
+    ],
+    "jeu": [
+     [
+      "10:00",
+      "21:00"
+     ]
+    ],
+    "ven": [
+     [
+      "10:00",
+      "21:00"
+     ]
+    ],
+    "sam": [
+     [
+      "10:00",
+      "21:00"
+     ]
+    ],
+    "source": "https://distriktbrewing.com/",
+    "verifieLe": "2026-12-09"
+   },
+   {
+    "nature": "accueil",
+    "mer": [
+     [
+      "11:30",
+      "14:00"
+     ],
+     [
+      "17:30",
+      "22:00"
+     ]
+    ],
+    "jeu": [
+     [
+      "11:30",
+      "14:00"
+     ],
+     [
+      "17:30",
+      "22:00"
+     ]
+    ],
+    "ven": [
+     [
+      "11:30",
+      "14:00"
+     ],
+     [
+      "17:30",
+      "22:30"
+     ]
+    ],
+    "sam": [
+     [
+      "11:30",
+      "14:00"
+     ],
+     [
+      "17:30",
+      "22:30"
+     ]
+    ],
+    "source": "https://distriktbrewing.com/",
+    "verifieLe": "2026-12-09"
+   }
+  ]
+ },
+ {
+  "n": "Brasserie Respekt",
+  "c": "Achères",
+  "d": "78",
+  "lat": 48.96513,
+  "lon": 2.05656,
+  "km": 418.6,
+  "cat": 2,
+  "conf": "moyenne",
+  "note": "La boutique de la brasserie ouvre le lundi et le vendredi de 16 h à 18 h. Sa TapRoom, ouverte en mai 2026, est fermée l'hiver, sauf événement.",
+  "addr": "11 rue des Maraîchers, 78260 Achères",
+  "src": "https://brasserie-respekt.fr/contact/",
+  "coordPrecision": "address",
+  "beers": [],
+  "verifieLe": "2026-12-09",
+  "contact": {
+   "tel": "06 84 22 87 90",
+   "site": "https://brasserie-respekt.fr/",
+   "source": "https://brasserie-respekt.fr/contact/",
+   "verifieLe": "2026-12-09"
+  },
+  "horaires": [
+   {
+    "nature": "vente",
+    "lun": [
+     [
+      "16:00",
+      "18:00"
+     ]
+    ],
+    "ven": [
+     [
+      "16:00",
+      "18:00"
+     ]
+    ],
+    "source": "https://brasserie-respekt.fr/contact/",
+    "verifieLe": "2026-12-09"
+   }
+  ]
  }
 ]

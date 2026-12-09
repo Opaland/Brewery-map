@@ -3293,3 +3293,7 @@ Le reste à faire et les défauts de faible gravité sont dans #367.
 ## S404 — La mention sanitaire sur ce que l'application fait circuler *(07/12, backlog autonome, #373, V1)*
 
 « L’abus d’alcool est dangereux pour la santé, à consommer avec modération. » sur l'image d'aperçu `og.jpg` (regénérée, accroche inchangée), l'affichette de comptoir (en français) et l'image « Ma tournée » (dans la langue de l'interface). `tests/unit/mention-sanitaire.test.ts` tient la même phrase sur toutes les surfaces ; l'e2e de l'affichette la veut peinte, celui de la tournée la veut dessinée sur le canvas. Revue adverse : taille de la mention de la tournée fixée à 24 px, dessin prouvé. Persona Cédric : mention d'`og.jpg` grossie pour la vignette. Story : `docs/stories/S404.md`.
+
+## S423 — Le formulaire « Age Gate » envoyé en entier *(09/12, routine « Département du jour », relance 78-r2)*
+
+`controler` ne passait pas la vérification de l'âge de Respekt (Achères) : le site refuse la réponse sans `action=age_gate_submit`, et S386 n'envoyait que les champs `age_gate[…]`. La réponse envoie maintenant les champs nommés du formulaire, comme un navigateur : sans champ désactivé ni bouton, `name` lu seul (pas `data-name`), valeurs décodées de leurs entités (revue adverse). Respekt et le Léman lus. Story : `docs/stories/S423.md`.
