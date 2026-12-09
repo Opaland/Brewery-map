@@ -6,8 +6,12 @@ import { join, resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { faitsDuMois, type FicheDuMois } from '../../src/core/mot-du-mois'
 import { NOUVEAUTES } from '../../src/core/nouveautes'
-import { BETA_REPLI, MODELE, rediger, type Creer } from '../../outils/mot-du-mois-redaction'
+import { BETA_REPLI, CONSIGNE, MODELE, rediger, type Creer } from '../../outils/mot-du-mois-redaction'
 import { TSX_CLI } from '../../outils/tsx'
+import { MENTION_SANITAIRE } from '../../src/core/registre-evin'
+
+/** Un texte qui finit par la mention sanitaire, comme la consigne le demande (S409). */
+const m = (texte: string) => `${texte} ${MENTION_SANITAIRE}`
 
 /** S380 : l'outil qui fait écrire le mot du mois, avec un faux client. */
 
@@ -39,7 +43,7 @@ function fauxClient(...reponses: Anthropic.Beta.BetaMessage[]) {
 
 describe('rediger (CA4, CA5, CA7)', () => {
   it('un texte sans écart est gardé, vérifié, en une requête', async () => {
-    const { creer, appels } = fauxClient(message('Pirates du Clain rejoint la carte : 2 fiches en tout.'))
+    const { creer, appels } = fauxClient(message(m('Pirates du Clain rejoint la carte : 2 fiches en tout.')))
     const r = await rediger(creer, faits, fiches)
     expect(r.statut).toBe('ecrit')
     if (r.statut !== 'ecrit') return
@@ -49,8 +53,8 @@ describe('rediger (CA4, CA5, CA7)', () => {
 
   it('CA4 : un écart déclenche une seule réécriture qui le cite', async () => {
     const { creer, appels } = fauxClient(
-      message('Déjà 812 fiches, comme Brasserie Ancienne.'),
-      message('Pirates du Clain rejoint la carte.'),
+      message(m('Déjà 812 fiches, comme Brasserie Ancienne.')),
+      message(m('Pirates du Clain rejoint la carte.')),
     )
     const r = await rediger(creer, faits, fiches)
     expect(appels).toHaveLength(2)
@@ -61,13 +65,39 @@ describe('rediger (CA4, CA5, CA7)', () => {
   })
 
   it('CA4 : un écart qui reste après la réécriture garde verifie: false, sans troisième requête', async () => {
-    const { creer, appels } = fauxClient(message('Déjà 812 fiches.'), message('Toujours 812 fiches.'))
+    const { creer, appels } = fauxClient(message(m('Déjà 812 fiches.')), message(m('Toujours 812 fiches.')))
     const r = await rediger(creer, faits, fiches)
     expect(appels).toHaveLength(2)
     expect(r.statut).toBe('ecrit')
     if (r.statut !== 'ecrit') return
     expect(r.verifie).toBe(false)
     expect(r.ecartsRestants.nombres).toEqual(['812'])
+  })
+
+  it('S409 CA3 : une tournure refusée ou la mention absente déclenche une seule réécriture qui les cite', async () => {
+    const { creer, appels } = fauxClient(
+      message('Pirates du Clain rejoint la carte : levez un verre !'),
+      message(m('Pirates du Clain rejoint la carte.')),
+    )
+    const r = await rediger(creer, faits, fiches)
+    expect(appels).toHaveLength(2)
+    const relance = JSON.stringify(appels[1]?.messages.at(-1))
+    expect(relance).toContain('levez un verre')
+    expect(relance).toContain('la mention sanitaire manque')
+    expect(r).toMatchObject({ statut: 'ecrit', verifie: true, registreRestant: [] })
+  })
+
+  it('S409 CA3 : un registre encore refusé après la réécriture est rendu, sans troisième requête', async () => {
+    const { creer, appels } = fauxClient(message(m('Belles fêtes !')), message(m('Joyeuses fêtes !')))
+    const r = await rediger(creer, faits, fiches)
+    expect(appels).toHaveLength(2)
+    expect(r.statut === 'ecrit' && r.registreRestant.length).toBeGreaterThan(0)
+  })
+
+  it('S409 : la consigne demande des informations objectives et la mention mot pour mot', () => {
+    expect(CONSIGNE).toContain('Loi Évin')
+    expect(CONSIGNE).toContain(MENTION_SANITAIRE)
+    expect(CONSIGNE).not.toContain('chaleureux')
   })
 
   it('CA5 : un refus ne rend aucun texte', async () => {
@@ -77,7 +107,7 @@ describe('rediger (CA4, CA5, CA7)', () => {
   })
 
   it('CA7 : l’appel nomme le modèle, l’effort et le repli côté serveur ; l’usage et le coût sont comptés', async () => {
-    const { creer, appels } = fauxClient(message('Pirates du Clain rejoint la carte.'))
+    const { creer, appels } = fauxClient(message(m('Pirates du Clain rejoint la carte.')))
     const r = await rediger(creer, faits, fiches)
     expect(appels[0]).toMatchObject({
       model: 'claude-opus-5-5',
@@ -144,9 +174,12 @@ describe('le lancement (CA6)', () => {
           return (e as { status: number }).status
         }
       }
-      expect(valider(fichier('Un mois de plus sur la carte.', true))).toBe(0)
-      expect(valider(fichier('Déjà 99999 brasseries !', true))).toBe(1)
-      expect(valider(fichier('Déjà 99999 brasseries !', false))).toBe(0)
+      expect(valider(fichier(m('Un mois de plus sur la carte.'), true))).toBe(0)
+      expect(valider(fichier(m('Déjà 99999 brasseries !'), true))).toBe(1)
+      expect(valider(fichier(m('Déjà 99999 brasseries !'), false))).toBe(0)
+      // S409 CA2 : la grille « Loi Évin » arrête un texte rédigé, même aux faits justes.
+      expect(valider(fichier('Un mois de plus sur la carte.', true))).toBe(1)
+      expect(valider(fichier(m('Un mois de plus sur la carte, levez un verre !'), true))).toBe(1)
     } finally {
       rmSync(dossier, { recursive: true, force: true })
     }

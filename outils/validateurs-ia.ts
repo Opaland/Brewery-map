@@ -9,6 +9,7 @@ import { join } from 'node:path'
 import ts from 'typescript'
 import { ecarts, faitsDuMois, faitsSchema, motDuMoisSchema, sansEcart, type FicheDuMois } from '../src/core/mot-du-mois'
 import { NOUVEAUTES } from '../src/core/nouveautes'
+import { erreursDeRegistre } from '../src/core/registre-evin'
 
 /**
  * Quand on valide (S422) :
@@ -25,6 +26,13 @@ import { NOUVEAUTES } from '../src/core/nouveautes'
  *   la CI clone tout (`fetch-depth: 0`).
  */
 export type MomentIa = 'redaction' | 'archive'
+
+/**
+ * La grille « Loi Évin » (S409) juge tout texte rédigé à partir de ce jour.
+ * Une archive plus ancienne se juge aux règles de sa rédaction, comme ses
+ * faits (S422) : le mot de décembre, rédigé le 04/12, n'est pas rejugé.
+ */
+export const GRILLE_EVIN_DEPUIS = '2026-12-09T00:00:00.000Z'
 
 export interface ValidateurIa {
   motif: RegExp
@@ -49,6 +57,7 @@ export function validerMotDuMois(chemin: string, moment: MomentIa = 'redaction',
   const faits = faitsDuMois(depot.fiches, depot.nouveautes, r.data.mois)
   if (JSON.stringify(faits) !== JSON.stringify(r.data.faits)) return ['les faits du fichier ne sont pas ceux que le dépôt donne pour ce mois']
   if (sansEcart(ecarts(r.data.texte, figes.data, depot.fiches)) !== r.data.verifie) return ['le champ verifie ne dit pas ce que la vérification du texte trouve']
+  if (moment === 'redaction' || Date.parse(r.data.genereLe) >= Date.parse(GRILLE_EVIN_DEPUIS)) return erreursDeRegistre(r.data.texte)
   return []
 }
 

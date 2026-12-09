@@ -3297,3 +3297,8 @@ Le reste à faire et les défauts de faible gravité sont dans #367.
 ## S423 — Le formulaire « Age Gate » envoyé en entier *(09/12, routine « Département du jour », relance 78-r2)*
 
 `controler` ne passait pas la vérification de l'âge de Respekt (Achères) : le site refuse la réponse sans `action=age_gate_submit`, et S386 n'envoyait que les champs `age_gate[…]`. La réponse envoie maintenant les champs nommés du formulaire, comme un navigateur : sans champ désactivé ni bouton, `name` lu seul (pas `data-name`), valeurs décodées de leurs entités (revue adverse). Respekt et le Léman lus. Story : `docs/stories/S423.md`.
+
+## S409 — Une grille « Loi Évin » dans le validateur de l'IA *(09/12, backlog autonome, #378, V6)*
+
+`src/core/registre-evin.ts` tient la liste large choisie par Cédric le 04/12 : incitation à boire, excès, registre festif ou convivial, promotion, chacune avec sa raison ; « boire sur place », « dégustation » et « festival » restent permis (information objective). Le validateur partagé refuse un mot du mois qui en contient une, ou qui ne finit pas par la mention sanitaire de S404 ; la rédaction demande une réécriture qui les cite ; la consigne passe d'un ton « chaleureux » à un ton sobre. Une archive rédigée avant le 09/12 n'est pas rejugée (le mot de décembre dit « levez un verre » et « Belles fêtes » : question à Cédric). Story : `docs/stories/S409.md`.
+

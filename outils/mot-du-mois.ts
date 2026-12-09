@@ -79,3 +79,7 @@ console.log(
   `${chemin} écrit : ${fichier.verifie ? 'vérifié' : 'NON vérifié (écarts restants)'}, ` +
     `${fichier.usage.requetes} requête(s), environ ${fichier.usage.coutUsd} $.`,
 )
+// S409 : un registre encore refusé arrête le fichier au validateur ; le journal le dit, en compte seulement.
+if (resultat.registreRestant.length > 0) {
+  console.log(`Grille « Loi Évin » : ${resultat.registreRestant.length} défaut(s) restant(s) après la réécriture ; le validateur refusera ce fichier.`)
+}
