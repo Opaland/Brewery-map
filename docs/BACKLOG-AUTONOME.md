@@ -106,7 +106,7 @@ Demande de Cédric du 04/12 (mot pour mot dans `docs/DECISIONS.md`) : chercher s
 | Ordre | Issue | Sujet | Sprint |
 |---|---|---|---|
 | 1 | ~~#373 (V1)~~ | la mention sanitaire sur chaque image partagée (fait le 07/12) | S404 |
-| 2 | #378 (V6) | la grille « Loi Évin » du validateur de l'IA (liste large), avant que l'IA écrive davantage | S409 |
+| 2 | ~~#378 (V6)~~ | la grille « Loi Évin » du validateur de l'IA (liste large), avant que l'IA écrive davantage (fait le 09/12) | S409 |
 | 3 | #327 (A2) | grilles d'horaires tirées des notes, par Claude, dans Actions | S402 |
 | 4 | #328 (B1) | « À confirmer » et bières, par Claude, dans Actions, à la main chaque mois | S403 |
 | 5 | #324 | le mot du mois dans l'application (PR #372 mergée le 04/12) | S381 |
@@ -186,6 +186,6 @@ Au rythme d'un item tous les deux jours, il faut environ un mois. Les plus gros 
 
 | Champ | Valeur |
 |---|---|
-| Dernier déclenchement | 07/12 |
-| Dernier item traité | S404, #373 (la mention sanitaire sur l'image d'aperçu, l'affichette et l'image de la tournée) ; prochain : #378 (S409) |
+| Dernier déclenchement | 09/12 |
+| Dernier item traité | S409, #378 (la grille « Loi Évin » des textes de l'IA : tournures refusées et mention sanitaire exigée) ; prochain : #327 (S402) |
 | Déclenchements sans item codable d'affilée | 0 |

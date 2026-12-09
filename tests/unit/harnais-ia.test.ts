@@ -8,6 +8,7 @@ import { fichiersAvecFuite, fuitesDeCle } from '../../build/sans-cle'
 import { versAnthropic } from '../setup-ia'
 import { avecPlafond, coutUsd, LIEN_CLE, messageSansCle, PLAFOND_USD, type Creer } from '../../outils/claude'
 import { VALIDATEURS_IA, validerMotDuMois } from '../../outils/validateurs-ia'
+import { MENTION_SANITAIRE } from '../../src/core/registre-evin'
 import { faitsDuMois, type FicheDuMois } from '../../src/core/mot-du-mois'
 import { NOUVEAUTES } from '../../src/core/nouveautes'
 
@@ -246,6 +247,29 @@ describe('CA6 : ce que l’IA écrit passe par son validateur', () => {
     it('CA1 : une archive dont le dépôt a changé depuis son commit reste valide', () => {
       const { d, chemin } = redigeHierPuisChange(motDuMois(faitsHier, texteHier))
       expect(validerMotDuMois(chemin, 'archive', d)).toEqual([])
+    })
+    it('S409 CA4 : une archive rédigée avant la grille « Loi Évin » n’est pas rejugée sur son registre ; après, elle l’est', () => {
+      const festif = `${texteHier} Belles fêtes !`
+      const avant = redigeHierPuisChange(motDuMois(faitsHier, festif))
+      expect(validerMotDuMois(avant.chemin, 'archive', avant.d)).toEqual([])
+      const apres = redigeHierPuisChange(motDuMois(faitsHier, festif).replace('2026-12-04T13:54:23.581Z', '2026-12-10T08:00:00.000Z'))
+      expect(validerMotDuMois(apres.chemin, 'archive', apres.d)).toEqual(['tournure refusée (festif, Loi Évin) : « fêtes »', 'la mention sanitaire manque'])
+    })
+    it('S409 CA2 : à la rédaction, une tournure refusée ou l’absence de la mention sont refusées, faits justes ou non', () => {
+      const { d, commit } = depot()
+      writeFileSync(join(d, 'data/breweries.json'), JSON.stringify(fiches))
+      const faits = faitsDuMois(fiches, NOUVEAUTES, '2026-12')
+      const chemin = join(d, 'curation/ia/mot-du-mois-2026-12.json')
+      const ecrire = (texte: string) => {
+        writeFileSync(chemin, motDuMois(faits, texte))
+      }
+      commit('dépôt')
+      ecrire(`La carte rassemble ${String(faits.fichesEnTout)} fiches. ${MENTION_SANITAIRE}`)
+      expect(validerMotDuMois(chemin, 'redaction', d)).toEqual([])
+      ecrire(`La carte rassemble ${String(faits.fichesEnTout)} fiches : santé ! ${MENTION_SANITAIRE}`)
+      expect(validerMotDuMois(chemin, 'redaction', d)).toEqual(['tournure refusée (incitation, Loi Évin) : « santé ! »'])
+      ecrire(`La carte rassemble ${String(faits.fichesEnTout)} fiches.`)
+      expect(validerMotDuMois(chemin, 'redaction', d)).toEqual(['la mention sanitaire manque'])
     })
     it('CA2 : à la rédaction, des faits qui ne sont pas ceux du dépôt du jour sont refusés', () => {
       const { d, chemin } = redigeHierPuisChange(motDuMois(faitsHier, texteHier))
