@@ -7,7 +7,7 @@ import { POLITIQUE } from '../../build/csp'
 import { fichiersAvecFuite, fuitesDeCle } from '../../build/sans-cle'
 import { versAnthropic } from '../setup-ia'
 import { avecPlafond, coutUsd, LIEN_CLE, messageSansCle, PLAFOND_USD, type Creer } from '../../outils/claude'
-import { VALIDATEURS_IA, validerMotDuMois } from '../../outils/validateurs-ia'
+import { ARCHIVES_AVANT_GRILLE, empreinteDuTexte, VALIDATEURS_IA, validerMotDuMois } from '../../outils/validateurs-ia'
 import { MENTION_SANITAIRE } from '../../src/core/registre-evin'
 import { faitsDuMois, type FicheDuMois } from '../../src/core/mot-du-mois'
 import { NOUVEAUTES } from '../../src/core/nouveautes'
@@ -232,7 +232,7 @@ describe('CA6 : ce que l’IA écrit passe par son validateur', () => {
     // Le dépôt de la rédaction : une fiche de moins qu'aujourd'hui.
     const hier = fiches.slice(1)
     const faitsHier = faitsDuMois(hier, NOUVEAUTES, '2026-12')
-    const texteHier = `La carte rassemble ${String(faitsHier.fichesEnTout)} fiches.`
+    const texteHier = `La carte rassemble ${String(faitsHier.fichesEnTout)} fiches. ${MENTION_SANITAIRE}`
     const redigeHierPuisChange = (contenu: string) => {
       const { d, commit } = depot()
       writeFileSync(join(d, 'data/breweries.json'), JSON.stringify(hier))
@@ -248,12 +248,17 @@ describe('CA6 : ce que l’IA écrit passe par son validateur', () => {
       const { d, chemin } = redigeHierPuisChange(motDuMois(faitsHier, texteHier))
       expect(validerMotDuMois(chemin, 'archive', d)).toEqual([])
     })
-    it('S409 CA4 : une archive rédigée avant la grille « Loi Évin » n’est pas rejugée sur son registre ; après, elle l’est', () => {
+    it('S409 CA4 : seul le texte relu de décembre échappe à la grille ; toute autre archive est jugée', () => {
       const festif = `${texteHier} Belles fêtes !`
-      const avant = redigeHierPuisChange(motDuMois(faitsHier, festif))
-      expect(validerMotDuMois(avant.chemin, 'archive', avant.d)).toEqual([])
-      const apres = redigeHierPuisChange(motDuMois(faitsHier, festif).replace('2026-12-04T13:54:23.581Z', '2026-12-10T08:00:00.000Z'))
+      // Seul le texte relu de décembre est exempté, par son empreinte (code review du 09/12).
+      expect(ARCHIVES_AVANT_GRILLE['2026-12']).toBe(empreinteDuTexte((JSON.parse(readFileSync('curation/ia/mot-du-mois-2026-12.json', 'utf8')) as { texte: string }).texte))
+      const apres = redigeHierPuisChange(motDuMois(faitsHier, festif))
       expect(validerMotDuMois(apres.chemin, 'archive', apres.d)).toEqual(['tournure refusée (festif, Loi Évin) : « fêtes »', 'la mention sanitaire manque'])
+    })
+    it('S409, code review : un texte d’archive modifié, ou antidaté, perd l’exemption', () => {
+      // Le même genereLe que décembre, mais un texte qui n'est pas celui relu : rejugé.
+      const antidate = redigeHierPuisChange(motDuMois(faitsHier, `${texteHier} À volonté, santé !`))
+      expect(validerMotDuMois(antidate.chemin, 'archive', antidate.d)).toContain('tournure refusée (excès, Loi Évin) : « À volonté »')
     })
     it('S409 CA2 : à la rédaction, une tournure refusée ou l’absence de la mention sont refusées, faits justes ou non', () => {
       const { d, commit } = depot()
@@ -298,9 +303,9 @@ describe('CA6 : ce que l’IA écrit passe par son validateur', () => {
       expect(validerMotDuMois(chemin, 'archive', d)).toEqual(['les faits du fichier ne sont pas ceux que le dépôt donne pour ce mois'])
     })
     it('CA3 : un nombre absent des faits, ou un « verifie » qui ment, est refusé', () => {
-      const { d, chemin } = redigeHierPuisChange(motDuMois(faitsHier, 'La carte rassemble 12345 fiches.'))
+      const { d, chemin } = redigeHierPuisChange(motDuMois(faitsHier, `La carte rassemble 12345 fiches. ${MENTION_SANITAIRE}`))
       expect(validerMotDuMois(chemin, 'archive', d)).toEqual(['le champ verifie ne dit pas ce que la vérification du texte trouve'])
-      const honnete = redigeHierPuisChange(motDuMois(faitsHier, 'La carte rassemble 12345 fiches.', false))
+      const honnete = redigeHierPuisChange(motDuMois(faitsHier, `La carte rassemble 12345 fiches. ${MENTION_SANITAIRE}`, false))
       expect(validerMotDuMois(honnete.chemin, 'archive', honnete.d)).toEqual([])
     })
     it('un fichier changé depuis son commit se compare au dépôt du jour', () => {

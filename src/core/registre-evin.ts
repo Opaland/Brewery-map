@@ -34,12 +34,13 @@ const TOURNURES: readonly { motif: RegExp; raison: RaisonEvin }[] = [
   { motif: /\btrinqu\w*/, raison: 'incitation' },
   { motif: /\btchin\b/, raison: 'incitation' },
   { motif: /\ba\s+(?:votre|ta|la\s+votre|notre)\s+sante\b/, raison: 'incitation' },
+  { motif: /\ba\s+la\s+(?:votre|tienne|notre)\b/, raison: 'incitation' },
   { motif: /\bsante\s*!/, raison: 'incitation' },
   { motif: /\bbuv(?:ez|ons)\b/, raison: 'incitation' },
   { motif: /\b(?:venez|allez|allons|viens)\s+(?:boire|gouter|deguster)\b/, raison: 'incitation' },
   { motif: /\b(?:boire|buvons|prendre|prenez|prenons|siroter|sirotez)\s+(?:un|une|des|quelques|le|votre|vos)\s+(?:petits?\s+)?(?:coups?|verres?|pots?|godets?|mousses?|pintes?)\b/, raison: 'incitation' },
   { motif: /\blev\w*\s+le\s+coude\b/, raison: 'incitation' },
-  { motif: /\bregal(?:ez|ons|er)(?:[-\s]vous|[-\s]nous)?\b/, raison: 'incitation' },
+  { motif: /\bregal(?:e|es|ez|ons|er)(?:[-\s]vous|[-\s]nous)?\b/, raison: 'incitation' },
   { motif: /\blaissez[-\s]vous\s+tenter\b/, raison: 'incitation' },
   { motif: /\bfaites[-\s]vous\s+plaisir\b/, raison: 'incitation' },
   { motif: /\bn'hesitez\s+pas\s+a\s+(?:passer|venir|gouter|deguster|boire|vous\s+arreter)\b/, raison: 'incitation' },
@@ -54,14 +55,14 @@ const TOURNURES: readonly { motif: RegExp; raison: RaisonEvin }[] = [
   { motif: /\bjusqu'a\s+plus\s+soif\b/, raison: 'excès' },
   { motif: /\b(?:ivresse|ivre|bourre|pompette|eme(?:che|chee))\b/, raison: 'excès' },
   // Registre festif ou convivial
-  { motif: /\bfetes?\b/, raison: 'festif' },
+  { motif: /\bfet(?:e|es|er|ons|ez)\b/, raison: 'festif' },
   { motif: /\bfesti(?:f|ve|fs|ves|vites?)\b/, raison: 'festif' },
   { motif: /\baperos?\b/, raison: 'festif' },
   { motif: /\bconvivia(?:l|le|les|ux|lite)\b/, raison: 'festif' },
   { motif: /\bbonne\s+humeur\b/, raison: 'festif' },
   { motif: /\bambiances?\b/, raison: 'festif' },
   { motif: /\bjoyeu(?:x|se|ses)\b/, raison: 'festif' },
-  { motif: /\b(?:celebr(?:er|ons|ez|ation|ations)|reveillons?)\b/, raison: 'festif' },
+  { motif: /\b(?:celebr(?:er|ons|ez|ee|ees|ant|ation|ations)|reveillons?)\b/, raison: 'festif' },
   // Promotion
   { motif: /\bpromo(?:s|tions?)?\b/, raison: 'promotion' },
   { motif: /\boffert(?:e|s|es)?\b/, raison: 'promotion' },
@@ -78,12 +79,14 @@ const TOURNURES: readonly { motif: RegExp; raison: RaisonEvin }[] = [
  * tournure telle qu'écrite (revue adverse : « féte » décomposé, espace de
  * largeur nulle, « ＦＥＴＥ », « ﬁ » passaient).
  */
+const APOSTROPHES = ['‘', '’', 'ʼ', '′', '＇', '`']
+
 function normaliser(texte: string): { n: string; origine: number[] } {
   let n = ''
   const origine: number[] = []
   let i = 0
   for (const c of texte) {
-    const reduit = (c === '’' || c === 'ʼ' ? "'" : c).normalize('NFKD').replace(/[\p{M}\p{Cf}]/gu, '').toLowerCase()
+    const reduit = (APOSTROPHES.includes(c) ? "'" : c).normalize('NFKD').replace(/[\p{M}\p{Cf}]/gu, '').toLowerCase()
     for (const r of reduit) {
       n += r
       for (let k = 0; k < r.length; k++) origine.push(i)
@@ -111,7 +114,10 @@ export function tournuresRefusees(texte: string, exclus: readonly string[] = [])
   for (const nom of exclus) {
     const cible = normaliser(nom).n.trim()
     if (cible === '') continue
-    for (let k = n.indexOf(cible); k !== -1; k = n.indexOf(cible, k + cible.length)) {
+    // Le nom seul, entre deux bornes de mot (code review du 09/12 : « Eu »
+    // masquait « délicieuse » et « joyeux »).
+    for (let k = n.indexOf(cible); k !== -1; k = n.indexOf(cible, k + 1)) {
+      if (/[a-z0-9]/.test(n.charAt(k - 1)) || /[a-z0-9]/.test(n.charAt(k + cible.length))) continue
       n = n.slice(0, k) + ' '.repeat(cible.length) + n.slice(k + cible.length)
     }
   }
@@ -130,9 +136,12 @@ export function tournuresRefusees(texte: string, exclus: readonly string[] = [])
   return trouvees.sort((a, b) => a.debut - b.debut).map(({ tournure, raison }) => ({ tournure, raison }))
 }
 
-/** Le texte porte-t-il la mention sanitaire, mot pour mot (apostrophes droites ou courbes) ? */
+/**
+ * Le texte se termine-t-il par la mention sanitaire, mot pour mot (apostrophes
+ * droites, courbes ou ʼ) ? La consigne la veut en dernier (code review du 09/12).
+ */
 export function porteLaMention(texte: string): boolean {
-  return texte.replaceAll("'", '’').includes(MENTION_SANITAIRE)
+  return texte.replace(/['ʼ]/g, '’').trimEnd().endsWith(MENTION_SANITAIRE)
 }
 
 /** Le registre d'un texte de l'IA, en phrases : tournures refusées, puis la mention si elle manque. */

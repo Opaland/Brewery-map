@@ -291,3 +291,12 @@ pourquoi.
   comparer `origin/main` à la branche de travail ; des commits d'un
   département non mergé veulent dire « ouvrir sa PR d'abord ». Ouvrir la PR
   dès le premier commit de données, et pousser ensuite les corrections dessus.
+- **Après un merge, `git fetch` au premier plan avant de recréer la branche**
+  (09/12 : la branche recréée par `-s ours` avant que le fetch ait vu le merge
+  de #405 a gardé l'arbre d'avant, sans S409, et a été poussée). Parade :
+  `git fetch -q` seul, vérifier que `origin/main` porte le commit mergé, puis
+  `checkout -B … origin/main` et la fusion `-s ours`.
+- **Une exemption ne repose jamais sur un champ que le fichier écrit
+  lui-même** (09/12, code review de S409 : `genereLe` antidaté faisait
+  échapper un texte à la grille). Parade : nommer ce qui est exempté par son
+  empreinte.
