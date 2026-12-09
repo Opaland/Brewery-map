@@ -98,6 +98,9 @@ describe('rediger (CA4, CA5, CA7)', () => {
     expect(CONSIGNE).toContain('Loi Évin')
     expect(CONSIGNE).toContain(MENTION_SANITAIRE)
     expect(CONSIGNE).not.toContain('chaleureux')
+    // Persona Cédric : les pièges de la liste large sont nommés, pour que Claude reformule.
+    expect(CONSIGNE).toContain('« boire sur place », pas « boire un verre »')
+    expect(CONSIGNE).toContain('« gratuit »')
   })
 
   it('CA5 : un refus ne rend aucun texte', async () => {
