@@ -1,0 +1,45 @@
+[
+ [
+  {
+   "cle": "personne:3",
+   "enseigne": "BRASSERIE GUS (entrepreneur individuel : ne recopie jamais le nom de la personne ni son SIREN)",
+   "dep": "91",
+   "communes": [
+    "VERRIERES-LE-BUISSON"
+   ],
+   "adresses": [
+    "14 RUE DES PETITS RUISSEAUX 91370 VERRIERES-LE-BUISSON"
+   ],
+   "osm": [],
+   "statut": "nouveau"
+  },
+  {
+   "cle": "sirene:810361386",
+   "enseigne": "INKRAFT BEER COMPANY",
+   "dep": "91",
+   "communes": [
+    "SAINT-JEAN-DE-BEAUREGARD"
+   ],
+   "adresses": [
+    "FERME DE VILLEZIERS GRANDE RUE 91940 SAINT-JEAN-DE-BEAUREGARD"
+   ],
+   "osm": [],
+   "statut": "nouveau"
+  },
+  {
+   "cle": "node/13872612566",
+   "enseigne": "La Brasserie Fondamentale",
+   "dep": "91",
+   "communes": [
+    "Brouy"
+   ],
+   "adresses": [
+    ""
+   ],
+   "osm": [
+    "node/13872612566"
+   ],
+   "statut": "nouveau"
+  }
+ ]
+]

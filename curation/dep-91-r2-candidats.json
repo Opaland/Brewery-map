@@ -1,0 +1,65 @@
+[
+ {
+  "cle": "personne:3",
+  "nom": "BRASSERIE GUS",
+  "communes": [
+   "VERRIERES-LE-BUISSON"
+  ],
+  "departement": "91",
+  "adresses": [
+   "14 RUE DES PETITS RUISSEAUX 91370 VERRIERES-LE-BUISSON"
+  ],
+  "sources": [
+   "sirene"
+  ],
+  "personne": true,
+  "sirets": [],
+  "osm": [],
+  "statut": "nouveau"
+ },
+ {
+  "cle": "sirene:810361386",
+  "nom": "INKRAFT BEER COMPANY",
+  "communes": [
+   "SAINT-JEAN-DE-BEAUREGARD"
+  ],
+  "departement": "91",
+  "adresses": [
+   "FERME DE VILLEZIERS GRANDE RUE 91940 SAINT-JEAN-DE-BEAUREGARD"
+  ],
+  "sources": [
+   "sirene"
+  ],
+  "personne": false,
+  "siren": "810361386",
+  "sirets": [
+   "81036138600024"
+  ],
+  "osm": [],
+  "lat": 48.673222015,
+  "lon": 2.170559395,
+  "statut": "nouveau"
+ },
+ {
+  "cle": "node/13872612566",
+  "nom": "La Brasserie Fondamentale",
+  "communes": [
+   "Brouy"
+  ],
+  "departement": "91",
+  "adresses": [
+   ""
+  ],
+  "sources": [
+   "osm"
+  ],
+  "personne": false,
+  "sirets": [],
+  "osm": [
+   "node/13872612566"
+  ],
+  "lat": 48.3107,
+  "lon": 2.31977,
+  "statut": "nouveau"
+ }
+]
