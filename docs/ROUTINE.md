@@ -11,10 +11,10 @@ où reprendre.
 
 | Champ | Valeur |
 |---|---|
-| Département en cours | relances, la plus ancienne d'abord : la prochaine est l'Essonne (91-r2), puis la Seine-et-Marne (77-r2), puis les autres « à relancer » |
+| Département en cours | relances, la plus ancienne d'abord : la prochaine est la Seine-et-Marne (77-r2), puis les autres « à relancer » |
 | Essais sur ce département | 0 |
 | Issue du département | aucune ouverte pour les relances sans fiche ; #311 (Jura) et #308 (le 90) attendent Cédric |
-| Dernier département terminé | relance des Yvelines, 78-r2 (09/12) : Brasserie Distrikt (Maule, catégorie 1) et Brasserie Respekt (Achères, catégorie 2 : la TapRoom ferme l'hiver), 957 fiches, OSM à 533 ; S423 (`controler` envoie le formulaire « Age Gate » en entier) ; The Chubby Brewing Company et Tricyclhop (certificat de la ville) à relancer |
+| Dernier département terminé | relance de l'Essonne, 91-r2 (10/12) : aucune fiche, trois candidats sans source publique (Inkraft derrière une page de connexion, la Brasserie Fondamentale sans rien à Brouy, une enseigne d'entrepreneur introuvable), aucun « à relancer » ; 957 fiches, OSM à 533 |
 
 **File** : les relances « à relancer », un département par jour, puis
 compléter les fiches existantes (téléphones, horaires, bières).
