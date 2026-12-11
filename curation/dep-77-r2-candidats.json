@@ -1,0 +1,174 @@
+[
+ {
+  "cle": "sirene:944836030",
+  "nom": "BREW FOR FUN",
+  "communes": [
+   "MISY-SUR-YONNE",
+   "VARENNES-SUR-SEINE"
+  ],
+  "departement": "77",
+  "adresses": [
+   "58 RUE GRANDE 77130 MISY-SUR-YONNE",
+   "8 ROUTE DE CANNES 77130 VARENNES-SUR-SEINE"
+  ],
+  "sources": [
+   "sirene"
+  ],
+  "personne": false,
+  "siren": "944836030",
+  "sirets": [
+   "94483603000014",
+   "94483603000022"
+  ],
+  "osm": [],
+  "lat": 48.3581179617377,
+  "lon": 3.10111070830019,
+  "statut": "nouveau"
+ },
+ {
+  "cle": "sirene:828294934",
+  "nom": "MICRO-BRASSERIE BACOTTE",
+  "communes": [
+   "CHARTRETTES"
+  ],
+  "departement": "77",
+  "adresses": [
+   "119 RUE DES HETRES 77590 CHARTRETTES"
+  ],
+  "sources": [
+   "sirene",
+   "osm"
+  ],
+  "personne": false,
+  "siren": "828294934",
+  "sirets": [
+   "82829493400025"
+  ],
+  "osm": [
+   "way/251251871"
+  ],
+  "lat": 48.490310859,
+  "lon": 2.6832952953,
+  "site": "https://lamoussedebleau.fr/",
+  "statut": "nouveau"
+ },
+ {
+  "cle": "sirene:879599850",
+  "nom": "MICROBRASSERIE SECOND DEGRE",
+  "communes": [
+   "MAGNY-LE-HONGRE"
+  ],
+  "departement": "77",
+  "adresses": [
+   "10 RUE DE L'EGLISE 77700 MAGNY-LE-HONGRE"
+  ],
+  "sources": [
+   "sirene",
+   "osm"
+  ],
+  "personne": false,
+  "siren": "879599850",
+  "sirets": [
+   "87959985000028"
+  ],
+  "osm": [
+   "node/8075481373"
+  ],
+  "lat": 48.8651895071259,
+  "lon": 2.81384840386898,
+  "site": "https://auseconddegre.shop/",
+  "statut": "nouveau"
+ },
+ {
+  "cle": "sirene:908373681",
+  "nom": "MICROBRASSERIE DU SAULE",
+  "communes": [
+   "VILLENOY"
+  ],
+  "departement": "77",
+  "adresses": [
+   "7 RUE ARISTIDE BRIAND 77124 VILLENOY"
+  ],
+  "sources": [
+   "sirene"
+  ],
+  "personne": false,
+  "siren": "908373681",
+  "sirets": [
+   "90837368100018"
+  ],
+  "osm": [],
+  "lat": 48.953237726,
+  "lon": 2.8719405395,
+  "statut": "nouveau"
+ },
+ {
+  "cle": "sirene:802738146",
+  "nom": "CRAZY HOPS BRASSERIE ARTISANALE",
+  "communes": [
+   "VAUX-SUR-LUNAIN"
+  ],
+  "departement": "77",
+  "adresses": [
+   "HAMEAU VILLENIARD RUE DE LA TUILERIE 77710 VAUX-SUR-LUNAIN"
+  ],
+  "sources": [
+   "sirene"
+  ],
+  "personne": false,
+  "siren": "802738146",
+  "sirets": [
+   "80273814600017"
+  ],
+  "osm": [],
+  "lat": 48.211698803,
+  "lon": 2.9764410182,
+  "statut": "nouveau"
+ },
+ {
+  "cle": "node/3515448663",
+  "nom": "Crazy Hops",
+  "communes": [
+   "Chéroy"
+  ],
+  "departement": "77",
+  "adresses": [
+   "Rue de La Tuilerie, 77710"
+  ],
+  "sources": [
+   "osm"
+  ],
+  "personne": false,
+  "sirets": [],
+  "osm": [
+   "node/3515448663"
+  ],
+  "lat": 48.20899,
+  "lon": 2.97133,
+  "statut": "nouveau"
+ },
+ {
+  "cle": "node/8075481377",
+  "nom": "Microbrasserie du Saule",
+  "communes": [
+   "Meaux"
+  ],
+  "departement": "77",
+  "adresses": [
+   "7 Rue Aristide Briand"
+  ],
+  "sources": [
+   "osm"
+  ],
+  "personne": false,
+  "sirets": [],
+  "osm": [
+   "node/8075481377"
+  ],
+  "lat": 48.95331,
+  "lon": 2.87171,
+  "site": "http://www.bieresdusaule.fr/",
+  "statut": "ambigu",
+  "fiche": "MICROBRASSERIE DU SAULE"
+ }
+]
