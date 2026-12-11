@@ -312,3 +312,14 @@ pourquoi.
   lui-même** (09/12, code review de S409 : `genereLe` antidaté faisait
   échapper un texte à la grille). Parade : nommer ce qui est exempté par son
   empreinte.
+- **Une heure présente dans le texte ne dit pas son jour** (11/12, revue
+  adverse de S402 : une grille « samedi 9h-12h » passait sur « Lun-ven
+  9h-12h, fermé le week-end », car `horairesSurLaPage` ne vérifie que la
+  présence des heures). Parade : relire chaque jour avec ses heures dans une
+  même partie de la phrase, et un jour fermé là où le texte le dit fermé.
+- **Un champ de lot a un sens ailleurs** (11/12, S402 : `revues` sortait 20
+  fiches « À confirmer » de la file de `lotSuivant`). Parade : avant de
+  remplir un champ d'un schéma partagé, chercher qui le lit.
+- **Joindre deux passages par une espace crée des minutes** (11/12 : « 12h »
+  et « 14h » joints donnent « 12h 14h », lu 12 h 14). Parade : joindre par
+  un séparateur qui n'est pas une heure (« | »).
