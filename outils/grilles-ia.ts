@@ -76,21 +76,27 @@ if (fiches.length === 0) {
 }
 
 const date = new Date().toISOString().slice(0, 10)
+if (existsSync(`curation/ia/grilles-horaires-${date}.json`)) {
+  console.error(`curation/ia/grilles-horaires-${date}.json existe déjà : rien n’est demandé ni écrasé.`)
+  process.exit(1)
+}
 // Le seul point d'appel, plafonné (S387, AGENTS.md §13).
 const r = await proposerGrilles(clientClaude(), fiches, date)
 const fichier: FichierDeGrilles = {
   date,
   modele: r.modele,
   usage: r.usage,
-  lot: {
-    lot: nomDuLotDeGrilles(date),
-    propositions: r.propositions,
-    revues: fiches.map((b) => b.n),
-  },
+  lot: { lot: nomDuLotDeGrilles(date), propositions: r.propositions },
   refus: r.refus,
 }
-mkdirSync('curation/ia', { recursive: true })
 const chemin = `curation/ia/grilles-horaires-${date}.json`
+if (r.propositions.length === 0) {
+  // Rien à relire : aucun fichier, donc aucune PR. Les refus restent dans le journal.
+  console.log(`Aucune grille proposée (${String(r.refus.length)} refus, environ ${String(r.usage.coutUsd)} $) :`)
+  for (const x of r.refus) console.log(`- ${x.n} : ${x.raison}`)
+  process.exit(0)
+}
+mkdirSync('curation/ia', { recursive: true })
 writeFileSync(chemin, `${JSON.stringify(fichier, null, 2)}\n`)
 console.log(
   `Écrit : ${chemin} — ${String(r.propositions.length)} grilles proposées, ${String(r.refus.length)} refus, ` +

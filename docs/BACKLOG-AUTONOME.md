@@ -186,6 +186,6 @@ Au rythme d'un item tous les deux jours, il faut environ un mois. Les plus gros 
 
 | Champ | Valeur |
 |---|---|
-| Dernier déclenchement | 09/12 |
-| Dernier item traité | S409, #378 (la grille « Loi Évin » des textes de l'IA : tournures refusées et mention sanitaire exigée) ; prochain : #327 (S402) |
+| Dernier déclenchement | 11/12 |
+| Dernier item traité | S402, #327 (les grilles d'horaires tirées des notes, proposées par Claude et vérifiées par le code ; aucun lancement encore) ; prochain : #328 (S403) |
 | Déclenchements sans item codable d'affilée | 0 |

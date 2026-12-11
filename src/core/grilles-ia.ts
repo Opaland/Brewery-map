@@ -20,12 +20,32 @@ import { horairesSchema, type Brasserie } from './schema'
  * - une saison, un mois, des vacances (Brasserie des Pics, Les Brasseurs de
  *   la Jonte, 23/11) : une grille partielle ou deux saisons qui se
  *   chevauchent disent « fermé » à tort ;
- * - « sauf », « férié » : une exception que la grille ne sait pas dire.
+ * - « sauf », « férié » : une exception que la grille ne sait pas dire ;
+ * - revue adverse et persona Hugo de S402 : une date chiffrée, « par mois »,
+ *   une note qui dit ses horaires contradictoires ou « à vérifier », une
+ *   réservation, un marché ou une cuisine.
  * Pistes écartées : laisser Claude seul en juger (un oubli coûte un
  * « fermé » faux) ; refuser toute note longue (trop large).
  */
-const PRUDENCE =
-  /rendez-vous|\brdv\b|saison|estiva|hiver|\bete\b|printemps|automne|vacances|ferie|\bsauf\b|janvier|fevrier|\bmars\b|avril|\bmai\b|\bjuin\b|juillet|\baout\b|septembre|octobre|novembre|decembre/
+const PRUDENCE = new RegExp(
+  [
+    // rendez-vous, réservation, demande : pas d'heures d'ouverture au public
+    'rendez-vous', '\\brdv\\b', 'reservation', 'sur demande', '\\bsms\\b',
+    // saisons, mois, vacances, fériés, exceptions (Jean Brasse, Pics, Jonte)
+    'saison', 'estiva', 'hiver', '\\bete\\b', 'printemps', 'automne', 'vacances', 'ferie', '\\bsauf\\b',
+    'janvier', 'fevrier', '\\bmars\\b', 'avril', '\\bmai\\b', '\\bjuin\\b', 'juillet', '\\baout\\b', 'septembre', 'octobre', 'novembre', 'decembre',
+    // une date chiffrée ou une année : une période que la grille perdrait (Amalthée, revue adverse S402)
+    '\\b\\d{1,2}/\\d{1,2}\\b', '\\b20\\d\\d\\b',
+    // pas chaque semaine (Wattbeer : « un samedi par mois »)
+    'par mois', 'du mois', '\\bsur (?:deux|2)\\b',
+    // la note dit elle-même de ne pas reprendre (Brasserie Bleue, Monthermé, L'Altenbière)
+    'contradictoire', 'non repris', 'a verifier', 'garanti', 'ne relit pas',
+    // une autre activité dont les heures se confondraient
+    'cuisine', 'marche',
+    // une phrase qui ressemble à une consigne : une note n'en contient pas
+    'consigne', 'instruction', '\\bignore',
+  ].join('|'),
+)
 
 const simple = (t: string) => t.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
 
@@ -35,9 +55,20 @@ export function notePrudente(note: string): boolean {
 
 type FicheGrille = Pick<Brasserie, 'n' | 'cat' | 'note' | 'src' | 'horaires' | 'contact' | 'fermee'>
 
-/** Les fiches à proposer : sans grille, ouvertes, dont la note cite des horaires sans prudence. */
+/**
+ * Les fiches à proposer : sans grille, ouvertes, d'une catégorie qui admet une
+ * grille (`NATURE_PERMISE` : pas la catégorie 0, refusée d'avance), dont la
+ * note cite des horaires sans prudence.
+ */
 export function fichesAGriller<F extends FicheGrille>(fiches: readonly F[]): F[] {
-  return fiches.filter((b) => b.horaires === undefined && b.fermee === undefined && citeDesHoraires(b.note) && !notePrudente(b.note))
+  return fiches.filter(
+    (b) =>
+      b.horaires === undefined &&
+      b.fermee === undefined &&
+      Object.values(NATURE_PERMISE).some((c) => c.includes(b.cat)) &&
+      citeDesHoraires(b.note) &&
+      !notePrudente(b.note),
+  )
 }
 
 /** Les liens d'une fiche où une grille peut se relire : `src`, puis ceux du contact. */
@@ -51,6 +82,96 @@ const JOURS = ['lun', 'mar', 'mer', 'jeu', 'ven', 'sam', 'dim'] as const
 const NATURE_PERMISE: Record<'accueil' | 'vente', readonly number[]> = {
   accueil: [1, 4],
   vente: [1, 2],
+}
+
+const NOMS_DE_JOURS: Readonly<Record<string, number>> = {
+  lundi: 0,
+  lun: 0,
+  mardi: 1,
+  mar: 1,
+  mercredi: 2,
+  mer: 2,
+  jeudi: 3,
+  jeu: 3,
+  vendredi: 4,
+  ven: 4,
+  samedi: 5,
+  sam: 5,
+  dimanche: 6,
+  dim: 6,
+}
+const JOUR = '(lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche|lun|mar|mer|jeu|ven|sam|dim)s?\\b\\.?'
+const PLAGE = new RegExp(`\\b${JOUR}\\s*(?:-|–|a|au|jusqu'au)\\s*${JOUR}`, 'g')
+const UN_JOUR = new RegExp(`\\b${JOUR}`, 'g')
+
+/** Les jours qu'une partie de phrase nomme : un jour, une plage (« lun-ven », « du mardi au samedi »), la semaine entière ou le week-end. */
+function joursNommes(partie: string): Set<number> {
+  const jours = new Set<number>()
+  if (/tous les jours|7 ?j(?:ours)?(?: sur |\/)7|\b7\/7\b/.test(partie)) for (let j = 0; j < 7; j++) jours.add(j)
+  if (/week-?end/.test(partie)) [5, 6].forEach((j) => jours.add(j))
+  const reste = partie.replace(PLAGE, (_m, a: string, b: string) => {
+    const d = NOMS_DE_JOURS[a] ?? 0
+    const f = NOMS_DE_JOURS[b] ?? 0
+    for (let j = d; ; j = (j + 1) % 7) {
+      jours.add(j)
+      if (j === f) break
+    }
+    return ' '
+  })
+  for (const m of reste.matchAll(UN_JOUR)) {
+    const j = NOMS_DE_JOURS[m[1] ?? '']
+    if (j !== undefined) jours.add(j)
+  }
+  return jours
+}
+
+/**
+ * Les parties de l'extrait (coupées aux virgules, points, points-virgules et
+ * parenthèses), chacune avec les jours qu'elle nomme et si elle les dit
+ * fermés. Une partie sans jour (« Lun-ven 9h-12h, 14h-18h ») reprend ceux de
+ * la précédente. Revue adverse S402 : sans cela, une heure de la note pouvait
+ * aller à n'importe quel jour.
+ */
+function partiesDeLExtrait(extrait: string): { texte: string; jours: Set<number>; fermee: boolean }[] {
+  let precedents = new Set<number>()
+  return simple(extrait)
+    .split(/[,;.()]/)
+    .filter((t) => t.trim() !== '')
+    .map((texte) => {
+      const nommes = joursNommes(texte)
+      const jours = nommes.size > 0 ? nommes : precedents
+      precedents = jours
+      return { texte, jours, fermee: /\bferme/.test(texte) }
+    })
+}
+
+/**
+ * Chaque jour que la grille donne est dit dans une même partie de l'extrait :
+ * ouvert avec ses heures, ou fermé pour un jour `[]`. Contrôle de forme, pas
+ * de sens : il ne sait pas si une heure est celle du bar ou de la boutique.
+ */
+function defautsDeJours(g: Readonly<Record<string, unknown>>, extrait: string): string[] {
+  const parties = partiesDeLExtrait(extrait)
+  const defauts: string[] = []
+  JOURS.forEach((nom, j) => {
+    const jour = g[nom]
+    if (jour === undefined) return
+    if (Array.isArray(jour) && jour.length === 0) {
+      if (!parties.some((p) => p.fermee && p.jours.has(j))) defauts.push(`${nom} dit fermé sans que l'extrait le dise`)
+      return
+    }
+    const ouvertes = parties.filter((p) => !p.fermee && p.jours.has(j))
+    if (ouvertes.length === 0) {
+      defauts.push(`${nom} absent de l'extrait`)
+      return
+    }
+    if (Array.isArray(jour)) {
+      const absentes = horairesSurLaPage({ [nom]: jour }, ouvertes.map((p) => p.texte).join(' | '))
+      // Joindre par « | » : « 12h 14h » se lirait 12 h 14 (horairesSurLaPage).
+      if (absentes.length > 0) defauts.push(`heures sans leur jour dans l'extrait : ${absentes.join(', ')}`)
+    }
+  })
+  return defauts
 }
 
 /**
@@ -81,6 +202,7 @@ export function defautsDeGrille(bloc: unknown, extrait: string, b: FicheGrille):
   const absentes = horairesSurLaPage(g, b.note)
   if (absentes.length > 0) defauts.push(`heures absentes de la note : ${absentes.join(', ')}`)
   if (extrait.trim() === '' || !b.note.includes(extrait)) defauts.push('extrait absent de la note')
+  else defauts.push(...defautsDeJours(g, extrait))
   return defauts
 }
 
@@ -124,6 +246,9 @@ export function erreursDuFichierDeGrilles(brut: unknown, fiches: readonly FicheG
   const erreurs: string[] = []
   if (f.lot.lot !== nomDuLotDeGrilles(f.date)) erreurs.push(`le lot s'appelle « ${f.lot.lot} », pas « ${nomDuLotDeGrilles(f.date)} »`)
   if ((f.lot.ajouts ?? []).length > 0 || (f.lot.retraits ?? []).length > 0) erreurs.push('un lot de grilles ne crée ni ne retire de fiche')
+  // `revues` dit « catégorie revue » et sort la fiche de la file « À confirmer » (lotSuivant) : un lot de grilles ne revoit pas la catégorie (revue adverse S402).
+  if (f.lot.revues !== undefined) erreurs.push('un lot de grilles ne déclare aucune fiche revue')
+  if (f.lot.propositions.length === 0) erreurs.push('aucune proposition : rien à relire')
   const lu = lireLot(f.lot, f.date)
   if (!lu.ok) erreurs.push(...lu.erreurs)
   const aGriller = new Map(fichesAGriller(fiches).map((b) => [b.n, b]))

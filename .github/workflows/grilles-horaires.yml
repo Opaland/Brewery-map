@@ -144,7 +144,7 @@ jobs:
           ERREUR="${RUNNER_TEMP:-/tmp}/gh-pr-create.err"
           if ! gh pr create --base main --head "$BRANCHE" \
             --title "Grilles d'horaires du $DATE, proposées par Claude (à relire)" \
-            --body "Grilles tirées des notes par Claude (S402) ; chaque heure retrouvée dans la note par le code, puis le fichier revalidé sans clé par ce workflow. Rien n'entre dans data/ : relire chaque heure sur sa page source (npx tsx outils/curation.ts controler curation/ia-grilles-$DATE.json), puis appliquer par la règle du 21/10. La CI ne se lance pas d’elle-même sur une PR ouverte par GitHub Actions : la fermer puis la rouvrir pour la lancer." 2>"$ERREUR"; then
+            --body "Grilles tirées des notes par Claude (S402) ; chaque heure retrouvée dans la note par le code, puis le fichier revalidé sans clé par ce workflow. Rien n'entre dans data/ : relire chaque heure sur sa page source (npx tsx outils/curation.ts controler curation/ia-grilles-$DATE.json), puis appliquer par la règle du 21/10, dans une PR à part, après le merge de celle-ci (le validateur relit data/ au commit de ce fichier). La CI ne se lance pas d’elle-même sur une PR ouverte par GitHub Actions : la fermer puis la rouvrir pour la lancer." 2>"$ERREUR"; then
             cat "$ERREUR" >&2
             LIEN="${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/compare/main...${BRANCHE}?expand=1"
             {
@@ -153,7 +153,7 @@ jobs:
               echo "Le fichier est poussé sur la branche \`${BRANCHE}\`. Pour ouvrir sa PR à la main : ${LIEN}"
               echo
               if grep -q "not permitted to create or approve pull requests" "$ERREUR"; then
-                echo "GitHub refuse que ses Actions ouvrent une PR : Settings → Actions → General, cocher « Allow GitHub Actions to create and approve pull requests »."
+                echo "GitHub refuse que ses Actions ouvrent une PR : Settings → Actions → General, cocher « Allow GitHub Actions to create and approve pull requests », puis faire un nouveau lancement (« Re-run » repousserait la même branche, et chaque lancement appelle Claude)."
               else
                 echo "Cause non reconnue : voir l'erreur ci-dessous et le journal de l'étape."
               fi

@@ -214,8 +214,9 @@ describe('CODEOWNERS', () => {
   })
 })
 
-describe('S380 : le mot du mois rédigé par Claude', () => {
-  const texte = readFileSync('.github/workflows/mot-du-mois.yml', 'utf8')
+// S380, puis S402 : chaque workflow qui fait écrire Claude (revue adverse S402).
+describe.each(['mot-du-mois.yml', 'grilles-horaires.yml'])('S380 : %s, rédigé par Claude', (fichier) => {
+  const texte = readFileSync(`.github/workflows/${fichier}`, 'utf8')
   const [rediger = '', proposer = ''] = texte.split(/^ {2}proposer:$/m)
 
   it('ne se lance qu’à la main', () => {
@@ -248,8 +249,11 @@ describe('S380 (suite) : un workflow que GitHub refuse ne tourne jamais', () => 
   })
 })
 
-describe('S388 (#322) : quand GitHub refuse la PR du mot du mois, le run dit quoi faire', () => {
-  const texte = readFileSync('.github/workflows/mot-du-mois.yml', 'utf8')
+describe.each([
+  { fichier: 'mot-du-mois.yml', variables: { MOIS: '2026-12' }, branche: 'ia/mot-du-mois-2026-12-42' },
+  { fichier: 'grilles-horaires.yml', variables: { DATE: '2026-12-11' }, branche: 'ia/grilles-horaires-2026-12-11-42' },
+])('S388 (#322) : quand GitHub refuse la PR de $fichier, le run dit quoi faire', ({ fichier, variables, branche }) => {
+  const texte = readFileSync(`.github/workflows/${fichier}`, 'utf8')
   const depuis = texte.slice(texte.indexOf('- name: Ouvrir la PR'))
   const bloc = depuis.slice(depuis.indexOf('run: |') + 'run: |'.length)
   const lignes = bloc.split('\n').slice(1)
@@ -280,7 +284,7 @@ describe('S388 (#322) : quand GitHub refuse la PR du mot du mois, le run dit quo
           stdio: 'pipe',
           env: {
             PATH: `${bin}:${process.env.PATH ?? ''}`,
-            MOIS: '2026-12',
+            ...variables,
             GITHUB_RUN_ID: '42',
             GITHUB_REPOSITORY: 'Opaland/Brewery-map',
             GITHUB_SERVER_URL: 'https://github.com',
@@ -309,7 +313,7 @@ describe('S388 (#322) : quand GitHub refuse la PR du mot du mois, le run dit quo
     expect(resume).toContain('nouveau lancement')
     expect(resume).toContain('Settings → Actions → General')
     expect(resume).toContain(
-      'https://github.com/Opaland/Brewery-map/compare/main...ia/mot-du-mois-2026-12-42?expand=1',
+      `https://github.com/Opaland/Brewery-map/compare/main...${branche}?expand=1`,
     )
   })
 
@@ -325,6 +329,6 @@ describe('S388 (#322) : quand GitHub refuse la PR du mot du mois, le run dit quo
     expect(resume).toContain('HTTP 502: Bad Gateway')
     expect(resume).toContain('Cause non reconnue')
     expect(resume).not.toContain('Allow GitHub Actions')
-    expect(resume).toContain('compare/main...ia/mot-du-mois-2026-12-42?expand=1')
+    expect(resume).toContain(`compare/main...${branche}?expand=1`)
   })
 })
