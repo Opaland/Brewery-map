@@ -1,0 +1,80 @@
+{
+ "candidat": "sirene:879599850",
+ "ajout": {
+  "fiche": {
+   "n": "Microbrasserie Second Degré",
+   "c": "Magny-le-Hongre",
+   "d": "77",
+   "lat": 48.86504,
+   "lon": 2.81354,
+   "km": 383.8,
+   "cat": 1,
+   "conf": "moyenne",
+   "note": "La brasserie accueille dans sa salle, au bar ou en terrasse, du lundi au samedi en soirée (le samedi aussi le matin). Ses canettes se prennent à emporter, et la commande en ligne se retire sur place.",
+   "addr": "10 rue de l'église, 77700 Magny-le-Hongre",
+   "src": "https://www.auseconddegre.com/taproom/",
+   "coordPrecision": "address",
+   "beers": [],
+   "contact": {
+    "tel": "09 74 64 00 55",
+    "site": "https://www.auseconddegre.com/",
+    "source": "https://www.auseconddegre.com/taproom/",
+    "verifieLe": "2026-12-11"
+   },
+   "horaires": [
+    {
+     "nature": "accueil",
+     "source": "https://www.auseconddegre.com/taproom/",
+     "lun": [
+      [
+       "17:00",
+       "23:00"
+      ]
+     ],
+     "mar": [
+      [
+       "17:00",
+       "23:00"
+      ]
+     ],
+     "mer": [
+      [
+       "17:00",
+       "23:00"
+      ]
+     ],
+     "jeu": [
+      [
+       "17:00",
+       "23:00"
+      ]
+     ],
+     "ven": [
+      [
+       "17:00",
+       "00:00"
+      ]
+     ],
+     "sam": [
+      [
+       "09:00",
+       "13:30"
+      ],
+      [
+       "16:00",
+       "00:00"
+      ]
+     ],
+     "verifieLe": "2026-12-11"
+    }
+   ]
+  },
+  "verifieLe": "2026-12-11",
+  "sources": [
+   "https://www.auseconddegre.com/taproom/",
+   "https://data.geopf.fr/geocodage/search?q=10+rue+de+l%27%C3%A9glise%2C+77700+Magny-le-Hongre&limit=5"
+  ],
+  "extrait": "viens boire un verre à la microbrasserie entre les cuves, au bar ou en terrasse.",
+  "choix": "Catégorie 1 : la page taproom du site officiel donne l'accueil avec ses horaires ; la boutique en ligne du même site (auseconddegre.shop, relue brute le 11/12) dit « SERVIES BIEN FRAÎCHES À LA PRESSION OU DISPOS EN CANETTES À EMPORTER » et « Click & Collect à la micro ». Confiance moyenne : la vente à emporter est lue sur la boutique en ligne, pas sur la page taproom, et n'a pas d'horaires propres (pas de grille de vente). Téléphone : 09 74 64 00 55, fixe de la page taproom ; un autre numéro, lu sur un annuaire seul, n'est pas repris. Aucune page Untappd trouvée. Le 429 du premier passage a disparu : le site répond, relu brut le 11/12."
+ }
+}

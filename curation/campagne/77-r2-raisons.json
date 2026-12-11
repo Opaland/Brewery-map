@@ -1,1 +1,7 @@
-{}
+{
+ "sirene:944836030": "relu le 11/12 (deuxième passage) : quatre recherches ; un annuaire de producteurs seul (jours-de-marche.fr), ni site, ni Untappd, ni office",
+ "sirene:828294934": "relu le 11/12 (deuxième passage) : l'office de Fontainebleau confirme l'existence (adresse, horaires) mais ne dit ni vente ni accueil ; le domaine du site est toujours en vente ; aucun Untappd",
+ "sirene:908373681": "relu le 11/12 (deuxième passage) : site en 503 et établissement fermé depuis le 01/12/2022 d'après l'avis SIRENE ; pas proposée comme ouverte",
+ "node/8075481377": "même établissement que sirene:908373681 (Microbrasserie du Saule), non proposé",
+ "node/3515448663": "même brasserie que sirene:802738146 (Crazy Hops, 1 rue de la Tuilerie, Vaux-sur-Lunain)"
+}
