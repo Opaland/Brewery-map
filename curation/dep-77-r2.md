@@ -33,7 +33,7 @@ Catégories proposées : 1 « acheter et consommer », 0 « acheter seulement »
 - km : (vide) → 312.7
 - cat : (vide) → 0 (À confirmer)
 - conf : (vide) → (vide)
-- note : (vide) → La brasserie existe, avec son site et sa page Untappd, mais ne dit ni vente régulière ni accueil : son site renvoie vers ses revendeurs et n'annonce qu'une journée portes ouvertes. Appelez avant d'y aller.
+- note : (vide) → La brasserie existe, avec son site, qui renvoie vers sa page Untappd, mais ne dit ni vente régulière ni accueil : il renvoie vers ses revendeurs, et n'a annoncé qu'une journée portes ouvertes, le 6 décembre 2025. Appelez avant d'y aller.
 - addr : (vide) → 1 rue de la Tuilerie, 77710 Vaux-sur-Lunain
 - src : (vide) → https://www.crazyhops.fr/
 - coordPrecision : (vide) → address
@@ -51,7 +51,7 @@ Extrait lu : « Nichée dans le charmant village de Vaux-sur-Lunain (Sud 77), la
 
 Choix du vérificateur : Catégorie 0 : le site officiel (relu brut le 11/12) dit « N'hésitez pas à contacter directement nos revendeurs pour vérifier si nos bières sont bien en stock » et annonce une seule journée portes ouvertes (6 décembre 2025) avec « Vente sur place et déstockage » ; aucune vente régulière ni accueil. La fiche de l'office (Cirkwi, Gâtinais-Val de Loing) dit une « Dégustation » le jeudi dès 10 h sans heure de fin ni vente : pas de grille. Téléphone : la brasserie publie deux portables et aucun fixe (« 07 75 74 30 89 / 06 70 29 54 98 ») ; le second, que l'office reprend aussi, est retenu. Untappd : lien écrit sur le site. Le point OSM node/3515448663 (Chéroy, rue de la Tuilerie) est le même lieu ; l'adresse postale du site dit Vaux-sur-Lunain.
 
-**Aperçu de la fiche** (état du moment calculé le vendredi 11 décembre 2026 à 08:03, heure de Paris) :
+**Aperçu de la fiche** (état du moment calculé le vendredi 11 décembre 2026 à 08:11, heure de Paris) :
 
 > - Ce qu’on peut y faire
 > - À confirmer
@@ -75,9 +75,9 @@ Choix du vérificateur : Catégorie 0 : le site officiel (relu brut le 11/12) di
 - km : (vide) → 383.8
 - cat : (vide) → 1 (Acheter et consommer sur place)
 - conf : (vide) → moyenne
-- note : (vide) → La brasserie accueille dans sa salle, au bar ou en terrasse, du lundi au samedi en soirée (le samedi aussi le matin). Ses canettes se prennent à emporter, et la commande en ligne se retire sur place.
+- note : (vide) → La brasserie sert ses bières à la pression et vend ses canettes à emporter ; la commande en ligne se retire sur place. Sa page taproom donne les horaires de la salle, du lundi au samedi en soirée, et le samedi aussi le matin.
 - addr : (vide) → 10 rue de l'église, 77700 Magny-le-Hongre
-- src : (vide) → https://www.auseconddegre.com/taproom/
+- src : (vide) → https://auseconddegre.shop/
 - coordPrecision : (vide) → address
 - beers : (vide) → []
 - contact.tel : (vide) → 09 74 64 00 55
@@ -95,18 +95,18 @@ Choix du vérificateur : Catégorie 0 : le site officiel (relu brut le 11/12) di
 - horaires.0.verifieLe : (vide) → 2026-12-11
 - verifieLe : (vide) → 2026-12-11
 
-Sources (vérifiée le 2026-12-11) : https://www.auseconddegre.com/taproom/ ; https://data.geopf.fr/geocodage/search?q=10+rue+de+l%27%C3%A9glise%2C+77700+Magny-le-Hongre&limit=5
+Sources (vérifiée le 2026-12-11) : https://auseconddegre.shop/ ; https://www.auseconddegre.com/taproom/ ; https://data.geopf.fr/geocodage/search?q=10+rue+de+l%27%C3%A9glise%2C+77700+Magny-le-Hongre&limit=5
 
-Extrait lu : « viens boire un verre à la microbrasserie entre les cuves, au bar ou en terrasse. »
+Extrait lu : « SERVIES BIEN FRAÎCHES À LA PRESSION OU DISPOS EN CANETTES À EMPORTER »
 
-Choix du vérificateur : Catégorie 1 : la page taproom du site officiel donne l'accueil avec ses horaires ; la boutique en ligne du même site (auseconddegre.shop, relue brute le 11/12) dit « SERVIES BIEN FRAÎCHES À LA PRESSION OU DISPOS EN CANETTES À EMPORTER » et « Click & Collect à la micro ». Confiance moyenne : la vente à emporter est lue sur la boutique en ligne, pas sur la page taproom, et n'a pas d'horaires propres (pas de grille de vente). Téléphone : 09 74 64 00 55, fixe de la page taproom ; un autre numéro, lu sur un annuaire seul, n'est pas repris. Aucune page Untappd trouvée. Le 429 du premier passage a disparu : le site répond, relu brut le 11/12.
+Choix du vérificateur : Catégorie 1 : la boutique en ligne du site officiel (auseconddegre.shop, relue brute le 11/12) dit « SERVIES BIEN FRAÎCHES À LA PRESSION OU DISPOS EN CANETTES À EMPORTER » et « Click & Collect à la micro » ; la page taproom (relue brute) dit « viens boire un verre à la microbrasserie entre les cuves, au bar ou en terrasse » et donne, sous « RETROUVE-NOUS À LA MICRO », les horaires repris en accueil, samedi matin compris (persona Cédric : la page range ce créneau sous la micro, sans le distinguer). Confiance moyenne : la vente à emporter n'a pas d'horaires propres (pas de grille de vente). Téléphone : 09 74 64 00 55, fixe de la page taproom ; un autre numéro, lu sur un annuaire seul, n'est pas repris. Aucune page Untappd trouvée. Le 429 du premier passage a disparu.
 
-**Aperçu de la fiche** (état du moment calculé le vendredi 11 décembre 2026 à 08:03, heure de Paris) :
+**Aperçu de la fiche** (état du moment calculé le vendredi 11 décembre 2026 à 08:11, heure de Paris) :
 
 > - Ce qu’on peut y faire
 > - Acheter et consommer sur place
 > - Maintenant
-> - À 8 h 03 (heure de Paris), accueil du public : fermé, d’après les horaires publiés. Prochaine ouverture : aujourd’hui à 17 h.
+> - À 8 h 11 (heure de Paris), accueil du public : fermé, d’après les horaires publiés. Prochaine ouverture : aujourd’hui à 17 h.
 > - Adresse
 > - 10 rue de l'église, 77700 Magny-le-Hongre
 > - Pas encore dans la fiche : ses bières.
@@ -124,6 +124,6 @@ Choix du vérificateur : Catégorie 1 : la page taproom du site officiel donne l
 > - Samedi | 9 h – 13 h 30, 16 h – minuit
 > - Dimanche | non précisé
 > - Ils peuvent avoir changé depuis : la source ne dit pas jusqu’à quand ils valent.
-> - Lu sur [auseconddegre.com](https://www.auseconddegre.com/taproom/) le 11 décembre 2026. La source cite la vente ou l’accueil, avec des réserves ou des manques.
+> - Lu sur [auseconddegre.shop](https://auseconddegre.shop/) le 11 décembre 2026. Lu sur [auseconddegre.com](https://www.auseconddegre.com/taproom/) le 11 décembre 2026. La source cite la vente ou l’accueil, avec des réserves ou des manques.
 
-Empreinte du lot : 1d39508f1612
+Empreinte du lot : 8e78eefc7bf7

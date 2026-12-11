@@ -12,7 +12,7 @@
     "km": 312.7,
     "cat": 0,
     "conf": "",
-    "note": "La brasserie existe, avec son site et sa page Untappd, mais ne dit ni vente régulière ni accueil : son site renvoie vers ses revendeurs et n'annonce qu'une journée portes ouvertes. Appelez avant d'y aller.",
+    "note": "La brasserie existe, avec son site, qui renvoie vers sa page Untappd, mais ne dit ni vente régulière ni accueil : il renvoie vers ses revendeurs, et n'a annoncé qu'une journée portes ouvertes, le 6 décembre 2025. Appelez avant d'y aller.",
     "addr": "1 rue de la Tuilerie, 77710 Vaux-sur-Lunain",
     "src": "https://www.crazyhops.fr/",
     "coordPrecision": "address",
@@ -43,9 +43,9 @@
     "km": 383.8,
     "cat": 1,
     "conf": "moyenne",
-    "note": "La brasserie accueille dans sa salle, au bar ou en terrasse, du lundi au samedi en soirée (le samedi aussi le matin). Ses canettes se prennent à emporter, et la commande en ligne se retire sur place.",
+    "note": "La brasserie sert ses bières à la pression et vend ses canettes à emporter ; la commande en ligne se retire sur place. Sa page taproom donne les horaires de la salle, du lundi au samedi en soirée, et le samedi aussi le matin.",
     "addr": "10 rue de l'église, 77700 Magny-le-Hongre",
-    "src": "https://www.auseconddegre.com/taproom/",
+    "src": "https://auseconddegre.shop/",
     "coordPrecision": "address",
     "beers": [],
     "contact": {
@@ -104,11 +104,12 @@
    },
    "verifieLe": "2026-12-11",
    "sources": [
+    "https://auseconddegre.shop/",
     "https://www.auseconddegre.com/taproom/",
     "https://data.geopf.fr/geocodage/search?q=10+rue+de+l%27%C3%A9glise%2C+77700+Magny-le-Hongre&limit=5"
    ],
-   "extrait": "viens boire un verre à la microbrasserie entre les cuves, au bar ou en terrasse.",
-   "choix": "Catégorie 1 : la page taproom du site officiel donne l'accueil avec ses horaires ; la boutique en ligne du même site (auseconddegre.shop, relue brute le 11/12) dit « SERVIES BIEN FRAÎCHES À LA PRESSION OU DISPOS EN CANETTES À EMPORTER » et « Click & Collect à la micro ». Confiance moyenne : la vente à emporter est lue sur la boutique en ligne, pas sur la page taproom, et n'a pas d'horaires propres (pas de grille de vente). Téléphone : 09 74 64 00 55, fixe de la page taproom ; un autre numéro, lu sur un annuaire seul, n'est pas repris. Aucune page Untappd trouvée. Le 429 du premier passage a disparu : le site répond, relu brut le 11/12."
+   "extrait": "SERVIES BIEN FRAÎCHES À LA PRESSION OU DISPOS EN CANETTES À EMPORTER",
+   "choix": "Catégorie 1 : la boutique en ligne du site officiel (auseconddegre.shop, relue brute le 11/12) dit « SERVIES BIEN FRAÎCHES À LA PRESSION OU DISPOS EN CANETTES À EMPORTER » et « Click & Collect à la micro » ; la page taproom (relue brute) dit « viens boire un verre à la microbrasserie entre les cuves, au bar ou en terrasse » et donne, sous « RETROUVE-NOUS À LA MICRO », les horaires repris en accueil, samedi matin compris (persona Cédric : la page range ce créneau sous la micro, sans le distinguer). Confiance moyenne : la vente à emporter n'a pas d'horaires propres (pas de grille de vente). Téléphone : 09 74 64 00 55, fixe de la page taproom ; un autre numéro, lu sur un annuaire seul, n'est pas repris. Aucune page Untappd trouvée. Le 429 du premier passage a disparu."
   }
  ]
 }

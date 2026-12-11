@@ -36278,5 +36278,97 @@
     "verifieLe": "2026-12-09"
    }
   ]
+ },
+ {
+  "n": "Crazy Hops",
+  "c": "Vaux-sur-Lunain",
+  "d": "77",
+  "lat": 48.20982,
+  "lon": 2.97117,
+  "km": 312.7,
+  "cat": 0,
+  "conf": "",
+  "note": "La brasserie existe, avec son site, qui renvoie vers sa page Untappd, mais ne dit ni vente régulière ni accueil : il renvoie vers ses revendeurs, et n'a annoncé qu'une journée portes ouvertes, le 6 décembre 2025. Appelez avant d'y aller.",
+  "addr": "1 rue de la Tuilerie, 77710 Vaux-sur-Lunain",
+  "src": "https://www.crazyhops.fr/",
+  "coordPrecision": "address",
+  "beers": [],
+  "verifieLe": "2026-12-11",
+  "contact": {
+   "tel": "06 70 29 54 98",
+   "site": "https://www.crazyhops.fr/",
+   "untappd": "https://untappd.com/CrazyHops",
+   "source": "https://www.crazyhops.fr/",
+   "verifieLe": "2026-12-11"
+  }
+ },
+ {
+  "n": "Microbrasserie Second Degré",
+  "c": "Magny-le-Hongre",
+  "d": "77",
+  "lat": 48.86504,
+  "lon": 2.81354,
+  "km": 383.8,
+  "cat": 1,
+  "conf": "moyenne",
+  "note": "La brasserie sert ses bières à la pression et vend ses canettes à emporter ; la commande en ligne se retire sur place. Sa page taproom donne les horaires de la salle, du lundi au samedi en soirée, et le samedi aussi le matin.",
+  "addr": "10 rue de l'église, 77700 Magny-le-Hongre",
+  "src": "https://auseconddegre.shop/",
+  "coordPrecision": "address",
+  "beers": [],
+  "verifieLe": "2026-12-11",
+  "contact": {
+   "tel": "09 74 64 00 55",
+   "site": "https://www.auseconddegre.com/",
+   "source": "https://www.auseconddegre.com/taproom/",
+   "verifieLe": "2026-12-11"
+  },
+  "horaires": [
+   {
+    "nature": "accueil",
+    "lun": [
+     [
+      "17:00",
+      "23:00"
+     ]
+    ],
+    "mar": [
+     [
+      "17:00",
+      "23:00"
+     ]
+    ],
+    "mer": [
+     [
+      "17:00",
+      "23:00"
+     ]
+    ],
+    "jeu": [
+     [
+      "17:00",
+      "23:00"
+     ]
+    ],
+    "ven": [
+     [
+      "17:00",
+      "00:00"
+     ]
+    ],
+    "sam": [
+     [
+      "09:00",
+      "13:30"
+     ],
+     [
+      "16:00",
+      "00:00"
+     ]
+    ],
+    "source": "https://www.auseconddegre.com/taproom/",
+    "verifieLe": "2026-12-11"
+   }
+  ]
  }
 ]

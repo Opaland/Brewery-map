@@ -106,6 +106,18 @@ pourquoi.
 - **Un lecteur sous charge fait dépasser un test à 5 s** (09/12 : `fins-de-ligne`
   a mis 8,6 s pendant que deux lecteurs tournaient). Parade : committer quand
   les agents ont fini ; le même commit passe ensuite.
+- **La catégorie s'appuie sur la page `src`** (11/12, persona Cédric sur
+  Second Degré : la vente à emporter n'était écrite que sur la boutique en
+  ligne, absente des sources de la fiche). Parade : mettre en `src` la page
+  qui porte la phrase de la catégorie ; les horaires et le contact gardent
+  leur propre source.
+- **Un extrait sur deux éléments de la page n'est pas un passage**
+  (11/12, Crazy Hops : « PORTES OUVERTES CRAZY HOPS » et la date sont deux
+  lignes). Parade : relire l'extrait dans le texte nettoyé, ligne par ligne,
+  et en prendre un tenu sur une seule ligne.
+- **Une note au présent sur un événement passé est fausse** (11/12, Crazy
+  Hops : « n'annonce qu'une journée portes ouvertes » datée de 2025). Parade :
+  dater l'événement et l'écrire au passé.
 - **L'état de la routine peut ranger un candidat dans le mauvais département**
   (08/12 : « 95-r2, dont Respekt », alors que Respekt est dans `dep-78.md`).
   Parade : avant d'écrire un nom dans l'état, le chercher dans
