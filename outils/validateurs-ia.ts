@@ -11,6 +11,8 @@ import ts from 'typescript'
 import { ecarts, faitsDuMois, faitsSchema, motDuMoisSchema, sansEcart, type FicheDuMois } from '../src/core/mot-du-mois'
 import { NOUVEAUTES } from '../src/core/nouveautes'
 import { erreursDeRegistre, nomsDesFaits } from '../src/core/registre-evin'
+import { erreursDuFichierDeGrilles } from '../src/core/grilles-ia'
+import type { Brasserie } from '../src/core/schema'
 
 /**
  * Quand on valide (S422) :
@@ -81,18 +83,49 @@ function depotAuCommit(
   racine: string,
   duJour: FicheDuMois[],
 ): { fiches: FicheDuMois[]; nouveautes: typeof NOUVEAUTES } | string {
-  let commit: string
+  return relireAuCommit(chemin, racine, { fiches: duJour, nouveautes: NOUVEAUTES }, (commit) => ({
+    fiches: JSON.parse(git(racine, ['show', `${commit}:data/breweries.json`])) as FicheDuMois[],
+    nouveautes: nouveautesDuSource(git(racine, ['show', `${commit}:src/core/nouveautes.ts`])),
+  }))
+}
+
+/**
+ * Ce que `lire` relit au dernier commit du fichier `chemin` ; `duJour` si le
+ * fichier n'est pas committé ou a changé depuis. Une seule règle pour tous
+ * les validateurs d'archive (§4).
+ */
+function relireAuCommit<T>(chemin: string, racine: string, duJour: T, lire: (commit: string) => T): T | string {
   try {
-    commit = git(racine, ['log', '-1', '--format=%H', '--', chemin]).trim()
-    if (commit === '' || git(racine, ['status', '--porcelain', '--', chemin]).trim() !== '') {
-      return { fiches: duJour, nouveautes: NOUVEAUTES }
-    }
-    const fiches = JSON.parse(git(racine, ['show', `${commit}:data/breweries.json`])) as FicheDuMois[]
-    const nouveautes = nouveautesDuSource(git(racine, ['show', `${commit}:src/core/nouveautes.ts`]))
-    return { fiches, nouveautes }
+    const commit = git(racine, ['log', '-1', '--format=%H', '--', chemin]).trim()
+    if (commit === '' || git(racine, ['status', '--porcelain', '--', chemin]).trim() !== '') return duJour
+    return lire(commit)
   } catch {
     return 'historique git illisible : impossible de relire le dépôt au commit du fichier'
   }
+}
+
+/**
+ * Les grilles d'horaires proposées par Claude (S402) : le fichier est rejugé
+ * contre `data/` (`erreursDuFichierDeGrilles`). En archive, contre `data/`
+ * au commit du fichier : une grille appliquée ensuite rendrait sinon la fiche
+ * « déjà grillée ».
+ */
+export function validerGrilles(chemin: string, moment: MomentIa = 'redaction', racine = '.'): string[] {
+  let brut: unknown
+  try {
+    brut = JSON.parse(readFileSync(chemin, 'utf8'))
+  } catch {
+    return ['JSON illisible']
+  }
+  const date = /grilles-horaires-(\d{4}-\d{2}-\d{2})\.json$/.exec(chemin)?.[1]
+  if (date === undefined || (brut as { date?: unknown } | null)?.date !== date) return ['la date du fichier ne correspond pas à son nom']
+  const duJour = JSON.parse(readFileSync(join(racine, 'data/breweries.json'), 'utf8')) as Brasserie[]
+  const fiches =
+    moment === 'archive'
+      ? relireAuCommit(chemin, racine, duJour, (commit) => JSON.parse(git(racine, ['show', `${commit}:data/breweries.json`])) as Brasserie[])
+      : duJour
+  if (typeof fiches === 'string') return [fiches]
+  return erreursDuFichierDeGrilles(brut, fiches)
 }
 
 function nouveautesDuSource(source: string): typeof NOUVEAUTES {
@@ -108,4 +141,7 @@ function nouveautesDuSource(source: string): typeof NOUVEAUTES {
   return liste as typeof NOUVEAUTES
 }
 
-export const VALIDATEURS_IA: readonly ValidateurIa[] = [{ motif: /^mot-du-mois-\d{4}-\d{2}\.json$/, valider: validerMotDuMois }]
+export const VALIDATEURS_IA: readonly ValidateurIa[] = [
+  { motif: /^mot-du-mois-\d{4}-\d{2}\.json$/, valider: validerMotDuMois },
+  { motif: /^grilles-horaires-\d{4}-\d{2}-\d{2}\.json$/, valider: validerGrilles },
+]
