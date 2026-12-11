@@ -11,10 +11,10 @@ où reprendre.
 
 | Champ | Valeur |
 |---|---|
-| Département en cours | relances, la plus ancienne d'abord : la prochaine est la Seine-et-Marne (77-r2), puis les autres « à relancer » |
+| Département en cours | relances, la plus ancienne d'abord : la prochaine est la suivante des autres « à relancer » (la plus ancienne d'abord) |
 | Essais sur ce département | 0 |
 | Issue du département | aucune ouverte pour les relances sans fiche ; #311 (Jura) et #308 (le 90) attendent Cédric |
-| Dernier département terminé | relance de l'Essonne, 91-r2 (10/12) : aucune fiche, trois candidats sans source publique (Inkraft derrière une page de connexion, la Brasserie Fondamentale sans rien à Brouy, une enseigne d'entrepreneur introuvable), aucun « à relancer » ; 957 fiches, OSM à 533 |
+| Dernier département terminé | relance de la Seine-et-Marne, 77-r2 (11/12) : Microbrasserie Second Degré (Magny-le-Hongre, catégorie 1) et Crazy Hops (Vaux-sur-Lunain, catégorie 0), 959 fiches, OSM à 531 ; Brew For Fun (annuaire seul), Bacotte (office seul, site en vente) et la Microbrasserie du Saule (fermée d'après SIRENE) sans « à relancer » |
 
 **File** : les relances « à relancer », un département par jour, puis
 compléter les fiches existantes (téléphones, horaires, bières).

@@ -1,0 +1,81 @@
+{
+ "candidat": "sirene:879599850",
+ "ajout": {
+  "fiche": {
+   "n": "Microbrasserie Second Degré",
+   "c": "Magny-le-Hongre",
+   "d": "77",
+   "lat": 48.86504,
+   "lon": 2.81354,
+   "km": 383.8,
+   "cat": 1,
+   "conf": "moyenne",
+   "note": "La brasserie sert ses bières à la pression et vend ses canettes à emporter ; la commande en ligne se retire sur place. Sa page taproom donne les horaires de la salle, du lundi au samedi en soirée, et le samedi aussi le matin.",
+   "addr": "10 rue de l'église, 77700 Magny-le-Hongre",
+   "src": "https://auseconddegre.shop/",
+   "coordPrecision": "address",
+   "beers": [],
+   "contact": {
+    "tel": "09 74 64 00 55",
+    "site": "https://www.auseconddegre.com/",
+    "source": "https://www.auseconddegre.com/taproom/",
+    "verifieLe": "2026-12-11"
+   },
+   "horaires": [
+    {
+     "nature": "accueil",
+     "source": "https://www.auseconddegre.com/taproom/",
+     "lun": [
+      [
+       "17:00",
+       "23:00"
+      ]
+     ],
+     "mar": [
+      [
+       "17:00",
+       "23:00"
+      ]
+     ],
+     "mer": [
+      [
+       "17:00",
+       "23:00"
+      ]
+     ],
+     "jeu": [
+      [
+       "17:00",
+       "23:00"
+      ]
+     ],
+     "ven": [
+      [
+       "17:00",
+       "00:00"
+      ]
+     ],
+     "sam": [
+      [
+       "09:00",
+       "13:30"
+      ],
+      [
+       "16:00",
+       "00:00"
+      ]
+     ],
+     "verifieLe": "2026-12-11"
+    }
+   ]
+  },
+  "verifieLe": "2026-12-11",
+  "sources": [
+   "https://auseconddegre.shop/",
+   "https://www.auseconddegre.com/taproom/",
+   "https://data.geopf.fr/geocodage/search?q=10+rue+de+l%27%C3%A9glise%2C+77700+Magny-le-Hongre&limit=5"
+  ],
+  "extrait": "SERVIES BIEN FRAÎCHES À LA PRESSION OU DISPOS EN CANETTES À EMPORTER",
+  "choix": "Catégorie 1 : la boutique en ligne du site officiel (auseconddegre.shop, relue brute le 11/12) dit « SERVIES BIEN FRAÎCHES À LA PRESSION OU DISPOS EN CANETTES À EMPORTER » et « Click & Collect à la micro » ; la page taproom (relue brute) dit « viens boire un verre à la microbrasserie entre les cuves, au bar ou en terrasse » et donne, sous « RETROUVE-NOUS À LA MICRO », les horaires repris en accueil, samedi matin compris (persona Cédric : la page range ce créneau sous la micro, sans le distinguer). Confiance moyenne : la vente à emporter n'a pas d'horaires propres (pas de grille de vente). Téléphone : 09 74 64 00 55, fixe de la page taproom ; un autre numéro, lu sur un annuaire seul, n'est pas repris. Aucune page Untappd trouvée. Le 429 du premier passage a disparu."
+ }
+}

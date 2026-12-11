@@ -1,0 +1,115 @@
+{
+ "lot": "dep-77-r2",
+ "propositions": [],
+ "ajouts": [
+  {
+   "fiche": {
+    "n": "Crazy Hops",
+    "c": "Vaux-sur-Lunain",
+    "d": "77",
+    "lat": 48.20982,
+    "lon": 2.97117,
+    "km": 312.7,
+    "cat": 0,
+    "conf": "",
+    "note": "La brasserie existe, avec son site, qui renvoie vers sa page Untappd, mais ne dit ni vente régulière ni accueil : il renvoie vers ses revendeurs, et n'a annoncé qu'une journée portes ouvertes, le 6 décembre 2025. Appelez avant d'y aller.",
+    "addr": "1 rue de la Tuilerie, 77710 Vaux-sur-Lunain",
+    "src": "https://www.crazyhops.fr/",
+    "coordPrecision": "address",
+    "beers": [],
+    "contact": {
+     "tel": "06 70 29 54 98",
+     "site": "https://www.crazyhops.fr/",
+     "untappd": "https://untappd.com/CrazyHops",
+     "source": "https://www.crazyhops.fr/",
+     "verifieLe": "2026-12-11"
+    }
+   },
+   "verifieLe": "2026-12-11",
+   "sources": [
+    "https://www.crazyhops.fr/",
+    "https://data.geopf.fr/geocodage/search?q=1+rue+de+la+Tuilerie%2C+77710+Vaux-sur-Lunain&limit=5"
+   ],
+   "extrait": "Nichée dans le charmant village de Vaux-sur-Lunain (Sud 77), la brasserie artisanale CRAZY HOPS",
+   "choix": "Catégorie 0 : le site officiel (relu brut le 11/12) dit « N'hésitez pas à contacter directement nos revendeurs pour vérifier si nos bières sont bien en stock » et annonce une seule journée portes ouvertes (6 décembre 2025) avec « Vente sur place et déstockage » ; aucune vente régulière ni accueil. La fiche de l'office (Cirkwi, Gâtinais-Val de Loing) dit une « Dégustation » le jeudi dès 10 h sans heure de fin ni vente : pas de grille. Téléphone : la brasserie publie deux portables et aucun fixe (« 07 75 74 30 89 / 06 70 29 54 98 ») ; le second, que l'office reprend aussi, est retenu. Untappd : lien écrit sur le site. Le point OSM node/3515448663 (Chéroy, rue de la Tuilerie) est le même lieu ; l'adresse postale du site dit Vaux-sur-Lunain."
+  },
+  {
+   "fiche": {
+    "n": "Microbrasserie Second Degré",
+    "c": "Magny-le-Hongre",
+    "d": "77",
+    "lat": 48.86504,
+    "lon": 2.81354,
+    "km": 383.8,
+    "cat": 1,
+    "conf": "moyenne",
+    "note": "La brasserie sert ses bières à la pression et vend ses canettes à emporter ; la commande en ligne se retire sur place. Sa page taproom donne les horaires de la salle, du lundi au samedi en soirée, et le samedi aussi le matin.",
+    "addr": "10 rue de l'église, 77700 Magny-le-Hongre",
+    "src": "https://auseconddegre.shop/",
+    "coordPrecision": "address",
+    "beers": [],
+    "contact": {
+     "tel": "09 74 64 00 55",
+     "site": "https://www.auseconddegre.com/",
+     "source": "https://www.auseconddegre.com/taproom/",
+     "verifieLe": "2026-12-11"
+    },
+    "horaires": [
+     {
+      "nature": "accueil",
+      "lun": [
+       [
+        "17:00",
+        "23:00"
+       ]
+      ],
+      "mar": [
+       [
+        "17:00",
+        "23:00"
+       ]
+      ],
+      "mer": [
+       [
+        "17:00",
+        "23:00"
+       ]
+      ],
+      "jeu": [
+       [
+        "17:00",
+        "23:00"
+       ]
+      ],
+      "ven": [
+       [
+        "17:00",
+        "00:00"
+       ]
+      ],
+      "sam": [
+       [
+        "09:00",
+        "13:30"
+       ],
+       [
+        "16:00",
+        "00:00"
+       ]
+      ],
+      "source": "https://www.auseconddegre.com/taproom/",
+      "verifieLe": "2026-12-11"
+     }
+    ]
+   },
+   "verifieLe": "2026-12-11",
+   "sources": [
+    "https://auseconddegre.shop/",
+    "https://www.auseconddegre.com/taproom/",
+    "https://data.geopf.fr/geocodage/search?q=10+rue+de+l%27%C3%A9glise%2C+77700+Magny-le-Hongre&limit=5"
+   ],
+   "extrait": "SERVIES BIEN FRAÎCHES À LA PRESSION OU DISPOS EN CANETTES À EMPORTER",
+   "choix": "Catégorie 1 : la boutique en ligne du site officiel (auseconddegre.shop, relue brute le 11/12) dit « SERVIES BIEN FRAÎCHES À LA PRESSION OU DISPOS EN CANETTES À EMPORTER » et « Click & Collect à la micro » ; la page taproom (relue brute) dit « viens boire un verre à la microbrasserie entre les cuves, au bar ou en terrasse » et donne, sous « RETROUVE-NOUS À LA MICRO », les horaires repris en accueil, samedi matin compris (persona Cédric : la page range ce créneau sous la micro, sans le distinguer). Confiance moyenne : la vente à emporter n'a pas d'horaires propres (pas de grille de vente). Téléphone : 09 74 64 00 55, fixe de la page taproom ; un autre numéro, lu sur un annuaire seul, n'est pas repris. Aucune page Untappd trouvée. Le 429 du premier passage a disparu."
+  }
+ ]
+}

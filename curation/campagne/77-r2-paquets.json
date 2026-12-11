@@ -1,0 +1,110 @@
+[
+ [
+  {
+   "cle": "sirene:944836030",
+   "enseigne": "BREW FOR FUN",
+   "dep": "77",
+   "communes": [
+    "MISY-SUR-YONNE",
+    "VARENNES-SUR-SEINE"
+   ],
+   "adresses": [
+    "58 RUE GRANDE 77130 MISY-SUR-YONNE",
+    "8 ROUTE DE CANNES 77130 VARENNES-SUR-SEINE"
+   ],
+   "osm": [],
+   "statut": "nouveau"
+  },
+  {
+   "cle": "sirene:828294934",
+   "enseigne": "MICRO-BRASSERIE BACOTTE",
+   "dep": "77",
+   "communes": [
+    "CHARTRETTES"
+   ],
+   "adresses": [
+    "119 RUE DES HETRES 77590 CHARTRETTES"
+   ],
+   "osm": [
+    "way/251251871"
+   ],
+   "site": "https://lamoussedebleau.fr/",
+   "statut": "nouveau"
+  },
+  {
+   "cle": "sirene:879599850",
+   "enseigne": "MICROBRASSERIE SECOND DEGRE",
+   "dep": "77",
+   "communes": [
+    "MAGNY-LE-HONGRE"
+   ],
+   "adresses": [
+    "10 RUE DE L'EGLISE 77700 MAGNY-LE-HONGRE"
+   ],
+   "osm": [
+    "node/8075481373"
+   ],
+   "site": "https://auseconddegre.shop/",
+   "statut": "nouveau"
+  },
+  {
+   "cle": "sirene:908373681",
+   "enseigne": "MICROBRASSERIE DU SAULE",
+   "dep": "77",
+   "communes": [
+    "VILLENOY"
+   ],
+   "adresses": [
+    "7 RUE ARISTIDE BRIAND 77124 VILLENOY"
+   ],
+   "osm": [],
+   "statut": "nouveau"
+  },
+  {
+   "cle": "sirene:802738146",
+   "enseigne": "CRAZY HOPS BRASSERIE ARTISANALE",
+   "dep": "77",
+   "communes": [
+    "VAUX-SUR-LUNAIN"
+   ],
+   "adresses": [
+    "HAMEAU VILLENIARD RUE DE LA TUILERIE 77710 VAUX-SUR-LUNAIN"
+   ],
+   "osm": [],
+   "statut": "nouveau"
+  }
+ ],
+ [
+  {
+   "cle": "node/3515448663",
+   "enseigne": "Crazy Hops",
+   "dep": "77",
+   "communes": [
+    "Chéroy"
+   ],
+   "adresses": [
+    "Rue de La Tuilerie, 77710"
+   ],
+   "osm": [
+    "node/3515448663"
+   ],
+   "statut": "nouveau"
+  },
+  {
+   "cle": "node/8075481377",
+   "enseigne": "Microbrasserie du Saule",
+   "dep": "77",
+   "communes": [
+    "Meaux"
+   ],
+   "adresses": [
+    "7 Rue Aristide Briand"
+   ],
+   "osm": [
+    "node/8075481377"
+   ],
+   "site": "http://www.bieresdusaule.fr/",
+   "statut": "ambigu"
+  }
+ ]
+]

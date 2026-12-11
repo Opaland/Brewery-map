@@ -14,7 +14,7 @@ d’accueil. La définition revient à Cédric (`docs/DECISIONS.md`).
 
 | | Fiches | Complètes | Sans source | À confirmer | Sans site | Sans adresse vérifiée | Sans téléphone | Sans horaires | Sans bières |
 |---|---|---|---|---|---|---|---|---|---|
-| **Total** | 957 | 24 (3 %) | 42 | 350 | 291 | 360 | 501 | 627 | 769 |
+| **Total** | 959 | 24 (3 %) | 42 | 351 | 291 | 360 | 501 | 628 | 771 |
 | 01 · Ain | 14 | 0 (0 %) | 5 | 8 | 9 | 14 | 10 | 13 | 11 |
 | 02 · Aisne | 3 | 0 (0 %) | 0 | 0 | 0 | 1 | 0 | 2 | 3 |
 | 03 · Allier | 4 | 0 (0 %) | 0 | 0 | 0 | 0 | 0 | 2 | 4 |
@@ -91,7 +91,7 @@ d’accueil. La définition revient à Cédric (`docs/DECISIONS.md`).
 | 74 · Haute-Savoie | 23 | 0 (0 %) | 0 | 4 | 1 | 1 | 9 | 15 | 23 |
 | 75 · Paris | 3 | 0 (0 %) | 0 | 2 | 0 | 0 | 0 | 1 | 3 |
 | 76 · Seine-Maritime | 10 | 0 (0 %) | 0 | 5 | 4 | 6 | 9 | 8 | 8 |
-| 77 · Seine-et-Marne | 9 | 0 (0 %) | 0 | 0 | 2 | 0 | 5 | 3 | 9 |
+| 77 · Seine-et-Marne | 11 | 0 (0 %) | 0 | 1 | 2 | 0 | 5 | 4 | 11 |
 | 78 · Yvelines | 9 | 0 (0 %) | 0 | 1 | 0 | 0 | 0 | 2 | 9 |
 | 79 · Deux-Sèvres | 3 | 0 (0 %) | 0 | 1 | 0 | 2 | 0 | 1 | 3 |
 | 80 · Somme | 2 | 0 (0 %) | 0 | 0 | 0 | 1 | 1 | 0 | 2 |
@@ -112,7 +112,7 @@ d’accueil. La définition revient à Cédric (`docs/DECISIONS.md`).
 
 ## Les « À confirmer » à chercher
 
-350 fiches, par département, puis par ce qui manque en premier. Chacune manque de ce qu’on peut y faire ; la ligne dit le reste.
+351 fiches, par département, puis par ce qui manque en premier. Chacune manque de ce qu’on peut y faire ; la ligne dit le reste.
 
 ### 01 · Ain
 
@@ -623,6 +623,10 @@ d’accueil. La définition revient à Cédric (`docs/DECISIONS.md`).
 - Brasserie Yata (Lillebonne) : sans site, sans adresse vérifiée, sans téléphone, sans horaires, sans bières
 - Brasserie Ragnar (Oissel-sur-Seine) : sans adresse vérifiée, sans téléphone, sans horaires, sans bières
 - Brasserie Bakbuk (Les Authieux-sur-le-Port-Saint-Ouen) : sans téléphone, sans horaires, sans bières
+
+### 77 · Seine-et-Marne
+
+- Crazy Hops (Vaux-sur-Lunain) : sans horaires, sans bières
 
 ### 78 · Yvelines
 
