@@ -1,0 +1,155 @@
+{
+ "lot": "dep-62-r3",
+ "propositions": [],
+ "ajouts": [
+  {
+   "fiche": {
+    "n": "Brasserie des 2 Caps",
+    "c": "Tardinghen",
+    "d": "62",
+    "lat": 50.86338,
+    "lon": 1.63453,
+    "km": 621.3,
+    "cat": 2,
+    "conf": "moyenne",
+    "note": "Le site de la brasserie dit qu'on peut acheter sur place, au magasin de la ferme. La visite se termine par une dégustation, mais aucun bar ni dégustation ouverte à tous n'est décrit. Les horaires du magasin sont écrits deux fois, différemment, sur le site : non repris.",
+    "addr": "Ferme de Belle Dalle, 62179 Tardinghen",
+    "src": "https://www.2caps.fr/visite-de-la-brasserie/",
+    "coordPrecision": "centre",
+    "beers": [],
+    "contact": {
+     "tel": "03 21 10 56 53",
+     "site": "https://www.2caps.fr/",
+     "source": "https://www.2caps.fr/visite-de-la-brasserie/",
+     "verifieLe": "2026-12-12"
+    }
+   },
+   "verifieLe": "2026-12-12",
+   "sources": [
+    "https://www.2caps.fr/visite-de-la-brasserie/",
+    "https://data.geopf.fr/geocodage/search?q=Tardinghen&type=municipality&limit=5"
+   ],
+   "extrait": "Il est possible d’acheter sur place et de faire des conditionnements adaptés aux particuliers comme aux entreprises",
+   "choix": "Catégorie 2 : la dégustation citée est celle de la visite guidée (en juillet et août, sur réservation), pas un bar. Horaires non repris : la même page donne 10h-18h puis 10h-19h le vendredi et le samedi. Téléphone : le fixe publié par la brasserie. Page relue à la main le 12/12."
+  },
+  {
+   "fiche": {
+    "n": "Brasserie Artésienne",
+    "c": "Haisnes",
+    "d": "62",
+    "lat": 50.50973,
+    "lon": 2.80092,
+    "km": 556.8,
+    "cat": 2,
+    "conf": "moyenne",
+    "note": "Pas de magasin : on commande sur la boutique en ligne de la brasserie, puis on retire sa commande à Haisnes, à une date et une heure convenues, d'après son site. Ni dégustation ni bar cités.",
+    "addr": "14 rue du Marais, 62138 Haisnes",
+    "src": "http://www.brasserie-artesienne.fr/",
+    "coordPrecision": "address",
+    "beers": [],
+    "contact": {
+     "tel": "06 84 26 11 15",
+     "site": "http://www.brasserie-artesienne.fr/",
+     "source": "http://www.brasserie-artesienne.fr/",
+     "verifieLe": "2026-12-12"
+    }
+   },
+   "verifieLe": "2026-12-12",
+   "sources": [
+    "http://www.brasserie-artesienne.fr/",
+    "https://data.geopf.fr/geocodage/search?q=14+rue+du+Marais%2C+62138+Haisnes&limit=5"
+   ],
+   "extrait": "La brasserie n'a pas de magasin, mais vous pouvez commander en ligne puis venir retirer votre commande au 14 rue du Marais à Haisnes, à une date et une heure convenues ensemble.",
+   "choix": "Catégorie 2, confiance moyenne, comme la Brasserie du Grand Paris (retrait des commandes en ligne seulement). Téléphone : le portable publié dans le bloc de la brasserie, en pied de page ; le second portable du site, réservé aux revendeurs, n'est pas repris. Aucun horaire : le retrait se fait sur rendez-vous. Page relue à la main le 12/12."
+  },
+  {
+   "fiche": {
+    "n": "La Brasserie du Goulot",
+    "c": "Wimereux",
+    "d": "62",
+    "lat": 50.7792,
+    "lon": 1.61755,
+    "km": 613.2,
+    "cat": 1,
+    "conf": "solide",
+    "note": "Le site de la brasserie présente « brasserie, boutique et bar » : on y boit sur place et on repart avec ses bières. Boutique et bar ouverts du mercredi au samedi après-midi.",
+    "addr": "30 rue du Baston, 62930 Wimereux",
+    "src": "https://labrasseriedugoulot.com/",
+    "coordPrecision": "address",
+    "beers": [],
+    "contact": {
+     "tel": "07 82 40 67 22",
+     "site": "https://labrasseriedugoulot.com/",
+     "untappd": "https://untappd.com/BrasserieDuGoulot",
+     "source": "https://labrasseriedugoulot.com/",
+     "verifieLe": "2026-12-12"
+    },
+    "horaires": [
+     {
+      "nature": "accueil",
+      "lun": [],
+      "mar": [],
+      "mer": [
+       [
+        "15:00",
+        "18:00"
+       ]
+      ],
+      "jeu": [
+       [
+        "15:00",
+        "20:00"
+       ]
+      ],
+      "ven": [
+       [
+        "15:00",
+        "20:00"
+       ]
+      ],
+      "sam": [
+       [
+        "15:00",
+        "20:00"
+       ]
+      ],
+      "dim": [],
+      "source": "https://labrasseriedugoulot.com/",
+      "verifieLe": "2026-12-12"
+     }
+    ]
+   },
+   "verifieLe": "2026-12-12",
+   "sources": [
+    "https://labrasseriedugoulot.com/",
+    "https://data.geopf.fr/geocodage/search?q=30+rue+du+Baston%2C+62930+Wimereux&limit=5"
+   ],
+   "extrait": "Un espace unique : brasserie, boutique et bar.",
+   "choix": "Téléphone : un portable, seule ligne publiée sur le site de la brasserie (règle du 21/10). Bières non reprises dans ce lot (Untappd à lire à part). Page relue à la main le 12/12."
+  },
+  {
+   "fiche": {
+    "n": "Brasserie Paysanne de l'Artois",
+    "c": "Gavrelle",
+    "d": "62",
+    "lat": 50.32847,
+    "lon": 2.88847,
+    "km": 535.8,
+    "cat": 0,
+    "conf": "",
+    "note": "La brasserie existe, d'après son site : une micro-brasserie installée sur une ferme bio à Gavrelle, qui brasse des bières fermières depuis 2014. Le site ne dit pas ce qu'on peut y faire : à confirmer.",
+    "addr": "Gavrelle",
+    "src": "http://bierepaysanne.fr/",
+    "coordPrecision": "centre",
+    "beers": []
+   },
+   "verifieLe": "2026-12-12",
+   "sources": [
+    "http://bierepaysanne.fr/",
+    "https://data.geopf.fr/geocodage/search?q=Gavrelle&type=municipality&limit=5"
+   ],
+   "extrait": "La Brasserie Paysanne de l’Artois est une micro-brasserie",
+   "choix": "Catégorie 0 : le site, de nouveau en ligne le 12/12, ne parle ni de vente ni de dégustation. Le créneau « vendredi 17h-19h » d'un annuaire seul n'est pas repris. Aucun téléphone publié par la brasserie. Page relue à la main le 12/12."
+  }
+ ]
+}

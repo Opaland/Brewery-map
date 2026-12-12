@@ -1,0 +1,68 @@
+{
+ "candidat": "sirene:854024254",
+ "ajout": {
+  "fiche": {
+   "n": "La Brasserie du Goulot",
+   "c": "Wimereux",
+   "d": "62",
+   "lat": 50.7792,
+   "lon": 1.61755,
+   "km": 613.2,
+   "cat": 1,
+   "conf": "solide",
+   "note": "Le site de la brasserie présente « brasserie, boutique et bar » : on y boit sur place et on repart avec ses bières. Boutique et bar ouverts du mercredi au samedi après-midi.",
+   "addr": "30 rue du Baston, 62930 Wimereux",
+   "src": "https://labrasseriedugoulot.com/",
+   "coordPrecision": "address",
+   "beers": [],
+   "contact": {
+    "tel": "07 82 40 67 22",
+    "site": "https://labrasseriedugoulot.com/",
+    "untappd": "https://untappd.com/BrasserieDuGoulot",
+    "source": "https://labrasseriedugoulot.com/",
+    "verifieLe": "2026-12-12"
+   },
+   "horaires": [
+    {
+     "nature": "accueil",
+     "source": "https://labrasseriedugoulot.com/",
+     "lun": [],
+     "mar": [],
+     "mer": [
+      [
+       "15:00",
+       "18:00"
+      ]
+     ],
+     "jeu": [
+      [
+       "15:00",
+       "20:00"
+      ]
+     ],
+     "ven": [
+      [
+       "15:00",
+       "20:00"
+      ]
+     ],
+     "sam": [
+      [
+       "15:00",
+       "20:00"
+      ]
+     ],
+     "dim": [],
+     "verifieLe": "2026-12-12"
+    }
+   ]
+  },
+  "verifieLe": "2026-12-12",
+  "sources": [
+   "https://labrasseriedugoulot.com/",
+   "https://data.geopf.fr/geocodage/search?q=30+rue+du+Baston%2C+62930+Wimereux&limit=5"
+  ],
+  "extrait": "Un espace unique : brasserie, boutique et bar.",
+  "choix": "Téléphone : un portable, seule ligne publiée sur le site de la brasserie (règle du 21/10). Bières non reprises dans ce lot (Untappd à lire à part). Page relue à la main le 12/12."
+ }
+}

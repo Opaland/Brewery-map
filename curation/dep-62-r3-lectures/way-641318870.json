@@ -1,0 +1,27 @@
+{
+ "candidat": "way/641318870",
+ "ajout": {
+  "fiche": {
+   "n": "Brasserie Paysanne de l'Artois",
+   "c": "Gavrelle",
+   "d": "62",
+   "lat": 50.32847,
+   "lon": 2.88847,
+   "km": 535.8,
+   "cat": 0,
+   "conf": "",
+   "note": "La brasserie existe, d'après son site : une micro-brasserie installée sur une ferme bio à Gavrelle, qui brasse des bières fermières depuis 2014. Le site ne dit pas ce qu'on peut y faire : à confirmer.",
+   "addr": "Gavrelle",
+   "src": "http://bierepaysanne.fr/",
+   "coordPrecision": "centre",
+   "beers": []
+  },
+  "verifieLe": "2026-12-12",
+  "sources": [
+   "http://bierepaysanne.fr/",
+   "https://data.geopf.fr/geocodage/search?q=Gavrelle&type=municipality&limit=5"
+  ],
+  "extrait": "La Brasserie Paysanne de l’Artois est une micro-brasserie",
+  "choix": "Catégorie 0 : le site, de nouveau en ligne le 12/12, ne parle ni de vente ni de dégustation. Le créneau « vendredi 17h-19h » d'un annuaire seul n'est pas repris. Aucun téléphone publié par la brasserie. Page relue à la main le 12/12."
+ }
+}
