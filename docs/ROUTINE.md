@@ -14,7 +14,7 @@ où reprendre.
 | Département en cours | relances, la plus ancienne d'abord : la prochaine est la suivante des autres « à relancer » (la plus ancienne d'abord) |
 | Essais sur ce département | 0 |
 | Issue du département | aucune ouverte pour les relances sans fiche ; #311 (Jura) et #308 (le 90) attendent Cédric |
-| Dernier département terminé | relance de la Seine-et-Marne, 77-r2 (11/12) : Microbrasserie Second Degré (Magny-le-Hongre, catégorie 1) et Crazy Hops (Vaux-sur-Lunain, catégorie 0), 959 fiches, OSM à 531 ; Brew For Fun (annuaire seul), Bacotte (office seul, site en vente) et la Microbrasserie du Saule (fermée d'après SIRENE) sans « à relancer » |
+| Dernier département terminé | relance du Pas-de-Calais, 62-r3 (12/12) : La Brasserie du Goulot (Wimereux, catégorie 1), Brasserie des 2 Caps (Tardinghen, 2), Brasserie Artésienne (Haisnes, 2) et Brasserie Paysanne de l'Artois (Gavrelle, 0), 963 fiches, OSM à 527 ; Les Brasseurs des Terres d'Opale (site en maintenance) et la Brasserie des 7 Bonnettes (site en 503) à relancer ; #412 (une fiche « À confirmer » n'invite pas la brasserie à la compléter) |
 
 **File** : les relances « à relancer », un département par jour, puis
 compléter les fiches existantes (téléphones, horaires, bières).
