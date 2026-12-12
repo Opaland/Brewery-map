@@ -47,7 +47,7 @@ Extrait lu : « Il est possible d’acheter sur place et de faire des conditionn
 
 Choix du vérificateur : Catégorie 2 : la dégustation citée est celle de la visite guidée (en juillet et août, sur réservation), pas un bar. Horaires non repris : la même page donne 10h-18h puis 10h-19h le vendredi et le samedi. Téléphone : le fixe publié par la brasserie. Page relue à la main le 12/12.
 
-**Aperçu de la fiche** (état du moment calculé le samedi 12 décembre 2026 à 08:06, heure de Paris) :
+**Aperçu de la fiche** (état du moment calculé le samedi 12 décembre 2026 à 08:12, heure de Paris) :
 
 > - Ce qu’on peut y faire
 > - Acheter seulement
@@ -71,7 +71,7 @@ Choix du vérificateur : Catégorie 2 : la dégustation citée est celle de la v
 - km : (vide) → 556.8
 - cat : (vide) → 2 (Acheter seulement)
 - conf : (vide) → moyenne
-- note : (vide) → Pas de magasin : on commande sur la boutique en ligne de la brasserie, puis on retire sa commande à Haisnes, à une date et une heure convenues, d'après son site. Ni dégustation ni bar cités.
+- note : (vide) → Pas de magasin : on commande sur la boutique en ligne de la brasserie, puis on retire sa commande à Haisnes, à une date et une heure convenues, d'après son site. Aucun bar ni dégustation sur place cités.
 - addr : (vide) → 14 rue du Marais, 62138 Haisnes
 - src : (vide) → http://www.brasserie-artesienne.fr/
 - coordPrecision : (vide) → address
@@ -88,7 +88,7 @@ Extrait lu : « La brasserie n'a pas de magasin, mais vous pouvez commander en l
 
 Choix du vérificateur : Catégorie 2, confiance moyenne, comme la Brasserie du Grand Paris (retrait des commandes en ligne seulement). Téléphone : le portable publié dans le bloc de la brasserie, en pied de page ; le second portable du site, réservé aux revendeurs, n'est pas repris. Aucun horaire : le retrait se fait sur rendez-vous. Page relue à la main le 12/12.
 
-**Aperçu de la fiche** (état du moment calculé le samedi 12 décembre 2026 à 08:06, heure de Paris) :
+**Aperçu de la fiche** (état du moment calculé le samedi 12 décembre 2026 à 08:12, heure de Paris) :
 
 > - Ce qu’on peut y faire
 > - Acheter seulement
@@ -112,7 +112,7 @@ Choix du vérificateur : Catégorie 2, confiance moyenne, comme la Brasserie du 
 - km : (vide) → 613.2
 - cat : (vide) → 1 (Acheter et consommer sur place)
 - conf : (vide) → solide
-- note : (vide) → Le site de la brasserie présente « brasserie, boutique et bar » : on y boit sur place et on repart avec ses bières. Boutique et bar ouverts du mercredi au samedi après-midi.
+- note : (vide) → Le site de la brasserie présente « brasserie, boutique et bar » : on y boit sur place et on repart avec ses bières. Boutique et bar ouverts du mercredi au samedi, l’après-midi.
 - addr : (vide) → 30 rue du Baston, 62930 Wimereux
 - src : (vide) → https://labrasseriedugoulot.com/
 - coordPrecision : (vide) → address
@@ -140,12 +140,12 @@ Extrait lu : « Un espace unique : brasserie, boutique et bar. »
 
 Choix du vérificateur : Téléphone : un portable, seule ligne publiée sur le site de la brasserie (règle du 21/10). Bières non reprises dans ce lot (Untappd à lire à part). Page relue à la main le 12/12.
 
-**Aperçu de la fiche** (état du moment calculé le samedi 12 décembre 2026 à 08:06, heure de Paris) :
+**Aperçu de la fiche** (état du moment calculé le samedi 12 décembre 2026 à 08:12, heure de Paris) :
 
 > - Ce qu’on peut y faire
 > - Acheter et consommer sur place
 > - Maintenant
-> - À 8 h 06 (heure de Paris), accueil du public : fermé, d’après les horaires publiés. Prochaine ouverture : aujourd’hui à 15 h.
+> - À 8 h 12 (heure de Paris), accueil du public : fermé, d’après les horaires publiés. Prochaine ouverture : aujourd’hui à 15 h.
 > - Adresse
 > - 30 rue du Baston, 62930 Wimereux
 > - Pas encore dans la fiche : ses bières.
@@ -188,7 +188,7 @@ Extrait lu : « La Brasserie Paysanne de l’Artois est une micro-brasserie »
 
 Choix du vérificateur : Catégorie 0 : le site, de nouveau en ligne le 12/12, ne parle ni de vente ni de dégustation. Le créneau « vendredi 17h-19h » d'un annuaire seul n'est pas repris. Aucun téléphone publié par la brasserie. Page relue à la main le 12/12.
 
-**Aperçu de la fiche** (état du moment calculé le samedi 12 décembre 2026 à 08:06, heure de Paris) :
+**Aperçu de la fiche** (état du moment calculé le samedi 12 décembre 2026 à 08:12, heure de Paris) :
 
 > - Ce qu’on peut y faire
 > - À confirmer
@@ -197,4 +197,4 @@ Choix du vérificateur : Catégorie 0 : le site, de nouveau en ligne le 12/12, n
 > - Google Maps cherche par le nom et la commune : vérifiez que c’est la bonne brasserie.
 > - Lu sur [bierepaysanne.fr](http://bierepaysanne.fr/) le 12 décembre 2026. Rien n’établit encore ce qu’on peut y faire.
 
-Empreinte du lot : d869f81d06a7
+Empreinte du lot : b3149b563399
