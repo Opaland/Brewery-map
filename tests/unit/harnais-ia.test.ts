@@ -153,6 +153,9 @@ describe('CA5 : les workflows qui reçoivent une clé', () => {
       const job = lignes.slice(debut, fin).join('\n')
       expect(job).toMatch(/permissions:\n {6}contents: read\n/)
       expect(job).not.toMatch(/: write/)
+      // Revue globale du 12/12 : le code des dépendances ne s'exécute pas à
+      // l'installation dans le job qui reçoit la clé.
+      expect(job.match(/npm ci.*/g)).toEqual(['npm ci --ignore-scripts'])
       // La clé est dans l'env d'une étape (indentation d'étape), pas du job ni du workflow.
       expect(lignes[i]).toMatch(/^ {10}ANTHROPIC_\w+: \$\{\{ secrets\.ANTHROPIC_\w+ \}\}$/)
       // Protections de budget (demande de Cédric du 02/12) : un lancement à la fois,

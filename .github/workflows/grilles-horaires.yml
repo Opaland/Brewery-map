@@ -78,7 +78,7 @@ jobs:
           node-version: 22
           cache: npm
       - name: Installer les dépendances
-        run: npm ci
+        run: npm ci --ignore-scripts
       - name: Faire proposer les grilles par Claude
         id: redaction
         env:
