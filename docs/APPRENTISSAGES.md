@@ -323,3 +323,9 @@ pourquoi.
 - **Joindre deux passages par une espace crée des minutes** (11/12 : « 12h »
   et « 14h » joints donnent « 12h 14h », lu 12 h 14). Parade : joindre par
   un séparateur qui n'est pas une heure (« | »).
+- **`controler` ne suit pas toujours le chemin qu'un navigateur suit**
+  (12/12, relance 62-r3 : `labrasseriedugoulot.com/wimereux` rendait 404 à
+  `controler`, quand le navigateur aboutit ; et un site annoncé en 503 par
+  l'agent répondait 200 à curl). Parade : relire chaque source avec curl,
+  garder l'URL finale qui répond 200, et ne classer « à relancer » qu'après
+  ce second essai.

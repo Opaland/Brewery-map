@@ -14,7 +14,7 @@ d’accueil. La définition revient à Cédric (`docs/DECISIONS.md`).
 
 | | Fiches | Complètes | Sans source | À confirmer | Sans site | Sans adresse vérifiée | Sans téléphone | Sans horaires | Sans bières |
 |---|---|---|---|---|---|---|---|---|---|
-| **Total** | 959 | 24 (3 %) | 42 | 351 | 291 | 360 | 501 | 628 | 771 |
+| **Total** | 963 | 24 (2 %) | 42 | 352 | 292 | 362 | 502 | 631 | 775 |
 | 01 · Ain | 14 | 0 (0 %) | 5 | 8 | 9 | 14 | 10 | 13 | 11 |
 | 02 · Aisne | 3 | 0 (0 %) | 0 | 0 | 0 | 1 | 0 | 2 | 3 |
 | 03 · Allier | 4 | 0 (0 %) | 0 | 0 | 0 | 0 | 0 | 2 | 4 |
@@ -76,7 +76,7 @@ d’accueil. La définition revient à Cédric (`docs/DECISIONS.md`).
 | 59 · Nord | 35 | 2 (6 %) | 0 | 5 | 3 | 7 | 9 | 15 | 32 |
 | 60 · Oise | 2 | 0 (0 %) | 0 | 0 | 0 | 0 | 0 | 1 | 2 |
 | 61 · Orne | 3 | 0 (0 %) | 0 | 2 | 2 | 2 | 2 | 3 | 3 |
-| 62 · Pas-de-Calais | 11 | 0 (0 %) | 0 | 4 | 3 | 2 | 5 | 8 | 11 |
+| 62 · Pas-de-Calais | 15 | 0 (0 %) | 0 | 5 | 4 | 4 | 6 | 11 | 15 |
 | 63 · Puy-de-Dôme | 9 | 0 (0 %) | 0 | 1 | 1 | 4 | 1 | 5 | 9 |
 | 64 · Pyrénées-Atlantiques | 13 | 0 (0 %) | 0 | 3 | 4 | 4 | 4 | 8 | 13 |
 | 65 · Hautes-Pyrénées | 7 | 0 (0 %) | 0 | 3 | 2 | 1 | 3 | 3 | 4 |
@@ -112,7 +112,7 @@ d’accueil. La définition revient à Cédric (`docs/DECISIONS.md`).
 
 ## Les « À confirmer » à chercher
 
-351 fiches, par département, puis par ce qui manque en premier. Chacune manque de ce qu’on peut y faire ; la ligne dit le reste.
+352 fiches, par département, puis par ce qui manque en premier. Chacune manque de ce qu’on peut y faire ; la ligne dit le reste.
 
 ### 01 · Ain
 
@@ -515,6 +515,7 @@ d’accueil. La définition revient à Cédric (`docs/DECISIONS.md`).
 - Brasserie de l'Abbaye de Clairmarais (Clairmarais) : sans site, sans adresse vérifiée, sans téléphone, sans horaires, sans bières
 - Brasserie du Funquet (Escœuilles) : sans site, sans téléphone, sans horaires, sans bières
 - Brasserie L'Intemporelle (Wailly) : sans site, sans téléphone, sans horaires, sans bières
+- Brasserie Paysanne de l'Artois (Gavrelle) : sans site, sans adresse vérifiée, sans téléphone, sans horaires, sans bières
 - Brasserie Chromatique (Outreau) : sans téléphone, sans horaires, sans bières
 
 ### 63 · Puy-de-Dôme

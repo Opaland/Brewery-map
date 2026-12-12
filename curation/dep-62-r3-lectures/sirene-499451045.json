@@ -1,0 +1,33 @@
+{
+ "candidat": "sirene:499451045",
+ "ajout": {
+  "fiche": {
+   "n": "Brasserie Artésienne",
+   "c": "Haisnes",
+   "d": "62",
+   "lat": 50.50973,
+   "lon": 2.80092,
+   "km": 556.8,
+   "cat": 2,
+   "conf": "moyenne",
+   "note": "Pas de magasin : on commande sur la boutique en ligne de la brasserie, puis on retire sa commande à Haisnes, à une date et une heure convenues, d'après son site. Aucun bar ni dégustation sur place cités.",
+   "addr": "14 rue du Marais, 62138 Haisnes",
+   "src": "http://www.brasserie-artesienne.fr/",
+   "coordPrecision": "address",
+   "beers": [],
+   "contact": {
+    "tel": "06 84 26 11 15",
+    "site": "http://www.brasserie-artesienne.fr/",
+    "source": "http://www.brasserie-artesienne.fr/",
+    "verifieLe": "2026-12-12"
+   }
+  },
+  "verifieLe": "2026-12-12",
+  "sources": [
+   "http://www.brasserie-artesienne.fr/",
+   "https://data.geopf.fr/geocodage/search?q=14+rue+du+Marais%2C+62138+Haisnes&limit=5"
+  ],
+  "extrait": "La brasserie n'a pas de magasin, mais vous pouvez commander en ligne puis venir retirer votre commande au 14 rue du Marais à Haisnes, à une date et une heure convenues ensemble.",
+  "choix": "Catégorie 2, confiance moyenne, comme la Brasserie du Grand Paris (retrait des commandes en ligne seulement). Téléphone : le portable publié dans le bloc de la brasserie, en pied de page ; le second portable du site, réservé aux revendeurs, n'est pas repris. Aucun horaire : le retrait se fait sur rendez-vous. Page relue à la main le 12/12."
+ }
+}
