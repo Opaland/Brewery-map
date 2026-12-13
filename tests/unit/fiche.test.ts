@@ -14,6 +14,11 @@ import {
 } from '../../src/core/fiche'
 
 describe('phraseConfiance (S320, Cédric le 20/10 : des phrases)', () => {
+  it('S424 (revue adverse) : une fiche fermée ne propose pas d’appeler', () => {
+    const b = { conf: 'faible' as const, note: '', contact: { tel: '04 00 00 00 00', source: 'https://exemple.test/', verifieLe: '2026-10-01' } }
+    expect(phraseConfiance(b)).toContain('appelez')
+    expect(phraseConfiance({ ...b, fermee: { source: 'https://exemple.test/', verifieLe: '2026-11-01' } })).not.toContain('appelez')
+  })
   it('dit chaque niveau en une phrase, sans le mot « confiance »', () => {
     const phrases = (['solide', 'moyenne', 'faible', ''] as const).map((conf) => phraseConfiance({ conf, note: '' }))
     expect(phrases).toEqual([

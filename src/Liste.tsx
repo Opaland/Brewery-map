@@ -4,7 +4,7 @@ import { EnFrancais } from './EnFrancais'
 import { useEffect, useMemo, useRef } from 'react'
 import { CATEGORIES } from './core/categories'
 import { formaterDistance } from './core/distance'
-import { etatPourLaListe } from './core/horaires'
+import { etatDeLaLigne } from './core/horaires'
 import { idFiche, libelleVerification } from './core/fiche'
 import { estDeOsm, noteDeLigne } from './core/osm-france'
 import type { Resultat } from './core/recherche'
@@ -49,7 +49,7 @@ export function Liste({
   const instant = useMinute()
   // Une fois par ligne et par minute, pas à chaque rendu (revue adverse S295).
   const etats = useMemo(
-    () => new Map(resultats.map((r) => [r.brasserie.n, etatPourLaListe(r.brasserie.horaires, instant)])),
+    () => new Map(resultats.map((r) => [r.brasserie.n, etatDeLaLigne(r.brasserie, instant)])),
     [resultats, instant],
   )
 

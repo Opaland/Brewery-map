@@ -1,4 +1,5 @@
 import { langueCourante, t } from '../i18n'
+import { enActivite } from './activite'
 import { jourFerie } from './feries'
 import { dansLaPeriode, type Brasserie } from './schema'
 
@@ -367,4 +368,12 @@ export function natureEnTete(horaires: Horaires | undefined): Bloc['nature'] | u
 function nomDuJour(cle: CleJour): string {
   const nom = t(JOURS.find((j) => j.cle === cle)?.nom ?? '')
   return langueCourante() === 'fr' ? nom.toLowerCase() : nom
+}
+
+/**
+ * L'état de la ligne d'une brasserie : aucun quand elle est fermée (S424,
+ * revue adverse et Bernard : la ligne disait « ouvert » à côté de « fermée »).
+ */
+export function etatDeLaLigne(b: Pick<Brasserie, 'horaires' | 'fermee'>, instant: Date): string | undefined {
+  return enActivite(b) ? etatPourLaListe(b.horaires, instant) : undefined
 }

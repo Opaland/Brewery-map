@@ -124,14 +124,15 @@ export function phraseDuManque(manque: readonly Manque[]): string {
  * « Appelez » seulement si un numéro est connu (revue métier S17, Bernard).
  */
 export function phraseConfiance(
-  b: Pick<Brasserie, 'conf' | 'note' | 'contact'>,
+  b: Pick<Brasserie, 'conf' | 'note' | 'contact' | 'fermee'>,
   langue: 'interface' | 'fr' = 'interface',
 ): string {
   // S389 (#336) : le signalement la veut en français, quelle que soit la
   // langue de l'interface (l'issue est lue par Cédric). Les clés de
   // traduction sont les phrases françaises : les rendre telles quelles.
   const t = langue === 'fr' ? (fr: string): string => fr : traduire
-  const telephone = b.contact?.tel !== undefined || citeUnNumero(b.note)
+  // Fermée : plus de « Appeler » sur la fiche, donc pas d'« appelez » (S424).
+  const telephone = enActivite(b) && (b.contact?.tel !== undefined || citeUnNumero(b.note))
   switch (b.conf) {
     case 'solide':
       return t('La source décrit précisément ce qu’on peut faire sur place.')
