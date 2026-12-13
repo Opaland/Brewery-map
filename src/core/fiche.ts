@@ -1,6 +1,7 @@
 import { langueCourante, t } from '../i18n'
 
 const traduire = t
+import { enActivite } from './activite'
 import { normaliser } from './recherche'
 import { TELEPHONE_APPELABLE, type Brasserie } from './schema'
 
@@ -79,8 +80,10 @@ export function citeDesHoraires(texte: string): boolean {
 /** Ce que la fiche ne sait pas encore (S308), dit une fois, en tête. */
 export type Manque = 'adresse' | 'telephone' | 'horaires' | 'horairesEnNote' | 'bieres'
 
-export function ceQuiManque(b: Pick<Brasserie, 'addr' | 'c' | 'contact' | 'note' | 'horaires' | 'beers'>): Manque[] {
+export function ceQuiManque(b: Pick<Brasserie, 'addr' | 'c' | 'contact' | 'note' | 'horaires' | 'beers' | 'fermee'>): Manque[] {
   const manque: Manque[] = []
+  // Fermée : rien à compléter (S424, #413).
+  if (!enActivite(b)) return manque
   if (!adresseDeRue(b)) manque.push('adresse')
   // Un numéro cité par la source n'est pas « inconnu » : la partie « Joindre »
   // le dit, non revérifié (revue métier S4).

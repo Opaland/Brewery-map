@@ -121,6 +121,9 @@ describe('ceQuiManque et phraseDuManque', () => {
     expect(phraseDuManque(['adresse', 'bieres'])).toBe('Pas encore dans la fiche : son adresse et ses bières.')
     expect(phraseDuManque([])).toBe('')
   })
+  it('S424 (#413) : une fiche fermée n’a rien à compléter', () => {
+    expect(ceQuiManque({ ...vide, fermee: { source: 'https://exemple.test/', verifieLe: '2026-11-01' } })).toEqual([])
+  })
   it('un numéro cité par la source n’est pas dit inconnu (revue métier S4)', () => {
     expect(ceQuiManque({ ...vide, note: 'Appeler au 04 72 00 00 00.' })).not.toContain('telephone')
   })

@@ -7,7 +7,7 @@ import { POLITIQUE } from '../../build/csp'
 import { fichiersAvecFuite, fuitesDeCle } from '../../build/sans-cle'
 import { versAnthropic } from '../setup-ia'
 import { avecPlafond, coutUsd, LIEN_CLE, messageSansCle, PLAFOND_USD, type Creer } from '../../outils/claude'
-import { ARCHIVES_AVANT_GRILLE, empreinteDuTexte, VALIDATEURS_IA, validerMotDuMois } from '../../outils/validateurs-ia'
+import { ARCHIVES_AVANT_GRILLE, ARCHIVES_FERMEES_COMPRISES, empreinteDuTexte, VALIDATEURS_IA, validerMotDuMois } from '../../outils/validateurs-ia'
 import { MENTION_SANITAIRE } from '../../src/core/registre-evin'
 import { faitsDuMois, type FicheDuMois } from '../../src/core/mot-du-mois'
 import { NOUVEAUTES } from '../../src/core/nouveautes'
@@ -250,6 +250,16 @@ describe('CA6 : ce que l’IA écrit passe par son validateur', () => {
     it('CA1 : une archive dont le dépôt a changé depuis son commit reste valide', () => {
       const { d, chemin } = redigeHierPuisChange(motDuMois(faitsHier, texteHier))
       expect(validerMotDuMois(chemin, 'archive', d)).toEqual([])
+    })
+    it('S424 CA5 : seule l’archive relue de décembre se recalcule fermées comprises ; toute autre suit la règle', () => {
+      expect(ARCHIVES_FERMEES_COMPRISES['2026-12']).toBe(ARCHIVES_AVANT_GRILLE['2026-12'])
+      // Les vraies données ont des fiches fermées : les deux décomptes diffèrent.
+      const avecFermees = faitsDuMois(hier, NOUVEAUTES, '2026-12', { fermeesComprises: true })
+      expect(avecFermees.fichesEnTout).toBeGreaterThan(faitsHier.fichesEnTout)
+      // Un texte qui n'est pas celui relu, aux faits d'avant la règle : refusé.
+      const autre = `La carte rassemble ${String(avecFermees.fichesEnTout)} fiches. ${MENTION_SANITAIRE}`
+      const a = redigeHierPuisChange(motDuMois(avecFermees, autre))
+      expect(validerMotDuMois(a.chemin, 'archive', a.d)).toContain('les faits du fichier ne sont pas ceux que le dépôt donne pour ce mois')
     })
     it('S409 CA4 : seul le texte relu de décembre échappe à la grille ; toute autre archive est jugée', () => {
       const festif = `${texteHier} Belles fêtes !`

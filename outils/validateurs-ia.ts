@@ -42,6 +42,13 @@ export const empreinteDuTexte = (texte: string): string => createHash('sha256').
  */
 export const ARCHIVES_AVANT_GRILLE: Readonly<Record<string, string>> = { '2026-12': '93e5cd674e142f36' }
 
+/**
+ * Les archives dont les faits comptaient encore les fiches fermées (avant
+ * S424, #414), nommées de même par mois et par l'empreinte de leur texte :
+ * leurs faits se recalculent comme alors. Une rédaction n'en profite jamais.
+ */
+export const ARCHIVES_FERMEES_COMPRISES: Readonly<Record<string, string>> = { '2026-12': '93e5cd674e142f36' }
+
 export interface ValidateurIa {
   motif: RegExp
   /** Les erreurs du fichier ; vide s'il est valide. */
@@ -62,7 +69,8 @@ export function validerMotDuMois(chemin: string, moment: MomentIa = 'redaction',
   if (figes.data.mois !== r.data.mois) return ['le mois des faits ne correspond pas à celui du fichier']
   const depot = moment === 'archive' ? depotAuCommit(chemin, racine, fiches) : { fiches, nouveautes: NOUVEAUTES }
   if (typeof depot === 'string') return [depot]
-  const faits = faitsDuMois(depot.fiches, depot.nouveautes, r.data.mois)
+  const fermeesComprises = moment === 'archive' && ARCHIVES_FERMEES_COMPRISES[r.data.mois] === empreinteDuTexte(r.data.texte)
+  const faits = faitsDuMois(depot.fiches, depot.nouveautes, r.data.mois, { fermeesComprises })
   if (JSON.stringify(faits) !== JSON.stringify(r.data.faits)) return ['les faits du fichier ne sont pas ceux que le dépôt donne pour ce mois']
   if (sansEcart(ecarts(r.data.texte, figes.data, depot.fiches)) !== r.data.verifie) return ['le champ verifie ne dit pas ce que la vérification du texte trouve']
   if (moment === 'redaction' || ARCHIVES_AVANT_GRILLE[r.data.mois] !== empreinteDuTexte(r.data.texte)) return erreursDeRegistre(r.data.texte, nomsDesFaits(figes.data))

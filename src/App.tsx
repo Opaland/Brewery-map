@@ -32,6 +32,7 @@ import {
   compterParDepartement,
   libelleRaison,
   favorisASignaler,
+  fichesEnActivite,
   jugeablesCeWeekEnd,
   type Criteres,
 } from './core/recherche'
@@ -450,9 +451,10 @@ export function App({
     () => (suite.etat === 'pret' ? [...FICHES_PREMIER_ECRAN, ...suite.fiches] : FICHES_PREMIER_ECRAN),
     [suite],
   )
-  /** Combien de brasseries proposent chaque type. */
-  const nbParType = useMemo(() => compterTypes(fiches), [fiches])
-  const nbRenseignees = useMemo(() => fiches.filter((b) => b.beers.length > 0).length, [fiches])
+  /** Combien de brasseries proposent chaque type ; les fermées, que la liste ne montre pas, n'y sont pas (S424, #413). */
+  const fichesActives = useMemo(() => fichesEnActivite(fiches), [fiches])
+  const nbParType = useMemo(() => compterTypes(fichesActives), [fichesActives])
+  const nbRenseignees = useMemo(() => fichesActives.filter((b) => b.beers.length > 0).length, [fichesActives])
   /** Les départements du fichier, pour dire où il s'arrête (revue globale S22). */
   const departements = useMemo(() => [...new Set(fiches.map((b) => b.d))].sort(), [fiches])
   const toutes = useMemo(() => [...fiches, ...osm.brasseries], [fiches, osm.brasseries])
@@ -464,6 +466,7 @@ export function App({
     lienPartage && ficheOuverte !== undefined && texte === ficheOuverte && !fiches.some((b) => b.n === ficheOuverte)
   const cherchees = avecOsm || lienVersOsm ? toutes : fiches
   const jugeables = useMemo(() => jugeablesCeWeekEnd(cherchees, joursWeekEnd), [cherchees, joursWeekEnd])
+  const chercheesEnActivite = useMemo(() => fichesEnActivite(cherchees).length, [cherchees])
 
   const parDepartement = useMemo(() => compterParDepartement(cherchees), [cherchees])
   // Les nombres du menu suivent les filtres en cours (revue S27, fait en
@@ -542,7 +545,7 @@ export function App({
   // absents, sans le dire (S294, revue adverse).
   const tournee = useMemo(() => {
     const etapes =
-      suite.etat === 'pret' ? toutes.filter((b) => ensembleFavoris.has(b.n) && b.fermee === undefined) : []
+      suite.etat === 'pret' ? fichesEnActivite(toutes).filter((b) => ensembleFavoris.has(b.n)) : []
     const ordre = ordonnerTournee(etapes, origine.point)
     return {
       etapes: ordre.map((b) => b.n),
@@ -963,7 +966,7 @@ export function App({
                   <span className="fiche-aide" data-testid="week-end-aide">
                     {t('Seules {n} brasseries sur {total} disent leurs horaires du week-end.', {
                       n: jugeables,
-                      total: cherchees.length,
+                      total: chercheesEnActivite,
                     })}
                   </span>
                 </span>

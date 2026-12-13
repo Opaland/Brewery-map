@@ -14,6 +14,7 @@ import {
   raisonsDEcart,
   libelleRaison,
   favorisASignaler,
+  fichesEnActivite,
   jugeablesCeWeekEnd,
   type Criteres,
 } from '../../src/core/recherche'
@@ -191,6 +192,14 @@ describe('S70 CA3 : ouvertes ce week-end, par la garde unique', () => {
     const fermee = avec([{ nature: 'vente', sam: [], dim: [], ...src }])
     const semaine = avec([{ nature: 'accueil', lun: [['10:00', '18:00']], ...src }])
     expect(jugeablesCeWeekEnd([ouverte, fermee, semaine, avec(undefined)], weekEnd)).toBe(2)
+  })
+
+  it('S424 (#413) : une brasserie fermée n’est pas jugeable, ni comptée parmi les fiches en activité', () => {
+    const ouverte = avec([{ nature: 'accueil', sam: [['15:00', '22:00']], ...src }])
+    const semaine = avec([{ nature: 'accueil', lun: [['10:00', '18:00']], ...src }])
+    const close = { ...ouverte, fermee: { source: 'https://exemple.test/', verifieLe: '2026-11-01' } }
+    expect(jugeablesCeWeekEnd([ouverte, close], weekEnd)).toBe(1)
+    expect(fichesEnActivite([ouverte, close, semaine])).toEqual([ouverte, semaine])
   })
 
   it('une saison qui ne couvre pas ce week-end ne compte pas', () => {
