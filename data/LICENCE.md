@@ -20,5 +20,5 @@ Choisie le 21/10/2026 sur la demande de Cédric (« fait les points moins
 urgent », `docs/stories/S339.md`), selon la recommandation écrite depuis le
 16/10 (`docs/DECISIONS.md`, #34) : la même licence que la couche
 OpenStreetMap (© contributeurs OpenStreetMap, ODbL) que les fiches
-côtoient. Chaque fiche cite sa source ; une information reprise d'une
+côtoient. Chaque fiche dit sa source, ou qu'elle n'en a pas encore ; une information reprise d'une
 source garde les droits de celle-ci.

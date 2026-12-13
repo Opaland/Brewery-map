@@ -50,21 +50,21 @@ function demenagementCoherent(c: { c?: string | undefined; d?: string | undefine
 const changementsSchema = brasserieObjetSchema
   .omit({ n: true, km: true, verifieLe: true })
   .partial()
-  .refine((c) => Object.keys(c).length > 0, { message: 'une proposition change au moins un champ' })
+  .refine((c) => Object.keys(c).length > 0, { error: 'une proposition change au moins un champ' })
   .refine(
     (c) => [c.lat, c.lon, c.coordPrecision].every((v) => v === undefined) || [c.lat, c.lon, c.coordPrecision].every((v) => v !== undefined),
-    { message: 'une position se propose entière : lat, lon et coordPrecision' },
+    { error: 'une position se propose entière : lat, lon et coordPrecision' },
   )
-    .refine((c) => c.coordPrecision !== 'commune', { message: 'une proposition ne ramène pas une fiche à une position communale' })
+    .refine((c) => c.coordPrecision !== 'commune', { error: 'une proposition ne ramène pas une fiche à une position communale' })
   .refine(
     (c) =>
       (c.c === undefined && c.d === undefined) ||
       (demenagementCoherent(c) && (c.coordPrecision === 'address' || c.coordPrecision === 'centre')),
-    { message: 'un déménagement change ensemble la commune, le département, l’adresse de rue (code postal du département) et la position (address ou centre)' },
+    { error: 'un déménagement change ensemble la commune, le département, l’adresse de rue (code postal du département) et la position (address ou centre)' },
   )
   // « osm » est la précision des fiches venues d'OpenStreetMap (S14, S25), pas
   // une position qu'un vérificateur affirme (revue adverse S54).
-  .refine((c) => c.coordPrecision !== 'osm', { message: '« osm » est réservé aux fiches venues d’OpenStreetMap' })
+  .refine((c) => c.coordPrecision !== 'osm', { error: '« osm » est réservé aux fiches venues d’OpenStreetMap' })
 
 export const propositionSchema = z
   .object({
@@ -102,11 +102,11 @@ export const ajoutSchema = z
   })
   .strict()
   .refine((a) => brasserieSchema.safeParse({ ...a.fiche, verifieLe: a.verifieLe }).success, {
-    message: 'la fiche ajoutée ne passe pas le schéma d’une brasserie',
+    error: 'la fiche ajoutée ne passe pas le schéma d’une brasserie',
   })
   // Le centre IGN cite sa requête de commune, comme pour une proposition (S269).
   .refine((a) => a.fiche.coordPrecision !== 'centre' || a.sources.some(estUneRequeteDeCommune), {
-    message: 'une fiche nouvelle au centre IGN cite une requête de commune au géocodeur (type=municipality)',
+    error: 'une fiche nouvelle au centre IGN cite une requête de commune au géocodeur (type=municipality)',
   })
   // Même règle que pour une proposition (S261) : le contact cite une page lue, ce jour-là.
   .superRefine((a, ctx) => {
@@ -204,7 +204,7 @@ export const lotSchema = z
   })
   .strict()
   .refine((l) => l.revues === undefined || l.propositions.every((p) => l.revues?.includes(p.n)), {
-    message: 'chaque fiche proposée figure dans « revues »',
+    error: 'chaque fiche proposée figure dans « revues »',
   })
 
 export type Proposition = z.infer<typeof propositionSchema>

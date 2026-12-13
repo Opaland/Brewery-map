@@ -1325,7 +1325,7 @@ export function App({
           {t('Distances à vol d’oiseau, depuis le point de chaque fiche. Sauf adresse vérifiée, ce point n’est pas l’adresse et peut en être à plusieurs kilomètres ; pour les fiches d’OpenStreetMap, c’est le point de la carte.')}
         </p>
         <p data-testid="sources-fiches">
-          {t('Fiches vérifiées : Mousse de Poche, licence ODbL 1.0 ; chaque fiche cite sa source.')}
+          {t('Fiches vérifiées : Mousse de Poche, licence ODbL 1.0 ; chaque fiche dit d’où elle vient.')}
         </p>
         <p data-testid="sources-osm">
           {t('Brasseries hors des fiches vérifiées :')} ©{' '}

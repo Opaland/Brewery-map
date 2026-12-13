@@ -6,8 +6,9 @@ refusé.
 
 ## Une erreur sur une fiche
 
-Dans l'application, ouvrez la fiche puis « Signaler une erreur sur cette
-fiche » : une issue s'ouvre, préremplie avec la fiche telle qu'affichée.
+Dans l'application, ouvrez la fiche, dépliez « D’où vient cette fiche, la
+signaler, l’imprimer » en bas de la fiche, puis « Signaler une erreur sur
+cette fiche » : une issue s'ouvre, préremplie avec la fiche telle qu'affichée.
 Ajoutez **une source** (le site de la brasserie, une page officielle, une
 photo d'affiche) : sans source, rien ne change.
 

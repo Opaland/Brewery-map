@@ -39,7 +39,7 @@ h1 { font-family: F; font-weight: 750; font-size: 76px; line-height: 1; letter-s
 <div class="texte">
   <div class="marque"><img src="data:image/svg+xml;base64,${logo}" alt=""><h1>Mousse de Poche</h1></div>
   <p class="promesse">Avant de faire 20 km : savoir si on peut y boire une bière.</p>
-  <p class="preuves">Toute la France · chaque fiche avec sa source<br>Sans compte · sans traceur · hors connexion</p>
+  <p class="preuves">Toute la France · chaque fiche dit d’où elle vient<br>Sans compte · sans traceur · hors connexion</p>
   <p class="mention">L’abus d’alcool est dangereux pour la santé, à consommer avec modération.</p>
 </div>
 <div class="telephone"><img src="data:image/png;base64,${capture}" alt=""></div>

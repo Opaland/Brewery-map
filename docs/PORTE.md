@@ -4,7 +4,23 @@ Story S229 (revue d'architecture du 17/10, risque R3), remesurée en S364.
 À refaire à chaque revue globale (un test le vérifie :
 `tests/unit/contribuer.test.ts`).
 
-Dernière mesure : 2026-10-30
+Dernière mesure : 2026-12-12
+
+## Local, 12/12 (conteneur cloud, revue globale, un seul exécutant Playwright, chaque étape chronométrée à part)
+
+| Étape | Commande | Durée |
+|---|---|---:|
+| Lint | `npm run lint` | 23 s |
+| Typecheck | `npx tsc -b --noEmit` | 0,4 s (cache incrémental chaud) |
+| Unitaires | `npx vitest run` (1247 tests, 112 fichiers) | 22 s |
+| Garde de `data/` | `npx tsx outils/garde-donnees.ts` | 2,3 s |
+| Build | `npm run build` | 2,4 s |
+| E2E | `npx playwright test` (279 tests, 8 ignorés) | 336 s |
+| **Total** | | **≈ 386 s** |
+
+Les unitaires ont été chronométrés avec un seul rouge, ce test-ci, qui
+attendait la mesure. 386 s, c'est 86 % du budget de 450 s, comme le 27/10
+(390 s) avec 20 tests e2e de plus.
 
 ## Local, 30/10 (PC fixe sous Windows, un seul exécutant Playwright, chaque étape chronométrée à part)
 
