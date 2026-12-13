@@ -89,13 +89,13 @@ export const lienSchema = z.string().refine(
       return false
     }
   },
-  { message: 'lien http(s) attendu' },
+  { error: 'lien http(s) attendu' },
 )
 
 /** Un lien vers une page d'untappd.com (ou www.untappd.com), rien d'autre. */
 const lienUntappdSchema = lienSchema.refine(
   (valeur) => /^(www\.)?untappd\.com$/.test(new URL(valeur).hostname),
-  { message: 'lien untappd.com attendu' },
+  { error: 'lien untappd.com attendu' },
 )
 
 /**
@@ -131,7 +131,7 @@ export const contactSchema = z
   .strict()
   // Un contact vide afficherait « coordonnées lues le … » sur rien.
   .refine((c) => c.tel !== undefined || c.site !== undefined || c.untappd !== undefined, {
-    message: 'un contact donne au moins un téléphone, un site ou un lien Untappd',
+    error: 'un contact donne au moins un téléphone, un site ou un lien Untappd',
   })
 
 const HEURE = /^([01]\d|2[0-3]):[0-5]\d$/
@@ -144,7 +144,7 @@ const HEURE = /^([01]\d|2[0-3]):[0-5]\d$/
  */
 const creneauSchema = z
   .tuple([z.string().regex(HEURE), z.string().regex(HEURE)])
-  .refine(([debut, fin]) => debut !== fin, { message: 'créneau nul' })
+  .refine(([debut, fin]) => debut !== fin, { error: 'créneau nul' })
 
 /** Un créneau qui passe minuit ne peut être que le dernier de la journée. */
 const passeMinuit = ([debut, fin]: readonly [string, string]) => fin <= debut
@@ -163,7 +163,7 @@ const jourSchema = z
           if (suivant === undefined) return true
           return !passeMinuit(c) && c[1] <= suivant[0]
         }),
-      { message: 'créneaux dans le désordre ou qui se chevauchent' },
+      { error: 'créneaux dans le désordre ou qui se chevauchent' },
     ),
     z.literal('heures-non-precisees'),
   ])
@@ -181,7 +181,7 @@ const moisJourSchema = z
       const [m = 0, j = 0] = v.split('-').map(Number)
       return m >= 1 && m <= 12 && j >= 1 && j <= (JOURS_DU_MOIS[m - 1] ?? 0)
     },
-    { message: 'date « MM-JJ » impossible' },
+    { error: 'date « MM-JJ » impossible' },
   )
 
 /**
@@ -269,7 +269,7 @@ export const horairesSchema = z
   .array(blocHorairesSchema)
   .min(1)
   .refine(blocsCompatibles, {
-    message: 'un seul bloc par nature (accueil, vente), sauf des blocs de saison aux périodes distinctes',
+    error: 'un seul bloc par nature (accueil, vente), sauf des blocs de saison aux périodes distinctes',
   })
 
 export const biereSchema = z
@@ -282,7 +282,7 @@ export const biereSchema = z
   })
   .strict()
   .refine((b) => b.type !== 'autre' || b.libelle !== undefined, {
-    message: 'un type « autre » doit porter un libellé',
+    error: 'un type « autre » doit porter un libellé',
   })
 
 /**
@@ -336,11 +336,11 @@ export const brasserieObjetSchema = z
 
 export const brasserieSchema = brasserieObjetSchema
   .refine((b) => b.cat === 0 || b.src !== '', {
-    message: 'une catégorie de vente affirmée (1 à 4) exige une source',
+    error: 'une catégorie de vente affirmée (1 à 4) exige une source',
     path: ['src'],
   })
   .refine((b) => (b.cat === 0) === (b.conf === ''), {
-    message: 'la confiance est vide en catégorie 0, et seulement en catégorie 0',
+    error: 'la confiance est vide en catégorie 0, et seulement en catégorie 0',
     path: ['conf'],
   })
 

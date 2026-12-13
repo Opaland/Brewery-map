@@ -33,9 +33,10 @@ action hors de la session, qu'il doit choisir.
   attend la décision de Cédric. Sans veille armée, il n'est lu que quand
   Cédric lance une curation à la main : l'écran dit déjà « Aucun délai
   n'est garanti ».
-- **Une fiche à catégorie établie** (catégories 1 à 4, 398 fiches au 30/10)
-  revient à son tour, la plus anciennement vérifiée d'abord. À 10 fiches par
-  mois, un tour complet prend environ 40 mois : aucun délai n'est promis.
+- **Une fiche à catégorie établie** (catégories 1 à 4) revient à son tour,
+  la plus anciennement vérifiée d'abord, 10 fiches par mois : un tour
+  complet prend autant de mois que de dizaines de ces fiches (plusieurs
+  années depuis que la France entière est entrée). Aucun délai n'est promis.
 - **Limite connue** : une fiche revue sans résultat et restée sans date
   n'est plus reprise d'elle-même ; seul un signalement la ramène.
 
