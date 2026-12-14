@@ -336,3 +336,7 @@ pourquoi.
 - **Un site peut répondre en http et pas en https** (14/12, st-rieul.com :
   https sans réponse, l'agent l'a dit « en 503 »). Parade : essayer aussi
   `http://www.` avec curl avant de classer « à relancer ».
+- **Une phrase de « Quoi de neuf » se met à jour des deux côtés** (14/12, code
+  review de #420 : « 808 brasseries ajoutées » en français, « 807 breweries
+  added » en anglais). Parade : `tests/unit/i18n.test.ts` compare les nombres
+  de trois chiffres ou plus de chaque clé et de sa traduction.

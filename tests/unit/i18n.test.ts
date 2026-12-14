@@ -73,3 +73,14 @@ describe('l’interface en anglais (S48)', () => {
     expect(t('{n} brasseries', { n: 3 })).toBe('3 brasseries')
   })
 })
+
+describe('une traduction garde les chiffres (code review du 14/12)', () => {
+  // « 808 brasseries ajoutées » restait « 807 breweries added » : la clé
+  // française changée, la valeur anglaise oubliée. Les nombres de trois
+  // chiffres ou plus (comptes, années) sont les mêmes des deux côtés ; les
+  // petits nombres non (« 8 mai » se traduit « Victory in Europe Day »).
+  const grands = (texte: string) => (texte.match(/\d{3,}/g) ?? []).sort()
+  it.each(Object.entries(EN).filter(([fr]) => /\d{3}/.test(fr)))('%s', (fr, en) => {
+    expect(grands(en)).toEqual(grands(fr))
+  })
+})
