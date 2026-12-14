@@ -32,4 +32,38 @@ describe('fusionnerReglages', () => {
     const autreOnglet = { ...avecType, rayonKm: 80 }
     expect(fusionnerReglages(avecType, sansType, autreOnglet)).toEqual({ ...sansType, rayonKm: 80 })
   })
+
+  it('S425 (B5) : deux onglets ajoutent chacun un favori : la fusion garde les deux', () => {
+    const autreOnglet = { ...base, favoris: ['X'] }
+    const voulu = { ...base, favoris: ['Y'] }
+    expect(fusionnerReglages(base, voulu, autreOnglet).favoris).toEqual(['X', 'Y'])
+  })
+
+  it('S425 (B5) : un favori retiré ici est retiré de la garde, sans toucher à celui ajouté ailleurs', () => {
+    const avant = { ...base, favoris: ['A'] }
+    const autreOnglet = { ...avant, favoris: ['A', 'X'] }
+    const voulu = { ...avant, favoris: [] }
+    expect(fusionnerReglages(avant, voulu, autreOnglet).favoris).toEqual(['X'])
+  })
+
+  it('S425 (B5) : visites et notes se fusionnent élément par élément, par nom', () => {
+    const avant = { ...base, notes: [{ nom: 'A', texte: 'bien' }], visites: [{ nom: 'A', date: '2026-12-01' }] }
+    const autreOnglet = {
+      ...avant,
+      notes: [{ nom: 'A', texte: 'bien' }, { nom: 'X', texte: 'à revoir' }],
+      visites: [{ nom: 'A', date: '2026-12-01' }, { nom: 'X', date: '2026-12-02' }],
+    }
+    const voulu = {
+      ...avant,
+      notes: [{ nom: 'A', texte: 'très bien' }],
+      visites: [{ nom: 'A', date: '2026-12-01' }, { nom: 'Y', date: '2026-12-03' }],
+    }
+    const r = fusionnerReglages(avant, voulu, autreOnglet)
+    expect(r.notes).toEqual([{ nom: 'A', texte: 'très bien' }, { nom: 'X', texte: 'à revoir' }])
+    expect(r.visites).toEqual([
+      { nom: 'A', date: '2026-12-01' },
+      { nom: 'X', date: '2026-12-02' },
+      { nom: 'Y', date: '2026-12-03' },
+    ])
+  })
 })

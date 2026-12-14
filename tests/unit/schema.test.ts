@@ -44,6 +44,13 @@ describe('le schéma d’une brasserie', () => {
     expect(erreursDe({ ...valide, directoryUrl: 'data:text/html,x' })).not.toEqual([])
   })
 
+  it('S425 (B4) : refuse un lien sans « http(s):// » écrit en tête, ou qui porte un identifiant', () => {
+    for (const src of ['https:foo.fr', 'https:/foo.fr', ' https://foo.fr', 'https://u:p@foo.fr', 'https://u@foo.fr']) {
+      expect(erreursDe({ ...valide, src }), src).not.toEqual([])
+    }
+    expect(erreursDe({ ...valide, src: 'http://www.st-rieul.com/' })).toEqual([])
+  })
+
   it('refuse un champ que personne n’a décrit', () => {
     expect(erreursDe({ ...valide, horaires: 'sam 15h' })).not.toEqual([])
   })

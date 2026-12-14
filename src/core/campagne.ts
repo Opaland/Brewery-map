@@ -65,7 +65,7 @@ export function paquetsDeCandidats(
 
 /**
  * S356 — l'identifiant d'un lot départemental : le département seul, ou
- * suivi d'un passage `-r2` à `-r9` pour une relance. Une relance a son lot à
+ * suivi d'un passage `-r2`, `-r3`… (sans borne, S425) pour une relance. Une relance a son lot à
  * elle : la garde de `data/` rejoue chaque accord sur le lot tel qu'il est
  * dans `curation/`, et réécrire `dep-21.json` la ferait rougir.
  */
@@ -76,8 +76,16 @@ export interface LotDepartemental {
 }
 
 export function lotDepartemental(id: string): LotDepartemental | null {
-  const m = new RegExp(`^(${MOTIF_DEPARTEMENT})(-r[2-9])?$`).exec(id)
+  const m = new RegExp(`^(${MOTIF_DEPARTEMENT})(-r(?:[2-9]|[1-9]\\d+))?$`).exec(id)
   return m?.[1] === undefined ? null : { dep: m[1], id, lot: `dep-${id}` }
+}
+
+/** Le passage d'avant une relance (S425, B6) : `21` pour `21-r2`, `21-r9` pour `21-r10` ; `null` sinon. */
+export function passageDAvant(id: string): string | null {
+  const lot = lotDepartemental(id)
+  if (lot === null || lot.id === lot.dep) return null
+  const n = Number(id.slice(id.lastIndexOf('-r') + 2))
+  return n === 2 ? lot.dep : `${lot.dep}-r${String(n - 1)}`
 }
 
 /** `dep-21.json`, `dep-21-r2.json` : le fichier d'un lot départemental (lu par `osm-retirer`). */
@@ -101,7 +109,7 @@ export function candidatsARelancer(
 }
 
 /** Par code de catégorie ; le 4 (S368) vient en dernier, pour garder la phrase des comptes rendus déjà écrits. */
-const LIBELLES: readonly (readonly [number, string])[] = [
+export const LIBELLES: readonly (readonly [number, string])[] = [
   [1, '« acheter et consommer »'],
   [2, '« acheter seulement »'],
   [3, '« pas de vente »'],

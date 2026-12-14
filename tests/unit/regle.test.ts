@@ -120,9 +120,10 @@ describe('trierParRegle (S265, règle de Cédric du 18/10)', () => {
 
   it('un lot de relance est départemental ; un nom hors du motif ne l’est pas (revue globale du 26/10)', () => {
     const fiche = { fiche: { n: 'Nouvelle' }, verifieLe: J1, sources: ['https://annuaire.fr/n'], extrait: 'lu' }
-    const r = trierParRegle([lot('dep-21-r2', [], [fiche]), lot('dep-foo', [], [fiche]), lot('dep-21-r10', [], [fiche])])
-    expect(r.acceptees).toEqual({ 'dep-21-r2': [1] })
-    expect(r.aMontrer.map((m) => m.lot)).toEqual(['dep-foo', 'dep-21-r10'])
+    const r = trierParRegle([lot('dep-21-r2', [], [fiche]), lot('dep-foo', [], [fiche]), lot('dep-21-r1', [], [fiche]), lot('dep-21-r10', [], [fiche])])
+    // S425 (B6) : `-r10` est une relance, `-r1` ne l'est pas.
+    expect(r.acceptees).toEqual({ 'dep-21-r2': [1], 'dep-21-r10': [1] })
+    expect(r.aMontrer.map((m) => m.lot)).toEqual(['dep-foo', 'dep-21-r1'])
   })
 
   it('montre une proposition dont aucune source n’est sur le site officiel, même si toutes sont neutres (revue adverse S265)', () => {

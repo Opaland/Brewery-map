@@ -6,6 +6,7 @@ import { z } from './zod'
 import { BRIGNAIS, distanceKm } from './distance'
 import { MOTIF_DEPARTEMENT, type Brasserie } from './schema'
 import { departementDuCodePostal } from './code-postal'
+import { estLienWeb } from './lien'
 
 /**
  * Toute la France (S25, demande de Cédric du 16/10 : « ouvrir toute la
@@ -42,16 +43,11 @@ const texte = (v: string | undefined): string | undefined => {
   return t === undefined || t === '' ? undefined : t
 }
 
-/** Un site seulement s'il est http(s) : le protocole lu sur l'URL analysée (CLAUDE.md §6bis). */
+/** Un site seulement s'il est un lien web (`estLienWeb`, S425). */
 export function siteSur(v: string | undefined): string | undefined {
   const t = texte(v)
   if (t === undefined) return undefined
-  try {
-    const u = new URL(t)
-    return u.protocol === 'https:' || u.protocol === 'http:' ? t : undefined
-  } catch {
-    return undefined
-  }
+  return estLienWeb(t) ? t : undefined
 }
 
 /** Un élément nommé, avec une position ; `null` sinon (rien n'est deviné). */

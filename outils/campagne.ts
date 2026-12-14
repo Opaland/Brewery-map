@@ -32,7 +32,7 @@
  */
 import { execFileSync } from 'node:child_process'
 import { existsSync, mkdirSync, readdirSync, readFileSync, unlinkSync, writeFileSync } from 'node:fs'
-import { candidatsARelancer, compteRenduDuLot, lotDepartemental, paquetsDeCandidats, PAROLE_REGLE_21_10, type LotDepartemental } from '../src/core/campagne'
+import { candidatsARelancer, compteRenduDuLot, lotDepartemental, paquetsDeCandidats, passageDAvant, PAROLE_REGLE_21_10, type LotDepartemental } from '../src/core/campagne'
 import type { CandidatEnCause } from '../src/core/candidats'
 import { TSX_CLI } from './tsx'
 
@@ -58,11 +58,11 @@ function preparer(deps: readonly string[]): void {
 }
 
 /** Le passage d'avant : `21` pour `21-r2`, `21-r2` pour `21-r3`. */
-function relancer({ dep, id }: LotDepartemental): void {
+function relancer({ id }: LotDepartemental): void {
   // Une relance déjà lancée garde ses raisons, que les agents ont rédigées (revue adverse S356).
   if (existsSync(`curation/dep-${id}-candidats.json`)) throw new Error(`curation/dep-${id}-candidats.json existe déjà : la relance ${id} est commencée`)
-  const n = Number(id.slice(-1))
-  const avant = n === 2 ? dep : `${dep}-r${String(n - 1)}`
+  const avant = passageDAvant(id)
+  if (avant === null) throw new Error(`${id} n'est pas une relance`)
   const candidats = lireJson(`curation/dep-${avant}-candidats.json`) as CandidatEnCause[]
   const raisons = lireJson(`${DOSSIER}/${avant}-raisons.json`) as Record<string, string>
   const lus = (lireJson(`${DOSSIER}/${avant}-lus.json`) as { cle: string }[]).map((l) => l.cle)

@@ -86,6 +86,22 @@ describe('citeUnNumero', () => {
     expect(citeUnNumero('Ouvert depuis 2022, sam 15h-22h.')).toBe(false)
     expect(citeUnNumero('1932 route de Villefranche, 69480 Anse')).toBe(false)
   })
+
+  it('S425 (B2) : un numéro en 08 cité seul ne fait pas un téléphone, ni « appelez »', () => {
+    const note = 'Commande au 08 92 68 01 23, numéro surtaxé.'
+    expect(citeUnNumero(note)).toBe(false)
+    const b = { conf: 'faible' as const, note, beers: [], addr: '1 rue X, 69000 Lyon', c: 'Lyon' }
+    expect(ceQuiManque(b)).toContain('telephone')
+    expect(phraseConfiance(b)).not.toMatch(/appelez/i)
+  })
+
+  it('S425 (B3) : une date suivie d’une heure n’est pas un numéro ; un numéro à séparateur constant le reste', () => {
+    expect(citeUnNumero('Fermé le 05.12.2026 14h, rouvre ensuite.')).toBe(false)
+    expect(citeUnNumero('le 06 12.20 26 18')).toBe(false)
+    expect(citeUnNumero('06 70 07 73 61')).toBe(true)
+    expect(citeUnNumero('06.70.07.73.61')).toBe(true)
+    expect(citeUnNumero('0625690895')).toBe(true)
+  })
 })
 
 describe('avertissementHoraires', () => {
