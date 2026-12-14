@@ -14,7 +14,7 @@ où reprendre.
 | Département en cours | relances, la plus ancienne d'abord : la prochaine est la suivante des autres « à relancer » (la plus ancienne d'abord) |
 | Essais sur ce département | 0 |
 | Issue du département | aucune ouverte pour les relances sans fiche ; #311 (Jura) et #308 (le 90) attendent Cédric |
-| Dernier département terminé | relance du Pas-de-Calais, 62-r3 (12/12) : La Brasserie du Goulot (Wimereux, catégorie 1), Brasserie des 2 Caps (Tardinghen, 2), Brasserie Artésienne (Haisnes, 2) et Brasserie Paysanne de l'Artois (Gavrelle, 0), 963 fiches, OSM à 527 ; Les Brasseurs des Terres d'Opale (site en maintenance) et la Brasserie des 7 Bonnettes (site en 503) à relancer ; #412 (une fiche « À confirmer » n'invite pas la brasserie à la compléter) |
+| Dernier département terminé | relance de l'Oise, 60-r3 (14/12 ; les routines du 13/12 n'ont pas tourné, session endormie) : la Brasserie St Rieul (Trumilly), en catégorie 0 après la relecture de la persona Cédric (le bar n'est cité que dans un avis de fermeture sans année), avec ses horaires et son fixe, 964 fiches, OSM à 527 ; Écol' aux Mousses (Arsy) toujours sans site lisible, à relancer |
 
 **File** : les relances « à relancer », un département par jour, puis
 compléter les fiches existantes (téléphones, horaires, bières).

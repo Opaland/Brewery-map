@@ -14,7 +14,7 @@ d’accueil. La définition revient à Cédric (`docs/DECISIONS.md`).
 
 | | Fiches | Complètes | Sans source | À confirmer | Sans site | Sans adresse vérifiée | Sans téléphone | Sans horaires | Sans bières |
 |---|---|---|---|---|---|---|---|---|---|
-| **Total** | 963 | 24 (2 %) | 42 | 352 | 292 | 362 | 502 | 631 | 775 |
+| **Total** | 964 | 24 (2 %) | 42 | 353 | 292 | 362 | 502 | 631 | 776 |
 | 01 · Ain | 14 | 0 (0 %) | 5 | 8 | 9 | 14 | 10 | 13 | 11 |
 | 02 · Aisne | 3 | 0 (0 %) | 0 | 0 | 0 | 1 | 0 | 2 | 3 |
 | 03 · Allier | 4 | 0 (0 %) | 0 | 0 | 0 | 0 | 0 | 2 | 4 |
@@ -74,7 +74,7 @@ d’accueil. La définition revient à Cédric (`docs/DECISIONS.md`).
 | 57 · Moselle | 8 | 0 (0 %) | 0 | 3 | 1 | 2 | 2 | 4 | 8 |
 | 58 · Nièvre | 1 | 0 (0 %) | 0 | 0 | 0 | 1 | 1 | 1 | 0 |
 | 59 · Nord | 35 | 2 (6 %) | 0 | 5 | 3 | 7 | 9 | 15 | 32 |
-| 60 · Oise | 2 | 0 (0 %) | 0 | 0 | 0 | 0 | 0 | 1 | 2 |
+| 60 · Oise | 3 | 0 (0 %) | 0 | 1 | 0 | 0 | 0 | 1 | 3 |
 | 61 · Orne | 3 | 0 (0 %) | 0 | 2 | 2 | 2 | 2 | 3 | 3 |
 | 62 · Pas-de-Calais | 15 | 0 (0 %) | 0 | 5 | 4 | 4 | 6 | 11 | 15 |
 | 63 · Puy-de-Dôme | 9 | 0 (0 %) | 0 | 1 | 1 | 4 | 1 | 5 | 9 |
@@ -112,7 +112,7 @@ d’accueil. La définition revient à Cédric (`docs/DECISIONS.md`).
 
 ## Les « À confirmer » à chercher
 
-352 fiches, par département, puis par ce qui manque en premier. Chacune manque de ce qu’on peut y faire ; la ligne dit le reste.
+353 fiches, par département, puis par ce qui manque en premier. Chacune manque de ce qu’on peut y faire ; la ligne dit le reste.
 
 ### 01 · Ain
 
@@ -504,6 +504,10 @@ d’accueil. La définition revient à Cédric (`docs/DECISIONS.md`).
 - Brasserie Breweppes (Herlies) : sans horaires, sans bières
 - Brasserie des Dunes de Flandre (Bray-Dunes) : sans horaires, sans bières
 - Brasserie Lilloise (Roncq) : sans horaires, sans bières
+
+### 60 · Oise
+
+- Brasserie St Rieul (Trumilly) : sans bières
 
 ### 61 · Orne
 
