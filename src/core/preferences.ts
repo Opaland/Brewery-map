@@ -310,5 +310,28 @@ export function fusionnerReglages(base: Preferences, voulu: Preferences, garde: 
   // Un champ changé et absent de `voulu` (le type de bière retiré) quitte la garde.
   const gardees = Object.entries(garde).filter(([k]) => !changees.has(k as keyof Preferences))
   const voulues = Object.entries(voulu).filter(([k]) => changees.has(k as keyof Preferences))
-  return Object.fromEntries([...gardees, ...voulues]) as unknown as Preferences
+  const fusion = Object.fromEntries([...gardees, ...voulues]) as unknown as Preferences
+  // S425 (B5) : le carnet se fusionne élément par élément. Un favori ajouté
+  // dans l'autre onglet survit à celui qu'on ajoute ici.
+  return {
+    ...fusion,
+    favoris: fusionnerListe(base.favoris, voulu.favoris, garde.favoris, (f) => f),
+    visites: fusionnerListe(base.visites, voulu.visites, garde.visites, (v) => v.nom),
+    notes: fusionnerListe(base.notes, voulu.notes, garde.notes, (n) => n.nom),
+  }
+}
+
+/**
+ * La garde, plus ce que cet onglet a changé depuis `base`, élément par
+ * élément (S425, B5) : un élément retiré ici quitte la garde ; un élément
+ * ajouté ou changé ici la remplace à sa place, ou s'ajoute à la fin.
+ */
+function fusionnerListe<T>(base: readonly T[], voulu: readonly T[], garde: readonly T[], cle: (x: T) => string): T[] {
+  const avant = new Map(base.map((x) => [cle(x), JSON.stringify(x)]))
+  const ici = new Map(voulu.map((x) => [cle(x), x]))
+  const retires = new Set([...avant.keys()].filter((k) => !ici.has(k)))
+  const changes = new Map([...ici].filter(([k, x]) => avant.get(k) !== JSON.stringify(x)))
+  const gardes = garde.filter((x) => !retires.has(cle(x))).map((x) => changes.get(cle(x)) ?? x)
+  const dejaLa = new Set(gardes.map(cle))
+  return [...gardes, ...[...changes].filter(([k]) => !dejaLa.has(k)).map(([, x]) => x)]
 }

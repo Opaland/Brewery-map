@@ -1,3 +1,4 @@
+import { estLienWeb } from './lien'
 import { z } from './zod'
 
 // Zod est configuré sans compilation à la volée dans `./zod` (S24, S38).
@@ -78,19 +79,9 @@ export const typeDeBiereSchema = z.enum([
  *
  * Une regex sans ancre accepte `javascript:alert(1)#https://x` — trouvé par
  * mutation sur Sentiers (CLAUDE.md §6bis). On lit donc le protocole sur l'URL
- * analysée, pas sur la chaîne.
+ * analysée, et le préfixe écrit en tête (`estLienWeb`, S425).
  */
-export const lienSchema = z.string().refine(
-  (valeur) => {
-    try {
-      const url = new URL(valeur)
-      return url.protocol === 'https:' || url.protocol === 'http:'
-    } catch {
-      return false
-    }
-  },
-  { error: 'lien http(s) attendu' },
-)
+export const lienSchema = z.string().refine(estLienWeb, { error: 'lien http(s) attendu' })
 
 /** Un lien vers une page d'untappd.com (ou www.untappd.com), rien d'autre. */
 const lienUntappdSchema = lienSchema.refine(

@@ -8,6 +8,7 @@ import {
   estDeOsm,
   noteDeLigne,
   siteOsm,
+  siteSur,
   lireElementOverpass,
   nomsUniques,
   OSM_ECARTES,
@@ -113,6 +114,13 @@ describe('lireElementOverpass (S25)', () => {
       tags: { craft: 'brewery', name: 'X', website: 'javascript:alert(1)' },
     })
     expect(c?.site).toBeUndefined()
+  })
+
+  it('S425 (B4) : un site sans « http(s):// » en tête, ou avec un identifiant, est ignoré', () => {
+    for (const v of ['https:foo.fr', 'https:/foo.fr', 'https://u:p@foo.fr']) expect(siteSur(v), v).toBeUndefined()
+    expect(siteSur(' https://foo.fr ')).toBe('https://foo.fr')
+    expect(siteSur('http://foo.fr/')).toBe('http://foo.fr/')
+    expect(siteSur('HTTPS://Foo.fr')).toBe('HTTPS://Foo.fr')
   })
 })
 

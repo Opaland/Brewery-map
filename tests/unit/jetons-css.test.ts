@@ -88,6 +88,37 @@ describe('les couleurs vivent dans les jetons (S395)', () => {
     expect([...jetonsCouleur].filter((j) => !cites.has(j)).sort()).toEqual([])
     expect([...cites].filter((j) => !definis.has(j)).sort()).toEqual([])
   })
+
+  /** Toutes les valeurs que le CSS donne à un jeton, thème clair et sombre. */
+  const valeursDe = (jeton: string): string[] =>
+    [...sansCommentaires.matchAll(new RegExp(`${jeton}\\s*:\\s*([^;{}]+)`, 'g'))].map((m) => m[1].trim().toLowerCase())
+
+  it('S425 (P3) : chaque couleur des tableaux de DESIGN.md est une valeur que le CSS donne à son jeton', () => {
+    const lignes = readFileSync('docs/DESIGN.md', 'utf8').split('\n').filter((l) => /^\| `--/.test(l))
+    const ecarts: string[] = []
+    for (const l of lignes) {
+      const [jetons = '', ...valeurs] = l.split('|').slice(1)
+      const permises = new Set([...jetons.matchAll(/`(--[\w-]+)`/g)].flatMap((m) => valeursDe(m[1])))
+      for (const m of valeurs.join('|').matchAll(/`(#[0-9a-fA-F]{3,8})`/g)) {
+        if (!permises.has(m[1].toLowerCase())) ecarts.push(`${jetons.trim()} : ${m[1]}`)
+      }
+    }
+    expect(ecarts).toEqual([])
+  })
+
+  it('S425 (P4) : les couleurs de l’en-tête recopiées hors du CSS valent les jetons', () => {
+    const [debut] = valeursDe('--entete-debut')
+    const [fin] = valeursDe('--entete-fin')
+    const [papier] = valeursDe('--papier')
+    expect(readFileSync('index.html', 'utf8')).toContain(`<meta name="theme-color" content="${debut}" />`)
+    const manifeste = JSON.parse(readFileSync('public/manifest.webmanifest', 'utf8')) as Record<string, string>
+    expect(manifeste['theme_color']).toBe(debut)
+    expect(manifeste['background_color']).toBe(papier)
+    const tournee = readFileSync('src/ImageTournee.tsx', 'utf8')
+    expect([...tournee.matchAll(/addColorStop\(\d, '(#[0-9a-f]+)'\)/g)].map((m) => m[1])).toEqual([debut, fin])
+    const apercu = readFileSync('outils/image-partage.ts', 'utf8')
+    expect(apercu).toMatch(new RegExp(`linear-gradient\\(135deg, ${debut} 0%, ${fin} 60%`))
+  })
 })
 
 /** Les déclarations de chaque règle, avec la condition @media qui l'entoure. */

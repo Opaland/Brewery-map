@@ -73,6 +73,14 @@ jobs:
       ecrit: ${{ steps.redaction.outputs.ecrit }}
       mois: ${{ steps.mois.outputs.mois }}
     steps:
+      # S425 (revue globale du 12/12) : « Re-run failed jobs » rejouerait ce
+      # job, et l'appel à Claude, sans rejouer la garde. Pour recommencer, on
+      # lance le workflow à nouveau, et ce lancement compte.
+      - name: Refuser une relance, que la garde ne verrait pas
+        if: github.run_attempt != '1'
+        run: |
+          echo "Refusé : relance n° ${GITHUB_RUN_ATTEMPT}. Lancer le workflow à nouveau (AGENTS.md §13)." >&2
+          exit 1
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false

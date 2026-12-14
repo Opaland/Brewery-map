@@ -269,7 +269,7 @@ const commande = args.at(0)
 // `lectures` et `assembler` prennent aussi une relance (`21-r2`, S356) ; `candidats`, le département seul.
 const cible = lotDepartemental(args.at(1) ?? '')
 if (cible === null || (commande === 'candidats' && cible.id !== cible.dep)) {
-  console.error('usage : npx tsx outils/departement.ts candidats <département> | lectures|assembler <département>[-r2…-r9]')
+  console.error('usage : npx tsx outils/departement.ts candidats <département> | lectures|assembler <département>[-r2, -r3…]')
   process.exit(2)
 }
 if (commande === 'candidats') await candidats(cible.dep)

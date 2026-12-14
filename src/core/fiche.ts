@@ -234,7 +234,9 @@ export function lienTelephone(tel: string): string {
  * ne passe pas.
  */
 export function numerosCites(texte: string): string[] {
-  const enPaires = [...texte.matchAll(/(?<!\d)0[1-9](?:[ .]?\d{2}){4}(?!\d)/g)].map((m) =>
+  // Un seul séparateur d'un bout à l'autre (S425, B3) : « 05.12.2026 14h »
+  // mêlait points, rien et espace, et passait pour un numéro.
+  const enPaires = [...texte.matchAll(/(?<!\d)0[1-9]([ .]?)\d{2}(?:\1\d{2}){3}(?!\d)/g)].map((m) =>
     m[0].replace(/[ .]/g, '').replace(/(\d{2})(?=\d)/g, '$1 '),
   )
   // Un numéro écrit deux fois n'en fait qu'un (revue adverse S382).
@@ -251,12 +253,13 @@ export function numerosAppelables(texte: string): string[] {
 }
 
 /**
- * Un numéro français cité dans la justification (`note`) : la fiche ne doit
- * pas dire « non renseigné » juste au-dessus (revue métier S4). La même
- * règle que `numerosCites`, une seule fois écrite (§4).
+ * Un numéro français qu'on peut appeler, cité dans la justification
+ * (`note`) : la fiche ne doit pas dire « non renseigné » juste au-dessus
+ * (revue métier S4). La même règle que `numerosAppelables`, une seule fois
+ * écrite (§4) : un 08 cité seul ne fait pas un téléphone (S425, B2).
  */
 export function citeUnNumero(texte: string): boolean {
-  return numerosCites(texte).length > 0
+  return numerosAppelables(texte).length > 0
 }
 
 /**

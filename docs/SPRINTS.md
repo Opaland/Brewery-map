@@ -3306,3 +3306,19 @@ Le reste à faire et les défauts de faible gravité sont dans #367.
 ## S402 — Les grilles d'horaires tirées des notes, proposées par Claude *(11/12, backlog autonome, #327, A2)*
 
 Claude lit, par paquets de 20, les fiches dont la note cite des horaires sans prudence, et rend pour chacune une grille ou un refus. Le code refuse toute grille qui sort du schéma, porte une remarque ou une période, prend une source hors de la fiche, contredit la catégorie, passe minuit, ou dont un jour ou une heure n'est pas dans l'extrait de la note, avec ses heures. Le fichier `curation/ia/grilles-horaires-AAAA-MM-JJ.json` passe son validateur (en archive, `data/` relu au commit du fichier) ; `outils/grilles-ia.ts lot` en tire le lot que `controler` relit sur la page source. Workflow `grilles-horaires.yml` à la main, même garde que le mot du mois, deux lancements par mois. Aucun lancement encore : 17 fiches sont prêtes. Revue adverse : les jours se lisent avec leurs heures, la prudence s'étend (dates chiffrées, « par mois », réservation, « à vérifier »…), plus de `revues` dans le lot, catégorie 0 écartée avant l'appel. Persona Hugo : les grilles nettes passent, les fausses « ouvert » sont écartées. Story : `docs/stories/S402.md`.
+
+## S424 — Une brasserie fermée ne dit plus qu'elle est ouverte *(13/12, revue globale du 12/12, #413, #414)*
+
+Une seule garde, `enActivite` (`src/core/activite.ts`), est lue par l'écran, la recherche et le mot du mois. Une fiche fermée n'affiche plus d'état d'ouverture, d'horaires, d'avertissement sur ses horaires, de « Appeler » ni de « Pas encore dans la fiche ». Sa ligne de liste et sa phrase de confiance ne disent plus « Ouvert » ni « appelez » : ces deux défauts ont été trouvés par la revue adverse et par Bernard. Les fermées sortent des comptes des filtres et du mot du mois. L'archive de décembre, rédigée avant cette règle, est nommée par l'empreinte de son texte. Restent posés à Cédric dans #418 : l'aperçu de la carte et le style de « Y aller » sur une fiche fermée. Story : `docs/stories/S424.md` ; PR #419.
+
+## S425 — Les restes de la revue globale du 12/12 *(14/12, #415)*
+
+- **Numéros cités** : un 08 cité seul ne fait plus un téléphone. Un numéro cité garde un seul séparateur d'un bout à l'autre : « 05.12.2026 14h » n'en est plus un.
+- **Liens** : `estLienWeb` (`src/core/lien.ts`), partagé par `lienSchema` et `siteSur`, exige « http(s):// » écrit en tête et refuse un identifiant dans l'URL.
+- **Carnet** : les favoris, les visites et les notes se fusionnent élément par élément entre deux onglets.
+- **Relances** : une relance `-r10` et au-delà est valide (`passageDAvant`).
+- **Comptes rendus** : chaque catégorie a son libellé, et un test le vérifie.
+- **Workflows de l'IA** : le plafond nommé dans une étape est celui qu'elle applique. Le job qui reçoit la clé refuse une relance, que la garde ne verrait pas.
+- **Couleurs** : celles de `docs/DESIGN.md` et celles de l'en-tête recopiées hors du CSS sont tenues par les jetons.
+
+Story : `docs/stories/S425.md`.

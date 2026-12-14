@@ -139,7 +139,7 @@ describe('CA5 : les workflows qui reçoivent une clé', () => {
 
   it.each(workflows.filter(({ texte }) => /secrets\.ANTHROPIC/.test(texte)).map(({ f, texte }) => [f, texte]))(
     '%s : une clé, à une étape, dans un job qui ne peut que lire, lancé à la main',
-    (_f, texte) => {
+    (f, texte) => {
       expect(texte.match(/secrets\.ANTHROPIC/g)).toHaveLength(1)
       expect(texte).toMatch(/^on:\n {2}workflow_dispatch:/m)
       expect(texte).not.toMatch(/^\s*(schedule|push|pull_request\w*):/m)
@@ -172,6 +172,13 @@ describe('CA5 : les workflows qui reçoivent une clé', () => {
       expect(texte).toMatch(/npx tsx outils\/valider-ia\.ts /)
       expect(garde).toMatch(/LANCEMENTS_PAR_MOIS: \d+/)
       expect(garde).toMatch(/if \[ "\$\{N\}" -gt "\$\{LANCEMENTS_PAR_MOIS\}" \]; then[\s\S]*?exit 1/)
+      // S425 (P5) : le plafond nommé dans l'étape est celui qu'elle applique,
+      // et la garde compte les lancements de ce workflow-là.
+      expect(garde.match(/- name: Au plus (\d+) lancements par mois/)?.[1]).toBe(garde.match(/LANCEMENTS_PAR_MOIS: (\d+)/)?.[1])
+      expect(garde).toContain(`/actions/workflows/${f}/runs"`)
+      // S425 (CA8) : une relance (« Re-run failed jobs ») rejoue ce job sans
+      // rejouer la garde ; sa première étape la refuse.
+      expect(job).toMatch(/^ {4}steps:\n(?: {6}#[^\n]*\n)* {6}- name: [^\n]+\n {8}if: github\.run_attempt != '1'\n {8}run: \|\n[^\n]*\n {10}exit 1$/m)
     },
   )
 })

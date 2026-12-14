@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { candidatsARelancer, compteRenduDuLot, estFichierDeLotDepartemental, lotDepartemental, paquetsDeCandidats, PAROLE_REGLE_21_10 } from '../../src/core/campagne'
+import { CATEGORIES } from '../../src/core/categories'
+import { candidatsARelancer, compteRenduDuLot, estFichierDeLotDepartemental, LIBELLES, lotDepartemental, paquetsDeCandidats, passageDAvant, PAROLE_REGLE_21_10 } from '../../src/core/campagne'
 import type { CandidatEnCause } from '../../src/core/candidats'
 
 /** S340 — l'outil de campagne départementale (E36). */
@@ -112,7 +113,17 @@ describe('lotDepartemental', () => {
     expect(['dep-21-candidats.json', 'dep-21.md', 'dep-21-x.json', 'dep-21-r2-candidats.json'].some(estFichierDeLotDepartemental)).toBe(false)
   })
   it('un identifiant mal formé est refusé', () => {
-    for (const x of ['21-x', '2A-r1', '21-r10', '1', '21r2', '../21', '21-r2/']) expect(lotDepartemental(x)).toBeNull()
+    for (const x of ['21-x', '2A-r1', '21-r01', '21-r0', '1', '21r2', '../21', '21-r2/']) expect(lotDepartemental(x)).toBeNull()
+  })
+  it('S425 (B6) : 21-r10 est une relance valide, qui reprend après 21-r9', () => {
+    expect(lotDepartemental('21-r10')).toEqual({ dep: '21', id: '21-r10', lot: 'dep-21-r10' })
+    expect(lotDepartemental('2A-r12')?.dep).toBe('2A')
+    expect(passageDAvant('21-r10')).toBe('21-r9')
+    expect(passageDAvant('21-r11')).toBe('21-r10')
+    expect(passageDAvant('21-r3')).toBe('21-r2')
+    expect(passageDAvant('21-r2')).toBe('21')
+    expect(passageDAvant('21')).toBeNull()
+    expect(passageDAvant('21-x')).toBeNull()
   })
 })
 
@@ -144,5 +155,12 @@ describe('la règle de Cédric du 21/10, citée telle qu’elle est écrite (S36
     for (const cellule of resteACedric) {
       expect(cellule, 'DECISIONS.md : l’extension du 21/10 a fait entrer déménagements, fermetures et portables dans la règle').not.toMatch(/portable|fermée|déménag/i)
     }
+  })
+})
+
+describe('les libellés du compte rendu (S425, P2)', () => {
+  it('chaque code de CATEGORIES a son libellé, une fois', () => {
+    const codes = LIBELLES.map(([cat]) => cat)
+    expect([...codes].sort()).toEqual(Object.keys(CATEGORIES).map(Number).sort())
   })
 })
