@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { formaterCreneaux, JOURS, ouvertLe, prochainWeekEnd, ouvertMaintenant, etatPourLaListe, phraseProchaine, prochaineOuverture, type Horaires } from '../../src/core/horaires'
+import { formaterCreneaux, JOURS, ouvertLe, prochainWeekEnd, ouvertMaintenant, etatPourLaListe, etatDeLaLigne, phraseProchaine, prochaineOuverture, type Horaires } from '../../src/core/horaires'
 import { validerBrasseries, type Brasserie } from '../../src/core/schema'
 import { choisirLangue } from '../../src/i18n'
 import { LIGNES_REELLES } from './lignes-reelles'
@@ -332,6 +332,11 @@ describe('phraseProchaine', () => {
 
 describe('etatPourLaListe (S295, Hugo)', () => {
   const a = (iso: string) => new Date(iso)
+  it('S424 (revue adverse, Bernard) : la ligne d’une brasserie fermée ne dit aucun état', () => {
+    const horaires = [accueil] as unknown as Horaires
+    expect(etatDeLaLigne({ horaires }, a('2026-10-17T16:00:00Z'))).toBe('Ouvert au public maintenant')
+    expect(etatDeLaLigne({ horaires, fermee: { source: 'https://exemple.test/', verifieLe: '2026-11-01' } }, a('2026-10-17T16:00:00Z'))).toBeUndefined()
+  })
   it('dit l’état de l’accueil, ou de la vente, et rien quand la source se tait', () => {
     expect(etatPourLaListe([accueil] as unknown as Horaires, a('2026-10-17T16:00:00Z'))).toBe('Ouvert au public maintenant')
     expect(etatPourLaListe([accueil] as unknown as Horaires, a('2026-10-18T12:00:00Z'))).toBe('Fermé au public maintenant')

@@ -1,3 +1,4 @@
+import { enActivite } from './core/activite'
 import { CATEGORIES } from './core/categories'
 import { adresseDeRue } from './core/fiche'
 import { formaterHeure, heureDeParis, natureEnTete, ouvertMaintenant, phraseProchaine, phraseSousReserve, type Bloc } from './core/horaires'
@@ -59,8 +60,12 @@ export function EnBref({
   )
 }
 
-/** Le bloc de la nature en tête (`natureEnTete` : l'accueil, sinon la vente). */
+/**
+ * Le bloc de la nature en tête (`natureEnTete` : l'accueil, sinon la vente) ;
+ * aucun pour une brasserie fermée, qui ne dit pas d'état (S424, #413).
+ */
 function blocPrincipal(b: Brasserie): Bloc | undefined {
+  if (!enActivite(b)) return undefined
   const nature = natureEnTete(b.horaires)
   return b.horaires?.find((x) => x.nature === nature)
 }

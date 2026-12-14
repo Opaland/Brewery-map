@@ -1,6 +1,7 @@
 import { t } from '../i18n'
 import { distanceKm, formaterDistance, type Point } from './distance'
 import type { TypeDeBiere } from './bieres'
+import { enActivite } from './activite'
 import { ouvertLe, type JourDate } from './horaires'
 import type { Brasserie, Categorie } from './schema'
 
@@ -114,7 +115,7 @@ function motsCherches(texte: string): string[] {
 export function plusProche(brasseries: readonly Brasserie[], origine: Point, filtres: Filtres): Resultat | undefined {
   let meilleure: Resultat | undefined
   for (const brasserie of brasseries) {
-    if (brasserie.fermee !== undefined || !passeLesFiltres(brasserie, filtres)) continue
+    if (!enActivite(brasserie) || !passeLesFiltres(brasserie, filtres)) continue
     const d = distanceKm(origine, brasserie)
     if (meilleure === undefined || d < meilleure.distanceKm) meilleure = { brasserie, distanceKm: d }
   }
@@ -174,9 +175,17 @@ function jugeCeWeekEnd(brasserie: Brasserie, jours: readonly JourDate[]): 'ouver
   return parJour.every((lus) => lus.includes('non')) ? 'fermee' : 'muette'
 }
 
+/**
+ * Les fiches en activité : celles que la liste peut montrer, et que les
+ * nombres des filtres comptent (S424, #413 : les fermées y étaient comptées).
+ */
+export function fichesEnActivite<T extends { readonly fermee?: unknown }>(brasseries: readonly T[]): T[] {
+  return brasseries.filter(enActivite)
+}
+
 /** Combien de fiches « ouvertes ce week-end » peut juger : ouvertes ou fermées d'après leurs horaires (S70). */
 export function jugeablesCeWeekEnd(brasseries: readonly Brasserie[], jours: readonly JourDate[]): number {
-  return brasseries.filter((b) => {
+  return fichesEnActivite(brasseries).filter((b) => {
     const juge = jugeCeWeekEnd(b, jours)
     return juge === 'ouverte' || juge === 'fermee'
   }).length
@@ -206,7 +215,7 @@ function raisonsAvecMots(brasserie: Brasserie, criteres: Criteres, mots: readonl
   if (criteres.departement !== undefined && brasserie.d !== criteres.departement) raisons.push({ type: 'departement' })
   // Fermée (décision #35) : hors de la liste, sauf cherchée par son nom, ou
   // dans le carnet (S350), avec son étiquette.
-  if (brasserie.fermee !== undefined && mots.length === 0 && criteres.carnet === undefined) raisons.push({ type: 'fermee' })
+  if (!enActivite(brasserie) && mots.length === 0 && criteres.carnet === undefined) raisons.push({ type: 'fermee' })
   if (mots.length > 0) {
     const texte = cible(brasserie)
     if (!mots.every((mot) => trouve(texte, mot))) raisons.push({ type: 'texte' })
@@ -251,7 +260,7 @@ export function favorisCaches(
   /** Les noms de la couche OpenStreetMap quand elle est décochée (revue adverse S301). */
   horsCouche: ReadonlySet<string> = new Set(),
 ): { nom: string; raisons: Raison[] }[] {
-  const parNom = new Map(brasseries.filter((b) => b.fermee === undefined).map((b) => [b.n, b]))
+  const parNom = new Map(fichesEnActivite(brasseries).map((b) => [b.n, b]))
   return favoris.flatMap((nom) => {
     const b = parNom.get(nom)
     if (b === undefined) return []
@@ -311,7 +320,7 @@ export function favorisASignaler<T extends { raisons: readonly Raison[] }>(cache
 
 /** Les favoris dont la brasserie est fermée (S31). */
 export function favorisFermes(brasseries: readonly Brasserie[], favoris: readonly string[]): string[] {
-  const fermees = new Set(brasseries.filter((b) => b.fermee !== undefined).map((b) => b.n))
+  const fermees = new Set(brasseries.filter((b) => !enActivite(b)).map((b) => b.n))
   return favoris.filter((f) => fermees.has(f))
 }
 
@@ -334,7 +343,7 @@ export function compterParDepartement(
   const compte = new Map<string, number>()
   for (const b of brasseries) {
     // Les fermées ne comptent pas : la liste ne les montre pas (revue S27).
-    if (b.fermee !== undefined) continue
+    if (!enActivite(b)) continue
     if (filtres !== undefined && !passeLesFiltres(b, filtres)) continue
     compte.set(b.d, (compte.get(b.d) ?? 0) + 1)
   }

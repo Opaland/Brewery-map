@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { enActivite } from './core/activite'
 import { t } from './i18n'
 import { EnFrancais } from './EnFrancais'
 import { LienExterne } from './LienExterne'
@@ -298,7 +299,7 @@ export function Fiche({
               qui écoute (revue Hugo S399). */}
           <span className="lecteur-seul">{t(' : choisir l’application pour {nom}', { nom: brasserie.n })}</span>
         </a>
-        {brasserie.contact?.tel !== undefined && (
+        {brasserie.contact?.tel !== undefined && enActivite(brasserie) && (
           <a className="bouton-action" href={lienTelephone(brasserie.contact.tel)}>
             <Icone nom="appeler" />
             {t('Appeler le {tel}', { tel: brasserie.contact.tel })}
@@ -367,7 +368,7 @@ export function Fiche({
       <p className="fiche-aide" data-testid="fiche-confiance">
         {phraseConfiance(brasserie)}
       </p>
-      {brasserie.horaires !== undefined && (
+      {brasserie.horaires !== undefined && enActivite(brasserie) && (
         <p className="fiche-aide" data-testid="fiche-avertissement">
           {avertissementHoraires(brasserie)}
         </p>

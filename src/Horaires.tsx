@@ -1,3 +1,4 @@
+import { enActivite } from './core/activite'
 import {
   blocDuJour,
   formaterCreneaux,
@@ -102,8 +103,8 @@ export function Horaires({
   const instant = maintenant ?? horloge
   const blocs = brasserie.horaires
   // Sans horaires, la partie ne s'affiche pas : la fiche le dit une fois,
-  // en tête (S308).
-  if (blocs === undefined) return null
+  // en tête (S308). Fermée : plus d'horaires à suivre (S424, #413).
+  if (blocs === undefined || !enActivite(brasserie)) return null
   const enTete = natureEnTete(blocs)
   return (
     <div className="fiche-horaires" data-testid="fiche-horaires">

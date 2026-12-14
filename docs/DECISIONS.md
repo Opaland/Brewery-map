@@ -379,3 +379,17 @@ Ses mots : « ok pour la 372 et on passe ne mode plan pour la 377 à 391 ». Les
 | #391 (V19) Loi Évin, avis d'un juriste | — | plus tard |
 
 Deux lectures restent à confirmer par lui : « phrase seule » (#379) comprise comme une phrase sans lien ; « points OSM seulement » (#382) comprise comme le bouton sur les points de la couche OSM, pas sur les fiches. L'ordre qui en découle : `docs/BACKLOG-AUTONOME.md`, « Veille du 04/12 ».
+
+## Réponse de Cédric du 12/12 : la revue globale
+
+Ses mots, en réponse aux questions de la revue globale du 12/12 (`docs/REVUE-GLOBALE-2026-12-12.md`) : « Coirgge iui », lu comme « Corrige, oui ».
+
+| Point | Sa décision, telle que lue | Sprint |
+|---|---|---|
+| #413, fiche fermée | une fiche fermée n'affiche plus son état d'ouverture, ni « Appeler », ni le tableau des horaires (« Y aller » reste : la question ne le nommait pas) | S424 |
+| #414, mot du mois | les fiches fermées ne comptent plus dans les faits du mois | S424 |
+| #415, restes | les défauts latents du code et des jumeaux sont corrigés ; une relance partielle d'un workflow de l'IA est bloquée | S425 |
+
+Deux points ne se décident pas par ce « oui » :
+- la clé `ANTHROPIC_API_KEY` dans un environnement GitHub limité à `main` est un réglage du dépôt, que lui seul peut faire ;
+- imposer la règle « accueil pour les catégories 1 et 4, vente pour 1 et 2 » à toutes les fiches ferait refuser 19 fiches de `data/` : la question lui est reposée, avec la liste.

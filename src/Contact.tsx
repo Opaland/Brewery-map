@@ -1,3 +1,4 @@
+import { enActivite } from './core/activite'
 import { lienTelephone, numerosAppelables } from './core/fiche'
 import type { Brasserie } from './core/schema'
 import { t } from './i18n'
@@ -15,10 +16,12 @@ import { LienExterne } from './LienExterne'
  * ici. L'aperçu des lots (`src/apercu.ts`) les veut tous.
  */
 export function Contact({ brasserie, horsActions = false }: { brasserie: Brasserie; horsActions?: boolean }) {
+  // Fermée : rien à appeler (S424, #413) ; le site et Untappd restent.
+  const actif = enActivite(brasserie)
   const contact = brasserie.contact
   // Un numéro cité par la source, sans téléphone vérifié (revue métier S4) :
   // un lien « Appeler », qui dit qu'il n'est pas revérifié (S382, #288).
-  const cites = contact?.tel === undefined ? numerosAppelables(brasserie.note) : []
+  const cites = actif && contact?.tel === undefined ? numerosAppelables(brasserie.note) : []
   const numeroCite =
     cites.length > 0 ? (
       <>
@@ -42,7 +45,7 @@ export function Contact({ brasserie, horsActions = false }: { brasserie: Brasser
       </div>
     )
   }
-  const tel = horsActions ? undefined : contact.tel
+  const tel = horsActions || !actif ? undefined : contact.tel
   const site = horsActions ? undefined : contact.site
   if (tel === undefined && site === undefined && contact.untappd === undefined && numeroCite === null) return null
   return (

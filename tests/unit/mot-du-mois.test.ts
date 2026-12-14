@@ -17,6 +17,21 @@ const nouveautes = [
   { date: '2026-10-27', texte: '59 brasseries ajoutées en Provence.' },
 ]
 
+describe('S424 (#414) : les faits du mois ne comptent pas les fiches fermées', () => {
+  const fermee = { ...fiche('Brasserie Close', 'Ligugé', '01', '2026-11-20'), fermee: { source: 'https://exemple.test/', verifieLe: '2026-11-20' } }
+  it('ni dans les fiches du mois, ni dans les totaux', () => {
+    const f = faitsDuMois([...fiches, fermee], nouveautes, '2026-11')
+    expect(f.fichesDuMois.map((x) => x.nom)).not.toContain('Brasserie Close')
+    expect(f.fichesEnTout).toBe(5)
+    expect(f.departementsEnTout).toBe(4)
+  })
+  it('une archive d’avant la règle se recalcule comme alors, fermées comprises', () => {
+    const f = faitsDuMois([...fiches, fermee], nouveautes, '2026-11', { fermeesComprises: true })
+    expect(f.fichesEnTout).toBe(6)
+    expect(f.fichesDuMois.map((x) => x.nom)).toContain('Brasserie Close')
+  })
+})
+
 describe('les faits du mois (CA1)', () => {
   const f = faitsDuMois(fiches, nouveautes, '2026-11')
 
@@ -92,7 +107,7 @@ describe('revue adverse S380', () => {
   it('les vraies données donnent des faits sans planter', async () => {
     const { readFileSync } = await import('node:fs')
     const vraies = JSON.parse(readFileSync('data/breweries.json', 'utf8')) as Parameters<typeof faitsDuMois>[0]
-    expect(faitsDuMois(vraies, nouveautes, '2026-11').fichesEnTout).toBe(vraies.length)
+    expect(faitsDuMois(vraies, nouveautes, '2026-11').fichesEnTout).toBe(vraies.filter((f) => f.fermee === undefined).length)
   })
 
   it('un compte inventé de 31 ou moins est refusé hors d’une date', () => {

@@ -163,3 +163,30 @@ describe('code review du 03/12 : une fiche fermée le dit avant ses actions', ()
     expect(fermee).toBeLessThan(actions)
   })
 })
+
+describe('S424 (#413) : une fiche fermée ne dit plus qu’elle est ouverte', () => {
+  const fermee: Brasserie = {
+    ...complete,
+    note: 'Numéro publié par la brasserie : 04 11 22 33 44.',
+    horaires: [{ nature: 'accueil', lun: [['00:00', '00:00']], mar: [['00:00', '00:00']], mer: [['00:00', '00:00']], jeu: [['00:00', '00:00']], ven: [['00:00', '00:00']], sam: [['00:00', '00:00']], dim: [['00:00', '00:00']], source: 'https://exemple.test/', verifieLe: '2026-10-01' }],
+    fermee: { source: 'https://exemple.test/', verifieLe: '2026-11-01' },
+  }
+
+  it('ni état, ni tableau des horaires, ni avertissement, ni « Appeler » ; « Fermée » reste', () => {
+    const html = rendu(fermee)
+    expect(html).toContain('data-testid="fiche-fermee"')
+    expect(html).not.toContain('href="tel:')
+    expect(html).not.toContain('data-testid="fiche-avertissement"')
+    for (const id of ['en-bref-maintenant', 'fiche-horaires', 'horaires-maintenant']) expect(html).not.toContain(`data-testid="${id}"`)
+    expect(texteVu(html)).not.toMatch(/ouvert|Appeler|horaires ne sont pas garantis/i)
+    // L'adresse reste dans « En bref ».
+    expect(html).toContain('data-testid="en-bref-ou"')
+  })
+
+  it('la même fiche, ouverte, les montre (le test peut échouer)', () => {
+    const html = rendu({ ...fermee, fermee: undefined })
+    expect(html).toContain('href="tel:')
+    expect(html).toContain('data-testid="fiche-avertissement"')
+    for (const id of ['en-bref-maintenant', 'fiche-horaires']) expect(html).toContain(`data-testid="${id}"`)
+  })
+})

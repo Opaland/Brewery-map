@@ -1,3 +1,4 @@
+import { enActivite } from './activite'
 import { z } from './zod'
 
 /**
@@ -17,6 +18,8 @@ export interface FicheDuMois {
   d: string
   /** Absente sur une partie des fiches (schéma : optionnelle). */
   verifieLe?: string | undefined
+  /** Présente sur une fiche fermée (S424 : elle ne compte pas). */
+  fermee?: unknown
 }
 
 export interface NouveauteDuMois {
@@ -36,11 +39,19 @@ export interface Faits {
   fichesDuMoisEnTout: number
 }
 
+/**
+ * Les faits du mois, sur les fiches en activité (S424, #414 : une fiche
+ * fermée passait pour une arrivée du mois, car poser `fermee` date la fiche).
+ * `fermeesComprises` : pour recalculer une archive rédigée avant cette règle
+ * (`outils/validateurs-ia.ts`), jamais pour en rédiger une.
+ */
 export function faitsDuMois(
-  fiches: readonly FicheDuMois[],
+  toutes: readonly FicheDuMois[],
   nouveautes: readonly NouveauteDuMois[],
   mois: string,
+  { fermeesComprises = false }: { fermeesComprises?: boolean } = {},
 ): Faits {
+  const fiches = fermeesComprises ? toutes : toutes.filter(enActivite)
   const duMois = fiches
     .filter((f) => f.verifieLe?.startsWith(`${mois}-`) === true)
     .map((f) => ({ nom: f.n, commune: f.c, departement: f.d }))
