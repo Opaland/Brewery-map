@@ -36487,5 +36487,51 @@
   "coordPrecision": "centre",
   "beers": [],
   "verifieLe": "2026-12-12"
+ },
+ {
+  "n": "Brasserie St Rieul",
+  "c": "Trumilly",
+  "d": "60",
+  "lat": 49.24728,
+  "lon": 2.80551,
+  "km": 423.4,
+  "cat": 0,
+  "conf": "",
+  "note": "Le site de la brasserie a une boutique et ouvre ses portes le vendredi et le samedi après-midi. Il ne cite le bar qu'une fois, dans un avis de fermeture d'un samedi 15 août sans année : boire sur place n'est pas confirmé. Pas de visite.",
+  "addr": "588 rue de Drucy, 60800 Trumilly",
+  "src": "http://www.st-rieul.com/",
+  "coordPrecision": "address",
+  "beers": [],
+  "verifieLe": "2026-12-14",
+  "contact": {
+   "tel": "03 44 59 00 49",
+   "site": "http://www.st-rieul.com/",
+   "source": "http://www.st-rieul.com/",
+   "verifieLe": "2026-12-14"
+  },
+  "horaires": [
+   {
+    "nature": "accueil",
+    "lun": [],
+    "mar": [],
+    "mer": [],
+    "jeu": [],
+    "ven": [
+     [
+      "14:00",
+      "19:00"
+     ]
+    ],
+    "sam": [
+     [
+      "15:00",
+      "19:00"
+     ]
+    ],
+    "dim": [],
+    "source": "http://www.st-rieul.com/",
+    "verifieLe": "2026-12-14"
+   }
+  ]
  }
 ]

@@ -1,0 +1,57 @@
+{
+ "candidat": "sirene:414798934",
+ "ajout": {
+  "fiche": {
+   "n": "Brasserie St Rieul",
+   "c": "Trumilly",
+   "d": "60",
+   "lat": 49.24728,
+   "lon": 2.80551,
+   "km": 423.4,
+   "cat": 0,
+   "conf": "",
+   "note": "Le site de la brasserie a une boutique et ouvre ses portes le vendredi et le samedi après-midi. Il ne cite le bar qu'une fois, dans un avis de fermeture d'un samedi 15 août sans année : boire sur place n'est pas confirmé. Pas de visite.",
+   "addr": "588 rue de Drucy, 60800 Trumilly",
+   "src": "http://www.st-rieul.com/",
+   "coordPrecision": "address",
+   "beers": [],
+   "contact": {
+    "tel": "03 44 59 00 49",
+    "site": "http://www.st-rieul.com/",
+    "source": "http://www.st-rieul.com/",
+    "verifieLe": "2026-12-14"
+   },
+   "horaires": [
+    {
+     "nature": "accueil",
+     "source": "http://www.st-rieul.com/",
+     "lun": [],
+     "mar": [],
+     "mer": [],
+     "jeu": [],
+     "ven": [
+      [
+       "14:00",
+       "19:00"
+      ]
+     ],
+     "sam": [
+      [
+       "15:00",
+       "19:00"
+      ]
+     ],
+     "dim": [],
+     "verifieLe": "2026-12-14"
+    }
+   ]
+  },
+  "verifieLe": "2026-12-14",
+  "sources": [
+   "http://www.st-rieul.com/",
+   "https://data.geopf.fr/geocodage/search?q=588+rue+de+Drucy%2C+60800+Trumilly&limit=5"
+  ],
+  "extrait": "La boutique et le bar resterons ouvert la veille jusque 19h.",
+  "choix": "Catégorie 0 (À confirmer), après la relecture de la persona Cédric : la boutique est établie ; le bar n'est nommé que dans un avis de fermeture sans année, et rien d'autre sur le site ne décrit un lieu où boire. Horaires : la phrase « Horaires » du site, deux jours. Téléphone : le fixe publié par la brasserie. Le site répond en http seulement (https sans réponse). Bières non reprises dans ce lot (Untappd à lire à part). Pages relues à la main le 14/12."
+ }
+}

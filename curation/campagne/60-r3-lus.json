@@ -1,0 +1,43 @@
+[
+ {
+  "cle": "sirene:414798934",
+  "n": "Brasserie St Rieul",
+  "c": "Trumilly",
+  "adresse": "588 rue de Drucy, 60800 Trumilly",
+  "cat": 0,
+  "conf": "",
+  "note": "Le site de la brasserie a une boutique et ouvre ses portes le vendredi et le samedi après-midi. Il ne cite le bar qu'une fois, dans un avis de fermeture d'un samedi 15 août sans année : boire sur place n'est pas confirmé. Pas de visite.",
+  "src": "http://www.st-rieul.com/",
+  "extrait": "La boutique et le bar resterons ouvert la veille jusque 19h.",
+  "beers": [],
+  "choix": "Catégorie 0 (À confirmer), après la relecture de la persona Cédric : la boutique est établie ; le bar n'est nommé que dans un avis de fermeture sans année, et rien d'autre sur le site ne décrit un lieu où boire. Horaires : la phrase « Horaires » du site, deux jours. Téléphone : le fixe publié par la brasserie. Le site répond en http seulement (https sans réponse). Bières non reprises dans ce lot (Untappd à lire à part). Pages relues à la main le 14/12.",
+  "contact": {
+   "tel": "03 44 59 00 49",
+   "site": "http://www.st-rieul.com/",
+   "source": "http://www.st-rieul.com/"
+  },
+  "horaires": [
+   {
+    "nature": "accueil",
+    "lun": [],
+    "mar": [],
+    "mer": [],
+    "jeu": [],
+    "ven": [
+     [
+      "14:00",
+      "19:00"
+     ]
+    ],
+    "sam": [
+     [
+      "15:00",
+      "19:00"
+     ]
+    ],
+    "dim": [],
+    "source": "http://www.st-rieul.com/"
+   }
+  ]
+ }
+]

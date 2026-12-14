@@ -329,3 +329,10 @@ pourquoi.
   l'agent répondait 200 à curl). Parade : relire chaque source avec curl,
   garder l'URL finale qui répond 200, et ne classer « à relancer » qu'après
   ce second essai.
+- **Une relance dont le passage d'avant n'a rien lu n'a pas de `-lus.json`**
+  (14/12, 60-r3 : `relancer` s'arrête sur `60-r2-lus.json` absent). Parade :
+  écrire `[]` dans le fichier des lectures du passage d'avant, comme les
+  relances sans fiche le font depuis S356.
+- **Un site peut répondre en http et pas en https** (14/12, st-rieul.com :
+  https sans réponse, l'agent l'a dit « en 503 »). Parade : essayer aussi
+  `http://www.` avec curl avant de classer « à relancer ».
