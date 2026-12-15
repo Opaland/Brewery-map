@@ -1,0 +1,61 @@
+{
+ "candidat": "sirene:830321832",
+ "ajout": {
+  "fiche": {
+   "n": "Signy Bière d'Abbaye",
+   "c": "Signy-l'Abbaye",
+   "d": "08",
+   "lat": 49.70028,
+   "lon": 4.42125,
+   "km": 448.3,
+   "cat": 1,
+   "conf": "moyenne",
+   "note": "La page « Visites » du site de la brasserie annonce l'accueil, la vente et la dégustation trois après-midi par semaine. La visite guidée avec dégustation se fait sur réservation seulement.",
+   "addr": "44 rue de l'Abbaye, 08460 Signy-l'Abbaye",
+   "src": "https://signy.fr/visites/",
+   "coordPrecision": "address",
+   "beers": [],
+   "contact": {
+    "site": "https://signy.fr/",
+    "source": "https://signy.fr/visites/",
+    "verifieLe": "2026-12-15"
+   },
+   "horaires": [
+    {
+     "nature": "accueil",
+     "source": "https://signy.fr/visites/",
+     "lun": [],
+     "mar": [],
+     "mer": [
+      [
+       "14:30",
+       "17:00"
+      ]
+     ],
+     "jeu": [],
+     "ven": [],
+     "sam": [
+      [
+       "14:30",
+       "17:00"
+      ]
+     ],
+     "dim": [
+      [
+       "14:30",
+       "17:00"
+      ]
+     ],
+     "verifieLe": "2026-12-15"
+    }
+   ]
+  },
+  "verifieLe": "2026-12-15",
+  "sources": [
+   "https://signy.fr/visites/",
+   "https://data.geopf.fr/geocodage/search?q=44+rue+de+l%27Abbaye%2C+08460+Signy-l%27Abbaye&limit=5"
+  ],
+  "extrait": "Accueil, vente et dégustation mercredi, samedi et dimanche de 14h30 à 17h",
+  "choix": "Catégorie 1 : « Accueil, vente et dégustation » est écrit sur le site officiel, avec ses jours et ses heures. Confiance moyenne : la dégustation n'est pas décrite au-delà de ces mots. Adresse : celle de SIRENE, que la page « Contact » du site redit (« 44 rue de l'Abbaye »). Pas de téléphone : le site n'en publie pas ; le portable lu sur la page de l'office n'est pas repris (règle du 31/10). L'adresse www.signy.fr renvoie sur signy.fr : l'adresse finale est gardée. Pages relues à la main le 15/12."
+ }
+}

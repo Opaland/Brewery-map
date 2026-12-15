@@ -1,0 +1,93 @@
+[
+ [
+  {
+   "cle": "sirene:830321832",
+   "enseigne": "BIERE DE L'ABBAYE DE SIGNY",
+   "dep": "08",
+   "communes": [
+    "SIGNY-L'ABBAYE"
+   ],
+   "adresses": [
+    "44 RUE DE L'ABBAYE 08460 SIGNY-L'ABBAYE"
+   ],
+   "osm": [],
+   "statut": "nouveau"
+  },
+  {
+   "cle": "sirene:911692556",
+   "enseigne": "L'ASSOCIATION DES BRASSEURS ARDENNAIS DE HAYBES",
+   "dep": "08",
+   "communes": [
+    "HAYBES"
+   ],
+   "adresses": [
+    "3 PLACE DE LA CHARITE 08170 HAYBES"
+   ],
+   "osm": [],
+   "statut": "nouveau"
+  },
+  {
+   "cle": "node/10237903301",
+   "enseigne": "Brasserie d'Yvois",
+   "dep": "08",
+   "communes": [
+    "Carignan"
+   ],
+   "adresses": [
+    "1 Bis rue du Faubourg\n08101 Carignan\nFrance"
+   ],
+   "osm": [
+    "node/10237903301"
+   ],
+   "site": "http://www.brasseriedyvois.fr/",
+   "statut": "nouveau"
+  },
+  {
+   "cle": "node/3716835480",
+   "enseigne": "La Petite Brasserie Ardennaise",
+   "dep": "08",
+   "communes": [
+    "Montcy-Notre-Dame"
+   ],
+   "adresses": [
+    ""
+   ],
+   "osm": [
+    "node/3716835480"
+   ],
+   "statut": "nouveau"
+  },
+  {
+   "cle": "node/5859650075",
+   "enseigne": "Micro-Brasserie du Clos Belle Rose",
+   "dep": "08",
+   "communes": [
+    "Haybes"
+   ],
+   "adresses": [
+    ""
+   ],
+   "osm": [
+    "node/5859650075"
+   ],
+   "statut": "nouveau"
+  }
+ ],
+ [
+  {
+   "cle": "way/559069640",
+   "enseigne": "La Margoulette",
+   "dep": "08",
+   "communes": [
+    "Bergnicourt"
+   ],
+   "adresses": [
+    ""
+   ],
+   "osm": [
+    "way/559069640"
+   ],
+   "statut": "nouveau"
+  }
+ ]
+]

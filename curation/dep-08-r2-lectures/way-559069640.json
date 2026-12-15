@@ -1,0 +1,66 @@
+{
+ "candidat": "way/559069640",
+ "ajout": {
+  "fiche": {
+   "n": "La Margoulette",
+   "c": "Bergnicourt",
+   "d": "08",
+   "lat": 49.41933,
+   "lon": 4.25319,
+   "km": 418.1,
+   "cat": 2,
+   "conf": "moyenne",
+   "note": "D'après l'office de tourisme des Ardennes : vente directe à la brasserie, et visite par groupe de 12 personnes avec dégustation.",
+   "addr": "Route du château, 08300 Bergnicourt",
+   "src": "https://www.ardennes.com/producteur/la-margoulette/",
+   "coordPrecision": "centre",
+   "beers": [],
+   "contact": {
+    "tel": "03 24 38 17 81",
+    "source": "https://www.ardennes.com/producteur/la-margoulette/",
+    "verifieLe": "2026-12-15"
+   },
+   "horaires": [
+    {
+     "nature": "vente",
+     "source": "https://www.ardennes.com/producteur/la-margoulette/",
+     "lun": [],
+     "mar": [
+      [
+       "14:30",
+       "18:30"
+      ]
+     ],
+     "mer": [],
+     "jeu": [
+      [
+       "14:30",
+       "18:30"
+      ]
+     ],
+     "ven": [
+      [
+       "14:30",
+       "18:30"
+      ]
+     ],
+     "sam": [
+      [
+       "15:30",
+       "18:30"
+      ]
+     ],
+     "dim": [],
+     "verifieLe": "2026-12-15"
+    }
+   ]
+  },
+  "verifieLe": "2026-12-15",
+  "sources": [
+   "https://www.ardennes.com/producteur/la-margoulette/",
+   "https://data.geopf.fr/geocodage/search?q=Bergnicourt&type=municipality&limit=5"
+  ],
+  "extrait": "Vente directe et visite de la brasserie par groupe de 12 personnes",
+  "choix": "Source : la page de l'office de tourisme seule (confiance moyenne au plus). Catégorie 2, pas 1 : la dégustation n'est décrite qu'avec la visite de groupe. Horaires : « Ouverte mardi, jeudi et vendredi 14h30-18h30 et le samedi 15h30-18h30 », même page ; les horaires datés de 2027 de la page ne sont pas repris. Téléphone : le fixe publié dans le bloc de contact de la brasserie sur l'office (règle du 31/10). Le site cité par l'office (bieres-la-margoulette.com) ne répond pas : non repris. Pages relues à la main le 15/12."
+ }
+}

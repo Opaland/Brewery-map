@@ -14,7 +14,7 @@ d’accueil. La définition revient à Cédric (`docs/DECISIONS.md`).
 
 | | Fiches | Complètes | Sans source | À confirmer | Sans site | Sans adresse vérifiée | Sans téléphone | Sans horaires | Sans bières |
 |---|---|---|---|---|---|---|---|---|---|
-| **Total** | 964 | 24 (2 %) | 42 | 353 | 292 | 362 | 502 | 631 | 776 |
+| **Total** | 966 | 24 (2 %) | 42 | 353 | 293 | 363 | 503 | 631 | 778 |
 | 01 · Ain | 14 | 0 (0 %) | 5 | 8 | 9 | 14 | 10 | 13 | 11 |
 | 02 · Aisne | 3 | 0 (0 %) | 0 | 0 | 0 | 1 | 0 | 2 | 3 |
 | 03 · Allier | 4 | 0 (0 %) | 0 | 0 | 0 | 0 | 0 | 2 | 4 |
@@ -22,7 +22,7 @@ d’accueil. La définition revient à Cédric (`docs/DECISIONS.md`).
 | 05 · Hautes-Alpes | 12 | 0 (0 %) | 0 | 3 | 7 | 3 | 5 | 10 | 12 |
 | 06 · Alpes-Maritimes | 10 | 0 (0 %) | 0 | 2 | 1 | 2 | 2 | 6 | 10 |
 | 07 · Ardèche | 9 | 0 (0 %) | 3 | 4 | 4 | 9 | 7 | 5 | 5 |
-| 08 · Ardennes | 6 | 0 (0 %) | 0 | 3 | 2 | 1 | 4 | 5 | 6 |
+| 08 · Ardennes | 8 | 0 (0 %) | 0 | 3 | 3 | 2 | 5 | 5 | 8 |
 | 09 · Ariège | 14 | 0 (0 %) | 0 | 4 | 6 | 7 | 8 | 4 | 10 |
 | 10 · Aube | 6 | 0 (0 %) | 0 | 4 | 2 | 1 | 3 | 3 | 6 |
 | 11 · Aude | 7 | 0 (0 %) | 0 | 1 | 2 | 0 | 7 | 2 | 5 |

@@ -340,3 +340,7 @@ pourquoi.
   review de #420 : « 808 brasseries ajoutées » en français, « 807 breweries
   added » en anglais). Parade : `tests/unit/i18n.test.ts` compare les nombres
   de trois chiffres ou plus de chaque clé et de sa traduction.
+- **Un extrait qui porte un signe codé en entité HTML est dit « ABSENT »**
+  (15/12, 08-r2 : « 5€ » s'écrit `5&euro;` dans la page de l'office, et
+  `controler` ne retrouvait pas l'extrait). Parade : couper l'extrait avant
+  le premier signe qui n'est pas une lettre accentuée ordinaire (€, ’, «).
