@@ -718,7 +718,7 @@ const ENTITES: Record<string, string> = {
 }
 
 /** Le texte lu d'une page : sans balises, entités décodées, sans accents ni casse, espaces réduits. */
-function texteComparable(t: string): string {
+export function texteComparable(t: string): string {
   return normaliser(
     t
       .replace(/<[^>]*>/g, ' ')

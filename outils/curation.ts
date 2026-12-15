@@ -66,6 +66,7 @@ import { execFileSync } from 'node:child_process'
 import { TSX_CLI } from './tsx'
 import { accordSchema, nomDAccord } from '../src/core/garde-donnees'
 import { lirePage } from './lire-page'
+import { defautsSurLaPage } from '../src/core/relecture-ia'
 import { supprimerSync } from './supprimer'
 
 // `tsx` ne lit que le tsconfig.json de la racine, qui n'a pas d'options
@@ -175,6 +176,12 @@ async function controler(chemin: string | undefined) {
       const trouve = numeroSurLaPage(tel, pages.get(source) ?? '')
       console.log(`${String(i + 1)}. ${p.n} — ${tel} sur ${source} : ${trouve ? 'trouvé' : 'ABSENT'}`)
       if (!trouve) echecs++
+    }
+    // S403 : la catégorie qu'un lot de relecture par Claude propose se
+    // relit ici, sur la page chargée hors de l'appel.
+    for (const d of defautsSurLaPage(l.lot, p, pages.get(p.sources[0] ?? '') ?? '')) {
+      console.log(`${String(i + 1)}. ${p.n} — catégorie ${String(p.changements.cat)} sur ${p.sources[0] ?? '?'} : ${d}`)
+      echecs++
     }
     // S63 : les horaires proposés pour une fiche existante se relisent aussi
     // sur la page de leur bloc ; seuls ceux des fiches nouvelles l'étaient (S262).
