@@ -83,7 +83,7 @@ const texteDe = (m: Anthropic.Beta.BetaMessage) =>
   m.content
     .filter((b): b is Anthropic.Beta.BetaTextBlock => b.type === 'text')
     .map((b) => b.text)
-    .join('')
+    .join('\n')
     .trim()
 
 /** Les pages lues dans une réponse : adresse → texte. Une page en PDF ou en erreur n'en est pas une. */
@@ -100,15 +100,35 @@ export function pagesDe(m: Anthropic.Beta.BetaMessage): Map<string, string> {
 /** L'objet JSON de la réponse, fences Markdown tolérées ; `null` s'il est illisible. */
 function objetDe(texte: string): Record<string, unknown> | null {
   const brut = texte.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/, '')
-  try {
-    const v: unknown = JSON.parse(brut)
-    return typeof v === 'object' && v !== null && !Array.isArray(v) ? (v as Record<string, unknown>) : null
-  } catch {
-    return null
+  // Avec un outil serveur, Claude écrit souvent une phrase avant l'appel
+  // (« Je lis la page… ») : l'objet est alors le dernier `{…}` du texte
+  // (code review du 15/12).
+  for (const essai of [brut, brut.slice(brut.indexOf('{'), brut.lastIndexOf('}') + 1)]) {
+    try {
+      const v: unknown = JSON.parse(essai)
+      return typeof v === 'object' && v !== null && !Array.isArray(v) ? (v as Record<string, unknown>) : null
+    } catch {
+      // essai suivant
+    }
   }
+  return null
 }
 
 const chaine = (v: unknown) => (typeof v === 'string' ? v : '')
+
+/** Longueur gardée de la raison écrite par Claude. */
+export const RAISON_MAX = 200
+
+/**
+ * La raison de Claude telle qu'elle entre dans le lot : courte, sans lien ni
+ * caractère de contrôle. Elle peut reprendre une page lue, donc une phrase
+ * qu'on voudrait faire suivre (code review du 15/12).
+ */
+export function raisonCourte(v: unknown): string {
+  // eslint-disable-next-line no-control-regex -- les caractères de contrôle sont justement ce qu'on retire
+  const t = chaine(v).replace(/https?:\/\/\S+|www\.\S+/gi, '[lien]').replace(/[\u0000-\u001f\u007f]/g, ' ').replace(/\s+/g, ' ').trim()
+  return t.length > RAISON_MAX ? `${t.slice(0, RAISON_MAX - 1)}…` : t
+}
 
 /**
  * Les catégories proposées pour `fiches`, datées de `aujourdhui` (AAAA-MM-JJ).
@@ -178,7 +198,7 @@ export async function proposerCategories(
       continue
     }
     if (r.cat === null || r.cat === undefined) {
-      refus.push({ n: b.n, raison: `refus de Claude : ${chaine(r.raison) || 'sans raison'}` })
+      refus.push({ n: b.n, raison: `refus de Claude : ${raisonCourte(r.raison) || 'sans raison'}` })
       continue
     }
     const defauts = defautsDeLecture(r as { cat: unknown; source: unknown; extrait: unknown }, b, pages, partages)
@@ -195,7 +215,7 @@ export async function proposerCategories(
       sources: [source],
       extrait: chaine(r.extrait).trim(),
       choix:
-        `Catégorie proposée par Claude après lecture de la page (S403) : ${chaine(r.raison) || 'sans raison donnée'}. ` +
+        `Catégorie proposée par Claude après lecture de la page (S403) : ${raisonCourte(r.raison) || 'sans raison donnée'}. ` +
         'L’extrait a été retrouvé dans la page lue par le code ; controler la relit avant toute application. ' +
         (b.note.trim() === '' ? 'La fiche n’a pas de note.' : `Note actuelle, à relire face à cette catégorie : « ${b.note.trim()} »`),
     })
