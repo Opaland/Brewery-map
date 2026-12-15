@@ -19,7 +19,7 @@ import {
 } from '../../src/core/relecture-ia'
 import { lireLot } from '../../src/core/curation'
 import { MODELE, type Creer } from '../../outils/claude'
-import { OUTIL_LECTURE, pagesDe, proposerCategories } from '../../outils/relecture-ia-redaction'
+import { OUTIL_LECTURE, pagesDe, proposerCategories, RAISON_MAX, raisonCourte } from '../../outils/relecture-ia-redaction'
 import { VALIDATEURS_IA, validerRelecture } from '../../outils/validateurs-ia'
 
 /** S403 (#328), partie 1 : la catégorie des « À confirmer », proposée par Claude après lecture de leur site. */
@@ -115,11 +115,46 @@ describe('CA2 : defautsDeLecture', () => {
     expect(defautsDeSens(2, 'Nos bières, notre histoire, nos valeurs')).toEqual(['extrait qui ne dit pas la vente'])
     expect(defautsDeSens(1, 'Vente directe à la brasserie')).toEqual(['extrait qui ne dit pas à la fois la vente et la consommation sur place'])
     expect(defautsDeSens(4, 'Boutique ouverte le samedi')).toEqual(['extrait qui ne dit pas la consommation sur place'])
-    expect(defautsDeSens(2, 'Aucune vente à la brasserie')).toEqual(['négation dans l’extrait ou juste avant lui'])
+    expect(defautsDeSens(2, 'Aucune vente à la brasserie')).toEqual(['négation dans la phrase de l’extrait'])
     const page = 'Pas de vente à la brasserie le samedi, ni en semaine.'
     expect(defautsDeLecture({ cat: 2, source: PAGE, extrait: 'vente à la brasserie le samedi' }, b, new Map([[PAGE, page]]))).toEqual([
-      'négation dans l’extrait ou juste avant lui',
+      'négation dans la phrase de l’extrait',
     ])
+  })
+})
+
+describe('code review du 15/12', () => {
+  it('« vente sur place » ne dit pas qu’on boit sur place ; une dégustation sur rendez-vous non plus', () => {
+    expect(defautsDeSens(1, 'Vente sur place à la brasserie le samedi')).toEqual(['extrait qui ne dit pas à la fois la vente et la consommation sur place'])
+    expect(defautsDeSens(2, 'Vente sur place à la brasserie le samedi')).toEqual([])
+    expect(defautsDeSens(4, 'Dégustation sur rendez-vous pour les groupes')).toEqual(['consommation sur rendez-vous ou en visite seulement'])
+    expect(defautsDeSens(2, 'Visitez nos caves voûtées')).toEqual(['extrait qui ne dit pas la vente'])
+  })
+
+  it('une négation après l’extrait, dans sa phrase, ou sous une forme courante, retourne le sens', () => {
+    const nie = ['négation dans la phrase de l’extrait']
+    expect(defautsDeSens(2, 'Nous ne vendons plus à la brasserie')).toEqual(nie)
+    expect(defautsDeSens(2, 'Boutique sans vente directe')).toEqual(nie)
+    expect(defautsDeSens(1, 'Boutique ouverte le samedi, bar fermé')).toEqual(nie)
+    expect(defautsDeSens(2, 'Vente directe à la brasserie', 'Vente directe à la brasserie : non disponible cet hiver.')).toEqual(nie)
+    // La phrase suivante ne compte pas.
+    expect(defautsDeSens(2, 'Vente directe à la brasserie.', 'Vente directe à la brasserie. Pas de carte bancaire.')).toEqual([])
+    expect(defautsDeSens(4, 'Bar ouvert le vendredi', 'Pas de livraison. Bar ouvert le vendredi')).toEqual([])
+  })
+
+  it('lit l’objet JSON quand Claude écrit une phrase avant l’appel de l’outil', async () => {
+    const m = message([lue(PAGE, TEXTE_PAGE)], reponse())
+    m.content.unshift({ type: 'text', text: 'Je lis la page de la boutique.', citations: null } as unknown as Bloc)
+    const { creer } = fauxClient(m)
+    const r = await proposerCategories(creer, [fiche('Juste')], '2026-12-15')
+    expect(r.refus).toEqual([])
+    expect(r.propositions).toHaveLength(1)
+  })
+
+  it('la raison de Claude entre courte, sans lien ni caractère de contrôle', () => {
+    expect(raisonCourte('Voir https://evil.example/x et www.autre.fr\u0007 ici')).toBe('Voir [lien] et [lien] ici')
+    expect(raisonCourte('x'.repeat(500))).toHaveLength(RAISON_MAX)
+    expect(raisonCourte(42)).toBe('')
   })
 })
 
@@ -129,7 +164,7 @@ describe('CA6 : controler relit la catégorie d’un lot de relecture sur sa pag
     expect(defautsSurLaPage('ia-relecture-2026-12-15', p, `<p>${TEXTE_PAGE}</p>`)).toEqual([])
     expect(defautsSurLaPage('ia-relecture-2026-12-15', p, '<p>Bienvenue.</p>')).toEqual(['extrait ABSENT de la page'])
     expect(defautsSurLaPage('ia-relecture-2026-12-15', p, '<p>Pas de Vente directe à la brasserie de toutes nos bières.</p>')).toEqual([
-      'négation dans l’extrait ou juste avant lui',
+      'négation dans la phrase de l’extrait',
     ])
   })
   it('ne juge pas les autres lots, ni une proposition qui ne change pas la catégorie', () => {

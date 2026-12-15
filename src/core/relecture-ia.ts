@@ -100,17 +100,29 @@ export function sourceRecevable(source: string, b: Pick<Brasserie, 'src' | 'cont
  * demander à Claude de justifier (une phrase de plus à croire) ; ne rien
  * vérifier (seul Cédric trancherait le sens).
  */
-const ACCUEIL = /\b(bars?|taprooms?|tap room|degust\w*|sur place|terrasses?|buvettes?|guinguettes?|estaminets?|pubs?|comptoirs?)\b/
-const VENTE = /\b(ventes?|vend\w*|boutiques?|magasins?|a emporter|achat\w*|achete\w*|shop|caves?)\b/
+// « sur place » seul n'y est pas : « vente sur place » ne dit pas qu'on boit
+// sur place (code review du 15/12) ; « cave » non plus, c'est aussi le cellier.
+const ACCUEIL = /\b(bars?|taprooms?|tap room|degust\w*|(?:boire|consommer|consommation) sur place|terrasses?|buvettes?|guinguettes?|estaminets?|pubs?|comptoirs?)\b/
+const VENTE = /\b(ventes?|vend\w*|boutiques?|magasins?|a emporter|achat\w*|achete\w*|shop)\b/
+/** Une dégustation sur rendez-vous ou en visite n'est pas un lieu où l'on vient boire (consigne de Claude). */
+const RESERVEE = /\b(rendez-vous|rdv|reservation|groupes?|visites?)\b/
 /** Une négation dans l'extrait, ou juste avant lui sur la page, retourne le sens. */
-const NEGATION = /\b(pas|aucun|aucune|ni|non|jamais|plus de)\b/
-/** Caractères de la page lus avant l'extrait pour y chercher une négation. */
-const AVANT = 30
+// Lue sur le texte normalisé, où « n'y » devient « n y ».
+const NEGATION = /\b(pas|aucun|aucune|ni|non|jamais|plus de|sans|ne|n|ferme\w*)\b/
+/**
+ * Fin de phrase, marquée par un mot que `texteComparable` garde (il efface la
+ * ponctuation) : la négation se cherche dans la phrase de l'extrait seulement.
+ */
+const FIN = 'qqfinqq'
+const marquerLesFins = (t: string) => t.replace(/[.!?;]+(?=\s|<|$)/g, ` ${FIN} `)
+/** Caractères du texte normalisé lus avant et après l'extrait pour y chercher une négation. */
+const AVANT = 40
+const NIEE = 'négation dans la phrase de l’extrait'
 
 /**
  * Ce qui empêche l'extrait de prouver la catégorie `cat` ; vide sinon. Avec
- * la page, la négation se cherche aussi juste avant l'extrait (« pas de vente
- * à la brasserie le samedi » ne prouve pas la vente).
+ * la page, la négation se cherche aussi autour de l'extrait, dans sa phrase
+ * (« pas de vente à la brasserie le samedi », « bar : fermé »).
  */
 export function defautsDeSens(cat: unknown, extrait: string, page?: string): string[] {
   const e = texteComparable(extrait)
@@ -120,10 +132,14 @@ export function defautsDeSens(cat: unknown, extrait: string, page?: string): str
   if (cat === 1 && !(accueil && vente)) defauts.push('extrait qui ne dit pas à la fois la vente et la consommation sur place')
   if (cat === 2 && !vente) defauts.push('extrait qui ne dit pas la vente')
   if (cat === 4 && !accueil) defauts.push('extrait qui ne dit pas la consommation sur place')
-  const p = page === undefined ? '' : texteComparable(page)
-  const i = e === '' ? -1 : p.indexOf(e)
-  const contexte = `${i > 0 ? p.slice(Math.max(0, i - AVANT), i) : ''} ${e}`
-  if (NEGATION.test(contexte)) defauts.push('négation dans l’extrait ou juste avant lui')
+  if ((cat === 1 || cat === 4) && RESERVEE.test(e)) defauts.push('consommation sur rendez-vous ou en visite seulement')
+  const em = texteComparable(marquerLesFins(extrait))
+  const p = page === undefined ? '' : texteComparable(marquerLesFins(page))
+  const i = em === '' ? -1 : p.indexOf(em)
+  // Un extrait qui commence ou finit sa phrase n'en lit pas la voisine.
+  const avant = i > 0 && !em.startsWith(FIN) ? (p.slice(Math.max(0, i - AVANT), i).split(FIN).pop() ?? '') : ''
+  const apres = i >= 0 && !em.endsWith(FIN) ? (p.slice(i + em.length, i + em.length + AVANT).split(FIN)[0] ?? '') : ''
+  if (NEGATION.test(`${avant} ${e} ${apres}`)) defauts.push(NIEE)
   return defauts
 }
 
