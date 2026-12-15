@@ -1,0 +1,62 @@
+[
+ {
+  "cle": "sirene:830321832",
+  "n": "Signy Bière d'Abbaye",
+  "c": "Signy-l'Abbaye",
+  "adresse": "44 rue de l'Abbaye, 08460 Signy-l'Abbaye",
+  "cat": 1,
+  "conf": "moyenne",
+  "note": "La page « Visites » du site de la brasserie annonce l'accueil, la vente et la dégustation trois après-midi par semaine. La visite guidée avec dégustation se fait sur réservation seulement.",
+  "src": "https://signy.fr/visites/",
+  "extrait": "Accueil, vente et dégustation mercredi, samedi et dimanche de 14h30 à 17h",
+  "beers": [],
+  "choix": "Catégorie 1 : « Accueil, vente et dégustation » est écrit sur le site officiel, avec ses jours et ses heures. Confiance moyenne : la dégustation n'est pas décrite au-delà de ces mots. Adresse : celle de SIRENE, que la page « Contact » du site redit (« 44 rue de l'Abbaye »). Pas de téléphone : le site n'en publie pas ; le portable lu sur la page de l'office n'est pas repris (règle du 31/10). L'adresse www.signy.fr renvoie sur signy.fr : l'adresse finale est gardée. Pages relues à la main le 15/12.",
+  "contact": {
+   "site": "https://signy.fr/",
+   "source": "https://signy.fr/visites/"
+  },
+  "horaires": [
+   {
+    "nature": "accueil",
+    "lun": [],
+    "mar": [],
+    "mer": [["14:30", "17:00"]],
+    "jeu": [],
+    "ven": [],
+    "sam": [["14:30", "17:00"]],
+    "dim": [["14:30", "17:00"]],
+    "source": "https://signy.fr/visites/"
+   }
+  ]
+ },
+ {
+  "cle": "way/559069640",
+  "n": "La Margoulette",
+  "c": "Bergnicourt",
+  "adresse": "Route du château, 08300 Bergnicourt",
+  "cat": 2,
+  "conf": "moyenne",
+  "note": "D'après l'office de tourisme des Ardennes : vente directe à la brasserie, et visite par groupe de 12 personnes avec dégustation.",
+  "src": "https://www.ardennes.com/producteur/la-margoulette/",
+  "extrait": "Vente directe et visite de la brasserie par groupe de 12 personnes",
+  "beers": [],
+  "choix": "Source : la page de l'office de tourisme seule (confiance moyenne au plus). Catégorie 2, pas 1 : la dégustation n'est décrite qu'avec la visite de groupe. Horaires : « Ouverte mardi, jeudi et vendredi 14h30-18h30 et le samedi 15h30-18h30 », même page ; les horaires datés de 2027 de la page ne sont pas repris. Téléphone : le fixe publié dans le bloc de contact de la brasserie sur l'office (règle du 31/10). Le site cité par l'office (bieres-la-margoulette.com) ne répond pas : non repris. Pages relues à la main le 15/12.",
+  "contact": {
+   "tel": "03 24 38 17 81",
+   "source": "https://www.ardennes.com/producteur/la-margoulette/"
+  },
+  "horaires": [
+   {
+    "nature": "vente",
+    "lun": [],
+    "mar": [["14:30", "18:30"]],
+    "mer": [],
+    "jeu": [["14:30", "18:30"]],
+    "ven": [["14:30", "18:30"]],
+    "sam": [["15:30", "18:30"]],
+    "dim": [],
+    "source": "https://www.ardennes.com/producteur/la-margoulette/"
+   }
+  ]
+ }
+]

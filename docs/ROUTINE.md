@@ -14,7 +14,7 @@ où reprendre.
 | Département en cours | relances, la plus ancienne d'abord : la prochaine est la suivante des autres « à relancer » (la plus ancienne d'abord) |
 | Essais sur ce département | 0 |
 | Issue du département | aucune ouverte pour les relances sans fiche ; #311 (Jura) et #308 (le 90) attendent Cédric |
-| Dernier département terminé | relance de l'Oise, 60-r3 (14/12 ; les routines du 13/12 n'ont pas tourné, session endormie) : la Brasserie St Rieul (Trumilly), en catégorie 0 après la relecture de la persona Cédric (le bar n'est cité que dans un avis de fermeture sans année), avec ses horaires et son fixe, 964 fiches, OSM à 527 ; Écol' aux Mousses (Arsy) toujours sans site lisible, à relancer |
+| Dernier département terminé | relance des Ardennes, 08-r2 (15/12) : Signy Bière d'Abbaye (Signy-l'Abbaye, catégorie 1, lue sur son site) et La Margoulette (Bergnicourt, catégorie 2, lue sur l'office), 966 fiches, OSM à 526 ; la Brasserie d'Yvois (503) et La Petite Brasserie Ardennaise (office en 403) à relancer |
 
 **File** : les relances « à relancer », un département par jour, puis
 compléter les fiches existantes (téléphones, horaires, bières).

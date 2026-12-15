@@ -1,0 +1,137 @@
+[
+ {
+  "cle": "sirene:830321832",
+  "nom": "BIERE DE L'ABBAYE DE SIGNY",
+  "communes": [
+   "SIGNY-L'ABBAYE"
+  ],
+  "departement": "08",
+  "adresses": [
+   "44 RUE DE L'ABBAYE 08460 SIGNY-L'ABBAYE"
+  ],
+  "sources": [
+   "sirene"
+  ],
+  "personne": false,
+  "siren": "830321832",
+  "sirets": [
+   "83032183200016"
+  ],
+  "osm": [],
+  "lat": 49.700586846,
+  "lon": 4.42099774,
+  "statut": "nouveau"
+ },
+ {
+  "cle": "sirene:911692556",
+  "nom": "L'ASSOCIATION DES BRASSEURS ARDENNAIS DE HAYBES",
+  "communes": [
+   "HAYBES"
+  ],
+  "departement": "08",
+  "adresses": [
+   "3 PLACE DE LA CHARITE 08170 HAYBES"
+  ],
+  "sources": [
+   "sirene"
+  ],
+  "personne": false,
+  "siren": "911692556",
+  "sirets": [
+   "91169255600010"
+  ],
+  "osm": [],
+  "lat": 50.010551509,
+  "lon": 4.7087393654,
+  "statut": "nouveau"
+ },
+ {
+  "cle": "node/10237903301",
+  "nom": "Brasserie d'Yvois",
+  "communes": [
+   "Carignan"
+  ],
+  "departement": "08",
+  "adresses": [
+   "1 Bis rue du Faubourg\n08101 Carignan\nFrance"
+  ],
+  "sources": [
+   "osm"
+  ],
+  "personne": false,
+  "sirets": [],
+  "osm": [
+   "node/10237903301"
+  ],
+  "lat": 49.63054,
+  "lon": 5.16404,
+  "site": "http://www.brasseriedyvois.fr/",
+  "statut": "nouveau"
+ },
+ {
+  "cle": "node/3716835480",
+  "nom": "La Petite Brasserie Ardennaise",
+  "communes": [
+   "Montcy-Notre-Dame"
+  ],
+  "departement": "08",
+  "adresses": [
+   ""
+  ],
+  "sources": [
+   "osm"
+  ],
+  "personne": false,
+  "sirets": [],
+  "osm": [
+   "node/3716835480"
+  ],
+  "lat": 49.76183,
+  "lon": 4.74778,
+  "statut": "nouveau"
+ },
+ {
+  "cle": "node/5859650075",
+  "nom": "Micro-Brasserie du Clos Belle Rose",
+  "communes": [
+   "Haybes"
+  ],
+  "departement": "08",
+  "adresses": [
+   ""
+  ],
+  "sources": [
+   "osm"
+  ],
+  "personne": false,
+  "sirets": [],
+  "osm": [
+   "node/5859650075"
+  ],
+  "lat": 50.01029,
+  "lon": 4.70906,
+  "statut": "nouveau"
+ },
+ {
+  "cle": "way/559069640",
+  "nom": "La Margoulette",
+  "communes": [
+   "Bergnicourt"
+  ],
+  "departement": "08",
+  "adresses": [
+   ""
+  ],
+  "sources": [
+   "osm"
+  ],
+  "personne": false,
+  "sirets": [],
+  "osm": [
+   "way/559069640"
+  ],
+  "lat": 49.4215,
+  "lon": 4.25666,
+  "statut": "nouveau"
+ }
+]

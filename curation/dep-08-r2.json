@@ -1,0 +1,127 @@
+{
+ "lot": "dep-08-r2",
+ "propositions": [],
+ "ajouts": [
+  {
+   "fiche": {
+    "n": "Signy Bière d'Abbaye",
+    "c": "Signy-l'Abbaye",
+    "d": "08",
+    "lat": 49.70028,
+    "lon": 4.42125,
+    "km": 448.3,
+    "cat": 1,
+    "conf": "moyenne",
+    "note": "La page « Visites » du site de la brasserie annonce l'accueil, la vente et la dégustation trois après-midi par semaine. La visite guidée avec dégustation se fait sur réservation seulement.",
+    "addr": "44 rue de l'Abbaye, 08460 Signy-l'Abbaye",
+    "src": "https://signy.fr/visites/",
+    "coordPrecision": "address",
+    "beers": [],
+    "contact": {
+     "site": "https://signy.fr/",
+     "source": "https://signy.fr/visites/",
+     "verifieLe": "2026-12-15"
+    },
+    "horaires": [
+     {
+      "nature": "accueil",
+      "lun": [],
+      "mar": [],
+      "mer": [
+       [
+        "14:30",
+        "17:00"
+       ]
+      ],
+      "jeu": [],
+      "ven": [],
+      "sam": [
+       [
+        "14:30",
+        "17:00"
+       ]
+      ],
+      "dim": [
+       [
+        "14:30",
+        "17:00"
+       ]
+      ],
+      "source": "https://signy.fr/visites/",
+      "verifieLe": "2026-12-15"
+     }
+    ]
+   },
+   "verifieLe": "2026-12-15",
+   "sources": [
+    "https://signy.fr/visites/",
+    "https://data.geopf.fr/geocodage/search?q=44+rue+de+l%27Abbaye%2C+08460+Signy-l%27Abbaye&limit=5"
+   ],
+   "extrait": "Accueil, vente et dégustation mercredi, samedi et dimanche de 14h30 à 17h",
+   "choix": "Catégorie 1 : « Accueil, vente et dégustation » est écrit sur le site officiel, avec ses jours et ses heures. Confiance moyenne : la dégustation n'est pas décrite au-delà de ces mots. Adresse : celle de SIRENE, que la page « Contact » du site redit (« 44 rue de l'Abbaye »). Pas de téléphone : le site n'en publie pas ; le portable lu sur la page de l'office n'est pas repris (règle du 31/10). L'adresse www.signy.fr renvoie sur signy.fr : l'adresse finale est gardée. Pages relues à la main le 15/12."
+  },
+  {
+   "fiche": {
+    "n": "La Margoulette",
+    "c": "Bergnicourt",
+    "d": "08",
+    "lat": 49.41933,
+    "lon": 4.25319,
+    "km": 418.1,
+    "cat": 2,
+    "conf": "moyenne",
+    "note": "D'après l'office de tourisme des Ardennes : vente directe à la brasserie, et visite par groupe de 12 personnes avec dégustation.",
+    "addr": "Route du château, 08300 Bergnicourt",
+    "src": "https://www.ardennes.com/producteur/la-margoulette/",
+    "coordPrecision": "centre",
+    "beers": [],
+    "contact": {
+     "tel": "03 24 38 17 81",
+     "source": "https://www.ardennes.com/producteur/la-margoulette/",
+     "verifieLe": "2026-12-15"
+    },
+    "horaires": [
+     {
+      "nature": "vente",
+      "lun": [],
+      "mar": [
+       [
+        "14:30",
+        "18:30"
+       ]
+      ],
+      "mer": [],
+      "jeu": [
+       [
+        "14:30",
+        "18:30"
+       ]
+      ],
+      "ven": [
+       [
+        "14:30",
+        "18:30"
+       ]
+      ],
+      "sam": [
+       [
+        "15:30",
+        "18:30"
+       ]
+      ],
+      "dim": [],
+      "source": "https://www.ardennes.com/producteur/la-margoulette/",
+      "verifieLe": "2026-12-15"
+     }
+    ]
+   },
+   "verifieLe": "2026-12-15",
+   "sources": [
+    "https://www.ardennes.com/producteur/la-margoulette/",
+    "https://data.geopf.fr/geocodage/search?q=Bergnicourt&type=municipality&limit=5"
+   ],
+   "extrait": "Vente directe et visite de la brasserie par groupe de 12 personnes",
+   "choix": "Source : la page de l'office de tourisme seule (confiance moyenne au plus). Catégorie 2, pas 1 : la dégustation n'est décrite qu'avec la visite de groupe. Horaires : « Ouverte mardi, jeudi et vendredi 14h30-18h30 et le samedi 15h30-18h30 », même page ; les horaires datés de 2027 de la page ne sont pas repris. Téléphone : le fixe publié dans le bloc de contact de la brasserie sur l'office (règle du 31/10). Le site cité par l'office (bieres-la-margoulette.com) ne répond pas : non repris. Pages relues à la main le 15/12."
+  }
+ ]
+}
