@@ -23,6 +23,7 @@ export interface Nouveaute {
 
 /** Les plus récentes d'abord. */
 export const NOUVEAUTES: readonly Nouveaute[] = [
+  { date: '2026-12-15', texte: '2 brasseries de plus dans les Ardennes, d’après leur site ou un office de tourisme.' },
   { date: '2026-12-14', texte: '1 brasserie de plus dans l’Oise, d’après son site.' },
   { date: '2026-12-12', texte: '4 brasseries de plus dans le Pas-de-Calais, d’après leur site.' },
   { date: '2026-12-11', texte: '2 brasseries de plus en Seine-et-Marne, d’après leur site.' },

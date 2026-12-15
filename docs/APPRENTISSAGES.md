@@ -344,3 +344,7 @@ pourquoi.
   (15/12, 08-r2 : « 5€ » s'écrit `5&euro;` dans la page de l'office, et
   `controler` ne retrouvait pas l'extrait). Parade : couper l'extrait avant
   le premier signe qui n'est pas une lettre accentuée ordinaire (€, ’, «).
+- **Les chiffres à jour ne disent pas la nouvelle** (15/12, code review de
+  #423 : 966 fiches partout, mais aucune ligne « Quoi de neuf » pour les
+  Ardennes ; aucun test ne la demande). Parade : toute relance qui ajoute une
+  fiche ajoute aussi sa ligne datée à `NOUVEAUTES` et sa clé anglaise.

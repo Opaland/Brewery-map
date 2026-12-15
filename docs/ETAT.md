@@ -19,7 +19,7 @@ chaque déploiement, `tests/e2e/page-deployee.spec.ts`).
 ## Où en sont les fiches
 
 `curation/A-CHERCHER.md`, écrit par `outils/completude.ts` et tenu à jour
-par un test. Au 30/10, après S345 :
+par un test. Au 15/12 :
 **24 fiches complètes sur 966** ; 353 « À confirmer » ; 778 sans bières, 503 sans téléphone, 631 sans horaires.
 Le 19/10, 10 fiches sans aucune trace ont été retirées (S298, méthode de Cédric).
 Le 19/10, les 348 fiches ont été cherchées au registre des entreprises :
