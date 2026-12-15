@@ -348,3 +348,12 @@ pourquoi.
   #423 : 966 fiches partout, mais aucune ligne « Quoi de neuf » pour les
   Ardennes ; aucun test ne la demande). Parade : toute relance qui ajoute une
   fiche ajoute aussi sa ligne datée à `NOUVEAUTES` et sa clé anglaise.
+- **Une seconde lecture promise se vérifie dans le code qui la fait**
+  (15/12, revue adverse de S403 : la story, le workflow et le `choix`
+  disaient que `controler` relit l'extrait d'une proposition ; il ne le
+  faisait que pour les fiches nouvelles). Parade : `grep` sur la fonction
+  qui relit, et un test sur la fonction que la boucle appelle.
+- **Un hôte n'est pas une fiche** (15/12, S403 : des offices de tourisme et
+  des annuaires servent de lien à plusieurs fiches ; une autre page du même
+  site parle d'une autre brasserie). Parade : sur un hôte partagé par
+  plusieurs fiches, seule l'adresse exacte d'un lien de la fiche compte.

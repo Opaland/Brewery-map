@@ -108,7 +108,7 @@ Demande de Cédric du 04/12 (mot pour mot dans `docs/DECISIONS.md`) : chercher s
 | 1 | ~~#373 (V1)~~ | la mention sanitaire sur chaque image partagée (fait le 07/12) | S404 |
 | 2 | ~~#378 (V6)~~ | la grille « Loi Évin » du validateur de l'IA (liste large), avant que l'IA écrive davantage (fait le 09/12) | S409 |
 | 3 | #327 (A2) | grilles d'horaires tirées des notes, par Claude, dans Actions | S402 |
-| 4 | #328 (B1) | « À confirmer » et bières, par Claude, dans Actions, à la main chaque mois | S403 |
+| 4 | #328 (B1) | « À confirmer » et bières, par Claude, dans Actions, à la main chaque mois (partie 1, la catégorie, faite le 15/12 ; partie 2, les bières) | S403 |
 | 5 | #324 | le mot du mois dans l'application (PR #372 mergée le 04/12) | S381 |
 | 6 | #342 (D3) | barre du bas et écran du carnet | — |
 | 7 | #374 (V2) et #379 (V7) | « Y aller » à pied, à vélo, en transports, et une phrase de prévention sans lien, une seule PR | S405, S410 |
@@ -186,6 +186,6 @@ Au rythme d'un item tous les deux jours, il faut environ un mois. Les plus gros 
 
 | Champ | Valeur |
 |---|---|
-| Dernier déclenchement | 11/12 |
-| Dernier item traité | S402, #327 (les grilles d'horaires tirées des notes, proposées par Claude et vérifiées par le code ; aucun lancement encore) ; prochain : #328 (S403) |
+| Dernier déclenchement | 15/12 |
+| Dernier item traité | S403 partie 1, #328 (la catégorie des « À confirmer », proposée par Claude après lecture de leur site ; aucun lancement encore) ; prochain : S403 partie 2 (les bières), puis S381 (#324) |
 | Déclenchements sans item codable d'affilée | 0 |

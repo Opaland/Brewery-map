@@ -215,7 +215,24 @@ describe('CODEOWNERS', () => {
 })
 
 // S380, puis S402 : chaque workflow qui fait écrire Claude (revue adverse S402).
-describe.each(['mot-du-mois.yml', 'grilles-horaires.yml'])('S380 : %s, rédigé par Claude', (fichier) => {
+// S403 (relecteur de workflows) : la liste se lit dans le dépôt, un nouveau
+// workflow de l'IA ne peut plus y manquer (§4ter).
+const REFUS_DE_PR = [
+  { fichier: 'mot-du-mois.yml', variables: { MOIS: '2026-12' }, branche: 'ia/mot-du-mois-2026-12-42' },
+  { fichier: 'grilles-horaires.yml', variables: { DATE: '2026-12-11' }, branche: 'ia/grilles-horaires-2026-12-11-42' },
+  { fichier: 'relecture-ia.yml', variables: { DATE: '2026-12-15' }, branche: 'ia/relecture-a-confirmer-2026-12-15-42' },
+]
+
+const WORKFLOWS_IA = readdirSync('.github/workflows')
+  .filter((f) => f.endsWith('.yml') && /secrets\.ANTHROPIC_API_KEY/.test(readFileSync(`.github/workflows/${f}`, 'utf8')))
+  .sort()
+
+it('les workflows qui reçoivent la clé de Claude sont ceux que ces tests suivent', () => {
+  expect(WORKFLOWS_IA).toEqual(['grilles-horaires.yml', 'mot-du-mois.yml', 'relecture-ia.yml'])
+  expect(REFUS_DE_PR.map((x) => x.fichier).sort()).toEqual(WORKFLOWS_IA)
+})
+
+describe.each(WORKFLOWS_IA)('S380 : %s, rédigé par Claude', (fichier) => {
   const texte = readFileSync(`.github/workflows/${fichier}`, 'utf8')
   const [rediger = '', proposer = ''] = texte.split(/^ {2}proposer:$/m)
 
@@ -249,10 +266,7 @@ describe('S380 (suite) : un workflow que GitHub refuse ne tourne jamais', () => 
   })
 })
 
-describe.each([
-  { fichier: 'mot-du-mois.yml', variables: { MOIS: '2026-12' }, branche: 'ia/mot-du-mois-2026-12-42' },
-  { fichier: 'grilles-horaires.yml', variables: { DATE: '2026-12-11' }, branche: 'ia/grilles-horaires-2026-12-11-42' },
-])('S388 (#322) : quand GitHub refuse la PR de $fichier, le run dit quoi faire', ({ fichier, variables, branche }) => {
+describe.each(REFUS_DE_PR)('S388 (#322) : quand GitHub refuse la PR de $fichier, le run dit quoi faire', ({ fichier, variables, branche }) => {
   const texte = readFileSync(`.github/workflows/${fichier}`, 'utf8')
   const depuis = texte.slice(texte.indexOf('- name: Ouvrir la PR'))
   const bloc = depuis.slice(depuis.indexOf('run: |') + 'run: |'.length)

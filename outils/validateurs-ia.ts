@@ -12,6 +12,7 @@ import { ecarts, faitsDuMois, faitsSchema, motDuMoisSchema, sansEcart, type Fich
 import { NOUVEAUTES } from '../src/core/nouveautes'
 import { erreursDeRegistre, nomsDesFaits } from '../src/core/registre-evin'
 import { erreursDuFichierDeGrilles } from '../src/core/grilles-ia'
+import { erreursDuFichierDeRelecture } from '../src/core/relecture-ia'
 import type { Brasserie } from '../src/core/schema'
 
 /**
@@ -136,6 +137,30 @@ export function validerGrilles(chemin: string, moment: MomentIa = 'redaction', r
   return erreursDuFichierDeGrilles(brut, fiches)
 }
 
+/**
+ * Les catégories des « À confirmer » proposées par Claude (S403) : le fichier
+ * est rejugé contre `data/` (`erreursDuFichierDeRelecture`). En archive,
+ * contre `data/` au commit du fichier : une catégorie appliquée ensuite
+ * rendrait sinon la fiche « déjà classée ».
+ */
+export function validerRelecture(chemin: string, moment: MomentIa = 'redaction', racine = '.'): string[] {
+  let brut: unknown
+  try {
+    brut = JSON.parse(readFileSync(chemin, 'utf8'))
+  } catch {
+    return ['JSON illisible']
+  }
+  const date = /relecture-a-confirmer-(\d{4}-\d{2}-\d{2})\.json$/.exec(chemin)?.[1]
+  if (date === undefined || (brut as { date?: unknown } | null)?.date !== date) return ['la date du fichier ne correspond pas à son nom']
+  const duJour = JSON.parse(readFileSync(join(racine, 'data/breweries.json'), 'utf8')) as Brasserie[]
+  const fiches =
+    moment === 'archive'
+      ? relireAuCommit(chemin, racine, duJour, (commit) => JSON.parse(git(racine, ['show', `${commit}:data/breweries.json`])) as Brasserie[])
+      : duJour
+  if (typeof fiches === 'string') return [fiches]
+  return erreursDuFichierDeRelecture(brut, fiches)
+}
+
 function nouveautesDuSource(source: string): typeof NOUVEAUTES {
   const js = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } }).outputText
   const module = { exports: {} as { NOUVEAUTES?: unknown } }
@@ -152,4 +177,5 @@ function nouveautesDuSource(source: string): typeof NOUVEAUTES {
 export const VALIDATEURS_IA: readonly ValidateurIa[] = [
   { motif: /^mot-du-mois-\d{4}-\d{2}\.json$/, valider: validerMotDuMois },
   { motif: /^grilles-horaires-\d{4}-\d{2}-\d{2}\.json$/, valider: validerGrilles },
+  { motif: /^relecture-a-confirmer-\d{4}-\d{2}-\d{2}\.json$/, valider: validerRelecture },
 ]
