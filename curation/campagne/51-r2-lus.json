@@ -1,0 +1,48 @@
+[
+ {
+  "cle": "sirene:817860687",
+  "n": "La Bouquine",
+  "c": "Cormontreuil",
+  "adresse": "7 B rue des Compagnons, 51350 Cormontreuil",
+  "cat": 1,
+  "conf": "moyenne",
+  "note": "La page de l'office de tourisme de Champagne invite à pousser la porte de la brasserie pour déguster, visiter sur rendez-vous ou acheter. Le site de la brasserie n'a pas pu être lu : il ne montre que sa vérification de l'âge. L'office écrit « 3 rue des compagnons », le registre des entreprises « 7 B ».",
+  "src": "https://tourisme-en-champagne.com/activite/la-bouquine/",
+  "extrait": "N'hésitez pas à pousser la porte de La Bouquine pour déguster, visiter (sur rdv) et/ou acheter.",
+  "beers": [],
+  "choix": "Catégorie 1 : « déguster […] et/ou acheter », la visite seule étant sur rendez-vous ; la page classe aussi le lieu en « Bar à dégustation, Boutique ou vente en direct » ; source unique pour l'accueil, la page de l'office, d'où une confiance moyenne. Existence recoupée par SIRENE (enseigne de la société BRASSERIE ARTISANALE DE REIMS) et acceslibre. Adresse : l'office écrit « 3 rue des compagnons », SIRENE et acceslibre « 7 B » / « 7bis » ; « 7 B » gardé. Téléphone non repris : un portable lu sur l'office seulement (même cas que Flavigny et La Bistraille, en attente de Cédric). Site www.brasserie-bouquine.com : 503 puis vérification de l'âge, non contournée. Untappd : aucune page en deux recherches.",
+  "contact": {
+   "site": "https://www.brasserie-bouquine.com",
+   "source": "https://tourisme-en-champagne.com/activite/la-bouquine/"
+  },
+  "horaires": [
+   {
+    "nature": "accueil",
+    "lun": [],
+    "mar": [],
+    "mer": [],
+    "jeu": [
+     [
+      "17:00",
+      "20:00"
+     ]
+    ],
+    "ven": [
+     [
+      "17:00",
+      "20:00"
+     ]
+    ],
+    "sam": [
+     [
+      "10:00",
+      "19:00"
+     ]
+    ],
+    "dim": [],
+    "remarque": "Horaires publiés par l'office pour l'année 2026 (du 2 janvier au 31 décembre).",
+    "source": "https://tourisme-en-champagne.com/activite/la-bouquine/"
+   }
+  ]
+ }
+]

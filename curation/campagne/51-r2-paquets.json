@@ -1,0 +1,32 @@
+[
+ [
+  {
+   "cle": "sirene:817860687",
+   "enseigne": "BRASSERIE ARTISANALE  DE REIMS",
+   "dep": "51",
+   "communes": [
+    "CORMONTREUIL",
+    "REIMS"
+   ],
+   "adresses": [
+    "7 B RUE DES COMPAGNONS 51350 CORMONTREUIL",
+    "16 BOULEVARD DU VAL DE VESLE 51100 REIMS"
+   ],
+   "osm": [],
+   "statut": "nouveau"
+  },
+  {
+   "cle": "sirene:890290828",
+   "enseigne": "BRASSERIE DIAGONALE",
+   "dep": "51",
+   "communes": [
+    "BROUSSY-LE-GRAND"
+   ],
+   "adresses": [
+    "1 RUE DES PETITES VIGNES 51230 BROUSSY-LE-GRAND"
+   ],
+   "osm": [],
+   "statut": "nouveau"
+  }
+ ]
+]
