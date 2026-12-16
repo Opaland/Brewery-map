@@ -10,9 +10,9 @@
  */
 export const DONNEES = {
   /** Les 16 premiers caractères du SHA-256 de `data/breweries.json`. */
-  empreinte: 'dc2af99d17215e65',
+  empreinte: 'bf94c594376a397f',
   phrase:
-    'Fiches vérifiées : 151 complétées les 18 et 19 octobre 2026, d’après leur propre site ; 352 placées au centre de leur commune selon l’IGN, faute d’adresse vérifiée ; 810 brasseries ajoutées en Normandie, en Bretagne, dans les Pays de la Loire, en Centre-Val de Loire, en Auvergne-Rhône-Alpes, en Bourgogne-Franche-Comté, en Provence-Alpes-Côte d’Azur, en Corse, dans les Hauts-de-France, en Île-de-France, dans le Grand Est, en Nouvelle-Aquitaine et en Occitanie.',
+    'Fiches vérifiées : 151 complétées les 18 et 19 octobre 2026, d’après leur propre site ; 352 placées au centre de leur commune selon l’IGN, faute d’adresse vérifiée ; 811 brasseries ajoutées en Normandie, en Bretagne, dans les Pays de la Loire, en Centre-Val de Loire, en Auvergne-Rhône-Alpes, en Bourgogne-Franche-Comté, en Provence-Alpes-Côte d’Azur, en Corse, dans les Hauts-de-France, en Île-de-France, dans le Grand Est, en Nouvelle-Aquitaine et en Occitanie.',
 } as const
 
 export interface Nouveaute {
@@ -23,6 +23,7 @@ export interface Nouveaute {
 
 /** Les plus récentes d'abord. */
 export const NOUVEAUTES: readonly Nouveaute[] = [
+  { date: '2026-12-16', texte: '1 brasserie de plus dans la Marne, d’après un office de tourisme.' },
   { date: '2026-12-15', texte: '2 brasseries de plus dans les Ardennes, d’après leur site ou un office de tourisme.' },
   { date: '2026-12-14', texte: '1 brasserie de plus dans l’Oise, d’après son site.' },
   { date: '2026-12-12', texte: '4 brasseries de plus dans le Pas-de-Calais, d’après leur site.' },

@@ -36638,5 +36638,55 @@
     "verifieLe": "2026-12-15"
    }
   ]
+ },
+ {
+  "n": "La Bouquine",
+  "c": "Cormontreuil",
+  "d": "51",
+  "lat": 49.21611,
+  "lon": 4.0661,
+  "km": 397.2,
+  "cat": 1,
+  "conf": "moyenne",
+  "note": "La page de l'office de tourisme de Champagne invite à pousser la porte de la brasserie pour déguster, visiter sur rendez-vous ou acheter ; elle publie ces horaires pour l'année 2026. Le site de la brasserie n'a pas pu être lu : il ne montre que sa vérification de l'âge. L'office écrit « 3 rue des compagnons », le registre des entreprises « 7 B ».",
+  "addr": "7 B rue des Compagnons, 51350 Cormontreuil",
+  "src": "https://tourisme-en-champagne.com/activite/la-bouquine/",
+  "coordPrecision": "address",
+  "beers": [],
+  "verifieLe": "2026-12-16",
+  "contact": {
+   "site": "https://www.brasserie-bouquine.com",
+   "source": "https://tourisme-en-champagne.com/activite/la-bouquine/",
+   "verifieLe": "2026-12-16"
+  },
+  "horaires": [
+   {
+    "nature": "accueil",
+    "lun": [],
+    "mar": [],
+    "mer": [],
+    "jeu": [
+     [
+      "17:00",
+      "20:00"
+     ]
+    ],
+    "ven": [
+     [
+      "17:00",
+      "20:00"
+     ]
+    ],
+    "sam": [
+     [
+      "10:00",
+      "19:00"
+     ]
+    ],
+    "dim": [],
+    "source": "https://tourisme-en-champagne.com/activite/la-bouquine/",
+    "verifieLe": "2026-12-16"
+   }
+  ]
  }
 ]

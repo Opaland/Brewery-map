@@ -118,6 +118,16 @@ pourquoi.
 - **Une note au présent sur un événement passé est fausse** (11/12, Crazy
   Hops : « n'annonce qu'une journée portes ouvertes » datée de 2025). Parade :
   dater l'événement et l'écrire au passé.
+- **Une grille publiée pour une année se périme sans bruit** (16/12, La
+  Bouquine : l'office publie ses horaires « du 2 janvier 2026 au 31 décembre
+  2026 » ; le champ `periode` est annuel, il les ferait valoir chaque
+  année ; et une remarque de grille la met « sous réserve », persona Hugo).
+  Parade : dire l'année dans la note, ni dans `periode` ni dans la remarque
+  de la grille ; #429 suit le texte de l'écran.
+- **Choisir la relance suivante sur la date de la campagne, pas sur git**
+  (16/12 : tous les `*-raisons.json` ont été recommittés le 27/11, `git log`
+  les date tous ce jour-là). Parade : l'ordre des campagnes d'`docs/SPRINTS.md`
+  (S346 du 31/10, puis S346 seconde partie du 03/11…).
 - **L'état de la routine peut ranger un candidat dans le mauvais département**
   (08/12 : « 95-r2, dont Respekt », alors que Respekt est dans `dep-78.md`).
   Parade : avant d'écrire un nom dans l'état, le chercher dans

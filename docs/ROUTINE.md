@@ -14,7 +14,7 @@ où reprendre.
 | Département en cours | relances, la plus ancienne d'abord : la prochaine est la suivante des autres « à relancer » (la plus ancienne d'abord) |
 | Essais sur ce département | 0 |
 | Issue du département | aucune ouverte pour les relances sans fiche ; #311 (Jura) et #308 (le 90) attendent Cédric |
-| Dernier département terminé | relance des Ardennes, 08-r2 (15/12) : Signy Bière d'Abbaye (Signy-l'Abbaye, catégorie 1, lue sur son site) et La Margoulette (Bergnicourt, catégorie 2, lue sur l'office), 966 fiches, OSM à 526 ; la Brasserie d'Yvois (503) et La Petite Brasserie Ardennaise (office en 403) à relancer |
+| Dernier département terminé | relance de la Marne, 51-r2 (16/12) : La Bouquine (Cormontreuil, catégorie 1, confiance moyenne, lue sur l'office de tourisme de Champagne, avec ses horaires ; son site ne montre que sa vérification de l'âge, son portable lu sur l'office non repris), 967 fiches, OSM à 526 ; Diagonale (Broussy-le-Grand) sans fiche, aucune page ne dit l'accueil ni la vente ; #429 ouverte (grille datée d'une année) |
 
 **File** : les relances « à relancer », un département par jour, puis
 compléter les fiches existantes (téléphones, horaires, bières).

@@ -1,0 +1,51 @@
+[
+ {
+  "cle": "sirene:817860687",
+  "nom": "BRASSERIE ARTISANALE  DE REIMS",
+  "communes": [
+   "CORMONTREUIL",
+   "REIMS"
+  ],
+  "departement": "51",
+  "adresses": [
+   "7 B RUE DES COMPAGNONS 51350 CORMONTREUIL",
+   "16 BOULEVARD DU VAL DE VESLE 51100 REIMS"
+  ],
+  "sources": [
+   "sirene"
+  ],
+  "personne": false,
+  "siren": "817860687",
+  "sirets": [
+   "81786068700034",
+   "81786068700042"
+  ],
+  "osm": [],
+  "lat": 49.215810686,
+  "lon": 4.0661156587,
+  "statut": "nouveau"
+ },
+ {
+  "cle": "sirene:890290828",
+  "nom": "BRASSERIE DIAGONALE",
+  "communes": [
+   "BROUSSY-LE-GRAND"
+  ],
+  "departement": "51",
+  "adresses": [
+   "1 RUE DES PETITES VIGNES 51230 BROUSSY-LE-GRAND"
+  ],
+  "sources": [
+   "sirene"
+  ],
+  "personne": false,
+  "siren": "890290828",
+  "sirets": [
+   "89029082800015"
+  ],
+  "osm": [],
+  "lat": 0,
+  "lon": 0,
+  "statut": "nouveau"
+ }
+]
