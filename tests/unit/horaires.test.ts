@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { formaterCreneaux, JOURS, ouvertLe, prochainWeekEnd, ouvertMaintenant, etatPourLaListe, etatDeLaLigne, phraseProchaine, prochaineOuverture, type Horaires } from '../../src/core/horaires'
+import { formaterCreneaux, JOURS, ouvertLe, prochainWeekEnd, ouvertMaintenant, etatPourLaListe, etatDeLaLigne, phraseInconnu, phraseProchaine, prochaineOuverture, type Horaires } from '../../src/core/horaires'
 import { validerBrasseries, type Brasserie } from '../../src/core/schema'
 import { choisirLangue } from '../../src/i18n'
 import { LIGNES_REELLES } from './lignes-reelles'
@@ -443,5 +443,53 @@ describe('S91 : les jours fériés', () => {
     const avecMercredi = [{ ...accueil, mer: [] }] as unknown as H
     expect(prochaineOuverture(avecMercredi, veille)).toEqual({ etat: 'connue', jour: 'jeu', heure: '18:00', dansJours: 1, sousReserve: true, ferie: 'Ascension' })
     expect(phraseProchaine(avecMercredi, 'accueil', veille)).toBe('Prochaine ouverture : demain à 18 h, sous réserve (Ascension, jour férié).')
+  })
+})
+
+describe('S426 (#429) : des horaires qui valent jusqu’à une date', () => {
+  const a = (iso: string) => new Date(iso)
+  const jusqu = { ...accueil, jusquau: '2026-12-31' }
+  const h = [jusqu] as unknown as Horaires
+
+  it('CA1 : le schéma accepte une date AAAA-MM-JJ, et refuse une date mal écrite', () => {
+    expect(erreurs(avec([jusqu]))).toEqual([])
+    expect(erreurs(avec([{ ...accueil, jusquau: '31/12/2026' }]))).not.toEqual([])
+    expect(erreurs(avec([{ ...accueil, jusquau: '2026-02-30' }]))).not.toEqual([])
+  })
+
+  it('CA2 : le jour même, la grille compte encore ; le lendemain, plus rien n’est dit', () => {
+    // Jeudi 31/12/2026, 19 h à Paris.
+    expect(ouvertMaintenant(h, a('2026-12-31T18:00:00Z'))).toEqual({ etat: 'ouvert', jusqua: '21:30' })
+    // Samedi 02/01/2027, 16 h à Paris : sans date, ouvert.
+    expect(ouvertMaintenant([accueil] as unknown as Horaires, a('2027-01-02T15:00:00Z')).etat).toBe('ouvert')
+    expect(ouvertMaintenant(h, a('2027-01-02T15:00:00Z'))).toEqual({ etat: 'inconnu', perimeLe: '2026-12-31' })
+    expect(phraseInconnu(ouvertMaintenant(h, a('2027-01-02T15:00:00Z')))).toBe('la source ne donnait ses horaires que jusqu’au 31 décembre 2026.')
+    expect(ouvertLe(h, { cle: 'sam', mmjj: '12-26', annee: 2026 })).toBe('oui')
+    expect(ouvertLe(h, { cle: 'sam', mmjj: '01-02', annee: 2027 })).toBe('inconnu')
+    expect(prochaineOuverture(h, a('2027-01-02T20:00:00Z'))).toEqual({ etat: 'inconnue' })
+    expect(etatPourLaListe(h, a('2027-01-02T15:00:00Z'))).toBeUndefined()
+  })
+
+  it('CA2 : un créneau commencé la veille, dernier jour de la grille, finit à son heure', () => {
+    const nuit = [{ ...jusqu, jeu: [['20:00', '02:00']] }] as unknown as Horaires
+    // Vendredi 01/01/2027, 1 h à Paris : le créneau du jeudi 31 court encore.
+    expect(ouvertMaintenant(nuit, a('2027-01-01T00:00:00Z')).jusqua).toBe('02:00')
+  })
+
+  it('revue adverse : un bloc de saison périmé n’est pas « hors période »', () => {
+    const ete = { ...accueil, lun: [], mar: [], mer: [], jeu: [], ven: [], sam: [['15:00', '22:00']], dim: [], periode: { du: '07-01', au: '08-31' }, jusquau: '2026-08-31' }
+    const hiver = { ...ete, periode: { du: '09-01', au: '06-30' }, jusquau: undefined }
+    // Samedi 10/07/2027, 16 h.
+    expect(ouvertMaintenant([ete, hiver] as unknown as Horaires, a('2027-07-10T14:00:00Z'))).toEqual({ etat: 'inconnu', perimeLe: '2026-08-31' })
+    // Samedi 11/07/2026 : la grille d'été vaut.
+    expect(ouvertMaintenant([ete, hiver] as unknown as Horaires, a('2026-07-11T14:00:00Z')).etat).toBe('ouvert')
+  })
+
+  it('CA3 : la prochaine ouverture n’annonce pas un créneau situé après la date', () => {
+    // Jeudi 31/12/2026, 22 h à Paris : sans date, vendredi 18 h.
+    expect(prochaineOuverture([accueil] as unknown as Horaires, a('2026-12-31T21:00:00Z')).etat).toBe('connue')
+    expect(prochaineOuverture(h, a('2026-12-31T21:00:00Z'))).toEqual({ etat: 'inconnue' })
+    // Samedi 26/12/2026, 23 h : jeudi 31 à 18 h, dernier jour de la grille.
+    expect(prochaineOuverture(h, a('2026-12-26T22:00:00Z'))).toMatchObject({ etat: 'connue', jour: 'jeu', dansJours: 5 })
   })
 })

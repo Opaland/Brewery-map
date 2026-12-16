@@ -2,6 +2,8 @@ import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
 import { Fiche } from '../../src/Fiche'
+import { Horaires } from '../../src/Horaires'
+import { choisirLangue } from '../../src/i18n'
 import type { Brasserie } from '../../src/core/schema'
 
 /**
@@ -188,5 +190,30 @@ describe('S424 (#413) : une fiche fermée ne dit plus qu’elle est ouverte', ()
     expect(html).toContain('href="tel:')
     expect(html).toContain('data-testid="fiche-avertissement"')
     for (const id of ['en-bref-maintenant', 'fiche-horaires']) expect(html).toContain(`data-testid="${id}"`)
+  })
+})
+
+describe('S426 (#429) : le tableau dit jusqu’à quand valent les horaires', () => {
+  const avecDate: Brasserie = { ...complete, horaires: [{ nature: 'accueil', sam: [['10:00', '18:00']], jusquau: '2026-12-31', source: 'https://exemple.test/', verifieLe: '2026-10-01' }] }
+  const validite = (b: Brasserie, iso: string) => {
+    const html = renderToStaticMarkup(createElement(Horaires, { brasserie: b, maintenant: new Date(iso) }))
+    return /data-testid="horaires-validite"[^>]*>([^<]*)</.exec(html)?.[1]
+  }
+
+  it('avant la date, le jour même, puis le lendemain ; sans date, la phrase d’avant', () => {
+    expect(validite(avecDate, '2026-12-16T10:00:00Z')).toBe('D’après la source, ils valent jusqu’au 31 décembre 2026.')
+    expect(validite(avecDate, '2026-12-31T22:30:00Z')).toBe('D’après la source, ils valent jusqu’au 31 décembre 2026.')
+    expect(validite(avecDate, '2026-12-31T23:30:00Z')).toBe('La source les donnait jusqu’au 31 décembre 2026 : ils ne valent peut-être plus.')
+    expect(validite(complete, '2027-01-02T10:00:00Z')).toBe('Ils peuvent avoir changé depuis : la source ne dit pas jusqu’à quand ils valent.')
+  })
+
+  it('en anglais aussi', () => {
+    choisirLangue('en')
+    try {
+      expect(validite(avecDate, '2026-12-16T10:00:00Z')).toBe('According to the source, they apply until 31 December 2026.')
+      expect(validite(avecDate, '2027-01-02T10:00:00Z')).toBe('The source gave them until 31 December 2026: they may no longer apply.')
+    } finally {
+      choisirLangue('fr')
+    }
   })
 })

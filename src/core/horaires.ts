@@ -39,7 +39,7 @@ export function ouvertLe(
   jour: JourDate,
   nature: Bloc['nature'] = 'accueil',
 ): Ouverture {
-  const { bloc } = blocDuJour(horaires, nature, jour.mmjj)
+  const { bloc } = blocDuJour(horaires, nature, `${String(jour.annee)}-${jour.mmjj}`)
   const valeur = bloc?.[jour.cle]
   if (bloc === undefined || valeur === undefined) return 'inconnu'
   if (Array.isArray(valeur) && valeur.length === 0) return 'non'
@@ -75,6 +75,8 @@ export interface Maintenant {
   jusqua?: string
   /** S299 : la source ne publie d'horaires que pour d'autres périodes de l'année. */
   horsPeriode?: boolean
+  /** S426 : la grille qui couvrait ce jour ne valait que jusqu'à cette date « AAAA-MM-JJ ». */
+  perimeLe?: string
   /** S91 : le créneau tombe un jour férié, nommé ; la source ne dit pas s'il vaut ce jour-là. */
   ferie?: string
   /** Le bloc qui a décidé porte une remarque : celui du jour, ou de la veille pour un créneau passé minuit (revue adverse S91). */
@@ -82,19 +84,26 @@ export interface Maintenant {
 }
 
 /**
- * Le bloc de cette nature qui vaut ce jour « MM-JJ » (S299) : celui sans
+ * Le bloc de cette nature qui vaut ce jour « AAAA-MM-JJ » (S299) : celui sans
  * période, ou celui dont la période couvre le jour. `horsPeriode` quand la
- * source a des blocs de cette nature, mais aucun pour ce jour.
+ * source a des blocs de cette nature, mais aucun pour ce jour. Un bloc dont
+ * le dernier jour (`jusquau`) est passé ne compte plus : `perimeLe` dit alors
+ * jusqu'à quand valait celui qui couvrait le jour (S426, #429 ; revue
+ * adverse : un bloc de saison périmé n'est pas « hors période »).
  */
 export function blocDuJour(
   horaires: Horaires | undefined,
   nature: Bloc['nature'],
-  mmjj: string,
-): { bloc?: Bloc; horsPeriode: boolean } {
+  date: string,
+): { bloc?: Bloc; horsPeriode: boolean; perimeLe?: string } {
+  const mmjj = date.slice(5)
   const blocs = (horaires ?? []).filter((b) => b.nature === nature)
   if (blocs.length === 0) return { horsPeriode: false }
-  const bloc = blocs.find((b) => b.periode === undefined || dansLaPeriode(b.periode, mmjj))
-  return bloc === undefined ? { horsPeriode: true } : { bloc, horsPeriode: false }
+  const couvrants = blocs.filter((b) => b.periode === undefined || dansLaPeriode(b.periode, mmjj))
+  const bloc = couvrants.find((b) => b.jusquau === undefined || date <= b.jusquau)
+  if (bloc !== undefined) return { bloc, horsPeriode: false }
+  const perime = couvrants[0]?.jusquau
+  return perime === undefined ? { horsPeriode: true } : { horsPeriode: false, perimeLe: perime }
 }
 
 /** « 07-01 » → « 1er juillet » (français), « 1 July » (anglais). */
@@ -104,6 +113,32 @@ function dateEnMots(mmjj: string): string {
   const mois = [t('janvier'), t('février'), t('mars'), t('avril'), t('mai'), t('juin'), t('juillet'), t('août'), t('septembre'), t('octobre'), t('novembre'), t('décembre')][m - 1] ?? ''
   if (langueCourante() === 'en') return `${String(j)} ${mois}`
   return `${j === 1 ? '1er' : String(j)} ${mois}`
+}
+
+/** « 2026-12-31 » → « 31 décembre 2026 ». */
+function dateLongue(iso: string): string {
+  return `${dateEnMots(iso.slice(5))} ${iso.slice(0, 4)}`
+}
+
+/**
+ * Pourquoi l'état est « inconnu », la même phrase dans « En bref » et dans
+ * la fiche (§4ter) : grille périmée (S426), hors saison (S299), ou jour non dit.
+ */
+export function phraseInconnu(m: Maintenant): string {
+  if (m.perimeLe !== undefined) return t('la source ne donnait ses horaires que jusqu’au {date}.', { date: dateLongue(m.perimeLe) })
+  return m.horsPeriode === true ? t('la source ne publie pas d’horaires pour cette période de l’année.') : t('la source ne dit pas les heures de ce jour.')
+}
+
+/**
+ * Ce que le tableau dit de la date de fin d'une grille (S426, #429), ou
+ * `undefined` quand la source n'en donne pas.
+ */
+export function phraseJusquau(bloc: Bloc, instant: Date): string | undefined {
+  if (bloc.jusquau === undefined) return undefined
+  const date = dateLongue(bloc.jusquau)
+  return dateDeParis(instant) <= bloc.jusquau
+    ? t('D’après la source, ils valent jusqu’au {date}.', { date })
+    : t('La source les donnait jusqu’au {date} : ils ne valent peut-être plus.', { date })
 }
 
 /** « du 1er juillet au 31 août » — la période d'un bloc de saison (S299). */
@@ -158,7 +193,11 @@ function jourDecale(instant: Date, n: number): { mmjj: string; annee: number } {
   }
 }
 
-const mmjjDecale = (instant: Date, n: number): string => jourDecale(instant, n).mmjj
+/** Le jour du calendrier à Paris, `n` jours plus tard : « AAAA-MM-JJ ». */
+const dateDecalee = (instant: Date, n: number): string => {
+  const j = jourDecale(instant, n)
+  return `${String(j.annee)}-${j.mmjj}`
+}
 
 /** Le jour férié qui tombe `n` jours plus tard à Paris, nommé (S91). */
 const ferieDecale = (instant: Date, n: number): string | undefined => {
@@ -181,9 +220,9 @@ export function prochainWeekEnd(instant: Date): JourDate[] {
   ]
 }
 
-/** « MM-JJ » à Paris : le jour de l'année qui choisit le bloc de saison (S299). */
-export function moisJourDeParis(instant: Date): string {
-  return aParis(instant).mmjj
+/** « AAAA-MM-JJ » à Paris : le jour qui choisit le bloc de saison (S299) et dit si une grille vaut encore (S426). */
+export function dateDeParis(instant: Date): string {
+  return dateDecalee(instant, 0)
 }
 
 /** « HH:MM » à Paris, pour dire l'heure à laquelle l'état a été calculé. */
@@ -204,7 +243,7 @@ export function ouvertMaintenant(
   instant: Date,
   nature: Bloc['nature'] = 'accueil',
 ): Maintenant {
-  const { jour, hhmm, mmjj } = aParis(instant)
+  const { jour, hhmm } = aParis(instant)
   // Un jour férié, « ouvert » d'après les créneaux reste sous réserve (S91) :
   // celui du jour où le créneau a commencé.
   const ouvert = (b: Bloc, jusqua: string, ferie: string | undefined): Maintenant => ({
@@ -216,7 +255,7 @@ export function ouvertMaintenant(
 
   // La veille d'abord : un créneau qui a passé minuit, d'après le bloc de la
   // veille (S299 : la veille peut être dans une autre saison).
-  const hier = blocDuJour(horaires, nature, mmjjDecale(instant, -1)).bloc
+  const hier = blocDuJour(horaires, nature, dateDecalee(instant, -1)).bloc
   const veille = hier?.[ORDRE[(ORDRE.indexOf(jour) + 6) % 7] ?? 'dim']
   if (hier !== undefined && Array.isArray(veille)) {
     for (const [d, f] of veille) {
@@ -224,8 +263,11 @@ export function ouvertMaintenant(
     }
   }
 
-  const { bloc, horsPeriode } = blocDuJour(horaires, nature, mmjj)
-  if (bloc === undefined) return horsPeriode ? { etat: 'inconnu', horsPeriode: true } : { etat: 'inconnu' }
+  const { bloc, horsPeriode, perimeLe } = blocDuJour(horaires, nature, dateDecalee(instant, 0))
+  if (bloc === undefined) {
+    if (perimeLe !== undefined) return { etat: 'inconnu', perimeLe }
+    return horsPeriode ? { etat: 'inconnu', horsPeriode: true } : { etat: 'inconnu' }
+  }
   const aujourdhui = bloc[jour]
   if (aujourdhui === undefined || aujourdhui === 'heures-non-precisees') return { etat: 'inconnu' }
   for (const [d, f] of aujourdhui) {
@@ -278,7 +320,7 @@ export function prochaineOuverture(
   let nonPrecis = false
   for (let n = 0; n <= 7; n++) {
     const cle = ORDRE[(depart + n) % 7] ?? 'lun'
-    const { bloc } = blocDuJour(horaires, nature, mmjjDecale(instant, n))
+    const { bloc } = blocDuJour(horaires, nature, dateDecalee(instant, n))
     if (bloc === undefined) return { etat: 'inconnue' }
     const valeur = bloc[cle]
     if (valeur === undefined || valeur === 'heures-non-precisees') {

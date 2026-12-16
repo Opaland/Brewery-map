@@ -187,6 +187,7 @@ export function defautsDeGrille(bloc: unknown, extrait: string, b: FicheGrille):
   const defauts: string[] = []
   if (g.remarque !== undefined) defauts.push('une remarque : ce que la grille ne sait pas dire reste dans la note')
   if (g.periode !== undefined) defauts.push('une période : les saisons restent dans la note')
+  if (g.jusquau !== undefined) defauts.push('une date de fin : elle se lit sur la source, pas dans la note (S426)')
   if (!sourcesDeLaFiche(b).includes(g.source)) defauts.push(`source hors des liens de la fiche : ${g.source}`)
   if (!NATURE_PERMISE[g.nature].includes(b.cat)) defauts.push(`nature « ${g.nature} » contraire à la catégorie ${String(b.cat)}`)
   // « heures-non-precisees » n'est pas un créneau : un jour ouvert sans heures ne fait pas une grille.

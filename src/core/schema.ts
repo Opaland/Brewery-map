@@ -217,6 +217,12 @@ const blocHorairesSchema = z
     remarque: z.string().trim().min(1).optional(),
     /** Absente : le bloc vaut toute l'année (S299). */
     periode: periodeSchema.optional(),
+    /**
+     * Dernier jour où la source dit que ces horaires valent (S426, #429 :
+     * « du 2 janvier au 31 décembre 2026 »). Absent : la source ne le dit pas.
+     * Passé ce jour, le bloc ne compte plus (`blocDuJour`).
+     */
+    jusquau: z.iso.date().optional(),
     source: lienSchema,
     verifieLe: z.iso.date(),
   })

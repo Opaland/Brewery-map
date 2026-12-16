@@ -40,6 +40,16 @@ toute l'année.
 - Hors de toute période publiée, la fiche ne dit ni « ouvert » ni
   « fermé » : la source ne publie pas d'horaires pour ce moment de l'année.
 
+**Des horaires qui valent jusqu'à une date (S426, #429).** Un bloc peut
+porter `jusquau`, « AAAA-MM-JJ » : le dernier jour où la source dit que ces
+horaires valent (« du 2 janvier au 31 décembre 2026 »). Son mois et son année
+se relisent sur la page de la source (`horairesSurLaPage`). Le lendemain, le
+bloc ne compte plus : la fiche ne dit plus « ouvert », « fermé » ni
+« Prochaine ouverture » ; « En bref » dit que la source ne donnait ses
+horaires que jusqu'à cette date, et le tableau qu'ils ne valent peut-être
+plus. Sans `jusquau`, le tableau dit que la source ne précise pas
+jusqu'à quand ils valent.
+
 **La confiance porte sur la catégorie, jamais sur les horaires.** La fiche
 le dit sous des horaires (« Les horaires ne sont pas garantis… »). La première définition (15/10) disait « avec
 des horaires » pour `solide` ; la revue métier de S3 a trouvé cinq lignes

@@ -886,4 +886,16 @@ describe('la période d’un bloc se relit sur sa page (revue adverse S299)', ()
     expect(horairesSurLaPage(bloc, 'samedi 15h-22h')).toEqual(['période 07-01 → 08-31'])
     expect(horairesSurLaPage(bloc, 'En JUILLET et AOUT : samedi 15h-22h')).toEqual([])
   })
+
+  it('S426 : le mois et l’année de la date de fin sont sur la page, sinon c’est un écart', () => {
+    const fin = { nature: 'accueil' as const, sam: [['15:00', '22:00']], jusquau: '2026-12-31', source: 'https://exemple.fr/', verifieLe: '2026-12-16' }
+    expect(horairesSurLaPage(fin, 'samedi 15h-22h')).toEqual(['jusqu’au 2026-12-31'])
+    expect(horairesSurLaPage(fin, 'samedi 15h-22h, jusqu’en décembre 2025')).toEqual(['jusqu’au 2026-12-31'])
+    expect(horairesSurLaPage(fin, 'Du 2 janvier au 31 décembre 2026 : samedi 15h-22h')).toEqual([])
+    expect(horairesSurLaPage(fin, 'Ouverture 2 janvier 2026 au 31 DÉCEMBRE 2026 samedi 15h-22h')).toEqual([])
+    expect(horairesSurLaPage(fin, 'jusqu’au 31/12/2026, samedi 15h-22h')).toEqual([])
+    // Le mois et l'année d'une autre date ne suffisent pas (revue adverse S426).
+    expect(horairesSurLaPage(fin, 'Du 2 janvier 2026 au 15 décembre 2027 : samedi 15h-22h')).toEqual(['jusqu’au 2026-12-31'])
+    expect(horairesSurLaPage(fin, 'Du 31 décembre 2025 au 30 juin 2026 : samedi 15h-22h')).toEqual(['jusqu’au 2026-12-31'])
+  })
 })

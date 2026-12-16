@@ -684,7 +684,26 @@ export function horairesSurLaPage(bloc: Readonly<Record<string, unknown>>, page:
   if (periode !== undefined && !(moisSurLaPage(periode.du, texte) && moisSurLaPage(periode.au, texte))) {
     absentes.push(`période ${periode.du} → ${periode.au}`)
   }
+  // La date de fin d'une grille (S426, #429) se lit en entier sur la page :
+  // « 31 décembre 2026 » ou « 31/12/2026 ». Le mois et l'année lus séparément
+  // venaient d'une autre date (revue adverse S426) ; une date inventée ferait
+  // taire « ouvert maintenant » à tort.
+  const jusquau = bloc.jusquau as string | undefined
+  if (jusquau !== undefined && !dateSurLaPage(jusquau, texte)) {
+    absentes.push(`jusqu’au ${jusquau}`)
+  }
   return absentes
+}
+
+/** Une date « AAAA-MM-JJ » se lit-elle en entier sur la page, en mots ou en « jj/mm/aaaa » ? */
+function dateSurLaPage(iso: string, texte: string): boolean {
+  const [aaaa = '', mm = '', jj = ''] = iso.split('-')
+  const j = String(Number(jj))
+  const nom = MOIS_EN_MOTS[Number(mm) - 1] ?? ''
+  const jour = j === '1' ? '(?:1|1er)' : j
+  const enMots = new RegExp(`(?<!\\d)0?${jour}\\s+${nom}\\s+${aaaa}(?!\\d)`).test(normaliser(texte))
+  const enChiffres = new RegExp(`(?<!\\d)0?${j}\\s*[/.]\\s*0?${String(Number(mm))}\\s*[/.]\\s*${aaaa}(?!\\d)`).test(texte)
+  return enMots || enChiffres
 }
 
 const MOIS_EN_MOTS = ['janvier', 'fevrier', 'mars', 'avril', 'mai', 'juin', 'juillet', 'aout', 'septembre', 'octobre', 'novembre', 'decembre']
