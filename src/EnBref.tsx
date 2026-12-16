@@ -1,7 +1,7 @@
 import { enActivite } from './core/activite'
 import { CATEGORIES } from './core/categories'
 import { adresseDeRue } from './core/fiche'
-import { formaterHeure, heureDeParis, natureEnTete, ouvertMaintenant, phraseProchaine, phraseSousReserve, type Bloc } from './core/horaires'
+import { formaterHeure, heureDeParis, natureEnTete, ouvertMaintenant, phraseInconnu, phraseProchaine, phraseSousReserve, type Bloc } from './core/horaires'
 import type { Brasserie } from './core/schema'
 import { useMinute } from './crochets'
 import { t } from './i18n'
@@ -87,6 +87,6 @@ function etat(b: Brasserie, bloc: Bloc, instant: Date): string {
   if (m.etat === 'ouvert') return debut + t('ouvert{jusqua}, d’après les horaires publiés.', { jusqua })
   if (m.etat === 'sous-reserve') return debut + phraseSousReserve(m)
   if (m.etat === 'inconnu')
-    return debut + (m.horsPeriode === true ? t('la source ne publie pas d’horaires pour cette période de l’année.') : t('la source ne dit pas les heures de ce jour.'))
+    return debut + phraseInconnu(m)
   return `${debut}${t('fermé, d’après les horaires publiés.')} ${phraseProchaine(b.horaires ?? [bloc], bloc.nature, instant)}`
 }

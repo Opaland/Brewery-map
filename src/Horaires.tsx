@@ -1,15 +1,17 @@
 import { enActivite } from './core/activite'
 import {
   blocDuJour,
+  dateDeParis,
   formaterCreneaux,
   formaterHeure,
   heureDeParis,
   JOURS,
   libellePeriode,
-  moisJourDeParis,
   natureEnTete,
   ouvertMaintenant,
   phraseProchaine,
+  phraseInconnu,
+  phraseJusquau,
   phraseSousReserve,
   type Bloc,
   type Horaires as Blocs,
@@ -43,9 +45,7 @@ function Maintenant({ blocs, bloc, maintenant }: { blocs: Blocs; bloc: Bloc; mai
     ouvert: t('ouvert{jusqua}, d’après les horaires publiés.', { jusqua }),
     'sous-reserve': phraseSousReserve(m),
     ferme: `${t('fermé, d’après les horaires publiés.')} ${phraseProchaine(blocs, bloc.nature, maintenant)}`,
-    inconnu: m.horsPeriode === true
-      ? t('la source ne publie pas d’horaires pour cette période de l’année.')
-      : t('la source ne dit pas les heures de ce jour.'),
+    inconnu: phraseInconnu(m),
   }[m.etat]
   return (
     <p className="horaires-maintenant" data-testid="horaires-maintenant">
@@ -76,10 +76,10 @@ function Tableau({ blocs, bloc, maintenant, avecMaintenant }: { blocs: Blocs; bl
         </tbody>
       </table>
       {/* D'où et quand : dans la provenance, une fois par site (S312). La
-          période de validité : la fiche d'Occitanie la donne, la nôtre ne la
-          sait pas (S295, la fiche face à la concurrence). */}
-      <p className="fiche-aide">
-        {t('Ils peuvent avoir changé depuis : la source ne dit pas jusqu’à quand ils valent.')}
+          période de validité, quand la source la donne (S426, #429) ; sinon,
+          on ne la sait pas (S295, la fiche face à la concurrence). */}
+      <p className="fiche-aide" data-testid="horaires-validite">
+        {phraseJusquau(bloc, maintenant) ?? t('Ils peuvent avoir changé depuis : la source ne dit pas jusqu’à quand ils valent.')}
       </p>
     </div>
   )
@@ -112,7 +112,7 @@ export function Horaires({
       {blocs.map((b, i) => {
         // L'état du moment, une fois par nature : sur le bloc de la saison
         // du jour, ou sur le premier de la nature hors de toute période (S299).
-        const { bloc: duJour } = blocDuJour(blocs, b.nature, moisJourDeParis(instant))
+        const { bloc: duJour } = blocDuJour(blocs, b.nature, dateDeParis(instant))
         const premier = blocs.findIndex((x) => x.nature === b.nature) === i
         return (
           <Tableau

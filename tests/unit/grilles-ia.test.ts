@@ -101,6 +101,7 @@ describe('CA2 : defautsDeGrille', () => {
     ['hors du schéma', { ...BLOC, jeu: [['17h', '22h']] }, EXTRAIT, b, /schéma/],
     ['une remarque', { ...BLOC, remarque: 'sauf l’hiver' }, EXTRAIT, b, /remarque/],
     ['une période', { ...BLOC, periode: { du: '06-01', au: '09-30' } }, EXTRAIT, fiche('Ici', { note: `${NOTE} De juin à septembre.` }), /les saisons restent/],
+    ['une date de fin', { ...BLOC, jusquau: '2026-12-31' }, EXTRAIT, b, /date de fin/],
     ['une source hors de la fiche', { ...BLOC, source: 'https://ailleurs.fr/' }, EXTRAIT, b, /source hors/],
     ['une heure absente de la note', { ...BLOC, sam: [['15:00', '23:30']] }, EXTRAIT, b, /absentes de la note/],
     [

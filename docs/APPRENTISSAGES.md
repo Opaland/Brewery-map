@@ -122,8 +122,13 @@ pourquoi.
   Bouquine : l'office publie ses horaires « du 2 janvier 2026 au 31 décembre
   2026 » ; le champ `periode` est annuel, il les ferait valoir chaque
   année ; et une remarque de grille la met « sous réserve », persona Hugo).
-  Parade : dire l'année dans la note, ni dans `periode` ni dans la remarque
-  de la grille ; #429 suit le texte de l'écran.
+  Parade (S426, même jour) : poser `jusquau` sur le bloc, la date entière
+  lue sur la page (`controler` la relit) ; jamais dans `periode` ni dans la
+  remarque de la grille.
+- **Une garde de date qui lit ses morceaux séparément accepte une autre
+  date** (16/12, revue adverse de S426 : le mois et l'année de « 2 janvier
+  2026 au 15 décembre 2027 » passaient pour « 31 décembre 2026 »). Parade :
+  chercher la date entière, et tester une page qui porte deux dates.
 - **Choisir la relance suivante sur la date de la campagne, pas sur git**
   (16/12 : tous les `*-raisons.json` ont été recommittés le 27/11, `git log`
   les date tous ce jour-là). Parade : l'ordre des campagnes d'`docs/SPRINTS.md`
