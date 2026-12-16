@@ -29,7 +29,7 @@ Catégories proposées : 1 « acheter et consommer », 0 « acheter seulement »
 - km : (vide) → 397.2
 - cat : (vide) → 1 (Acheter et consommer sur place)
 - conf : (vide) → moyenne
-- note : (vide) → La page de l'office de tourisme de Champagne invite à pousser la porte de la brasserie pour déguster, visiter sur rendez-vous ou acheter. Le site de la brasserie n'a pas pu être lu : il ne montre que sa vérification de l'âge. L'office écrit « 3 rue des compagnons », le registre des entreprises « 7 B ».
+- note : (vide) → La page de l'office de tourisme de Champagne invite à pousser la porte de la brasserie pour déguster, visiter sur rendez-vous ou acheter ; elle publie ces horaires pour l'année 2026. Le site de la brasserie n'a pas pu être lu : il ne montre que sa vérification de l'âge. L'office écrit « 3 rue des compagnons », le registre des entreprises « 7 B ».
 - addr : (vide) → 7 B rue des Compagnons, 51350 Cormontreuil
 - src : (vide) → https://tourisme-en-champagne.com/activite/la-bouquine/
 - coordPrecision : (vide) → address
@@ -45,7 +45,6 @@ Catégories proposées : 1 « acheter et consommer », 0 « acheter seulement »
 - horaires.0.ven : (vide) → 17 h – 20 h
 - horaires.0.sam : (vide) → 10 h – 19 h
 - horaires.0.dim : (vide) → fermé
-- horaires.0.remarque : (vide) → Horaires publiés par l'office pour l'année 2026 (du 2 janvier au 31 décembre).
 - horaires.0.source : (vide) → https://tourisme-en-champagne.com/activite/la-bouquine/
 - horaires.0.verifieLe : (vide) → 2026-12-16
 - verifieLe : (vide) → 2026-12-16
@@ -56,12 +55,12 @@ Extrait lu : « N'hésitez pas à pousser la porte de La Bouquine pour déguster
 
 Choix du vérificateur : Catégorie 1 : « déguster […] et/ou acheter », la visite seule étant sur rendez-vous ; la page classe aussi le lieu en « Bar à dégustation, Boutique ou vente en direct » ; source unique pour l'accueil, la page de l'office, d'où une confiance moyenne. Existence recoupée par SIRENE (enseigne de la société BRASSERIE ARTISANALE DE REIMS) et acceslibre. Adresse : l'office écrit « 3 rue des compagnons », SIRENE et acceslibre « 7 B » / « 7bis » ; « 7 B » gardé. Téléphone non repris : un portable lu sur l'office seulement (même cas que Flavigny et La Bistraille, en attente de Cédric). Site www.brasserie-bouquine.com : 503 puis vérification de l'âge, non contournée. Untappd : aucune page en deux recherches.
 
-**Aperçu de la fiche** (état du moment calculé le mercredi 16 décembre 2026 à 07:56, heure de Paris) :
+**Aperçu de la fiche** (état du moment calculé le mercredi 16 décembre 2026 à 08:04, heure de Paris) :
 
 > - Ce qu’on peut y faire
 > - Acheter et consommer sur place
 > - Maintenant
-> - À 7 h 56 (heure de Paris), accueil du public : fermé, d’après les horaires publiés. Prochaine ouverture : demain à 17 h, sous réserve.
+> - À 8 h 04 (heure de Paris), accueil du public : fermé, d’après les horaires publiés. Prochaine ouverture : demain à 17 h.
 > - Adresse
 > - 7 B rue des Compagnons, 51350 Cormontreuil
 > - Pas encore dans la fiche : son téléphone et ses bières.
@@ -70,7 +69,6 @@ Choix du vérificateur : Catégorie 1 : « déguster […] et/ou acheter », la 
 > - Joindre la brasserie
 > - [Site de la brasserie](https://www.brasserie-bouquine.com)
 > - Horaires
-> - À savoir : Horaires publiés par l'office pour l'année 2026 (du 2 janvier au 31 décembre).
 > - Horaires d’accueil du public
 > - Lundi | fermé
 > - Mardi | fermé
@@ -82,4 +80,4 @@ Choix du vérificateur : Catégorie 1 : « déguster […] et/ou acheter », la 
 > - Ils peuvent avoir changé depuis : la source ne dit pas jusqu’à quand ils valent.
 > - Lu sur [tourisme-en-champagne.com](https://tourisme-en-champagne.com/activite/la-bouquine/) le 16 décembre 2026. La source cite la vente ou l’accueil, avec des réserves ou des manques.
 
-Empreinte du lot : 75d206182f2e
+Empreinte du lot : 524decbed5e6

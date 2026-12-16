@@ -12,7 +12,7 @@
     "km": 397.2,
     "cat": 1,
     "conf": "moyenne",
-    "note": "La page de l'office de tourisme de Champagne invite à pousser la porte de la brasserie pour déguster, visiter sur rendez-vous ou acheter. Le site de la brasserie n'a pas pu être lu : il ne montre que sa vérification de l'âge. L'office écrit « 3 rue des compagnons », le registre des entreprises « 7 B ».",
+    "note": "La page de l'office de tourisme de Champagne invite à pousser la porte de la brasserie pour déguster, visiter sur rendez-vous ou acheter ; elle publie ces horaires pour l'année 2026. Le site de la brasserie n'a pas pu être lu : il ne montre que sa vérification de l'âge. L'office écrit « 3 rue des compagnons », le registre des entreprises « 7 B ».",
     "addr": "7 B rue des Compagnons, 51350 Cormontreuil",
     "src": "https://tourisme-en-champagne.com/activite/la-bouquine/",
     "coordPrecision": "address",
@@ -47,7 +47,6 @@
        ]
       ],
       "dim": [],
-      "remarque": "Horaires publiés par l'office pour l'année 2026 (du 2 janvier au 31 décembre).",
       "source": "https://tourisme-en-champagne.com/activite/la-bouquine/",
       "verifieLe": "2026-12-16"
      }

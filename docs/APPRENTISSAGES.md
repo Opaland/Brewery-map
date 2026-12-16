@@ -121,8 +121,9 @@ pourquoi.
 - **Une grille publiée pour une année se périme sans bruit** (16/12, La
   Bouquine : l'office publie ses horaires « du 2 janvier 2026 au 31 décembre
   2026 » ; le champ `periode` est annuel, il les ferait valoir chaque
-  année). Parade : dire l'année dans la remarque de la grille, jamais dans
-  `periode` ; #429 suit le texte de l'écran.
+  année ; et une remarque de grille la met « sous réserve », persona Hugo).
+  Parade : dire l'année dans la note, ni dans `periode` ni dans la remarque
+  de la grille ; #429 suit le texte de l'écran.
 - **Choisir la relance suivante sur la date de la campagne, pas sur git**
   (16/12 : tous les `*-raisons.json` ont été recommittés le 27/11, `git log`
   les date tous ce jour-là). Parade : l'ordre des campagnes d'`docs/SPRINTS.md`
