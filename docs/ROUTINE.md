@@ -14,7 +14,7 @@ où reprendre.
 | Département en cours | relances, la plus ancienne d'abord : la prochaine est la suivante des autres « à relancer » (la plus ancienne d'abord) |
 | Essais sur ce département | 0 |
 | Issue du département | aucune ouverte pour les relances sans fiche ; #311 (Jura) et #308 (le 90) attendent Cédric |
-| Dernier département terminé | relance de la Marne, 51-r2 (16/12) : La Bouquine (Cormontreuil, catégorie 1, confiance moyenne, lue sur l'office de tourisme de Champagne, avec ses horaires ; son site ne montre que sa vérification de l'âge, son portable lu sur l'office non repris), 967 fiches, OSM à 526 ; Diagonale (Broussy-le-Grand) sans fiche, aucune page ne dit l'accueil ni la vente ; #429 ouverte (grille datée d'une année) |
+| Dernier département terminé | relance de la Haute-Marne, 52-r2 (17/12) : aucune fiche ; Lingone (Rivière-les-Fossés) n'a que deux annuaires, et son site (terre-lingone.fr) ne se résout plus, comme le 31/10 : raison sans « à relancer ». La veille (16/12), S426 (#429) : `jusquau` sur un bloc d'horaires ; issue #432 (restes de la code review du 16/12). Suivante : 54-r2 (Meurthe-et-Moselle) |
 
 **File** : les relances « à relancer », un département par jour, puis
 compléter les fiches existantes (téléphones, horaires, bières).

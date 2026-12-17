@@ -348,6 +348,12 @@ pourquoi.
   (14/12, 60-r3 : `relancer` s'arrête sur `60-r2-lus.json` absent). Parade :
   écrire `[]` dans le fichier des lectures du passage d'avant, comme les
   relances sans fiche le font depuis S356.
+- **Un 502 du proxy n'est pas un refus de la session** (17/12, terre-lingone.fr :
+  l'agent l'a dit « hors des domaines autorisés » ; `curl -sS` répond « CONNECT
+  tunnel failed, response 502 », et `getent hosts` ne trouve pas le nom). Parade :
+  un refus de la politique réseau répond 403 ; un 502 veut dire que l'hôte ne
+  répond pas ou que son nom ne se résout plus. Deux passages ainsi : raison sans
+  « à relancer ».
 - **Un site peut répondre en http et pas en https** (14/12, st-rieul.com :
   https sans réponse, l'agent l'a dit « en 503 »). Parade : essayer aussi
   `http://www.` avec curl avant de classer « à relancer ».
