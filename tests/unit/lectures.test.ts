@@ -51,8 +51,8 @@ describe('lecturesDeLaFiche', () => {
 
 describe('natureEnTete (une seule règle : la liste, « En bref », le tableau)', () => {
   it('l’accueil du public d’abord, sinon la première nature, sinon rien', () => {
-    expect(natureEnTete([{ ...base.horaires[0] }, { ...base.horaires[0], nature: 'accueil' }])).toBe('accueil')
-    expect(natureEnTete(base.horaires)).toBe('vente')
-    expect(natureEnTete(undefined)).toBeUndefined()
+    expect(natureEnTete([{ ...base.horaires[0] }, { ...base.horaires[0], nature: 'accueil' }], new Date('2026-12-16T10:00:00Z'))).toBe('accueil')
+    expect(natureEnTete(base.horaires, new Date('2026-12-16T10:00:00Z'))).toBe('vente')
+    expect(natureEnTete(undefined, new Date('2026-12-16T10:00:00Z'))).toBeUndefined()
   })
 })

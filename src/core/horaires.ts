@@ -295,7 +295,7 @@ export function phraseSousReserve(m: Maintenant): string {
 
 export type Prochaine =
   | { etat: 'connue'; jour: CleJour; heure: string; dansJours: number; sousReserve: boolean; ferie?: string; joursNonPrecises?: true }
-  | { etat: 'inconnue' }
+  | { etat: 'inconnue'; perimeLe?: string }
 
 /**
  * La prochaine ouverture d'après les créneaux publiés (S295 : « fermé »
@@ -320,8 +320,9 @@ export function prochaineOuverture(
   let nonPrecis = false
   for (let n = 0; n <= 7; n++) {
     const cle = ORDRE[(depart + n) % 7] ?? 'lun'
-    const { bloc } = blocDuJour(horaires, nature, dateDecalee(instant, n))
-    if (bloc === undefined) return { etat: 'inconnue' }
+    const { bloc, perimeLe } = blocDuJour(horaires, nature, dateDecalee(instant, n))
+    // Une grille datée qui s'arrête avant le prochain créneau le dit (S427, Hugo).
+    if (bloc === undefined) return perimeLe === undefined ? { etat: 'inconnue' } : { etat: 'inconnue', perimeLe }
     const valeur = bloc[cle]
     if (valeur === undefined || valeur === 'heures-non-precisees') {
       nonPrecis = true
@@ -351,7 +352,10 @@ export function prochaineOuverture(
  */
 export function phraseProchaine(horaires: Horaires, nature: Bloc['nature'], instant: Date): string {
   const p = prochaineOuverture(horaires, instant, nature)
-  if (p.etat === 'inconnue') return t('La source ne dit pas quand elle rouvre.')
+  if (p.etat === 'inconnue')
+    return p.perimeLe === undefined
+      ? t('La source ne dit pas quand elle rouvre.')
+      : t('La source ne donne ses horaires que jusqu’au {date}.', { date: dateLongue(p.perimeLe) })
   const heure = formaterHeure(p.heure)
   const quand =
     p.dansJours === 0
@@ -381,7 +385,7 @@ export function phraseProchaine(horaires: Horaires, nature: Bloc['nature'], inst
  * quand la source ne dit rien de l'instant : la ligne ne devine pas.
  */
 export function etatPourLaListe(horaires: Horaires | undefined, instant: Date): string | undefined {
-  const nature = natureEnTete(horaires)
+  const nature = natureEnTete(horaires, instant)
   if (nature === undefined) return undefined
   const m = ouvertMaintenant(horaires, instant, nature)
   if (m.etat === 'inconnu') return undefined
@@ -401,9 +405,18 @@ export function etatPourLaListe(horaires: Horaires | undefined, instant: Date): 
  * La nature dont on dit l'état en tête : l'accueil du public d'abord, sinon
  * la première (la vente). Une seule règle pour la ligne de liste, « En
  * bref » et le tableau des horaires, qui ne la redit pas (S312, CLAUDE.md §4).
+ * Quand l'accueil ne dit plus rien parce que sa grille a passé sa date de
+ * fin, et que la vente dit un état à cet instant, la vente passe en tête
+ * (S427, revue adverse de S426). Lu sur l'état calculé, pas sur les dates :
+ * une vente hors saison ou un créneau d'accueil commencé la veille gardent
+ * l'accueil en tête (revue adverse de S427). Sans vente utile, l'accueil
+ * reste en tête pour dire sa date de fin.
  */
-export function natureEnTete(horaires: Horaires | undefined): Bloc['nature'] | undefined {
-  return horaires?.some((b) => b.nature === 'accueil') === true ? 'accueil' : horaires?.[0]?.nature
+export function natureEnTete(horaires: Horaires | undefined, instant: Date): Bloc['nature'] | undefined {
+  if (horaires?.some((b) => b.nature === 'accueil') !== true) return horaires?.[0]?.nature
+  if (ouvertMaintenant(horaires, instant, 'accueil').perimeLe === undefined) return 'accueil'
+  const autre = horaires.find((b) => b.nature !== 'accueil')?.nature
+  return autre !== undefined && ouvertMaintenant(horaires, instant, autre).etat !== 'inconnu' ? autre : 'accueil'
 }
 
 /** « samedi » en français, « Saturday » en anglais : les jours anglais prennent une majuscule. */

@@ -24,7 +24,7 @@ export function EnBref({
 }) {
   const horloge = useMinute()
   const instant = maintenant ?? horloge
-  const bloc = blocPrincipal(brasserie)
+  const bloc = blocPrincipal(brasserie, instant)
   if (sansCategorie && bloc === undefined && !adresseDeRue(brasserie)) return null
   return (
     <dl className="fiche-en-bref" data-testid="fiche-en-bref">
@@ -64,9 +64,9 @@ export function EnBref({
  * Le bloc de la nature en tête (`natureEnTete` : l'accueil, sinon la vente) ;
  * aucun pour une brasserie fermée, qui ne dit pas d'état (S424, #413).
  */
-function blocPrincipal(b: Brasserie): Bloc | undefined {
+function blocPrincipal(b: Brasserie, instant: Date): Bloc | undefined {
   if (!enActivite(b)) return undefined
-  const nature = natureEnTete(b.horaires)
+  const nature = natureEnTete(b.horaires, instant)
   return b.horaires?.find((x) => x.nature === nature)
 }
 
