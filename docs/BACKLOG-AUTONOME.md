@@ -186,6 +186,6 @@ Au rythme d'un item tous les deux jours, il faut environ un mois. Les plus gros 
 
 | Champ | Valeur |
 |---|---|
-| Dernier déclenchement | 15/12 |
-| Dernier item traité | S403 partie 1, #328 (la catégorie des « À confirmer », proposée par Claude après lecture de leur site ; aucun lancement encore) ; prochain : S403 partie 2 (les bières), puis S381 (#324) |
+| Dernier déclenchement | 17/12 |
+| Dernier item traité | S427, #432 points 1 et 3 (la fin d'une grille datée dite le dernier soir ; la vente en tête quand l'accueil a expiré) ; prochain : S403 partie 2 (les bières), puis S381 (#324) |
 | Déclenchements sans item codable d'affilée | 0 |

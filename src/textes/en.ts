@@ -484,6 +484,7 @@ export const EN: Readonly<Record<string, string>> = {
   " le {date}": ", {date}",
   " (sans date de lecture)": " (no reading date)",
   " Site indiqué par OpenStreetMap : ": " Website given by OpenStreetMap: ",
+  "La source ne donne ses horaires que jusqu’au {date}.": "The source only gives its hours until {date}.",
   "la source ne donnait ses horaires que jusqu’au {date}.": "the source only gave its hours until {date}.",
   "D’après la source, ils valent jusqu’au {date}.": "According to the source, they apply until {date}.",
   "La source les donnait jusqu’au {date} : ils ne valent peut-être plus.": "The source gave them until {date}: they may no longer apply.",

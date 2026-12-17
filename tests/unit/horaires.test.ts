@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { formaterCreneaux, JOURS, ouvertLe, prochainWeekEnd, ouvertMaintenant, etatPourLaListe, etatDeLaLigne, phraseInconnu, phraseProchaine, prochaineOuverture, type Horaires } from '../../src/core/horaires'
+import { formaterCreneaux, JOURS, ouvertLe, prochainWeekEnd, ouvertMaintenant, etatPourLaListe, etatDeLaLigne, natureEnTete, phraseInconnu, phraseProchaine, prochaineOuverture, type Horaires } from '../../src/core/horaires'
 import { validerBrasseries, type Brasserie } from '../../src/core/schema'
 import { choisirLangue } from '../../src/i18n'
 import { LIGNES_REELLES } from './lignes-reelles'
@@ -466,7 +466,7 @@ describe('S426 (#429) : des horaires qui valent jusqu’à une date', () => {
     expect(phraseInconnu(ouvertMaintenant(h, a('2027-01-02T15:00:00Z')))).toBe('la source ne donnait ses horaires que jusqu’au 31 décembre 2026.')
     expect(ouvertLe(h, { cle: 'sam', mmjj: '12-26', annee: 2026 })).toBe('oui')
     expect(ouvertLe(h, { cle: 'sam', mmjj: '01-02', annee: 2027 })).toBe('inconnu')
-    expect(prochaineOuverture(h, a('2027-01-02T20:00:00Z'))).toEqual({ etat: 'inconnue' })
+    expect(prochaineOuverture(h, a('2027-01-02T20:00:00Z'))).toEqual({ etat: 'inconnue', perimeLe: '2026-12-31' })
     expect(etatPourLaListe(h, a('2027-01-02T15:00:00Z'))).toBeUndefined()
   })
 
@@ -488,8 +488,46 @@ describe('S426 (#429) : des horaires qui valent jusqu’à une date', () => {
   it('CA3 : la prochaine ouverture n’annonce pas un créneau situé après la date', () => {
     // Jeudi 31/12/2026, 22 h à Paris : sans date, vendredi 18 h.
     expect(prochaineOuverture([accueil] as unknown as Horaires, a('2026-12-31T21:00:00Z')).etat).toBe('connue')
-    expect(prochaineOuverture(h, a('2026-12-31T21:00:00Z'))).toEqual({ etat: 'inconnue' })
+    expect(prochaineOuverture(h, a('2026-12-31T21:00:00Z'))).toEqual({ etat: 'inconnue', perimeLe: '2026-12-31' })
     // Samedi 26/12/2026, 23 h : jeudi 31 à 18 h, dernier jour de la grille.
     expect(prochaineOuverture(h, a('2026-12-26T22:00:00Z'))).toMatchObject({ etat: 'connue', jour: 'jeu', dansJours: 5 })
+  })
+})
+
+describe('S427 (#432) : la fin de la grille dite le dernier soir, la vente quand l’accueil a expiré', () => {
+  const a = (iso: string) => new Date(iso)
+  const jusqu = { ...accueil, jusquau: '2026-12-31' }
+  const vente = { ...accueil, nature: 'vente', lun: [['10:00', '12:00']], mar: [['10:00', '12:00']], mer: [['10:00', '12:00']], jeu: [['10:00', '12:00']], ven: [['10:00', '12:00']], sam: [['10:00', '12:00']], dim: [] }
+
+  it('CA1 : le 31/12 au soir, la prochaine ouverture dit jusqu’à quand la source donne ses horaires', () => {
+    const h = [jusqu] as unknown as Horaires
+    // Jeudi 31/12/2026, 22 h à Paris.
+    expect(prochaineOuverture(h, a('2026-12-31T21:00:00Z'))).toEqual({ etat: 'inconnue', perimeLe: '2026-12-31' })
+    expect(phraseProchaine(h, 'accueil', a('2026-12-31T21:00:00Z'))).toBe('La source ne donne ses horaires que jusqu’au 31 décembre 2026.')
+    // Sans date de fin, une semaine sans créneau : la phrase d'avant.
+    const vide = [{ ...accueil, jeu: [], ven: [], sam: [] }] as unknown as Horaires
+    expect(phraseProchaine(vide, 'accueil', a('2026-12-31T21:00:00Z'))).toBe('La source ne dit pas quand elle rouvre.')
+    choisirLangue('en')
+    try {
+      expect(phraseProchaine(h, 'accueil', a('2026-12-31T21:00:00Z'))).toBe('The source only gives its hours until 31 December 2026.')
+    } finally {
+      choisirLangue('fr')
+    }
+  })
+
+  it('CA2 : l’accueil périmé laisse la tête à la vente qui vaut encore', () => {
+    const h = [jusqu, vente] as unknown as Horaires
+    expect(natureEnTete(h, a('2026-12-16T10:00:00Z'))).toBe('accueil')
+    // Samedi 02/01/2027, 11 h à Paris : la vente est ouverte.
+    expect(natureEnTete(h, a('2027-01-02T10:00:00Z'))).toBe('vente')
+    expect(etatPourLaListe(h, a('2027-01-02T10:00:00Z'))).toBe('Vente ouverte maintenant')
+    // Revue adverse : une vente hors de sa saison ne prend pas la tête.
+    const venteEte = { ...vente, periode: { du: '06-01', au: '08-31' } }
+    expect(natureEnTete([jusqu, venteEte] as unknown as Horaires, a('2027-01-02T10:00:00Z'))).toBe('accueil')
+    // Revue adverse : un créneau d'accueil commencé le dernier soir court encore après minuit.
+    const nuit = { ...jusqu, jeu: [['22:00', '02:00']] }
+    expect(natureEnTete([nuit, vente] as unknown as Horaires, a('2026-12-31T23:30:00Z'))).toBe('accueil')
+    // Sans vente, l'accueil périmé reste en tête, pour dire sa date de fin.
+    expect(natureEnTete([jusqu] as unknown as Horaires, a('2027-01-02T10:00:00Z'))).toBe('accueil')
   })
 })

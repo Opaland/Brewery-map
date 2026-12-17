@@ -105,7 +105,7 @@ export function Horaires({
   // Sans horaires, la partie ne s'affiche pas : la fiche le dit une fois,
   // en tête (S308). Fermée : plus d'horaires à suivre (S424, #413).
   if (blocs === undefined || !enActivite(brasserie)) return null
-  const enTete = natureEnTete(blocs)
+  const enTete = natureEnTete(blocs, instant)
   return (
     <div className="fiche-horaires" data-testid="fiche-horaires">
       <h4 className="fiche-titre">{t('Horaires')}</h4>
