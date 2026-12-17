@@ -1,0 +1,25 @@
+[
+ {
+  "cle": "sirene:879207017",
+  "nom": "LINGONE",
+  "communes": [
+   "RIVIERE-LES-FOSSES"
+  ],
+  "departement": "52",
+  "adresses": [
+   "LD LAVAU 52190 RIVIERE-LES-FOSSES"
+  ],
+  "sources": [
+   "sirene"
+  ],
+  "personne": false,
+  "siren": "879207017",
+  "sirets": [
+   "87920701700010"
+  ],
+  "osm": [],
+  "lat": 47.65401801,
+  "lon": 5.2382073326,
+  "statut": "nouveau"
+ }
+]
