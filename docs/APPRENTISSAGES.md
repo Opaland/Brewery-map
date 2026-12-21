@@ -386,3 +386,8 @@ pourquoi.
   54-r2 : le seul site d'Eleos porte « copyright 2019 » ; persona Cédric).
   Parade : sans rien de daté de moins de deux ans, la fiche n'entre pas, et la
   raison le dit.
+- **`String.replace` avec une chaîne ne retire que la première occurrence**
+  (21/12, code review de S428 : un nom de bière redit dans son extrait
+  redonnait son style au passage). Parade : `replaceAll`, et refuser d'abord
+  ce qui se compare comme vide (`replaceAll('')` glisse une espace entre
+  chaque lettre).

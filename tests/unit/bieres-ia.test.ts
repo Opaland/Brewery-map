@@ -115,6 +115,15 @@ describe('CA3 : defautsDesBieres', () => {
     expect(defautsDesBieres({ source: PAGE, bieres: [GUEULETON, { ...neige, type: 'autre' }] }, fiche('X'), p)).toEqual([])
   })
 
+  it('retire le nom à chaque fois qu’il revient dans l’extrait (code review du 21/12)', () => {
+    const extrait = 'La Blanche Neige, bière au gingembre. La Blanche Neige se boit fraîche.'
+    const p = new Map([[PAGE, `${TEXTE_PAGE}\n${extrait}`]])
+    const neige = { nom: 'La Blanche Neige', type: 'blanche', extrait }
+    expect(defautsDesBieres({ source: PAGE, bieres: [GUEULETON, neige] }, fiche('X'), p).join()).toContain('quand l’extrait dit « autre »')
+    // Un nom sans lettre ni chiffre ne se retire pas de l'extrait : il est vide.
+    expect(defautsDesBieres({ source: PAGE, bieres: [GUEULETON, { ...neige, nom: '« »' }] }, fiche('X'), p)).toContain('« » : nom vide')
+  })
+
   it('refuse une bière seule : la page de la gamme serait dite la sienne (revue adverse S428)', () => {
     expect(juge([GUEULETON])).toEqual(['moins de 2 bières lues sur la page'])
   })

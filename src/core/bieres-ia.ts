@@ -108,7 +108,9 @@ function defautsDUneBiere(x: LectureDeBiere, page: string | undefined): string[]
   const nom = chaine(x.nom)
   const extrait = chaine(x.extrait)
   const defauts: string[] = []
-  if (nom === '') return ['nom vide']
+  // Un nom sans lettre ni chiffre se compare comme vide : il ne se retirerait
+  // pas de l'extrait (code review du 21/12).
+  if (texteComparable(nom) === '') return [`${nom} : nom vide`]
   if (nom.length > NOM_MAX) defauts.push(`nom de plus de ${String(NOM_MAX)} caractères`)
   if (extrait.length < EXTRAIT_MIN) defauts.push(`extrait de moins de ${String(EXTRAIT_MIN)} caractères`)
   if (extrait.length > EXTRAIT_MAX) defauts.push(`extrait de plus de ${String(EXTRAIT_MAX)} caractères`)
@@ -116,7 +118,9 @@ function defautsDUneBiere(x: LectureDeBiere, page: string | undefined): string[]
   if (!texteComparable(extrait).includes(texteComparable(nom))) defauts.push('nom absent de son extrait')
   // Le style se lit hors du nom : « La Blanche Neige, bière au gingembre »
   // ne dit pas une blanche (revue adverse S428).
-  const lu = typeDuPassage(texteComparable(extrait).replace(texteComparable(nom), ' '))
+  // Le nom peut revenir dans l'extrait : il se retire à chaque fois (code
+  // review du 21/12 ; `replace` ne retirait que le premier).
+  const lu = typeDuPassage(texteComparable(extrait).replaceAll(texteComparable(nom), ' '))
   if (lu === null) defauts.push('extrait qui nomme plusieurs styles')
   else if (x.type !== lu) defauts.push(`type « ${String(x.type)} » quand l’extrait dit « ${lu} »`)
   return defauts.map((d) => `${nom} : ${d}`)
