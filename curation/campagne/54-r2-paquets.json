@@ -1,0 +1,131 @@
+[
+ [
+  {
+   "cle": "sirene:885041574",
+   "enseigne": "C'EST DE LA BAL",
+   "dep": "54",
+   "communes": [
+    "CHAVIGNY",
+    "NEUVES-MAISONS"
+   ],
+   "adresses": [
+    "37 RUE DU COTTAGE BEAUSEJOUR 54230 CHAVIGNY",
+    "78 RUE ROGER SALENGRO 54230 NEUVES-MAISONS"
+   ],
+   "osm": [],
+   "statut": "nouveau"
+  },
+  {
+   "cle": "sirene:442021663",
+   "enseigne": "LES BRASSEURS DE LORRAINE",
+   "dep": "54",
+   "communes": [
+    "PONT-A-MOUSSON"
+   ],
+   "adresses": [
+    "3 RUE DU BOIS LE PRETRE 54700 PONT-A-MOUSSON"
+   ],
+   "osm": [
+    "way/144925140"
+   ],
+   "site": "https://www.brasseurs-lorraine.com/",
+   "statut": "nouveau"
+  },
+  {
+   "cle": "sirene:831316708",
+   "enseigne": "MICRO BRASSERIE MATHUR",
+   "dep": "54",
+   "communes": [
+    "NOMENY"
+   ],
+   "adresses": [
+    "1 B RUE FOURRIER D'HINCOURT 54610 NOMENY"
+   ],
+   "osm": [],
+   "statut": "nouveau"
+  },
+  {
+   "cle": "personne:2",
+   "enseigne": "ELEOS (entrepreneur individuel : ne recopie jamais le nom de la personne ni son SIREN)",
+   "dep": "54",
+   "communes": [
+    "OGEVILLER"
+   ],
+   "adresses": [
+    "47 RUE DU CHATEAU 54450 OGEVILLER"
+   ],
+   "osm": [
+    "way/180170889"
+   ],
+   "site": "http://brasserie.eleos.free.fr/",
+   "statut": "nouveau"
+  },
+  {
+   "cle": "sirene:883387235",
+   "enseigne": "LA DELICATESSE",
+   "dep": "54",
+   "communes": [
+    "NANCY"
+   ],
+   "adresses": [
+    "45 RUE EMILE COUE 54000 NANCY"
+   ],
+   "osm": [],
+   "statut": "nouveau"
+  }
+ ],
+ [
+  {
+   "cle": "sirene:981174964",
+   "enseigne": "BRASSERIE VINYLE",
+   "dep": "54",
+   "communes": [
+    "VILLACOURT"
+   ],
+   "adresses": [
+    "36 RUE DU MONT 54290 VILLACOURT"
+   ],
+   "osm": [],
+   "statut": "nouveau"
+  },
+  {
+   "cle": "personne:3",
+   "enseigne": "BRASSERIE LE PETIT LOTHAR (entrepreneur individuel : ne recopie jamais le nom de la personne ni son SIREN)",
+   "dep": "54",
+   "communes": [
+    "SAULXURES-LES-NANCY"
+   ],
+   "adresses": [
+    "1 PLACE DE LA FONTAINE 54420 SAULXURES-LES-NANCY"
+   ],
+   "osm": [],
+   "statut": "nouveau"
+  },
+  {
+   "cle": "sirene:948643804",
+   "enseigne": "BRASSERIE DE LA BONNE DAME",
+   "dep": "54",
+   "communes": [
+    "BACCARAT"
+   ],
+   "adresses": [
+    "27 RUE DE LA DIVISION LECLERC 54120 BACCARAT"
+   ],
+   "osm": [],
+   "statut": "nouveau"
+  },
+  {
+   "cle": "sirene:940581150",
+   "enseigne": "LA BRASSERIE KIBELL",
+   "dep": "54",
+   "communes": [
+    "BAGNEUX"
+   ],
+   "adresses": [
+    "9 CHEMIN DES FOURRIERES 54170 BAGNEUX"
+   ],
+   "osm": [],
+   "statut": "nouveau"
+  }
+ ]
+]

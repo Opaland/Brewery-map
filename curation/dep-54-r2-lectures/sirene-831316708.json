@@ -1,0 +1,27 @@
+{
+ "candidat": "sirene:831316708",
+ "ajout": {
+  "fiche": {
+   "n": "Micro Brasserie Mathur",
+   "c": "Nomeny",
+   "d": "54",
+   "lat": 48.88889,
+   "lon": 6.22622,
+   "km": 374.2,
+   "cat": 0,
+   "conf": "",
+   "note": "L'office de tourisme de Meurthe-et-Moselle présente cette micro-brasserie familiale, qui propose de déguster ses bières aux heures d'ouverture ; il ne donne ni ces heures ni de vente.",
+   "addr": "1 bis rue Fourrier d'Hincourt, 54610 Nomeny",
+   "src": "https://tourisme-meurtheetmoselle.fr/accueil/lessentiel/gastronomie/boutique-et-degustation/798003590-brasserie-mathur",
+   "coordPrecision": "address",
+   "beers": []
+  },
+  "verifieLe": "2026-12-21",
+  "sources": [
+   "https://tourisme-meurtheetmoselle.fr/accueil/lessentiel/gastronomie/boutique-et-degustation/798003590-brasserie-mathur",
+   "https://data.geopf.fr/geocodage/search?q=1+bis+rue+Fourrier+d%27Hincourt%2C+54610+Nomeny&limit=5"
+  ],
+  "extrait": "Nous restons à votre disposition pour vous faire déguster nos bières dans les heures d'ouverture de la micro brasserie.",
+  "choix": "Catégorie 0 : une dégustation aux heures d'ouverture, sans ces heures ni vente écrite, ne fait ni une catégorie 1 ni une 4. Téléphone non repris : un portable lu sur l'office seulement (même cas que Flavigny, La Bistraille et La Bouquine, en attente de Cédric). Site microbrasseriemathur.com cité par l'office : 404, non repris. Untappd : rien en deux recherches. Extrait relu sur la page brute le 21/12."
+ }
+}

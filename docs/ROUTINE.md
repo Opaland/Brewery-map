@@ -14,7 +14,7 @@ où reprendre.
 | Département en cours | relances, la plus ancienne d'abord : la prochaine est la suivante des autres « à relancer » (la plus ancienne d'abord) |
 | Essais sur ce département | 0 |
 | Issue du département | aucune ouverte pour les relances sans fiche ; #311 (Jura) et #308 (le 90) attendent Cédric |
-| Dernier département terminé | relance de la Haute-Marne, 52-r2 (17/12) : aucune fiche ; Lingone (Rivière-les-Fossés) n'a que deux annuaires, et son site (terre-lingone.fr) ne se résout plus, comme le 31/10 : raison sans « à relancer ». La veille (16/12), S426 (#429) : `jusquau` sur un bloc d'horaires ; issue #432 (restes de la code review du 16/12). Suivante : 54-r2 (Meurthe-et-Moselle) |
+| Dernier département terminé | relance de la Meurthe-et-Moselle, 54-r2 (21/12) : Les Brasseurs de Lorraine (Pont-à-Mousson) et Micro Brasserie Mathur (Nomeny), en « À confirmer », lues sur l'office ; **969 fiches dans 94 départements**, OSM à 525. Eleos (Ogéviller) écartée : son seul site date de 2019 (persona Cédric). Routines perdues pendant le sommeil de la session : « Département du jour » des 18, 19 et 20/12, « Backlog autonome » du 19/12. Suivante : 55-r2 (Meuse) |
 
 **File** : les relances « à relancer », un département par jour, puis
 compléter les fiches existantes (téléphones, horaires, bières).

@@ -14,7 +14,7 @@ d’accueil. La définition revient à Cédric (`docs/DECISIONS.md`).
 
 | | Fiches | Complètes | Sans source | À confirmer | Sans site | Sans adresse vérifiée | Sans téléphone | Sans horaires | Sans bières |
 |---|---|---|---|---|---|---|---|---|---|
-| **Total** | 967 | 24 (2 %) | 42 | 353 | 293 | 363 | 504 | 631 | 779 |
+| **Total** | 969 | 24 (2 %) | 42 | 355 | 295 | 363 | 505 | 633 | 781 |
 | 01 · Ain | 14 | 0 (0 %) | 5 | 8 | 9 | 14 | 10 | 13 | 11 |
 | 02 · Aisne | 3 | 0 (0 %) | 0 | 0 | 0 | 1 | 0 | 2 | 3 |
 | 03 · Allier | 4 | 0 (0 %) | 0 | 0 | 0 | 0 | 0 | 2 | 4 |
@@ -68,7 +68,7 @@ d’accueil. La définition revient à Cédric (`docs/DECISIONS.md`).
 | 51 · Marne | 4 | 0 (0 %) | 0 | 1 | 1 | 1 | 3 | 1 | 4 |
 | 52 · Haute-Marne | 2 | 0 (0 %) | 0 | 0 | 0 | 1 | 0 | 0 | 2 |
 | 53 · Mayenne | 4 | 0 (0 %) | 0 | 3 | 3 | 3 | 4 | 3 | 2 |
-| 54 · Meurthe-et-Moselle | 15 | 0 (0 %) | 0 | 4 | 4 | 2 | 6 | 6 | 15 |
+| 54 · Meurthe-et-Moselle | 17 | 0 (0 %) | 0 | 6 | 6 | 2 | 7 | 8 | 17 |
 | 55 · Meuse | 2 | 0 (0 %) | 0 | 0 | 0 | 0 | 0 | 1 | 1 |
 | 56 · Morbihan | 25 | 1 (4 %) | 0 | 13 | 9 | 11 | 22 | 18 | 14 |
 | 57 · Moselle | 8 | 0 (0 %) | 0 | 3 | 1 | 2 | 2 | 4 | 8 |
@@ -112,7 +112,7 @@ d’accueil. La définition revient à Cédric (`docs/DECISIONS.md`).
 
 ## Les « À confirmer » à chercher
 
-353 fiches, par département, puis par ce qui manque en premier. Chacune manque de ce qu’on peut y faire ; la ligne dit le reste.
+355 fiches, par département, puis par ce qui manque en premier. Chacune manque de ce qu’on peut y faire ; la ligne dit le reste.
 
 ### 01 · Ain
 
@@ -471,6 +471,8 @@ d’accueil. La définition revient à Cédric (`docs/DECISIONS.md`).
 ### 54 · Meurthe-et-Moselle
 
 - Brasserie des Papi'lles (Anthelupt) : sans site, sans téléphone, sans horaires, sans bières
+- Les Brasseurs de Lorraine (Pont-à-Mousson) : sans site, sans horaires, sans bières
+- Micro Brasserie Mathur (Nomeny) : sans site, sans téléphone, sans horaires, sans bières
 - Zythomaniacs La Doncourt (Doncourt-lès-Longuyon) : sans site, sans horaires, sans bières
 - La Châouette (Saizerais) : sans horaires, sans bières
 - Brasserie Tumulte (Magnières) : sans bières

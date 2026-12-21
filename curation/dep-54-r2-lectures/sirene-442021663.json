@@ -1,0 +1,32 @@
+{
+ "candidat": "sirene:442021663",
+ "ajout": {
+  "fiche": {
+   "n": "Les Brasseurs de Lorraine",
+   "c": "Pont-à-Mousson",
+   "d": "54",
+   "lat": 48.90659,
+   "lon": 6.05042,
+   "km": 372.4,
+   "cat": 0,
+   "conf": "",
+   "note": "L'office de tourisme de Meurthe-et-Moselle range la brasserie dans ses « Boutiques et dégustations » et donne son adresse et son téléphone, sans dire ce qu'on peut y faire ni quand.",
+   "addr": "3 rue du Bois le Prêtre, 54700 Pont-à-Mousson",
+   "src": "https://tourisme-meurtheetmoselle.fr/accueil/lessentiel/gastronomie/boutique-et-degustation/1284000080-les-brasseurs-de-lorraine",
+   "coordPrecision": "address",
+   "beers": [],
+   "contact": {
+    "tel": "03 83 80 02 64",
+    "source": "https://tourisme-meurtheetmoselle.fr/accueil/lessentiel/gastronomie/boutique-et-degustation/1284000080-les-brasseurs-de-lorraine",
+    "verifieLe": "2026-12-21"
+   }
+  },
+  "verifieLe": "2026-12-21",
+  "sources": [
+   "https://tourisme-meurtheetmoselle.fr/accueil/lessentiel/gastronomie/boutique-et-degustation/1284000080-les-brasseurs-de-lorraine",
+   "https://data.geopf.fr/geocodage/search?q=3+rue+du+Bois+le+Pr%C3%AAtre%2C+54700+Pont-%C3%A0-Mousson&limit=5"
+  ],
+  "extrait": "La Brasserie produit des bières artisanales naturelles de fermentation haute dans le respect de la tradition lorraine.",
+  "choix": "Catégorie 0 : la rubrique de l'office ne dit en toutes lettres ni vente ni dégustation. Téléphone : un fixe lu dans le bloc de la brasserie sur la page de l'office (règle du 31/10), pas le numéro de l'office. Site www.brasseurs-lorraine.com : il répond, mais ne montre que sa vérification de l'âge, non contournée ; pas de champ site. Une fiche d'annuaire la dit « probablement fermée » ; l'office (page lue le 21/12) et SIRENE la donnent active. Liste des bières de l'office non reprise : degrés en partie illisibles, et Untappd n'a rien donné. Extrait relu sur la page brute le 21/12."
+ }
+}
