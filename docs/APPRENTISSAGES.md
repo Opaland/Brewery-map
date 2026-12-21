@@ -378,3 +378,11 @@ pourquoi.
   des annuaires servent de lien à plusieurs fiches ; une autre page du même
   site parle d'une autre brasserie). Parade : sur un hôte partagé par
   plusieurs fiches, seule l'adresse exacte d'un lien de la fiche compte.
+- **Une page en Latin-1 ne se relit pas avec ses accents** (21/12, 54-r2 :
+  `brasserie.eleos.free.fr`, page ancienne servie sans UTF-8 ; « Entiérement
+  brassée à la main. » dit « ABSENT » par `controler`). Parade : prendre un
+  extrait sans lettre accentuée sur ces pages, et le dire dans le `choix`.
+- **Un site qui répond n'établit pas une activité d'aujourd'hui** (21/12,
+  54-r2 : le seul site d'Eleos porte « copyright 2019 » ; persona Cédric).
+  Parade : sans rien de daté de moins de deux ans, la fiche n'entre pas, et la
+  raison le dit.

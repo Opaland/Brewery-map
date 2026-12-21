@@ -36689,5 +36689,42 @@
     "verifieLe": "2026-12-16"
    }
   ]
+ },
+ {
+  "n": "Les Brasseurs de Lorraine",
+  "c": "Pont-à-Mousson",
+  "d": "54",
+  "lat": 48.90659,
+  "lon": 6.05042,
+  "km": 372.4,
+  "cat": 0,
+  "conf": "",
+  "note": "L'office de tourisme de Meurthe-et-Moselle range la brasserie dans ses « Boutiques et dégustations » et donne son adresse et son téléphone, sans dire ce qu'on peut y faire ni quand.",
+  "addr": "3 rue du Bois le Prêtre, 54700 Pont-à-Mousson",
+  "src": "https://tourisme-meurtheetmoselle.fr/accueil/lessentiel/gastronomie/boutique-et-degustation/1284000080-les-brasseurs-de-lorraine",
+  "coordPrecision": "address",
+  "beers": [],
+  "verifieLe": "2026-12-21",
+  "contact": {
+   "tel": "03 83 80 02 64",
+   "source": "https://tourisme-meurtheetmoselle.fr/accueil/lessentiel/gastronomie/boutique-et-degustation/1284000080-les-brasseurs-de-lorraine",
+   "verifieLe": "2026-12-21"
+  }
+ },
+ {
+  "n": "Micro Brasserie Mathur",
+  "c": "Nomeny",
+  "d": "54",
+  "lat": 48.88889,
+  "lon": 6.22622,
+  "km": 374.2,
+  "cat": 0,
+  "conf": "",
+  "note": "L'office de tourisme de Meurthe-et-Moselle présente cette micro-brasserie familiale, qui propose de déguster ses bières aux heures d'ouverture ; il ne donne ni ces heures ni de vente.",
+  "addr": "1 bis rue Fourrier d'Hincourt, 54610 Nomeny",
+  "src": "https://tourisme-meurtheetmoselle.fr/accueil/lessentiel/gastronomie/boutique-et-degustation/798003590-brasserie-mathur",
+  "coordPrecision": "address",
+  "beers": [],
+  "verifieLe": "2026-12-21"
  }
 ]

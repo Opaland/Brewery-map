@@ -1,0 +1,210 @@
+[
+ {
+  "cle": "sirene:885041574",
+  "nom": "C'EST DE LA BAL",
+  "communes": [
+   "CHAVIGNY",
+   "NEUVES-MAISONS"
+  ],
+  "departement": "54",
+  "adresses": [
+   "37 RUE DU COTTAGE BEAUSEJOUR 54230 CHAVIGNY",
+   "78 RUE ROGER SALENGRO 54230 NEUVES-MAISONS"
+  ],
+  "sources": [
+   "sirene"
+  ],
+  "personne": false,
+  "siren": "885041574",
+  "sirets": [
+   "88504157400017",
+   "88504157400025"
+  ],
+  "osm": [],
+  "lat": 48.6341570036863,
+  "lon": 6.12849503330764,
+  "statut": "nouveau"
+ },
+ {
+  "cle": "sirene:442021663",
+  "nom": "LES BRASSEURS DE LORRAINE",
+  "communes": [
+   "PONT-A-MOUSSON"
+  ],
+  "departement": "54",
+  "adresses": [
+   "3 RUE DU BOIS LE PRETRE 54700 PONT-A-MOUSSON"
+  ],
+  "sources": [
+   "sirene",
+   "osm"
+  ],
+  "personne": false,
+  "siren": "442021663",
+  "sirets": [
+   "44202166300012"
+  ],
+  "osm": [
+   "way/144925140"
+  ],
+  "lat": 48.906552499,
+  "lon": 6.0501938155,
+  "site": "https://www.brasseurs-lorraine.com/",
+  "statut": "nouveau"
+ },
+ {
+  "cle": "sirene:831316708",
+  "nom": "MICRO BRASSERIE MATHUR",
+  "communes": [
+   "NOMENY"
+  ],
+  "departement": "54",
+  "adresses": [
+   "1 B RUE FOURRIER D'HINCOURT 54610 NOMENY"
+  ],
+  "sources": [
+   "sirene"
+  ],
+  "personne": false,
+  "siren": "831316708",
+  "sirets": [
+   "83131670800013"
+  ],
+  "osm": [],
+  "lat": 48.888993277,
+  "lon": 6.2262466026,
+  "statut": "nouveau"
+ },
+ {
+  "cle": "personne:2",
+  "nom": "ELEOS",
+  "communes": [
+   "OGEVILLER"
+  ],
+  "departement": "54",
+  "adresses": [
+   "47 RUE DU CHATEAU 54450 OGEVILLER"
+  ],
+  "sources": [
+   "sirene",
+   "osm"
+  ],
+  "personne": true,
+  "sirets": [],
+  "osm": [
+   "way/180170889"
+  ],
+  "site": "http://brasserie.eleos.free.fr/",
+  "statut": "nouveau"
+ },
+ {
+  "cle": "sirene:883387235",
+  "nom": "LA DELICATESSE",
+  "communes": [
+   "NANCY"
+  ],
+  "departement": "54",
+  "adresses": [
+   "45 RUE EMILE COUE 54000 NANCY"
+  ],
+  "sources": [
+   "sirene"
+  ],
+  "personne": false,
+  "siren": "883387235",
+  "sirets": [
+   "88338723500012"
+  ],
+  "osm": [],
+  "lat": 48.677309401,
+  "lon": 6.177026738,
+  "statut": "nouveau"
+ },
+ {
+  "cle": "sirene:981174964",
+  "nom": "BRASSERIE VINYLE",
+  "communes": [
+   "VILLACOURT"
+  ],
+  "departement": "54",
+  "adresses": [
+   "36 RUE DU MONT 54290 VILLACOURT"
+  ],
+  "sources": [
+   "sirene"
+  ],
+  "personne": false,
+  "siren": "981174964",
+  "sirets": [
+   "98117496400016"
+  ],
+  "osm": [],
+  "lat": 48.45427164,
+  "lon": 6.3476262975,
+  "statut": "nouveau"
+ },
+ {
+  "cle": "personne:3",
+  "nom": "BRASSERIE LE PETIT LOTHAR",
+  "communes": [
+   "SAULXURES-LES-NANCY"
+  ],
+  "departement": "54",
+  "adresses": [
+   "1 PLACE DE LA FONTAINE 54420 SAULXURES-LES-NANCY"
+  ],
+  "sources": [
+   "sirene"
+  ],
+  "personne": true,
+  "sirets": [],
+  "osm": [],
+  "statut": "nouveau"
+ },
+ {
+  "cle": "sirene:948643804",
+  "nom": "BRASSERIE DE LA BONNE DAME",
+  "communes": [
+   "BACCARAT"
+  ],
+  "departement": "54",
+  "adresses": [
+   "27 RUE DE LA DIVISION LECLERC 54120 BACCARAT"
+  ],
+  "sources": [
+   "sirene"
+  ],
+  "personne": false,
+  "siren": "948643804",
+  "sirets": [
+   "94864380400016"
+  ],
+  "osm": [],
+  "lat": 48.450527878,
+  "lon": 6.7394971501,
+  "statut": "nouveau"
+ },
+ {
+  "cle": "sirene:940581150",
+  "nom": "LA BRASSERIE KIBELL",
+  "communes": [
+   "BAGNEUX"
+  ],
+  "departement": "54",
+  "adresses": [
+   "9 CHEMIN DES FOURRIERES 54170 BAGNEUX"
+  ],
+  "sources": [
+   "sirene"
+  ],
+  "personne": false,
+  "siren": "940581150",
+  "sirets": [
+   "94058115000015"
+  ],
+  "osm": [],
+  "lat": 48.5601460056837,
+  "lon": 5.88324003846468,
+  "statut": "nouveau"
+ }
+]
