@@ -66,6 +66,7 @@ import { execFileSync } from 'node:child_process'
 import { TSX_CLI } from './tsx'
 import { accordSchema, nomDAccord } from '../src/core/garde-donnees'
 import { lirePage } from './lire-page'
+import { defautsBieresSurLaPage } from '../src/core/bieres-ia'
 import { defautsSurLaPage } from '../src/core/relecture-ia'
 import { supprimerSync } from './supprimer'
 
@@ -181,6 +182,11 @@ async function controler(chemin: string | undefined) {
     // relit ici, sur la page chargée hors de l'appel.
     for (const d of defautsSurLaPage(l.lot, p, pages.get(p.sources[0] ?? '') ?? '')) {
       console.log(`${String(i + 1)}. ${p.n} — catégorie ${String(p.changements.cat)} sur ${p.sources[0] ?? '?'} : ${d}`)
+      echecs++
+    }
+    // S428 : les bières qu'un lot de Claude propose se relisent de même.
+    for (const d of defautsBieresSurLaPage(l.lot, p, pages.get(p.sources[0] ?? '') ?? '')) {
+      console.log(`${String(i + 1)}. ${p.n} — bières sur ${p.sources[0] ?? '?'} : ${d}`)
       echecs++
     }
     // S63 : les horaires proposés pour une fiche existante se relisent aussi

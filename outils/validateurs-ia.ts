@@ -12,6 +12,7 @@ import { ecarts, faitsDuMois, faitsSchema, motDuMoisSchema, sansEcart, type Fich
 import { NOUVEAUTES } from '../src/core/nouveautes'
 import { erreursDeRegistre, nomsDesFaits } from '../src/core/registre-evin'
 import { erreursDuFichierDeGrilles } from '../src/core/grilles-ia'
+import { erreursDuFichierDeBieres } from '../src/core/bieres-ia'
 import { erreursDuFichierDeRelecture } from '../src/core/relecture-ia'
 import type { Brasserie } from '../src/core/schema'
 
@@ -144,13 +145,34 @@ export function validerGrilles(chemin: string, moment: MomentIa = 'redaction', r
  * rendrait sinon la fiche « déjà classée ».
  */
 export function validerRelecture(chemin: string, moment: MomentIa = 'redaction', racine = '.'): string[] {
+  return validerContreLesFiches(chemin, /relecture-a-confirmer-(\d{4}-\d{2}-\d{2})\.json$/, erreursDuFichierDeRelecture, moment, racine)
+}
+
+/**
+ * Les bières proposées par Claude (S428) : le fichier est rejugé contre
+ * `data/` (`erreursDuFichierDeBieres`), au commit du fichier en archive, comme
+ * la relecture : des bières appliquées ensuite rendraient la fiche « déjà
+ * pourvue ».
+ */
+export function validerBieres(chemin: string, moment: MomentIa = 'redaction', racine = '.'): string[] {
+  return validerContreLesFiches(chemin, /bieres-(\d{4}-\d{2}-\d{2})\.json$/, erreursDuFichierDeBieres, moment, racine)
+}
+
+/** Un fichier daté, rejugé contre `data/` du jour, ou de son commit en archive. */
+function validerContreLesFiches(
+  chemin: string,
+  motif: RegExp,
+  erreurs: (brut: unknown, fiches: readonly Brasserie[]) => string[],
+  moment: MomentIa,
+  racine: string,
+): string[] {
   let brut: unknown
   try {
     brut = JSON.parse(readFileSync(chemin, 'utf8'))
   } catch {
     return ['JSON illisible']
   }
-  const date = /relecture-a-confirmer-(\d{4}-\d{2}-\d{2})\.json$/.exec(chemin)?.[1]
+  const date = motif.exec(chemin)?.[1]
   if (date === undefined || (brut as { date?: unknown } | null)?.date !== date) return ['la date du fichier ne correspond pas à son nom']
   const duJour = JSON.parse(readFileSync(join(racine, 'data/breweries.json'), 'utf8')) as Brasserie[]
   const fiches =
@@ -158,7 +180,7 @@ export function validerRelecture(chemin: string, moment: MomentIa = 'redaction',
       ? relireAuCommit(chemin, racine, duJour, (commit) => JSON.parse(git(racine, ['show', `${commit}:data/breweries.json`])) as Brasserie[])
       : duJour
   if (typeof fiches === 'string') return [fiches]
-  return erreursDuFichierDeRelecture(brut, fiches)
+  return erreurs(brut, fiches)
 }
 
 function nouveautesDuSource(source: string): typeof NOUVEAUTES {
@@ -178,4 +200,5 @@ export const VALIDATEURS_IA: readonly ValidateurIa[] = [
   { motif: /^mot-du-mois-\d{4}-\d{2}\.json$/, valider: validerMotDuMois },
   { motif: /^grilles-horaires-\d{4}-\d{2}-\d{2}\.json$/, valider: validerGrilles },
   { motif: /^relecture-a-confirmer-\d{4}-\d{2}-\d{2}\.json$/, valider: validerRelecture },
+  { motif: /^bieres-\d{4}-\d{2}-\d{2}\.json$/, valider: validerBieres },
 ]

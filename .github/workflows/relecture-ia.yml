@@ -3,7 +3,9 @@ name: Relecture des « À confirmer » (Claude)
 # S403 (#328), partie 1 ; réponse de Cédric du 04/12 : « Oui, à la main,
 # chaque mois ». Claude lit le site des fiches « À confirmer » (outil serveur
 # web_fetch, limité aux hôtes des liens de chaque fiche) et propose leur
-# catégorie (outils/relecture-ia.ts) ; le code refuse toute proposition dont
+# catégorie (outils/relecture-ia.ts) ; S428 (partie 2) : puis il lit le site
+# des fiches sans bière et propose leurs bières (outils/bieres-ia.ts). Chaque
+# outil a son plafond de 1 $ : un lancement coûte au plus 2 $ ; le code refuse toute proposition dont
 # l'extrait n'est pas dans la page lue ; le fichier et son lot de curation
 # arrivent comme une PR. Rien n'entre dans data/ : ensuite, à la main,
 # `curation.ts controler` relit chaque extrait sur sa page, puis la règle du
@@ -36,7 +38,8 @@ jobs:
   # S387 (AGENTS.md §13), demande de Cédric du 02/12 : protections de budget
   # en plus du plafond réglé dans la console Anthropic. Seul le propriétaire
   # du dépôt lance un appel ; au plus LANCEMENTS_PAR_MOIS lancements par mois,
-  # échecs compris ; chacun plafonné à 1 $ par outils/claude.ts.
+  # échecs compris ; chacun plafonné à 1 $ par outil (catégories, puis bières :
+  # 2 $ au plus) par outils/claude.ts.
   garde:
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -89,15 +92,17 @@ jobs:
           cache: npm
       - name: Installer les dépendances
         run: npm ci --ignore-scripts
-      - name: Faire relire les « À confirmer » par Claude
+      - name: Faire relire les « À confirmer », puis les fiches sans bière, par Claude
         id: redaction
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: |
           DATE="$(date -u +%Y-%m-%d)"
           echo "date=$DATE" >> "$GITHUB_OUTPUT"
-          npx tsx outils/relecture-ia.ts
-          if [ -f "curation/ia/relecture-a-confirmer-$DATE.json" ]; then
+          # Une panne de l'un ne perd pas le fichier déjà payé de l'autre (revue adverse S428).
+          npx tsx outils/relecture-ia.ts || echo "::error::La relecture des catégories a échoué : voir le journal."
+          npx tsx outils/bieres-ia.ts || echo "::error::La relecture des bières a échoué : voir le journal."
+          if [ -f "curation/ia/relecture-a-confirmer-$DATE.json" ] || [ -f "curation/ia/bieres-$DATE.json" ]; then
             echo "ecrit=oui" >> "$GITHUB_OUTPUT"
           else
             echo "ecrit=non" >> "$GITHUB_OUTPUT"
@@ -107,7 +112,9 @@ jobs:
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: relecture-a-confirmer
-          path: curation/ia/relecture-a-confirmer-${{ steps.redaction.outputs.date }}.json
+          path: |
+            curation/ia/relecture-a-confirmer-${{ steps.redaction.outputs.date }}.json
+            curation/ia/bieres-${{ steps.redaction.outputs.date }}.json
           retention-days: 7
 
   proposer:
@@ -136,8 +143,14 @@ jobs:
         env:
           DATE: ${{ needs.rediger.outputs.date }}
         run: |
-          npx tsx outils/valider-ia.ts "curation/ia/relecture-a-confirmer-$DATE.json"
-          npx tsx outils/relecture-ia.ts lot "curation/ia/relecture-a-confirmer-$DATE.json"
+          if [ -f "curation/ia/relecture-a-confirmer-$DATE.json" ]; then
+            npx tsx outils/valider-ia.ts "curation/ia/relecture-a-confirmer-$DATE.json"
+            npx tsx outils/relecture-ia.ts lot "curation/ia/relecture-a-confirmer-$DATE.json"
+          fi
+          if [ -f "curation/ia/bieres-$DATE.json" ]; then
+            npx tsx outils/valider-ia.ts "curation/ia/bieres-$DATE.json"
+            npx tsx outils/bieres-ia.ts lot "curation/ia/bieres-$DATE.json"
+          fi
       - name: Ouvrir la PR
         env:
           GH_TOKEN: ${{ github.token }}
@@ -147,14 +160,16 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898333+github-actions[bot]@users.noreply.github.com"
           git switch -c "$BRANCHE"
-          git add "curation/ia/relecture-a-confirmer-$DATE.json" "curation/ia-relecture-$DATE.json"
-          git commit -m "Catégories des « À confirmer » du $DATE, proposées par Claude (à relire)"
+          for F in "curation/ia/relecture-a-confirmer-$DATE.json" "curation/ia-relecture-$DATE.json" "curation/ia/bieres-$DATE.json" "curation/ia-bieres-$DATE.json"; do
+            if [ -f "$F" ]; then git add "$F"; fi
+          done
+          git commit -m "Catégories et bières du $DATE, proposées par Claude (à relire)"
           git push origin "$BRANCHE"
           # Comme S388 (#322) : si `gh pr create` échoue, le résumé du run dit quoi faire.
           ERREUR="${RUNNER_TEMP:-/tmp}/gh-pr-create.err"
           if ! gh pr create --base main --head "$BRANCHE" \
-            --title "Catégories des « À confirmer » du $DATE, proposées par Claude (à relire)" \
-            --body "Catégories des fiches « À confirmer » proposées par Claude après lecture de leur site (S403) ; chaque extrait retrouvé dans la page lue par le code, puis le fichier revalidé sans clé par ce workflow. Rien n’entre dans data/ : relire chaque extrait sur sa page (npx tsx outils/curation.ts controler curation/ia-relecture-$DATE.json) et la note de chaque fiche, puis appliquer par la règle du 21/10, dans une PR à part, après le merge de celle-ci. La CI ne se lance pas d’elle-même sur une PR ouverte par GitHub Actions : la fermer puis la rouvrir pour la lancer." 2>"$ERREUR"; then
+            --title "Catégories et bières du $DATE, proposées par Claude (à relire)" \
+            --body "Catégories des fiches « À confirmer » (S403) et bières des fiches qui n’en ont aucune (S428), proposées par Claude après lecture de leur site ; chaque extrait retrouvé dans la page lue par le code, puis le fichier revalidé sans clé par ce workflow. Rien n’entre dans data/ : relire chaque extrait sur sa page (npx tsx outils/curation.ts controler curation/ia-relecture-$DATE.json, puis curation/ia-bieres-$DATE.json, pour ceux qui existent) et la note de chaque fiche, puis appliquer par la règle du 21/10, dans une PR à part, après le merge de celle-ci. La CI ne se lance pas d’elle-même sur une PR ouverte par GitHub Actions : la fermer puis la rouvrir pour la lancer." 2>"$ERREUR"; then
             cat "$ERREUR" >&2
             LIEN="${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/compare/main...${BRANCHE}?expand=1"
             {
