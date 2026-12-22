@@ -138,6 +138,20 @@ pourquoi.
   Parade : avant d'écrire un nom dans l'état, le chercher dans
   `curation/dep-*.md` (`grep -il`).
 
+- **Les bières nommées sur le site se lisent aussi** (22/12, 55-r2 : le lecteur
+  écrivait « le site cite des styles, pas de noms » ; l'accueil de La Dunoise en
+  listait six, chacune avec sa page produit ; persona Cédric). Parade : chercher
+  sur l'accueil et la boutique les noms de bières et leurs pages produit ; le
+  type n'est repris que quand la page produit l'écrit, sinon « autre ».
+- **Une note ne porte pas une date qui se périme** (22/12, 55-r2 : « une pause du
+  20 décembre au 4 janvier » serait fausse dès le 5 janvier ; persona Cédric).
+  Parade : un fait passager va dans le `choix`, daté de la lecture ; la note dit
+  ce qui reste vrai.
+- **Une « consigne » signalée par le lecteur se vérifie dans la page brute**
+  (22/12, 55-r2 : le lecteur en voyait une sur ladunoise.fr ; rien de tel dans le
+  HTML). Il lit par résumé, et le résumé peut lui en prêter une. Parade : `grep`
+  le HTML brut avant de la signaler à Cédric comme un contenu détourné.
+
 ## Le dépôt et la CI
 
 - **Ne jamais mettre `git add` dans la même commande que `git commit`** : le

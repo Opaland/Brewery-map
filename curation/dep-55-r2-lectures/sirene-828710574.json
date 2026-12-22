@@ -1,0 +1,65 @@
+{
+ "candidat": "sirene:828710574",
+ "ajout": {
+  "fiche": {
+   "n": "Brasserie La Dunoise",
+   "c": "Milly-sur-Bradon",
+   "d": "55",
+   "lat": 49.39723,
+   "lon": 5.20496,
+   "km": 415.3,
+   "cat": 0,
+   "conf": "",
+   "note": "Le site de la brasserie la présente comme une microbrasserie et distillerie artisanale et parle d'un lieu d'accueil ouvert au public, sans dire ni jours ni heures, ni ce qu'on peut y acheter ou y boire ; il vend ses bières en ligne.",
+   "addr": "22 Route de Dun, 55110 Milly-sur-Bradon",
+   "src": "https://www.ladunoise.fr/notre-brasserie-artisanale/",
+   "coordPrecision": "centre",
+   "beers": [
+    {
+     "type": "ipa",
+     "libelle": "La Blonde IPA",
+     "url": "https://www.ladunoise.fr/product/la-dunoise-blonde-ipa/"
+    },
+    {
+     "type": "blonde",
+     "libelle": "La Blonde Ale",
+     "url": "https://www.ladunoise.fr/product/la-dunoise-blonde-ale/"
+    },
+    {
+     "type": "ambree",
+     "libelle": "La Bombarde",
+     "url": "https://www.ladunoise.fr/product/la-bombarde-ambree/"
+    },
+    {
+     "type": "ipa",
+     "libelle": "La Black IPA",
+     "url": "https://www.ladunoise.fr/product/la-dunoise-black-i-p-a/"
+    },
+    {
+     "type": "autre",
+     "libelle": "La Grand Cru",
+     "url": "https://www.ladunoise.fr/product/la-dunoise-grand-cru/"
+    },
+    {
+     "type": "ipa",
+     "libelle": "L'Imperial IPA",
+     "url": "https://www.ladunoise.fr/product/la-dunoise-imperial-i-p-a/"
+    }
+   ],
+   "contact": {
+    "tel": "06 85 49 65 83",
+    "site": "https://www.ladunoise.fr/",
+    "source": "https://www.ladunoise.fr/contacter-la-dunoise/",
+    "verifieLe": "2026-12-22"
+   }
+  },
+  "verifieLe": "2026-12-22",
+  "sources": [
+   "https://www.ladunoise.fr/notre-brasserie-artisanale/",
+   "https://www.ladunoise.fr/contacter-la-dunoise/",
+   "https://data.geopf.fr/geocodage/search?q=Milly-sur-Bradon&type=municipality&limit=5"
+  ],
+  "extrait": "La Dunoise est une microbrasserie et distillerie artisanale engagée, productrice de boissons premium.",
+  "choix": "SIRENE l'enregistre sous l'enseigne « BOMBARDE » ; les mentions légales du site donnent le même SIRET de siège (Dun-sur-Meuse) et l'adresse de production à Milly-sur-Bradon, retenue. Catégorie 0 : le site parle d'un « lieu d'accueil ouvert au public » et son bandeau, lu le 22/12/2026, annonce « Noël à la brasserie ce samedi 19 décembre », sans dire de vente ni de bar à la brasserie ; un annuaire (info-lux) et un agrégateur (Cirkwi) parlent d'un bar le vendredi et d'un retrait en semaine, non repris. Téléphone : un portable, seul numéro publié par la brasserie (règle du 21/10). Bières : les six de la page d'accueil, chacune avec sa page produit ; le type n'est repris que quand la page produit l'écrit (« Bière Blonde IPA », « bière blonde Ale », « Bière ambrée », « notre bière black IPA », « Cette imperial IPA », persona la-brasserie) ; La Grand Cru reste « autre », sa page la disant « Belgian Golden Strong Ale » ; Untappd n'a rien rendu de lisible. Activité récente : ce bandeau, qui annonce aussi une pause du 20 décembre au 4 janvier, laissée hors de la note pour qu'elle ne se périme pas (persona Cédric, 22/12). Aucun nom de personne repris (la page d'histoire en cite). Le lecteur a signalé une consigne dans une page du site ; rien de tel dans le HTML brut relu le 22/12. Extrait et contact relus sur la page brute le 22/12."
+ }
+}
