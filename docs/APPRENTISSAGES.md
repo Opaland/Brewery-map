@@ -318,6 +318,12 @@ pourquoi.
   committé, non poussé, sans PR ; la routine du 06/12 n'a pas tourné). Parade :
   au réveil, `git status -sb` et `git log origin/main..` d'abord ; pousser et
   ouvrir la PR du lot en attente avant tout autre département.
+- **Une poussée enchaînée à l'ouverture de la PR peut rester en attente d'approbation**
+  (22/12 → 23/12, Meuse : `git push` et `gh api …/pulls` dans une même commande ;
+  la session a redémarré avant la réponse, le lot est resté committé mais non
+  poussé, et le carnet de travail a été vidé, corps de la PR compris). Parade :
+  pousser seul, juste après le commit ; écrire le corps de la PR après la poussée ;
+  au réveil, `git log origin/<branche>..` avant tout.
 - **Une session qui redémarre au moment du déclenchement perd la routine du
   jour** (08/11). Parade : le lendemain, le noter dans `docs/ROUTINE.md` et
   reprendre où l'état le dit.
