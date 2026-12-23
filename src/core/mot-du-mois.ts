@@ -1,4 +1,5 @@
 import { enActivite } from './activite'
+import { erreursDeRegistre, nomsDesFaits } from './registre-evin'
 import { z } from './zod'
 
 /**
@@ -200,3 +201,39 @@ export const motDuMoisSchema = z
   })
   .strict()
 export type MotDuMois = z.infer<typeof motDuMoisSchema>
+
+/**
+ * S381 (#324) : ce qui entre dans la page, et rien d'autre (ni le modèle,
+ * ni l'usage, ni les faits).
+ */
+export interface MotDuMoisPublie {
+  /** AAAA-MM. */
+  mois: string
+  /** AAAA-MM-JJ, le jour de `genereLe` : ses chiffres sont ceux de ce jour-là. */
+  redigeLe: string
+  texte: string
+}
+
+/**
+ * Le mot du mois à afficher : celui du mois le plus récent, vérifié, sans
+ * écart, et qui passe la grille « Loi Évin » (S409) : une archive exemptée
+ * d'avant la grille (`ARCHIVES_AVANT_GRILLE`, celle de décembre 2026) reste
+ * dans le dépôt mais n'entre pas dans la page (revue adverse de S381).
+ * Un fichier invalide, ou dont le nom ne dit pas son mois, fait échouer le
+ * build en le nommant (§6quater). « Relu par Cédric » : AGENTS.md §13, ce que
+ * l'IA écrit sous `curation/ia/`, Cédric décide de sa publication.
+ */
+export function motDuMoisPublie(fichiers: readonly { nom: string; contenu: unknown }[]): MotDuMoisPublie | null {
+  let retenu: MotDuMoisPublie | null = null
+  for (const { nom, contenu } of fichiers) {
+    const r = motDuMoisSchema.safeParse(contenu)
+    if (!r.success) throw new Error(`${nom} : ${r.error.issues.map((i) => `${i.path.join('.')} ${i.message}`).join(' ; ')}`)
+    const m = r.data
+    if (nom !== `mot-du-mois-${m.mois}.json`) throw new Error(`${nom} : le nom ne dit pas son mois (${m.mois})`)
+    if (!m.verifie || !sansEcart(m.ecartsRestants)) continue
+    const faits = faitsSchema.safeParse(m.faits)
+    if (erreursDeRegistre(m.texte, faits.success ? nomsDesFaits(faits.data) : []).length > 0) continue
+    if (retenu === null || m.mois > retenu.mois) retenu = { mois: m.mois, redigeLe: m.genereLe.slice(0, 10), texte: m.texte }
+  }
+  return retenu
+}

@@ -72,7 +72,7 @@ Demande de Cédric du 06/11 : chaque matin, la routine « Région du jour » (7 
 
 ## E38 — Claude dans le logiciel (11/11)
 
-- S381 : afficher le mot du mois accepté par Cédric dans l'application (« Quoi de neuf »), avec la mention « rédigé par l'IA, relu par Cédric » et le volet « ce qui a été envoyé » ; en anglais aussi ; persona Inès. Attend un premier mot du mois accepté.
+- S381 faite le 23/12 (#324) : le mot du mois dans « Quoi de neuf ? », s'il passe la grille de S409 ; rien ne s'affiche avant le prochain mot accepté (décembre ne la passe pas). Reste : le volet « ce qui a été envoyé », la relecture d'Inès, et un e2e du bloc avec le premier mot publiable.
 - La routine « Département du jour » dans GitHub Actions (idée 3 de `docs/ETUDE-NETATMO.md`), en propositions seulement : après S381, sur go de Cédric.
 
 ## Restes de S347, Vienne (11/11, issue #188)

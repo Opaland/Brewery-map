@@ -40,6 +40,8 @@ import { libelleDepartement } from './core/departements'
 import { filtresActifs, phraseCarnetCacheParOsm, resumeDesFiltres, type EtatFiltres } from './core/filtres'
 import { libelleVerification } from './core/fiche'
 import { DONNEES, NOUVEAUTES } from './core/nouveautes'
+import motDuMois from 'virtual:mot-du-mois'
+import { MotDuMois } from './MotDuMois'
 import { lireRaccourci } from './core/raccourcis'
 import { t } from './i18n'
 import { LienExterne } from './LienExterne'
@@ -1318,6 +1320,8 @@ export function App({
               </li>
             ))}
           </ul>
+          {/* S381 : après la liste, séparé d'un filet (Emma). */}
+          <MotDuMois mot={motDuMois} />
         </details>
         <p data-testid="etat-hors-ligne">
           {pretHorsLigne
