@@ -90,7 +90,7 @@ export const EN: Readonly<Record<string, string>> = {
   "Sombre": "Dark",
   "Quoi de neuf ?": "What’s new?",
   "Le mot du mois, {mois}": "Monthly note, {mois}",
-  "Rédigé le {date} par une IA (Claude), puis relu par Cédric. Ses chiffres sont ceux de ce jour-là.": "Written by an AI (Claude) on {date}, then reviewed by Cédric. Its figures are as of that date.",
+  "Rédigé le {date} par une IA (Claude). Ses chiffres, vérifiés, sont ceux de ce jour-là.": "Written by an AI (Claude) on {date}. Its figures were checked and are as of that date.",
   "Le texte n’existe qu’en français.": "Available in French only.",
   "Prête pour une utilisation hors connexion sur cet appareil : fiches, liste, recherche de commune et carte déjà vue.": "Ready for offline use on this device: brewery pages, list, town search and the map already seen.",
   "Pas encore prête hors connexion : gardez la page ouverte un moment avec du réseau.": "Not ready offline yet: keep the page open a moment with a connection.",

@@ -411,3 +411,8 @@ pourquoi.
   redonnait son style au passage). Parade : `replaceAll`, et refuser d'abord
   ce qui se compare comme vide (`replaceAll('')` glisse une espace entre
   chaque lettre).
+- **Une phrase à l'écran qui nomme un geste humain doit être tenue par le
+  code** (23/12, code review de S381 : « puis relu par Cédric » s'affichait
+  sous tout mot du mois mergé, alors qu'une PR verte se merge sans lui).
+  Parade : la page dit seulement ce que le build vérifie ; un geste humain
+  ne s'affiche que s'il laisse une marque qu'un test lit.
