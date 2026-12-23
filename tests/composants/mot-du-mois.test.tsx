@@ -18,7 +18,7 @@ describe('S381 : le mot du mois', () => {
     render(<MotDuMois mot={MOT} />)
     expect(screen.getByText('Le mot du mois, décembre 2026')).toBeTruthy()
     expect(screen.getByTestId('mot-du-mois-origine').textContent).toBe(
-      'Rédigé le 4 décembre 2026 par une IA (Claude), puis relu par Cédric. Ses chiffres sont ceux de ce jour-là.',
+      'Rédigé le 4 décembre 2026 par une IA (Claude). Ses chiffres, vérifiés, sont ceux de ce jour-là.',
     )
     const paragraphes = screen.getByTestId('mot-du-mois-texte').querySelectorAll('p')
     expect([...paragraphes].map((p) => p.textContent)).toEqual(['Premier paragraphe.', 'Second paragraphe.'])
@@ -32,7 +32,7 @@ describe('S381 : le mot du mois', () => {
     render(<MotDuMois mot={MOT} />)
     expect(screen.getByText('Monthly note, December 2026')).toBeTruthy()
     expect(screen.getByTestId('mot-du-mois-origine').textContent).toBe(
-      'Written by an AI (Claude) on 4 December 2026, then reviewed by Cédric. Its figures are as of that date. Available in French only.',
+      'Written by an AI (Claude) on 4 December 2026. Its figures were checked and are as of that date. Available in French only.',
     )
     expect(screen.getByTestId('mot-du-mois-texte').getAttribute('lang')).toBe('fr')
   })

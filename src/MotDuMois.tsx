@@ -26,7 +26,7 @@ export function MotDuMois({ mot }: { mot: MotDuMoisPublie | null }) {
         <strong>{t('Le mot du mois, {mois}', { mois })}</strong>
       </p>
       <p className="mot-du-mois-origine" data-testid="mot-du-mois-origine">
-        {t('Rédigé le {date} par une IA (Claude), puis relu par Cédric. Ses chiffres sont ceux de ce jour-là.', {
+        {t('Rédigé le {date} par une IA (Claude). Ses chiffres, vérifiés, sont ceux de ce jour-là.', {
           date: libelleVerification(mot.redigeLe),
         })}
         {/* Emma (S381) : le dire avant le texte, et dire que c'est un choix. */}
