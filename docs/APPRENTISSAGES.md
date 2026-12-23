@@ -138,6 +138,20 @@ pourquoi.
   Parade : avant d'écrire un nom dans l'état, le chercher dans
   `curation/dep-*.md` (`grep -il`).
 
+- **Les bières nommées sur le site se lisent aussi** (22/12, 55-r2 : le lecteur
+  écrivait « le site cite des styles, pas de noms » ; l'accueil de La Dunoise en
+  listait six, chacune avec sa page produit ; persona Cédric). Parade : chercher
+  sur l'accueil et la boutique les noms de bières et leurs pages produit ; le
+  type n'est repris que quand la page produit l'écrit, sinon « autre ».
+- **Une note ne porte pas une date qui se périme** (22/12, 55-r2 : « une pause du
+  20 décembre au 4 janvier » serait fausse dès le 5 janvier ; persona Cédric).
+  Parade : un fait passager va dans le `choix`, daté de la lecture ; la note dit
+  ce qui reste vrai.
+- **Une « consigne » signalée par le lecteur se vérifie dans la page brute**
+  (22/12, 55-r2 : le lecteur en voyait une sur ladunoise.fr ; rien de tel dans le
+  HTML). Il lit par résumé, et le résumé peut lui en prêter une. Parade : `grep`
+  le HTML brut avant de la signaler à Cédric comme un contenu détourné.
+
 ## Le dépôt et la CI
 
 - **Ne jamais mettre `git add` dans la même commande que `git commit`** : le
@@ -304,6 +318,12 @@ pourquoi.
   committé, non poussé, sans PR ; la routine du 06/12 n'a pas tourné). Parade :
   au réveil, `git status -sb` et `git log origin/main..` d'abord ; pousser et
   ouvrir la PR du lot en attente avant tout autre département.
+- **Une poussée enchaînée à l'ouverture de la PR peut rester en attente d'approbation**
+  (22/12 → 23/12, Meuse : `git push` et `gh api …/pulls` dans une même commande ;
+  la session a redémarré avant la réponse, le lot est resté committé mais non
+  poussé, et le carnet de travail a été vidé, corps de la PR compris). Parade :
+  pousser seul, juste après le commit ; écrire le corps de la PR après la poussée ;
+  au réveil, `git log origin/<branche>..` avant tout.
 - **Une session qui redémarre au moment du déclenchement perd la routine du
   jour** (08/11). Parade : le lendemain, le noter dans `docs/ROUTINE.md` et
   reprendre où l'état le dit.

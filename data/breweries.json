@@ -36726,5 +36726,58 @@
   "coordPrecision": "address",
   "beers": [],
   "verifieLe": "2026-12-21"
+ },
+ {
+  "n": "Brasserie La Dunoise",
+  "c": "Milly-sur-Bradon",
+  "d": "55",
+  "lat": 49.39723,
+  "lon": 5.20496,
+  "km": 415.3,
+  "cat": 0,
+  "conf": "",
+  "note": "Le site de la brasserie la présente comme une microbrasserie et distillerie artisanale et parle d'un lieu d'accueil ouvert au public, sans dire ni jours ni heures, ni ce qu'on peut y acheter ou y boire ; il vend ses bières en ligne.",
+  "addr": "22 Route de Dun, 55110 Milly-sur-Bradon",
+  "src": "https://www.ladunoise.fr/notre-brasserie-artisanale/",
+  "coordPrecision": "centre",
+  "beers": [
+   {
+    "type": "ipa",
+    "libelle": "La Blonde IPA",
+    "url": "https://www.ladunoise.fr/product/la-dunoise-blonde-ipa/"
+   },
+   {
+    "type": "blonde",
+    "libelle": "La Blonde Ale",
+    "url": "https://www.ladunoise.fr/product/la-dunoise-blonde-ale/"
+   },
+   {
+    "type": "ambree",
+    "libelle": "La Bombarde",
+    "url": "https://www.ladunoise.fr/product/la-bombarde-ambree/"
+   },
+   {
+    "type": "ipa",
+    "libelle": "La Black IPA",
+    "url": "https://www.ladunoise.fr/product/la-dunoise-black-i-p-a/"
+   },
+   {
+    "type": "autre",
+    "libelle": "La Grand Cru",
+    "url": "https://www.ladunoise.fr/product/la-dunoise-grand-cru/"
+   },
+   {
+    "type": "ipa",
+    "libelle": "L'Imperial IPA",
+    "url": "https://www.ladunoise.fr/product/la-dunoise-imperial-i-p-a/"
+   }
+  ],
+  "verifieLe": "2026-12-22",
+  "contact": {
+   "tel": "06 85 49 65 83",
+   "site": "https://www.ladunoise.fr/",
+   "source": "https://www.ladunoise.fr/contacter-la-dunoise/",
+   "verifieLe": "2026-12-22"
+  }
  }
 ]

@@ -14,7 +14,7 @@ d’accueil. La définition revient à Cédric (`docs/DECISIONS.md`).
 
 | | Fiches | Complètes | Sans source | À confirmer | Sans site | Sans adresse vérifiée | Sans téléphone | Sans horaires | Sans bières |
 |---|---|---|---|---|---|---|---|---|---|
-| **Total** | 969 | 24 (2 %) | 42 | 355 | 295 | 363 | 505 | 633 | 781 |
+| **Total** | 970 | 24 (2 %) | 42 | 356 | 295 | 364 | 505 | 634 | 781 |
 | 01 · Ain | 14 | 0 (0 %) | 5 | 8 | 9 | 14 | 10 | 13 | 11 |
 | 02 · Aisne | 3 | 0 (0 %) | 0 | 0 | 0 | 1 | 0 | 2 | 3 |
 | 03 · Allier | 4 | 0 (0 %) | 0 | 0 | 0 | 0 | 0 | 2 | 4 |
@@ -69,7 +69,7 @@ d’accueil. La définition revient à Cédric (`docs/DECISIONS.md`).
 | 52 · Haute-Marne | 2 | 0 (0 %) | 0 | 0 | 0 | 1 | 0 | 0 | 2 |
 | 53 · Mayenne | 4 | 0 (0 %) | 0 | 3 | 3 | 3 | 4 | 3 | 2 |
 | 54 · Meurthe-et-Moselle | 17 | 0 (0 %) | 0 | 6 | 6 | 2 | 7 | 8 | 17 |
-| 55 · Meuse | 2 | 0 (0 %) | 0 | 0 | 0 | 0 | 0 | 1 | 1 |
+| 55 · Meuse | 3 | 0 (0 %) | 0 | 1 | 0 | 1 | 0 | 2 | 1 |
 | 56 · Morbihan | 25 | 1 (4 %) | 0 | 13 | 9 | 11 | 22 | 18 | 14 |
 | 57 · Moselle | 8 | 0 (0 %) | 0 | 3 | 1 | 2 | 2 | 4 | 8 |
 | 58 · Nièvre | 1 | 0 (0 %) | 0 | 0 | 0 | 1 | 1 | 1 | 0 |
@@ -112,7 +112,7 @@ d’accueil. La définition revient à Cédric (`docs/DECISIONS.md`).
 
 ## Les « À confirmer » à chercher
 
-355 fiches, par département, puis par ce qui manque en premier. Chacune manque de ce qu’on peut y faire ; la ligne dit le reste.
+356 fiches, par département, puis par ce qui manque en premier. Chacune manque de ce qu’on peut y faire ; la ligne dit le reste.
 
 ### 01 · Ain
 
@@ -476,6 +476,10 @@ d’accueil. La définition revient à Cédric (`docs/DECISIONS.md`).
 - Zythomaniacs La Doncourt (Doncourt-lès-Longuyon) : sans site, sans horaires, sans bières
 - La Châouette (Saizerais) : sans horaires, sans bières
 - Brasserie Tumulte (Magnières) : sans bières
+
+### 55 · Meuse
+
+- Brasserie La Dunoise (Milly-sur-Bradon) : sans adresse vérifiée, sans horaires
 
 ### 56 · Morbihan
 

@@ -1,0 +1,123 @@
+[
+ {
+  "cle": "sirene:828481572",
+  "nom": "BRASSERIE LA MANDALE",
+  "communes": [
+   "CHAILLON",
+   "DOMPCEVRIN"
+  ],
+  "departement": "55",
+  "adresses": [
+   "2 GRAND RUE 55210 CHAILLON",
+   "17 RUE DES FOURS A CHAUX 55300 DOMPCEVRIN"
+  ],
+  "sources": [
+   "sirene"
+  ],
+  "personne": false,
+  "siren": "828481572",
+  "sirets": [
+   "82848157200018",
+   "82848157200026"
+  ],
+  "osm": [],
+  "lat": 48.944719345,
+  "lon": 5.6375966566,
+  "statut": "nouveau"
+ },
+ {
+  "cle": "sirene:828710574",
+  "nom": "BOMBARDE",
+  "communes": [
+   "DUN-SUR-MEUSE",
+   "MILLY-SUR-BRADON"
+  ],
+  "departement": "55",
+  "adresses": [
+   "14 RUE DE L'HOTEL DE VILLE 55110 DUN-SUR-MEUSE",
+   "RUE DE DUN 55110 MILLY-SUR-BRADON"
+  ],
+  "sources": [
+   "sirene"
+  ],
+  "personne": false,
+  "siren": "828710574",
+  "sirets": [
+   "82871057400017",
+   "82871057400033"
+  ],
+  "osm": [],
+  "lat": 49.384837816,
+  "lon": 5.1834319918,
+  "statut": "nouveau"
+ },
+ {
+  "cle": "sirene:907847495",
+  "nom": "AQUA AMARA",
+  "communes": [
+   "VIGNEULLES-LES-HATTONCHATEL"
+  ],
+  "departement": "55",
+  "adresses": [
+   "39 RUE RAYMOND POINCARE 55210 VIGNEULLES-LES-HATTONCHATEL"
+  ],
+  "sources": [
+   "sirene"
+  ],
+  "personne": false,
+  "siren": "907847495",
+  "sirets": [
+   "90784749500013"
+  ],
+  "osm": [],
+  "lat": 48.981124789,
+  "lon": 5.7053951231,
+  "statut": "nouveau"
+ },
+ {
+  "cle": "sirene:789163086",
+  "nom": "BRASSERIE DE NETTANCOURT",
+  "communes": [
+   "REVIGNY-SUR-ORNAIN"
+  ],
+  "departement": "55",
+  "adresses": [
+   "15 RUE DE LA TRESSE 55800 REVIGNY-SUR-ORNAIN"
+  ],
+  "sources": [
+   "sirene"
+  ],
+  "personne": false,
+  "siren": "789163086",
+  "sirets": [
+   "78916308600026"
+  ],
+  "osm": [],
+  "lat": 48.825656919,
+  "lon": 4.9909546564,
+  "statut": "nouveau"
+ },
+ {
+  "cle": "way/97729953",
+  "nom": "Brasserie de Nettancourt",
+  "communes": [
+   "Nettancourt"
+  ],
+  "departement": "55",
+  "adresses": [
+   "7 Rue de Leurande"
+  ],
+  "sources": [
+   "osm"
+  ],
+  "personne": false,
+  "sirets": [],
+  "osm": [
+   "way/97729953"
+  ],
+  "lat": 48.87598,
+  "lon": 4.94196,
+  "statut": "ambigu",
+  "fiche": "BRASSERIE DE NETTANCOURT"
+ }
+]
