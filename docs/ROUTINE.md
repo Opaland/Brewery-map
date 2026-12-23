@@ -14,7 +14,7 @@ où reprendre.
 | Département en cours | relances, la plus ancienne d'abord : la prochaine est la suivante des autres « à relancer » (la plus ancienne d'abord) |
 | Essais sur ce département | 0 |
 | Issue du département | aucune ouverte pour les relances sans fiche ; #311 (Jura) et #308 (le 90) attendent Cédric |
-| Dernier département terminé | relance de la Meuse, 55-r2 (22/12) : Brasserie La Dunoise (Milly-sur-Bradon), en « À confirmer », lue sur son site, avec ses six bières ; **970 fiches dans 94 départements**, OSM à 525. Brasserie Amara écartée (site sans date, pages de 2023) ; La Mandale et les deux Nettancourt sans source en deux passages. Retours des personas hors du département : #439. Lot poussé et PR #440 ouverte le 23/12 seulement (session redémarrée la veille avec la poussée en attente) ; CI verte le 23/12, merge en attente d'une autorisation. Suivante : 57-r2 (Moselle) |
+| Dernier département terminé | relance de la Meuse, 55-r2 (22/12) : Brasserie La Dunoise (Milly-sur-Bradon), en « À confirmer », lue sur son site, avec ses six bières ; **970 fiches dans 94 départements**, OSM à 525. Brasserie Amara écartée (site sans date, pages de 2023) ; La Mandale et les deux Nettancourt sans source en deux passages. Retours des personas hors du département : #439. Lot poussé et PR #440 ouverte le 23/12 seulement (session redémarrée la veille avec la poussée en attente) ; mergée le 23/12, déploiement et sonde verts ; code review du 23/12 sans retour. Suivante : 57-r2 (Moselle) |
 
 **File** : les relances « à relancer », un département par jour, puis
 compléter les fiches existantes (téléphones, horaires, bières).
