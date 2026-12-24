@@ -1,0 +1,30 @@
+{
+ "lot": "cr-2026-12-24-moselle",
+ "propositions": [
+  {
+   "n": "Brasserie Artisanale de Rodemack",
+   "changements": {
+    "note": "D'après l'office de tourisme de Cattenom et Environs, les visiteurs sont accueillis les jours de brassage pour visiter les installations, déguster et acheter les bières, et des tartes flambées au feu de bois sont servies chaque vendredi à la brasserie ; l'office ne dit pas qu'on y boit en dehors de cette dégustation. Ses horaires changent selon la période : ceux qu'il publiait fin 2026 allaient du mardi au samedi."
+   },
+   "verifieLe": "2026-12-24",
+   "sources": [
+    "https://www.cirkwi.com/fr/point-interet/1626909-brasserie-artisanale-de-rodemack"
+   ],
+   "extrait": "Au programme, visite des installations, dégustation et vente de bières, affublées de noms originaux.",
+   "choix": "Code review du 24/12 : la note citait les tartes flambées du vendredi sous « Acheter seulement », ce qui pouvait se lire comme un bar. La catégorie 2 reste (la dégustation fait partie de la visite, persona Cédric) ; la note dit maintenant que l'office ne parle pas d'une consommation hors de cette dégustation."
+  },
+  {
+   "n": "Brasserie Rich'Mousse",
+   "changements": {
+    "note": "Le site de la brasserie vend ses bières en ligne, à retirer sur un rendez-vous pris par téléphone ; il nomme deux lieux, Norroy-le-Veneur et Richemont, et annonce parmi ses projets un bar et une boutique le vendredi, sans en publier les heures."
+   },
+   "verifieLe": "2026-12-24",
+   "sources": [
+    "https://www.richmousse.fr/product-page/biere-blonde",
+    "https://www.richmousse.fr/nos-valeurs"
+   ],
+   "extrait": "C'est très simple, vous passez votre commande sur le site et après règlement, vous nous appelez pour définir l'heure d'enlèvement !",
+   "choix": "Code review du 24/12 : la note donnait le bar du vendredi comme acquis, alors que la page « nos valeurs » le range parmi les « nouveaux projets » de 2026 ; et elle ne disait qu'un lieu de retrait, quand la même page écrit « Venez découvrir nos créations à Norroy-le-Veneur ou à Richemont ! » et que la livraison se fait « dans un rayon de 10kms autour de Richemont » (page produit)."
+  }
+ ]
+}
