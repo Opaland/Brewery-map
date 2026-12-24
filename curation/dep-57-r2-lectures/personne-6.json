@@ -1,0 +1,27 @@
+{
+ "candidat": "personne:6",
+ "ajout": {
+  "fiche": {
+   "n": "Brasserie artisanale Yook Beer",
+   "c": "Vatimont",
+   "d": "57",
+   "lat": 48.98032,
+   "lon": 6.46697,
+   "km": 389.6,
+   "cat": 1,
+   "conf": "moyenne",
+   "note": "D'après l'office de tourisme Saint-Avold Cœur de Moselle, une microbrasserie au cœur du village, aux bières blondes, brunes, ambrées et rousses, qui accueille pour la dégustation et la vente les week-ends ; heures non publiées.",
+   "addr": "29 rue Principale, 57580 Vatimont",
+   "src": "https://www.cirkwi.com/fr/point-interet/1507856-brasserie-artisanale-yook-beer",
+   "coordPrecision": "address",
+   "beers": []
+  },
+  "verifieLe": "2026-12-24",
+  "sources": [
+   "https://www.cirkwi.com/fr/point-interet/1507856-brasserie-artisanale-yook-beer",
+   "https://data.geopf.fr/geocodage/search?q=29+rue+Principale%2C+57580+Vatimont&limit=5"
+  ],
+  "extrait": "le brasseur vous accueille pour de la dégustation et de la vente les weekends.",
+  "choix": "Fiche de l'office de tourisme Saint-Avold Cœur de Moselle, diffusée par Cirkwi depuis SITLOR (précédent : deux fiches de data/ ont déjà une page Cirkwi en source), mise à jour le 19/11/2026, lue le 24/12/2026. Aucun site officiel ni Untappd trouvés. Le seul numéro est un portable publié par l'office, non lu sur une page de la brasserie : non repris (S374). Horaires non repris : la fiche dit « ouvert » tous les jours de 2026 sans heures, quand sa description ne parle que des week-ends. Aucun nom de bière lu. Entreprise individuelle : aucun nom de personne ni SIREN recopié."
+ }
+}

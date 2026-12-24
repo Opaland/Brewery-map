@@ -1,0 +1,85 @@
+{
+ "candidat": "sirene:902397843",
+ "ajout": {
+  "fiche": {
+   "n": "Brasserie Rich'Mousse",
+   "c": "Norroy-le-Veneur",
+   "d": "57",
+   "lat": 49.184,
+   "lon": 6.1497,
+   "km": 404.1,
+   "cat": 2,
+   "conf": "moyenne",
+   "note": "Le site de la brasserie vend ses bières en ligne, à retirer à la brasserie : après la commande, on appelle pour convenir de l'heure. Il annonce aussi un bar et une boutique le vendredi, sans en publier les heures.",
+   "addr": "11 rue du Grand Pré, 57140 Norroy-le-Veneur",
+   "src": "https://www.richmousse.fr/product-page/biere-blonde",
+   "coordPrecision": "address",
+   "beers": [
+    {
+     "type": "blonde",
+     "libelle": "Bière Blonde",
+     "url": "https://www.richmousse.fr/product-page/biere-blonde"
+    },
+    {
+     "type": "blanche",
+     "libelle": "Blanche",
+     "url": "https://www.richmousse.fr/product-page/biere-blanche-wheat-beer"
+    },
+    {
+     "type": "ambree",
+     "libelle": "Bière Ambrée",
+     "url": "https://www.richmousse.fr/product-page/biere-ambree-amber"
+    },
+    {
+     "type": "ipa",
+     "libelle": "NEIPA",
+     "url": "https://www.richmousse.fr/product-page/neipa"
+    },
+    {
+     "type": "ipa",
+     "libelle": "American Pale Ale",
+     "url": "https://www.richmousse.fr/product-page/biere-american-pale-ale-IPA"
+    },
+    {
+     "type": "blonde",
+     "libelle": "Hoppy Caribou (bière d'été)",
+     "url": "https://www.richmousse.fr/product-page/hoppy-caribou"
+    },
+    {
+     "type": "ipa",
+     "libelle": "Stout",
+     "url": "https://www.richmousse.fr/product-page/biere-stout-black-IPA"
+    },
+    {
+     "type": "blonde",
+     "libelle": "Triple",
+     "url": "https://www.richmousse.fr/product-page/biere-triple"
+    },
+    {
+     "type": "blonde",
+     "libelle": "Ginger Beer",
+     "url": "https://www.richmousse.fr/product-page/ginger-beer"
+    },
+    {
+     "type": "autre",
+     "libelle": "Pink Caribou (bière de printemps à l'hibiscus)",
+     "url": "https://www.richmousse.fr/product-page/bi%C3%A8re-de-printemps"
+    }
+   ],
+   "contact": {
+    "tel": "07 55 64 12 34",
+    "site": "https://www.richmousse.fr/",
+    "source": "https://www.richmousse.fr/contact",
+    "verifieLe": "2026-12-24"
+   }
+  },
+  "verifieLe": "2026-12-24",
+  "sources": [
+   "https://www.richmousse.fr/product-page/biere-blonde",
+   "https://www.richmousse.fr/contact",
+   "https://data.geopf.fr/geocodage/search?q=11+rue+du+Grand+Pr%C3%A9%2C+57140+Norroy-le-Veneur&limit=5"
+  ],
+  "extrait": "Nous avons choisi volontairement de ne pas faire d'envoi postal, nous privilégions ainsi l'enlèvement à la brasserie et des livraisons locales groupées.",
+  "choix": "SIRENE la place à Richemont (11 rue des Fleurs) ; la page contact du site distingue « BRASSERIE » (11 rue du Grand Pré, Norroy-le-Veneur), retenue, et « SIEGE SOCIAL » (Richemont). Catégorie 2, pas 1 (persona Cédric) : la vente est établie par les pages produit (enlèvement à la brasserie, sur appel) ; le bar du vendredi n'est qu'annoncé par la page « nos valeurs » parmi les « nouveaux projets » de 2026, et la page News (lue le 24/12/2026, derniers événements en avril 2026) ne montre aucun vendredi à la brasserie ; elle dit aussi « à Norroy-le-Veneur ou à Richemont ». Aucune grille d'horaires. Portable : seul numéro publié par la brasserie (règle du 21/10). Bières : les dix de la boutique en ligne, chacune avec sa page produit lue le 24/12/2026 ; type repris quand la page l'écrit (« Bière blonde », « bière blanche », « Bière ambrée », « New England IPA », « L'IPA aux houblons américains », « La Stout est une Black IPA », « Bière blonde » pour Hoppy Caribou, Triple et Ginger Beer), « autre » pour Pink Caribou, « bière de saison » ; bières d'hiver et de Noël écartées. Hoppy Caribou (« Notre Nouvelle bière Estivale ») et Pink Caribou (page « Bière de Printemps ») gardent leur saison dans le libellé (persona la-brasserie)."
+ }
+}

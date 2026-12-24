@@ -36779,5 +36779,131 @@
    "source": "https://www.ladunoise.fr/contacter-la-dunoise/",
    "verifieLe": "2026-12-22"
   }
+ },
+ {
+  "n": "Brasserie Artisanale de Rodemack",
+  "c": "Rodemack",
+  "d": "57",
+  "lat": 49.46818,
+  "lon": 6.23554,
+  "km": 436.2,
+  "cat": 2,
+  "conf": "moyenne",
+  "note": "D'après l'office de tourisme de Cattenom et Environs, les visiteurs sont accueillis les jours de brassage pour visiter les installations, déguster et acheter les bières, et des tartes flambées au feu de bois sont servies chaque vendredi à la brasserie. Ses horaires changent selon la période : ceux qu'il publiait fin 2026 allaient du mardi au samedi.",
+  "addr": "65 rue du Général Simmer, 57570 Rodemack",
+  "src": "https://www.cirkwi.com/fr/point-interet/1626909-brasserie-artisanale-de-rodemack",
+  "coordPrecision": "address",
+  "beers": [
+   {
+    "type": "autre",
+    "libelle": "Baramis (Pale Ale)",
+    "url": "https://untappd.com/b/brasserie-artisanale-de-rodemack-baramis/1126010"
+   },
+   {
+    "type": "ambree",
+    "libelle": "Barbe Rouge",
+    "url": "https://untappd.com/b/brasserie-artisanale-de-rodemack-barbe-rouge/1538525"
+   },
+   {
+    "type": "brune",
+    "libelle": "Bar Chocolatée",
+    "url": "https://untappd.com/b/brasserie-artisanale-de-rodemack-bar-chocolatee/1530053"
+   }
+  ],
+  "verifieLe": "2026-12-24",
+  "contact": {
+   "untappd": "https://untappd.com/w/brasserie-artisanale-de-rodemack/209080",
+   "source": "https://untappd.com/w/brasserie-artisanale-de-rodemack/209080",
+   "verifieLe": "2026-12-24"
+  }
+ },
+ {
+  "n": "Brasserie artisanale Yook Beer",
+  "c": "Vatimont",
+  "d": "57",
+  "lat": 48.98032,
+  "lon": 6.46697,
+  "km": 389.6,
+  "cat": 1,
+  "conf": "moyenne",
+  "note": "D'après l'office de tourisme Saint-Avold Cœur de Moselle, une microbrasserie au cœur du village, aux bières blondes, brunes, ambrées et rousses, qui accueille pour la dégustation et la vente les week-ends ; heures non publiées.",
+  "addr": "29 rue Principale, 57580 Vatimont",
+  "src": "https://www.cirkwi.com/fr/point-interet/1507856-brasserie-artisanale-yook-beer",
+  "coordPrecision": "address",
+  "beers": [],
+  "verifieLe": "2026-12-24"
+ },
+ {
+  "n": "Brasserie Rich'Mousse",
+  "c": "Norroy-le-Veneur",
+  "d": "57",
+  "lat": 49.184,
+  "lon": 6.1497,
+  "km": 404.1,
+  "cat": 2,
+  "conf": "moyenne",
+  "note": "Le site de la brasserie vend ses bières en ligne, à retirer à la brasserie : après la commande, on appelle pour convenir de l'heure. Il annonce aussi un bar et une boutique le vendredi, sans en publier les heures.",
+  "addr": "11 rue du Grand Pré, 57140 Norroy-le-Veneur",
+  "src": "https://www.richmousse.fr/product-page/biere-blonde",
+  "coordPrecision": "address",
+  "beers": [
+   {
+    "type": "blonde",
+    "libelle": "Bière Blonde",
+    "url": "https://www.richmousse.fr/product-page/biere-blonde"
+   },
+   {
+    "type": "blanche",
+    "libelle": "Blanche",
+    "url": "https://www.richmousse.fr/product-page/biere-blanche-wheat-beer"
+   },
+   {
+    "type": "ambree",
+    "libelle": "Bière Ambrée",
+    "url": "https://www.richmousse.fr/product-page/biere-ambree-amber"
+   },
+   {
+    "type": "ipa",
+    "libelle": "NEIPA",
+    "url": "https://www.richmousse.fr/product-page/neipa"
+   },
+   {
+    "type": "ipa",
+    "libelle": "American Pale Ale",
+    "url": "https://www.richmousse.fr/product-page/biere-american-pale-ale-IPA"
+   },
+   {
+    "type": "blonde",
+    "libelle": "Hoppy Caribou (bière d'été)",
+    "url": "https://www.richmousse.fr/product-page/hoppy-caribou"
+   },
+   {
+    "type": "ipa",
+    "libelle": "Stout",
+    "url": "https://www.richmousse.fr/product-page/biere-stout-black-IPA"
+   },
+   {
+    "type": "blonde",
+    "libelle": "Triple",
+    "url": "https://www.richmousse.fr/product-page/biere-triple"
+   },
+   {
+    "type": "blonde",
+    "libelle": "Ginger Beer",
+    "url": "https://www.richmousse.fr/product-page/ginger-beer"
+   },
+   {
+    "type": "autre",
+    "libelle": "Pink Caribou (bière de printemps à l'hibiscus)",
+    "url": "https://www.richmousse.fr/product-page/bi%C3%A8re-de-printemps"
+   }
+  ],
+  "verifieLe": "2026-12-24",
+  "contact": {
+   "tel": "07 55 64 12 34",
+   "site": "https://www.richmousse.fr/",
+   "source": "https://www.richmousse.fr/contact",
+   "verifieLe": "2026-12-24"
+  }
  }
 ]

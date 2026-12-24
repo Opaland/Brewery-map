@@ -1,0 +1,161 @@
+[
+ {
+  "cle": "sirene:830548079",
+  "nom": "BRASSERIE ST AVOLD",
+  "communes": [
+   "SAINT-AVOLD",
+   "FAULQUEMONT"
+  ],
+  "departement": "57",
+  "adresses": [
+   "9 IMPASSE DE LA BASILIQUE 57500 SAINT-AVOLD",
+   "3 AVENUE ANDRE VIAUD 57380 FAULQUEMONT"
+  ],
+  "sources": [
+   "sirene"
+  ],
+  "personne": false,
+  "siren": "830548079",
+  "sirets": [
+   "83054807900011",
+   "83054807900037"
+  ],
+  "osm": [],
+  "lat": 49.096835403,
+  "lon": 6.7031605454,
+  "statut": "nouveau"
+ },
+ {
+  "cle": "sirene:914425376",
+  "nom": "BRASSERIE OVATA",
+  "communes": [
+   "BOUZONVILLE"
+  ],
+  "departement": "57",
+  "adresses": [
+   "ZI ST ELOI 57320 BOUZONVILLE"
+  ],
+  "sources": [
+   "sirene"
+  ],
+  "personne": false,
+  "siren": "914425376",
+  "sirets": [
+   "91442537600011"
+  ],
+  "osm": [],
+  "lat": 49.296991908,
+  "lon": 6.5577358311,
+  "statut": "nouveau"
+ },
+ {
+  "cle": "sirene:978196780",
+  "nom": "BRASSERIE SAINT REMI",
+  "communes": [
+   "KEDANGE-SUR-CANNER"
+  ],
+  "departement": "57",
+  "adresses": [
+   "9 RUE DE L'EGLISE 57920 KEDANGE-SUR-CANNER"
+  ],
+  "sources": [
+   "sirene"
+  ],
+  "personne": false,
+  "siren": "978196780",
+  "sirets": [
+   "97819678000016"
+  ],
+  "osm": [],
+  "lat": 49.308662121,
+  "lon": 6.3385309044,
+  "statut": "nouveau"
+ },
+ {
+  "cle": "sirene:814398814",
+  "nom": "SARL MALACURIA",
+  "communes": [
+   "MALAUCOURT-SUR-SEILLE"
+  ],
+  "departement": "57",
+  "adresses": [
+   "8 RUE PRINCIPALE 57590 MALAUCOURT-SUR-SEILLE"
+  ],
+  "sources": [
+   "sirene"
+  ],
+  "personne": false,
+  "siren": "814398814",
+  "sirets": [
+   "81439881400016"
+  ],
+  "osm": [],
+  "lat": 48.84133264,
+  "lon": 6.3586354727,
+  "statut": "nouveau"
+ },
+ {
+  "cle": "sirene:902397843",
+  "nom": "BRASSERIE RICH'MOUSSE",
+  "communes": [
+   "RICHEMONT"
+  ],
+  "departement": "57",
+  "adresses": [
+   "11 RUE DES FLEURS 57270 RICHEMONT"
+  ],
+  "sources": [
+   "sirene"
+  ],
+  "personne": false,
+  "siren": "902397843",
+  "sirets": [
+   "90239784300019"
+  ],
+  "osm": [],
+  "lat": 49.275182598,
+  "lon": 6.1625658664,
+  "statut": "nouveau"
+ },
+ {
+  "cle": "personne:6",
+  "nom": "YOOK BEER",
+  "communes": [
+   "VATIMONT"
+  ],
+  "departement": "57",
+  "adresses": [
+   "29 RUE PRINCIPALE 57580 VATIMONT"
+  ],
+  "sources": [
+   "sirene"
+  ],
+  "personne": true,
+  "sirets": [],
+  "osm": [],
+  "statut": "nouveau"
+ },
+ {
+  "cle": "node/4935952224",
+  "nom": "Brasserie Artisanale de Rodemack",
+  "communes": [
+   "Rodemack"
+  ],
+  "departement": "57",
+  "adresses": [
+   ""
+  ],
+  "sources": [
+   "osm"
+  ],
+  "personne": false,
+  "sirets": [],
+  "osm": [
+   "node/4935952224"
+  ],
+  "lat": 49.46821,
+  "lon": 6.23566,
+  "site": "http://www.b-a-r.fr/",
+  "statut": "nouveau"
+ }
+]

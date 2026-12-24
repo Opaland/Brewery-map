@@ -1,0 +1,102 @@
+[
+ [
+  {
+   "cle": "sirene:830548079",
+   "enseigne": "BRASSERIE ST AVOLD",
+   "dep": "57",
+   "communes": [
+    "SAINT-AVOLD",
+    "FAULQUEMONT"
+   ],
+   "adresses": [
+    "9 IMPASSE DE LA BASILIQUE 57500 SAINT-AVOLD",
+    "3 AVENUE ANDRE VIAUD 57380 FAULQUEMONT"
+   ],
+   "osm": [],
+   "statut": "nouveau"
+  },
+  {
+   "cle": "sirene:914425376",
+   "enseigne": "BRASSERIE OVATA",
+   "dep": "57",
+   "communes": [
+    "BOUZONVILLE"
+   ],
+   "adresses": [
+    "ZI ST ELOI 57320 BOUZONVILLE"
+   ],
+   "osm": [],
+   "statut": "nouveau"
+  },
+  {
+   "cle": "sirene:978196780",
+   "enseigne": "BRASSERIE SAINT REMI",
+   "dep": "57",
+   "communes": [
+    "KEDANGE-SUR-CANNER"
+   ],
+   "adresses": [
+    "9 RUE DE L'EGLISE 57920 KEDANGE-SUR-CANNER"
+   ],
+   "osm": [],
+   "statut": "nouveau"
+  },
+  {
+   "cle": "sirene:814398814",
+   "enseigne": "SARL MALACURIA",
+   "dep": "57",
+   "communes": [
+    "MALAUCOURT-SUR-SEILLE"
+   ],
+   "adresses": [
+    "8 RUE PRINCIPALE 57590 MALAUCOURT-SUR-SEILLE"
+   ],
+   "osm": [],
+   "statut": "nouveau"
+  },
+  {
+   "cle": "sirene:902397843",
+   "enseigne": "BRASSERIE RICH'MOUSSE",
+   "dep": "57",
+   "communes": [
+    "RICHEMONT"
+   ],
+   "adresses": [
+    "11 RUE DES FLEURS 57270 RICHEMONT"
+   ],
+   "osm": [],
+   "statut": "nouveau"
+  }
+ ],
+ [
+  {
+   "cle": "personne:6",
+   "enseigne": "YOOK BEER (entrepreneur individuel : ne recopie jamais le nom de la personne ni son SIREN)",
+   "dep": "57",
+   "communes": [
+    "VATIMONT"
+   ],
+   "adresses": [
+    "29 RUE PRINCIPALE 57580 VATIMONT"
+   ],
+   "osm": [],
+   "statut": "nouveau"
+  },
+  {
+   "cle": "node/4935952224",
+   "enseigne": "Brasserie Artisanale de Rodemack",
+   "dep": "57",
+   "communes": [
+    "Rodemack"
+   ],
+   "adresses": [
+    ""
+   ],
+   "osm": [
+    "node/4935952224"
+   ],
+   "site": "http://www.b-a-r.fr/",
+   "statut": "nouveau"
+  }
+ ]
+]
