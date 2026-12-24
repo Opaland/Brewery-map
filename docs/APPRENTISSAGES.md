@@ -151,6 +151,19 @@ pourquoi.
   (22/12, 55-r2 : le lecteur en voyait une sur ladunoise.fr ; rien de tel dans le
   HTML). Il lit par résumé, et le résumé peut lui en prêter une. Parade : `grep`
   le HTML brut avant de la signaler à Cédric comme un contenu détourné.
+- **Une ouverture annoncée comme « projet » ne fait pas une catégorie 1** (24/12,
+  57-r2 : Rich'Mousse annonçait « parmi ses nouveaux projets » de 2026 un bar le
+  vendredi, sans lieu ni heures ; persona Cédric). Parade : la catégorie vient de
+  ce qui est établi (ici la vente, sur les pages produit, qui deviennent `src`) ;
+  l'annonce va dans la note, sans date.
+- **Un widget de semaine n'établit pas une activité** (24/12, Ovata : la fiche
+  mosl.fr affiche « du 21/12 au 27/12/2026 » quelle que soit la brasserie). Parade :
+  chercher une date écrite par la brasserie ou une date de mise à jour de la fiche
+  d'office (« Point d'intérêt mis à jour le » sur Cirkwi).
+- **Une description d'office peut être tronquée dans le HTML visible** (24/12,
+  Rodemack : les tartes flambées du vendredi n'étaient que dans la description
+  complète du JSON-LD de Cirkwi). Parade : relire aussi `"description":` dans le
+  HTML brut.
 
 ## Le dépôt et la CI
 
