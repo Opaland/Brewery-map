@@ -164,6 +164,13 @@ pourquoi.
   Rodemack : les tartes flambées du vendredi n'étaient que dans la description
   complète du JSON-LD de Cirkwi). Parade : relire aussi `"description":` dans le
   HTML brut.
+- **Une note ne doit pas contredire sa catégorie, ni présenter un projet comme acquis**
+  (24/12, code review de 57-r2 : les tartes flambées du vendredi sous « Acheter
+  seulement » ; « annonce aussi un bar le vendredi » pour un « projet » ; un seul
+  lieu de retrait quand le site en nomme deux). Parade : relire chaque note à côté
+  de sa catégorie ; dire « parmi ses projets » ; une donnée qui ne tient pas la
+  catégorie est suivie de ce que la source ne dit pas. Une fiche déjà mergée se
+  corrige par un lot de propositions (`outils/curation.ts`), jamais par `rendre`.
 
 ## Le dépôt et la CI
 
