@@ -30,9 +30,10 @@ const titre = (bloc: Bloc) => {
  * L'état à l'instant de l'ouverture de la fiche (S19, Hugo) : d'après les
  * créneaux publiés, jamais affirmé quand la source ne dit rien du jour.
  */
-function Maintenant({ blocs, bloc, maintenant }: { blocs: Blocs; bloc: Bloc; maintenant: Date }) {
+function Maintenant({ blocs, bloc, maintenant, departement }: { blocs: Blocs; bloc: Bloc; maintenant: Date; departement: string }) {
   // Tous les blocs de la nature : celui de la saison du jour décide (S299).
-  const m = ouvertMaintenant(blocs, maintenant, bloc.nature)
+  // Le département dit les jours fériés locaux (S429, #448).
+  const m = ouvertMaintenant(blocs, maintenant, bloc.nature, departement)
   // L'heure de référence est écrite : une fiche restée ouverte ne prétend
   // pas dire « maintenant » une heure plus tard (revue code S19).
   const heure = formaterHeure(heureDeParis(maintenant))
@@ -44,7 +45,7 @@ function Maintenant({ blocs, bloc, maintenant }: { blocs: Blocs; bloc: Bloc; mai
   const texte = {
     ouvert: t('ouvert{jusqua}, d’après les horaires publiés.', { jusqua }),
     'sous-reserve': phraseSousReserve(m),
-    ferme: `${t('fermé, d’après les horaires publiés.')} ${phraseProchaine(blocs, bloc.nature, maintenant)}`,
+    ferme: `${t('fermé, d’après les horaires publiés.')} ${phraseProchaine(blocs, bloc.nature, maintenant, departement)}`,
     inconnu: phraseInconnu(m),
   }[m.etat]
   return (
@@ -55,10 +56,22 @@ function Maintenant({ blocs, bloc, maintenant }: { blocs: Blocs; bloc: Bloc; mai
   )
 }
 
-function Tableau({ blocs, bloc, maintenant, avecMaintenant }: { blocs: Blocs; bloc: Bloc; maintenant: Date; avecMaintenant: boolean }) {
+function Tableau({
+  blocs,
+  bloc,
+  maintenant,
+  departement,
+  avecMaintenant,
+}: {
+  blocs: Blocs
+  bloc: Bloc
+  maintenant: Date
+  departement: string
+  avecMaintenant: boolean
+}) {
   return (
     <div className="horaires-bloc">
-      {avecMaintenant && <Maintenant blocs={blocs} bloc={bloc} maintenant={maintenant} />}
+      {avecMaintenant && <Maintenant blocs={blocs} bloc={bloc} maintenant={maintenant} departement={departement} />}
       {bloc.remarque !== undefined && (
         <p className="horaires-remarque" data-testid="horaires-remarque">
           <strong>{t('À savoir :')}</strong> <EnFrancais>{bloc.remarque}</EnFrancais>
@@ -120,6 +133,7 @@ export function Horaires({
             blocs={blocs}
             bloc={b}
             maintenant={instant}
+            departement={brasserie.d}
             // L'état de la nature en tête est déjà dit par « En bref » (S312).
             avecMaintenant={b.nature !== enTete && (duJour === undefined ? premier : duJour === b)}
           />

@@ -82,11 +82,11 @@ function etat(b: Brasserie, bloc: Bloc, instant: Date): string {
       ? t('À {heure} (heure de Paris), accueil du public : ', { heure })
       : t('À {heure} (heure de Paris), vente : ', { heure })
   // Tous les blocs de la nature : celui de la saison du jour décide (S299).
-  const m = ouvertMaintenant(b.horaires, instant, bloc.nature)
+  const m = ouvertMaintenant(b.horaires, instant, bloc.nature, b.d)
   const jusqua = m.jusqua === undefined ? '' : t(' jusqu’à {heure}', { heure: formaterHeure(m.jusqua) })
   if (m.etat === 'ouvert') return debut + t('ouvert{jusqua}, d’après les horaires publiés.', { jusqua })
   if (m.etat === 'sous-reserve') return debut + phraseSousReserve(m)
   if (m.etat === 'inconnu')
     return debut + phraseInconnu(m)
-  return `${debut}${t('fermé, d’après les horaires publiés.')} ${phraseProchaine(b.horaires ?? [bloc], bloc.nature, instant)}`
+  return `${debut}${t('fermé, d’après les horaires publiés.')} ${phraseProchaine(b.horaires ?? [bloc], bloc.nature, instant, b.d)}`
 }

@@ -168,7 +168,7 @@ function raisonsDesFiltres(brasserie: Brasserie, f: Filtres): Raison[] {
  */
 function jugeCeWeekEnd(brasserie: Brasserie, jours: readonly JourDate[]): 'ouverte' | 'fermee' | 'muette' | 'sans-horaires' {
   if ((brasserie.horaires ?? []).length === 0) return 'sans-horaires'
-  const parJour = jours.map((j) => (['accueil', 'vente'] as const).map((nature) => ouvertLe(brasserie.horaires, j, nature)))
+  const parJour = jours.map((j) => (['accueil', 'vente'] as const).map((nature) => ouvertLe(brasserie.horaires, j, nature, brasserie.d)))
   if (parJour.some((lus) => lus.some((o) => o === 'oui' || o === 'sous-reserve'))) return 'ouverte'
   // Fermée seulement si chaque jour est dit fermé : un dimanche non dit
   // laisse le week-end inconnu.

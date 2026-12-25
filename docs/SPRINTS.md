@@ -3342,3 +3342,21 @@ Le lancement mensuel de `relecture-ia.yml` relit aussi les fiches sans bière (`
 ## S381 — Le mot du mois dans l'application *(23/12, backlog autonome, #324)*
 
 Le build lit `curation/ia/mot-du-mois-*.json` (`build/mot-du-mois.ts`, module `virtual:mot-du-mois`) et retient le mois le plus récent qui remplit trois conditions : vérifié, sans écart, et qui passe la grille « Loi Évin » de S409. Seuls le mois, la date de rédaction et le texte entrent dans la page. Un fichier invalide fait échouer le build en le nommant. « Quoi de neuf ? » affiche le mot après la liste, séparé d'un filet : « Rédigé le {date} par une IA (Claude). Ses chiffres, vérifiés, sont ceux de ce jour-là. » (code review du 23/12 : « puis relu par Cédric » retiré, aucun code ne le garantit) En anglais, la ligne est traduite et dit « Available in French only. » ; le texte reste en français (`lang="fr"`, #326). La revue adverse a trouvé que le mot de décembre ne passe pas la grille : rien ne s'affiche avant le prochain mot accepté. Persona Emma : quatre gênes corrigées. Le reste est dans #442. Story : `docs/stories/S381.md`.
+
+## S429 — Le 26 décembre, férié en Alsace-Moselle *(25/12, backlog autonome, #448)*
+
+`jourFerie` prend le département de la fiche (`b.d`). En Moselle, dans le Bas-Rhin et le Haut-Rhin, le 26 décembre est la Saint-Étienne, jour férié du droit local (code du travail, L3134-13). Ces fonctions reçoivent le département :
+- la ligne de liste ;
+- « En bref » ;
+- le tableau des horaires ;
+- la prochaine ouverture ;
+- le filtre « ouvertes ce week-end ».
+
+Ce jour-là, elles disent « sous réserve (Saint-Étienne, jour férié) » au lieu d'un « ouvert » sec, comme un 25 décembre. Hors de ces trois départements, le 26 reste un jour ordinaire. Le Vendredi saint n'est pas fait : il n'est férié que dans les communes qui ont un temple protestant ou une église mixte. Le dépôt n'a pas cette liste, donc la question reste à Cédric (#448).
+
+Revues :
+- **Revue adverse** : le test du tableau ne montait pas la partie visée, car la fiche n'avait qu'une nature. Un test à deux natures l'a remplacé.
+- **Persona Hugo** : en anglais, la ligne de liste disait « subject to the note » un jour férié sans remarque. Elle dit maintenant « to be confirmed ».
+- **Restes, hors S429** : trois fiches dont la remarque contredit la grille (#450).
+
+Story : `docs/stories/S429.md`.
