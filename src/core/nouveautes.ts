@@ -10,9 +10,9 @@
  */
 export const DONNEES = {
   /** Les 16 premiers caractères du SHA-256 de `data/breweries.json`. */
-  empreinte: '6daf01d3052552f4',
+  empreinte: '243a7a6925bd00bd',
   phrase:
-    'Fiches vérifiées : 151 complétées les 18 et 19 octobre 2026, d’après leur propre site ; 353 placées au centre de leur commune selon l’IGN, faute d’adresse vérifiée ; 817 brasseries ajoutées en Normandie, en Bretagne, dans les Pays de la Loire, en Centre-Val de Loire, en Auvergne-Rhône-Alpes, en Bourgogne-Franche-Comté, en Provence-Alpes-Côte d’Azur, en Corse, dans les Hauts-de-France, en Île-de-France, dans le Grand Est, en Nouvelle-Aquitaine et en Occitanie.',
+    'Fiches vérifiées : 151 complétées les 18 et 19 octobre 2026, d’après leur propre site ; 354 placées au centre de leur commune selon l’IGN, faute d’adresse vérifiée ; 819 brasseries ajoutées en Normandie, en Bretagne, dans les Pays de la Loire, en Centre-Val de Loire, en Auvergne-Rhône-Alpes, en Bourgogne-Franche-Comté, en Provence-Alpes-Côte d’Azur, en Corse, dans les Hauts-de-France, en Île-de-France, dans le Grand Est, en Nouvelle-Aquitaine et en Occitanie.',
 } as const
 
 export interface Nouveaute {
@@ -23,6 +23,7 @@ export interface Nouveaute {
 
 /** Les plus récentes d'abord. */
 export const NOUVEAUTES: readonly Nouveaute[] = [
+  { date: '2026-12-25', texte: '2 brasseries de plus dans le Bas-Rhin, d’après leur site ou l’office de tourisme.' },
   { date: '2026-12-24', texte: '3 brasseries de plus en Moselle, d’après leur site ou l’office de tourisme.' },
   { date: '2026-12-22', texte: '1 brasserie de plus dans la Meuse, d’après son site.' },
   { date: '2026-12-21', texte: '2 brasseries de plus en Meurthe-et-Moselle, d’après un office de tourisme.' },

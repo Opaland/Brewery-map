@@ -171,6 +171,16 @@ pourquoi.
   de sa catégorie ; dire « parmi ses projets » ; une donnée qui ne tient pas la
   catégorie est suivie de ce que la source ne dit pas. Une fiche déjà mergée se
   corrige par un lot de propositions (`outils/curation.ts`), jamais par `rendre`.
+- **Une liste Untappd lue n'est triée que par popularité** (25/12, 67-r2 : « bières
+  ajoutées au plus tard en 2022 » tiré des 25 bières les plus populaires ; persona
+  Cédric). Parade : ne rien dater d'une liste coupée ; une date de guide au 1er
+  janvier (`datePublished` 2025-01-01) est une date par défaut, à dire comme telle.
+- **Un écran « Êtes-vous majeur ? » peut être une fenêtre posée sur une page déjà
+  servie** (25/12, Meteor : tout le texte est dans le HTML reçu). Ce n'est pas une
+  vérification à passer : lire le HTML brut suffit, sans rien envoyer.
+- **Le géocodeur ne connaît pas toujours un numéro bis** (25/12, « 1b rue du
+  Général Gouraud » : seul le « 1 » est dans la BAN). Parade : garder l'adresse lue,
+  la fiche part au centre ; ne pas réécrire l'adresse pour la placer.
 
 ## Le dépôt et la CI
 

@@ -1,0 +1,94 @@
+[
+ [
+  {
+   "cle": "sirene:889080693",
+   "enseigne": "BRASSERIE LE REFUGE",
+   "dep": "67",
+   "communes": [
+    "HAGUENAU"
+   ],
+   "adresses": [
+    "1 RUE MAURICE KOECHLIN 67500 HAGUENAU"
+   ],
+   "osm": [],
+   "statut": "nouveau"
+  },
+  {
+   "cle": "sirene:813137551",
+   "enseigne": "BRASSERIE LA NARCOSE",
+   "dep": "67",
+   "communes": [
+    "SCHARRACHBERGHEIM-IRMSTETT"
+   ],
+   "adresses": [
+    "88 RUE PRINCIPALE 67310 SCHARRACHBERGHEIM-IRMSTETT"
+   ],
+   "osm": [
+    "node/2570243608"
+   ],
+   "statut": "nouveau"
+  },
+  {
+   "cle": "sirene:901427914",
+   "enseigne": "BRASSERIE LA HOUBLONNIERE",
+   "dep": "67",
+   "communes": [
+    "WINGERSHEIM LES QUATRE BANS"
+   ],
+   "adresses": [
+    "1 RUE DES JARDINS 67170 WINGERSHEIM LES QUATRE BANS"
+   ],
+   "osm": [],
+   "statut": "nouveau"
+  },
+  {
+   "cle": "sirene:334926086",
+   "enseigne": "BRASSERIE DE SAINT-PIERRE",
+   "dep": "67",
+   "communes": [
+    "SAINT-PIERRE"
+   ],
+   "adresses": [
+    "30 RUE PRINCIPALE 67140 SAINT-PIERRE"
+   ],
+   "osm": [
+    "node/14057989128"
+   ],
+   "site": "https://www.lasaintpierre.com/",
+   "statut": "nouveau"
+  },
+  {
+   "cle": "sirene:818823239",
+   "enseigne": "BRASSERIE 3 MATS",
+   "dep": "67",
+   "communes": [
+    "STRASBOURG"
+   ],
+   "adresses": [
+    "PARC D'ACTIVITE ARTISANALE 8 RUE JEAN-HENRI LAMBERT 67100 STRASBOURG"
+   ],
+   "osm": [
+    "node/13644756121"
+   ],
+   "site": "https://www.brasserie3mats.com/",
+   "statut": "nouveau"
+  }
+ ],
+ [
+  {
+   "cle": "node/3419542697",
+   "enseigne": "Météor",
+   "dep": "67",
+   "communes": [
+    "Hochfelden"
+   ],
+   "adresses": [
+    ""
+   ],
+   "osm": [
+    "node/3419542697"
+   ],
+   "statut": "nouveau"
+  }
+ ]
+]

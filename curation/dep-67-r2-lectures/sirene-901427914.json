@@ -1,0 +1,98 @@
+{
+ "candidat": "sirene:901427914",
+ "ajout": {
+  "fiche": {
+   "n": "Brasserie La Houblonnière",
+   "c": "Wingersheim les Quatre Bans",
+   "d": "67",
+   "lat": 48.72022,
+   "lon": 7.63593,
+   "km": 402.5,
+   "cat": 2,
+   "conf": "moyenne",
+   "note": "D'après Visit Alsace, la brasserie, dont le houblon vient de la ferme familiale, vend ses bières à son magasin à la ferme, ouvert le vendredi en fin de journée et le samedi matin.",
+   "addr": "1 rue des Jardins, 67170 Wingersheim les Quatre Bans",
+   "src": "https://www.visit.alsace/243001621-brasserie-la-houblonniere/",
+   "coordPrecision": "address",
+   "beers": [
+    {
+     "type": "ipa",
+     "libelle": "La Chinook",
+     "url": "https://untappd.com/b/brasserie-la-houblonniere-la-chinook/3213251"
+    },
+    {
+     "type": "autre",
+     "libelle": "Hop'Land (Pale Ale)",
+     "url": "https://untappd.com/b/brasserie-la-houblonniere-hop-land/4091703"
+    },
+    {
+     "type": "blonde",
+     "libelle": "L'aramis",
+     "url": "https://untappd.com/b/brasserie-la-houblonniere-l-aramis/3359257"
+    },
+    {
+     "type": "ambree",
+     "libelle": "La Triskel",
+     "url": "https://untappd.com/b/brasserie-la-houblonniere-la-triskel/3395522"
+    },
+    {
+     "type": "blanche",
+     "libelle": "La Tradition",
+     "url": "https://untappd.com/b/brasserie-la-houblonniere-la-tradition/3449980"
+    },
+    {
+     "type": "blonde",
+     "libelle": "La Jasmin",
+     "url": "https://untappd.com/b/brasserie-la-houblonniere-la-jasmin/3453164"
+    },
+    {
+     "type": "autre",
+     "libelle": "La Mistral (bière d'hiver)",
+     "url": "https://untappd.com/b/brasserie-la-houblonniere-la-mistral/3623137"
+    },
+    {
+     "type": "ipa",
+     "libelle": "La Biere Des Epicieres",
+     "url": "https://untappd.com/b/brasserie-la-houblonniere-la-biere-des-epicieres/3961258"
+    },
+    {
+     "type": "autre",
+     "libelle": "L'éphémère (bière aux fruits)",
+     "url": "https://untappd.com/b/brasserie-la-houblonniere-l-ephemere/4950663"
+    }
+   ],
+   "contact": {
+    "tel": "03 88 51 44 41",
+    "source": "https://wingersheim4bans.payszorn.com/tourisme/hebergement-restauration-microbrasseries/micro-brasserie",
+    "verifieLe": "2026-12-25"
+   },
+   "horaires": [
+    {
+     "nature": "vente",
+     "source": "https://www.visit.alsace/243001621-brasserie-la-houblonniere/",
+     "ven": [
+      [
+       "17:00",
+       "19:00"
+      ]
+     ],
+     "sam": [
+      [
+       "09:00",
+       "12:00"
+      ]
+     ],
+     "verifieLe": "2026-12-25"
+    }
+   ]
+  },
+  "verifieLe": "2026-12-25",
+  "sources": [
+   "https://www.visit.alsace/243001621-brasserie-la-houblonniere/",
+   "https://wingersheim4bans.payszorn.com/tourisme/hebergement-restauration-microbrasseries/micro-brasserie",
+   "https://data.geopf.fr/geocodage/search?q=1+rue+des+Jardins%2C+67170+Wingersheim+les+Quatre+Bans&limit=5"
+  ],
+  "extrait": "Boutique ouverte le vendredi de 17h à 19h et le samedi de 9h à 12h.",
+  "choix": "Fiche de Visit Alsace (agence d'attractivité, vaut un office : confiance moyenne), lue le 25/12/2026 ; elle nomme le fondateur, non recopié. Activité : la communauté de communes du Pays de la Zorn annonce la Fête du Houblon organisée par la brasserie les 5 et 6 septembre 2026 (https://www.payszorn.com/actualites/fete-du-houblon-5) ; Untappd y a ajouté une bière en août 2026. Aucun site officiel trouvé. Téléphone : le fixe du bloc de la brasserie sur la page de la commune (« Tél : 03 88 51 44 41 - 06 43 04 55 22 ») ; le portable de la même ligne n'est pas repris (S374). Bières : Untappd, type d'après le style (typeDuStyleUntappd) ; « Blanche à L'argousier Slush », une boisson glacée, écartée. Visit Alsace annonce « 6 sortes de bière » ; Untappd en liste davantage, dont L'éphémère, peut-être passagère (persona Cédric) : les neuf sont gardées, sans promesse de disponibilité."
+ }
+}

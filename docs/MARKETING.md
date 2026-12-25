@@ -15,7 +15,7 @@ sait pas**. C'est la promesse, et elle tient parce que chaque fiche cite sa
 source. L'honnêteté est l'argument, pas une contrainte.
 
 Les trois preuves à montrer partout :
-1. **Toute la France** en un geste : 973 fiches vérifiées et 524 brasseries
+1. **Toute la France** en un geste : 975 fiches vérifiées et 523 brasseries
    repérées sur OpenStreetMap.
 2. **Zéro compte, zéro pub, zéro traceur** ; la position reste dans le
    téléphone.

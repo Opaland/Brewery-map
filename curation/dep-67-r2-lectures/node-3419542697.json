@@ -1,0 +1,78 @@
+{
+ "candidat": "node/3419542697",
+ "ajout": {
+  "fiche": {
+   "n": "Brasserie Meteor",
+   "c": "Hochfelden",
+   "d": "67",
+   "lat": 48.74653,
+   "lon": 7.57211,
+   "km": 402.4,
+   "cat": 2,
+   "conf": "moyenne",
+   "note": "La Villa Meteor, lieu de visite de la brasserie, a une boutique où l'on retrouve toute la gamme de bières ; la visite se termine au bar par une dégustation. Les jours d'ouverture changent selon la saison, le samedi n'est pas toujours ouvert, et la Villa fait une trêve en hiver : en 2026, elle a commencé le 25 décembre, avec une réouverture annoncée en 2027 sans date. Vérifier avant de venir. Téléphone de la Villa d'après le site : 03 88 02 22 44.",
+   "addr": "1b rue du Général Gouraud, 67270 Hochfelden",
+   "src": "https://www.brasserie-meteor.fr/villa-meteor/",
+   "coordPrecision": "centre",
+   "beers": [
+    {
+     "type": "lager",
+     "libelle": "Meteor Pils",
+     "url": "https://www.brasserie-meteor.fr/nos-bieres/meteor-pils/"
+    },
+    {
+     "type": "lager",
+     "libelle": "Meteor Lager",
+     "url": "https://www.brasserie-meteor.fr/nos-bieres/meteor-lager/"
+    },
+    {
+     "type": "blanche",
+     "libelle": "Meteor Blanche",
+     "url": "https://www.brasserie-meteor.fr/nos-bieres/meteor-blanche/"
+    },
+    {
+     "type": "autre",
+     "libelle": "Meteor Dégustation (bière de garde)",
+     "url": "https://www.brasserie-meteor.fr/nos-bieres/meteor-blonde-de-garde/"
+    },
+    {
+     "type": "ipa",
+     "libelle": "Meteor IPA",
+     "url": "https://www.brasserie-meteor.fr/nos-bieres/meteor-ipa/"
+    },
+    {
+     "type": "ipa",
+     "libelle": "Meteor White IPA",
+     "url": "https://www.brasserie-meteor.fr/nos-bieres/meteor-white-ipa/"
+    },
+    {
+     "type": "autre",
+     "libelle": "Meteor Hefeweizen (bière de blé)",
+     "url": "https://www.brasserie-meteor.fr/nos-bieres/meteor-hefeweizen/"
+    },
+    {
+     "type": "autre",
+     "libelle": "Meteor Triple (bière triple)",
+     "url": "https://www.brasserie-meteor.fr/nos-bieres/meteor-triple/"
+    },
+    {
+     "type": "autre",
+     "libelle": "Meteor Cerise (bière à la cerise)",
+     "url": "https://www.brasserie-meteor.fr/nos-bieres/meteor-cerise/"
+    }
+   ],
+   "contact": {
+    "site": "https://www.brasserie-meteor.fr/",
+    "source": "https://www.brasserie-meteor.fr/villa-meteor/",
+    "verifieLe": "2026-12-25"
+   }
+  },
+  "verifieLe": "2026-12-25",
+  "sources": [
+   "https://www.brasserie-meteor.fr/villa-meteor/",
+   "https://data.geopf.fr/geocodage/search?q=Hochfelden&type=municipality&limit=5"
+  ],
+  "extrait": "notre gamme de bières, des objets collector, des produits gourmands",
+  "choix": "Site officiel lu le 25/12/2026 (la connexion était refusée le 03/11). L'écran « Êtes-vous majeur ? » est une fenêtre posée sur une page déjà servie en entier : rien n'est contourné. Catégorie 2 et non 1 : le bar est la dernière des sept étapes de la visite (« Le bar pour une dégustation de nos bières »), la boutique vend la gamme ; leçon du 06/11. Activité : la page affiche les horaires de la saison 2026. Horaires non repris : grille par période (« Octobre – Novembre » du mercredi au vendredi et le dimanche, « Décembre » du mardi au samedi et le dimanche), avec une « Trêve hivernale à partir du 25 décembre et réouverture en 2027 ». Téléphone : écrit « 03.88.02.22.44 » sur la page, que `controler` ne relit pas ; il passe dans la note (leçon). Le 03 88 06 59 99 est celui de l'office, écarté. Untappd non repris : absent de la page source. Bières : les neuf pages produit de « Nos bières », chacune lue le 25/12/2026 ; type d'après le titre de la page (« La bière pils », « Bière blonde » pour la Lager, « Bière blanche », « Bière IPA », « Bière blanche houblonnée » pour la White IPA) ; style dans le libellé sinon. La page « meteor-blonde-de-garde » s'intitule « Meteor Dégustation », nom repris. Persona Cédric : la note dit que le samedi n'est pas toujours ouvert et la trêve d'hiver, sans date qui se périme ; un « BIERGARTEN » annoncé en 2026 n'a pas été lu, aucune catégorie 1 n'en est tirée. Persona Hugo : la trêve commence le jour de la lecture ; la note la date au passé (« en 2026, elle a commencé le 25 décembre »), une phrase qui reste vraie ; pas de bloc d'horaires « fermé » : `jusquau` demande une date entière que la page n'écrit pas."
+ }
+}
