@@ -14,7 +14,7 @@ où reprendre.
 | Département en cours | relances, la plus ancienne d'abord : la prochaine est la suivante des autres « à relancer » (la plus ancienne d'abord) |
 | Essais sur ce département | 0 |
 | Issue du département | aucune ouverte pour les relances sans fiche ; #311 (Jura) et #308 (le 90) attendent Cédric |
-| Dernier département terminé | relance de la Moselle, 57-r2 (24/12) : Brasserie artisanale Yook Beer (Vatimont, catégorie 1, d'après l'office), Brasserie Artisanale de Rodemack (catégorie 2, d'après l'office, trois bières) et Brasserie Rich'Mousse (Norroy-le-Veneur, catégorie 2, d'après son site, dix bières) ; **973 fiches dans 94 départements**, OSM à 524. Ovata et Malacuria « à relancer » (rien de daté de moins de deux ans) ; St Avold et Saint Rémi écartées. Suivante : la plus ancienne des autres « à relancer » |
+| Dernier département terminé | relance du Bas-Rhin, 67-r2 (25/12) : Brasserie Meteor (Hochfelden, catégorie 2, au centre de la commune : « 1b » absent de la BAN) et Brasserie La Houblonnière (Wingersheim les Quatre Bans, catégorie 2, d'après Visit Alsace) ; **975 fiches dans 94 départements**, OSM à 523. La Narcose, La Saint-Pierre et Le Refuge « à relancer » (rien de daté de moins de deux ans, ou site en 403) ; 3 Mâts en liquidation (#447, son point OSM attend Cédric) ; #448, fériés d'Alsace-Moselle (persona Hugo). Suivante : 68-r2 (Haut-Rhin) |
 
 **File** : les relances « à relancer », un département par jour, puis
 compléter les fiches existantes (téléphones, horaires, bières).

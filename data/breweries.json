@@ -36905,5 +36905,158 @@
    "source": "https://www.richmousse.fr/contact",
    "verifieLe": "2026-12-24"
   }
+ },
+ {
+  "n": "Brasserie Meteor",
+  "c": "Hochfelden",
+  "d": "67",
+  "lat": 48.74653,
+  "lon": 7.57211,
+  "km": 402.4,
+  "cat": 2,
+  "conf": "moyenne",
+  "note": "La Villa Meteor, lieu de visite de la brasserie, a une boutique où l'on retrouve toute la gamme de bières ; la visite se termine au bar par une dégustation. Les jours d'ouverture changent selon la saison, le samedi n'est pas toujours ouvert, et la Villa fait une trêve en hiver : en 2026, elle a commencé le 25 décembre, avec une réouverture annoncée en 2027 sans date. Vérifier avant de venir. Téléphone de la Villa d'après le site : 03 88 02 22 44.",
+  "addr": "1b rue du Général Gouraud, 67270 Hochfelden",
+  "src": "https://www.brasserie-meteor.fr/villa-meteor/",
+  "coordPrecision": "centre",
+  "beers": [
+   {
+    "type": "lager",
+    "libelle": "Meteor Pils",
+    "url": "https://www.brasserie-meteor.fr/nos-bieres/meteor-pils/"
+   },
+   {
+    "type": "lager",
+    "libelle": "Meteor Lager",
+    "url": "https://www.brasserie-meteor.fr/nos-bieres/meteor-lager/"
+   },
+   {
+    "type": "blanche",
+    "libelle": "Meteor Blanche",
+    "url": "https://www.brasserie-meteor.fr/nos-bieres/meteor-blanche/"
+   },
+   {
+    "type": "autre",
+    "libelle": "Meteor Dégustation (bière de garde)",
+    "url": "https://www.brasserie-meteor.fr/nos-bieres/meteor-blonde-de-garde/"
+   },
+   {
+    "type": "ipa",
+    "libelle": "Meteor IPA",
+    "url": "https://www.brasserie-meteor.fr/nos-bieres/meteor-ipa/"
+   },
+   {
+    "type": "ipa",
+    "libelle": "Meteor White IPA",
+    "url": "https://www.brasserie-meteor.fr/nos-bieres/meteor-white-ipa/"
+   },
+   {
+    "type": "autre",
+    "libelle": "Meteor Hefeweizen (bière de blé)",
+    "url": "https://www.brasserie-meteor.fr/nos-bieres/meteor-hefeweizen/"
+   },
+   {
+    "type": "autre",
+    "libelle": "Meteor Triple (bière triple)",
+    "url": "https://www.brasserie-meteor.fr/nos-bieres/meteor-triple/"
+   },
+   {
+    "type": "autre",
+    "libelle": "Meteor Cerise (bière à la cerise)",
+    "url": "https://www.brasserie-meteor.fr/nos-bieres/meteor-cerise/"
+   }
+  ],
+  "verifieLe": "2026-12-25",
+  "contact": {
+   "site": "https://www.brasserie-meteor.fr/",
+   "source": "https://www.brasserie-meteor.fr/villa-meteor/",
+   "verifieLe": "2026-12-25"
+  }
+ },
+ {
+  "n": "Brasserie La Houblonnière",
+  "c": "Wingersheim les Quatre Bans",
+  "d": "67",
+  "lat": 48.72022,
+  "lon": 7.63593,
+  "km": 402.5,
+  "cat": 2,
+  "conf": "moyenne",
+  "note": "D'après Visit Alsace, la brasserie, dont le houblon vient de la ferme familiale, vend ses bières à son magasin à la ferme, ouvert le vendredi en fin de journée et le samedi matin.",
+  "addr": "1 rue des Jardins, 67170 Wingersheim les Quatre Bans",
+  "src": "https://www.visit.alsace/243001621-brasserie-la-houblonniere/",
+  "coordPrecision": "address",
+  "beers": [
+   {
+    "type": "ipa",
+    "libelle": "La Chinook",
+    "url": "https://untappd.com/b/brasserie-la-houblonniere-la-chinook/3213251"
+   },
+   {
+    "type": "autre",
+    "libelle": "Hop'Land (Pale Ale)",
+    "url": "https://untappd.com/b/brasserie-la-houblonniere-hop-land/4091703"
+   },
+   {
+    "type": "blonde",
+    "libelle": "L'aramis",
+    "url": "https://untappd.com/b/brasserie-la-houblonniere-l-aramis/3359257"
+   },
+   {
+    "type": "ambree",
+    "libelle": "La Triskel",
+    "url": "https://untappd.com/b/brasserie-la-houblonniere-la-triskel/3395522"
+   },
+   {
+    "type": "blanche",
+    "libelle": "La Tradition",
+    "url": "https://untappd.com/b/brasserie-la-houblonniere-la-tradition/3449980"
+   },
+   {
+    "type": "blonde",
+    "libelle": "La Jasmin",
+    "url": "https://untappd.com/b/brasserie-la-houblonniere-la-jasmin/3453164"
+   },
+   {
+    "type": "autre",
+    "libelle": "La Mistral (bière d'hiver)",
+    "url": "https://untappd.com/b/brasserie-la-houblonniere-la-mistral/3623137"
+   },
+   {
+    "type": "ipa",
+    "libelle": "La Biere Des Epicieres",
+    "url": "https://untappd.com/b/brasserie-la-houblonniere-la-biere-des-epicieres/3961258"
+   },
+   {
+    "type": "autre",
+    "libelle": "L'éphémère (bière aux fruits)",
+    "url": "https://untappd.com/b/brasserie-la-houblonniere-l-ephemere/4950663"
+   }
+  ],
+  "verifieLe": "2026-12-25",
+  "contact": {
+   "tel": "03 88 51 44 41",
+   "source": "https://wingersheim4bans.payszorn.com/tourisme/hebergement-restauration-microbrasseries/micro-brasserie",
+   "verifieLe": "2026-12-25"
+  },
+  "horaires": [
+   {
+    "nature": "vente",
+    "ven": [
+     [
+      "17:00",
+      "19:00"
+     ]
+    ],
+    "sam": [
+     [
+      "09:00",
+      "12:00"
+     ]
+    ],
+    "source": "https://www.visit.alsace/243001621-brasserie-la-houblonniere/",
+    "verifieLe": "2026-12-25"
+   }
+  ]
  }
 ]

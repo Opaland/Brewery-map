@@ -1,0 +1,146 @@
+[
+ {
+  "cle": "node/3419542697",
+  "n": "Brasserie Meteor",
+  "c": "Hochfelden",
+  "adresse": "1b rue du Général Gouraud, 67270 Hochfelden",
+  "cat": 2,
+  "conf": "moyenne",
+  "note": "La Villa Meteor, lieu de visite de la brasserie, a une boutique où l'on retrouve toute la gamme de bières ; la visite se termine au bar par une dégustation. Les jours d'ouverture changent selon la saison, le samedi n'est pas toujours ouvert, et la Villa fait une trêve en hiver : en 2026, elle a commencé le 25 décembre, avec une réouverture annoncée en 2027 sans date. Vérifier avant de venir. Téléphone de la Villa d'après le site : 03 88 02 22 44.",
+  "src": "https://www.brasserie-meteor.fr/villa-meteor/",
+  "extrait": "notre gamme de bières, des objets collector, des produits gourmands",
+  "beers": [
+   {
+    "type": "lager",
+    "libelle": "Meteor Pils",
+    "url": "https://www.brasserie-meteor.fr/nos-bieres/meteor-pils/"
+   },
+   {
+    "type": "lager",
+    "libelle": "Meteor Lager",
+    "url": "https://www.brasserie-meteor.fr/nos-bieres/meteor-lager/"
+   },
+   {
+    "type": "blanche",
+    "libelle": "Meteor Blanche",
+    "url": "https://www.brasserie-meteor.fr/nos-bieres/meteor-blanche/"
+   },
+   {
+    "type": "autre",
+    "libelle": "Meteor Dégustation (bière de garde)",
+    "url": "https://www.brasserie-meteor.fr/nos-bieres/meteor-blonde-de-garde/"
+   },
+   {
+    "type": "ipa",
+    "libelle": "Meteor IPA",
+    "url": "https://www.brasserie-meteor.fr/nos-bieres/meteor-ipa/"
+   },
+   {
+    "type": "ipa",
+    "libelle": "Meteor White IPA",
+    "url": "https://www.brasserie-meteor.fr/nos-bieres/meteor-white-ipa/"
+   },
+   {
+    "type": "autre",
+    "libelle": "Meteor Hefeweizen (bière de blé)",
+    "url": "https://www.brasserie-meteor.fr/nos-bieres/meteor-hefeweizen/"
+   },
+   {
+    "type": "autre",
+    "libelle": "Meteor Triple (bière triple)",
+    "url": "https://www.brasserie-meteor.fr/nos-bieres/meteor-triple/"
+   },
+   {
+    "type": "autre",
+    "libelle": "Meteor Cerise (bière à la cerise)",
+    "url": "https://www.brasserie-meteor.fr/nos-bieres/meteor-cerise/"
+   }
+  ],
+  "choix": "Site officiel lu le 25/12/2026 (la connexion était refusée le 03/11). L'écran « Êtes-vous majeur ? » est une fenêtre posée sur une page déjà servie en entier : rien n'est contourné. Catégorie 2 et non 1 : le bar est la dernière des sept étapes de la visite (« Le bar pour une dégustation de nos bières »), la boutique vend la gamme ; leçon du 06/11. Activité : la page affiche les horaires de la saison 2026. Horaires non repris : grille par période (« Octobre – Novembre » du mercredi au vendredi et le dimanche, « Décembre » du mardi au samedi et le dimanche), avec une « Trêve hivernale à partir du 25 décembre et réouverture en 2027 ». Téléphone : écrit « 03.88.02.22.44 » sur la page, que `controler` ne relit pas ; il passe dans la note (leçon). Le 03 88 06 59 99 est celui de l'office, écarté. Untappd non repris : absent de la page source. Bières : les neuf pages produit de « Nos bières », chacune lue le 25/12/2026 ; type d'après le titre de la page (« La bière pils », « Bière blonde » pour la Lager, « Bière blanche », « Bière IPA », « Bière blanche houblonnée » pour la White IPA) ; style dans le libellé sinon. La page « meteor-blonde-de-garde » s'intitule « Meteor Dégustation », nom repris. Persona Cédric : la note dit que le samedi n'est pas toujours ouvert et la trêve d'hiver, sans date qui se périme ; un « BIERGARTEN » annoncé en 2026 n'a pas été lu, aucune catégorie 1 n'en est tirée. Persona Hugo : la trêve commence le jour de la lecture ; la note la date au passé (« en 2026, elle a commencé le 25 décembre »), une phrase qui reste vraie ; pas de bloc d'horaires « fermé » : `jusquau` demande une date entière que la page n'écrit pas.",
+  "contact": {
+   "site": "https://www.brasserie-meteor.fr/",
+   "source": "https://www.brasserie-meteor.fr/villa-meteor/"
+  }
+ },
+ {
+  "cle": "sirene:901427914",
+  "n": "Brasserie La Houblonnière",
+  "c": "Wingersheim les Quatre Bans",
+  "adresse": "1 rue des Jardins, 67170 Wingersheim les Quatre Bans",
+  "cat": 2,
+  "conf": "moyenne",
+  "note": "D'après Visit Alsace, la brasserie, dont le houblon vient de la ferme familiale, vend ses bières à son magasin à la ferme, ouvert le vendredi en fin de journée et le samedi matin.",
+  "src": "https://www.visit.alsace/243001621-brasserie-la-houblonniere/",
+  "extrait": "Boutique ouverte le vendredi de 17h à 19h et le samedi de 9h à 12h.",
+  "beers": [
+   {
+    "type": "ipa",
+    "libelle": "La Chinook",
+    "url": "https://untappd.com/b/brasserie-la-houblonniere-la-chinook/3213251"
+   },
+   {
+    "type": "autre",
+    "libelle": "Hop'Land (Pale Ale)",
+    "url": "https://untappd.com/b/brasserie-la-houblonniere-hop-land/4091703"
+   },
+   {
+    "type": "blonde",
+    "libelle": "L'aramis",
+    "url": "https://untappd.com/b/brasserie-la-houblonniere-l-aramis/3359257"
+   },
+   {
+    "type": "ambree",
+    "libelle": "La Triskel",
+    "url": "https://untappd.com/b/brasserie-la-houblonniere-la-triskel/3395522"
+   },
+   {
+    "type": "blanche",
+    "libelle": "La Tradition",
+    "url": "https://untappd.com/b/brasserie-la-houblonniere-la-tradition/3449980"
+   },
+   {
+    "type": "blonde",
+    "libelle": "La Jasmin",
+    "url": "https://untappd.com/b/brasserie-la-houblonniere-la-jasmin/3453164"
+   },
+   {
+    "type": "autre",
+    "libelle": "La Mistral (bière d'hiver)",
+    "url": "https://untappd.com/b/brasserie-la-houblonniere-la-mistral/3623137"
+   },
+   {
+    "type": "ipa",
+    "libelle": "La Biere Des Epicieres",
+    "url": "https://untappd.com/b/brasserie-la-houblonniere-la-biere-des-epicieres/3961258"
+   },
+   {
+    "type": "autre",
+    "libelle": "L'éphémère (bière aux fruits)",
+    "url": "https://untappd.com/b/brasserie-la-houblonniere-l-ephemere/4950663"
+   }
+  ],
+  "choix": "Fiche de Visit Alsace (agence d'attractivité, vaut un office : confiance moyenne), lue le 25/12/2026 ; elle nomme le fondateur, non recopié. Activité : la communauté de communes du Pays de la Zorn annonce la Fête du Houblon organisée par la brasserie les 5 et 6 septembre 2026 (https://www.payszorn.com/actualites/fete-du-houblon-5) ; Untappd y a ajouté une bière en août 2026. Aucun site officiel trouvé. Téléphone : le fixe du bloc de la brasserie sur la page de la commune (« Tél : 03 88 51 44 41 - 06 43 04 55 22 ») ; le portable de la même ligne n'est pas repris (S374). Bières : Untappd, type d'après le style (typeDuStyleUntappd) ; « Blanche à L'argousier Slush », une boisson glacée, écartée. Visit Alsace annonce « 6 sortes de bière » ; Untappd en liste davantage, dont L'éphémère, peut-être passagère (persona Cédric) : les neuf sont gardées, sans promesse de disponibilité.",
+  "contact": {
+   "tel": "03 88 51 44 41",
+   "source": "https://wingersheim4bans.payszorn.com/tourisme/hebergement-restauration-microbrasseries/micro-brasserie"
+  },
+  "horaires": [
+   {
+    "nature": "vente",
+    "source": "https://www.visit.alsace/243001621-brasserie-la-houblonniere/",
+    "ven": [
+     [
+      "17:00",
+      "19:00"
+     ]
+    ],
+    "sam": [
+     [
+      "09:00",
+      "12:00"
+     ]
+    ]
+   }
+  ]
+ }
+]

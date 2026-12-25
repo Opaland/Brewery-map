@@ -1,0 +1,6 @@
+{
+ "sirene:813137551": "La Narcose : le site publie le bar-boutique (vendredi et samedi) mais ne porte aucune date ; la page Gault&Millau porte « datePublished » au 01/01/2025, une date par défaut d'un guide qui ne suffit pas seul ; la liste Untappd lue ne montre que les 25 bières les plus populaires et ne date rien ; rien de daté de moins de deux ans écrit par la brasserie ou un office (comme Amara et Eleos) : à relancer",
+ "sirene:334926086": "La Saint-Pierre : le site publie l'accueil du mardi au samedi, mais sa page d'accueil date de 2023 (dateModified) ; la liste Untappd lue ne montre que les 25 bières les plus populaires et ne date rien ; les pages datées de l'office (visite de Noël 2025 sur visit.alsace, paysdebarr, wineroute) répondent 404 le 25/12/2026 : à relancer",
+ "sirene:889080693": "Le Refuge (Haguenau) : existe sur Untappd, mais son site répond 403 et la fiche de l'office (visithaguenau.alsace) 404 ou 400 ; JDS seul, non daté : à relancer",
+ "sirene:818823239": "Brasserie 3 Mâts : liquidation judiciaire ouverte le 05/10/2026 après résolution du plan de redressement (BODACC, parution du 13/10/2026, API annonces-commerciales de bodacc-datadila.opendatasoft.com, registre 818823239) ; activité cessée en octobre 2026 selon la presse (pokaa.fr, 03/11/2026) : non ajoutée ; son point OSM reste sur la carte (issue à Cédric)"
+}

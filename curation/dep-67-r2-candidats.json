@@ -1,0 +1,150 @@
+[
+ {
+  "cle": "sirene:889080693",
+  "nom": "BRASSERIE LE REFUGE",
+  "communes": [
+   "HAGUENAU"
+  ],
+  "departement": "67",
+  "adresses": [
+   "1 RUE MAURICE KOECHLIN 67500 HAGUENAU"
+  ],
+  "sources": [
+   "sirene"
+  ],
+  "personne": false,
+  "siren": "889080693",
+  "sirets": [
+   "88908069300019"
+  ],
+  "osm": [],
+  "lat": 48.797540894,
+  "lon": 7.7997878623,
+  "statut": "nouveau"
+ },
+ {
+  "cle": "sirene:813137551",
+  "nom": "BRASSERIE LA NARCOSE",
+  "communes": [
+   "SCHARRACHBERGHEIM-IRMSTETT"
+  ],
+  "departement": "67",
+  "adresses": [
+   "88 RUE PRINCIPALE 67310 SCHARRACHBERGHEIM-IRMSTETT"
+  ],
+  "sources": [
+   "sirene",
+   "osm"
+  ],
+  "personne": false,
+  "siren": "813137551",
+  "sirets": [
+   "81313755100012"
+  ],
+  "osm": [
+   "node/2570243608"
+  ],
+  "lat": 48.592444598,
+  "lon": 7.4969119038,
+  "statut": "nouveau"
+ },
+ {
+  "cle": "sirene:901427914",
+  "nom": "BRASSERIE LA HOUBLONNIERE",
+  "communes": [
+   "WINGERSHEIM LES QUATRE BANS"
+  ],
+  "departement": "67",
+  "adresses": [
+   "1 RUE DES JARDINS 67170 WINGERSHEIM LES QUATRE BANS"
+  ],
+  "sources": [
+   "sirene"
+  ],
+  "personne": false,
+  "siren": "901427914",
+  "sirets": [
+   "90142791400014"
+  ],
+  "osm": [],
+  "lat": 48.720057552,
+  "lon": 7.6358495264,
+  "statut": "nouveau"
+ },
+ {
+  "cle": "sirene:334926086",
+  "nom": "BRASSERIE DE SAINT-PIERRE",
+  "communes": [
+   "SAINT-PIERRE"
+  ],
+  "departement": "67",
+  "adresses": [
+   "30 RUE PRINCIPALE 67140 SAINT-PIERRE"
+  ],
+  "sources": [
+   "sirene",
+   "osm"
+  ],
+  "personne": false,
+  "siren": "334926086",
+  "sirets": [
+   "33492608600037"
+  ],
+  "osm": [
+   "node/14057989128"
+  ],
+  "lat": 48.384263113,
+  "lon": 7.4728479737,
+  "site": "https://www.lasaintpierre.com/",
+  "statut": "nouveau"
+ },
+ {
+  "cle": "sirene:818823239",
+  "nom": "BRASSERIE 3 MATS",
+  "communes": [
+   "STRASBOURG"
+  ],
+  "departement": "67",
+  "adresses": [
+   "PARC D'ACTIVITE ARTISANALE 8 RUE JEAN-HENRI LAMBERT 67100 STRASBOURG"
+  ],
+  "sources": [
+   "sirene",
+   "osm"
+  ],
+  "personne": false,
+  "siren": "818823239",
+  "sirets": [
+   "81882323900012"
+  ],
+  "osm": [
+   "node/13644756121"
+  ],
+  "lat": 48.5398104154707,
+  "lon": 7.77000164644536,
+  "site": "https://www.brasserie3mats.com/",
+  "statut": "nouveau"
+ },
+ {
+  "cle": "node/3419542697",
+  "nom": "Météor",
+  "communes": [
+   "Hochfelden"
+  ],
+  "departement": "67",
+  "adresses": [
+   ""
+  ],
+  "sources": [
+   "osm"
+  ],
+  "personne": false,
+  "sirets": [],
+  "osm": [
+   "node/3419542697"
+  ],
+  "lat": 48.75695,
+  "lon": 7.56775,
+  "statut": "nouveau"
+ }
+]
