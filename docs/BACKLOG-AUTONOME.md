@@ -186,6 +186,6 @@ Au rythme d'un item tous les deux jours, il faut environ un mois. Les plus gros 
 
 | Champ | Valeur |
 |---|---|
-| Dernier déclenchement | 23/12 |
-| Dernier item traité | S381, #324 (le mot du mois dans « Quoi de neuf ? », s'il passe la grille « Loi Évin » ; décembre ne la passe pas, rien ne s'affiche encore) ; #442 ouverte ; prochain : #342 (D3) |
+| Dernier déclenchement | 25/12 |
+| Dernier item traité | S429, #448 (le 26 décembre férié en Moselle, Bas-Rhin et Haut-Rhin ; défaut vu par la persona Hugo, pris avant #342 parce qu'il touchait le lendemain ; le Vendredi saint attend Cédric) ; #450 ouverte ; prochain : #342 (D3) |
 | Déclenchements sans item codable d'affilée | 0 |

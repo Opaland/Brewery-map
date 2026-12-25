@@ -22,16 +22,22 @@ function paques(annee: number): { mois: number; jour: number } {
   return { mois, jour }
 }
 
+/** Moselle, Bas-Rhin, Haut-Rhin : le droit local (code du travail, L3134-13). */
+const ALSACE_MOSELLE: ReadonlySet<string> = new Set(['57', '67', '68'])
+
 const mmjj = (date: Date): string =>
   `${String(date.getUTCMonth() + 1).padStart(2, '0')}-${String(date.getUTCDate()).padStart(2, '0')}`
 
 /**
  * Le jour férié de France métropolitaine qui tombe ce jour « MM-JJ » de
  * cette année, nommé ; `undefined` un jour ordinaire (S91). Les onze jours
- * du code du travail (L3133-1) ; ni l'Alsace-Moselle ni les outre-mer, où
- * aucune fiche n'a d'horaires au 19/10.
+ * du code du travail (L3133-1), et, dans le département `departement` de
+ * la fiche, le 26 décembre d'Alsace-Moselle (L3134-13 ; S429, #448). Le
+ * Vendredi saint n'y est férié que dans les communes qui ont un temple
+ * protestant ou une église mixte : sans cette liste, il n'est pas dit (#448).
+ * Ni les outre-mer, où aucune fiche n'a d'horaires.
  */
-export function jourFerie(annee: number, jour: string): string | undefined {
+export function jourFerie(annee: number, jour: string, departement?: string): string | undefined {
   const fixes: Readonly<Record<string, string>> = {
     '01-01': t('jour de l’an'),
     '05-01': t('1er mai'),
@@ -44,6 +50,7 @@ export function jourFerie(annee: number, jour: string): string | undefined {
   }
   const fixe = fixes[jour]
   if (fixe !== undefined) return fixe
+  if (jour === '12-26' && departement !== undefined && ALSACE_MOSELLE.has(departement)) return t('Saint-Étienne')
   const p = paques(annee)
   const apres = (n: number) => mmjj(new Date(Date.UTC(annee, p.mois - 1, p.jour + n)))
   if (jour === apres(1)) return t('lundi de Pâques')

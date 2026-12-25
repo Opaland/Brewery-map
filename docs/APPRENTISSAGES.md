@@ -446,3 +446,9 @@ pourquoi.
   sous tout mot du mois mergé, alors qu'une PR verte se merge sans lui).
   Parade : la page dit seulement ce que le build vérifie ; un geste humain
   ne s'affiche que s'il laisse une marque qu'un test lit.
+
+- **Un test de composant peut ne pas monter la partie qu'il garde** (25/12, S429 :
+  la fiche du test n'avait qu'une nature, donc le tableau des horaires ne montait pas
+  son état du moment ; trois mutations restaient vertes ; revue adverse). Parade :
+  pour chaque appel corrigé, retirer l'argument et voir un test rougir, pas
+  seulement le premier.

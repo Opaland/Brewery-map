@@ -30,3 +30,19 @@ describe('S91 CA1 : les jours fériés de France métropolitaine', () => {
     expect(jourFerie(2026, '12-26')).toBeUndefined()
   })
 })
+
+describe('S429 CA1 (#448) : le 26 décembre en Alsace-Moselle', () => {
+  it('férié en Moselle, dans le Bas-Rhin et le Haut-Rhin (code du travail, L3134-13)', () => {
+    for (const d of ['57', '67', '68']) expect(jourFerie(2026, '12-26', d)).toBe('Saint-Étienne')
+  })
+
+  it('pas ailleurs, ni sans département', () => {
+    expect(jourFerie(2026, '12-26', '75')).toBeUndefined()
+    expect(jourFerie(2026, '12-26', '54')).toBeUndefined()
+    expect(jourFerie(2026, '12-26')).toBeUndefined()
+  })
+
+  it('les jours nationaux restent fériés en Alsace-Moselle', () => {
+    expect(jourFerie(2026, '12-25', '67')).toBe('Noël')
+  })
+})

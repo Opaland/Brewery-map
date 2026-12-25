@@ -38,13 +38,14 @@ export function ouvertLe(
   horaires: Horaires | undefined,
   jour: JourDate,
   nature: Bloc['nature'] = 'accueil',
+  departement?: string,
 ): Ouverture {
   const { bloc } = blocDuJour(horaires, nature, `${String(jour.annee)}-${jour.mmjj}`)
   const valeur = bloc?.[jour.cle]
   if (bloc === undefined || valeur === undefined) return 'inconnu'
   if (Array.isArray(valeur) && valeur.length === 0) return 'non'
   // Un jour férié, les horaires d'un jour ordinaire ne disent pas tout (S91).
-  return bloc.remarque === undefined && jourFerie(jour.annee, jour.mmjj) === undefined ? 'oui' : 'sous-reserve'
+  return bloc.remarque === undefined && jourFerie(jour.annee, jour.mmjj, departement) === undefined ? 'oui' : 'sous-reserve'
 }
 
 /** « 15:00 » → « 15 h », « 09:30 » → « 9 h 30 », « 00:00 » → « minuit ». */
@@ -199,10 +200,10 @@ const dateDecalee = (instant: Date, n: number): string => {
   return `${String(j.annee)}-${j.mmjj}`
 }
 
-/** Le jour férié qui tombe `n` jours plus tard à Paris, nommé (S91). */
-const ferieDecale = (instant: Date, n: number): string | undefined => {
+/** Le jour férié qui tombe `n` jours plus tard à Paris, nommé (S91), dans le département de la fiche (S429). */
+const ferieDecale = (instant: Date, n: number, departement: string | undefined): string | undefined => {
   const j = jourDecale(instant, n)
-  return jourFerie(j.annee, j.mmjj)
+  return jourFerie(j.annee, j.mmjj, departement)
 }
 
 /**
@@ -242,6 +243,7 @@ export function ouvertMaintenant(
   horaires: Horaires | undefined,
   instant: Date,
   nature: Bloc['nature'] = 'accueil',
+  departement?: string,
 ): Maintenant {
   const { jour, hhmm } = aParis(instant)
   // Un jour férié, « ouvert » d'après les créneaux reste sous réserve (S91) :
@@ -259,7 +261,7 @@ export function ouvertMaintenant(
   const veille = hier?.[ORDRE[(ORDRE.indexOf(jour) + 6) % 7] ?? 'dim']
   if (hier !== undefined && Array.isArray(veille)) {
     for (const [d, f] of veille) {
-      if (f <= d && f !== '00:00' && hhmm < f) return ouvert(hier, f, ferieDecale(instant, -1))
+      if (f <= d && f !== '00:00' && hhmm < f) return ouvert(hier, f, ferieDecale(instant, -1, departement))
     }
   }
 
@@ -272,7 +274,7 @@ export function ouvertMaintenant(
   if (aujourdhui === undefined || aujourdhui === 'heures-non-precisees') return { etat: 'inconnu' }
   for (const [d, f] of aujourdhui) {
     const finDuJour = f <= d
-    if (hhmm >= d && (finDuJour || hhmm < f)) return ouvert(bloc, f, ferieDecale(instant, 0))
+    if (hhmm >= d && (finDuJour || hhmm < f)) return ouvert(bloc, f, ferieDecale(instant, 0, departement))
   }
   return { etat: 'ferme' }
 }
@@ -310,6 +312,7 @@ export function prochaineOuverture(
   horaires: Horaires | undefined,
   instant: Date,
   nature: Bloc['nature'] = 'accueil',
+  departement?: string,
 ): Prochaine {
   const { jour, hhmm } = aParis(instant)
   const depart = ORDRE.indexOf(jour)
@@ -330,7 +333,7 @@ export function prochaineOuverture(
     }
     const debut = valeur.map(([d]) => d).find((d) => n > 0 || d > hhmm)
     if (debut !== undefined) {
-      const ferie = ferieDecale(instant, n)
+      const ferie = ferieDecale(instant, n, departement)
       return {
         etat: 'connue',
         jour: cle,
@@ -350,8 +353,8 @@ export function prochaineOuverture(
  * Tous les blocs de la nature : la saison suivante, si elle est publiée,
  * dit quand on rouvre (revue adverse S299).
  */
-export function phraseProchaine(horaires: Horaires, nature: Bloc['nature'], instant: Date): string {
-  const p = prochaineOuverture(horaires, instant, nature)
+export function phraseProchaine(horaires: Horaires, nature: Bloc['nature'], instant: Date, departement?: string): string {
+  const p = prochaineOuverture(horaires, instant, nature, departement)
   if (p.etat === 'inconnue')
     return p.perimeLe === undefined
       ? t('La source ne dit pas quand elle rouvre.')
@@ -384,10 +387,10 @@ export function phraseProchaine(horaires: Horaires, nature: Bloc['nature'], inst
  * fiche pour savoir). L'accueil du public d'abord, sinon la vente ; rien
  * quand la source ne dit rien de l'instant : la ligne ne devine pas.
  */
-export function etatPourLaListe(horaires: Horaires | undefined, instant: Date): string | undefined {
+export function etatPourLaListe(horaires: Horaires | undefined, instant: Date, departement?: string): string | undefined {
   const nature = natureEnTete(horaires, instant)
   if (nature === undefined) return undefined
-  const m = ouvertMaintenant(horaires, instant, nature)
+  const m = ouvertMaintenant(horaires, instant, nature, departement)
   if (m.etat === 'inconnu') return undefined
   const ouvert = m.etat !== 'ferme'
   const texte =
@@ -429,6 +432,6 @@ function nomDuJour(cle: CleJour): string {
  * L'état de la ligne d'une brasserie : aucun quand elle est fermée (S424,
  * revue adverse et Bernard : la ligne disait « ouvert » à côté de « fermée »).
  */
-export function etatDeLaLigne(b: Pick<Brasserie, 'horaires' | 'fermee'>, instant: Date): string | undefined {
-  return enActivite(b) ? etatPourLaListe(b.horaires, instant) : undefined
+export function etatDeLaLigne(b: Pick<Brasserie, 'horaires' | 'fermee'> & { d?: string }, instant: Date): string | undefined {
+  return enActivite(b) ? etatPourLaListe(b.horaires, instant, b.d) : undefined
 }
