@@ -1,0 +1,278 @@
+{
+  "date": "2026-12-25",
+  "modele": "claude-opus-5-5",
+  "usage": {
+    "requetes": 6,
+    "jetonsEntree": 212676,
+    "jetonsSortie": 7899,
+    "jetonsCacheLus": 0,
+    "coutUsd": 1.0087
+  },
+  "lot": {
+    "lot": "ia-bieres-2026-12-25",
+    "propositions": [
+      {
+        "n": "Autour de la Bière (Taluyers)",
+        "changements": {
+          "beers": [
+            {
+              "type": "autre",
+              "libelle": "Bière Ale Blonde des Lônes 33cl",
+              "url": "https://www.autourdelabiere.fr/10-boutique-bieres-chap-s"
+            },
+            {
+              "type": "autre",
+              "libelle": "Bière Blanche au Blé Aux Framboises 33cl",
+              "url": "https://www.autourdelabiere.fr/10-boutique-bieres-chap-s"
+            },
+            {
+              "type": "autre",
+              "libelle": "Bière Ale Blonde Type Abbaye 33cl",
+              "url": "https://www.autourdelabiere.fr/10-boutique-bieres-chap-s"
+            },
+            {
+              "type": "autre",
+              "libelle": "Bière Ale Blanche 33cl",
+              "url": "https://www.autourdelabiere.fr/10-boutique-bieres-chap-s"
+            },
+            {
+              "type": "autre",
+              "libelle": "Bière Ale Rousse du Boulanger 33cl",
+              "url": "https://www.autourdelabiere.fr/10-boutique-bieres-chap-s"
+            },
+            {
+              "type": "autre",
+              "libelle": "Bière Porter aux Fèves de Cacao 33cl",
+              "url": "https://www.autourdelabiere.fr/10-boutique-bieres-chap-s"
+            }
+          ]
+        },
+        "verifieLe": "2026-12-25",
+        "sources": [
+          "https://www.autourdelabiere.fr/10-boutique-bieres-chap-s"
+        ],
+        "extrait": "Bière Ale Blonde des Lônes 33cl",
+        "choix": "Bières proposées par Claude après lecture de la page (S428) : Bières Chap's lues sur la page boutique de la brasserie à Taluyers. Le type est « autre » partout : le style n'apparaît que dans le nom du produit, jamais dans le texte autour.. Chaque extrait a été retrouvé dans la page lue par le code, avec le nom de la bière et son style ; controler relit la page avant toute application. Extraits : « Bière Ale Blonde des Lônes 33cl » ; « Bière Blanche au Blé Aux Framboises 33cl » ; « Bière Ale Blonde Type Abbaye 33cl » ; « Bière Ale Blanche 33cl » ; « Bière Ale Rousse du Boulanger 33cl » ; « Bière Porter aux Fèves de Cacao 33cl »"
+      },
+      {
+        "n": "Bière bio des Monts d'Or",
+        "changements": {
+          "beers": [
+            {
+              "type": "blanche",
+              "libelle": "Nuit Blanche",
+              "url": "https://www.bieresbio.fr/nos-produits/"
+            },
+            {
+              "type": "autre",
+              "libelle": "Cuivrée",
+              "url": "https://www.bieresbio.fr/nos-produits/"
+            },
+            {
+              "type": "ambree",
+              "libelle": "Green Flower",
+              "url": "https://www.bieresbio.fr/nos-produits/"
+            }
+          ]
+        },
+        "verifieLe": "2026-12-25",
+        "sources": [
+          "https://www.bieresbio.fr/nos-produits/"
+        ],
+        "extrait": "**la Nuit Blanche** , **uniquement** en 33 cl et à 5.6 ° : un pavé dans la mare des Blanches , malt de blé et levure de Blanche en font la base",
+        "choix": "Bières proposées par Claude après lecture de la page (S428) : Bières lues sur la page « Notre production » de BBMO. La Nickel /Chrome n'est pas reprise car son texte nomme plusieurs styles (blanche, blonde, IPA).. Chaque extrait a été retrouvé dans la page lue par le code, avec le nom de la bière et son style ; controler relit la page avant toute application. Extraits : « **la Nuit Blanche** , **uniquement** en 33 cl et à 5.6 ° : un pavé dans la mare des Blanches , malt de blé et levure de Blanche en font la base » ; « la Cuivrée en 33 cl et en futs- pression 20 l ou 30 l : une bière plus dégustation , plus typée , du corps , avec des malts torréfiés » ; « Green Flower , uniquement en 75 cl , vue sa série limitée ,: une base d’ambrée/cuivrée »"
+      },
+      {
+        "n": "Brasserie Archimalt",
+        "changements": {
+          "beers": [
+            {
+              "type": "blonde",
+              "libelle": "PALE ALE",
+              "url": "https://www.archimalt.fr/nos-bi%C3%A8res/notre-gamme/"
+            },
+            {
+              "type": "ipa",
+              "libelle": "AMER POULE",
+              "url": "https://www.archimalt.fr/nos-bi%C3%A8res/notre-gamme/"
+            },
+            {
+              "type": "ambree",
+              "libelle": "MALTA 10",
+              "url": "https://www.archimalt.fr/nos-bi%C3%A8res/notre-gamme/"
+            },
+            {
+              "type": "blanche",
+              "libelle": "IBIS",
+              "url": "https://www.archimalt.fr/nos-bi%C3%A8res/notre-gamme/"
+            },
+            {
+              "type": "ambree",
+              "libelle": "TONKA",
+              "url": "https://www.archimalt.fr/nos-bi%C3%A8res/notre-gamme/"
+            }
+          ]
+        },
+        "verifieLe": "2026-12-25",
+        "sources": [
+          "https://www.archimalt.fr/nos-bi%C3%A8res/notre-gamme/"
+        ],
+        "extrait": "PALE ALE\n\nBière blonde douce et maltée.",
+        "choix": "Bières proposées par Claude après lecture de la page (S428) : sans raison donnée. Chaque extrait a été retrouvé dans la page lue par le code, avec le nom de la bière et son style ; controler relit la page avant toute application. Extraits : « PALE ALE\n\nBière blonde douce et maltée. » ; « AMER POULE\n\nBière type IPA anglaise, légère en alcool. » ; « MALTA 10\n\nBière ambrée brassée avec 10 malts différents au bon goût de céréales. » ; « IBIS\n\nBière blanche infusée à la fleur d'hibiscus. » ; « TONKA\n\nBière ambrée infusée à la fève de tonka. »"
+      },
+      {
+        "n": "Brasserie Beauseigne",
+        "changements": {
+          "beers": [
+            {
+              "type": "blonde",
+              "libelle": "Blonde Verveine",
+              "url": "https://brasserie-beauseigne.com/nos-bieres/"
+            },
+            {
+              "type": "autre",
+              "libelle": "Triple",
+              "url": "https://brasserie-beauseigne.com/nos-bieres/"
+            },
+            {
+              "type": "autre",
+              "libelle": "French Pale Ale",
+              "url": "https://brasserie-beauseigne.com/nos-bieres/"
+            }
+          ]
+        },
+        "verifieLe": "2026-12-25",
+        "sources": [
+          "https://brasserie-beauseigne.com/nos-bieres/"
+        ],
+        "extrait": "[Blonde Verveine](https://brasserie-beauseigne.com/produit/blonde-verveine/)\n\nCette bière éphémère est brassée avec de véritables feuilles de verveine citronnées. Une bière blonde légère qui se veut rafraîchissante.",
+        "choix": "Bières proposées par Claude après lecture de la page (S428) : sans raison donnée. Chaque extrait a été retrouvé dans la page lue par le code, avec le nom de la bière et son style ; controler relit la page avant toute application. Extraits : « [Blonde Verveine](https://brasserie-beauseigne.com/produit/blonde-verveine/)\n\nCette bière éphémère est brassée avec de véritables feuilles de verveine citronnées. Une bière blonde légère qui se veut rafraîchissante. » ; « [Triple](https://brasserie-beauseigne.com/produit/triple/)\n\nUne bière historiquement brassée par les moines dans les abbayes. » ; « [French Pale Ale](https://brasserie-beauseigne.com/produit/french-pale-ale/)\n\nCOCORICO ! Cette bière à la robe trouble est brassée avec des malts et houblons exclusivement français ! »"
+      }
+    ]
+  },
+  "lectures": [
+    {
+      "n": "Autour de la Bière (Taluyers)",
+      "bieres": [
+        {
+          "nom": "Bière Ale Blonde des Lônes 33cl",
+          "type": "autre",
+          "extrait": "Bière Ale Blonde des Lônes 33cl"
+        },
+        {
+          "nom": "Bière Blanche au Blé Aux Framboises 33cl",
+          "type": "autre",
+          "extrait": "Bière Blanche au Blé Aux Framboises 33cl"
+        },
+        {
+          "nom": "Bière Ale Blonde Type Abbaye 33cl",
+          "type": "autre",
+          "extrait": "Bière Ale Blonde Type Abbaye 33cl"
+        },
+        {
+          "nom": "Bière Ale Blanche 33cl",
+          "type": "autre",
+          "extrait": "Bière Ale Blanche 33cl"
+        },
+        {
+          "nom": "Bière Ale Rousse du Boulanger 33cl",
+          "type": "autre",
+          "extrait": "Bière Ale Rousse du Boulanger 33cl"
+        },
+        {
+          "nom": "Bière Porter aux Fèves de Cacao 33cl",
+          "type": "autre",
+          "extrait": "Bière Porter aux Fèves de Cacao 33cl"
+        }
+      ]
+    },
+    {
+      "n": "Bière bio des Monts d'Or",
+      "bieres": [
+        {
+          "nom": "Nuit Blanche",
+          "type": "blanche",
+          "extrait": "**la Nuit Blanche** , **uniquement** en 33 cl et à 5.6 ° : un pavé dans la mare des Blanches , malt de blé et levure de Blanche en font la base"
+        },
+        {
+          "nom": "Cuivrée",
+          "type": "autre",
+          "extrait": "la Cuivrée en 33 cl et en futs- pression 20 l ou 30 l : une bière plus dégustation , plus typée , du corps , avec des malts torréfiés"
+        },
+        {
+          "nom": "Green Flower",
+          "type": "ambree",
+          "extrait": "Green Flower , uniquement en 75 cl , vue sa série limitée ,: une base d’ambrée/cuivrée"
+        }
+      ]
+    },
+    {
+      "n": "Brasserie Archimalt",
+      "bieres": [
+        {
+          "nom": "PALE ALE",
+          "type": "blonde",
+          "extrait": "PALE ALE\n\nBière blonde douce et maltée."
+        },
+        {
+          "nom": "AMER POULE",
+          "type": "ipa",
+          "extrait": "AMER POULE\n\nBière type IPA anglaise, légère en alcool."
+        },
+        {
+          "nom": "MALTA 10",
+          "type": "ambree",
+          "extrait": "MALTA 10\n\nBière ambrée brassée avec 10 malts différents au bon goût de céréales."
+        },
+        {
+          "nom": "IBIS",
+          "type": "blanche",
+          "extrait": "IBIS\n\nBière blanche infusée à la fleur d'hibiscus."
+        },
+        {
+          "nom": "TONKA",
+          "type": "ambree",
+          "extrait": "TONKA\n\nBière ambrée infusée à la fève de tonka."
+        }
+      ]
+    },
+    {
+      "n": "Brasserie Beauseigne",
+      "bieres": [
+        {
+          "nom": "Blonde Verveine",
+          "type": "blonde",
+          "extrait": "[Blonde Verveine](https://brasserie-beauseigne.com/produit/blonde-verveine/)\n\nCette bière éphémère est brassée avec de véritables feuilles de verveine citronnées. Une bière blonde légère qui se veut rafraîchissante."
+        },
+        {
+          "nom": "Triple",
+          "type": "autre",
+          "extrait": "[Triple](https://brasserie-beauseigne.com/produit/triple/)\n\nUne bière historiquement brassée par les moines dans les abbayes."
+        },
+        {
+          "nom": "French Pale Ale",
+          "type": "autre",
+          "extrait": "[French Pale Ale](https://brasserie-beauseigne.com/produit/french-pale-ale/)\n\nCOCORICO ! Cette bière à la robe trouble est brassée avec des malts et houblons exclusivement français !"
+        }
+      ]
+    }
+  ],
+  "refus": [
+    {
+      "n": "Bière des Frères Clavel",
+      "raison": "refus de Claude : La page fournie (fiche producteur sur nosproduits-ishere.fr) présente l'exploitation mais ne cite aucune bière par son nom. Le seul autre lien mène à une page Facebook qui ne fait pas partie des lien…"
+    },
+    {
+      "n": "BIM Brasserie Indépendante Montbrisonnaise",
+      "raison": "refus de Claude : J'ai pu lire la page fournie (rendezvousenforez.com), mais elle ne nomme aucune bière. Elle dit seulement que la brasserie fait des bières artisanales. Je n'ai pas pu ouvrir le site de la brasserie (…"
+    },
+    {
+      "n": "Brasserie Cabule",
+      "raison": "appel interrompu : Plafond de dépense atteint : 1.0087 $ sur 1 $ pour ce lancement (outils/claude.ts)."
+    },
+    {
+      "n": "Brasserie CCB",
+      "raison": "appel interrompu : Plafond de dépense atteint : 1.0087 $ sur 1 $ pour ce lancement (outils/claude.ts)."
+    }
+  ]
+}
