@@ -6,7 +6,7 @@ import { CATEGORIES } from './core/categories'
 import { formaterDistance } from './core/distance'
 import { etatDeLaLigne } from './core/horaires'
 import { idFiche, libelleVerification } from './core/fiche'
-import { estDeOsm, noteDeLigne } from './core/osm-france'
+import { estDeOsm, noteCitee, noteDeLigne } from './core/osm-france'
 import type { Resultat } from './core/recherche'
 import type { Brasserie } from './core/schema'
 import { useMinute } from './crochets'
@@ -220,7 +220,7 @@ export function Liste({
                 <span className="ligne-note-titre">
                   {brasserie.cat === 0 ? t('Pourquoi : ') : t('Ce que dit la source : ')}
                 </span>
-                <EnFrancais>{noteDeLigne(brasserie)}</EnFrancais>
+                <EnFrancais cite={noteCitee(brasserie, 'ligne')}>{noteDeLigne(brasserie)}</EnFrancais>
               </span>
             </button>
             {ouverte && (

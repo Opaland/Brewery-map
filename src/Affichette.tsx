@@ -2,7 +2,6 @@ import { useEffect } from 'react'
 import { createPortal } from 'react-dom'
 import { CATEGORIES } from './core/categories'
 import { noteDeLigne } from './core/osm-france'
-import { t } from './i18n'
 import { lienDeFiche } from './core/partage'
 import { cheminSvgQr, matriceQr } from './core/qr'
 import type { Brasserie } from './core/schema'
@@ -50,7 +49,7 @@ export default function Affichette({ brasserie, onFin }: { brasserie: Brasserie;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
   return createPortal(
-    <section className="affichette" aria-label={`Affichette de ${brasserie.n}`} data-testid="affichette">
+    <section className="affichette" lang="fr" aria-label={`Affichette de ${brasserie.n}`} data-testid="affichette">
       <p className="affichette-marque">Mousse de Poche</p>
       <h2>{brasserie.n}</h2>
       <p className="affichette-lieu">
@@ -59,13 +58,13 @@ export default function Affichette({ brasserie, onFin }: { brasserie: Brasserie;
       <p className="affichette-categorie">{CATEGORIES[brasserie.cat]}</p>
       <p className="affichette-note">
         {brasserie.cat === 0 ? 'Pourquoi : ' : 'Ce que dit la source : '}
-        {noteDeLigne(brasserie)}
+        {noteDeLigne(brasserie, 'fr')}
       </p>
       <svg
         className="affichette-qr"
         viewBox={`0 0 ${String(m.length)} ${String(m.length)}`}
         role="img"
-        aria-label={t('QR code de la fiche')}
+        aria-label="QR code de la fiche"
         data-testid="affichette-qr"
         shapeRendering="crispEdges"
       >

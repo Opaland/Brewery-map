@@ -26,6 +26,7 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 - S434 : la ligne de la liste dit jusqu'à quand c'est ouvert, ou quand ça rouvre.
 - S436 : la case « Ouvertes maintenant ».
 - S454 : une nouvelle peinture, « L'étiquette » : un filtre coché se voit à son bord à l'encre, un filet remplace les ombres, l'en-tête est d'un cuivre uni, « À confirmer » est un anneau creux.
+- S480 : en anglais, la raison d'un point OpenStreetMap n'est plus suivie de « (in French) » : l'application la traduit. L'affichette de comptoir reste entièrement en français.
 - S466 : le bouton d'une page de département ouvre l'application sur ce département, au lieu du départ par défaut ; l'accueil déclare son adresse canonique.
 - S467 : une brasserie fermée le dit dans l'aperçu de la carte, et « Y aller » n'y est plus le bouton le plus visible.
 - S465 : les cinq replis ont la même ligne de titre, lisible à 200 % de texte ; la note d'une fiche a le bord des autres champs.
