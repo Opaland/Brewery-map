@@ -3407,3 +3407,7 @@ Les pages par département (S432) et par brasserie (S411), nées le même jour d
 ## S451 — Une fiche refusée par Claude ne revient pas avant les autres *(26/12, #425)*
 
 Les deux relectures mensuelles lisent les refus des passages précédents : une fiche refusée passe après toutes les autres, la plus anciennement refusée d'abord. Un lancement sans proposition écrit quand même son fichier. Les 8 refus de catégories du 25/12, restés dans le journal, sont repris dans `curation/refus-ia/`. Story : `docs/stories/S451.md`.
+
+## S453 — Trois petits défauts d'écran *(26/12, audit design, #474, Inès)*
+
+Échap referme la fiche et rend le focus à sa ligne, sauf depuis un champ de texte ; le repli « D'où vient cette fiche, la signaler, l'imprimer » retrouve le triangle natif (`list-item` au lieu de `flex`) ; l'écran dit « cet appareil » et non « ce téléphone », à toute largeur, sans deviner l'appareil. Restent dans #474 : « Y aller » sur ordinateur, les littéraux hors jetons, le focus après un groupe de la carte. Story : `docs/stories/S453.md`.
