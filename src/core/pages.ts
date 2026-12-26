@@ -2,7 +2,7 @@ import { enActivite } from './activite'
 import { TYPES_BIERE } from './bieres'
 import { CATEGORIES } from './categories'
 import { NOMS_DEPARTEMENTS } from './departements'
-import { POLITIQUE_DES_PAGES, identifiantDAdresse, identifiants } from './adresse-de-page'
+import { POLITIQUE_DES_PAGES, identifiantDAdresse } from './adresse-de-page'
 import { adresseDeRue, hoteDeSource, lienTelephone } from './fiche'
 import { JOURS, type Bloc, type CleJour } from './horaires'
 import { MENTION_SANITAIRE } from './registre-evin'
@@ -162,7 +162,7 @@ export function donneesStructurees(b: Brasserie, adresse: string): Record<string
 }
 
 export interface Gabarit {
-  /** Le chemin de la page sous l'adresse publique : « brasseries/ninkasi-brignais/ ». */
+  /** Le chemin de la page sous l'adresse publique : « brasseries/69-brignais-ninkasi-brignais/ ». */
   chemin: string
   /** De la page à la racine de l'application : « ../../ ». */
   racine: string
@@ -234,7 +234,7 @@ export function pastilleDeCategorie(cat: Brasserie['cat']): string {
   return `<span class="pastille cat-${String(cat)}" aria-hidden="true"></span>`
 }
 
-/** La page d'une brasserie. `id` est son identifiant d'adresse. */
+/** La page d'une brasserie. `id` est son identifiant figé (S490), qui fait son adresse. */
 export function pageDeBrasserie(b: Brasserie, id: string): string {
   const racine = '../../'
   const chemin = `${DOSSIER_DES_BRASSERIES}/${id}/`
@@ -288,9 +288,16 @@ export function pageDeBrasserie(b: Brasserie, id: string): string {
 /** Le dossier des pages de brasserie, sous la racine du site ; le service worker le nomme aussi (`public/sw.js`), un test les tient d'accord. */
 export const DOSSIER_DES_BRASSERIES = 'brasseries'
 
-/** Le chemin de la page d'une fiche, sous la racine du site : « brasseries/ninkasi-brignais/ ». */
-export function cheminDeBrasserie(nom: string): string {
-  return `${DOSSIER_DES_BRASSERIES}/${identifiantDAdresse(nom)}/`
+/**
+ * Le chemin de la page d'une fiche, sous la racine du site :
+ * « brasseries/69-brignais-ninkasi-brignais/ ». Par son `id` figé (S490,
+ * #192) : la page garde son adresse si la brasserie change de nom ou de
+ * commune. Une fiche sans `id` arrête le build plutôt que de publier une
+ * adresse qui changerait (§6quater).
+ */
+export function cheminDeBrasserie(b: Pick<Brasserie, 'id' | 'n'>): string {
+  if (b.id === undefined) throw new Error(`pages : « ${b.n} » n’a pas d’identifiant`)
+  return `${DOSSIER_DES_BRASSERIES}/${b.id}/`
 }
 
 export interface PageEcrite {
@@ -301,14 +308,13 @@ export interface PageEcrite {
 
 /**
  * Une page par fiche de `data/`, fermées comprises (leur page dit « Fermée »).
- * Échoue si deux noms donnent la même adresse (`identifiants`).
+ * Échoue sur une fiche sans `id` ; deux fiches n'ont jamais le même (schéma).
  */
 export function pagesDeBrasseries(brasseries: readonly Brasserie[]): PageEcrite[] {
-  const ids = identifiants(brasseries)
   return brasseries.map((b) => {
-    const id = ids.get(b.n) ?? ''
-    return { chemin: `${DOSSIER_DES_BRASSERIES}/${id}/index.html`, contenu: pageDeBrasserie(b, id) }
+    const chemin = cheminDeBrasserie(b)
+    return { chemin: `${chemin}index.html`, contenu: pageDeBrasserie(b, b.id ?? '') }
   })
 }
 
-export { POLITIQUE_DES_PAGES, identifiantDAdresse, identifiants }
+export { POLITIQUE_DES_PAGES, identifiantDAdresse }

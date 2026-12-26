@@ -1,3 +1,4 @@
+import { MOTIF_IDENTIFIANT } from './identifiant'
 import { estLienWeb } from './lien'
 import { z } from './zod'
 
@@ -297,6 +298,13 @@ export const MOTIF_DEPARTEMENT = '\\d{2}|2[AB]'
 
 export const brasserieObjetSchema = z
   .object({
+    /**
+     * L'identifiant figé (S490, #192). Absent des lignes d'avant le lot
+     * `s490-identifiants`, que la garde de `data/` rejoue depuis le fichier
+     * du 15/10 : le schéma le laisse donc facultatif, et c'est le build qui
+     * l'exige de chaque fiche publiée (`fichesSansIdentifiant`).
+     */
+    id: z.string().regex(MOTIF_IDENTIFIANT, 'identifiant attendu : « 69-brignais-ninkasi-brignais »').optional(),
     n: z.string().trim().min(1),
     c: z.string().trim().min(1),
     d: z.string().regex(new RegExp(`^(${MOTIF_DEPARTEMENT})$`), 'département attendu (ex. « 69 »)'),
@@ -348,6 +356,8 @@ export const brasserieSchema = brasserieObjetSchema
  */
 export const brasseriesSchema = z.array(brasserieSchema).superRefine((lignes, ctx) => {
   const vus = new Map<string, number>()
+  // Deux fiches n'ont jamais le même `id` (S490) : c'est l'adresse de leur page.
+  const ids = new Map<string, number>()
   lignes.forEach((b, i) => {
     const avant = vus.get(b.n)
     if (avant !== undefined) {
@@ -355,8 +365,25 @@ export const brasseriesSchema = z.array(brasserieSchema).superRefine((lignes, ct
     } else {
       vus.set(b.n, i)
     }
+    if (b.id === undefined) return
+    const memeId = ids.get(b.id)
+    if (memeId !== undefined) {
+      ctx.addIssue({ code: 'custom', path: [i, 'id'], message: `identifiant déjà utilisé ligne ${String(memeId)}` })
+    } else {
+      ids.set(b.id, i)
+    }
   })
 })
+
+/**
+ * Les fiches publiées sans `id` (S490) : le build s'arrête sur elles
+ * (`build/valider-donnees.ts`), les pages statiques aussi. Vide une fois le
+ * lot `s490-identifiants` appliqué, et le reste : une fiche nouvelle reçoit
+ * le sien en entrant (`appliquerLot`).
+ */
+export function fichesSansIdentifiant(brasseries: readonly Pick<Brasserie, 'id' | 'n'>[]): string[] {
+  return brasseries.filter((b) => b.id === undefined).map((b) => b.n)
+}
 
 export type Brasserie = z.infer<typeof brasserieSchema>
 export type Categorie = z.infer<typeof categorieSchema>

@@ -611,3 +611,7 @@ Le détail et les preuves sont dans `docs/REVUE-ENSEMBLE.md`.
 - Avec « Boire sur place » et aucun filtre d'ouverture, la ligne de La Rochoise dit encore « Vente ouverte maintenant, jusqu'à 19 h » : exact, mais Hugo y lit « ouvert » (`etatPourLaListe`, `src/core/horaires.ts`). À reprendre avec le sélecteur de moment (#468).
 - Une brasserie écartée par le filtre ne s'explique que cherchée par son nom, ou en favori ; « accueil » n'est relié à « Boire sur place » nulle part à l'écran ; « sur 1491 » compte les catégories décochées (Hugo ; le dernier point date d'avant S468).
 
+## Restes de S490 (#192, identifiant figé)
+
+- L'`id` d'une fiche retirée par un lot antérieur n'est plus dans le fichier : une homonyme de la même commune, entrée plus tard, le recevrait, et avec lui l'adresse de sa page (revue adverse S490). Il faudrait un registre des `id` retirés ; un retrait reste rare et à Cédric.
+- Le carnet et le lien `#fiche=` tiennent encore au nom : S491, puis le renommage par lot.

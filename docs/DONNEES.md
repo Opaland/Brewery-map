@@ -83,6 +83,23 @@ Le style affiché par Untappd décide du type, jamais le nom de la bière
 (`typeDuStyleUntappd`, `src/core/bieres.ts`, revue adverse S53). Un style
 sans règle tombe en « autre », et son libellé recopie le style.
 
+## Identifiant (`id`, figé)
+
+Réponse de Cédric du 26/12 (#192, S490) : « Oui, `id` figé ». Chaque fiche
+porte un `id` : son département, sa commune et son nom en minuscules sans
+accent (« 69-brignais-ninkasi-brignais »). Il s'écrit **une fois** : les 978
+fiches l'ont reçu par le lot `curation/s490-identifiants.json`, et une fiche
+nouvelle reçoit le sien en entrant dans `data/` (`appliquerLot` ; un `id`
+déjà pris reçoit « -2 »). Ensuite rien ne le recalcule : une proposition qui
+voudrait le changer est refusée, et il ne suit ni un déménagement ni, demain,
+un changement de nom. L'adresse de la page d'une brasserie
+(`brasseries/<id>/`) tient à lui.
+
+Le schéma le laisse facultatif, pour que la garde rejoue le fichier du 15/10,
+qui n'en avait pas ; c'est le build qui l'exige de chaque fiche
+(`fichesSansIdentifiant`). La page de l'application ne le reçoit pas encore
+(`build/decouper-donnees.ts`) : le carnet tient toujours au nom (S491).
+
 ## Date de vérification (`verifieLe`, facultative)
 
 Absente des 166 lignes fournies le 15/10 ; depuis S266, remplie sur 20

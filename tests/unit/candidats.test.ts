@@ -39,8 +39,8 @@ const point = (c: Partial<CandidatOsm> & Pick<CandidatOsm, 'osm' | 'nom'>): Cand
 
 // Ce qu'une ligne réelle a lu ailleurs (date, contact, horaires) : une fiche nouvelle
 // ne le porte pas, sinon la règle des sources la refuse (vu le 20/10 : la première
-// ligne du fichier a reçu des horaires).
-const LUS_AILLEURS = new Set(['verifieLe', 'contact', 'horaires'])
+// ligne du fichier a reçu des horaires). Son `id` non plus : il se donne à l'entrée (S490).
+const LUS_AILLEURS = new Set(['verifieLe', 'contact', 'horaires', 'id'])
 
 describe('candidatsDuDepartement (S246)', () => {
   it('CA1 : SIRENE et OSM, même commune, même cœur de nom → un seul candidat, deux sources', () => {
