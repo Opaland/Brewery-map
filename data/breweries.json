@@ -129,7 +129,39 @@
   "addr": "12 chemin des Érables, ZA de la Ronze, 69440 Taluyers",
   "src": "https://www.autourdelabiere.fr/",
   "coordPrecision": "address",
-  "beers": [],
+  "beers": [
+   {
+    "type": "autre",
+    "libelle": "Bière Ale Blonde des Lônes 33cl",
+    "url": "https://www.autourdelabiere.fr/10-boutique-bieres-chap-s"
+   },
+   {
+    "type": "autre",
+    "libelle": "Bière Blanche au Blé Aux Framboises 33cl",
+    "url": "https://www.autourdelabiere.fr/10-boutique-bieres-chap-s"
+   },
+   {
+    "type": "autre",
+    "libelle": "Bière Ale Blonde Type Abbaye 33cl",
+    "url": "https://www.autourdelabiere.fr/10-boutique-bieres-chap-s"
+   },
+   {
+    "type": "autre",
+    "libelle": "Bière Ale Blanche 33cl",
+    "url": "https://www.autourdelabiere.fr/10-boutique-bieres-chap-s"
+   },
+   {
+    "type": "autre",
+    "libelle": "Bière Ale Rousse du Boulanger 33cl",
+    "url": "https://www.autourdelabiere.fr/10-boutique-bieres-chap-s"
+   },
+   {
+    "type": "autre",
+    "libelle": "Bière Porter aux Fèves de Cacao 33cl",
+    "url": "https://www.autourdelabiere.fr/10-boutique-bieres-chap-s"
+   }
+  ],
+  "verifieLe": "2026-12-25",
   "contact": {
    "site": "https://www.autourdelabiere.fr/",
    "source": "https://www.autourdelabiere.fr/",
@@ -1030,7 +1062,24 @@
   "addr": "18 chemin des Carrières, 69250 Curis-au-Mont-d'Or",
   "src": "https://www.bieresbio.fr/",
   "coordPrecision": "address",
-  "beers": [],
+  "beers": [
+   {
+    "type": "blanche",
+    "libelle": "Nuit Blanche",
+    "url": "https://www.bieresbio.fr/nos-produits/"
+   },
+   {
+    "type": "autre",
+    "libelle": "Cuivrée",
+    "url": "https://www.bieresbio.fr/nos-produits/"
+   },
+   {
+    "type": "ambree",
+    "libelle": "Green Flower",
+    "url": "https://www.bieresbio.fr/nos-produits/"
+   }
+  ],
+  "verifieLe": "2026-12-25",
   "contact": {
    "site": "https://www.bieresbio.fr/",
    "source": "https://www.bieresbio.fr/",
@@ -2170,7 +2219,24 @@
   "addr": "2 rue du Bas Vernay, 43240 Saint-Just-Malmont",
   "src": "https://brasserie-beauseigne.com/",
   "coordPrecision": "centre",
-  "beers": []
+  "beers": [
+   {
+    "type": "blonde",
+    "libelle": "Blonde Verveine",
+    "url": "https://brasserie-beauseigne.com/nos-bieres/"
+   },
+   {
+    "type": "autre",
+    "libelle": "Triple",
+    "url": "https://brasserie-beauseigne.com/nos-bieres/"
+   },
+   {
+    "type": "autre",
+    "libelle": "French Pale Ale",
+    "url": "https://brasserie-beauseigne.com/nos-bieres/"
+   }
+  ],
+  "verifieLe": "2026-12-25"
  },
  {
   "n": "La Germanoise",
@@ -4898,7 +4964,34 @@
   "addr": "95 rue de Bolliet, 73230 Saint-Alban-Leysse",
   "src": "https://www.chamberymontagnes.com/que-faire/archimalt-brasserie-artisanale-bar-et-petit-resto-saint-alban-leysse-fr-5784790/",
   "coordPrecision": "centre",
-  "beers": [],
+  "beers": [
+   {
+    "type": "blonde",
+    "libelle": "PALE ALE",
+    "url": "https://www.archimalt.fr/nos-bi%C3%A8res/notre-gamme/"
+   },
+   {
+    "type": "ipa",
+    "libelle": "AMER POULE",
+    "url": "https://www.archimalt.fr/nos-bi%C3%A8res/notre-gamme/"
+   },
+   {
+    "type": "ambree",
+    "libelle": "MALTA 10",
+    "url": "https://www.archimalt.fr/nos-bi%C3%A8res/notre-gamme/"
+   },
+   {
+    "type": "blanche",
+    "libelle": "IBIS",
+    "url": "https://www.archimalt.fr/nos-bi%C3%A8res/notre-gamme/"
+   },
+   {
+    "type": "ambree",
+    "libelle": "TONKA",
+    "url": "https://www.archimalt.fr/nos-bi%C3%A8res/notre-gamme/"
+   }
+  ],
+  "verifieLe": "2026-12-25",
   "contact": {
    "site": "https://www.archimalt.fr",
    "untappd": "https://untappd.com/Archimalt",

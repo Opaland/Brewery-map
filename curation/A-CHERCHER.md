@@ -14,7 +14,7 @@ d’accueil. La définition revient à Cédric (`docs/DECISIONS.md`).
 
 | | Fiches | Complètes | Sans source | À confirmer | Sans site | Sans adresse vérifiée | Sans téléphone | Sans horaires | Sans bières |
 |---|---|---|---|---|---|---|---|---|---|
-| **Total** | 975 | 24 (2 %) | 42 | 356 | 298 | 365 | 508 | 638 | 782 |
+| **Total** | 975 | 24 (2 %) | 42 | 356 | 298 | 365 | 508 | 638 | 778 |
 | 01 · Ain | 14 | 0 (0 %) | 5 | 8 | 9 | 14 | 10 | 13 | 11 |
 | 02 · Aisne | 3 | 0 (0 %) | 0 | 0 | 0 | 1 | 0 | 2 | 3 |
 | 03 · Allier | 4 | 0 (0 %) | 0 | 0 | 0 | 0 | 0 | 2 | 4 |
@@ -58,7 +58,7 @@ d’accueil. La définition revient à Cédric (`docs/DECISIONS.md`).
 | 40 · Landes | 9 | 0 (0 %) | 0 | 5 | 2 | 2 | 3 | 8 | 9 |
 | 41 · Loir-et-Cher | 1 | 0 (0 %) | 0 | 0 | 0 | 0 | 1 | 0 | 1 |
 | 42 · Loire | 21 | 1 (5 %) | 4 | 9 | 10 | 16 | 14 | 17 | 15 |
-| 43 · Haute-Loire | 7 | 0 (0 %) | 3 | 3 | 5 | 6 | 6 | 7 | 6 |
+| 43 · Haute-Loire | 7 | 0 (0 %) | 3 | 3 | 5 | 6 | 6 | 7 | 5 |
 | 44 · Loire-Atlantique | 32 | 3 (9 %) | 0 | 12 | 10 | 9 | 20 | 21 | 11 |
 | 45 · Loiret | 8 | 0 (0 %) | 0 | 2 | 0 | 1 | 7 | 6 | 8 |
 | 46 · Lot | 7 | 0 (0 %) | 0 | 2 | 1 | 3 | 3 | 4 | 7 |
@@ -83,11 +83,11 @@ d’accueil. La définition revient à Cédric (`docs/DECISIONS.md`).
 | 66 · Pyrénées-Orientales | 5 | 0 (0 %) | 0 | 2 | 2 | 2 | 2 | 4 | 5 |
 | 67 · Bas-Rhin | 26 | 0 (0 %) | 0 | 7 | 5 | 2 | 10 | 19 | 24 |
 | 68 · Haut-Rhin | 19 | 0 (0 %) | 0 | 6 | 6 | 3 | 8 | 11 | 19 |
-| 69 · Rhône | 43 | 1 (2 %) | 10 | 16 | 24 | 30 | 32 | 33 | 33 |
+| 69 · Rhône | 43 | 1 (2 %) | 10 | 16 | 24 | 30 | 32 | 33 | 31 |
 | 70 · Haute-Saône | 4 | 0 (0 %) | 0 | 3 | 2 | 1 | 2 | 2 | 4 |
 | 71 · Saône-et-Loire | 8 | 0 (0 %) | 4 | 6 | 6 | 7 | 7 | 8 | 6 |
 | 72 · Sarthe | 7 | 1 (14 %) | 0 | 1 | 0 | 3 | 5 | 3 | 3 |
-| 73 · Savoie | 15 | 0 (0 %) | 3 | 6 | 6 | 14 | 10 | 8 | 8 |
+| 73 · Savoie | 15 | 0 (0 %) | 3 | 6 | 6 | 14 | 10 | 8 | 7 |
 | 74 · Haute-Savoie | 23 | 0 (0 %) | 0 | 4 | 1 | 1 | 9 | 15 | 23 |
 | 75 · Paris | 3 | 0 (0 %) | 0 | 2 | 0 | 0 | 0 | 1 | 3 |
 | 76 · Seine-Maritime | 10 | 0 (0 %) | 0 | 5 | 4 | 6 | 9 | 8 | 8 |
