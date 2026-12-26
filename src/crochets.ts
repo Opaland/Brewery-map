@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState, type RefObject } from 'react'
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type RefObject } from 'react'
 import { lirePreferences, type Note, type Visite } from './core/preferences'
 
 /*
@@ -239,14 +239,30 @@ export function useCarnetEntreOnglets(
  * la pause disait encore « ouvert » passé la fermeture (S295, Hugo).
  */
 export function useMinute(): Date {
-  const [instant, setInstant] = useState(() => new Date())
-  useEffect(() => {
-    const id = window.setInterval(() => {
-      setInstant(new Date())
+  // Troisième argument : le rendu en texte des outils (aperçu d'un lot, S300)
+  // n'a ni abonnement ni minuterie.
+  return useSyncExternalStore(abonnerALaMinute, instantPartage, instantPartage)
+}
+
+// Une seule horloge pour toute la page (S461, revue adverse) : chaque
+// composant avait la sienne, lancée à son montage, et l'aperçu de la carte,
+// monté après la liste, disait « ouvert jusqu'à 23 h 30 » à 23 h 30 passées
+// quand la ligne disait déjà « fermé ».
+let instantCourant = new Date()
+let minuterie: number | undefined
+const abonnes = new Set<() => void>()
+const instantPartage = () => instantCourant
+function abonnerALaMinute(prevenir: () => void): () => void {
+  if (abonnes.size === 0) {
+    instantCourant = new Date()
+    minuterie = window.setInterval(() => {
+      instantCourant = new Date()
+      for (const a of abonnes) a()
     }, 60_000)
-    return () => {
-      window.clearInterval(id)
-    }
-  }, [])
-  return instant
+  }
+  abonnes.add(prevenir)
+  return () => {
+    abonnes.delete(prevenir)
+    if (abonnes.size === 0) window.clearInterval(minuterie)
+  }
 }

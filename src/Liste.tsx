@@ -18,6 +18,8 @@ interface Props {
   selection: string | null
   /** Change à chaque choix fait sur la carte : le focus va sur la ligne. */
   focaliser?: number
+  /** Incrémenté pour amener la partie « Y aller » de la fiche ouverte (S461). */
+  versYAller?: number
   onChoisir: (nom: string) => void
   favoris: ReadonlySet<string>
   onBasculerFavori: (nom: string) => void
@@ -35,6 +37,7 @@ export function Liste({
   resultats,
   selection,
   focaliser = 0,
+  versYAller = 0,
   onChoisir,
   favoris,
   onBasculerFavori,
@@ -74,6 +77,17 @@ export function Liste({
     if (focaliser === 0) return
     liste.current?.querySelector<HTMLButtonElement>('li.ouverte > .ligne')?.focus({ preventScroll: true })
   }, [focaliser])
+
+  // « Y aller » depuis l'aperçu de la carte (S461) : après l'effet qui amène
+  // la ligne, celui-ci amène la partie « Y aller » de sa fiche et y pose le
+  // focus. Sans animation : un second défilement animé se disputerait le
+  // premier.
+  useEffect(() => {
+    if (versYAller === 0) return
+    const cible = liste.current?.querySelector<HTMLElement>('li.ouverte [data-testid="fiche-y-aller-titre"]')
+    cible?.focus({ preventScroll: true })
+    cible?.scrollIntoView({ block: 'start', behavior: 'auto' })
+  }, [versYAller])
 
   // Le focus et l'écran reviennent sur la ligne : on reprend la liste là
   // où on l'avait laissée. Par le bouton de la fiche comme par Échap.
