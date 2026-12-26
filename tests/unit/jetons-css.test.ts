@@ -121,6 +121,37 @@ describe('les couleurs vivent dans les jetons (S395)', () => {
   })
 })
 
+/**
+ * S454 (« L'étiquette », choix de Cédric du 26/12) : la palette de l'audit,
+ * et la même sur les pages statiques, dont la feuille est à part.
+ */
+describe('la palette de « L’étiquette » (S454)', () => {
+  const valeurs = (source: string, jeton: string): string[] =>
+    [...source.replace(/\/\*[\s\S]*?\*\//g, '').matchAll(new RegExp(`${jeton}\\s*:\\s*([^;{}]+)`, 'g'))].map((m) =>
+      m[1].trim().toLowerCase(),
+    )
+  const PALETTE: Record<string, [clair: string, sombre: string]> = {
+    '--papier': ['#f7f1e6', '#14100c'],
+    '--blanc-carte': ['#fffdf8', '#1e1914'],
+    '--encre': ['#211a13', '#f1e9dc'],
+    '--encre-douce': ['#5a4f43', '#bfb3a2'],
+    '--gris-vert-clair': ['#cdbfa9', '#4a4036'],
+    '--cuivre': ['#9c4a17', '#e38a4c'],
+  }
+  it('papier, carte, encre, encre douce, filet et cuivre, dans les deux thèmes', () => {
+    for (const [jeton, attendues] of Object.entries(PALETTE)) expect(valeurs(css, jeton), jeton).toEqual(attendues)
+  })
+  it('les couleurs de catégorie n’ont pas bougé', () => {
+    expect(['--cat-0', '--cat-1', '--cat-2', '--cat-3', '--cat-4'].map((j) => valeurs(css, j)[0])).toEqual([
+      '#a35200',
+      '#2e7d32',
+      '#1d5f9a',
+      '#5f6368',
+      '#6a3d9a',
+    ])
+  })
+})
+
 /** Les déclarations de chaque règle, avec la condition @media qui l'entoure. */
 function declarations(source: string): { selecteur: string; condition: string; decl: string[] }[] {
   const sortie: { selecteur: string; condition: string; decl: string[] }[] = []

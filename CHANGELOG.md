@@ -25,6 +25,7 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 - S411 et S432 : une page par brasserie et par département, lisible sans JavaScript.
 - S434 : la ligne de la liste dit jusqu'à quand c'est ouvert, ou quand ça rouvre.
 - S436 : la case « Ouvertes maintenant ».
+- S454 : une nouvelle peinture, « L'étiquette » : un filtre coché se voit à son bord à l'encre, un filet remplace les ombres, l'en-tête est d'un cuivre uni, « À confirmer » est un anneau creux.
 - S462 : un département tapé dans la recherche (« Ardèche », « 56 ») se propose en un geste.
 - S461 : sur la carte du téléphone, l'aperçu d'un point dit s'il est ouvert maintenant et mène à « Y aller ».
 - S441 : le nom exact d'une commune tapé dans la recherche propose « Partir de Lille (59) », en un geste ; la barre dit « Brignais (départ par défaut) ».
@@ -42,6 +43,7 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 
 #### Nouveauté bug
 
+- S452 : l'adresse d'un lien ne prouve plus rien non plus pour une image en lien, un lien avec titre ou une adresse relative.
 - S430 : le contrôle retrouve sur la page un extrait qui garde des liens ; l'adresse d'un lien ne prouve plus rien.
 
 #### Nouveauté enabler

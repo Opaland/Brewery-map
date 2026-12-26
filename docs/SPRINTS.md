@@ -3408,9 +3408,17 @@ Les pages par département (S432) et par brasserie (S411), nées le même jour d
 
 Les deux relectures mensuelles lisent les refus des passages précédents : une fiche refusée passe après toutes les autres, la plus anciennement refusée d'abord. Un lancement sans proposition écrit quand même son fichier. Les 8 refus de catégories du 25/12, restés dans le journal, sont repris dans `curation/refus-ia/`. Story : `docs/stories/S451.md`.
 
+## S452 — Aucune adresse de lien ne prouve un extrait *(26/12, restes de la code review, #484)*
+
+Le texte lu d'une page ne garde plus l'adresse d'une image en lien, d'un lien avec titre, d'un texte à crochets ni d'une adresse relative. Story : `docs/stories/S452.md`. Le même jour : état de reprise, `docs/ROUTINE.md` (prochaine relance : 88-r2) et `docs/APPRENTISSAGES.md` mis à jour.
+
 ## S453 — Trois petits défauts d'écran *(26/12, audit design, #474, Inès)*
 
 Échap referme la fiche et rend le focus à sa ligne, sauf depuis un champ de texte ; le repli « D'où vient cette fiche, la signaler, l'imprimer » retrouve le triangle natif (`list-item` au lieu de `flex`) ; l'écran dit « cet appareil » et non « ce téléphone », à toute largeur, sans deviner l'appareil. Restent dans #474 : « Y aller » sur ordinateur, les littéraux hors jetons, le focus après un groupe de la carte. Story : `docs/stories/S453.md`.
+## S454 — Les jetons de « L'étiquette » *(26/12, choix de Cédric, #475, #471)*
+
+La voie A de la direction artistique, côté peinture seulement : la palette de l'audit dans les deux thèmes (papier, carte, encre, encre douce, filet), la même sur les pages statiques ; la sélection à l'encre (case cochée, raccourci actif, ligne ouverte), plus au cuivre ; un filet d'un pixel à la place des ombres ; l'en-tête d'un cuivre uni ; « À confirmer » en anneau creux ; rayons de 10 et 14 px. Une case cochée garde son fond clair : plein à l'encre, trois pastilles sur cinq tombaient sous 3:1. La structure (barre du bas, sélecteur de moment, lignes compactes) vient ensuite. Story : `docs/stories/S454.md`.
+
 ## S461 — L'aperçu de la carte dit l'état du moment et mène à « Y aller » *(26/12, #469)*
 
 Sur téléphone, l'aperçu d'un point de la carte dit la même phrase que la ligne de liste (« Ouvert au public maintenant, jusqu'à 0 h 30 ») et un bouton « Y aller » ouvre la fiche sur sa partie itinéraire. Rien pour une brasserie sans horaires ; l'aperçu d'une fiche fermée ne change pas (#418 attend Cédric). Revue adverse : une seule horloge pour la page (l'aperçu pouvait contredire la ligne près d'une minute), trois boutons sur une ligne dès 360 px. Hugo : aucun bloquant, trois gênes dites dans la story. Story : `docs/stories/S461.md`.
