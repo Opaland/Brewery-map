@@ -1,5 +1,5 @@
 import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
-import { useCarnetEntreOnglets, useConnexion, useHauteurBarre, useHauteurEcrans, useMinute } from './crochets'
+import { useCarnetEntreOnglets, useConnexion, useHauteurBarre, useHauteurEcrans, useListeApresFiltre, useMinute } from './crochets'
 import { compterTypes, type TypeDeBiere } from './core/bieres'
 import { CATEGORIES, ORDRE_CATEGORIES, RACCOURCIS_CATEGORIES, raccourciActif, seulementSurPlace, type Raccourci } from './core/categories'
 import { chargerSuite, FICHES_PREMIER_ECRAN } from './core/donnees'
@@ -736,6 +736,10 @@ export function App({
     [origine, rayonKm, texte, categories, type, favorisSeulement, ensembleFavoris, exclure, carnet, departement, weekEnd, maintenant],
   )
   const resultats = useMemo(() => rechercher(cherchees, criteres), [cherchees, criteres])
+  const listeApresFiltre = useListeApresFiltre(
+    useMemo(() => resultats.map((r) => r.brasserie.n).join('\n'), [resultats]),
+    barre,
+  )
   // La fiche ouverte sort de la liste (recherche, filtre, favori retiré) :
   // elle se referme pour de bon, et son entrée d'historique part avec
   // elle. Sinon « retour » ne refermait plus rien de visible (revue adverse
@@ -1129,7 +1133,7 @@ export function App({
         </nav>
       )}
       <main>
-      <section className="filtres" aria-labelledby="titre-filtres" hidden={cache('liste')}>
+      <section className="filtres" aria-labelledby="titre-filtres" hidden={cache('liste')} onChange={listeApresFiltre} onClick={listeApresFiltre}>
         {/* Titres pour naviguer au lecteur d'écran, invisibles à l'œil : la
             page n'en avait qu'un, le h1 (revue Inès S18). */}
         <h2 id="titre-filtres" className="lecteur-seul">

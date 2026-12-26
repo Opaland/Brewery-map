@@ -5,7 +5,7 @@ import { useEffect, useMemo, useRef } from 'react'
 import { CATEGORIES } from './core/categories'
 import { formaterDistance } from './core/distance'
 import { etatDeLaLigne } from './core/horaires'
-import { idFiche, libelleVerification } from './core/fiche'
+import { citeDesHoraires, idFiche, libelleVerification } from './core/fiche'
 import { estDeOsm, noteCitee, noteDeLigne } from './core/osm-france'
 import type { Resultat } from './core/recherche'
 import type { Brasserie } from './core/schema'
@@ -181,6 +181,21 @@ export function Liste({
                   </span>
                 </>
               )}
+              {/* Sans grille, mais la citation dit des heures : la ligne ne les
+                  porte plus, elle dit où les lire, sans rien promettre de
+                  l'ouverture (Hugo, revue S486 ; `citeDesHoraires`, S383). */}
+              {etats.get(brasserie.n) === undefined &&
+                brasserie.cat !== 0 &&
+                brasserie.horaires === undefined &&
+                brasserie.fermee === undefined &&
+                citeDesHoraires(brasserie.note) && (
+                  <>
+                    <span className="lecteur-seul">, </span>
+                    <span className="ligne-ouvert" data-testid="ligne-horaires-en-fiche">
+                      {t('Horaires à lire dans la fiche')}
+                    </span>
+                  </>
+                )}
               <span className="lecteur-seul">, </span>
               <span className={`badge cat-${String(brasserie.cat)}`}>
                 <span className="pastille" aria-hidden="true" />
@@ -207,21 +222,23 @@ export function Liste({
                   </span>
                 )}
               </span>
-              <span className="lecteur-seul">, </span>
               {/*
-                Le texte de justification du fichier, en entier : en catégorie 0
-                c'est la raison du « À confirmer » (CLAUDE.md §0) ; ailleurs, il
-                dit souvent quand le lieu accueille (revue Cédric S1). Pas
-                tronqué — un texte coupé cache justement la réserve. Libellé
-                « Ce que dit la source » : décision de Cédric du 15/10, `note`
-                n'est pas une note chiffrée.
+                S486 (#472, choix de Cédric du 26/12 : « Raison courte seule ») :
+                la citation « Ce que dit la source » n'est plus sur la ligne,
+                la fiche la dit. La raison d'un « À confirmer » y reste
+                (AGENTS.md §0 : « avec sa raison »), entière dans le DOM,
+                donc dans le nom lu ; le CSS n'en peint qu'une ligne tant que
+                la ligne est fermée.
               */}
-              <span className="ligne-note">
-                <span className="ligne-note-titre">
-                  {brasserie.cat === 0 ? t('Pourquoi : ') : t('Ce que dit la source : ')}
-                </span>
-                <EnFrancais cite={noteCitee(brasserie, 'ligne')}>{noteDeLigne(brasserie)}</EnFrancais>
-              </span>
+              {brasserie.cat === 0 && (
+                <>
+                  <span className="lecteur-seul">, </span>
+                  <span className="ligne-note">
+                    <span className="ligne-note-titre">{t('Pourquoi : ')}</span>
+                    <EnFrancais cite={noteCitee(brasserie, 'ligne')}>{noteDeLigne(brasserie)}</EnFrancais>
+                  </span>
+                </>
+              )}
             </button>
             {ouverte && (
               <Fiche

@@ -78,9 +78,11 @@ test.describe('la fiche détaillée (Cédric)', () => {
 
   test('la justification est titrée « Ce que dit la source »', async ({ page }) => {
     await page.getByTestId('recherche').fill('caribrew')
-    await expect(ligne(page, /Caribrew/)).toContainText(
-      'Ce que dit la source : Vente directe lun-ven 8h-18h',
-    )
+    // S486 (#472) : la citation se lit dans la fiche, plus sur la ligne.
+    await ligne(page, /Caribrew/).click()
+    const dit = page.getByTestId('fiche-source-dit')
+    await expect(dit.getByRole('heading', { name: 'Ce que dit la source' })).toBeVisible()
+    await expect(dit).toContainText('Vente directe lun-ven 8h-18h')
   })
 
   // Caribrew a reçu son site le 18/10 (S266) : le cas « sans contact » se lit sur une fiche qui n'en a pas.
