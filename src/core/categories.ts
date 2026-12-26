@@ -42,3 +42,15 @@ export function raccourciActif(r: Raccourci, cochees: readonly number[]): boolea
   const siennes: readonly number[] = RACCOURCIS_CATEGORIES[r]
   return cochees.length === siennes.length && siennes.every((c) => cochees.includes(c))
 }
+
+/**
+ * Ne cherche-t-on qu'à boire sur place (S468, #467) ? Oui quand chaque case
+ * cochée est de celles du raccourci « Boire sur place », une seule comprise.
+ * Les filtres d'ouverture jugent alors l'accueil seul (choix de Cédric du
+ * 26/12, « Accueil seul ») : une boutique ouverte ne sert pas un verre.
+ */
+export function seulementSurPlace(cochees: readonly number[]): boolean {
+  const ouLOnBoit: readonly number[] = RACCOURCIS_CATEGORIES.surPlace
+  return cochees.length > 0 && cochees.every((c) => ouLOnBoit.includes(c))
+}
+

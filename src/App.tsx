@@ -1,7 +1,7 @@
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useCarnetEntreOnglets, useCarteEnVue, useConnexion, useHauteurBarre, useMinute } from './crochets'
 import { compterTypes, type TypeDeBiere } from './core/bieres'
-import { CATEGORIES, ORDRE_CATEGORIES, RACCOURCIS_CATEGORIES, raccourciActif, type Raccourci } from './core/categories'
+import { CATEGORIES, ORDRE_CATEGORIES, RACCOURCIS_CATEGORIES, raccourciActif, seulementSurPlace, type Raccourci } from './core/categories'
 import { chargerSuite, FICHES_PREMIER_ECRAN } from './core/donnees'
 import { communeExacte, communesConnues, libelleOrigine, origineDeCommune, type Origine } from './core/origine'
 import { communeDuDepartement } from './communesFrance'
@@ -111,6 +111,7 @@ function texteDuCompte(
   ouvertesMaintenant = false,
   videSansMaintenant = false,
   departementLieEnAttente = false,
+  accueilSeul = false,
 ): string {
   // Toutes catégories décochées : c'est la seule cause, la dire (revue
   // globale du 19/10, A6 : « aucune brasserie à moins de 30 km » trompait).
@@ -163,11 +164,14 @@ function texteDuCompte(
   // (revue adverse S70). Seulement si c'est lui qui vide la liste, et sans
   // dire « n'ouvre » : une fiche muette n'est pas fermée (A11).
   if (n === 0 && ceWeekEnd && !videSansWeekEnd && !(favorisSeulement && nbFavoris === 0)) {
+    // Jugé sur l'accueil seul (S468) : des boutiques peuvent ouvrir, le dire juste.
+    if (accueilSeul) return t('Aucune de ces brasseries n’annonce d’accueil ouvert ce week-end dans ses horaires publiés. Décochez « Ouvertes ce week-end » pour revoir les autres.')
     return t('Aucune de ces brasseries n’annonce d’ouverture ce week-end dans ses horaires publiés. Décochez « Ouvertes ce week-end » pour revoir les autres.')
   }
   // « Ouvertes maintenant » qui ne garde rien (S436) : même règle, et sans
   // dire « fermées » : une fiche muette sur cette heure ne l'est pas.
   if (n === 0 && ouvertesMaintenant && !videSansMaintenant && !(favorisSeulement && nbFavoris === 0)) {
+    if (accueilSeul) return t('Aucune de ces brasseries n’annonce d’accueil ouvert à cette heure dans ses horaires publiés. Décochez « Ouvertes maintenant » pour revoir les autres.')
     return t('Aucune de ces brasseries n’est annoncée ouverte à cette heure dans ses horaires publiés. Décochez « Ouvertes maintenant » pour revoir les autres.')
   }
   if (!favorisSeulement) {
@@ -557,12 +561,15 @@ export function App({
   const lienVersOsm =
     lienPartage && ficheOuverte !== undefined && texte === ficheOuverte && !fiches.some((b) => b.n === ficheOuverte)
   const cherchees = avecOsm || lienVersOsm ? toutes : fiches
-  const jugeables = useMemo(() => jugeablesCeWeekEnd(cherchees, joursWeekEnd), [cherchees, joursWeekEnd])
+  // Les deux nombres et leurs phrases suivent la règle des filtres (S468) :
+  // l'accueil seul quand on ne cherche qu'à boire sur place.
+  const accueilSeul = seulementSurPlace(categories)
+  const jugeables = useMemo(() => jugeablesCeWeekEnd(cherchees, joursWeekEnd, categories), [cherchees, joursWeekEnd, categories])
   // Lu seulement filtres dépliés : replié, ce nombre ne se voit pas, et il
   // se recalculerait chaque minute pour rien (revue adverse S436).
   const jugeablesALHeure = useMemo(
-    () => (filtresOuverts ? jugeablesMaintenant(cherchees, minute) : 0),
-    [filtresOuverts, cherchees, minute],
+    () => (filtresOuverts ? jugeablesMaintenant(cherchees, minute, categories) : 0),
+    [filtresOuverts, cherchees, minute, categories],
   )
   const chercheesEnActivite = useMemo(() => fichesEnActivite(cherchees).length, [cherchees])
 
@@ -1232,10 +1239,15 @@ export function App({
                   {/* Combien ce filtre peut juger : une fiche muette sur
                       cette heure ne doit pas passer pour fermée. */}
                   <span className="fiche-aide" data-testid="maintenant-aide">
-                    {t('Seules {n} brasseries sur {total} disent si elles sont ouvertes à cette heure.', {
-                      n: jugeablesALHeure,
-                      total: chercheesEnActivite,
-                    })}
+                    {accueilSeul
+                      ? t('Seules {n} brasseries sur {total} disent si leur accueil est ouvert à cette heure.', {
+                          n: jugeablesALHeure,
+                          total: chercheesEnActivite,
+                        })
+                      : t('Seules {n} brasseries sur {total} disent si elles sont ouvertes à cette heure.', {
+                          n: jugeablesALHeure,
+                          total: chercheesEnActivite,
+                        })}
                   </span>
                 </span>
               </label>
@@ -1253,10 +1265,15 @@ export function App({
                   {/* Combien ce filtre peut juger : une fiche muette sur le
                       week-end ne doit pas passer pour fermée (S70). */}
                   <span className="fiche-aide" data-testid="week-end-aide">
-                    {t('Seules {n} brasseries sur {total} disent leurs horaires du week-end.', {
-                      n: jugeables,
-                      total: chercheesEnActivite,
-                    })}
+                    {accueilSeul
+                      ? t('Seules {n} brasseries sur {total} disent leurs horaires d’accueil du week-end.', {
+                          n: jugeables,
+                          total: chercheesEnActivite,
+                        })
+                      : t('Seules {n} brasseries sur {total} disent leurs horaires du week-end.', {
+                          n: jugeables,
+                          total: chercheesEnActivite,
+                        })}
                   </span>
                 </span>
               </label>
@@ -1538,6 +1555,7 @@ export function App({
             ouvertesMaintenant,
             videSansMaintenant,
             suite.etat === 'attente' && departementLie !== undefined && departementChoisi === departementLie,
+            accueilSeul,
           )}
           {carnetSeulement && resultats.length > 0 ? ` ${phraseCarnetCacheParOsm(nbCarnetCacheParOsm)}` : ''}
           {pasVisitees && resultats.length > 0 ? ` ${t('(pas encore visitées)')}` : ''}
