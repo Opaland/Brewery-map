@@ -277,23 +277,6 @@ a { color: inherit; }
 
 .fiche-contact { margin-bottom: var(--espace-6); display: grid; gap: var(--espace-4); }
 .fiche-contact p { margin: 0; }
-.bouton-appeler {
-  display: block;
-  text-align: center;
-  min-height: 48px;
-  /* S392 (#333) : passé sur deux lignes (« numéro cité par la source »), le
-     texte touchait le bord ; la hauteur de 48 px vient du rembourrage. */
-  padding: var(--espace-6);
-  line-height: 24px;
-  box-sizing: border-box;
-  /* `.fiche a` en fait une boîte flexible : centré par elle, pas par text-align. */
-  justify-content: center;
-  border-radius: var(--rayon-md);
-  background: var(--cat-1);
-  color: var(--texte-sur-cat-1);
-  font-weight: 600;
-  text-decoration: none;
-}
 .fiche-liens { display: flex; flex-wrap: wrap; gap: var(--espace-7); }
 /* Un lien court (« Waze ») reste une cible de 44 px (WCAG 2.5.5, S19). */
 .fiche-liens a { min-width: 44px; }
@@ -375,16 +358,6 @@ ul.fiche-liens { list-style: none; margin: var(--espace-2) 0 0; padding: 0; }
   cursor: pointer;
 }
 .depart-actions { display: flex; flex-wrap: wrap; gap: var(--espace-4); }
-.depart-actions button, .depart-actions .bouton-action {
-  font: inherit;
-  min-height: 44px;
-  padding: 0 var(--espace-7);
-  border-radius: var(--rayon-md);
-  border: 1px solid var(--encre);
-  background: var(--blanc-carte);
-  color: var(--encre);
-  cursor: pointer;
-}
 
 /* Couleur du texte : l'or de --attention-bord mesurait 2,27:1 sur blanc, sous les 3:1 de WCAG 1.4.11 (revue S9). */
 .ligne-favori { color: var(--encre); }
@@ -408,7 +381,6 @@ ul.fiche-liens { list-style: none; margin: var(--espace-2) 0 0; padding: 0; }
   border-radius: var(--rayon-md);
   margin: var(--espace-4) 0;
 }
-.bandeau-mise-a-jour button { min-height: 44px; }
 
 .tournee { display: grid; gap: var(--espace-2); }
 
@@ -452,6 +424,8 @@ ul.fiche-liens { list-style: none; margin: var(--espace-2) 0 0; padding: 0; }
   --rayon-md: 10px;
   --rayon-lg: 14px;
   --rayon-pilule: 999px;
+  /* Coupée d'un seul endroit quand on demande moins d'animations (S463). */
+  --transition-bouton: background-color 120ms ease, transform 120ms ease;
   --font-titre: 'Fraunces Variable', Georgia, 'Times New Roman', serif;
   --font-sans: 'Inter Variable', system-ui, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
   /* Une seule couche de jetons (S396, #339) : celle de Sentiers (S1) et
@@ -470,9 +444,6 @@ ul.fiche-liens { list-style: none; margin: var(--espace-2) 0 0; padding: 0; }
   --cat-3: #5f6368; /* pas de vente */
   --cat-0: #a35200; /* à confirmer */
   --cat-4: #6a3d9a; /* consommer sur place seulement (S368) */
-  /* Texte sur un aplat --cat-1 (bouton « Appeler ») : blanc sur #2e7d32,
-     5,1:1 ; en sombre l'aplat s'éclaircit, le texte fonce. */
-  --texte-sur-cat-1: #fff;
   /* Espacements : six pas. */
   --espace-1: 2px;
   --espace-2: 4px;
@@ -524,7 +495,6 @@ ul.fiche-liens { list-style: none; margin: var(--espace-2) 0 0; padding: 0; }
     --cat-3: #b0b4b8;
     --cat-0: #f0a050;
     --cat-4: #c7a6ec;
-    --texte-sur-cat-1: #10240f;
   }
 }
 
@@ -574,46 +544,66 @@ ul.fiche-liens { list-style: none; margin: var(--espace-2) 0 0; padding: 0; }
 .depart-a-choisir { border: 1px solid var(--encre); }
 .depart-a-choisir legend { font-size: var(--taille-4); }
 
-/* Boutons : pilules. Le premier geste (« Autour de moi ») en plein. */
-.depart-actions button, .bandeau-mise-a-jour button, .depart-actions .bouton-action {
+/* Boutons (S463, #473) : trois allures, chacune écrite une fois.
+   - secondaire : pilule à bord d'encre, la règle ci-dessous ;
+   - principal : la même, pleine au cuivre (« Autour de moi », la tournée,
+     l'affichette, « Appeler ») ;
+   - lien : souligné, sans boîte (`.lien-bouton`).
+   Deux cas à part : les boutons de l'en-tête, en voile sur le cuivre, et un
+   raccourci actif, plein à l'encre (un état, pas une allure).
+   L'audit du 26/12 en comptait neuf ; `tests/unit/boutons-css.test.ts`
+   tient la liste des règles qui peignent un bouton, et
+   `tests/e2e/boutons.spec.ts` compare ce qui est peint. */
+.depart-actions button, .depart-actions .bouton-action, .bandeau-mise-a-jour button, .carte-absente button, .raccourci-categorie, .tout-afficher, .aller-vers, .bouton-lien, .bouton-appeler {
+  font: inherit;
+  font-weight: 600;
+  min-height: 44px;
+  padding: 0 var(--espace-7);
   border-radius: var(--rayon-pilule);
   border: 1.5px solid var(--encre);
-  font-weight: 600;
-  transition: background-color 120ms ease, transform 120ms ease;
+  background: var(--blanc-carte);
+  color: var(--encre);
+  cursor: pointer;
+  transition: var(--transition-bouton);
 }
 /* Survols seulement là où le survol existe : au doigt, la couleur restait
    après le toucher (revue globale du 19/10, A27). */
 @media (hover: hover) {
-  .depart-actions button:hover, .depart-actions .bouton-action:hover { background: var(--cuivre-pale); }
+  .depart-actions button:hover, .depart-actions .bouton-action:hover, .bandeau-mise-a-jour button:hover, .carte-absente button:hover, .raccourci-categorie:hover, .tout-afficher:hover, .aller-vers:hover { background: var(--cuivre-pale); }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .depart-actions button:active, .depart-actions .bouton-action:active { transform: scale(0.98); }
+  .depart-actions button:active, .depart-actions .bouton-action:active, .bandeau-mise-a-jour button:active, .carte-absente button:active, .raccourci-categorie:active, .tout-afficher:active, .aller-vers:active { transform: scale(0.98); }
 }
 /* Désactivé : un bord en tirets, et une opacité qui garde le texte lisible (0,55 faisait 3,79:1, revue Inès S332). */
 button:disabled { opacity: 0.75; border-style: dashed; cursor: not-allowed; }
-.depart-actions .bouton-principal {
+.depart-actions .bouton-principal, .bouton-lien, .bouton-appeler {
   background: var(--cuivre);
   border-color: var(--cuivre);
   color: var(--texte-sur-cuivre);
 }
-@media (hover: hover) {
-  .depart-actions .bouton-principal:hover { background: var(--cuivre-vif); border-color: var(--cuivre-vif); }
-}
-/* Un lien qui a l'allure d'un bouton : Ma tournée (S27), en pilule pleine. */
+/* Un lien qui a l'allure d'un bouton : Ma tournée (S27), l'affichette. */
 .bouton-lien {
   display: inline-flex;
   align-items: center;
-  min-height: 44px;
   padding: 0 var(--espace-6);
-  border: 1px solid var(--cuivre);
-  border-radius: var(--rayon-pilule);
-  background: var(--cuivre);
-  color: var(--texte-sur-cuivre);
   text-decoration: none;
-  /* Posé sur un <button> aussi (l'affichette) : sans cela, la police du navigateur (audit du 26/12). */
-  font: inherit;
-  font-weight: 600;
-  cursor: pointer;
+}
+/* « Appeler » en bloc, pour un numéro cité dans la note (S382). Au cuivre
+   depuis S463 : son vert était celui de la catégorie « Acheter et consommer
+   sur place », une couleur pour deux sens. Écarté : le garder vert, comme
+   quatrième allure. */
+.bouton-appeler {
+  display: block;
+  text-align: center;
+  min-height: 48px;
+  /* S392 (#333) : passé sur deux lignes (« numéro cité par la source »), le
+     texte touchait le bord ; la hauteur de 48 px vient du rembourrage. */
+  padding: var(--espace-6);
+  line-height: 24px;
+  box-sizing: border-box;
+  /* `.fiche a` en fait une boîte flexible : centré par elle, pas par text-align. */
+  justify-content: center;
+  text-decoration: none;
 }
 
 /* Champs. Bord à 3:1 au moins (WCAG 1.4.11) : 3,93:1 et 4,35:1 (revue S28, recalculé en S454,
@@ -683,17 +673,6 @@ input[type='search']::-webkit-search-cancel-button {
 /* Les deux raccourcis : une ligne à eux, des pilules ; plein quand actif. */
 .raccourcis-categories { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: var(--espace-4); }
 .raccourci-note { grid-column: 1 / -1; }
-.raccourci-categorie {
-  font: inherit;
-  font-weight: 600;
-  min-height: 44px;
-  padding: 0 var(--espace-7);
-  border-radius: var(--rayon-pilule);
-  border: 1.5px solid var(--encre-douce);
-  background: var(--blanc-carte);
-  color: var(--encre);
-  cursor: pointer;
-}
 .raccourci-categorie[aria-pressed='true'] { background: var(--encre); border-color: var(--encre); color: var(--papier); }
 .categories .case input { width: 18px; height: 18px; }
 /* Les cases au texte long (couche OSM, « ouvertes ce week-end » et son
@@ -809,7 +788,8 @@ input[type='search']::-webkit-search-cancel-button {
 /* Moins d'animations demandé : rien ne bouge. */
 @media (prefers-reduced-motion: reduce) {
   .fiche { animation: none; }
-  .ligne, .depart-actions button, .depart-actions .bouton-action { transition: none; }
+  .ligne { transition: none; }
+  :root { --transition-bouton: none; }
 }
 
 @media (min-width: 900px) {
@@ -869,10 +849,10 @@ input[type='search']::-webkit-search-cancel-button {
 /* 9. Survol du bouton principal : un cuivre plus sombre (le cuivre vif
    faisait 4,09:1 sous le blanc), et seulement là où le survol existe. */
 @media (hover: hover) {
-  .depart-actions .bouton-principal:hover { background: var(--cuivre-appuye); border-color: var(--cuivre-appuye); }
+  .depart-actions .bouton-principal:hover, .bouton-lien:hover, .bouton-appeler:hover { background: var(--cuivre-appuye); border-color: var(--cuivre-appuye); }
 }
 @media (hover: hover) and (prefers-color-scheme: dark) {
-  .depart-actions .bouton-principal:hover { background: var(--cuivre-vif); border-color: var(--cuivre-vif); }
+  .depart-actions .bouton-principal:hover, .bouton-lien:hover, .bouton-appeler:hover { background: var(--cuivre-vif); border-color: var(--cuivre-vif); }
 }
 
 /* 10. La légende et les cases larges sur toute la grille (voir `.categories`). */
@@ -901,31 +881,10 @@ input[type='search']::-webkit-search-cancel-button {
 /* S394 (#337) : le geste de l'état vide, décollé de sa phrase (revue adverse). */
 .etat-vide-actions { margin-top: var(--espace-4); }
 /* S393 (#335) : « Tout afficher », sous le repli, visible replié. */
-.tout-afficher {
-  font: inherit;
-  min-height: 44px;
-  margin-top: var(--espace-4);
-  padding: 0 var(--espace-7);
-  border-radius: var(--rayon-md);
-  border: 1px solid var(--cuivre);
-  background: var(--blanc-carte);
-  color: var(--encre);
-  cursor: pointer;
-}
+.tout-afficher { margin-top: var(--espace-4); }
 
 /* Aller de la liste à la carte et retour : sur téléphone seulement. */
-.aller-vers {
-  min-height: 44px;
-  padding: 0 var(--espace-7);
-  margin: 0 0 var(--espace-6);
-  border: 1px solid var(--cuivre);
-  border-radius: 999px;
-  background: var(--blanc-carte);
-  color: var(--cuivre);
-  font: inherit;
-  font-weight: 600;
-  cursor: pointer;
-}
+.aller-vers { margin: 0 0 var(--espace-6); }
 @media (min-width: 900px) {
   .aller-vers { display: none; }
   /* La carte reste collée en haut pendant qu'on lit la liste : son
