@@ -3392,6 +3392,10 @@ Une case « Ouvertes maintenant » dans les filtres, jumelle de « Ouvertes ce w
 ## S437 — Une ville tapée dans la recherche se propose comme départ *(26/12, #463, Marie)*
 
 « Vannes » répondait « Aucune brasserie ne correspond. », « Quimper » une brasserie de Quimperlé à 677 km. La proposition « Compter depuis » regarde maintenant les communes de la couche OpenStreetMap et, liste vide, celles de toute la France (`communeCommencePar`, des mots entiers). La ville prise pour départ quitte la recherche. Story : `docs/stories/S437.md`.
+
+## S450 — Un changelog en quatre rubriques *(26/12, demande de Cédric)*
+
+`CHANGELOG.md` : feature, enabler, bug, technical enabler, l'application à part du moteur. Numéro S450, pour ne pas heurter les sessions menées en parallèle. Story : `docs/stories/S450.md`.
 ## S441 — La première visite hors de Lyon *(26/12, demande de Cédric : « fais avancer l'appli »)*
 
 Regard d'une nouvelle venue à Lille, position refusée : Brignais nommé trois fois sans dire que c'est un départ par défaut, et cinq gestes pour partir de Lille depuis la recherche. La barre du compte dit maintenant « Brignais (départ par défaut) » tant que rien n'est choisi ; le nom exact d'une commune des fiches tapé dans la recherche propose « Partir de Lille (59) », en un geste ; l'exemple du champ ne cite plus seulement Lyon et Oullins. Revue adverse : trois courses corrigées (réponse tardive, localisation en cours, message de refus resté). Story : `docs/stories/S441.md`.
