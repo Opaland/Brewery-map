@@ -25,7 +25,7 @@ le niveau et le dit en une phrase (`phraseConfiance`, `src/core/fiche.ts`).
 | Valeur | Sens | Phrase de la fiche |
 |---|---|---|
 | `solide` | la source décrit précisément ce qu'on peut faire sur place | « La source décrit précisément ce qu’on peut faire sur place. » |
-| `moyenne` | la source cite la vente ou l'accueil, avec des réserves ou des manques | « La source cite la vente ou l’accueil, avec des réserves ou des manques. » |
+| `moyenne` | la source cite la vente ou l'accueil, avec des réserves ou des manques | « La source cite la vente ou l’accueil, avec des réserves ou des manques. » ; pour « Pas de vente » : « La source n’indique pas de vente sur place, avec des réserves ou des manques. » (S490) |
 | `faible` | catégorie déduite, probable, ou tirée d'une source ancienne ou indirecte | « Ce qu’on peut y faire est probable, pas établi par la source : appelez ou lisez-la avant d’y aller. » (sans « appelez » si aucun numéro n'est connu) |
 | *(vide)* | catégorie 0 uniquement : aucune preuve retenue | « Rien n’établit encore ce qu’on peut y faire. » |
 

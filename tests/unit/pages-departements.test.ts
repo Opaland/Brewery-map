@@ -250,3 +250,16 @@ describe('S485 : la pastille de la catégorie', () => {
     expect(vues).toBe(EN_ACTIVITE.length)
   })
 })
+
+describe('S490 (#511) : « Pas de vente » sur la page d’un département', () => {
+  it('chaque fiche « Pas de vente » de confiance moyenne y porte la phrase de sa catégorie, jamais « cite la vente »', () => {
+    const fiches = EN_ACTIVITE.filter((b) => b.cat === 3 && b.conf === 'moyenne')
+    expect(fiches.length).toBeGreaterThan(0)
+    for (const b of fiches) {
+      const html = page(`${DOSSIER}/${b.d}/index.html`)
+      expect(html, b.n).toContain(`<strong>${CATEGORIES[3]}</strong> · ${echapper(phraseConfiance(b, 'fr'))}`)
+      expect(html, b.n).not.toContain(`<strong>${CATEGORIES[3]}</strong> · La source cite la vente`)
+    }
+  })
+})
+

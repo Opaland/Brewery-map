@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs'
+import type { Brasserie } from '../../src/core/schema'
 import { describe, expect, it } from 'vitest'
 import {
   adresseDeRue,
@@ -28,6 +30,25 @@ describe('phraseConfiance (S320, Cédric le 20/10 : des phrases)', () => {
       'Rien n’établit encore ce qu’on peut y faire.',
     ])
     for (const p of phrases) expect(p.toLowerCase()).not.toContain('confiance')
+  })
+})
+
+describe('S490 (#511) : « Pas de vente » ne se dit pas « La source cite la vente »', () => {
+  it('catégorie 3, confiance moyenne : la phrase ne cite plus la vente, et ne prête aucune négation à la source', () => {
+    expect(phraseConfiance({ conf: 'moyenne', note: '', cat: 3 })).toBe('La source n’indique pas de vente sur place, avec des réserves ou des manques.')
+  })
+  it('les autres catégories et les autres niveaux gardent leur phrase', () => {
+    for (const cat of [1, 2, 4] as const) {
+      expect(phraseConfiance({ conf: 'moyenne', note: '', cat })).toBe('La source cite la vente ou l’accueil, avec des réserves ou des manques.')
+    }
+    for (const conf of ['solide', 'faible', ''] as const) {
+      expect(phraseConfiance({ conf, note: '', cat: 3 })).toBe(phraseConfiance({ conf, note: '' }))
+    }
+  })
+  it('data/ : chaque fiche « Pas de vente » en activité de confiance moyenne la dit', () => {
+    const fiches = (JSON.parse(readFileSync('data/breweries.json', 'utf8')) as Brasserie[]).filter((b) => b.cat === 3 && b.conf === 'moyenne' && b.fermee === undefined)
+    expect(fiches.length).toBeGreaterThan(0)
+    for (const b of fiches) expect(phraseConfiance(b, 'fr'), b.n).toContain('n’indique pas de vente sur place')
   })
 })
 
