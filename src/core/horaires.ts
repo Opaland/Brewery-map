@@ -298,15 +298,18 @@ export function phraseSousReserve(m: Maintenant): string {
 export type Prochaine =
   | { etat: 'connue'; jour: CleJour; heure: string; dansJours: number; sousReserve: boolean; ferie?: string; joursNonPrecises?: true }
   | { etat: 'inconnue'; perimeLe?: string }
+  /** S431 (#456) : aucun créneau dans la semaine, mais un jour ouvert sans heures. */
+  | { etat: 'jour-sans-heure'; jour: CleJour; dansJours: number; sousReserve: boolean; ferie?: string; joursNonPrecises?: true }
 
 /**
  * La prochaine ouverture d'après les créneaux publiés (S295 : « fermé »
  * seul ne disait pas quand revenir ; Google Maps le dit). On avance jour
  * par jour depuis maintenant. Un jour que la source ne dit pas, ou ouvert
- * sans heures, ne s'annonce pas (il pourrait être ouvert, sans heure dite) :
+ * sans heures, ne s'annonce pas comme une ouverture (on ne sait pas quand) :
  * on le passe, et le créneau trouvé ensuite porte `joursNonPrecises` (S384,
  * #278 : le vendredi seul de Tête de Mule n'était jamais annoncé). Une
- * semaine entière sans créneau : rien à annoncer.
+ * semaine entière sans créneau : le premier jour ouvert sans heures
+ * s'annonce comme tel (S431, #456), sinon rien.
  */
 export function prochaineOuverture(
   horaires: Horaires | undefined,
@@ -321,14 +324,29 @@ export function prochaineOuverture(
   // Chaque jour lit le bloc de sa saison ; hors de toute période, rien ne
   // s'annonce (S299).
   let nonPrecis = false
+  let tu = false
+  let sansHeure: Extract<Prochaine, { etat: 'jour-sans-heure' }> | undefined
   for (let n = 0; n <= 7; n++) {
     const cle = ORDRE[(depart + n) % 7] ?? 'lun'
     const { bloc, perimeLe } = blocDuJour(horaires, nature, dateDecalee(instant, n))
     // Une grille datée qui s'arrête avant le prochain créneau le dit (S427, Hugo).
-    if (bloc === undefined) return perimeLe === undefined ? { etat: 'inconnue' } : { etat: 'inconnue', perimeLe }
+    if (bloc === undefined) return sansHeure ?? (perimeLe === undefined ? { etat: 'inconnue' } : { etat: 'inconnue', perimeLe })
     const valeur = bloc[cle]
     if (valeur === undefined || valeur === 'heures-non-precisees') {
       nonPrecis = true
+      if (valeur === undefined) tu = true
+      // Aujourd'hui (n = 0) se dit par l'état de l'instant, pas par « prochain ».
+      else if (n > 0 && sansHeure === undefined) {
+        const ferie = ferieDecale(instant, n, departement)
+        sansHeure = {
+          etat: 'jour-sans-heure',
+          jour: cle,
+          dansJours: n,
+          sousReserve: bloc.remarque !== undefined || ferie !== undefined,
+          ...(ferie === undefined ? {} : { ferie }),
+          ...(tu ? { joursNonPrecises: true as const } : {}),
+        }
+      }
       continue
     }
     const debut = valeur.map(([d]) => d).find((d) => n > 0 || d > hhmm)
@@ -345,13 +363,13 @@ export function prochaineOuverture(
       }
     }
   }
-  return { etat: 'inconnue' }
+  return sansHeure ?? { etat: 'inconnue' }
 }
 
 /**
  * « aujourd'hui à 15 h », « demain à 9 h », « jeudi à 18 h » : le « quand »
  * d'une prochaine ouverture, le même dans la fiche et sur la ligne de liste
- * (S431, §4).
+ * (S434, §4).
  */
 export function quandProchaine(p: Extract<Prochaine, { etat: 'connue' }>): string {
   const heure = formaterHeure(p.heure)
@@ -376,6 +394,20 @@ export function phraseProchaine(horaires: Horaires, nature: Bloc['nature'], inst
     return p.perimeLe === undefined
       ? t('La source ne dit pas quand elle rouvre.')
       : t('La source ne donne ses horaires que jusqu’au {date}.', { date: dateLongue(p.perimeLe) })
+  if (p.etat === 'jour-sans-heure') {
+    const jour = p.dansJours === 7 ? t('{jour} prochain', { jour: nomDuJour(p.jour) }) : nomDuJour(p.jour)
+    if (p.joursNonPrecises === true) {
+      if (p.ferie !== undefined)
+        return t('Prochain jour ouvert connu : {jour}, heures non précisées par la source, sous réserve ({ferie}, jour férié) ; les jours d’avant ne sont pas précisés.', { jour, ferie: p.ferie })
+      return p.sousReserve
+        ? t('Prochain jour ouvert connu : {jour}, heures non précisées par la source, sous réserve ; les jours d’avant ne sont pas précisés.', { jour })
+        : t('Prochain jour ouvert connu : {jour}, heures non précisées par la source ; les jours d’avant ne sont pas précisés.', { jour })
+    }
+    if (p.ferie !== undefined) return t('Prochain jour ouvert : {jour}, heures non précisées par la source, sous réserve ({ferie}, jour férié).', { jour, ferie: p.ferie })
+    return p.sousReserve
+      ? t('Prochain jour ouvert : {jour}, heures non précisées par la source, sous réserve.', { jour })
+      : t('Prochain jour ouvert : {jour}, heures non précisées par la source.', { jour })
+  }
   const quand = quandProchaine(p)
   if (p.joursNonPrecises === true) {
     // S384 : le créneau est publié, les jours d'avant ne le sont pas.
@@ -410,11 +442,11 @@ export function etatPourLaListe(horaires: Horaires | undefined, instant: Date, d
         ? t('Vente ouverte maintenant')
         : t('Vente fermée maintenant')
   if (ouvert) {
-    // L'heure de fin du créneau (S431) : « ouvert » seul ne disait pas si le détour valait encore la peine.
+    // L'heure de fin du créneau (S434) : « ouvert » seul ne disait pas si le détour valait encore la peine.
     const jusqua = m.jusqua === undefined ? texte : t('{etat}, jusqu’à {heure}', { etat: texte, heure: formaterHeure(m.jusqua) })
     return m.etat === 'sous-reserve' ? t('{etat}, sous réserve', { etat: jusqua }) : jusqua
   }
-  // Fermé : quand ça rouvre (S431). Des jours non précisés avant le créneau
+  // Fermé : quand ça rouvre (S434). Des jours non précisés avant le créneau
   // trouvé (S384, le cas le plus courant : une source qui ne cite que ses
   // jours d'ouverture) : « ouverture connue », la fiche dit le reste.
   const p = prochaineOuverture(horaires, instant, nature, departement)

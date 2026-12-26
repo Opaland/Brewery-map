@@ -63,7 +63,7 @@ Parcours de Nora, à Nantes :
 - Elle arrive sur « 45 brasseries à moins de 30 km de Brignais », sans explication.
 - Elle tape « Nantes » dans « Une commune » : seule proposition, « Nantes-en-Ratier (38) ». Elle cale. *(Corrigé ce jour : S433.)*
 - La liste commence à un écran et demi ; aucune carte entière n'est visible après le choix d'un départ.
-- Les lignes disaient « Fermé au public maintenant », sans dire quand ça rouvre. *(Corrigé ce jour : S431.)*
+- Les lignes disaient « Fermé au public maintenant », sans dire quand ça rouvre. *(Corrigé ce jour : S434.)*
 - Le tri est la distance seule : autour de Nantes, les deux lieux les plus proches sont « À confirmer ».
 - Sans géolocalisation : quatre touches, une saisie et deux défilements avant la première réponse utile.
 
@@ -98,7 +98,7 @@ Ce qui **ne** change pas : rien d'inventé, la position ne quitte jamais le navi
 
 ## Ce qui a été fait ce jour
 
-- **S431** : la ligne de liste dit « jusqu'à 22 h » quand c'est ouvert, et « ouvre aujourd'hui à 15 h » quand c'est fermé.
+- **S434** : la ligne de liste dit « jusqu'à 22 h » quand c'est ouvert, et « ouvre aujourd'hui à 15 h » quand c'est fermé.
 - **S432** : une page par département, lisible sans JavaScript, avec un index et un plan du site ; l'application y mène par son pied de page.
 - **S433** : sans départ choisi, « Nantes » trouve Nantes (44).
 

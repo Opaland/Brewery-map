@@ -3365,10 +3365,14 @@ Story : `docs/stories/S429.md`.
 
 `texteComparable` ne garde d'un lien Markdown que son texte, dans l'extrait comme dans la page : l'adresse ne prouve rien. Un extrait rendu par `web_fetch` se retrouve ainsi sur la page HTML. La revue adverse a refusé un premier correctif qui laissait l'adresse prouver un style ou une catégorie. Story : `docs/stories/S430.md`.
 
-## Revue stratégique du 26/12, et S431 à S433 *(demande de Cédric du 26/12)*
+## S431 — Un jour ouvert sans heures s'annonce *(26/12, #456, Hugo)*
+
+Quand la semaine n'a aucun créneau mais un jour « heures non précisées », la fiche nomme ce jour au lieu de dire que la source ne dit pas quand elle rouvre. Story : `docs/stories/S431.md`.
+
+## Revue stratégique du 26/12, et S432 à S434 *(demande de Cédric du 26/12)*
 
 Demande de Cédric : regarder si l'application doit prendre un virage, et la faire avancer. Revue : `docs/REVUE-STRATEGIQUE-2026-12-26.md` (une persona nouvelle, Nora ; la découvrabilité ; les données ; un regard d'architecte). Verdict : ne rien refaire, changer de cap vers « faire trouver, faire répondre, tenir à jour » ; sept questions à Cédric.
 
-- **S431** : la ligne de liste dit l'heure de fin quand c'est ouvert, et la prochaine ouverture quand c'est fermé (`etatPourLaListe`, `quandProchaine` partagée avec la fiche). Story : `docs/stories/S431.md`.
+- **S434** : la ligne de liste dit l'heure de fin quand c'est ouvert, et la prochaine ouverture quand c'est fermé (`etatPourLaListe`, `quandProchaine` partagée avec la fiche). Story : `docs/stories/S434.md`.
 - **S432** : une page par département, lisible sans JavaScript, écrite au build (`build/pages-departements.ts`), avec un index et `sitemap.xml` ; hors du précache ; le service worker ne les remplace pas par l'application hors ligne. Story : `docs/stories/S432.md`.
 - **S433** : sans départ choisi, la recherche de commune lit toute la France dans l'ordre de la population (« Nantes » trouve Nantes, et non Nantes-en-Ratier près de Brignais). Story : `docs/stories/S433.md`.

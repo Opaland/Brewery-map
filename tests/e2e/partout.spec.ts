@@ -18,16 +18,17 @@ test.describe('chercher une commune de départ, partout en France', () => {
     page.on('request', (r) => demandes.push(new URL(r.url()).pathname))
     await page.goto('/')
     // Un départ choisi d'abord : sans lui, la recherche part de toute la
-    // France (S433). Les demandes se comptent à partir de ce choix.
+    // France (S433). Le fichier de toute la France se compte à partir de ce
+    // choix ; celui du Rhône peut être demandé dès le choix de Lyon.
     await choisirCommune(page, 'lyon', 'Lyon (69)')
-    demandes.length = 0
+    const depuisLeChoix = demandes.length
     // Lettre par lettre, comme une personne : chaque préfixe compte (revue
     // adverse S26, le remplissage d'un coup ne voyait pas les préfixes).
     await ouvrirDepart(page)
     await page.getByTestId('commune-depart').pressSequentially('brign', { delay: 40 })
     await expect(page.getByRole('option').first()).toHaveText('Brignais (69)')
     await expect(page.getByTestId('commune-statut')).toContainText('à moins de 100 km')
-    expect(demandes.some((p) => p.endsWith('/communes-france.json'))).toBe(false)
+    expect(demandes.slice(depuisLeChoix).some((p) => p.endsWith('/communes-france.json'))).toBe(false)
     expect(demandes.some((p) => p.endsWith('/communes/69.json'))).toBe(true)
   })
 

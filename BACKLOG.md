@@ -567,9 +567,9 @@ Le détail et les preuves sont dans `docs/REVUE-ENSEMBLE.md`.
 - En mode navigation d'un lecteur d'écran sous Firefox (flèches, H), le focus ne passe pas par Tab : une ligne peut rester sous la barre. Non mesuré : à juger avec une vraie personne (#58).
 - Sans `ResizeObserver`, ni la marge ni ce défilement ne s'installent.
 
-## Restes de S431 à S433 (26/12)
+## Restes de S432 à S434 (26/12)
 
-- **Le coût de l'état de la ligne** (revue adverse S431) : `etatDeLaLigne` est recalculé chaque minute pour toute la liste, 87 à 125 ms sur 978 fiches sur un poste de bureau. À mesurer sur un téléphone, et à ne calculer que pour les lignes affichées si c'est sensible.
+- **Le coût de l'état de la ligne** (revue adverse S434) : `etatDeLaLigne` est recalculé chaque minute pour toute la liste, 87 à 125 ms sur 978 fiches sur un poste de bureau. À mesurer sur un téléphone, et à ne calculer que pour les lignes affichées si c'est sensible.
 - **Les pages par département hors ligne** (revue adverse S432) : le lien du pied de page mène à l'erreur du navigateur si la page n'a jamais été vue.
 - **Les mots relevés par la grille « Loi Évin » dans les notes de 40 fiches** (« gratuite », « happy hour », « apéro ») : des citations de sources, que les pages par département rendent lisibles par un moteur. À voir avec #391.
 - **« Revenir à Brignais »** compte comme « aucun départ choisi » pour la recherche de commune (S433).

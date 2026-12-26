@@ -346,7 +346,7 @@ describe('etatPourLaListe (S295, Hugo)', () => {
     expect(etatPourLaListe(vente, a('2026-10-17T16:00:00Z'))).toBe('Vente ouverte maintenant, jusqu’à 22 h, sous réserve')
   })
 
-  describe('S431 : la ligne dit jusqu’à quand, et quand ça rouvre', () => {
+  describe('S434 : la ligne dit jusqu’à quand, et quand ça rouvre', () => {
     const h = [accueil] as unknown as Horaires
     it('ouvert : l’heure de fin du créneau, avant la réserve', () => {
       // Samedi 17/10 à 18 h (Paris) : créneau 15 h – 22 h.
@@ -578,5 +578,40 @@ describe('S427 (#432) : la fin de la grille dite le dernier soir, la vente quand
     expect(natureEnTete([nuit, vente] as unknown as Horaires, a('2026-12-31T23:30:00Z'))).toBe('accueil')
     // Sans vente, l'accueil périmé reste en tête, pour dire sa date de fin.
     expect(natureEnTete([jusqu] as unknown as Horaires, a('2027-01-02T10:00:00Z'))).toBe('accueil')
+  })
+})
+
+describe('S431 (#456) : un jour ouvert sans heures s’annonce', () => {
+  const a = (iso: string) => new Date(iso)
+  const src = 'https://exemple.fr/'
+  const semaine = (plus: object) => [{ nature: 'accueil' as const, lun: [], mar: [], mer: [], jeu: 'heures-non-precisees' as const, ven: 'heures-non-precisees' as const, sam: [], dim: [], source: src, verifieLe: '2026-12-26', ...plus }]
+  const samedi = a('2026-12-26T10:00:00Z')
+
+  it('nomme le prochain jour ouvert au lieu de dire que la source ne dit rien', () => {
+    expect(phraseProchaine(semaine({}), 'accueil', samedi)).toBe('Prochain jour ouvert : jeudi, heures non précisées par la source.')
+  })
+
+  it('reste sous réserve avec une remarque, et nomme le férié', () => {
+    expect(phraseProchaine(semaine({ remarque: 'Le jeudi est à vérifier.' }), 'accueil', samedi)).toBe('Prochain jour ouvert : jeudi, heures non précisées par la source, sous réserve.')
+    // Du samedi 19/12, le jeudi 24 n'est pas férié ; le vendredi 25 l'est.
+    const vendredi = semaine({ jeu: [] })
+    expect(phraseProchaine(vendredi, 'accueil', a('2026-12-19T10:00:00Z'))).toBe('Prochain jour ouvert : vendredi, heures non précisées par la source, sous réserve (Noël, jour férié).')
+  })
+
+  it('dit « connu » quand la source tait un jour d’avant', () => {
+    expect(phraseProchaine(semaine({ dim: undefined }), 'accueil', samedi)).toBe('Prochain jour ouvert connu : jeudi, heures non précisées par la source ; les jours d’avant ne sont pas précisés.')
+  })
+
+  it('« connu » garde la réserve et le férié (revue adverse)', () => {
+    expect(phraseProchaine(semaine({ dim: undefined, remarque: 'Sur rendez-vous.' }), 'accueil', samedi)).toBe('Prochain jour ouvert connu : jeudi, heures non précisées par la source, sous réserve ; les jours d’avant ne sont pas précisés.')
+    expect(phraseProchaine(semaine({ dim: undefined, jeu: [] }), 'accueil', a('2026-12-19T10:00:00Z'))).toBe('Prochain jour ouvert connu : vendredi, heures non précisées par la source, sous réserve (Noël, jour férié) ; les jours d’avant ne sont pas précisés.')
+  })
+
+  it('le même jour de la semaine suivante se dit « prochain »', () => {
+    const saisons = [
+      ...semaine({ jeu: [], ven: [], periode: { du: '06-01', au: '08-31' } }),
+      ...semaine({ jeu: [], ven: [], sam: 'heures-non-precisees' as const, periode: { du: '09-01', au: '05-31' } }),
+    ]
+    expect(phraseProchaine(saisons, 'accueil', a('2027-08-28T10:00:00Z'))).toBe('Prochain jour ouvert : samedi prochain, heures non précisées par la source.')
   })
 })
