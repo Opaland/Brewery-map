@@ -55,14 +55,43 @@ export function hotesDeLaFiche(b: Pick<Brasserie, 'src' | 'contact'>): string[] 
   return [...new Set(liensDeLaFiche(b).map(hoteDe).filter((h): h is string => h !== null))]
 }
 
+/** La raison d'un appel qui n'a rien lu : plafond, panne. Ce n'est pas un refus. */
+export const APPEL_INTERROMPU = 'appel interrompu'
+
+/**
+ * Les refus qu'on retient d'une liste : ceux où Claude a répondu, page lue ou
+ * non (un site qui refuse la lecture la refusera encore). Seul un appel qui
+ * n'a pas abouti est oublié.
+ */
+export const refusRetenus = <R extends { raison: string }>(refus: readonly R[]): R[] => refus.filter((r) => !r.raison.startsWith(APPEL_INTERROMPU))
+
+/** Le dernier refus de chaque fiche, d'après les fichiers de relecture datés. */
+export function datesDeRefus(passages: readonly { date: string; refus: readonly { n: string; raison: string }[] }[]): Map<string, string> {
+  const dates = new Map<string, string>()
+  for (const p of passages)
+    for (const r of refusRetenus(p.refus)) if (p.date > (dates.get(r.n) ?? '')) dates.set(r.n, p.date)
+  return dates
+}
+
+/**
+ * Jamais refusées d'abord, puis la plus anciennement refusée ; à égalité,
+ * jamais vérifiées puis les plus anciennement vérifiées, puis le nom. Aucun
+ * délai après lequel un refus s'oublie : ce serait un seuil (§2).
+ */
+export const ordreDeRelecture =
+  (refus: ReadonlyMap<string, string>) =>
+  (a: { n: string; verifieLe?: string | undefined }, b: { n: string; verifieLe?: string | undefined }): number =>
+    (refus.get(a.n) ?? '').localeCompare(refus.get(b.n) ?? '') || (a.verifieLe ?? '').localeCompare(b.verifieLe ?? '') || a.n.localeCompare(b.n)
+
 /**
  * Les fiches à relire : « À confirmer », ouvertes, avec un lien web ; jamais
  * vérifiées d'abord, puis les plus anciennement vérifiées ; au plus `max`.
+ * Une fiche déjà refusée passe après toutes les autres (S451, #425).
  */
-export function fichesARelire<F extends FicheARelire>(fiches: readonly F[], max = PAR_LANCEMENT): F[] {
+export function fichesARelire<F extends FicheARelire>(fiches: readonly F[], max = PAR_LANCEMENT, refus: ReadonlyMap<string, string> = new Map()): F[] {
   return fiches
     .filter((b) => b.cat === 0 && b.fermee === undefined && liensDeLaFiche(b).length > 0)
-    .sort((a, b) => (a.verifieLe ?? '').localeCompare(b.verifieLe ?? '') || a.n.localeCompare(b.n))
+    .sort(ordreDeRelecture(refus))
     .slice(0, max)
 }
 
@@ -260,7 +289,7 @@ export function erreursDuFichierDeRelecture(brut: unknown, fiches: readonly Fich
   if (f.lot.lot !== nomDuLotDeRelecture(f.date)) erreurs.push(`le lot s'appelle « ${f.lot.lot} », pas « ${nomDuLotDeRelecture(f.date)} »`)
   if ((f.lot.ajouts ?? []).length > 0 || (f.lot.retraits ?? []).length > 0) erreurs.push('un lot de relecture ne crée ni ne retire de fiche')
   if (f.lot.revues !== undefined) erreurs.push('un lot de relecture ne déclare aucune fiche revue')
-  if (f.lot.propositions.length === 0) erreurs.push('aucune proposition : rien à relire')
+  if (f.lot.propositions.length === 0 && refusRetenus(f.refus).length === 0) erreurs.push('aucune proposition : rien à relire')
   const lu = lireLot(f.lot, f.date)
   if (!lu.ok) erreurs.push(...lu.erreurs)
   const parNom = new Map(fiches.map((b) => [b.n, b]))

@@ -266,3 +266,11 @@ describe('CA6 : controler relit les bières d’un lot de bières sur sa page', 
     expect(defautsBieresSurLaPage('dep-54-r2', ailleurs, 'rien')).toEqual([])
   })
 })
+
+describe('S451 (#425) : une fiche refusée passe après les autres', () => {
+  it('la fiche refusée vient après celle jamais relue', () => {
+    const f = (n: string) => ({ n, c: 'X', src: `https://${n.toLowerCase()}.fr/`, beers: [], fermee: undefined, contact: undefined, verifieLe: undefined })
+    expect(fichesSansBieres([f('Alpha'), f('Beta')], 8, new Map([['Alpha', '2026-12-25']])).map((b) => b.n)).toEqual(['Beta', 'Alpha'])
+  })
+})
+

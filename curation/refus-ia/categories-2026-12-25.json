@@ -1,0 +1,38 @@
+{
+ "date": "2026-12-25",
+ "origine": "journal du run 51816905893 de relecture-ia.yml, qui n'avait écrit aucun fichier",
+ "refus": [
+  {
+   "n": "Bière des Frères Clavel",
+   "raison": "refus de Claude : La page lue (fiche producteur sur nosproduits-ishere.fr) décrit l'exploitation et donne ses coordonnées, mais ne parle ni de vente au public ni de consommation sur place."
+  },
+  {
+   "n": "Brasserie de la Pérouze",
+   "raison": "refus de Claude : La page de tourisme décrit la ferme GAEC de la Pérouze : fruits, légumes, jus, plantes aromatiques (dont du houblon), soja et œufs, avec des horaires. Elle ne parle ni de bière ni de brasserie, et ne…"
+  },
+  {
+   "n": "Brasserie des Faux Semblables",
+   "raison": "refus de Claude : La page dit seulement que des visites guidées sont « régulièrement organisées » et qu'on peut y « déguster des bières directement à la source ». Une dégustation liée à une visite ne compte pas comme …"
+  },
+  {
+   "n": "Brasserie du Casino de Montrond",
+   "raison": "refus de Claude : La page joa.fr ne montre que le menu et les métadonnées (« Bière artisanale brassée au casino JOA de Montrond », « Brassée sur place ! »). Elle dit où la bière est brassée, mais aucun passage ne parl…"
+  },
+  {
+   "n": "Brasserie Grésiv'ale",
+   "raison": "refus de Claude : J'ai lu gresivale.fr/ et gresivale.fr/contact/ : elles ne parlent que de vente en ligne (« Commandez en ligne pour profiter de nos offres »). Elles ne disent rien de clair sur une vente sur place, un…"
+  },
+  {
+   "n": "Brasserie Kiltin'",
+   "raison": "refus de Claude : Le seul lien est une fiche d'annuaire de 2022 copiée de Google Maps. Elle donne seulement « Description: Bar,Brasserie » et l'adresse. Cette étiquette ne dit pas clairement ce qu'on peut faire sur pl…"
+  },
+  {
+   "n": "Brasserie Les Dameuses",
+   "raison": "refus de Claude : La page fournie (ville-claix.fr) n'a pas pu être lue : l'accès a été refusé (url_not_allowed). Rien ne prouve ce qu'on peut faire sur place, et la note dit que la vente sur place n'est pas précisée."
+  },
+  {
+   "n": "Brasserie Solstice",
+   "raison": "refus de Claude : La seule page fournie est un annuaire de bars (Schlouk Map), pas le site de la brasserie. Elle donne des horaires et indique « Le bar Brasserie Solstice », avec restauration, mais rien n'y montre qu'…"
+  }
+ ]
+}
