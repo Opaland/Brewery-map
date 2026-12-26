@@ -4,22 +4,22 @@
    l'application portent un nom haché que ces pages ne connaissent pas. */
 :root {
   color-scheme: light dark;
-  --papier: #fbf6ee;
-  --encre: #241c14;
-  --encre-douce: #5f5447;
-  --gris-vert-clair: #eadfce;
-  --blanc-carte: #fffdf9;
+  --papier: #f7f1e6;
+  --encre: #211a13;
+  --encre-douce: #5a4f43;
+  --gris-vert-clair: #cdbfa9;
+  --blanc-carte: #fffdf8;
   --cuivre: #9c4a17;
   --cuivre-vif: #c0652a;
   --texte-sur-cuivre: #fff;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --papier: #15110d;
-    --encre: #f3ece2;
-    --encre-douce: #c4b8a7;
-    --gris-vert-clair: #3a3129;
-    --blanc-carte: #1f1a15;
+    --papier: #14100c;
+    --encre: #f1e9dc;
+    --encre-douce: #bfb3a2;
+    --gris-vert-clair: #4a4036;
+    --blanc-carte: #1e1914;
     --cuivre: #e38a4c;
     --cuivre-vif: #f0a066;
     --texte-sur-cuivre: #1a120b;
@@ -40,9 +40,13 @@ h1 { font-size: 1.75rem; margin: 1.25rem 0 0.25rem; }
 h2 { font-size: 1.25rem; margin: 1.75rem 0 0.25rem; }
 a { color: var(--cuivre); }
 :focus-visible { outline: 3px solid var(--cuivre-vif); outline-offset: 2px; }
-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 1rem; padding: 0.75rem 0; border-bottom: 1px solid var(--gris-vert-clair); }
-header a { display: inline-flex; align-items: center; min-height: 44px; }
-header .marque { gap: 0.5rem; font-family: Georgia, serif; font-size: 1.25rem; font-weight: 700; color: var(--encre); text-decoration: none; }
+/* La bande cuivre de l'application (son jeton --entete-fin, le même dans les
+   deux thèmes ; blanc dessus : 6,17:1), sur toute la largeur de la fenêtre.
+   tests/unit/pages-css.test.ts tient la valeur d'accord. */
+header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 1rem; padding: 0.5rem 0; background: #9c4a17; box-shadow: 0 0 0 100vmax #9c4a17; clip-path: inset(0 -100vmax); }
+header a { display: inline-flex; align-items: center; min-height: 44px; color: #fff; }
+header :focus-visible { outline-color: #fff; }
+header .marque { gap: 0.5rem; font-family: Georgia, serif; font-size: 1.25rem; font-weight: 700; text-decoration: none; }
 .lieu { margin: 0; color: var(--encre-douce); }
 .etat { font-size: 1.1rem; }
 .aide, footer { color: var(--encre-douce); font-size: 0.9rem; }
@@ -52,7 +56,7 @@ header .marque { gap: 0.5rem; font-family: Georgia, serif; font-size: 1.25rem; f
   min-height: 44px;
   /* Un libellé long passe sur deux lignes sur un téléphone (S442). */
   padding: 0.5rem 1.25rem;
-  border-radius: 22px;
+  border-radius: 14px;
   background: var(--cuivre);
   color: var(--texte-sur-cuivre);
   font-weight: 600;
@@ -67,7 +71,7 @@ th { width: 8rem; font-weight: 600; }
 footer { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--gris-vert-clair); }
 .mention { font-weight: 600; }
 /* Pages par département (S432, S442). */
-article { background: var(--blanc-carte); border: 1px solid var(--gris-vert-clair); border-radius: 12px; padding: 0.75rem 1rem; margin: 0.75rem 0; }
+article { background: var(--blanc-carte); border: 1px solid var(--gris-vert-clair); border-radius: 10px; padding: 0.75rem 1rem; margin: 0.75rem 0; }
 article p, article ul { margin: 0.35rem 0; }
 h3 { font-size: 1.05rem; margin: 0; }
 .douce { color: var(--encre-douce); font-size: 0.9rem; }

@@ -23,3 +23,13 @@ it('les couleurs des pages statiques sont celles de l’application, en clair et
     for (const [nom, valeur] of pages[theme]) expect(appli[theme].get(nom), `${nom} (${theme})`).toBe(valeur)
   }
 })
+
+it('S454 : la bande de l’en-tête des pages statiques a le cuivre de l’en-tête de l’application', () => {
+  const pages = readFileSync('public/pages.css', 'utf8')
+  const fin = /--entete-fin:\s*(#[0-9a-f]{6});/.exec(readFileSync('src/index.css', 'utf8'))?.[1]
+  expect(fin).toBeDefined()
+  const regle = /^header \{[^}]*\}/m.exec(pages)?.[0] ?? ''
+  expect(regle).toContain(`background: ${String(fin)};`)
+  expect([...regle.matchAll(/#[0-9a-f]{3,8}/g)].every((m) => m[0] === fin)).toBe(true)
+})
+
