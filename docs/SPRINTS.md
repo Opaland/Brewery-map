@@ -3482,3 +3482,7 @@ Choix de Cédric du 26/12, « Raison courte seule ». La citation « Ce que dit 
 ## S487 — Demander « ce soir » ou « samedi » : le sélecteur de moment *(26/12, #468)*
 
 Choix de Cédric du 26/12 (« ce soir » dès 18 h ; liste groupée). Un groupe radio « Quand ? » (Peu importe, Maintenant, Ce soir, Samedi, Dimanche), en tête de « Plus de filtres », remplace les cases « Ouvertes maintenant » (S436) et « Ouvertes ce week-end » (S70). Un seul juge, `jugeAuMoment` (`src/core/recherche.ts`), avec la règle « accueil seul » de S468. Un moment n'écarte que les brasseries dites fermées à ce moment ; les autres se rangent en groupes titrés (ouvertes, horaires inconnus, à confirmer, fermées définitivement), par distance dans chaque groupe. La ligne dit les heures du moment (`etatAuMoment`), le compte « dont N ouvertes samedi ». Les aides « Seules N sur M… » disparaissent. Trois relectures (adverse, Hugo, Inès) : compte qui contredisait la ligne, fiche fermée écartée avec une cause fausse, niveaux de titres, « Quand ? » remonté ; restes au BACKLOG.
+## S490 — « Pas de vente » ne se dit plus « La source cite la vente » *(26/12, #511)*
+
+Sur une fiche « Pas de vente » de confiance « moyenne », la phrase de la confiance contredisait la catégorie. Elle devient « La source n'indique pas de vente sur place, avec des réserves ou des manques. », dans la fiche, sur la page du département et dans le signalement (`phraseConfiance` lit la catégorie). Décision prise par la délégation de Cédric du 26/12 au soir (`docs/DECISIONS.md`). `data/` intact.
+
