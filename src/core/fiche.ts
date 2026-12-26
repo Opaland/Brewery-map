@@ -124,7 +124,7 @@ export function phraseDuManque(manque: readonly Manque[]): string {
  * « Appelez » seulement si un numéro est connu (revue métier S17, Bernard).
  */
 export function phraseConfiance(
-  b: Pick<Brasserie, 'conf' | 'note' | 'contact' | 'fermee'>,
+  b: Pick<Brasserie, 'conf' | 'note' | 'contact' | 'fermee'> & Partial<Pick<Brasserie, 'cat'>>,
   langue: 'interface' | 'fr' = 'interface',
 ): string {
   // S389 (#336) : le signalement la veut en français, quelle que soit la
@@ -137,7 +137,13 @@ export function phraseConfiance(
     case 'solide':
       return t('La source décrit précisément ce qu’on peut faire sur place.')
     case 'moyenne':
-      return t('La source cite la vente ou l’accueil, avec des réserves ou des manques.')
+      // « Pas de vente · La source cite la vente… » se contredisait à la
+      // lecture (#511, S490 ; décision prise par délégation de Cédric,
+      // docs/DECISIONS.md). Le sens du niveau reste : une preuve citée,
+      // incomplète.
+      return b.cat === 3
+        ? t('La source n’indique pas de vente sur place, avec des réserves ou des manques.')
+        : t('La source cite la vente ou l’accueil, avec des réserves ou des manques.')
     case 'faible':
       return telephone
         ? t('Ce qu’on peut y faire est probable, pas établi par la source : appelez ou lisez-la avant d’y aller.')

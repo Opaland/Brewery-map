@@ -614,4 +614,9 @@ Le détail et les preuves sont dans `docs/REVUE-ENSEMBLE.md`.
 ## Restes de S492 (#192, identifiant figé)
 
 - L'`id` d'une fiche retirée par un lot antérieur n'est plus dans le fichier : une homonyme de la même commune, entrée plus tard, le recevrait, et avec lui l'adresse de sa page (revue adverse S492). Il faudrait un registre des `id` retirés ; un retrait reste rare et à Cédric.
-- Le carnet et le lien `#fiche=` tiennent encore au nom : S491, puis le renommage par lot.
+- Le carnet et le lien `#fiche=` tiennent encore au nom : story suivante, puis le renommage par lot.
+
+## Restes de S490 (26/12)
+
+- **Données, à Cédric** : La Beer Fabrique (Lyon 1er) est en « Pas de vente » alors que sa note dit « aucune vente de bière citée » : `docs/DONNEES.md` définit cette catégorie par « une source dit que rien n'est vendu sur place ». La Sun Microbrasserie (Montauban) : « fermé au public » et « ouvert sur réservation » dans la même note. À relire par un lot.
+

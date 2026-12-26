@@ -141,3 +141,12 @@ describe('S389 (#336) : le signalement dit la confiance en phrases, comme la fic
     expect(code).not.toMatch(/'élevée'|solide:\s*'/)
   })
 })
+
+it('S490 : le signalement d’une fiche « Pas de vente » cite la phrase de sa catégorie', () => {
+  const b = (JSON.parse(readFileSync('data/breweries.json', 'utf8')) as Brasserie[]).find((x) => x.cat === 3 && x.conf === 'moyenne' && x.fermee === undefined)
+  expect(b).toBeDefined()
+  if (b === undefined) return
+  expect(phraseConfiance(b, 'fr')).toContain('n’indique pas de vente sur place')
+  expect(parametres(lienSignalement(b)).get('body') ?? '').toContain(`« ${phraseConfiance(b, 'fr')} »`)
+})
+
