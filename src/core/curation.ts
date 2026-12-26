@@ -736,16 +736,34 @@ const ENTITES: Record<string, string> = {
   hellip: '…',
 }
 
-/** Un lien Markdown à adresse web ou relative au site : le texte en groupe 1. */
-const LIEN_MARKDOWN = /\[([^\]]*)\]\((?:https?:\/\/|\/)[^)\s]*\)/g
+/**
+ * Un lien ou une image Markdown : le texte en groupe 1, qui peut porter un
+ * niveau de crochets. L'adresse se reconnaît à sa forme (schéma, `/`, `#`,
+ * `?`, page en `.html` ou `.php`), avec ou sans titre : « [Triple](abbaye) »
+ * reste du texte (S452).
+ */
+const LIEN_MARKDOWN =
+  /!?\[((?:[^[\]]|\[[^[\]]*\])*)\]\((?=(?:https?:|mailto:|tel:|[#?]|[^()\s]*(?:\/|\.(?:html?|php|aspx?|jsp)\b)))(?:[^()\s]|\([^()\s]*\)|\()*(?:\s+(?:"[^"]*"|'[^']*'))?\)/gi
+
+/**
+ * web_fetch rend les liens en Markdown : seul le texte compte, jamais
+ * l'adresse, qui prouverait sinon un style ou une catégorie (S430, #453).
+ * Une image en lien se défait en deux passes ; une boucle, pas de récursion.
+ */
+function sansLiens(t: string): string {
+  let avant: string
+  let reste = t
+  do {
+    avant = reste
+    reste = avant.replace(LIEN_MARKDOWN, '$1')
+  } while (reste !== avant)
+  return reste
+}
 
 /** Le texte lu d'une page : sans balises, entités décodées, sans accents ni casse, espaces réduits. */
 export function texteComparable(t: string): string {
   return normaliser(
-    t
-      // web_fetch rend les liens en Markdown : seul le texte compte, jamais
-      // l'adresse, qui prouverait sinon un style ou une catégorie (S430, #453).
-      .replace(LIEN_MARKDOWN, '$1')
+    sansLiens(t)
       .replace(/<[^>]*>/g, ' ')
       .replace(/&#(\d+);/g, (_, n: string) => String.fromCodePoint(Number(n)))
       .replace(/&#x([0-9a-f]+);/gi, (_, n: string) => String.fromCodePoint(parseInt(n, 16)))
