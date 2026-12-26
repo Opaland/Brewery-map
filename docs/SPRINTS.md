@@ -3368,3 +3368,7 @@ Story : `docs/stories/S429.md`.
 ## S431 — Un jour ouvert sans heures s'annonce *(26/12, #456, Hugo)*
 
 Quand la semaine n'a aucun créneau mais un jour « heures non précisées », la fiche nomme ce jour au lieu de dire que la source ne dit pas quand elle rouvre. Story : `docs/stories/S431.md`.
+
+## S432 — Un changelog en quatre rubriques *(26/12, demande de Cédric)*
+
+`CHANGELOG.md` : feature, enabler, bug, technical enabler, l'application à part du moteur. Story : `docs/stories/S432.md`.
