@@ -931,3 +931,22 @@ describe('S430 (#453) : un extrait qui garde la syntaxe des liens', () => {
   })
 })
 
+
+describe('S452 (#484) : aucune adresse de lien ne prouve un extrait', () => {
+  it.each([
+    ['image en lien', '[![La boutique](/img/ipa.png)](https://x.fr/stout)', 'la boutique'],
+    ['lien avec titre', '[nos bières](https://x.fr/ipa "La stout")', 'nos bieres'],
+    ['texte à crochets', '[la [vraie] cave](https://x.fr/ipa)', 'la vraie cave'],
+    ['adresse relative', '[contact](pages/ipa.html)', 'contact'],
+    ['adresse à parenthèses', '[la cave](https://x.fr/ipa_(biere))', 'la cave'],
+    ['parenthèse isolée', '[la cave](https://x.fr/ipa(stout)', 'la cave'],
+    ['titre entre apostrophes', "[la cave](https://x.fr/ipa 'La stout')", 'la cave'],
+    ['extension en majuscules', '[la cave](Ipa.HTML)', 'la cave'],
+  ])('%s', (_, page, attendu) => {
+    expect(texteComparable(page)).toBe(attendu)
+  })
+
+  it('un crochet ou une parenthèse ordinaires restent', () => {
+    expect(texteComparable('Ouvert [sauf août] (le samedi)')).toBe('ouvert sauf aout le samedi')
+  })
+})
