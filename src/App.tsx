@@ -874,6 +874,13 @@ export function App({
     setSelection(nom)
     setFocaliser((n) => n + 1)
   }
+  // « Y aller » depuis l'aperçu de la carte (S461, #469) : la fiche s'ouvre
+  // sur sa partie « Y aller ». Un compteur, comme `focaliser`.
+  const [versYAller, setVersYAller] = useState(0)
+  const yAllerDepuisLaCarte = (nom: string) => {
+    setSelection(nom)
+    setVersYAller((n) => n + 1)
+  }
 
   /** Mène à la carte ou à la liste : le focus suit, pour le clavier et le lecteur d'écran. */
   const allerA = (id: string) => {
@@ -1408,6 +1415,7 @@ export function App({
             resultats={resultats}
             selection={selection}
             focaliser={focaliser}
+            versYAller={versYAller}
             favoris={ensembleFavoris}
             onBasculerFavori={basculerUnFavori}
             visites={datesDeVisite}
@@ -1438,6 +1446,7 @@ export function App({
             rayonKm={rayonKm}
             selection={selection}
             onChoisir={choisirDepuisLaCarte}
+            onYAller={yAllerDepuisLaCarte}
           />
         </div>
       </div>
