@@ -346,6 +346,24 @@ describe('etatPourLaListe (S295, Hugo)', () => {
     expect(etatPourLaListe(vente, a('2026-10-17T16:00:00Z'))).toBe('Vente ouverte maintenant, jusqu’à 22 h, sous réserve')
   })
 
+  describe('S436 : la ligne dit la vente ouverte quand l’accueil ne l’est pas', () => {
+    // Samedi 17/10 à 12 h (Paris) : l'accueil ouvre à 15 h, la boutique est ouverte.
+    const boutique = { nature: 'vente', sam: [['10:00', '13:00']], source: accueil.source, verifieLe: accueil.verifieLe }
+    it('accueil fermé, vente ouverte : la ligne dit la vente, que le filtre « Ouvertes maintenant » garde', () => {
+      const h = [accueil, boutique] as unknown as Horaires
+      expect(etatPourLaListe(h, a('2026-10-17T10:00:00Z'))).toBe('Vente ouverte maintenant, jusqu’à 13 h')
+      // Les deux fermés : l'accueil reste en tête, avec sa prochaine ouverture.
+      expect(etatPourLaListe(h, a('2026-10-17T11:30:00Z'))).toBe('Fermé au public maintenant · ouvre aujourd’hui à 15 h')
+      // Les deux ouverts : l'accueil.
+      const large = [accueil, { ...boutique, sam: [['10:00', '19:00']] }] as unknown as Horaires
+      expect(etatPourLaListe(large, a('2026-10-17T16:00:00Z'))).toBe('Ouvert au public maintenant, jusqu’à 22 h')
+    })
+    it('accueil muet ce jour-là, vente ouverte : la ligne dit la vente', () => {
+      const muet = { nature: 'accueil', ven: [['18:00', '22:00']], source: accueil.source, verifieLe: accueil.verifieLe }
+      expect(etatPourLaListe([muet, boutique] as unknown as Horaires, a('2026-10-17T10:00:00Z'))).toBe('Vente ouverte maintenant, jusqu’à 13 h')
+    })
+  })
+
   describe('S434 : la ligne dit jusqu’à quand, et quand ça rouvre', () => {
     const h = [accueil] as unknown as Horaires
     it('ouvert : l’heure de fin du créneau, avant la réserve', () => {
