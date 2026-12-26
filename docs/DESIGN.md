@@ -1,4 +1,4 @@
-# Design system — « cuivre et houblon » (v2, S28)
+# Design system — « L'étiquette » (v3, S451), né de « cuivre et houblon » (v2, S28)
 
 Demande de Cédric du 16/10 : « changement de design system », « la rendre
 sexy ». Ce fichier dit les choix. Le code fait foi : `src/index.css`,
@@ -10,6 +10,22 @@ Un bistrot cuivré plutôt qu'un formulaire. Chaleureux sans être criard, et
 lisible à vélo, en plein soleil. La marque est le cuivre ; les cinq
 catégories de vente gardent leurs couleurs et leurs contrastes, mesurés
 depuis S18.
+
+**« L'étiquette » (S451, choix de Cédric du 26/12, `docs/DECISIONS.md`).**
+Une étiquette de bouteille imprimée : du papier, de l'encre, un seul cuivre.
+- Le cuivre ne dit plus que la marque et l'action principale ; la sélection
+  (case cochée, raccourci actif, ligne ouverte) se dit à l'encre.
+- Un filet d'un pixel à la place des ombres ; l'ombre reste à ce qui flotte
+  (la liste des communes, l'aperçu de la carte, le lien d'évitement).
+- La forme dit la catégorie autant que la couleur : « À confirmer » est un
+  anneau tireté, creux.
+- L'en-tête est d'un cuivre uni ; le dégradé de la marque reste aux images
+  (tournée, aperçu de partage).
+- Rayons : 10 et 14 px, la pilule pour les puces et les boutons.
+
+Le reste de la proposition (tailles de texte en quatre pas, lignes compactes,
+barre du bas, sélecteur de moment) est dans
+`docs/AUDIT-DESIGN-UX-2026-12-26.md` et viendra par stories.
 
 ## Jetons
 
@@ -25,20 +41,20 @@ cases) ; hors `@media`, aucun sélecteur n'ouvre deux règles (S397, #359).
 
 | Jeton | Clair | Sombre | Usage |
 |---|---|---|---|
-| `--papier` | `#fbf6ee` | `#15110d` | fond de page |
-| `--blanc-carte` | `#fffdf9` | `#1f1a15` | cartes, champs |
-| `--encre` | `#241c14` | `#f3ece2` | texte |
-| `--encre-douce` | `#5f5447` | `#c4b8a7` | texte secondaire (6,86:1 et 9,63:1) |
-| `--gris-vert-clair` | `#eadfce` | `#3a3129` | bords et séparateurs discrets |
-| `--cuivre` | `#9c4a17` | `#e38a4c` | marque, bouton principal, sélection |
+| `--papier` | `#f7f1e6` | `#14100c` | fond de page |
+| `--blanc-carte` | `#fffdf8` | `#1e1914` | cartes, champs |
+| `--encre` | `#211a13` | `#f1e9dc` | texte, sélection (15,29:1 et 15,71:1 sur le papier) |
+| `--encre-douce` | `#5a4f43` | `#bfb3a2` | texte secondaire (7,09:1 et 9,18:1) |
+| `--gris-vert-clair` | `#cdbfa9` | `#4a4036` | le filet : bords et séparateurs |
+| `--cuivre` | `#9c4a17` | `#e38a4c` | marque, bouton principal |
 | `--cuivre-vif` | `#c0652a` | `#f0a066` | anneau de focus |
-| `--cuivre-pale` | `#f6e6d6` | `#3a2617` | fonds de sélection, distance |
+| `--cuivre-pale` | `#f6e6d6` | `#3a2617` | fonds de survol, distance |
 | `--cuivre-appuye` | `#7a3410` | — | bouton principal survolé, en clair seulement (en sombre, le survol prend `--cuivre-vif`) |
 | `--texte-sur-cuivre` | `#fff` | `#1a120b` | texte posé sur le cuivre |
 | `--bord-champ` | `#8c7d6b` | `#8a7d6d` | bord des champs (3:1 au moins) |
 | `--attention-fond` | `#fdf6e3` | `#332c16` | encadré d'avertissement |
 | `--attention-bord` | `#d9a400` | `#d9a400` | bord de l'encadré d'avertissement |
-| `--ombre`, `--ombre-forte` | ombres brunes | ombres noires | cartes au repos / ouvertes |
+| `--ombre`, `--ombre-forte` | ombres brunes | ombres noires | ce qui flotte seulement (S451) |
 | `--ombre-champ` | ombre intérieure | même | creux des champs |
 
 ### Catégories de vente
@@ -68,7 +84,7 @@ Ces couleurs ne suivent pas le thème.
 
 | Jeton | Valeur | Usage |
 |---|---|---|
-| `--entete-debut`, `--entete-fin` | `#7a3410` → `#9c4a17` | dégradé de l'en-tête (texte blanc : 9,03:1 et 6,17:1) |
+| `--entete-debut`, `--entete-fin` | `#7a3410` → `#9c4a17` | dégradé de la marque : images de la tournée et de l'aperçu, couleur du thème du navigateur ; l'en-tête, uni depuis S451, prend `--entete-fin` (texte blanc : 6,17:1) |
 | `--texte-sur-entete` | `#fff` | texte et focus de l'en-tête |
 | `--entete-voile`, `--entete-voile-bord` | blanc à 14 % et 55 % | boutons de l'en-tête |
 | `--ombre-logo` | ombre noire | logo |
@@ -84,7 +100,7 @@ Ces couleurs ne suivent pas le thème.
 
 | Jeton | Valeur | Usage |
 |---|---|---|
-| `--rayon-md` / `--rayon-lg` | 12 px / 18 px | champs / cartes |
+| `--rayon-md` / `--rayon-lg` | 10 px / 14 px | champs, lignes / cadres |
 
 ### Tailles de texte
 

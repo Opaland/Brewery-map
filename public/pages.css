@@ -4,22 +4,22 @@
    l'application portent un nom haché que ces pages ne connaissent pas. */
 :root {
   color-scheme: light dark;
-  --papier: #fbf6ee;
-  --encre: #241c14;
-  --encre-douce: #5f5447;
-  --gris-vert-clair: #eadfce;
-  --blanc-carte: #fffdf9;
+  --papier: #f7f1e6;
+  --encre: #211a13;
+  --encre-douce: #5a4f43;
+  --gris-vert-clair: #cdbfa9;
+  --blanc-carte: #fffdf8;
   --cuivre: #9c4a17;
   --cuivre-vif: #c0652a;
   --texte-sur-cuivre: #fff;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --papier: #15110d;
-    --encre: #f3ece2;
-    --encre-douce: #c4b8a7;
-    --gris-vert-clair: #3a3129;
-    --blanc-carte: #1f1a15;
+    --papier: #14100c;
+    --encre: #f1e9dc;
+    --encre-douce: #bfb3a2;
+    --gris-vert-clair: #4a4036;
+    --blanc-carte: #1e1914;
     --cuivre: #e38a4c;
     --cuivre-vif: #f0a066;
     --texte-sur-cuivre: #1a120b;

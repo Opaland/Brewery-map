@@ -3,8 +3,9 @@ import { ouvrirFiltres, sansTuiles } from './reseau'
 
 /**
  * S400 (#347, D8) : « Boire sur place » et « Acheter » cochent en un geste
- * les catégories que leur nom désigne ; une case cochée prend la couleur de
- * sa catégorie, et la case elle-même reste visible.
+ * les catégories que leur nom désigne ; une case cochée a le bord à l'encre depuis
+ * S451 (« L'étiquette »), sa pastille dit la catégorie, et la case elle-même
+ * reste visible.
  */
 const coches = async (page: import('@playwright/test').Page) => {
   const r: number[] = []
@@ -49,28 +50,36 @@ test('S400 : « Boire sur place » puis « Acheter » cochent exactement leurs c
   await expect(page.getByTestId('categories-sans-a-confirmer')).toHaveCount(0)
 })
 
-test('S400 : une case cochée a le bord de sa catégorie, et sa case reste visible', async ({ page }) => {
+test('S400, S451 : une case cochée a le bord à l’encre, sa pastille dit la catégorie, et sa case reste visible', async ({ page }) => {
   await sansTuiles(page)
   await page.goto('/')
   await ouvrirFiltres(page)
   for (const c of [1, 4, 2, 3, 0]) {
     const caseCat = page.getByTestId(`categorie-${String(c)}`)
     await expect(caseCat).toBeChecked()
-    const [bord, jeton, defini, texte] = await caseCat.evaluate((input, n) => {
+    const [bord, encre, peinte, jeton, defini] = await caseCat.evaluate((input, n) => {
       const label = input.closest('label') as HTMLElement
-      const sonde = document.createElement('span')
-      sonde.style.color = `var(--cat-${String(n)})`
-      label.appendChild(sonde)
-      const attendu = getComputedStyle(sonde).color
-      sonde.remove()
+      const couleur = (valeur: string) => {
+        const sonde = document.createElement('span')
+        sonde.style.color = valeur
+        label.appendChild(sonde)
+        const lue = getComputedStyle(sonde).color
+        sonde.remove()
+        return lue
+      }
+      const pastille = getComputedStyle(label.querySelector('.pastille') as HTMLElement)
+      // « À confirmer » est un anneau creux : sa couleur est celle de son trait.
+      const peinte = n === 0 ? pastille.borderTopColor : pastille.backgroundColor
       const racine = getComputedStyle(document.documentElement).getPropertyValue(`--cat-${String(n)}`).trim()
-      return [getComputedStyle(label).borderTopColor, attendu, racine, getComputedStyle(label).color]
+      return [getComputedStyle(label).borderTopColor, couleur('var(--encre)'), peinte, couleur(`var(--cat-${String(n)})`), racine]
     }, c)
-    // Un jeton absent ferait retomber bord et sonde sur la couleur du texte :
-    // le jeton doit exister et différer du texte (revue adverse S400).
+    // Un jeton absent ferait retomber la sonde sur la couleur du texte : le
+    // jeton doit exister et différer de l'encre (revue adverse S400).
     expect(defini, `--cat-${String(c)} défini`).not.toBe('')
-    expect(jeton, `catégorie ${String(c)}`).not.toBe(texte)
-    expect(bord, `catégorie ${String(c)}`).toBe(jeton)
+    expect(jeton, `catégorie ${String(c)}`).not.toBe(encre)
+    // S451 : la sélection se dit à l'encre ; la pastille dit laquelle.
+    expect(bord, `catégorie ${String(c)}`).toBe(encre)
+    expect(peinte, `catégorie ${String(c)}`).toBe(jeton)
     // L'état coché se voit par la case elle-même, pas seulement par la couleur.
     expect(await caseCat.evaluate((e) => getComputedStyle(e).opacity !== '0' && e.getBoundingClientRect().width >= 16)).toBe(true)
   }

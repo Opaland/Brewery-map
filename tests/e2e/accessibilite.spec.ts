@@ -331,7 +331,13 @@ for (const schema of ['light', 'dark'] as const) {
       const pire = new Map<string, number>()
       for (const p of document.querySelectorAll('.pastille')) {
         const cat = p.closest('[class*="cat-"]')?.className.match(/cat-\d/)?.[0] ?? '?'
-        const a = lum(rgb(getComputedStyle(p).backgroundColor))
+        // Ce qui est peint : le fond, ou le trait quand la pastille est
+        // creuse (« À confirmer », un anneau tireté depuis S451).
+        const style = getComputedStyle(p)
+        const plein = rgb(style.backgroundColor)
+        const creuse = plein.length === 4 && plein[3] === 0
+        if (creuse && parseFloat(style.borderTopWidth) < 2) throw new Error('pastille sans fond ni trait')
+        const a = lum(creuse ? rgb(style.borderTopColor) : plein)
         const b = lum(rgb(fond(p.parentElement)))
         const ratio = (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05)
         pire.set(cat, Math.min(pire.get(cat) ?? Infinity, ratio))

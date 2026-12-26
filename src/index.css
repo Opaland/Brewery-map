@@ -111,7 +111,9 @@ a { color: inherit; }
   flex: none;
 }
 
-.cat-0 .pastille { background: var(--cat-0); }
+/* « À confirmer » : un anneau tireté, creux, cohérent avec la bande rayée de
+   sa ligne. La forme la distingue sans la couleur (S451). */
+.cat-0 .pastille { background: transparent; border: 2px dashed var(--cat-0); box-sizing: border-box; }
 .cat-1 .pastille { background: var(--cat-1); }
 .cat-2 .pastille { background: var(--cat-2); }
 .cat-3 .pastille { background: var(--cat-3); }
@@ -232,6 +234,9 @@ a { color: inherit; }
    La légende garde le bord blanc des marqueurs : sur le fond sombre de la
    page, c'est lui qui la détache. */
 .carte, .legende-carte { --cat-0: #a35200; --cat-1: #2e7d32; --cat-2: #1d5f9a; --cat-3: #5f6368; --cat-4: #6a3d9a; --carte-encre: #241c14; --carte-focus: #7a3410; }
+/* La légende de la carte montre le marqueur, qui reste plein (S451 : la
+   forme des marqueurs est une autre story, #364). */
+.legende-carte .cat-0 .pastille { background: var(--cat-0); border: 0; }
 @media (prefers-color-scheme: dark) {
   .legende-carte [class^='cat-'] .pastille { border: 2px solid var(--marqueur-bord); box-sizing: border-box; }
 }
@@ -432,19 +437,19 @@ ul.fiche-liens { list-style: none; margin: var(--espace-2) 0 0; padding: 0; }
    ════════════════════════════════════════════════════════════════════════ */
 :root {
   color-scheme: light dark;
-  --papier: #fbf6ee;
-  --encre: #241c14;
-  --encre-douce: #5f5447;
-  --gris-vert-clair: #eadfce;
-  --blanc-carte: #fffdf9;
+  --papier: #f7f1e6;
+  --encre: #211a13;
+  --encre-douce: #5a4f43;
+  --gris-vert-clair: #cdbfa9;
+  --blanc-carte: #fffdf8;
   --cuivre: #9c4a17;
   --cuivre-vif: #c0652a;
   --cuivre-pale: #f6e6d6;
   --texte-sur-cuivre: #fff;
   --ombre: 0 1px 2px rgba(60, 40, 20, 0.06), 0 6px 18px rgba(60, 40, 20, 0.08);
   --ombre-forte: 0 2px 4px rgba(60, 40, 20, 0.08), 0 12px 32px rgba(60, 40, 20, 0.14);
-  --rayon-md: 12px;
-  --rayon-lg: 18px;
+  --rayon-md: 10px;
+  --rayon-lg: 14px;
   --rayon-pilule: 999px;
   --font-titre: 'Fraunces Variable', Georgia, 'Times New Roman', serif;
   --font-sans: 'Inter Variable', system-ui, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
@@ -502,11 +507,11 @@ ul.fiche-liens { list-style: none; margin: var(--espace-2) 0 0; padding: 0; }
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --papier: #15110d;
-    --encre: #f3ece2;
-    --encre-douce: #c4b8a7;
-    --gris-vert-clair: #3a3129;
-    --blanc-carte: #1f1a15;
+    --papier: #14100c;
+    --encre: #f1e9dc;
+    --encre-douce: #bfb3a2;
+    --gris-vert-clair: #4a4036;
+    --blanc-carte: #1e1914;
     --cuivre: #e38a4c;
     --cuivre-vif: #f0a066;
     --cuivre-pale: #3a2617;
@@ -531,10 +536,11 @@ ul.fiche-liens { list-style: none; margin: var(--espace-2) 0 0; padding: 0; }
 .entete {
   margin: 0 calc(-1 * var(--espace-7));
   padding: var(--espace-8) var(--espace-7) var(--espace-7);
-  background: linear-gradient(135deg, var(--entete-debut) 0%, var(--entete-fin) 100%);
+  /* « L'étiquette » (S451) : un cuivre uni, sans dégradé ni ombre, aux
+     coins droits. Blanc sur #9c4a17 : 6,17:1. Le dégradé de la marque reste
+     aux images (tournée, aperçu de partage). */
+  background: var(--entete-fin);
   color: var(--texte-sur-entete);
-  border-radius: 0 0 var(--rayon-lg) var(--rayon-lg);
-  box-shadow: var(--ombre);
 }
 .entete .marque { display: flex; align-items: center; gap: var(--espace-6); }
 .entete .logo { width: 48px; height: 48px; border-radius: 12px; box-shadow: var(--ombre-logo); flex: none; }
@@ -561,7 +567,6 @@ ul.fiche-liens { list-style: none; margin: var(--espace-2) 0 0; padding: 0; }
   background: var(--blanc-carte);
   border: 1px solid var(--gris-vert-clair);
   border-radius: var(--rayon-lg);
-  box-shadow: var(--ombre);
 }
 /* La légende reste dans son cadre, même sur deux lignes (« Point de départ :
    Saint-… ») : flottante, sur toute la largeur (revue S28, 4). */
@@ -649,7 +654,6 @@ input[type='search']::-webkit-search-cancel-button {
   background: var(--blanc-carte);
   border: 1px solid var(--gris-vert-clair);
   border-radius: var(--rayon-lg);
-  box-shadow: var(--ombre);
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr));
   gap: var(--espace-4);
@@ -667,15 +671,11 @@ input[type='search']::-webkit-search-cancel-button {
   min-width: 0;
   overflow-wrap: break-word;
 }
-.categories .case:has(input:checked) { border-color: var(--cuivre); background: var(--cuivre-pale); }
-/* Une case cochée prend le bord de sa catégorie (S400, #347) : la case elle-
-   même dit l'état, la couleur dit laquelle. Plus spécifique que la règle
-   cuivre : l'ordre des règles n'y fait rien. */
-.categories .case.cat-0:has(input:checked) { border-color: var(--cat-0); }
-.categories .case.cat-1:has(input:checked) { border-color: var(--cat-1); }
-.categories .case.cat-2:has(input:checked) { border-color: var(--cat-2); }
-.categories .case.cat-3:has(input:checked) { border-color: var(--cat-3); }
-.categories .case.cat-4:has(input:checked) { border-color: var(--cat-4); }
+/* « L'étiquette » (S451) : la sélection se dit à l'encre, plus au cuivre. Le
+   fond reste clair : plein à l'encre, trois pastilles de catégorie sur cinq
+   tombaient sous 3:1 (2,5, 2,8 et 2,1, calculés). Le bord épaissit sans
+   déplacer le texte : `box-shadow` intérieur, pas `border-width`. */
+.categories .case:has(input:checked) { border-color: var(--encre); background: var(--blanc-carte); box-shadow: inset 0 0 0 1px var(--encre); font-weight: 650; }
 /* Les deux raccourcis : une ligne à eux, des pilules ; plein quand actif. */
 .raccourcis-categories { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: var(--espace-4); }
 .raccourci-note { grid-column: 1 / -1; }
@@ -685,12 +685,12 @@ input[type='search']::-webkit-search-cancel-button {
   min-height: 44px;
   padding: 0 var(--espace-7);
   border-radius: var(--rayon-pilule);
-  border: 1.5px solid var(--cuivre);
+  border: 1.5px solid var(--encre-douce);
   background: var(--blanc-carte);
   color: var(--encre);
   cursor: pointer;
 }
-.raccourci-categorie[aria-pressed='true'] { background: var(--cuivre); color: var(--texte-sur-cuivre); }
+.raccourci-categorie[aria-pressed='true'] { background: var(--encre); border-color: var(--encre); color: var(--papier); }
 .categories .case input { width: 18px; height: 18px; }
 /* Les cases au texte long (couche OSM, « ouvertes ce week-end » et son
    aide) prennent la ligne entière. Une classe, pas `:last-child` : S70 a
@@ -739,12 +739,11 @@ input[type='search']::-webkit-search-cancel-button {
   background-size: 6px 100%;
   background-repeat: no-repeat;
   border: 1px solid var(--gris-vert-clair);
-  border-radius: var(--rayon-lg);
-  box-shadow: var(--ombre);
-  transition: box-shadow 140ms ease, transform 140ms ease;
+  border-radius: var(--rayon-md);
+  transition: border-color 140ms ease, transform 140ms ease;
 }
 @media (hover: hover) {
-  .ligne:hover { box-shadow: var(--ombre-forte); }
+  .ligne:hover { border-color: var(--encre-douce); }
 }
 .ligne-nom { font-family: var(--font-titre); font-size: var(--taille-4); font-weight: 650; line-height: 1.25; }
 .ligne-distance {
@@ -764,10 +763,9 @@ input[type='search']::-webkit-search-cancel-button {
   margin-top: -1px;
   padding: var(--espace-7);
   background: var(--blanc-carte);
-  border: 2px solid var(--cuivre);
+  border: 2px solid var(--encre);
   border-top: none;
-  border-radius: 0 0 var(--rayon-lg) var(--rayon-lg);
-  box-shadow: var(--ombre-forte);
+  border-radius: 0 0 var(--rayon-md) var(--rayon-md);
   animation: fiche-ouvre 180ms ease-out;
 }
 .fiche dt { margin-top: var(--espace-4); font-family: var(--font-titre); font-size: var(--taille-2); font-weight: 600; letter-spacing: 0.01em; }
@@ -778,7 +776,7 @@ input[type='search']::-webkit-search-cancel-button {
 }
 
 /* La carte : un cadre arrondi, posé. */
-.carte, .carte-attente, .carte-absente { border-radius: var(--rayon-lg); box-shadow: var(--ombre); border-color: var(--gris-vert-clair); }
+.carte, .carte-attente, .carte-absente { border-radius: var(--rayon-lg); border-color: var(--gris-vert-clair); }
 
 .choix-commune-liste {
   list-style: none;
@@ -850,16 +848,16 @@ input[type='search']::-webkit-search-cancel-button {
 .ligne.cat-2 { --bande: var(--cat-2); border-left-color: var(--gris-vert-clair); }
 .ligne.cat-3 { --bande: var(--cat-3); border-left-color: var(--gris-vert-clair); }
 .ligne.cat-4 { --bande: var(--cat-4); border-left-color: var(--gris-vert-clair); }
-/* La ligne ouverte : bord cuivre, sans trait entre elle et sa fiche (8).
+/* La ligne ouverte : bord à l'encre (S451 : la sélection n'est plus au
+   cuivre), sans trait entre elle et sa fiche (8).
    Après `.ligne.cat-N`, qui a la même spécificité : son bord gauche gagne. */
 .ligne[aria-expanded='true'] {
   padding: calc(var(--espace-7) - 1px);
   padding-left: calc(var(--espace-7) + 5px);
-  border: 2px solid var(--cuivre);
+  border: 2px solid var(--encre);
   border-bottom-width: 1px;
   border-bottom-color: transparent;
-  border-radius: var(--rayon-lg) var(--rayon-lg) 0 0;
-  box-shadow: var(--ombre-forte);
+  border-radius: var(--rayon-md) var(--rayon-md) 0 0;
 }
 .badge-verifier { display: block; color: var(--encre-douce); font-style: italic; }
 

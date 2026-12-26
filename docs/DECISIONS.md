@@ -399,3 +399,15 @@ Deux points ne se décident pas par ce « oui » :
 Mot pour mot : « Pour le changelog , on va avoir une partie nouveauté feature, nouveauté enabler nouveau bug nouveauté technical enabler et séparer la partie moteur et la partie applicative ».
 
 Appliqué par S450 : `CHANGELOG.md`, tenu à jour à chaque sprint et à chaque routine (`tests/unit/changelog.test.ts`).
+
+## Choix de Cédric du 26/12 : la direction artistique
+
+Deux voies lui étaient proposées (`docs/DA-V3-PROPOSITION.md`) : A, « L'étiquette » (#475, faire évoluer « cuivre et houblon »), et B, « la borne et la bouteille » (une rupture). Une maquette avant/après de la voie A lui a été montrée, avec la question : « Je lance la refonte du premier écran selon la maquette "L'étiquette" ? ». Sa réponse, mot pour mot : « Enchaîne ».
+
+Lu comme le choix de la voie A. Ce que la maquette montrait et qui n'est pas encore fait reste à livrer par stories : le sélecteur de moment (#468), la barre du bas (#342), les lignes compactes (#472).
+
+| Appliqué | Par |
+|---|---|
+| la palette, les filets, la sélection à l'encre, l'en-tête uni, l'anneau « À confirmer » | S451 |
+
+Un point n'est pas tranché par ce « Enchaîne » et lui est reposé : dans la liste, la raison d'un « À confirmer » reste-t-elle sur la ligne (§0 : « avec sa raison ») ou seulement dans la fiche ?
