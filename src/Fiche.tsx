@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { usePartage } from './partager'
 import { enActivite } from './core/activite'
 import { t } from './i18n'
 import { EnFrancais } from './EnFrancais'
@@ -44,29 +44,10 @@ const aideSignalement = () =>
  * copié. Le lien ne porte que le nom (`core/partage.ts`).
  */
 function BoutonPartager({ nom }: { nom: string }) {
-  const [etat, setEtat] = useState<'' | 'copie' | 'echec'>('')
+  const { etat, partager: remettre } = usePartage()
   const partager = () => {
     const url = lienDeFiche(window.location.href, nom)
-    if (typeof navigator.share === 'function') {
-      // Refermer le menu de partage rejette la promesse : rien à dire.
-      navigator.share({ title: `${nom} — Mousse de Poche`, url }).catch(() => undefined)
-      return
-    }
-    // Certains navigateurs (page non sécurisée, vue intégrée) n'ont pas de
-    // presse-papiers : l'écran le dit, sans erreur (revue S27).
-    const pressePapiers = (navigator as { clipboard?: Clipboard }).clipboard
-    if (pressePapiers === undefined) {
-      setEtat('echec')
-      return
-    }
-    pressePapiers.writeText(url).then(
-      () => {
-        setEtat('copie')
-      },
-      () => {
-        setEtat('echec')
-      },
-    )
+    remettre({ title: `${nom} — Mousse de Poche`, url }, url)
   }
   return (
     <>
@@ -76,7 +57,10 @@ function BoutonPartager({ nom }: { nom: string }) {
         <span className="lecteur-seul"> {nom}</span>
       </button>
       <span className="fiche-aide" role="status" data-testid="partage-etat">
-        {etat === 'copie' ? t('Lien copié.') : etat === 'echec' ? t('Copie impossible ici.') : ''}
+        {/* Le menu de partage ouvert se voit : rien à en dire (S27). */}
+        {(etat.dit === 'copie' || etat.dit === 'echec') && (
+          <span key={etat.n}>{etat.dit === 'copie' ? t('Lien copié.') : t('Copie impossible ici.')}</span>
+        )}
       </span>
     </>
   )

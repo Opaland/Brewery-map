@@ -3458,3 +3458,7 @@ Avec un département choisi (depuis S466, le bouton d'une page de département y
 ## S482 — Mes favoris se partagent en texte, avec adresses et liens *(26/12, #465 P6)*
 
 Les favoris ne se partageaient qu'en image (S34 : quatre étapes, ni adresse ni lien). « Partager la liste en texte », dans « Mes favoris », compose dans l'appareil un texte : par favori en activité, son nom, « À confirmer » s'il l'est, sa commune, son adresse de rue si la fiche en a une, le lien de sa fiche ; la mention sanitaire à la fin. Ordre alphabétique, pour ne rien dire du départ. Menu de partage du téléphone, sinon presse-papiers ; un refus se replie sur la copie. Léa : une ligne dit avant le geste ce qui part ; « L'application ne les envoie à personne ». Story : `docs/stories/S482.md`.
+
+## S483 — « Partager » d'une fiche : un refus du menu de partage se replie sur la copie *(26/12, #509)*
+
+`BoutonPartager` (S27) avalait tout refus de `navigator.share`, pas seulement l'annulation : toucher ne faisait rien. Le repli « menu de partage, sinon copie » est écrit une fois, dans `src/partager.ts` (`usePartage`), pour la fiche et pour « Partager la liste en texte » (S482) ; `tests/unit/partager-une-fois.test.ts` tient qu'il reste le seul. Une seconde copie est redite, et un nouveau geste efface le message du précédent (revue adverse). Story : `docs/stories/S483.md`.
