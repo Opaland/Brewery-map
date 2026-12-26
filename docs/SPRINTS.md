@@ -3454,3 +3454,7 @@ La note d'un point OpenStreetMap est écrite par l'application et traduite depui
 ## S481 — Dans un département, le compte n'accuse plus les filtres quand c'est la recherche *(26/12, #501 point 1)*
 
 Avec un département choisi (depuis S466, le bouton d'une page de département y mène), taper « Vannes » donnait « Aucune brasserie dans le département 56 · Morbihan avec ces filtres : décochez-en… », rien n'étant coché. `videParLeTexte` lit les raisons d'écart : si aucune brasserie du département ne répond aux mots, le compte dit « Aucune brasserie du département … ne correspond à votre recherche. Effacez-la pour revoir ses brasseries. » Revue adverse : une brasserie nommée que cache une case décochée garde le message des filtres (première règle fausse, corrigée) ; le texte tapé n'est pas cité. Restes de Marie dans #501. Story : `docs/stories/S481.md`.
+
+## S482 — Mes favoris se partagent en texte, avec adresses et liens *(26/12, #465 P6)*
+
+Les favoris ne se partageaient qu'en image (S34 : quatre étapes, ni adresse ni lien). « Partager la liste en texte », dans « Mes favoris », compose dans l'appareil un texte : par favori en activité, son nom, « À confirmer » s'il l'est, sa commune, son adresse de rue si la fiche en a une, le lien de sa fiche ; la mention sanitaire à la fin. Ordre alphabétique, pour ne rien dire du départ. Menu de partage du téléphone, sinon presse-papiers ; un refus se replie sur la copie. Léa : une ligne dit avant le geste ce qui part ; « L'application ne les envoie à personne ». Story : `docs/stories/S482.md`.

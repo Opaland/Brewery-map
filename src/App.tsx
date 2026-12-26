@@ -749,9 +749,13 @@ export function App({
   // Ma tournée (S27) : les favoris encore présents, de proche en proche. Pas
   // de tournée sans toutes les fiches : les favoris de la suite en seraient
   // absents, sans le dire (S294, revue adverse).
+  // Les mêmes fiches pour le texte à partager (S482).
+  const fichesFavorites = useMemo(
+    () => (suite.etat === 'pret' ? fichesEnActivite(toutes).filter((b) => ensembleFavoris.has(b.n)) : []),
+    [toutes, ensembleFavoris, suite.etat],
+  )
   const tournee = useMemo(() => {
-    const etapes =
-      suite.etat === 'pret' ? fichesEnActivite(toutes).filter((b) => ensembleFavoris.has(b.n)) : []
+    const etapes = fichesFavorites
     const ordre = ordonnerTournee(etapes, origine.point)
     return {
       etapes: ordre.map((b) => b.n),
@@ -760,7 +764,7 @@ export function App({
       lien: lienTournee(ordre),
       total: etapes.length,
     }
-  }, [toutes, ensembleFavoris, origine, suite.etat])
+  }, [fichesFavorites, origine])
   const partout = rechercherPartout({ texte, ...(departement === undefined ? {} : { departement }), ...(carnet === undefined ? {} : { carnet }) })
   // Avec sa raison, et aussi hors du mode « seulement » : un favori hors du
   // rayon passait pour disparu (S301, issue #53).
@@ -1303,6 +1307,7 @@ export function App({
               versionFuture={stockage.versionFuture}
               onEffacer={toutEffacer}
               tournee={tournee}
+              fichesFavorites={fichesFavorites}
               nbVisites={visites.filter((v) => nomsCherches.has(v.nom)).length}
               pasVisitees={pasVisitees}
               onPasVisitees={setPasVisitees}
