@@ -574,7 +574,7 @@ Le détail et les preuves sont dans `docs/REVUE-ENSEMBLE.md`.
 - **Les mots relevés par la grille « Loi Évin » dans les notes de 40 fiches** (« gratuite », « happy hour », « apéro ») : des citations de sources, que les pages par département rendent lisibles par un moteur. À voir avec #391.
 - **« Revenir à Brignais »** compte comme « aucun départ choisi » pour la recherche de commune (S433).
 
-## Restes de S435 (26/12)
+## Restes de S436 (26/12)
 
 - **Un raccourci « Ouvertes maintenant » hors de « Plus de filtres »** (Hugo) : sur téléphone la case est sous le repli, à plus d'un écran ; à côté de « Boire sur place » et « Acheter » (S400), si le budget de hauteur du premier écran (S401) le permet.
 - **La liste vide du filtre** (Hugo) : elle ne propose ni d'élargir le rayon ni la prochaine ouverture la plus proche ; « ces brasseries » ne désigne rien à l'écran.

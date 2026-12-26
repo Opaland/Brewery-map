@@ -23,7 +23,7 @@ export interface EtatFiltres {
   carnetSeulement?: boolean
   /** « Ouvertes ce week-end » (S70). */
   ceWeekEnd?: boolean
-  /** « Ouvertes maintenant » (S435). */
+  /** « Ouvertes maintenant » (S436). */
   ouvertesMaintenant?: boolean
 }
 

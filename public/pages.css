@@ -1,0 +1,66 @@
+/* Les pages statiques (S411, #380) : une par brasserie (les pages par département, S432, portent leur style en ligne).
+   Mêmes couleurs que l'application (src/index.css), tenues d'accord par
+   tests/unit/pages-css.test.ts. Polices du système : celles de
+   l'application portent un nom haché que ces pages ne connaissent pas. */
+:root {
+  color-scheme: light dark;
+  --papier: #fbf6ee;
+  --encre: #241c14;
+  --encre-douce: #5f5447;
+  --gris-vert-clair: #eadfce;
+  --blanc-carte: #fffdf9;
+  --cuivre: #9c4a17;
+  --cuivre-vif: #c0652a;
+  --texte-sur-cuivre: #fff;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --papier: #15110d;
+    --encre: #f3ece2;
+    --encre-douce: #c4b8a7;
+    --gris-vert-clair: #3a3129;
+    --blanc-carte: #1f1a15;
+    --cuivre: #e38a4c;
+    --cuivre-vif: #f0a066;
+    --texte-sur-cuivre: #1a120b;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0 auto;
+  max-width: 44rem;
+  padding: 0 1rem 2rem;
+  background: var(--papier);
+  color: var(--encre);
+  font: 1rem/1.55 system-ui, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+  overflow-wrap: anywhere;
+}
+h1, h2 { font-family: Georgia, 'Times New Roman', serif; line-height: 1.2; }
+h1 { font-size: 1.75rem; margin: 1.25rem 0 0.25rem; }
+h2 { font-size: 1.25rem; margin: 1.75rem 0 0.25rem; }
+a { color: var(--cuivre); }
+:focus-visible { outline: 3px solid var(--cuivre-vif); outline-offset: 2px; }
+header { padding: 0.75rem 0; border-bottom: 1px solid var(--gris-vert-clair); }
+header a { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; font-family: Georgia, serif; font-size: 1.25rem; font-weight: 700; color: var(--encre); text-decoration: none; }
+.lieu { margin: 0; color: var(--encre-douce); }
+.etat { font-size: 1.1rem; }
+.aide, footer { color: var(--encre-douce); font-size: 0.9rem; }
+.bouton {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 1.25rem;
+  border-radius: 999px;
+  background: var(--cuivre);
+  color: var(--texte-sur-cuivre);
+  font-weight: 600;
+  text-decoration: none;
+}
+table { border-collapse: collapse; width: 100%; background: var(--blanc-carte); }
+caption { text-align: left; font-weight: 600; padding: 0.25rem 0; }
+th, td { text-align: left; padding: 0.35rem 0.5rem; border-bottom: 1px solid var(--gris-vert-clair); vertical-align: top; }
+th { width: 8rem; font-weight: 600; }
+.liste { padding-left: 1.1rem; }
+.liste li { padding: 0.3rem 0; }
+footer { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--gris-vert-clair); }
+.mention { font-weight: 600; }

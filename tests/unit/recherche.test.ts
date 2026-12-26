@@ -216,7 +216,7 @@ describe('S70 CA3 : ouvertes ce week-end, par la garde unique', () => {
   })
 })
 
-describe('S435 : ouvertes maintenant, par la garde unique', () => {
+describe('S436 : ouvertes maintenant, par la garde unique', () => {
   const tom = TOUTES.find((b) => b.n === 'Tom & Co')
   if (tom === undefined) throw new Error('Tom & Co attendue dans lignes-reelles')
   const src = { source: 'https://exemple.fr/h', verifieLe: '2026-10-16' }
@@ -295,7 +295,7 @@ describe('S435 : ouvertes maintenant, par la garde unique', () => {
   })
 })
 
-describe('S435 : le filtre et la ligne de liste disent la même chose (AGENTS.md §4ter)', () => {
+describe('S436 : le filtre et la ligne de liste disent la même chose (AGENTS.md §4ter)', () => {
   const fiches = JSON.parse(readFileSync('data/breweries.json', 'utf8')) as Brasserie[]
   const avecHoraires = fiches.filter((b) => (b.horaires ?? []).length > 0)
 

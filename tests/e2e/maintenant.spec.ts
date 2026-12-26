@@ -2,7 +2,7 @@ import { expect, test } from './position'
 import { ouvrirFiltres, sansTuiles } from './reseau'
 
 /**
- * S435, Hugo : « Ouvertes maintenant » ne garde que les brasseries dont les
+ * S436, Hugo : « Ouvertes maintenant » ne garde que les brasseries dont les
  * horaires publiés couvrent cette minute, et dit combien de fiches il peut
  * juger. Brasserie Stéphanoise : vente le samedi, 14 h – 18 h 30. La Bière
  * des Loups : aucun horaire publié.
@@ -38,7 +38,7 @@ test('le filtre garde une brasserie ouverte à cette heure, écarte une fiche sa
   await expect(page.getByTestId('maintenant')).not.toBeChecked()
 })
 
-/** Revue adverse S435 : au tic de la minute, la fiche qu'on lit ne disparaît pas. */
+/** Revue adverse S436 : au tic de la minute, la fiche qu'on lit ne disparaît pas. */
 test('la brasserie dont la fiche est ouverte reste à l’écran quand elle ferme ; refermée, elle sort', async ({ page }) => {
   await sansTuiles(page)
   // Samedi 24/10, 18 h 29 à Paris : la vente de la Stéphanoise ferme à 18 h 30.
@@ -58,7 +58,7 @@ test('la brasserie dont la fiche est ouverte reste à l’écran quand elle ferm
   await expect(ligne).toHaveCount(0)
 })
 
-/** Revue adverse S435 : les deux filtres d'horaires cochés, la liste vide nomme le filtre. */
+/** Revue adverse S436 : les deux filtres d'horaires cochés, la liste vide nomme le filtre. */
 test('« ce week-end » et « maintenant » cochés ensemble : la liste vide dit quoi décocher', async ({ page }) => {
   await sansTuiles(page)
   await page.clock.setFixedTime(new Date('2026-10-24T14:00:00Z'))

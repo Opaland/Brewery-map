@@ -346,7 +346,7 @@ describe('etatPourLaListe (S295, Hugo)', () => {
     expect(etatPourLaListe(vente, a('2026-10-17T16:00:00Z'))).toBe('Vente ouverte maintenant, jusqu’à 22 h, sous réserve')
   })
 
-  describe('S435 : la ligne dit la vente ouverte quand l’accueil ne l’est pas', () => {
+  describe('S436 : la ligne dit la vente ouverte quand l’accueil ne l’est pas', () => {
     // Samedi 17/10 à 12 h (Paris) : l'accueil ouvre à 15 h, la boutique est ouverte.
     const boutique = { nature: 'vente', sam: [['10:00', '13:00']], source: accueil.source, verifieLe: accueil.verifieLe }
     it('accueil fermé, vente ouverte : la ligne dit la vente, que le filtre « Ouvertes maintenant » garde', () => {

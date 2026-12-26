@@ -159,9 +159,9 @@ const ABREGE: Readonly<Record<string, CleJour>> = {
 }
 
 /**
- * Construits une fois : « Ouvertes maintenant » (S435) juge chaque fiche à
+ * Construits une fois : « Ouvertes maintenant » (S436) juge chaque fiche à
  * chaque minute, et un `Intl.DateTimeFormat` neuf par appel en faisait
- * l'essentiel du coût (revue adverse S435).
+ * l'essentiel du coût (revue adverse S436).
  */
 const FORMAT_PARIS = new Intl.DateTimeFormat('en-GB', {
   timeZone: 'Europe/Paris',
@@ -440,7 +440,7 @@ export function etatPourLaListe(horaires: Horaires | undefined, instant: Date, d
   const enTete = natureEnTete(horaires, instant)
   if (enTete === undefined) return undefined
   // Quand la nature en tête n'est pas ouverte et que l'autre l'est, la ligne
-  // dit celle qui est ouverte (S435, Hugo : « Ouvertes maintenant » gardait
+  // dit celle qui est ouverte (S436, Hugo : « Ouvertes maintenant » gardait
   // des lignes qui se disaient fermées, la boutique étant ouverte). « En
   // bref » et le tableau gardent l'accueil en tête : la fiche dit les deux.
   const estOuvert = (n: Bloc['nature']) => {

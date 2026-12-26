@@ -131,7 +131,7 @@ Les champs ajoutés au schéma (#381, #383, #384) se remplissent ensuite pendant
 
 | Issue | Sprint | Pourquoi |
 |---|---|---|
-| #380 (V8) | S411 | pages statiques et JSON-LD : après #192 (identifiant stable) |
+| ~~#380 (V8)~~ | S411 | pages statiques et JSON-LD : fait le 26/12 (l'adresse se tire du nom, qu'un lot ne peut pas changer ; le reste de #192 demeure) |
 | #387 (V15) | S418 | « Certifiée bio » : après #192, et seulement si les conditions d'utilisation de l'Agence Bio le permettent (lues d'abord) |
 | #385 (V13) | S416 | pas de code : DATAtourisme vaut un office de tourisme, appliqué par les campagnes |
 | #390 (V18) | S421 | écartée : la bière seulement (issue fermée) |
@@ -178,7 +178,7 @@ Au rythme d'un item tous les deux jours, il faut environ un mois. Les plus gros 
 | S380 | La clé est en place (02/12) ; reste la case « Allow GitHub Actions to create and approve pull requests » et l'avis de Cédric sur #320 |
 | #274 | Reprendre le point OSM quand l'IGN échoue : la précision `osm` est réservée aux fiches venues d'OpenStreetMap (revue adverse S54) ; en nommer une autre, ou lever la réserve, est à Cédric |
 | #294, #298, #302, #308, #311 | Les pistes écrites dans l'issue attendent son choix |
-| #380, #387 | #192, l'identifiant stable (décision de Cédric du 04/12) |
+| #387 | #192, l'identifiant stable (décision de Cédric du 04/12) |
 | #389 | #376, l'export GPX de la tournée |
 | #391 | « Plus tard » (Cédric, 04/12) |
 

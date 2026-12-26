@@ -47,6 +47,7 @@ import { lireRaccourci } from './core/raccourcis'
 import { t } from './i18n'
 import { LienExterne } from './LienExterne'
 import { ficheDuLien } from './core/partage'
+import { etatDeFiche, ficheDeLEtat, gesteHistorique } from './core/retour'
 import { lienTournee, ordonnerTournee } from './core/tournee'
 import { formaterDistance } from './core/distance'
 import { lienAjout, SANS_COMPTE, SUITE_SIGNALEMENT } from './core/signalement'
@@ -156,7 +157,7 @@ function texteDuCompte(
   if (n === 0 && ceWeekEnd && !videSansWeekEnd && !(favorisSeulement && nbFavoris === 0)) {
     return t('Aucune de ces brasseries n’annonce d’ouverture ce week-end dans ses horaires publiés. Décochez « Ouvertes ce week-end » pour revoir les autres.')
   }
-  // « Ouvertes maintenant » qui ne garde rien (S435) : même règle, et sans
+  // « Ouvertes maintenant » qui ne garde rien (S436) : même règle, et sans
   // dire « fermées » : une fiche muette sur cette heure ne l'est pas.
   if (n === 0 && ouvertesMaintenant && !videSansMaintenant && !(favorisSeulement && nbFavoris === 0)) {
     return t('Aucune de ces brasseries n’est annoncée ouverte à cette heure dans ses horaires publiés. Décochez « Ouvertes maintenant » pour revoir les autres.')
@@ -218,6 +219,64 @@ export function App({
   }
   const [categories, setCategories] = useState<readonly Categorie[]>(ini.categories)
   const [selection, setSelection] = useState<string | null>(ficheOuverte ?? null)
+  // Le geste « retour » referme la fiche au lieu de quitter l'application
+  // (S435, #462) : la règle est dans `core/retour.ts`.
+  const auMontage = useRef(true)
+  useEffect(() => {
+    const geste = gesteHistorique({
+      selection,
+      ficheDeLEntree: ficheDeLEtat(window.history.state),
+      lienDansLAdresse: ficheDuLien(window.location.hash) !== undefined,
+      auMontage: auMontage.current,
+    })
+    auMontage.current = false
+    if (geste === 'reculer') window.history.back()
+    else if (geste === 'oublier') window.history.replaceState(null, '')
+    else if (selection !== null && geste === 'pousser') {
+      // Sans cela, le navigateur remet au retour le défilement du moment
+      // de l'ouverture : refermer une fiche lue plus bas faisait sauter la
+      // page (revue adverse S435). Le réglage vaut pour l'entrée d'avant,
+      // et la nouvelle en hérite.
+      window.history.scrollRestoration = 'manual'
+      window.history.pushState(etatDeFiche(selection), '')
+    } else if (selection !== null && geste === 'remplacer') window.history.replaceState(etatDeFiche(selection), '')
+  }, [selection])
+  // Ce que le lien partagé a mis dans la recherche, pour l'en retirer quand
+  // « retour » quitte son entrée (revue adverse S435).
+  const nomDuLienActif = useRef<string | undefined>(undefined)
+  useEffect(() => {
+    nomDuLienActif.current = lienPartage && ficheOuverte !== undefined && texte === ficheOuverte ? ficheOuverte : undefined
+  }, [lienPartage, ficheOuverte, texte])
+  useEffect(() => {
+    const suivre = () => {
+      // Un lien `#fiche=…` collé : c'est `hashchange`, plus bas, qui l'ouvre.
+      if (ficheDuLien(window.location.hash) !== undefined) return
+      if (nomDuLienActif.current !== undefined) {
+        setTexte('')
+        setLienPartage(false)
+      }
+      const nom = ficheDeLEtat(window.history.state) ?? null
+      if (nom === null) {
+        // Revenu à l'entrée d'avant la fiche : son défilement redevient
+        // celui du navigateur (un rechargement le retrouve).
+        window.history.scrollRestoration = 'auto'
+        // La fiche se referme : si le focus y était, il va à sa ligne, qui
+        // reste, plutôt qu'au haut de la page. Ailleurs (le champ de
+        // recherche), il ne bouge pas (Inès, revue S435).
+        const ligne = document.querySelector<HTMLButtonElement>('li.ouverte > .ligne')
+        const actif = document.activeElement
+        if (ligne !== null && (actif === null || actif === document.body || ligne.parentElement?.contains(actif) === true)) {
+          ligne.focus({ preventScroll: true })
+          ligne.scrollIntoView({ block: 'nearest' })
+        }
+      }
+      setSelection(nom)
+    }
+    window.addEventListener('popstate', suivre)
+    return () => {
+      window.removeEventListener('popstate', suivre)
+    }
+  }, [])
   // Un lien `#fiche=…` collé dans l'onglet déjà ouvert : l'adresse change
   // sans recharger la page, et le lien était ignoré (A17).
   useEffect(() => {
@@ -264,11 +323,11 @@ export function App({
   const clefWeekEnd = JSON.stringify(prochainWeekEnd(minute))
   const joursWeekEnd = useMemo(() => JSON.parse(clefWeekEnd) as JourDate[], [clefWeekEnd])
   const weekEnd = ceWeekEnd ? joursWeekEnd : undefined
-  // « Ouvertes maintenant » (S435) : pas gardé non plus, l'heure change.
+  // « Ouvertes maintenant » (S436) : pas gardé non plus, l'heure change.
   // L'instant est celui de la minute en cours : la liste suit l'horloge.
   // Tant qu'une fiche est ouverte, l'instant jugé ne bouge pas : au tic de la
   // minute, la brasserie qui ferme sortait de la liste, et sa fiche avec,
-  // sous les yeux de la personne (revue adverse S435).
+  // sous les yeux de la personne (revue adverse S436).
   const [ouvertesMaintenant, setOuvertesMaintenant] = useState(false)
   const [instantJuge, setInstantJuge] = useState(minute)
   if (selection === null && instantJuge !== minute) setInstantJuge(minute)
@@ -486,7 +545,7 @@ export function App({
   const cherchees = avecOsm || lienVersOsm ? toutes : fiches
   const jugeables = useMemo(() => jugeablesCeWeekEnd(cherchees, joursWeekEnd), [cherchees, joursWeekEnd])
   // Lu seulement filtres dépliés : replié, ce nombre ne se voit pas, et il
-  // se recalculerait chaque minute pour rien (revue adverse S435).
+  // se recalculerait chaque minute pour rien (revue adverse S436).
   const jugeablesALHeure = useMemo(
     () => (filtresOuverts ? jugeablesMaintenant(cherchees, minute) : 0),
     [filtresOuverts, cherchees, minute],
@@ -536,6 +595,21 @@ export function App({
     [origine, rayonKm, texte, categories, type, favorisSeulement, ensembleFavoris, exclure, carnet, departement, weekEnd, maintenant],
   )
   const resultats = useMemo(() => rechercher(cherchees, criteres), [cherchees, criteres])
+  // La fiche ouverte sort de la liste (recherche, filtre, favori retiré) :
+  // elle se referme pour de bon, et son entrée d'historique part avec
+  // elle. Sinon « retour » ne refermait plus rien de visible (revue adverse
+  // et Inès, S435). Seulement pour une fiche ouverte ici : un lien partagé
+  // garde sa fiche le temps que la suite des fiches arrive (S294).
+  const selectionSortie = selection !== null && !resultats.some((r) => r.brasserie.n === selection)
+  useEffect(() => {
+    // Reculer suffit : `popstate`, plus haut, referme la fiche.
+    if (
+      selectionSortie &&
+      ficheDeLEtat(window.history.state) !== undefined &&
+      ficheDuLien(window.location.hash) === undefined
+    )
+      window.history.back()
+  }, [selectionSortie])
   // Pas `criteres` en entier : marquer une visite change `exclure`, mettre
   // en favori change `seulement`, et l'annonce de ce geste s'effaçait aussitôt.
   const signatureCriteres = JSON.stringify([origine, rayonKm, texte, categories, type, favorisSeulement, pasVisitees, carnetSeulement, departement, weekEnd, ouvertesMaintenant, avecOsm])
@@ -549,7 +623,7 @@ export function App({
   )
   const videSansMaintenant = useMemo(
     // Sans le week-end non plus : les deux cochés, chacun suffisant à vider
-    // la liste, aucun n'était nommé (revue adverse S435).
+    // la liste, aucun n'était nommé (revue adverse S436).
     () => {
       if (resultats.length > 0 || criteres.maintenant === undefined) return false
       const sansWeekEnd: Criteres = { ...criteres }
@@ -989,7 +1063,7 @@ export function App({
                   la couche OSM (son aide est longue) : un bloc à part
                   repoussait la liste sous le premier écran d'ordinateur
                   (porte, 827 px pour 800). */}
-              {/* S435 : le jumeau du jour, avant celui du week-end. */}
+              {/* S436 : le jumeau du jour, avant celui du week-end. */}
               <label className="case case-large" data-testid="filtre-maintenant">
                 <input
                   type="checkbox"

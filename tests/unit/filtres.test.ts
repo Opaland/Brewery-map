@@ -46,7 +46,7 @@ describe('filtres repliés (S29)', () => {
     expect(filtresActifs({ ...aucun, ceWeekEnd: true })).toEqual(['ouvertes ce week-end'])
   })
 
-  it('S435 : « ouvertes maintenant » se nomme', () => {
+  it('S436 : « ouvertes maintenant » se nomme', () => {
     expect(filtresActifs({ ...aucun, ouvertesMaintenant: true })).toEqual(['ouvertes maintenant'])
   })
 

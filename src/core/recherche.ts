@@ -23,7 +23,7 @@ export interface Criteres {
   departement?: string
   /** « Ouvertes ce week-end » (S70) : les jours du week-end, à Paris ; absent = pas de filtre. */
   weekEnd?: readonly JourDate[]
-  /** « Ouvertes maintenant » (S435) : l'instant jugé ; absent = pas de filtre. */
+  /** « Ouvertes maintenant » (S436) : l'instant jugé ; absent = pas de filtre. */
   maintenant?: Date
 }
 
@@ -183,7 +183,7 @@ function jugeCeWeekEnd(brasserie: Brasserie, jours: readonly JourDate[]): 'ouver
 }
 
 /**
- * Ce que les horaires publiés disent de cet instant (S435), par l'accueil ou
+ * Ce que les horaires publiés disent de cet instant (S436), par l'accueil ou
  * par la vente, d'après `ouvertMaintenant` : « ouverte » si l'une des deux
  * l'est, sous réserve comprise (la ligne dit la réserve) ; « fermee » si
  * l'une est dite fermée et qu'aucune n'est ouverte ; « muette » quand rien
@@ -201,7 +201,7 @@ function jugeMaintenant(brasserie: Brasserie, instant: Date): 'ouverte' | 'ferme
   return lus.includes('ferme') ? 'fermee' : 'muette'
 }
 
-/** Combien de fiches « ouvertes maintenant » peut juger : ouvertes ou fermées d'après leurs horaires (S435). */
+/** Combien de fiches « ouvertes maintenant » peut juger : ouvertes ou fermées d'après leurs horaires (S436). */
 export function jugeablesMaintenant(brasseries: readonly Brasserie[], instant: Date): number {
   return fichesEnActivite(brasseries).filter((b) => {
     const juge = jugeMaintenant(b, instant)
