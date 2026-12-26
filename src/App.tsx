@@ -38,7 +38,7 @@ import {
   jugeablesMaintenant,
   type Criteres,
 } from './core/recherche'
-import { departementTape, libelleDepartement } from './core/departements'
+import { departementTape, libelleDepartement, departementDuLien } from './core/departements'
 import { filtresActifs, phraseCarnetCacheParOsm, resumeDesFiltres, type EtatFiltres } from './core/filtres'
 import { libelleVerification } from './core/fiche'
 import { DONNEES, NOUVEAUTES } from './core/nouveautes'
@@ -110,6 +110,7 @@ function texteDuCompte(
   nbOsm = 0,
   ouvertesMaintenant = false,
   videSansMaintenant = false,
+  departementLieEnAttente = false,
 ): string {
   // Toutes catégories décochées : c'est la seule cause, la dire (revue
   // globale du 19/10, A6 : « aucune brasserie à moins de 30 km » trompait).
@@ -133,6 +134,10 @@ function texteDuCompte(
   if (n === 0 && suiteEnAttente && !(favorisSeulement && nbFavoris === 0)) {
     return t('Chargement des fiches des autres régions…')
   }
+  // Un département venu d'un lien (S466) : avant la suite, la liste n'a que
+  // ses points OpenStreetMap, ou retombe sur le départ par défaut. Ce compte
+  // partiel se lisait comme une réponse (revue adverse S466).
+  if (departementLieEnAttente) return t('Chargement des fiches des autres régions…')
   // Le carnet ne garde rien de ce que les autres critères laissent : le
   // dire, seulement si c'est lui qui vide la liste (S350, comme S315).
   if (n === 0 && carnetSeulement && !videSansCarnetSeul) {
@@ -301,10 +306,13 @@ export function App({
   // Un raccourci de l'application installée (S46), lu une fois puis retiré
   // de l'adresse : un lien partagé ensuite ne le porte pas.
   const [raccourci] = useState(() => lireRaccourci(window.location.search))
+  // Le département d'une page de département (`?dep=56`, S466) : lu une
+  // fois et retiré de même.
+  const [departementLie] = useState(() => departementDuLien(window.location.search))
   useEffect(() => {
-    if (raccourci === undefined) return
+    if (raccourci === undefined && departementLie === undefined) return
     window.history.replaceState(null, '', window.location.pathname + window.location.hash)
-  }, [raccourci])
+  }, [raccourci, departementLie])
   const [favorisSeulement, setFavorisSeulement] = useState(ini.favorisSeulement || raccourci === 'favoris')
   // « Mes favoris » est une vue, pas un réglage : tant que la personne n'a
   // pas touché la case, ce qui est gardé reste son choix d'avant. Sans cela,
@@ -345,7 +353,10 @@ export function App({
   useEffect(() => {
     appliquerTheme(theme)
   }, [theme])
-  const [departementChoisi, setDepartement] = useState<string | undefined>(undefined)
+  // Le repli des filtres ne s'ouvre pas pour un département venu d'un lien :
+  // comme pour « Voir le département » (S462), le compte le nomme, et la
+  // liste reste dans le premier écran du téléphone (S401).
+  const [departementChoisi, setDepartement] = useState<string | undefined>(departementLie)
   // Sur téléphone, les filtres secondaires sont repliés (S29 : la première
   // brasserie était à 2,1 écrans). Ouverts sur ordinateur, où ils tiennent
   // à côté du départ, et à l'ouverture si l'un d'eux est actif : un filtre
@@ -1526,6 +1537,7 @@ export function App({
             osm.brasseries.length,
             ouvertesMaintenant,
             videSansMaintenant,
+            suite.etat === 'attente' && departementLie !== undefined && departementChoisi === departementLie,
           )}
           {carnetSeulement && resultats.length > 0 ? ` ${phraseCarnetCacheParOsm(nbCarnetCacheParOsm)}` : ''}
           {pasVisitees && resultats.length > 0 ? ` ${t('(pas encore visitées)')}` : ''}
