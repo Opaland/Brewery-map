@@ -23,7 +23,8 @@ Une étiquette de bouteille imprimée : du papier, de l'encre, un seul cuivre.
   (tournée, aperçu de partage).
 - Rayons : 10 et 14 px, la pilule pour les puces et les boutons.
 
-Le reste de la proposition (tailles de texte en quatre pas, lignes compactes,
+Les lignes compactes sont livrées (S486 : la citation dans la fiche, la raison
+d'un « À confirmer » sur une ligne). Le reste de la proposition (tailles de texte en quatre pas,
 barre du bas, sélecteur de moment) est dans
 `docs/AUDIT-DESIGN-UX-2026-12-26.md` et viendra par stories.
 
