@@ -2,7 +2,7 @@ import { expect, test } from './position'
 import { sansTuiles } from './reseau'
 
 /**
- * S451 (#474, audit design du 26/12, N11), Inès : Échap referme la fiche, et
+ * S453 (#474, audit design du 26/12, N11), Inès : Échap referme la fiche, et
  * le repli de provenance se lit comme un repli.
  */
 test('Échap referme la fiche et rend le focus à sa ligne ; dans la note, il ne referme rien', async ({ page }) => {

@@ -10,7 +10,7 @@
  */
 import { z } from './zod'
 import { extraitSurLaPage, lireLot, lotSchema, texteComparable, type Proposition } from './curation'
-import { EXTRAIT_MAX, EXTRAIT_MIN, hotesPartages, liensDeLaFiche, pageLue, sourceRecevable, hoteDe, hotesDeLaFiche } from './relecture-ia'
+import { EXTRAIT_MAX, EXTRAIT_MIN, hotesPartages, liensDeLaFiche, pageLue, sourceRecevable, hoteDe, hotesDeLaFiche, ordreDeRelecture, refusRetenus } from './relecture-ia'
 import { biereSchema, type Brasserie } from './schema'
 import type { TypeDeBiere } from './bieres'
 
@@ -43,10 +43,10 @@ export type FicheSansBieres = Pick<Brasserie, 'n' | 'c' | 'src' | 'contact' | 'f
  * Les fiches à relire : ouvertes, sans bière, avec un lien web ; jamais
  * vérifiées d'abord, puis les plus anciennement vérifiées ; au plus `max`.
  */
-export function fichesSansBieres<F extends FicheSansBieres>(fiches: readonly F[], max = PAR_LANCEMENT): F[] {
+export function fichesSansBieres<F extends FicheSansBieres>(fiches: readonly F[], max = PAR_LANCEMENT, refus: ReadonlyMap<string, string> = new Map()): F[] {
   return fiches
     .filter((b) => b.beers.length === 0 && b.fermee === undefined && liensDeLaFiche(b).length > 0)
-    .sort((a, b) => (a.verifieLe ?? '').localeCompare(b.verifieLe ?? '') || a.n.localeCompare(b.n))
+    .sort(ordreDeRelecture(refus))
     .slice(0, max)
 }
 
@@ -236,7 +236,7 @@ export function erreursDuFichierDeBieres(brut: unknown, fiches: readonly FicheSa
   if (f.lot.lot !== nomDuLotDeBieres(f.date)) erreurs.push(`le lot s'appelle « ${f.lot.lot} », pas « ${nomDuLotDeBieres(f.date)} »`)
   if ((f.lot.ajouts ?? []).length > 0 || (f.lot.retraits ?? []).length > 0) erreurs.push('un lot de bières ne crée ni ne retire de fiche')
   if (f.lot.revues !== undefined) erreurs.push('un lot de bières ne déclare aucune fiche revue')
-  if (f.lot.propositions.length === 0) erreurs.push('aucune proposition : rien à relire')
+  if (f.lot.propositions.length === 0 && refusRetenus(f.refus).length === 0) erreurs.push('aucune proposition : rien à relire')
   const lu = lireLot(f.lot, f.date)
   if (!lu.ok) erreurs.push(...lu.erreurs)
   const parNom = new Map(fiches.map((b) => [b.n, b]))

@@ -15,9 +15,10 @@
  * `outils/curation.ts controler`, sur la page source de chaque proposition.
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
-import { fichesARelire, hotesPartages, nomDuLotDeRelecture, type FichierDeRelecture } from '../src/core/relecture-ia'
+import { fichesARelire, hotesPartages, refusRetenus, nomDuLotDeRelecture, type FichierDeRelecture } from '../src/core/relecture-ia'
 import { validerBrasseries } from '../src/core/schema'
 import { cleDisponible, clientClaude, messageSansCle } from './claude'
+import { lireRefus } from './refus-ia'
 import { proposerCategories } from './relecture-ia-redaction'
 import { validerRelecture } from './validateurs-ia'
 
@@ -50,6 +51,11 @@ if (args[0] === 'lot') {
     console.error(`${sortie} existe déjà : rien n’est écrasé.`)
     process.exit(1)
   }
+  // S451 : un passage qui n'a que des refus les garde, sans lot à relire.
+  if (fichier.lot.propositions.length === 0) {
+    console.log('Aucune catégorie proposée : pas de lot, les refus restent dans le fichier.')
+    process.exit(0)
+  }
   writeFileSync(sortie, `${JSON.stringify(fichier.lot, null, 2)}\n`)
   console.log(`Lot écrit : ${sortie} (${String(fichier.lot.propositions.length)} propositions). Suite : npx tsx outils/curation.ts controler ${sortie}`)
   process.exit(0)
@@ -70,7 +76,7 @@ if (!v.ok) {
   console.error(`data/breweries.json est invalide :\n${v.erreurs.join('\n')}`)
   process.exit(1)
 }
-const fiches = fichesARelire(v.brasseries)
+const fiches = fichesARelire(v.brasseries, undefined, lireRefus('categories'))
 if (fiches.length === 0) {
   console.log('Aucune fiche « À confirmer » à relire : rien n’est demandé.')
   process.exit(0)
@@ -91,8 +97,8 @@ const fichier: FichierDeRelecture = {
   refus: r.refus,
 }
 const chemin = `curation/ia/relecture-a-confirmer-${date}.json`
-if (r.propositions.length === 0) {
-  // Rien à relire : aucun fichier, donc aucune PR. Les refus restent dans le journal.
+if (r.propositions.length === 0 && refusRetenus(r.refus).length === 0) {
+  // Rien à relire ni à retenir : aucun fichier, donc aucune PR.
   console.log(`Aucune catégorie proposée (${String(r.refus.length)} refus, environ ${String(r.usage.coutUsd)} $) :`)
   for (const x of r.refus) console.log(`- ${x.n} : ${x.raison}`)
   process.exit(0)

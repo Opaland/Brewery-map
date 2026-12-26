@@ -3,7 +3,7 @@ import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 
 /**
- * S451 (#474) : l'écran se lit aussi sur ordinateur. « Cet appareil » partout
+ * S453 (#474) : l'écran se lit aussi sur ordinateur. « Cet appareil » partout
  * plutôt que deviner téléphone ou ordinateur : la phrase est une promesse de
  * confidentialité, elle doit être vraie partout.
  */
@@ -16,7 +16,7 @@ function fichiers(dossier: string): string[] {
   )
 }
 
-describe('S451 : l’écran ne suppose pas un téléphone', () => {
+describe('S453 : l’écran ne suppose pas un téléphone', () => {
   it('aucun texte affiché ne dit « ce téléphone » ni « this phone »', () => {
     const fautifs = [...fichiers('src'), 'public/manifest.webmanifest', 'index.html'].filter((f) => {
       // Les commentaires peuvent parler du téléphone ; le reste, non.

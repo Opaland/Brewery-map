@@ -83,7 +83,7 @@ export function Liste({
     ligne?.focus({ preventScroll: true })
     ligne?.scrollIntoView({ block: 'nearest' })
   }
-  // Échap referme la fiche ouverte (S451, #474). Écouté sur le document, pas
+  // Échap referme la fiche ouverte (S453, #474). Écouté sur le document, pas
   // sur la ligne : après un clic sur un texte de la fiche, ou sous Safari
   // après un clic sur la ligne, le focus est sur `body` (revue adverse).
   // Ailleurs dans la page (recherche, aperçu de la carte), Échap appartient à
