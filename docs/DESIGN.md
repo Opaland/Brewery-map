@@ -75,7 +75,6 @@ bord blanc de 2 px (`--marqueur-bord`) qui la détache du fond.
 | `--cat-2` | `#1d5f9a` | `#7fb6e8` | acheter seulement |
 | `--cat-3` | `#5f6368` | `#b0b4b8` | pas de vente |
 | `--cat-0` | `#a35200` | `#f0a050` | à confirmer |
-| `--texte-sur-cat-1` | `#fff` | `#10240f` | texte du bouton « Appeler » |
 
 ### En-tête, carte, impression
 
@@ -134,8 +133,13 @@ Six pas : marges, retraits et écarts n'écrivent pas de longueur en dur, sauf
 
 ## Composants
 
-- **Bouton principal** (« Autour de moi », la tournée) : pilule pleine
-  cuivre. **Secondaire** : pilule à bord.
+- **Boutons : trois allures** (S463, chacune écrite une fois dans
+  `src/index.css`). **Principal** (« Autour de moi », la tournée,
+  l'affichette, « Appeler ») : pilule pleine au cuivre. **Secondaire** (tous
+  les autres) : pilule à bord d'encre, fond `--blanc-carte`. **Lien** :
+  souligné, sans boîte. Deux cas à part : les boutons de l'en-tête, en voile
+  sur le cuivre, et un raccourci de catégorie actif, plein à l'encre (un
+  état, pas une allure). Aucun bouton ne prend la couleur d'une catégorie.
 - **Ligne de liste** : un cadre au filet, bande de 6 px à la couleur de sa
   catégorie. « À confirmer » est rayé : son orange se confond avec le cuivre
   (1,11:1), il faut donc un second indice que la couleur (WCAG 1.4.1).

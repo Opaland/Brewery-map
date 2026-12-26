@@ -49,6 +49,14 @@ async function violations(page: Page) {
       document
         .getAnimations()
         .filter((a) => a.effect?.getComputedTiming().iterations !== Infinity)
+        // Une transition sur un élément non rendu (un bouton dans un repli
+        // fermé, au changement de thème) ne peint rien non plus, et sa
+        // promesse `finished` ne se résout jamais : le test expirait à 30 s,
+        // 5 fois sur 6 (revue adverse S463).
+        .filter((a) => {
+          const cible = a.effect instanceof KeyframeEffect ? a.effect.target : null
+          return cible === null || cible.checkVisibility()
+        })
         // Une animation annulée rejette `finished` : elle ne peint plus rien.
         .map((a) => a.finished.catch(() => undefined)),
     ),
