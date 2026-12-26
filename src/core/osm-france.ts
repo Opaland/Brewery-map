@@ -357,7 +357,7 @@ export function noteDeFiche(b: Brasserie): string {
 export function noteDeLigne(b: Brasserie, langue?: 'fr'): string {
   if (!estDeOsm(b)) return b.note
   // `langue: 'fr'` : l'affichette reste en français quelle que soit
-  // l'interface (S49) ; en anglais, sa raison s'imprimait en anglais (S467).
+  // l'interface (S49) ; en anglais, sa raison s'imprimait en anglais (S480).
   return b.note.endsWith(NOTE_COMMUNE_DEDUITE)
     ? t('Repérée sur OpenStreetMap ; rien d’autre n’est vérifié. Commune déduite de sa position.', undefined, langue)
     : t('Repérée sur OpenStreetMap ; rien d’autre n’est vérifié.', undefined, langue)
@@ -365,7 +365,7 @@ export function noteDeLigne(b: Brasserie, langue?: 'fr'): string {
 
 /**
  * La note affichée est-elle une citation de la source, donc en français quelle
- * que soit la langue de l'interface (S467, #496) ? Non quand l'application
+ * que soit la langue de l'interface (S480, #496) ? Non quand l'application
  * l'a écrite et la traduit : sur la ligne d'une fiche OSM (`noteDeLigne`),
  * et dans sa fiche quand `noteDeFiche` la reconnaît. Les mêmes conditions
  * que ces deux fonctions, lues ici pour que l'écran ne dise pas

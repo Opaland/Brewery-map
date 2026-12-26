@@ -281,8 +281,10 @@ export function Fiche({
         aria-label={t('Actions pour {nom}', { nom: brasserie.n })}
         data-testid="fiche-actions"
       >
+        {/* Fermée, « Y aller » reste (choix de Cédric) mais à l'allure
+            secondaire : la fiche n'y invite plus (S467, #418). */}
         <a
-          className="bouton-action bouton-principal"
+          className={brasserie.fermee === undefined ? 'bouton-action bouton-principal' : 'bouton-action'}
           href={`#${idYAller}`}
           onClick={(e) => {
             // Vers la partie « Y aller », qui garde le choix de l'application

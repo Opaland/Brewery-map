@@ -54,7 +54,7 @@ test.describe('navigateur en anglais', () => {
     expect(reste.match(FRANCAIS)).toBeNull()
   })
 
-  test('S467 (#496) : la note d’un point OpenStreetMap est traduite, donc pas dite « (in French) » ; une citation l’est', async ({ page }) => {
+  test('S480 (#496) : la note d’un point OpenStreetMap est traduite, donc pas dite « (in French) » ; une citation l’est', async ({ page }) => {
     const osm = page.locator('button.ligne', { hasText: 'Found on OpenStreetMap' }).first()
     await expect(osm.locator('.ligne-note')).toContainText('Found on OpenStreetMap')
     await expect(osm.locator('.ligne-note')).not.toContainText('(in French)')
@@ -70,7 +70,7 @@ test.describe('navigateur en anglais', () => {
     await expect(citee.locator('.ligne-note [lang="fr"]')).toHaveCount(1)
   })
 
-  test('S467 : l’affichette d’un point OpenStreetMap reste en français, raison comprise (S49)', async ({ page }) => {
+  test('S480 : l’affichette d’un point OpenStreetMap reste en français, raison comprise (S49)', async ({ page }) => {
     // La boîte d'impression ne s'ouvre pas en test.
     await page.addInitScript(() => {
       window.print = () => undefined
@@ -111,7 +111,7 @@ test.describe('navigateur dans une autre langue', () => {
     await expect(page.getByTestId('autour-de-moi')).toHaveText(/Autour de moi/)
   })
 
-  test('S467 (garde) : en français, aucune note ne porte de mention ni d’attribut de langue', async ({ page }) => {
+  test('S480 (garde) : en français, aucune note ne porte de mention ni d’attribut de langue', async ({ page }) => {
     await sansTuiles(page)
     await page.goto('/')
     await expect(page.locator('button.ligne', { hasText: 'Repérée sur OpenStreetMap' }).first()).toBeVisible()

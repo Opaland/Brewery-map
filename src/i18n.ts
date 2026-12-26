@@ -43,7 +43,7 @@ export function langueCourante(): Langue {
 /**
  * Le texte dans la langue de l'interface. `{nom}` est remplacé par
  * `params.nom`, dans les deux langues. `dans` impose une langue : l'affichette
- * reste en français quelle que soit l'interface (S49, S467).
+ * reste en français quelle que soit l'interface (S49, S480).
  */
 export function t(fr: string, params?: Readonly<Record<string, string | number>>, dans: Langue = langue): string {
   const texte = dans === 'en' ? (EN[fr] ?? fr) : fr

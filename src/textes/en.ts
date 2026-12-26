@@ -504,6 +504,7 @@ export const EN: Readonly<Record<string, string>> = {
   "Source : aucune pour l’instant. Si c’est votre brasserie, envoyez le lien de votre site par « Signaler une erreur », plus bas.": "Source: none yet. If this is your brewery, send your website link via “Report an error”, below.",
   "Source : ": "Source: ",
   "Fermée, selon": "Closed, according to",
+  "Fermée": "Closed",
   "Le lien ne contient que la destination, pas votre position.": "The link contains only the destination, not your location.",
   "Pas encore dans la fiche : {liste}.": "Not in this listing yet: {liste}.",
   " (à vérifier)": " (to be checked)",

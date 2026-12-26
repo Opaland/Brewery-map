@@ -9,7 +9,7 @@ import { langueCourante, t } from './i18n'
  */
 export function EnFrancais({ children, testid, cite = true }: { children: ReactNode; testid?: string; cite?: boolean }) {
   // `cite` faux : un texte que l'application a écrit et traduit (la note d'un
-  // point OpenStreetMap, S467, #496) ; ni mention ni voix française.
+  // point OpenStreetMap, S480, #496) ; ni mention ni voix française.
   if (langueCourante() === 'fr' || !cite) return <span data-testid={testid}>{children}</span>
   return (
     <>

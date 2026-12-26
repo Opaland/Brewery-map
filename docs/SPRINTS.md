@@ -3443,7 +3443,11 @@ La boîte du titre d'un repli (44 px, rembourrage, hauteur de ligne, triangle) �
 
 Le bouton d'une page de département menait à l'accueil, donc aux 30 km autour de Brignais ; il mène à `?dep=<code>`, que l'application lit une fois (`departementDuLien`, un code du Code officiel géographique ou rien) puis retire de l'adresse. L'accueil déclare son adresse canonique, tenue égale à celle des pages par un test. Revue adverse : avant l'arrivée de la suite des fiches, le compte donnait un nombre partiel (les seuls points OpenStreetMap) ; il dit que les fiches arrivent. Marie : le bouton ne promet plus « ces brasseries » (l'application en montre davantage) ; ses autres remarques sont dans #501. Reste de #466 : sommaire par région, langue canonique de l'accueil. Story : `docs/stories/S466.md`.
 
-## S467 — En anglais, une phrase traduite ne se dit plus « (in French) » *(26/12, #496)*
+## S467 — Une brasserie fermée le dit sur la carte, et « Y aller » s'efface *(26/12, #418)*
 
-La note d'un point OpenStreetMap est écrite par l'application et traduite depuis S50, mais la ligne de liste et la fiche l'enveloppaient dans `EnFrancais` (S295), fait pour les citations : « Why: Found on OpenStreetMap; nothing else is checked. (in French) », avec `lang="fr"` sur un texte anglais, donc la voix française d'un lecteur d'écran. `noteCitee` dit si la note affichée est une citation ; les notes des fiches vérifiées gardent leur mention. Revue adverse : à l'inverse, l'affichette de comptoir, voulue française (S49), imprimait cette raison en anglais ; `t()` peut imposer une langue. Story : `docs/stories/S467.md`.
+Choix de Cédric du 26/12 : « « Fermée » + bouton secondaire ». L'aperçu de la carte d'une brasserie fermée peint « Fermée » ; sur sa fiche, « Y aller » reste, à l'allure secondaire. Deux tests e2e vus rouges avant le code (`tests/e2e/fiche-fermee.spec.ts`). Relecture adverse sans défaut ; Bernard : restes au BACKLOG, dont une question à Cédric.
+
+## S480 — En anglais, une phrase traduite ne se dit plus « (in French) » *(26/12, #496 ; numéro pris après S467, que deux sessions avaient choisi le même jour)*
+
+La note d'un point OpenStreetMap est écrite par l'application et traduite depuis S50, mais la ligne de liste et la fiche l'enveloppaient dans `EnFrancais` (S295), fait pour les citations : « Why: Found on OpenStreetMap; nothing else is checked. (in French) », avec `lang="fr"` sur un texte anglais, donc la voix française d'un lecteur d'écran. `noteCitee` dit si la note affichée est une citation ; les notes des fiches vérifiées gardent leur mention. Revue adverse : à l'inverse, l'affichette de comptoir, voulue française (S49), imprimait cette raison en anglais ; `t()` peut imposer une langue. Story : `docs/stories/S480.md`.
 

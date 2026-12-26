@@ -328,7 +328,7 @@ describe('affichage d’une fiche OSM (revue persona S25)', () => {
     expect(noteDeLigne(b)).toBe('Repérée sur OpenStreetMap ; rien d’autre n’est vérifié. Commune déduite de sa position.')
   })
 
-  it('S467 : sa note est un texte de l’application, pas une citation ; celle d’une fiche du fichier en est une', () => {
+  it('S480 : sa note est un texte de l’application, pas une citation ; celle d’une fiche du fichier en est une', () => {
     expect(noteCitee(b, 'ligne')).toBe(false)
     expect(noteCitee(b, 'fiche')).toBe(false)
     // Une note OSM qui ne commence pas par la phrase de l'application s'affiche telle quelle dans la fiche.
@@ -340,7 +340,7 @@ describe('affichage d’une fiche OSM (revue persona S25)', () => {
     expect(noteCitee(duFichier, 'fiche')).toBe(true)
   })
 
-  it('S467 (§4ter) : en anglais, « citée » veut dire « affichée telle que le fichier l’écrit », pour la ligne comme pour la fiche', () => {
+  it('S480 (§4ter) : en anglais, « citée » veut dire « affichée telle que le fichier l’écrit », pour la ligne comme pour la fiche', () => {
     const autre = { ...b, note: 'Une note venue d’ailleurs.' }
     const duFichier = { ...b, coordPrecision: 'address' as const, src: 'https://exemple.fr' }
     choisirLangue('en')
