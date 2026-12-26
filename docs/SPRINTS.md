@@ -3387,3 +3387,7 @@ Une fiche ouverte pose une entrée dans l'historique du navigateur, sans changer
 ## S441 — La première visite hors de Lyon *(26/12, demande de Cédric : « fais avancer l'appli »)*
 
 Regard d'une nouvelle venue à Lille, position refusée : Brignais nommé trois fois sans dire que c'est un départ par défaut, et cinq gestes pour partir de Lille depuis la recherche. La barre du compte dit maintenant « Brignais (départ par défaut) » tant que rien n'est choisi ; le nom exact d'une commune des fiches tapé dans la recherche propose « Partir de Lille (59) », en un geste ; l'exemple du champ ne cite plus seulement Lyon et Oullins. Revue adverse : trois courses corrigées (réponse tardive, localisation en cours, message de refus resté). Story : `docs/stories/S441.md`.
+
+## S442 — Un seul habillage pour les pages statiques *(26/12, audit design, #470)*
+
+Les pages par département (S432) et par brasserie (S411), nées le même jour dans deux sessions, sortent du même gabarit : en-tête avec le logo et « Par département », pied commun, une seule feuille `pages.css`, plus aucun style en ligne, la politique stricte des pages. Les liens du sommaire font 44 px de haut (17 avant). Le bouton de l'affichette hérite de la police (il sortait en Arial). Revue adverse : six trouvailles corrigées. Proposition de direction artistique : `docs/DA-V3-PROPOSITION.md`. Story : `docs/stories/S442.md`.
