@@ -3364,3 +3364,7 @@ Story : `docs/stories/S429.md`.
 ## S430 — Un extrait qui garde la syntaxe des liens *(26/12, #453)*
 
 `texteComparable` ne garde d'un lien Markdown que son texte, dans l'extrait comme dans la page : l'adresse ne prouve rien. Un extrait rendu par `web_fetch` se retrouve ainsi sur la page HTML. La revue adverse a refusé un premier correctif qui laissait l'adresse prouver un style ou une catégorie. Story : `docs/stories/S430.md`.
+
+## S431 — Un jour ouvert sans heures s'annonce *(26/12, #456, Hugo)*
+
+Quand la semaine n'a aucun créneau mais un jour « heures non précisées », la fiche nomme ce jour au lieu de dire que la source ne dit pas quand elle rouvre. Story : `docs/stories/S431.md`.
