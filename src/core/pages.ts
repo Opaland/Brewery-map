@@ -224,6 +224,16 @@ function descriptionDe(b: Brasserie): string {
   return `${b.n}, brasserie à ${lieu} : ${enPhrase(CATEGORIES[b.cat])}, d’après sa source.`
 }
 
+/**
+ * La pastille de couleur d'une catégorie, celle de l'application (S485,
+ * #470). Jamais seule : elle précède le libellé en clair, et un lecteur
+ * d'écran ne la lit pas. Une seule fois écrite pour la page d'une brasserie
+ * et celle d'un département (§4).
+ */
+export function pastilleDeCategorie(cat: Brasserie['cat']): string {
+  return `<span class="pastille cat-${String(cat)}" aria-hidden="true"></span>`
+}
+
 /** La page d'une brasserie. `id` est son identifiant d'adresse. */
 export function pageDeBrasserie(b: Brasserie, id: string): string {
   const racine = '../../'
@@ -235,9 +245,9 @@ export function pageDeBrasserie(b: Brasserie, id: string): string {
       `<p class="etat"><strong>Fermée</strong>, d’après ${lienSortant(b.fermee.source, hoteDeSource(b.fermee.source) ?? b.fermee.source)}, lu le ${dateEnMots(b.fermee.verifieLe)}.</p>`,
     )
   } else if (b.cat === 0) {
-    parties.push(`<p class="etat"><strong>${CATEGORIES[0]}</strong> : ce qu’on peut y faire n’est pas encore établi.</p>`, `<p><strong>Pourquoi :</strong> ${echapper(b.note)}</p>`)
+    parties.push(`<p class="etat">${pastilleDeCategorie(0)}<strong>${CATEGORIES[0]}</strong> : ce qu’on peut y faire n’est pas encore établi.</p>`, `<p><strong>Pourquoi :</strong> ${echapper(b.note)}</p>`)
   } else {
-    parties.push(`<p class="etat">Ce qu’on peut y faire : <strong>${CATEGORIES[b.cat]}</strong></p>`)
+    parties.push(`<p class="etat">${pastilleDeCategorie(b.cat)}Ce qu’on peut y faire : <strong>${CATEGORIES[b.cat]}</strong></p>`)
   }
   parties.push(
     `<p><a class="bouton" href="${echapper(lienVersLApplication(racine, b.n))}">Ouvrir dans l’application</a></p>`,

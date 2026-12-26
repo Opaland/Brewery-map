@@ -26,6 +26,7 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 - S434 : la ligne de la liste dit jusqu'à quand c'est ouvert, ou quand ça rouvre.
 - S436 : la case « Ouvertes maintenant ».
 - S454 : une nouvelle peinture, « L'étiquette » : un filtre coché se voit à son bord à l'encre, un filet remplace les ombres, l'en-tête est d'un cuivre uni, « À confirmer » est un anneau creux.
+- S485 : les pages d'un département et d'une brasserie montrent la pastille de couleur de la catégorie, celle de l'application.
 - S484 : la page d'un département d'au moins six communes commence par « Aller à une commune », un sommaire lisible sans JavaScript.
 - S483 : « Partager » d'une fiche copie le lien quand le menu de partage du téléphone refuse, au lieu de ne rien faire.
 - S482 : « Partager la liste en texte » dans « Mes favoris » : noms, communes, adresses et liens, pour une messagerie.

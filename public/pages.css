@@ -12,6 +12,11 @@
   --cuivre: #9c4a17;
   --cuivre-vif: #c0652a;
   --texte-sur-cuivre: #fff;
+  --cat-1: #2e7d32;
+  --cat-2: #1d5f9a;
+  --cat-3: #5f6368;
+  --cat-0: #a35200;
+  --cat-4: #6a3d9a;
 }
 @media (prefers-color-scheme: dark) {
   :root {
@@ -23,6 +28,11 @@
     --cuivre: #e38a4c;
     --cuivre-vif: #f0a066;
     --texte-sur-cuivre: #1a120b;
+    --cat-1: #7bc67e;
+    --cat-2: #7fb6e8;
+    --cat-3: #b0b4b8;
+    --cat-0: #f0a050;
+    --cat-4: #c7a6ec;
   }
 }
 * { box-sizing: border-box; }
@@ -75,6 +85,22 @@ article { background: var(--blanc-carte); border: 1px solid var(--gris-vert-clai
 article p, article ul { margin: 0.35rem 0; }
 h3 { font-size: 1.05rem; margin: 0; }
 .douce { color: var(--encre-douce); font-size: 0.9rem; }
+/* La pastille de la catégorie, celle de l'application (S485) : 12 px, devant
+   le libellé. « À confirmer » est un anneau creux, la forme le distingue
+   sans la couleur (S454). */
+/* `print-color-adjust` : sans lui, un fond ne s'imprime pas, et la pastille
+   pleine laissait un blanc devant le libellé (revue adverse S485). */
+.pastille { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-right: 0.4rem; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+/* Couleurs forcées (contraste élevé de Windows) : le fond est retiré, un bord plein le remplace. */
+@media (forced-colors: active) {
+  .pastille { border: 6px solid CanvasText; }
+  .pastille.cat-0 { border-width: 2px; }
+}
+.pastille.cat-0 { background: transparent; border: 2px solid var(--cat-0); }
+.pastille.cat-1 { background: var(--cat-1); }
+.pastille.cat-2 { background: var(--cat-2); }
+.pastille.cat-3 { background: var(--cat-3); }
+.pastille.cat-4 { background: var(--cat-4); }
 .colonnes { columns: 14rem; padding: 0; list-style: none; }
 /* La cible que l'application s'impose (44 px) : le lien remplit sa ligne. */
 .colonnes li { break-inside: avoid; }
