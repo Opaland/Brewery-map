@@ -266,3 +266,32 @@ function abonnerALaMinute(prevenir: () => void): () => void {
     if (abonnes.size === 0) window.clearInterval(minuterie)
   }
 }
+
+/**
+ * La hauteur de la barre des écrans (S495), fixée au bas du téléphone : elle
+ * devient la marge basse de la page et le pied de la barre du compte, pour
+ * que rien ne passe dessous (WCAG 2.4.11). Mesurée, pas supposée : elle
+ * grandit avec la taille du texte.
+ */
+export function useHauteurEcrans(presente: boolean): RefObject<HTMLElement> {
+  const nav = useRef<HTMLElement>(null)
+  useEffect(() => {
+    const racine = document.documentElement
+    const p = nav.current
+    if (!presente || p === null || typeof ResizeObserver === 'undefined') {
+      racine.style.setProperty('--hauteur-ecrans', '0px')
+      return
+    }
+    const mesurer = () => {
+      racine.style.setProperty('--hauteur-ecrans', `${String(p.offsetHeight)}px`)
+    }
+    const suivre = new ResizeObserver(mesurer)
+    suivre.observe(p)
+    mesurer()
+    return () => {
+      suivre.disconnect()
+      racine.style.setProperty('--hauteur-ecrans', '0px')
+    }
+  }, [presente])
+  return nav
+}

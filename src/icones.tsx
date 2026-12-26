@@ -32,6 +32,10 @@ export const TRACES = {
     </>
   ),
   refermer: () => <path d="M6 6l12 12M18 6L6 18" />,
+  // Les trois écrans de la barre du bas (S495).
+  liste: () => <path d="M8 6.5h12M8 12h12M8 17.5h12M4 6.5h.01M4 12h.01M4 17.5h.01" />,
+  carte: () => <path d="M9 4.5L3.5 6.5v13L9 17.5l6 2 5.5-2v-13L15 6.5zM9 4.5v13M15 6.5v13" />,
+  carnet: () => <path d="M6.5 3.5h11a1 1 0 0 1 1 1v15a1 1 0 0 1-1 1h-11zM6.5 3.5v17M4.5 8h2M4.5 12h2M4.5 16h2M10.5 8.5h4" />,
 } satisfies Record<string, () => ReactNode>
 
 export type NomIcone = keyof typeof TRACES

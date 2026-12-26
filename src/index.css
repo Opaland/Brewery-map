@@ -17,7 +17,9 @@
 
 /* Le bas de l'écran est pris par le compte collant (voir `.compte`) : le
    focus et les défilements automatiques s'arrêtent au-dessus. */
-html { scroll-padding-bottom: var(--hauteur-compte, 0px); }
+/* Un écran caché l'est vraiment, quelle que soit sa règle d'affichage (S495). */
+[hidden] { display: none !important; }
+html { scroll-padding-bottom: calc(var(--hauteur-compte, 0px) + var(--hauteur-ecrans, 0px)); }
 
 body {
   margin: 0;
@@ -911,7 +913,8 @@ input[type='search']::-webkit-search-cancel-button {
    « Carte » ; le compte, dedans, reste la zone annoncée. */
 .barre-compte {
   position: sticky;
-  bottom: 0;
+  /* Au-dessus de la barre des écrans, quand elle existe (S495). */
+  bottom: var(--hauteur-ecrans, 0px);
   z-index: 2;
   display: flex;
   align-items: center;
@@ -926,7 +929,68 @@ input[type='search']::-webkit-search-cancel-button {
 /* Trop haute (texte agrandi, annonce longue), elle se décolle : voir
    `useHauteurBarre` (revue globale du 19/10, A7). */
 .barre-compte[data-decollee] { position: static; }
-.barre-compte .aller-vers { margin: 0; flex: none; }
+
+/* La barre des écrans (S495, #342) : Liste · Carte · Mon carnet, fixée au
+   bas du téléphone. Trois parts égales, l'icône sur le libellé ; l'écran
+   montré se dit à l'encre, avec un filet au-dessus (pas par la couleur
+   seule : WCAG 1.4.1). Elle n'existe pas à 900 px et plus. */
+.barre-ecrans {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 3;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  background: var(--blanc-carte);
+  border-top: 1px solid var(--gris-vert-clair);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+.barre-ecrans button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--espace-1);
+  min-height: 3.25rem;
+  padding: var(--espace-2) var(--espace-1);
+  border: 0;
+  border-top: 3px solid transparent;
+  border-radius: 0;
+  background: transparent;
+  color: var(--encre-douce);
+  font: inherit;
+  font-size: var(--taille-1);
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+  text-align: center;
+  cursor: pointer;
+}
+.barre-ecrans button[aria-current='page'] {
+  color: var(--encre);
+  border-top-color: var(--encre);
+  font-weight: 650;
+}
+.barre-ecrans button:focus-visible { outline-offset: -3px; }
+/* La page laisse la place de la barre : son pied ne passe pas dessous. */
+.page[data-ecran] { padding-bottom: var(--hauteur-ecrans, 0px); }
+/* Un écran à la fois : sur la carte et le carnet, le compte de la liste se
+   tait à l'œil (il reste annoncé), et la carte prend la hauteur libre. */
+.page[data-ecran='carnet'] .barre-compte { display: none; }
+.page[data-ecran='carte'] .pied { display: none; }
+.page[data-ecran='carte'] .carte { height: calc(100dvh - var(--hauteur-ecrans, 0px) - var(--hauteur-compte, 0px) - 6.5rem); min-height: 260px; }
+
+/* Mon carnet (S495) : une entrée par brasserie gardée, séparées d'un filet. */
+.carnet { margin: var(--espace-7) 0; }
+.carnet > h2 { margin: 0 0 var(--espace-4); }
+.carnet-liste { list-style: none; margin: 0 0 var(--espace-6); padding: 0; }
+.carnet-entree { padding: var(--espace-4) 0; border-top: 1px solid var(--gris-vert-clair); }
+.carnet-entree h3 { margin: 0; font-size: var(--taille-3); }
+.carnet-entree p { margin: var(--espace-1) 0 0; }
+.carnet-marques { display: flex; flex-wrap: wrap; gap: var(--espace-1) var(--espace-4); color: var(--encre-douce); }
+.carnet-note { white-space: pre-wrap; overflow-wrap: anywhere; }
+.carnet-entree .depart-actions { margin-top: var(--espace-2); }
+.carnet-garde { border-top: 1px solid var(--gris-vert-clair); padding-top: var(--espace-4); }
 
 /* Sur téléphone, l'en-tête plus serré : chaque pixel gagné rapproche la
    première brasserie (S29). Titre à 28 px, toujours le plus grand texte. */

@@ -1,5 +1,5 @@
-import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { useCarnetEntreOnglets, useCarteEnVue, useConnexion, useHauteurBarre, useMinute } from './crochets'
+import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { useCarnetEntreOnglets, useConnexion, useHauteurBarre, useHauteurEcrans, useMinute } from './crochets'
 import { compterTypes, type TypeDeBiere } from './core/bieres'
 import { CATEGORIES, ORDRE_CATEGORIES, RACCOURCIS_CATEGORIES, raccourciActif, seulementSurPlace, type Raccourci } from './core/categories'
 import { chargerSuite, FICHES_PREMIER_ECRAN } from './core/donnees'
@@ -30,6 +30,7 @@ import {
   videAussiSans,
   videParLeTexte,
   rechercher,
+  raisonsDEcart,
   rechercherPartout,
   compterParDepartement,
   libelleRaison,
@@ -49,7 +50,8 @@ import { lireRaccourci } from './core/raccourcis'
 import { t } from './i18n'
 import { LienExterne } from './LienExterne'
 import { ficheDuLien } from './core/partage'
-import { etatDeFiche, ficheDeLEtat, gesteHistorique } from './core/retour'
+import { ecranDeLEtat, etatDEcran, etatDeFiche, ficheDeLEtat, gesteDEcran, gesteHistorique, type Ecran } from './core/retour'
+import { entreesDuCarnet } from './core/carnet'
 import { communeCommencePar, type CommuneIndexee } from './core/communes'
 import { communesDeFrance } from './communesFrance'
 import { lienTournee, ordonnerTournee } from './core/tournee'
@@ -61,8 +63,10 @@ import { FiltreType } from './FiltreType'
 import { Installer } from './Installer'
 import { MiseAJour } from './MiseAJour'
 import { LimiteDeChargement } from './LimiteDeChargement'
+import { Icone } from './Icone'
 import { Liste } from './Liste'
-import { MesFavoris } from './MesFavoris'
+import { CarnetGarde, MesFavoris } from './MesFavoris'
+import { MonCarnet } from './MonCarnet'
 import { prochainWeekEnd, type JourDate } from './core/horaires'
 import { PointDeDepart } from './PointDeDepart'
 import { Sauvegarde } from './Sauvegarde'
@@ -401,7 +405,81 @@ export function App({
       large.removeEventListener('change', suivre)
     }
   }, [])
-  const { titreCarte, carteEnVue } = useCarteEnVue()
+  // Les écrans du téléphone (S495, #342) : la liste, la carte ou le carnet,
+  // un à la fois sous 900 px ; au-delà, tout est montré et la barre n'existe
+  // pas. L'écran n'est pas gardé d'une visite à l'autre.
+  const [telephone, setTelephone] = useState(() => !window.matchMedia(ECRAN_LARGE).matches)
+  useEffect(() => {
+    const large = window.matchMedia(ECRAN_LARGE)
+    const suivre = () => {
+      setTelephone(!large.matches)
+    }
+    large.addEventListener('change', suivre)
+    return () => {
+      large.removeEventListener('change', suivre)
+    }
+  }, [])
+  const [ecran, setEcran] = useState<Ecran>('liste')
+  const titreCarte = useRef<HTMLHeadingElement>(null)
+  const titreCarnet = useRef<HTMLHeadingElement>(null)
+  // Le défilement de chaque écran, rendu quand on y revient ; et le titre à
+  // focaliser après un changement fait par la barre (clavier, lecteur d'écran).
+  const defilements = useRef<Record<Ecran, number>>({ liste: 0, carte: 0, carnet: 0 })
+  const focusApresEcran = useRef(false)
+  const ecranPeint = useRef<Ecran>('liste')
+  useLayoutEffect(() => {
+    if (ecranPeint.current === ecran) return
+    ecranPeint.current = ecran
+    window.scrollTo(0, defilements.current[ecran])
+    if (!focusApresEcran.current) return
+    focusApresEcran.current = false
+    const id = ecran === 'liste' ? 'titre-liste' : ecran === 'carte' ? 'titre-carte' : 'titre-carnet'
+    document.getElementById(id)?.focus({ preventScroll: true })
+  }, [ecran])
+  /** Change d'écran : le défilement quitté se garde, l'historique suit (`core/retour.ts`). */
+  const montrer = useCallback((vers: Ecran) => {
+    defilements.current[ecranPeint.current] = window.scrollY
+    focusApresEcran.current = true
+    const geste = gesteDEcran(vers, ecranDeLEtat(window.history.state))
+    if (geste === 'reculer') {
+      // `popstate`, plus bas, pose l'écran.
+      window.history.back()
+      return
+    }
+    if (vers !== 'liste') {
+      if (geste === 'pousser') window.history.pushState(etatDEcran(vers), '')
+      else window.history.replaceState(etatDEcran(vers), '')
+    }
+    setEcran(vers)
+  }, [])
+  useEffect(() => {
+    // Page rechargée sur la carte ou le carnet : on rouvre sur la liste, et
+    // l'entrée oublie son écran, sinon « retour » ne ferait rien de visible.
+    if (ecranDeLEtat(window.history.state) !== undefined) window.history.replaceState(null, '')
+    const suivre = () => {
+      setEcran(ecranDeLEtat(window.history.state) ?? 'liste')
+    }
+    window.addEventListener('popstate', suivre)
+    return () => {
+      window.removeEventListener('popstate', suivre)
+    }
+  }, [])
+  /**
+   * Revient à la liste pour y ouvrir une fiche (depuis la carte ou le
+   * carnet). L'entrée de l'écran quitté devient celle de la fiche : reculer
+   * puis pousser se croiseraient (`history.back` est asynchrone), et un seul
+   * « retour » doit refermer la fiche, sur la liste.
+   */
+  const versLaFiche = useCallback((nom: string) => {
+    if (ecranPeint.current === 'liste') return
+    focusApresEcran.current = false
+    if (ecranDeLEtat(window.history.state) !== undefined) window.history.replaceState(etatDeFiche(nom), '')
+    // La fiche se met elle-même à l'écran : pas de défilement rendu.
+    defilements.current.liste = window.scrollY
+    setEcran('liste')
+  }, [])
+  const cache = (e: Ecran) => telephone && ecran !== e
+  const barreEcrans = useHauteurEcrans(telephone)
   /** Ce que dit l'écran après un geste sur les favoris ou l'effacement. */
   // Chaque annonce est un nouveau nœud (S317) : à texte égal, la région
   // vivante ne bougeait pas, et un second échec n'était pas lu (revue adverse S303).
@@ -917,6 +995,8 @@ export function App({
   // Inès S18). Un compteur, pour qu'un même marqueur re-touché refocalise.
   const [focaliser, setFocaliser] = useState(0)
   const choisirDepuisLaCarte = (nom: string) => {
+    // Sur téléphone, la fiche est dans l'écran de la liste (S495).
+    versLaFiche(nom)
     setSelection(nom)
     setFocaliser((n) => n + 1)
   }
@@ -924,12 +1004,54 @@ export function App({
   // sur sa partie « Y aller ». Un compteur, comme `focaliser`.
   const [versYAller, setVersYAller] = useState(0)
   const yAllerDepuisLaCarte = (nom: string) => {
+    versLaFiche(nom)
     setSelection(nom)
     setVersYAller((n) => n + 1)
   }
 
+  /** Lève tous les filtres, sans toucher au carnet, au départ ni à la distance (S393). */
+  const leverLesFiltres = () => {
+    const d = PREFERENCES_DEFAUT
+    setDepartement(undefined)
+    setCategories(d.categories)
+    setType(d.type)
+    setFavorisSeulement(d.favorisSeulement)
+    setFavorisParRaccourci(false)
+    setAvecOsm(d.avecOsm)
+    setPasVisitees(d.pasVisitees)
+    setCarnetSeulement(d.carnetSeulement)
+    setCeWeekEnd(false)
+    setOuvertesMaintenant(false)
+  }
+  // L'écran « Mon carnet » (S495) : tout ce qui est gardé, couche OSM
+  // comprise, une fois toutes les fiches arrivées.
+  const entreesCarnet = useMemo(() => entreesDuCarnet(favoris, visites, notes, toutes), [favoris, visites, notes, toutes])
+  /**
+   * « Voir la fiche » depuis le carnet : son nom va dans la recherche, ce qui
+   * lève le rayon (`rechercherPartout`) et dit à l'écran pourquoi la liste
+   * est courte. Si un filtre la cache encore, les filtres sont levés, et dits.
+   */
+  const voirDepuisLeCarnet = (nom: string) => {
+    const fiche = toutes.find((b) => b.n === nom)
+    if (fiche === undefined) return
+    const cachee = raisonsDEcart(fiche, { ...criteres, texte: nom }).length > 0 || !cherchees.includes(fiche)
+    if (cachee) {
+      leverLesFiltres()
+      setAnnonce(t('Filtres levés pour montrer {nom}.', { nom }))
+    }
+    setLienPartage(false)
+    setTexte(nom)
+    versLaFiche(nom)
+    setSelection(nom)
+    setFocaliser((n) => n + 1)
+  }
+
   /** Mène à la carte ou à la liste : le focus suit, pour le clavier et le lecteur d'écran. */
   const allerA = (id: string) => {
+    if (telephone) {
+      montrer(id === 'titre-carte' ? 'carte' : 'liste')
+      return
+    }
     const titre = document.getElementById(id)
     titre?.parentElement?.scrollIntoView({ block: 'start' })
     titre?.focus({ preventScroll: true })
@@ -938,7 +1060,7 @@ export function App({
   return (
     // `data-suite` : l'état de la suite des fiches (S294), lu par les tests
     // qui doivent la savoir arrivée avant de lire la liste.
-    <div className="page" data-suite={suite.etat}>
+    <div className="page" data-suite={suite.etat} data-ecran={telephone ? ecran : undefined}>
       {/* S391 (#338, audit du 02/12) : 24 arrêts de tabulation séparaient le
           haut de la page de la première brasserie. Premier élément
           focalisable, peint au focus seulement. */}
@@ -979,8 +1101,35 @@ export function App({
         </p>
       )}
 
+      {/* Les trois écrans du téléphone (S495). Des boutons dans une
+          navigation, pas des onglets ARIA : `aria-current` dit lequel est
+          montré. */}
+      {telephone && (
+        <nav className="barre-ecrans" ref={barreEcrans} aria-label={t('Écrans')} data-testid="barre-ecrans">
+          {(
+            [
+              ['liste', 'liste', t('Liste')],
+              ['carte', 'carte', t('Carte')],
+              ['carnet', 'carnet', t('Mon carnet')],
+            ] as const
+          ).map(([e, icone, libelle]) => (
+            <button
+              key={e}
+              type="button"
+              aria-current={ecran === e ? 'page' : undefined}
+              onClick={() => {
+                montrer(e)
+              }}
+              data-testid={`ecran-${e}`}
+            >
+              <Icone nom={icone} />
+              {libelle}
+            </button>
+          ))}
+        </nav>
+      )}
       <main>
-      <section className="filtres" aria-labelledby="titre-filtres">
+      <section className="filtres" aria-labelledby="titre-filtres" hidden={cache('liste')}>
         {/* Titres pour naviguer au lecteur d'écran, invisibles à l'œil : la
             page n'en avait qu'un, le h1 (revue Inès S18). */}
         <h2 id="titre-filtres" className="lecteur-seul">
@@ -1311,40 +1460,18 @@ export function App({
 
             <MesFavoris
               nbFavoris={nbFavorisConnus}
-              orphelins={orphelins}
-              onRetirerOrphelins={retirerOrphelins}
-              carnetOrphelins={carnetOrphelins}
-              onRetirerCarnetOrphelins={retirerCarnetOrphelins}
               seulement={favorisSeulement}
               onSeulement={(v) => {
                 setFavorisParRaccourci(false)
                 setFavorisSeulement(v)
               }}
-              stockageDisponible={stockage.disponible}
-              versionFuture={stockage.versionFuture}
-              onEffacer={toutEffacer}
-              tournee={tournee}
-              fichesFavorites={fichesFavorites}
               nbVisites={visites.filter((v) => nomsCherches.has(v.nom)).length}
               pasVisitees={pasVisitees}
               onPasVisitees={setPasVisitees}
               nbCarnet={nbCarnet}
               carnetSeulement={carnetSeulement}
               onCarnetSeulement={setCarnetSeulement}
-            >
-              {/* Changer d'appareil (S37) : un fichier, aucun serveur. Replié
-                  avec ce qui est gardé : ouvert, il repoussait la liste sous
-                  le premier écran d'ordinateur (porte, 904 px pour 800). */}
-              <Sauvegarde
-                actuelles={garde}
-                onReprendre={(p) => {
-                  setFavoris(p.favoris)
-                  setVisites(p.visites)
-                  setNotes(p.notes)
-                  if (aDesDonneesPersonnelles(p)) stockage.proteger()
-                }}
-              />
-            </MesFavoris>
+            />
           </div>
         </details>
         {/* S393 (#335) : les filtres sont gardés d'une visite à l'autre ; un
@@ -1355,17 +1482,7 @@ export function App({
             type="button"
             className="tout-afficher"
             onClick={() => {
-              const d = PREFERENCES_DEFAUT
-              setDepartement(undefined)
-              setCategories(d.categories)
-              setType(d.type)
-              setFavorisSeulement(d.favorisSeulement)
-              setFavorisParRaccourci(false)
-              setAvecOsm(d.avecOsm)
-              setPasVisitees(d.pasVisitees)
-              setCarnetSeulement(d.carnetSeulement)
-              setCeWeekEnd(false)
-              setOuvertesMaintenant(false)
+              leverLesFiltres()
               // Le bouton disparaît sous le focus : il va au compte, qui dit le
               // nouveau nombre (revue adverse S393, WCAG 2.4.3 ; comme S319).
               focusApresGeste(null)
@@ -1493,7 +1610,7 @@ export function App({
           à la carte, un autre en revient ; sur ordinateur, elles sont côte à
           côte et les boutons s'effacent. */}
       <div className="vues">
-        <div className="liste-conteneur">
+        <div className="liste-conteneur" hidden={cache('liste')}>
           <h2 id="titre-liste" className="lecteur-seul" tabIndex={-1}>
             {t('Brasseries')}
           </h2>
@@ -1532,7 +1649,7 @@ export function App({
             }}
           />
         </div>
-        <div className="carte-conteneur">
+        <div className="carte-conteneur" hidden={cache('carte')}>
           <h2 id="titre-carte" className="lecteur-seul" tabIndex={-1} ref={titreCarte}>
             {t('Carte')}
           </h2>
@@ -1547,6 +1664,42 @@ export function App({
             onYAller={yAllerDepuisLaCarte}
           />
         </div>
+      </div>
+      {/* L'écran « Mon carnet » (S495, #342) : sur téléphone, un écran de la
+          barre du bas ; sur ordinateur, une partie de la page sous la liste
+          et la carte. */}
+      <div hidden={cache('carnet')}>
+        <MonCarnet
+          entrees={entreesCarnet}
+          pret={suite.etat === 'pret' && osm.etat === 'pret'}
+          titre={titreCarnet}
+          onVoir={voirDepuisLeCarnet}
+        >
+          <CarnetGarde
+            orphelins={orphelins}
+            onRetirerOrphelins={retirerOrphelins}
+            carnetOrphelins={carnetOrphelins}
+            onRetirerCarnetOrphelins={retirerCarnetOrphelins}
+            stockageDisponible={stockage.disponible}
+            versionFuture={stockage.versionFuture}
+            onEffacer={toutEffacer}
+            tournee={tournee}
+            fichesFavorites={fichesFavorites}
+          >
+            {/* Changer d'appareil (S37) : un fichier, aucun serveur. Replié
+                avec ce qui est gardé : ouvert, il repoussait la liste sous
+                le premier écran d'ordinateur (porte, 904 px pour 800). */}
+            <Sauvegarde
+              actuelles={garde}
+              onReprendre={(p) => {
+                setFavoris(p.favoris)
+                setVisites(p.visites)
+                setNotes(p.notes)
+                if (aDesDonneesPersonnelles(p)) stockage.proteger()
+              }}
+            />
+          </CarnetGarde>
+        </MonCarnet>
       </div>
       {/* La barre collée en bas (S29) : le compte, et le bouton qui mène à
           la carte ou en revient. En fin de zone principale, elle colle
@@ -1584,18 +1737,6 @@ export function App({
           {carnetSeulement && resultats.length > 0 ? ` ${phraseCarnetCacheParOsm(nbCarnetCacheParOsm)}` : ''}
           {pasVisitees && resultats.length > 0 ? ` ${t('(pas encore visitées)')}` : ''}
         </p>
-        {resultats.length > 0 && (
-          <button
-            type="button"
-            className="aller-vers"
-            onClick={() => {
-              allerA(carteEnVue ? 'titre-liste' : 'titre-carte')
-            }}
-            data-testid="vers-carte"
-          >
-            {carteEnVue ? t('Liste') : t('Carte')}
-          </button>
-        )}
       </div>
       </main>
 

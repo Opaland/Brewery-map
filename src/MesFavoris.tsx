@@ -7,25 +7,11 @@ import { texteDesFavoris } from './core/favoris-texte'
 import { usePartage } from './partager'
 import type { Brasserie } from './core/schema'
 
-interface Props {
-  /** Les fiches favorites en activité, une fois toutes les fiches arrivées (S482). */
-  fichesFavorites: readonly Brasserie[]
+interface PropsFiltres {
   /** Les favoris encore présents dans les données. */
   nbFavoris: number
-  /** Les favoris dont le nom n'est plus dans les données. */
-  orphelins: readonly string[]
-  onRetirerOrphelins: () => void
-  /** Les brasseries de visites ou de notes qui ne sont plus dans les données (A16). */
-  carnetOrphelins: readonly string[]
-  onRetirerCarnetOrphelins: () => void
   seulement: boolean
   onSeulement: (v: boolean) => void
-  /** Vrai quand ce navigateur ne laisse rien garder (navigation privée…). */
-  stockageDisponible: boolean
-  versionFuture: boolean
-  onEffacer: () => void
-  /** Ma tournée (S27) : les étapes dans l'ordre, et le lien qui les ouvre. */
-  tournee?: { etapes: readonly string[]; image: readonly EtapeImage[]; lien: string; total: number }
   /** Mon carnet (S35) : combien de visites, et le filtre « pas encore visitées ». */
   nbVisites: number
   pasVisitees: boolean
@@ -34,6 +20,23 @@ interface Props {
   nbCarnet: number
   carnetSeulement: boolean
   onCarnetSeulement: (v: boolean) => void
+}
+
+interface PropsGarde {
+  /** Les fiches favorites en activité, une fois toutes les fiches arrivées (S482). */
+  fichesFavorites: readonly Brasserie[]
+  /** Les favoris dont le nom n'est plus dans les données. */
+  orphelins: readonly string[]
+  onRetirerOrphelins: () => void
+  /** Les brasseries de visites ou de notes qui ne sont plus dans les données (A16). */
+  carnetOrphelins: readonly string[]
+  onRetirerCarnetOrphelins: () => void
+  /** Vrai quand ce navigateur ne laisse rien garder (navigation privée…). */
+  stockageDisponible: boolean
+  versionFuture: boolean
+  onEffacer: () => void
+  /** Ma tournée (S27) : les étapes dans l'ordre, et le lien qui les ouvre. */
+  tournee?: { etapes: readonly string[]; image: readonly EtapeImage[]; lien: string; total: number }
   /** Ce qui suit l'effacement dans le repli « gardés sur cet appareil » (S37 : la sauvegarde). */
   children?: ReactNode
 }
@@ -73,33 +76,21 @@ function FavorisEnTexte({ fiches }: { fiches: readonly Brasserie[] }) {
 }
 
 /**
- * Les favoris et ce qui est gardé (S9). La phrase dit où vivent ces choix :
- * sur l'appareil, nulle part ailleurs — et comment les effacer.
+ * Les trois cases qui filtrent la liste sur les favoris et le carnet. Elles
+ * restent dans « Plus de filtres » : ce sont des filtres (S495, #342). Le
+ * reste (tournée, partage, ce qui est gardé) est dans l'écran « Mon carnet ».
  */
 export function MesFavoris({
   nbFavoris,
-  orphelins,
-  onRetirerOrphelins,
-  carnetOrphelins,
-  onRetirerCarnetOrphelins,
   seulement,
   onSeulement,
-  stockageDisponible,
-  versionFuture,
-  onEffacer,
-  tournee,
-  fichesFavorites,
   nbVisites,
   pasVisitees,
   onPasVisitees,
   nbCarnet,
   carnetSeulement,
   onCarnetSeulement,
-  children,
-}: Props) {
-  // Effacer se confirme : un toucher de travers ne doit pas coûter tous les
-  // favoris (revue Marie S9).
-  const [confirmer, setConfirmer] = useState(false)
+}: PropsFiltres) {
   return (
     <fieldset className="depart" data-testid="mes-favoris">
       <legend>{t('Mes favoris')}</legend>
@@ -142,6 +133,33 @@ export function MesFavoris({
           {t('Touchez une brasserie de la liste, puis « Ajouter à mes favoris ».')}
         </p>
       )}
+    </fieldset>
+  )
+}
+
+/**
+ * Ce que le carnet garde et permet (S9, S27, S37, S482) : le partage des
+ * favoris, la tournée, les noms disparus, et ce qui est gardé sur l'appareil.
+ * La phrase dit où vivent ces choix : sur l'appareil, nulle part ailleurs —
+ * et comment les effacer.
+ */
+export function CarnetGarde({
+  fichesFavorites,
+  orphelins,
+  onRetirerOrphelins,
+  carnetOrphelins,
+  onRetirerCarnetOrphelins,
+  stockageDisponible,
+  versionFuture,
+  onEffacer,
+  tournee,
+  children,
+}: PropsGarde) {
+  // Effacer se confirme : un toucher de travers ne doit pas coûter tous les
+  // favoris (revue Marie S9).
+  const [confirmer, setConfirmer] = useState(false)
+  return (
+    <div className="carnet-garde" data-testid="carnet-garde">
       {/* Les favoris en texte (S482) : adresses et liens, ce que l'image de
           la tournée ne porte pas. */}
       {fichesFavorites.length > 0 && <FavorisEnTexte fiches={fichesFavorites} />}
@@ -270,6 +288,6 @@ export function MesFavoris({
           {t('Ce navigateur ne permet pas de garder vos favoris, votre carnet, vos notes et vos réglages (navigation privée, ou stockage bloqué) : ils seront oubliés en fermant la page.')}
         </p>
       )}
-    </fieldset>
+    </div>
   )
 }

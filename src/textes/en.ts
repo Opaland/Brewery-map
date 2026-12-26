@@ -562,4 +562,13 @@ export const EN: Readonly<Record<string, string>> = {
   "Ce qu’on peut y faire est probable, pas établi par la source : lisez-la avant d’y aller.": "What you can do there is likely, not established by the source: read it before you go.",
   "Les horaires ne sont pas garantis : lisez ce que dit la source, et appelez en cas de doute.": "Opening hours are not guaranteed: read what the source says, and call if in doubt.",
   "Les horaires ne sont pas garantis : lisez ce que dit la source. Aucun téléphone n’est encore connu pour les vérifier.": "Opening hours are not guaranteed: read what the source says. No phone number is known yet to check them.",
+  "Mon carnet": "My logbook",
+  "Écrans": "Screens",
+  "Favori": "Favourite",
+  "Visitée le {date}": "Visited on {date}",
+  "Voir la fiche de {nom}": "See the page of {nom}",
+  "Votre carnet est vide. Ouvrez une brasserie de la liste, puis « Ajouter à mes favoris », « J’y suis allé·e » ou écrivez une note : elle apparaîtra ici.": "Your logbook is empty. Open a brewery from the list, then “Add to my favourites”, “I’ve been there” or write a note: it will appear here.",
+  "Votre carnet arrive avec les fiches…": "Your logbook is coming with the brewery pages…",
+  "Filtres levés pour montrer {nom}.": "Filters cleared to show {nom}.",
+  "Ma note : ": "My note: ",
 }

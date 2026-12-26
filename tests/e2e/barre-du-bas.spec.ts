@@ -1,0 +1,298 @@
+import AxeBuilder from '@axe-core/playwright'
+import { expect, test } from './position'
+import { attendreSuite, ouvrirFiltres, sansTuiles, versLaCarte, versLeCarnet } from './reseau'
+import type { Locator, Page } from '@playwright/test'
+
+/**
+ * S495 (#342, D3) : sur téléphone, une barre du bas Liste · Carte · Mon
+ * carnet, un écran à la fois ; le carnet a son écran. « Peint » se demande à
+ * `elementFromPoint` (CLAUDE.md §1bis), pas à `toBeVisible`.
+ */
+test.beforeEach(async ({ page }) => {
+  await sansTuiles(page)
+  await page.goto('about:blank')
+  await page.goto('/')
+  await expect(page.locator('button.ligne').first()).toBeVisible()
+})
+
+/** L'élément est-il peint en son centre, dans l'écran ? */
+const peint = (cible: Locator) =>
+  cible.evaluate((e) => {
+    const r = e.getBoundingClientRect()
+    if (r.width === 0 || r.height === 0) return false
+    const x = r.left + r.width / 2
+    const y = Math.min(Math.max(r.top + Math.min(r.height / 2, 20), 0), window.innerHeight - 1)
+    const vu = document.elementFromPoint(x, y)
+    return vu !== null && (e === vu || e.contains(vu))
+  })
+
+const ecran = (page: Page) => page.locator('.page').getAttribute('data-ecran')
+
+test('CA1 : trois entrées, celle de l’écran montré porte aria-current, chacune à un geste', async ({ page }) => {
+  const barre = page.getByRole('navigation', { name: 'Écrans' })
+  await expect(barre.getByRole('button')).toHaveText(['Liste', 'Carte', 'Mon carnet'])
+  await expect(page.getByTestId('ecran-liste')).toHaveAttribute('aria-current', 'page')
+  // La barre est peinte au bas de l'écran, sans défiler.
+  await expect.poll(() => peint(page.getByTestId('ecran-carte'))).toBe(true)
+  const bas = await barre.evaluate((b) => Math.round(window.innerHeight - b.getBoundingClientRect().bottom))
+  expect(bas).toBe(0)
+  for (const nom of ['carte', 'carnet', 'liste'] as const) {
+    await page.getByTestId(`ecran-${nom}`).click()
+    await expect(page.getByTestId(`ecran-${nom}`)).toHaveAttribute('aria-current', 'page')
+    await expect(page.locator('.barre-ecrans [aria-current="page"]')).toHaveCount(1)
+    expect(await ecran(page)).toBe(nom)
+  }
+})
+
+test('CA2 : « Carte » montre la carte seule ; « Liste » ramène la liste où on l’avait laissée', async ({ page }) => {
+  // La carte n'est pas chargée tant qu'on n'y va pas.
+  await expect(page.getByTestId('carte')).toHaveCount(0)
+  await page.locator('button.ligne').nth(6).scrollIntoViewIfNeeded()
+  await page.evaluate(() => {
+    window.scrollBy(0, 300)
+  })
+  const avant = await page.evaluate(() => Math.round(window.scrollY))
+  expect(avant).toBeGreaterThan(300)
+  await versLaCarte(page)
+  await expect.poll(() => peint(page.getByTestId('carte'))).toBe(true)
+  await expect.poll(() => peint(page.locator('button.ligne').first())).toBe(false)
+  await expect.poll(() => peint(page.getByTestId('recherche'))).toBe(false)
+  await expect(page.locator('.filtres')).toBeHidden()
+  await expect(page.locator('.liste-conteneur')).toBeHidden()
+  // La carte tient dans l'écran, au-dessus de la barre : rien à faire défiler pour la voir entière.
+  const cadre = await page.getByTestId('carte').evaluate((c) => {
+    const r = c.getBoundingClientRect()
+    const barre = document.querySelector('.barre-ecrans')?.getBoundingClientRect().top ?? 0
+    return { haut: Math.round(r.top), bas: Math.round(r.bottom), barre: Math.round(barre) }
+  })
+  expect(cadre.haut).toBeGreaterThanOrEqual(0)
+  expect(cadre.bas).toBeLessThanOrEqual(cadre.barre)
+  await page.getByTestId('ecran-liste').click()
+  await expect(page.locator('.carte-conteneur')).toBeHidden()
+  await expect.poll(() => page.evaluate(() => Math.round(window.scrollY))).toBe(avant)
+})
+
+test('CA3 : le carnet vide dit comment le remplir ; rempli, il dit favori, visite et note en entier', async ({ page }) => {
+  await attendreSuite(page)
+  await versLeCarnet(page)
+  await expect(page.getByTestId('carnet-vide')).toContainText('Votre carnet est vide')
+  await expect(page.getByTestId('carnet-entree')).toHaveCount(0)
+  await page.getByTestId('ecran-liste').click()
+  const lignes = page.locator('button.ligne')
+  const a = (await lignes.nth(0).getAttribute('data-nom')) ?? ''
+  const b = (await lignes.nth(1).getAttribute('data-nom')) ?? ''
+  await lignes.nth(0).click()
+  await page.getByTestId('bouton-favori').click()
+  await page.getByTestId('bouton-visite').click()
+  await page.locator(`button.ligne[data-nom="${b}"]`).click()
+  const note = 'La blonde en terrasse, très bien.\nRevenir un samedi : le bar ouvre à 17 h, la boutique ferme plus tôt.'
+  await page.getByTestId('ma-note').fill(note)
+  await page.getByTestId('ma-note').blur()
+  await versLeCarnet(page)
+  const entrees = page.getByTestId('carnet-entree')
+  await expect(entrees).toHaveCount(2)
+  const deA = entrees.filter({ has: page.getByRole('heading', { name: a, exact: true }) })
+  await expect(deA.getByTestId('carnet-favori')).toHaveText(/Favori/)
+  await expect(deA.getByTestId('carnet-visite')).toHaveText(/Visitée le \d/)
+  await expect(deA.getByTestId('carnet-note')).toHaveCount(0)
+  const deB = entrees.filter({ has: page.getByRole('heading', { name: b, exact: true }) })
+  await expect(deB.getByTestId('carnet-favori')).toHaveCount(0)
+  // La note en entier, peinte : ni coupée, ni écrêtée (§1bis).
+  const peinte = deB.getByTestId('carnet-note')
+  await expect(peinte).toContainText('la boutique ferme plus tôt.')
+  expect(await peinte.evaluate((p) => p.scrollHeight <= p.clientHeight + 1 && p.scrollWidth <= p.clientWidth + 1)).toBe(true)
+  await expect(page.getByTestId('carnet-vide')).toHaveCount(0)
+})
+
+test('CA4 : « Voir la fiche » ouvre la fiche dans la liste, même hors du rayon, même cachée par un filtre', async ({ page }) => {
+  await attendreSuite(page)
+  // Une brasserie loin de Brignais, mise en favori par la recherche.
+  await page.getByTestId('recherche').fill('Quimper')
+  const loin = page.locator('button.ligne').first()
+  await expect(loin).toContainText('Quimper')
+  const nom = (await loin.getAttribute('data-nom')) ?? ''
+  await loin.click()
+  await page.getByTestId('bouton-favori').click()
+  await page.getByTestId('recherche').fill('')
+  await expect(page.locator(`button.ligne[data-nom="${nom}"]`)).toHaveCount(0)
+  // Un filtre qui la cacherait de toute façon.
+  await ouvrirFiltres(page)
+  await page.getByTestId('pas-visitees').check()
+  await page.locator(`button.ligne`).first().click()
+  await page.getByTestId('recherche').fill(nom)
+  await page.locator(`button.ligne[data-nom="${nom}"]`).click()
+  await page.getByTestId('bouton-visite').click()
+  await page.getByTestId('recherche').fill('')
+  await versLeCarnet(page)
+  await page.getByRole('button', { name: `Voir la fiche de ${nom}` }).click()
+  expect(await ecran(page)).toBe('liste')
+  const ligne = page.locator(`button.ligne[data-nom="${nom}"]`)
+  await expect(ligne).toHaveAttribute('aria-expanded', 'true')
+  await expect(ligne).toBeFocused()
+  await expect.poll(() => peint(page.getByTestId('fiche'))).toBe(true)
+  // Dit à l'écran : le nom est dans la recherche, et le filtre levé est annoncé.
+  await expect(page.getByTestId('recherche')).toHaveValue(nom)
+  await expect(page.getByTestId('pas-visitees')).not.toBeChecked()
+  await expect(page.getByTestId('compte')).toContainText(`Filtres levés pour montrer ${nom}.`)
+  // Un seul « retour » referme la fiche, sur la liste, dans l'application.
+  await page.goBack()
+  await expect(page.getByTestId('fiche')).toHaveCount(0)
+  expect(await ecran(page)).toBe('liste')
+  expect(page.url().startsWith('http://localhost')).toBe(true)
+})
+
+test('CA5 : tournée, partage, sauvegarde et effacement sont dans le carnet ; « Plus de filtres » ne garde que des filtres', async ({ page }) => {
+  await attendreSuite(page)
+  for (const i of [0, 1]) {
+    await page.locator('button.ligne').nth(i).click()
+    await page.getByTestId('bouton-favori').click()
+  }
+  await ouvrirFiltres(page)
+  const repli = page.getByTestId('plus-de-filtres')
+  for (const id of ['tournee', 'favoris-texte', 'stockage-details', 'tout-effacer', 'sauvegarde']) await expect(repli.getByTestId(id)).toHaveCount(0)
+  // Rien d'autre que des cases, des boutons radio, une liste et leurs aides.
+  expect(await repli.locator('a[href], input[type="file"]').count()).toBe(0)
+  for (const id of ['favoris-seulement', 'pas-visitees', 'carnet-seulement']) await expect(repli.getByTestId(id)).toHaveCount(1)
+  await versLeCarnet(page)
+  const carnet = page.getByTestId('mon-carnet')
+  await expect.poll(() => peint(carnet.getByTestId('tournee-lien'))).toBe(true)
+  await expect(carnet.getByTestId('favoris-texte')).toBeVisible()
+  await carnet.getByTestId('stockage-details').locator('summary').click()
+  await expect(carnet.getByTestId('tout-effacer')).toBeVisible()
+  await expect(carnet.getByTestId('sauvegarde')).toBeVisible()
+  // L'effacement vide le carnet sous les yeux.
+  await carnet.getByTestId('tout-effacer').click()
+  await carnet.getByTestId('confirmer-effacer').click()
+  await expect(page.getByTestId('carnet-entree')).toHaveCount(0)
+  await expect(page.getByTestId('carnet-vide')).toBeVisible()
+})
+
+test('CA6 : « Voir la fiche » sur la carte ramène à la liste, fiche ouverte, et un seul « retour » la referme', async ({ page }) => {
+  await page.getByTestId('recherche').fill('oullins')
+  await versLaCarte(page)
+  await page.getByTestId('carte').locator('.marqueur:not(.marqueur-groupe)').click()
+  await page.getByTestId('apercu-voir-fiche').click()
+  expect(await ecran(page)).toBe('liste')
+  const ligne = page.locator('button.ligne[data-nom="Bulles d\'Orge"]')
+  await expect(ligne).toHaveAttribute('aria-expanded', 'true')
+  await expect(ligne).toBeFocused()
+  await expect.poll(() => peint(page.getByTestId('fiche'))).toBe(true)
+  await page.goBack()
+  await expect(page.getByTestId('fiche')).toHaveCount(0)
+  expect(await ecran(page)).toBe('liste')
+  expect(page.url().startsWith('http://localhost')).toBe(true)
+})
+
+test('CA7 : « retour » depuis la carte ou le carnet ramène à la liste sans quitter l’application', async ({ page }) => {
+  await page.getByTestId('ecran-carte').click()
+  expect(await ecran(page)).toBe('carte')
+  await page.goBack()
+  await expect(page.getByTestId('ecran-liste')).toHaveAttribute('aria-current', 'page')
+  expect(page.url().startsWith('http://localhost')).toBe(true)
+  // De la carte au carnet, puis un seul « retour » : la liste, pas la carte.
+  await page.getByTestId('ecran-carte').click()
+  await page.getByTestId('ecran-carnet').click()
+  await page.goBack()
+  await expect(page.getByTestId('ecran-liste')).toHaveAttribute('aria-current', 'page')
+  expect(page.url().startsWith('http://localhost')).toBe(true)
+  // Revenir à la liste par la barre ne laisse pas d'entrée derrière : « retour » quitte alors.
+  await page.getByTestId('ecran-carnet').click()
+  await page.getByTestId('ecran-liste').click()
+  await expect(page.getByTestId('ecran-liste')).toHaveAttribute('aria-current', 'page')
+  await page.goBack()
+  await expect.poll(() => page.url()).toBe('about:blank')
+})
+
+test('CA7 : rechargée sur le carnet, la page rouvre sur la liste et « retour » la quitte', async ({ page }) => {
+  await page.getByTestId('ecran-carnet').click()
+  await page.reload()
+  await expect(page.getByTestId('ecran-liste')).toHaveAttribute('aria-current', 'page')
+  await expect.poll(() => peint(page.locator('button.ligne').first())).toBe(true)
+  await page.goBack()
+  await expect.poll(() => page.url()).toBe('about:blank')
+})
+
+test('CA8 : sur ordinateur, pas de barre ; liste, carte et carnet sont dans la page', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 })
+  await expect(page.getByTestId('barre-ecrans')).toHaveCount(0)
+  expect(await ecran(page)).toBeNull()
+  await expect(page.locator('.liste-conteneur')).toBeVisible()
+  await expect(page.locator('.carte-conteneur')).toBeVisible()
+  await expect(page.getByTestId('mon-carnet')).toBeVisible()
+  expect(await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--hauteur-ecrans'))).toBe('0px')
+  // Revenu sous 900 px (tablette tournée), la barre revient sur la liste.
+  await page.setViewportSize({ width: 412, height: 839 })
+  await expect(page.getByTestId('ecran-liste')).toHaveAttribute('aria-current', 'page')
+})
+
+test('CA9 : changer d’écran porte le focus sur son titre ; au clavier, la barre vient après l’en-tête', async ({ page }) => {
+  await page.getByTestId('ecran-carnet').focus()
+  await page.keyboard.press('Enter')
+  await expect(page.locator('#titre-carnet')).toBeFocused()
+  await page.getByTestId('ecran-carte').focus()
+  await page.keyboard.press('Enter')
+  await expect(page.locator('#titre-carte')).toBeFocused()
+  await page.getByTestId('ecran-liste').focus()
+  await page.keyboard.press('Enter')
+  await expect(page.locator('#titre-liste')).toBeFocused()
+  // Dans l'ordre du document, la barre précède le contenu : on l'atteint sans traverser la liste.
+  expect(
+    await page.evaluate(() => {
+      const barre = document.querySelector('.barre-ecrans')
+      const main = document.querySelector('main')
+      return barre !== null && main !== null && (barre.compareDocumentPosition(main) & Node.DOCUMENT_POSITION_FOLLOWING) !== 0
+    }),
+  ).toBe(true)
+})
+
+test('CA9 : rien ne passe sous la barre : la dernière ligne et le pied se lisent au-dessus', async ({ page }) => {
+  await page.evaluate(() => {
+    window.scrollTo(0, document.documentElement.scrollHeight)
+  })
+  const mesure = await page.evaluate(() => {
+    const barre = document.querySelector('.barre-ecrans')?.getBoundingClientRect().top ?? 0
+    const pied = document.querySelector('.pied')?.getBoundingClientRect().bottom ?? 0
+    return { barre: Math.round(barre), pied: Math.round(pied) }
+  })
+  expect(mesure.pied).toBeLessThanOrEqual(mesure.barre)
+  // Le compte collé reste au-dessus de la barre, pas dessous.
+  await page.evaluate(() => {
+    window.scrollTo(0, 400)
+  })
+  await expect.poll(() => peint(page.getByTestId('compte'))).toBe(true)
+  const compte = await page.evaluate(() => {
+    const c = document.querySelector('.barre-compte')?.getBoundingClientRect().bottom ?? 0
+    const b = document.querySelector('.barre-ecrans')?.getBoundingClientRect().top ?? 0
+    return Math.round(c) <= Math.round(b)
+  })
+  expect(compte).toBe(true)
+})
+
+for (const nom of ['carte', 'carnet'] as const) {
+  test(`CA9 : axe ne trouve rien sur l’écran « ${nom} »`, async ({ page }) => {
+    await attendreSuite(page)
+    await page.locator('button.ligne').first().click()
+    await page.getByTestId('bouton-favori').click()
+    if (nom === 'carte') await versLaCarte(page)
+    else await versLeCarnet(page)
+    const resultat = await new AxeBuilder({ page }).analyze()
+    expect(resultat.violations.map((v) => `${v.id} : ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`)).toEqual([])
+  })
+}
+
+test('CA1 : à 320 px et texte à 200 %, les trois libellés restent peints en entier, sans débordement', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 })
+  await page.evaluate(() => {
+    document.documentElement.style.fontSize = '200%'
+  })
+  for (const nom of ['liste', 'carte', 'carnet'] as const) {
+    const bouton = page.getByTestId(`ecran-${nom}`)
+    await expect.poll(() => peint(bouton)).toBe(true)
+    expect(await bouton.evaluate((b) => b.scrollWidth <= b.clientWidth + 1 && b.scrollHeight <= b.clientHeight + 1)).toBe(true)
+  }
+  // Comparée à la largeur posée, pas à `innerWidth`, qui s'élargit au contenu (§1bis).
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320)
+  // La barre ne mange pas l'écran : elle reste sous le quart.
+  const part = await page.getByTestId('barre-ecrans').evaluate((b) => b.getBoundingClientRect().height / window.innerHeight)
+  expect(part).toBeLessThan(0.25)
+})
