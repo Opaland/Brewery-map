@@ -58,7 +58,8 @@ compléter les fiches existantes (téléphones, horaires, bières).
    d'issue.
 10. **Ajouter à `docs/APPRENTISSAGES.md`** chaque erreur nouvelle du jour,
    avec sa parade.
-11. **Mettre à jour l'état ci-dessus**, et finir par un bilan de cinq
+11. **Ajouter les changements du jour à `CHANGELOG.md`** (application ou
+    moteur, quatre rubriques), puis **mettre à jour l'état ci-dessus**, et finir par un bilan de cinq
     lignes en français simple pour Cédric : ce qui est entré sur la carte,
     ce que la code review a trouvé et corrigé,
     les issues ouvertes ou fermées, l'essai en cours, ce qui attend sa

@@ -393,3 +393,9 @@ Ses mots, en réponse aux questions de la revue globale du 12/12 (`docs/REVUE-GL
 Deux points ne se décident pas par ce « oui » :
 - la clé `ANTHROPIC_API_KEY` dans un environnement GitHub limité à `main` est un réglage du dépôt, que lui seul peut faire ;
 - imposer la règle « accueil pour les catégories 1 et 4, vente pour 1 et 2 » à toutes les fiches ferait refuser 19 fiches de `data/` : la question lui est reposée, avec la liste.
+
+## Demande de Cédric du 26/12 : le changelog
+
+Mot pour mot : « Pour le changelog , on va avoir une partie nouveauté feature, nouveauté enabler nouveau bug nouveauté technical enabler et séparer la partie moteur et la partie applicative ».
+
+Appliqué par S450 : `CHANGELOG.md`, tenu à jour à chaque sprint et à chaque routine (`tests/unit/changelog.test.ts`).

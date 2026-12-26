@@ -3392,3 +3392,7 @@ Une case « Ouvertes maintenant » dans les filtres, jumelle de « Ouvertes ce w
 ## S437 — Une ville tapée dans la recherche se propose comme départ *(26/12, #463, Marie)*
 
 « Vannes » répondait « Aucune brasserie ne correspond. », « Quimper » une brasserie de Quimperlé à 677 km. La proposition « Compter depuis » regarde maintenant les communes de la couche OpenStreetMap et, liste vide, celles de toute la France (`communeCommencePar`, des mots entiers). La ville prise pour départ quitte la recherche. Story : `docs/stories/S437.md`.
+
+## S450 — Un changelog en quatre rubriques *(26/12, demande de Cédric)*
+
+`CHANGELOG.md` : feature, enabler, bug, technical enabler, l'application à part du moteur. Numéro S450, pour ne pas heurter les sessions menées en parallèle. Story : `docs/stories/S450.md`.
