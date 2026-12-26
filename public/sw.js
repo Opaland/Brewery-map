@@ -181,11 +181,13 @@ self.addEventListener('fetch', (event) => {
   if (request.method !== 'GET') return
   const url = new URL(request.url)
   if (request.mode === 'navigate') {
-    // Les pages par département (S432) ne sont pas l'application : hors
-    // ligne, `index.html` servi à leur place chercherait ses fichiers au
-    // mauvais endroit (chemins relatifs). Sans repli : la page déjà vue
-    // vient du cache, une page jamais vue échoue franchement.
-    const estApplication = !url.pathname.includes('/departements/')
+    // Les pages par département (S432) et par brasserie (S411) ne sont pas
+    // l'application : hors ligne, `index.html` servi à leur place
+    // chercherait ses fichiers au mauvais endroit (chemins relatifs) et
+    // resterait blanc. Sans repli : la page déjà vue vient du cache, une
+    // page jamais vue échoue franchement.
+    const sousLaPortee = url.pathname.slice(new URL(self.registration.scope).pathname.length)
+    const estApplication = !/^(departements|brasseries)\//.test(sousLaPortee)
     event.respondWith(reseauPuisCache(event, request, estApplication ? './index.html' : undefined))
     return
   }

@@ -6,6 +6,7 @@ import { enActivite } from '../src/core/activite.ts'
 import { CATEGORIES, ORDRE_CATEGORIES } from '../src/core/categories.ts'
 import { libelleVerification, phraseConfiance } from '../src/core/fiche.ts'
 import { formaterCreneaux, JOURS, libellePeriode, type Bloc } from '../src/core/horaires.ts'
+import { ADRESSE_PUBLIQUE, cheminDeBrasserie } from '../src/core/pages.ts'
 import { lienDeFiche } from '../src/core/partage.ts'
 import type { Brasserie } from '../src/core/schema.ts'
 import { POLITIQUE } from './csp.ts'
@@ -17,9 +18,9 @@ import { POLITIQUE } from './csp.ts'
  * `data/breweries.json` validé par le build (§0, §6quater) : aucun chiffre
  * ni texte n'y est ajouté à la main.
  *
- * Une page par brasserie attend l'identifiant stable (#192, #380). Le code
- * d'un département est stable, et le lien vers une fiche est celui du
- * partage (`lienDeFiche`, S27).
+ * Chaque fiche renvoie à sa page (`brasseries/<id>/`, S411,
+ * `src/core/pages.ts`) ; le lien qui ouvre la fiche dans l'application est
+ * celui du partage (`lienDeFiche`, S27).
  */
 
 /**
@@ -27,7 +28,7 @@ import { POLITIQUE } from './csp.ts'
  * site) en ont besoin ; `index.html` l'écrit aussi (`og:url`), et
  * `tests/unit/pages-departements.test.ts` les tient d'accord (§4ter).
  */
-export const ORIGINE_PUBLIEE = 'https://opaland.github.io/Brewery-map/'
+export const ORIGINE_PUBLIEE = ADRESSE_PUBLIQUE
 
 /** Le dossier des pages, sous la racine du site. */
 export const DOSSIER = 'departements'
@@ -156,7 +157,7 @@ function article(b: Brasserie): string {
     `<p><strong>${titreNote} :</strong> ${echapper(b.note)}</p>`,
     `<p class="douce">${b.verifieLe === undefined ? 'Date de vérification non renseignée' : `Vérifiée le ${echapper(libelleVerification(b.verifieLe))}`}${
       b.src === '' ? '' : ` · <a href="${echapper(b.src)}" rel="noopener nofollow">Source</a>`
-    }</p>`,
+    } · <a href="../../${echapper(cheminDeBrasserie(b.n))}">Sa page</a></p>`,
   ]
   return `<article>\n${lignes.filter((l) => l !== '').join('\n')}\n</article>`
 }
@@ -200,7 +201,7 @@ function pageDuDepartement(code: string, fiches: readonly Brasserie[]): Page {
               itemListElement: etablies.map((b, i) => ({
                 '@type': 'ListItem',
                 position: i + 1,
-                item: { '@type': 'Brewery', name: b.n, address: b.addr, url: lienDeFiche(ORIGINE_PUBLIEE, b.n) },
+                item: { '@type': 'Brewery', name: b.n, address: b.addr, url: `${ORIGINE_PUBLIEE}${cheminDeBrasserie(b.n)}` },
               })),
             },
           }),
@@ -244,6 +245,8 @@ export function pagesDepartements(fiches: readonly Brasserie[]): Page[] {
     { loc: ORIGINE_PUBLIEE, date: derniereVerification(fiches) },
     { loc: `${ORIGINE_PUBLIEE}${DOSSIER}/`, date: derniereVerification(fiches) },
     ...[...groupes.entries()].map(([code, g]) => ({ loc: `${ORIGINE_PUBLIEE}${DOSSIER}/${code}/`, date: derniereVerification(g) })),
+    // Une page par fiche (S411), fermées comprises : leur page le dit.
+    ...fiches.map((b) => ({ loc: `${ORIGINE_PUBLIEE}${cheminDeBrasserie(b.n)}`, date: b.verifieLe })),
   ]
   const plan = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">

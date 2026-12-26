@@ -1,0 +1,29 @@
+import { readFile } from 'node:fs/promises'
+import path from 'node:path'
+import type { Plugin } from 'vite'
+import { pagesDeBrasseries } from '../src/core/pages.ts'
+import type { Brasserie } from '../src/core/schema.ts'
+
+/**
+ * Écrit une page par brasserie (`brasseries/<id>/`, S411, #380), à partir de
+ * `data/breweries.json` seulement : la couche OpenStreetMap, non vérifiée,
+ * n'a pas de page. Les pages par département et le plan du site, qui les
+ * nomme toutes, viennent de `build/pages-departements.ts` (S432).
+ *
+ * Hors du précache : `build/precache-sw.ts` nomme ses fichiers un par un,
+ * ces pages n'y sont pas, et le premier écran ne les charge pas. Deux noms
+ * qui donneraient la même adresse arrêtent le build (`identifiants`,
+ * §6quater).
+ */
+export function pagesStatiques(): Plugin {
+  return {
+    name: 'mousse-pages-statiques',
+    apply: 'build',
+    async generateBundle() {
+      // Le même fichier que l'application, que `validerDonnees` a déjà fait
+      // échouer s'il était invalide (§6quater).
+      const fiches = JSON.parse(await readFile(path.resolve('data/breweries.json'), 'utf8')) as Brasserie[]
+      for (const page of pagesDeBrasseries(fiches)) this.emitFile({ type: 'asset', fileName: page.chemin, source: page.contenu })
+    },
+  }
+}

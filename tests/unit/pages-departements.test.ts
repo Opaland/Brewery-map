@@ -5,6 +5,7 @@ import { DOSSIER, echapper, jsonPourBalise, nomDuDepartement, ORIGINE_PUBLIEE, p
 import { CATEGORIES } from '../../src/core/categories'
 import { libelleVerification, phraseConfiance } from '../../src/core/fiche'
 import type { Brasserie } from '../../src/core/schema'
+import { cheminDeBrasserie } from '../../src/core/pages'
 
 /** S432 : une page par département, lisible sans JavaScript. */
 const FICHES = JSON.parse(readFileSync('data/breweries.json', 'utf8')) as Brasserie[]
@@ -110,7 +111,13 @@ describe('S432 : les pages par département', () => {
     const plan = page('sitemap.xml')
     const adresses = [...plan.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1])
     const codes = [...new Set(EN_ACTIVITE.map((b) => b.d))].sort()
-    expect(adresses).toEqual([ORIGINE_PUBLIEE, `${ORIGINE_PUBLIEE}${DOSSIER}/`, ...codes.map((c) => `${ORIGINE_PUBLIEE}${DOSSIER}/${c}/`)])
+    // Puis une page par fiche (S411), fermées comprises.
+    expect(adresses).toEqual([
+      ORIGINE_PUBLIEE,
+      `${ORIGINE_PUBLIEE}${DOSSIER}/`,
+      ...codes.map((c) => `${ORIGINE_PUBLIEE}${DOSSIER}/${c}/`),
+      ...FICHES.map((b) => `${ORIGINE_PUBLIEE}${cheminDeBrasserie(b.n)}`),
+    ])
     expect(plan).toMatch(/<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/)
     // §4ter : l'origine est celle qu'`index.html` écrit dans `og:url`.
     expect(readFileSync('index.html', 'utf8')).toContain(`<meta property="og:url" content="${ORIGINE_PUBLIEE}" />`)
