@@ -3388,6 +3388,10 @@ Une fiche ouverte pose une entrée dans l'historique du navigateur, sans changer
 ## S436 — « Ouvertes maintenant » *(26/12, revue stratégique, Hugo)*
 
 Une case « Ouvertes maintenant » dans les filtres, jumelle de « Ouvertes ce week-end » : elle ne garde que les brasseries dont les horaires publiés couvrent la minute en cours, dit combien de fiches elle peut juger, et pourquoi la liste est vide. La ligne de liste dit la vente quand elle seule est ouverte (relecture de Hugo : le filtre gardait des lignes « Fermé »). L'instant jugé ne bouge pas tant qu'une fiche est ouverte ; les formateurs de date de `horaires.ts` sont construits une fois (revue adverse). Story : `docs/stories/S436.md`.
+
+## S437 — Une ville tapée dans la recherche se propose comme départ *(26/12, #463, Marie)*
+
+« Vannes » répondait « Aucune brasserie ne correspond. », « Quimper » une brasserie de Quimperlé à 677 km. La proposition « Compter depuis » regarde maintenant les communes de la couche OpenStreetMap et, liste vide, celles de toute la France (`communeCommencePar`, des mots entiers). La ville prise pour départ quitte la recherche. Story : `docs/stories/S437.md`.
 ## S441 — La première visite hors de Lyon *(26/12, demande de Cédric : « fais avancer l'appli »)*
 
 Regard d'une nouvelle venue à Lille, position refusée : Brignais nommé trois fois sans dire que c'est un départ par défaut, et cinq gestes pour partir de Lille depuis la recherche. La barre du compte dit maintenant « Brignais (départ par défaut) » tant que rien n'est choisi ; le nom exact d'une commune des fiches tapé dans la recherche propose « Partir de Lille (59) », en un geste ; l'exemple du champ ne cite plus seulement Lyon et Oullins. Revue adverse : trois courses corrigées (réponse tardive, localisation en cours, message de refus resté). Story : `docs/stories/S441.md`.

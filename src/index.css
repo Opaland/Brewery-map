@@ -327,6 +327,9 @@ ul.fiche-liens { list-style: none; margin: var(--espace-2) 0 0; padding: 0; }
 .fiche-bieres li { min-height: 32px; }
 .fiche-aide-inline { color: var(--encre-douce); font-size: var(--taille-1); }
 .champ-aide { margin: 0; color: var(--encre-douce); font-size: var(--taille-1); }
+/* La région d'état de « Compter depuis » (S437) est là avant sa
+   proposition : vide, elle ne prend aucune place. */
+.proposition-depart:not(:empty) { margin-top: var(--espace-4); }
 .champ select {
   font: inherit;
   min-height: 44px;
