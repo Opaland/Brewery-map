@@ -4,6 +4,7 @@ import { useState, type ReactNode } from 'react'
 import type { EtapeImage } from './core/image-tournee'
 import { ImageTournee } from './ImageTournee'
 import { texteDesFavoris } from './core/favoris-texte'
+import { usePartage } from './partager'
 import type { Brasserie } from './core/schema'
 
 interface Props {
@@ -42,45 +43,10 @@ interface Props {
  * compose dans l'appareil, au geste ; rien ne part d'ici.
  */
 function FavorisEnTexte({ fiches }: { fiches: readonly Brasserie[] }) {
-  // Chaque annonce est un nouveau nœud (S317) : une seconde copie, à texte
-  // égal, n'était pas redite (revue adverse S482).
-  const [etat, setEtat] = useState<{ dit: '' | 'partagee' | 'copie' | 'echec'; n: number }>({ dit: '', n: 0 })
-  const dire = (dit: 'partagee' | 'copie' | 'echec') => {
-    setEtat((e) => ({ dit, n: e.n + 1 }))
-  }
-  const copier = (text: string) => {
-    const pressePapiers = (navigator as { clipboard?: Clipboard }).clipboard
-    if (pressePapiers === undefined) {
-      dire('echec')
-      return
-    }
-    pressePapiers.writeText(text).then(
-      () => {
-        dire('copie')
-      },
-      () => {
-        dire('echec')
-      },
-    )
-  }
+  const { etat, partager: remettre } = usePartage()
   const partager = () => {
     const text = texteDesFavoris(fiches, window.location.href)
-    if (typeof navigator.share !== 'function') {
-      copier(text)
-      return
-    }
-    navigator.share({ text }).then(
-      () => {
-        dire('partagee')
-      },
-      (e: unknown) => {
-        // Refermer le menu, c'est annuler : rien à dire. Tout autre refus
-        // se replie sur la copie plutôt que de ne rien faire (comme
-        // l'image de la tournée, S34 ; revue adverse S482).
-        if (e instanceof DOMException && e.name === 'AbortError') return
-        copier(text)
-      },
-    )
+    remettre({ text }, text)
   }
   return (
     <div className="depart-actions">
@@ -94,7 +60,7 @@ function FavorisEnTexte({ fiches }: { fiches: readonly Brasserie[] }) {
       <span className="champ-aide" role="status" data-testid="favoris-texte-etat">
         {etat.dit !== '' && (
           <span key={etat.n}>
-            {etat.dit === 'partagee'
+            {etat.dit === 'partage'
               ? t('Liste remise au menu de partage.')
               : etat.dit === 'copie'
                 ? t('Liste copiée.')
