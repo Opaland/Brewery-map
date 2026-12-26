@@ -211,8 +211,10 @@ export function Liste({
               {/*
                 Le texte de justification du fichier, en entier : en catégorie 0
                 c'est la raison du « À confirmer » (CLAUDE.md §0) ; ailleurs, il
-                dit souvent quand le lieu accueille (revue Cédric S1). Pas
-                tronqué — un texte coupé cache justement la réserve. Libellé
+                dit souvent quand le lieu accueille (revue Cédric S1). Le
+                texte est entier dans le DOM ; depuis S463 (choix de Cédric du
+                26/12), le CSS n'en peint que deux lignes tant que la ligne
+                est fermée, sauf pour la raison d'un « À confirmer ». Libellé
                 « Ce que dit la source » : décision de Cédric du 15/10, `note`
                 n'est pas une note chiffrée.
               */}

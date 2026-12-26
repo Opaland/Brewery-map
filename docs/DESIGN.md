@@ -136,7 +136,7 @@ Six pas : marges, retraits et écarts n'écrivent pas de longueur en dur, sauf
 
 - **Bouton principal** (« Autour de moi », la tournée) : pilule pleine
   cuivre. **Secondaire** : pilule à bord.
-- **Ligne de liste** : un cadre au filet, bande de 6 px à la couleur de sa
+- **Ligne de liste** : fermée, deux lignes de citation au plus (S463) ; la raison d'un « À confirmer » est entière. Un cadre au filet, bande de 6 px à la couleur de sa
   catégorie. « À confirmer » est rayé : son orange se confond avec le cuivre
   (1,11:1), il faut donc un second indice que la couleur (WCAG 1.4.1).
 - **Fiche** : continue la ligne ouverte, bord à l'encre, apparition de 180 ms,

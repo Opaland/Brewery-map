@@ -25,6 +25,7 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 - S411 et S432 : une page par brasserie et par département, lisible sans JavaScript.
 - S434 : la ligne de la liste dit jusqu'à quand c'est ouvert, ou quand ça rouvre.
 - S436 : la case « Ouvertes maintenant ».
+- S463 : la liste montre plus de brasseries par écran : la citation de la source tient sur deux lignes, et se lit en entier quand on ouvre la ligne.
 - S454 : une nouvelle peinture, « L'étiquette » : un filtre coché se voit à son bord à l'encre, un filet remplace les ombres, l'en-tête est d'un cuivre uni, « À confirmer » est un anneau creux.
 - S462 : un département tapé dans la recherche (« Ardèche », « 56 ») se propose en un geste.
 - S461 : sur la carte du téléphone, l'aperçu d'un point dit s'il est ouvert maintenant et mène à « Y aller ».

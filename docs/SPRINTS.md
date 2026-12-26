@@ -3427,3 +3427,6 @@ Sur téléphone, l'aperçu d'un point de la carte dit la même phrase que la lig
 
 « Ardèche », « 56 » ou « 2a » dans la recherche proposent « Voir le département 07 · Ardèche », qui choisit le département et vide la recherche ; avant, « Aucune brasserie ne correspond ». L'égalité seule, après normalisation : ni fautes de frappe, ni régions (toujours dans #478). Revue adverse : focus après le geste, département retapé, un seul bouton plein. Marie : aucun bloquant, trois restes dits dans la story. Story : `docs/stories/S462.md`.
 
+## S463 — Des lignes de liste compactes *(26/12, choix de Cédric, #472)*
+
+Fermée, une ligne ne peint plus que deux lignes de sa citation « Ce que dit la source » ; ouverte, tout. La raison d'un « À confirmer » n'est jamais coupée (§0), l'impression non plus ; le texte entier reste dans le DOM pour un lecteur d'écran. Story : `docs/stories/S463.md`.

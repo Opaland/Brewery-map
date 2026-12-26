@@ -166,6 +166,19 @@ a { color: inherit; }
 
 .ligne-lieu { color: var(--encre-douce); font-size: var(--taille-1); }
 .ligne-note { font-size: var(--taille-1); }
+/* S463 (#472, choix de Cédric du 26/12) : fermée, une ligne montre deux lignes
+   de sa citation ; ouverte, tout. Jamais la raison d'un « À confirmer »
+   (§0), ni à l'impression. Deux lignes : à une, la réserve (« sur
+   rendez-vous ») était souvent coupée ; à trois, le gain disparaissait. */
+@media screen {
+  .ligne[aria-expanded='false']:not(.cat-0) .ligne-note {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
+  }
+}
 .badge-osm { color: var(--encre-douce); }
 .badge-fermee { font-weight: 700; }
 

@@ -410,4 +410,12 @@ Lu comme le choix de la voie A. Ce que la maquette montrait et qui n'est pas enc
 |---|---|
 | la palette, les filets, la sélection à l'encre, l'en-tête uni, l'anneau « À confirmer » | S454 |
 
-Un point n'est pas tranché par ce « Enchaîne » et lui est reposé : dans la liste, la raison d'un « À confirmer » reste-t-elle sur la ligne (§0 : « avec sa raison ») ou seulement dans la fiche ?
+## Choix de Cédric du 26/12 : la citation en liste
+
+La citation « Ce que dit la source » entière sur chaque ligne était son choix (revue S1). Question posée le 26/12, après S454 : « Dans la liste, je coupe la citation à deux lignes (entière à l'ouverture) ? », avec la proposition de ne jamais couper la raison d'un « À confirmer ». Sa réponse, mot pour mot : « Enchaîne seul ».
+
+Lu comme un oui à la proposition, telle qu'elle était écrite. La raison d'un « À confirmer » reste donc entière sur la ligne (§0).
+
+| Appliqué | Par |
+|---|---|
+| deux lignes de citation sur une ligne fermée, tout à l'ouverture et à l'impression | S463 |
