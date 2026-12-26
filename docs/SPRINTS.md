@@ -3384,3 +3384,7 @@ Suite de S432 le même jour (plusieurs sessions travaillaient en parallèle sur 
 ## S435 — Le bouton retour referme la fiche *(26/12, #462, Inès)*
 
 Une fiche ouverte pose une entrée dans l'historique du navigateur, sans changer l'adresse : « retour » la referme au lieu de quitter l'application. La règle est dans `src/core/retour.ts`. La revue adverse a trouvé que refermer une fiche lue plus bas faisait remonter la page ; corrigé avant la PR. Story : `docs/stories/S435.md`.
+
+## S436 — « Ouvertes maintenant » *(26/12, revue stratégique, Hugo)*
+
+Une case « Ouvertes maintenant » dans les filtres, jumelle de « Ouvertes ce week-end » : elle ne garde que les brasseries dont les horaires publiés couvrent la minute en cours, dit combien de fiches elle peut juger, et pourquoi la liste est vide. La ligne de liste dit la vente quand elle seule est ouverte (relecture de Hugo : le filtre gardait des lignes « Fermé »). L'instant jugé ne bouge pas tant qu'une fiche est ouverte ; les formateurs de date de `horaires.ts` sont construits une fois (revue adverse). Story : `docs/stories/S436.md`.
