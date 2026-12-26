@@ -11,6 +11,7 @@ import {
   identifiants,
   jsonPourScript,
   pageDeBrasserie,
+  pastilleDeCategorie,
   cheminDeBrasserie,
   pagesDeBrasseries,
 } from '../../src/core/pages'
@@ -130,6 +131,14 @@ describe('page d’une brasserie (CA3 à CA6)', () => {
     expect(html).not.toContain('Ce que dit la source')
     expect(html).toContain('Aucune source n’a encore été lue')
     expect(html).toContain('reste à confirmer')
+  })
+
+  it('S485 : la pastille de la catégorie devant son libellé ; aucune sur une brasserie fermée', () => {
+    expect(pageDeBrasserie(fiche({ cat: 2 }), 'x')).toContain('<p class="etat"><span class="pastille cat-2" aria-hidden="true"></span>Ce qu’on peut y faire : <strong>')
+    expect(pageDeBrasserie(fiche({ cat: 0, conf: 'faible' }), 'x')).toContain('<p class="etat"><span class="pastille cat-0" aria-hidden="true"></span><strong>')
+    const fermee = pageDeBrasserie(fiche({ fermee: { source: 'https://annuaire.exemple.fr/x', verifieLe: '2026-11-02' } }), 'x')
+    expect(fermee).not.toContain('class="pastille')
+    expect(pastilleDeCategorie(4)).toBe('<span class="pastille cat-4" aria-hidden="true"></span>')
   })
 
   it('fermée : le dit, sans horaires ni téléphone, dans la page comme dans les données structurées', () => {

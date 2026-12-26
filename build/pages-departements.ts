@@ -6,7 +6,7 @@ import { enActivite } from '../src/core/activite.ts'
 import { CATEGORIES, ORDRE_CATEGORIES } from '../src/core/categories.ts'
 import { libelleVerification, phraseConfiance } from '../src/core/fiche.ts'
 import { formaterCreneaux, JOURS, libellePeriode, type Bloc } from '../src/core/horaires.ts'
-import { ADRESSE_PUBLIQUE, cheminDeBrasserie, gabaritDePage, identifiantDAdresse } from '../src/core/pages.ts'
+import { ADRESSE_PUBLIQUE, cheminDeBrasserie, gabaritDePage, identifiantDAdresse, pastilleDeCategorie } from '../src/core/pages.ts'
 import { lienDeFiche } from '../src/core/partage.ts'
 import type { Brasserie } from '../src/core/schema.ts'
 
@@ -91,7 +91,7 @@ function article(b: Brasserie): string {
   const lignes = [
     `<h3><a href="${echapper(lien)}">${echapper(b.n)}</a></h3>`,
     // La confiance dans les mots de la fiche (S320) : la catégorie seule affirmait plus qu'elle (revue adverse S432).
-    `<p><strong>${echapper(CATEGORIES[b.cat])}</strong>${b.cat === 0 ? '' : ` · ${echapper(phraseConfiance(b, 'fr'))}`}</p>`,
+    `<p>${pastilleDeCategorie(b.cat)}<strong>${echapper(CATEGORIES[b.cat])}</strong>${b.cat === 0 ? '' : ` · ${echapper(phraseConfiance(b, 'fr'))}`}</p>`,
     `<p>${echapper(b.addr)}</p>`,
     b.horaires === undefined ? '' : horaires(b.horaires),
     `<p><strong>${titreNote} :</strong> ${echapper(b.note)}</p>`,

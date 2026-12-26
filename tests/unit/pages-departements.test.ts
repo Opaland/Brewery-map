@@ -231,3 +231,22 @@ describe('S484 : le sommaire des communes d’un département', () => {
     }
   })
 })
+
+describe('S485 : la pastille de la catégorie', () => {
+  it('CA1 : chaque fiche la porte devant son libellé, à la couleur de sa catégorie', () => {
+    let vues = 0
+    for (const [code, fiches] of parDepartement(FICHES)) {
+      const html = page(`${DOSSIER}/${code}/index.html`)
+      const pastilles = [...html.matchAll(/<p><span class="pastille cat-(\d)" aria-hidden="true"><\/span><strong>([^<]+)<\/strong>/g)]
+      expect(pastilles.length, code).toBe(fiches.length)
+      expect(html.split('class="pastille').length - 1, code).toBe(fiches.length)
+      pastilles.forEach((m, i) => {
+        const b = fiches[i]
+        expect(Number(m[1]), b.n).toBe(b.cat)
+        expect(m[2], b.n).toBe(echapper(CATEGORIES[b.cat]))
+        vues++
+      })
+    }
+    expect(vues).toBe(EN_ACTIVITE.length)
+  })
+})
