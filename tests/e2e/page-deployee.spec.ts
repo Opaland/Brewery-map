@@ -69,6 +69,16 @@ test.describe('la page publiée', () => {
     expect(erreurs, `erreurs JavaScript : ${erreurs.join(' | ')}`).toEqual([])
   })
 
+  // S432 : les pages par département et le plan du site, tels que Pages les sert (§7).
+  test('une page de département et le plan du site répondent', async ({ page, request }) => {
+    const reponse = await page.goto(new URL('departements/69/', URL_PUBLIEE).href, { timeout: 30_000 })
+    expect(reponse?.status()).toBe(200)
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Brasseries artisanales : Rhône (69)')
+    const plan = await request.get(new URL('sitemap.xml', URL_PUBLIEE).href)
+    expect(plan.status()).toBe(200)
+    expect(await plan.text()).toContain('/departements/69/</loc>')
+  })
+
   // S241 : le parcours, sur la page servie par Pages. Une fiche qui a une
   // source, choisie dans les données : « fiche-source » est rendu même sans
   // source (« Aucune source lue… », 58 fiches sur 166), et la première ligne
@@ -93,17 +103,17 @@ test.describe('la page publiée', () => {
   })
 
   // S411 : les pages statiques sont servies par Pages, à leur adresse sans
-  // nom de fichier (`b/<id>/`), et le plan du site les annonce.
+  // nom de fichier (`brasseries/<id>/`), et le plan du site les annonce.
   test('une page de brasserie, le sommaire des départements et le plan du site répondent', async ({ page, request }) => {
     const premiere = (JSON.parse(readFileSync('data/breweries.json', 'utf8')) as { n: string }[]).at(0)
     const n = premiere?.n ?? ''
     expect(n, 'une fiche dans les données').not.toBe('')
-    const chemin = `b/${identifiantDAdresse(n)}/`
+    const chemin = `brasseries/${identifiantDAdresse(n)}/`
     const reponse = await page.goto(new URL(chemin, URL_PUBLIEE).toString(), { timeout: 30_000 })
     expect(reponse?.status()).toBe(200)
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(n)
     await page.getByRole('link', { name: 'Toutes les brasseries, par département' }).click()
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Brasseries artisanales, par département')
+    await expect(page).toHaveURL(/\/departements\/$/)
     const plan = await request.get(new URL('sitemap.xml', URL_PUBLIEE).toString())
     expect(plan.status()).toBe(200)
     expect(await plan.text()).toContain(`/${chemin}</loc>`)

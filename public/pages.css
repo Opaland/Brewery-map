@@ -1,4 +1,4 @@
-/* Les pages statiques (S411, #380) : une par brasserie et par département.
+/* Les pages statiques (S411, #380) : une par brasserie (les pages par département, S432, portent leur style en ligne).
    Mêmes couleurs que l'application (src/index.css), tenues d'accord par
    tests/unit/pages-css.test.ts. Polices du système : celles de
    l'application portent un nom haché que ces pages ne connaissent pas. */

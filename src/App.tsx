@@ -1357,11 +1357,10 @@ export function App({
           {t('(sur GitHub, compte gratuit nécessaire, signalement public).')} {t(SANS_COMPTE)}{' '}
           {t(SUITE_SIGNALEMENT)}
         </p>
-        {/* S411 : un lien ordinaire vers les pages statiques, qu'un moteur suit. */}
         <p className="pied-lien">
-          <a href="d/" data-testid="lien-departements">{t('Toutes les brasseries, par département')}</a>
-        </p>
-        <p className="pied-lien">
+          {/* S432 : des pages lisibles sans JavaScript, en français. Le lien que suit un moteur de recherche. */}
+          <a href="departements/" data-testid="lien-departements">{t('Les brasseries par département')}</a>
+          {' · '}
           <a href="https://github.com/Opaland/Brewery-map">{t('Code source')}</a>
         </p>
       </footer>

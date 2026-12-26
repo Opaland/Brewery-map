@@ -98,6 +98,18 @@ function charger(reseau: (url: string) => Promise<Response>, { cachePlein = fals
 }
 
 describe('le service worker', () => {
+  // S432 : hors ligne, une page de département n'est pas remplacée par l'application.
+  it('hors ligne, l’application reçoit index.html en repli ; une page de département jamais vue, non', async () => {
+    const sw = charger(() => Promise.reject(new TypeError('hors ligne')))
+    sw.contenu.set('https://exemple.fr/index.html', new Response('<application>'))
+    // Témoin : une adresse de l'application reçoit le repli.
+    expect(await (await sw.demander('https://exemple.fr/', 'navigate'))?.text()).toBe('<application>')
+    await expect(sw.demander('https://exemple.fr/departements/01/', 'navigate')).rejects.toThrow('hors ligne')
+    // Déjà vue, elle vient du cache.
+    sw.contenu.set('https://exemple.fr/departements/69/', new Response('<rhône>'))
+    expect(await (await sw.demander('https://exemple.fr/departements/69/', 'navigate'))?.text()).toBe('<rhône>')
+  })
+
   it('sert son cache quand le serveur répond 404 : un fichier d’une version remplacée', async () => {
     const sw = charger(() => Promise.resolve(new Response('absent', { status: 404 })))
     sw.contenu.set('https://exemple.fr/assets/Carte-ancien.js', new Response('// carte'))
@@ -220,7 +232,7 @@ describe('le service worker', () => {
     expect(demandes).toEqual(['https://exemple.fr/index.html'])
   })
 
-  // S411 : une page statique (`b/<id>/`, `d/<code>/`) n'a pas l'application
+  // S411 : une page statique (`brasseries/<id>/`, `departements/<code>/`) n'a pas l'application
   // pour secours — servie à cette adresse, `index.html` resterait blanche.
   describe.each(['https://exemple.fr/', 'https://exemple.fr/Brewery-map/'])('navigation hors ligne, portée %s', (portee) => {
     const horsLigne = () => {
@@ -234,15 +246,15 @@ describe('le service worker', () => {
       expect(await (await sw.demander(`${portee}?raccourci=favoris`, 'navigate'))?.text()).toBe('application')
     })
 
-    it.each(['b/ninkasi-brignais/', 'd/69/', 'd/'])('la page statique %s, jamais visitée, ne reçoit pas l’application', async (chemin) => {
+    it.each(['brasseries/ninkasi-brignais/', 'departements/69/', 'departements/'])('la page statique %s, jamais visitée, ne reçoit pas l’application', async (chemin) => {
       const sw = horsLigne()
       await expect(sw.demander(`${portee}${chemin}`, 'navigate')).rejects.toThrow('hors ligne')
     })
 
     it('une page statique déjà visitée est rendue depuis le cache', async () => {
       const sw = horsLigne()
-      sw.contenu.set(`${portee}b/ninkasi-brignais/`, new Response('page vue'))
-      expect(await (await sw.demander(`${portee}b/ninkasi-brignais/`, 'navigate'))?.text()).toBe('page vue')
+      sw.contenu.set(`${portee}brasseries/ninkasi-brignais/`, new Response('page vue'))
+      expect(await (await sw.demander(`${portee}brasseries/ninkasi-brignais/`, 'navigate'))?.text()).toBe('page vue')
     })
   })
 })

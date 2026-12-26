@@ -1,17 +1,18 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
+import { DOSSIER, pagesDepartements } from '../../build/pages-departements'
 import { propositionSchema } from '../../src/core/curation'
 import {
   ADRESSE_PUBLIQUE,
+  DOSSIER_DES_BRASSERIES,
   donneesStructurees,
   echapper,
   identifiantDAdresse,
   identifiants,
   jsonPourScript,
   pageDeBrasserie,
-  pageDeDepartement,
-  planDuSite,
-  toutesLesPages,
+  cheminDeBrasserie,
+  pagesDeBrasseries,
 } from '../../src/core/pages'
 import { MENTION_SANITAIRE } from '../../src/core/registre-evin'
 import { validerBrasseries, type Brasserie } from '../../src/core/schema'
@@ -177,8 +178,8 @@ describe('page d’une brasserie (CA3 à CA6)', () => {
     const html = pageDeBrasserie(fiche(), 'brasserie-de-l-ete')
     expect(html).toContain(MENTION_SANITAIRE)
     expect(html).toContain('href="../../#fiche=Brasserie%20de%20l%E2%80%99%C3%89t%C3%A9"')
-    expect(html).toContain('href="../../d/29/"')
-    expect(html).toContain(`<link rel="canonical" href="${ADRESSE_PUBLIQUE}b/brasserie-de-l-ete/">`)
+    expect(html).toContain('href="../../departements/29/"')
+    expect(html).toContain(`<link rel="canonical" href="${ADRESSE_PUBLIQUE}brasseries/brasserie-de-l-ete/">`)
     expect(html).toContain('<meta property="og:title" content="Brasserie de l’Été, brasserie à Quimper (29) · Mousse de Poche">')
     expect(html).not.toMatch(/<script(?! type="application\/ld\+json")/)
   })
@@ -212,25 +213,7 @@ describe('données structurées (CA5)', () => {
   })
 })
 
-describe('département, plan du site et ensemble (CA7)', () => {
-  it('la page d’un département liste ses fiches par commune, avec ce qu’on peut y faire', () => {
-    const a = fiche({ n: 'Zèbre', c: 'Brest' })
-    const b = fiche({ n: 'Abeille', c: 'Quimper', cat: 0, conf: '', src: '' })
-    const html = pageDeDepartement('29', [b, a], identifiants([a, b]))
-    expect(html).toContain('2 brasseries artisanales.')
-    expect(html).not.toContain('chacune avec sa source')
-    expect(html.indexOf('Zèbre')).toBeLessThan(html.indexOf('Abeille'))
-    expect(html).toContain('<a href="../../b/abeille/">Abeille</a>, Quimper : à confirmer')
-  })
-
-  it('une fiche fermée reste listée, dite fermée, et ne compte pas parmi les brasseries', () => {
-    const a = fiche({ n: 'Ouverte' })
-    const f = fiche({ n: 'Partie', fermee: { source: 'https://annuaire.exemple.fr/x', verifieLe: '2026-11-02' } })
-    const html = pageDeDepartement('29', [a, f], identifiants([a, f]))
-    expect(html).toContain('1 brasserie artisanale, et 1 fermée.')
-    expect(html).toContain('>Partie</a>, Quimper : fermée')
-  })
-
+describe('l’ensemble des pages (CA7)', () => {
   it('aucune description ne promet une source ou une date que la fiche n’a pas', () => {
     const sansDate = fiche()
     delete sansDate.verifieLe
@@ -240,24 +223,32 @@ describe('département, plan du site et ensemble (CA7)', () => {
     expect(html).toContain('>exemple.fr</a>.</p>')
   })
 
-  it('le plan du site liste l’accueil et chaque page, en adresses complètes', () => {
-    const xml = planDuSite(['b/x/', 'd/29/'])
-    expect(xml).toContain(`<loc>${ADRESSE_PUBLIQUE}</loc>`)
-    expect(xml).toContain(`<loc>${ADRESSE_PUBLIQUE}b/x/</loc>`)
-    expect(xml.match(/<url>/g)).toHaveLength(3)
+  it('data/ : une page par fiche, fermées comprises, chacune à son adresse', () => {
+    const fiches = donnees()
+    const pages = pagesDeBrasseries(fiches)
+    expect(pages).toHaveLength(fiches.length)
+    expect(new Set(pages.map((p) => p.chemin)).size).toBe(fiches.length)
+    expect(pages.map((p) => p.chemin)).toContain(`${cheminDeBrasserie('Ninkasi Brignais')}index.html`)
+    expect(cheminDeBrasserie('Ninkasi Brignais')).toBe('brasseries/ninkasi-brignais/')
   })
 
-  it('data/ : une page par fiche, une par département, le sommaire et le plan', () => {
+  // §4ter : le plan du site et les pages par département (S432) nomment ces pages ; ils doivent les nommer toutes, à leur adresse.
+  it('le plan du site nomme chaque page de brasserie, et la page d’un département y renvoie', () => {
     const fiches = donnees()
-    const { fichiers } = toutesLesPages(fiches)
-    const departements = new Set(fiches.map((b) => b.d))
-    expect([...fichiers.keys()].filter((f) => f.startsWith('b/'))).toHaveLength(fiches.length)
-    expect([...fichiers.keys()].filter((f) => /^d\/[^/]+\/index\.html$/.test(f))).toHaveLength(departements.size)
-    expect(fichiers.has('d/index.html')).toBe(true)
-    expect(fichiers.get('sitemap.xml')?.match(/<url>/g)).toHaveLength(fiches.length + departements.size + 2)
+    const ecrites = pagesDepartements(fiches)
+    const plan = ecrites.find((p) => p.chemin === 'sitemap.xml')?.contenu ?? ''
+    for (const p of pagesDeBrasseries(fiches)) expect(plan).toContain(`<loc>${ADRESSE_PUBLIQUE}${p.chemin.replace(/index\.html$/, '')}</loc>`)
+    const rhone = ecrites.find((p) => p.chemin === 'departements/69/index.html')?.contenu ?? ''
+    expect(rhone).toContain('<a href="../../brasseries/ninkasi-brignais/">Sa page</a>')
+    expect(rhone).toContain(`"url":"${ADRESSE_PUBLIQUE}brasseries/ninkasi-brignais/"`)
   })
 
   it('l’adresse publique est celle qu’index.html annonce', () => {
     expect(readFileSync('index.html', 'utf8')).toContain(`<meta property="og:url" content="${ADRESSE_PUBLIQUE}" />`)
+  })
+
+  // §4ter : le service worker écrit ces deux dossiers à la main (il ne peut rien importer).
+  it('le service worker nomme les dossiers des pages statiques', () => {
+    expect(readFileSync('public/sw.js', 'utf8')).toContain(`/^(${DOSSIER}|${DOSSIER_DES_BRASSERIES})\\//`)
   })
 })

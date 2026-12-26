@@ -181,12 +181,14 @@ self.addEventListener('fetch', (event) => {
   if (request.method !== 'GET') return
   const url = new URL(request.url)
   if (request.mode === 'navigate') {
-    // Une page statique (S411 : `b/<id>/`, `d/<code>/`) n'a pas
-    // l'application pour secours : servie à cette adresse, `index.html`
-    // chercherait ses fichiers sous `b/<id>/assets/` et resterait blanche.
+    // Les pages par département (S432) et par brasserie (S411) ne sont pas
+    // l'application : hors ligne, `index.html` servi à leur place
+    // chercherait ses fichiers au mauvais endroit (chemins relatifs) et
+    // resterait blanc. Sans repli : la page déjà vue vient du cache, une
+    // page jamais vue échoue franchement.
     const sousLaPortee = url.pathname.slice(new URL(self.registration.scope).pathname.length)
-    const statique = /^(b|d)\//.test(sousLaPortee)
-    event.respondWith(reseauPuisCache(event, request, statique ? undefined : './index.html'))
+    const estApplication = !/^(departements|brasseries)\//.test(sousLaPortee)
+    event.respondWith(reseauPuisCache(event, request, estApplication ? './index.html' : undefined))
     return
   }
   if (url.origin === self.location.origin) {

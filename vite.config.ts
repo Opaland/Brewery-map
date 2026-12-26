@@ -10,6 +10,7 @@ import { viderDist } from './build/vider-dist.ts'
 import { decouperDonnees } from './build/decouper-donnees.ts'
 import { sansCle } from './build/sans-cle.ts'
 import { motDuMois } from './build/mot-du-mois.ts'
+import { pagesParDepartement } from './build/pages-departements.ts'
 import { pagesStatiques } from './build/pages-statiques.ts'
 
 export default defineConfig({
@@ -17,7 +18,7 @@ export default defineConfig({
   // Repris de Sentiers, où ce réglage évite par construction le piège du
   // chemin de base GitHub Pages.
   base: './',
-  plugins: [viderDist(), themeAuChoixPlugin(), react(), validerDonnees(), decouperDonnees(), validerDonneesOsm(), precacheServiceWorker(), politiqueDeSecurite(), prechargerCoucheOsm(), motDuMois(), pagesStatiques(), sansCle()],
+  plugins: [viderDist(), themeAuChoixPlugin(), react(), validerDonnees(), decouperDonnees(), validerDonneesOsm(), precacheServiceWorker(), politiqueDeSecurite(), prechargerCoucheOsm(), motDuMois(), pagesParDepartement(), pagesStatiques(), sansCle()],
   test: {
     // S236 : l'étage « composants » (jsdom, choisi par fichier).
     include: ['tests/unit/**/*.test.ts', 'tests/composants/**/*.test.tsx'],

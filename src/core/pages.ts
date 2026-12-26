@@ -10,8 +10,9 @@ import { estLienWeb } from './lien'
 import type { Brasserie } from './schema'
 
 /**
- * Les pages statiques (S411, #380) : une par brasserie et une par
- * département, écrites au build (`build/pages-statiques.ts`), pour qu'un
+ * Les pages de brasserie (S411, #380) : une par fiche, écrites au build
+ * (`build/pages-statiques.ts`), à côté des pages par département (S432,
+ * `build/pages-departements.ts`) qui y renvoient, pour qu'un
  * moteur de recherche puisse lire ce que l'application ne montre qu'après
  * avoir exécuté son script. Elles ne portent aucun script et ne disent que
  * ce que la fiche porte (§0) ; l'application reste l'endroit où l'on
@@ -161,7 +162,7 @@ export function donneesStructurees(b: Brasserie, adresse: string): Record<string
 }
 
 interface Gabarit {
-  /** Le chemin de la page sous l'adresse publique : « b/ninkasi-brignais/ ». */
+  /** Le chemin de la page sous l'adresse publique : « brasseries/ninkasi-brignais/ ». */
   chemin: string
   /** De la page à la racine de l'application : « ../../ ». */
   racine: string
@@ -200,7 +201,7 @@ ${donnees === undefined ? '' : `<script type="application/ld+json">${jsonPourScr
 ${corps}
 </main>
 <footer>
-<p>${lien(`${racine}d/`, 'Toutes les brasseries, par département')} · ${lien(racine, 'Ouvrir l’application')}</p>
+<p>${lien(`${racine}departements/`, 'Toutes les brasseries, par département')} · ${lien(racine, 'Ouvrir l’application')}</p>
 <p>Mousse de Poche dit, quand une source l’établit, si l’on peut acheter ou boire sur place dans une brasserie artisanale, et cite cette source. Sans compte, sans traceur.</p>
 <p class="mention">${echapper(MENTION_SANITAIRE)}</p>
 </footer>
@@ -223,9 +224,9 @@ function descriptionDe(b: Brasserie): string {
 /** La page d'une brasserie. `id` est son identifiant d'adresse. */
 export function pageDeBrasserie(b: Brasserie, id: string): string {
   const racine = '../../'
-  const chemin = `b/${id}/`
+  const chemin = `${DOSSIER_DES_BRASSERIES}/${id}/`
   const actif = enActivite(b)
-  const parties: string[] = [`<h1>${echapper(b.n)}</h1>`, `<p class="lieu">Brasserie à ${echapper(b.c)}, ${lien(`${racine}d/${b.d}/`, nomDuDepartement(b.d))}</p>`]
+  const parties: string[] = [`<h1>${echapper(b.n)}</h1>`, `<p class="lieu">Brasserie à ${echapper(b.c)}, ${lien(`${racine}departements/${b.d}/`, nomDuDepartement(b.d))}</p>`]
   if (b.fermee !== undefined) {
     parties.push(
       `<p class="etat"><strong>Fermée</strong>, d’après ${lienSortant(b.fermee.source, hoteDeSource(b.fermee.source) ?? b.fermee.source)}, lu le ${dateEnMots(b.fermee.verifieLe)}.</p>`,
@@ -271,81 +272,30 @@ export function pageDeBrasserie(b: Brasserie, id: string): string {
   })
 }
 
-const parNom = (a: Brasserie, b: Brasserie) => a.c.localeCompare(b.c, 'fr') || a.n.localeCompare(b.n, 'fr')
+/** Le dossier des pages de brasserie, sous la racine du site ; le service worker le nomme aussi (`public/sw.js`), un test les tient d'accord. */
+export const DOSSIER_DES_BRASSERIES = 'brasseries'
 
-function ligneDeListe(b: Brasserie, id: string, racine: string): string {
-  const etat = !enActivite(b) ? 'fermée' : enPhrase(CATEGORIES[b.cat])
-  return `<li>${lien(`${racine}b/${id}/`, b.n)}, ${echapper(b.c)} : ${etat}</li>`
+/** Le chemin de la page d'une fiche, sous la racine du site : « brasseries/ninkasi-brignais/ ». */
+export function cheminDeBrasserie(nom: string): string {
+  return `${DOSSIER_DES_BRASSERIES}/${identifiantDAdresse(nom)}/`
 }
 
-/** La page d'un département : ses fiches, par commune puis par nom. */
-export function pageDeDepartement(code: string, fiches: readonly Brasserie[], ids: ReadonlyMap<string, string>): string {
-  const racine = '../../'
-  const nom = nomDuDepartement(code)
-  const lignes = [...fiches].sort(parNom).map((b) => ligneDeListe(b, ids.get(b.n) ?? identifiantDAdresse(b.n), racine))
-  const n = fiches.filter(enActivite).length
-  const fermees = fiches.length - n
-  const compte = n === 1 ? '1 brasserie artisanale' : `${String(n)} brasseries artisanales`
-  const etFermees = fermees === 0 ? '' : fermees === 1 ? ', et 1 fermée' : `, et ${String(fermees)} fermées`
-  return page({
-    chemin: `d/${code}/`,
-    racine,
-    titre: `Brasseries artisanales : ${nom} · Mousse de Poche`,
-    description: `${compte} dans le département ${nom} : où acheter, où boire sur place, quand une source l’établit.`,
-    corps: [
-      `<h1>Brasseries artisanales : ${echapper(nom)}</h1>`,
-      `<p>${compte}${etFermees}. « À confirmer » : ce qu’on peut y faire n’est pas encore établi.</p>`,
-      `<p><a class="bouton" href="${racine}">Ouvrir l’application</a></p>`,
-      `<ul class="liste">${lignes.join('\n')}</ul>`,
-    ].join('\n'),
-  })
+export interface PageEcrite {
+  /** Chemin sous la racine du site, sans barre au début : `brasseries/<id>/index.html`. */
+  chemin: string
+  contenu: string
 }
 
-/** Le sommaire : un lien par département qui a des fiches, dans l'ordre des codes ; `comptes` ne compte que les brasseries en activité. */
-export function pageDesDepartements(comptes: ReadonlyMap<string, number>): string {
-  const racine = '../'
-  const codes = [...comptes.keys()].sort((a, b) => a.localeCompare(b, 'fr'))
-  const total = [...comptes.values()].reduce((s, n) => s + n, 0)
-  return page({
-    chemin: 'd/',
-    racine,
-    titre: 'Brasseries artisanales de France, par département · Mousse de Poche',
-    description: `${String(total)} brasseries artisanales dans ${String(codes.length)} départements : où acheter, où boire sur place, quand une source l’établit.`,
-    corps: [
-      '<h1>Brasseries artisanales, par département</h1>',
-      `<p>${String(total)} brasseries dans ${String(codes.length)} départements.</p>`,
-      `<p><a class="bouton" href="${racine}">Ouvrir l’application</a></p>`,
-      `<ul class="liste">${codes.map((c) => `<li>${lien(`${c}/`, nomDuDepartement(c))} : ${String(comptes.get(c) ?? 0)}</li>`).join('\n')}</ul>`,
-    ].join('\n'),
-  })
-}
-
-/** Le plan du site (sitemaps.org) : l'accueil et chaque chemin donné. */
-export function planDuSite(chemins: readonly string[]): string {
-  const urls = ['', ...chemins].map((c) => `<url><loc>${echapper(`${ADRESSE_PUBLIQUE}${c}`)}</loc></url>`)
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`
-}
-
-export interface PagesEcrites {
-  /** Chemin sous `dist/` → contenu. */
-  fichiers: Map<string, string>
-  ids: Map<string, string>
-}
-
-/** Toutes les pages et le plan du site, à partir des fiches de `data/`. */
-export function toutesLesPages(brasseries: readonly Brasserie[]): PagesEcrites {
+/**
+ * Une page par fiche de `data/`, fermées comprises (leur page dit « Fermée »).
+ * Échoue si deux noms donnent la même adresse (`identifiants`).
+ */
+export function pagesDeBrasseries(brasseries: readonly Brasserie[]): PageEcrite[] {
   const ids = identifiants(brasseries)
-  const fichiers = new Map<string, string>()
-  const parDep = new Map<string, Brasserie[]>()
-  for (const b of brasseries) {
-    fichiers.set(`b/${ids.get(b.n) ?? ''}/index.html`, pageDeBrasserie(b, ids.get(b.n) ?? ''))
-    parDep.set(b.d, [...(parDep.get(b.d) ?? []), b])
-  }
-  for (const [code, fiches] of parDep) fichiers.set(`d/${code}/index.html`, pageDeDepartement(code, fiches, ids))
-  fichiers.set('d/index.html', pageDesDepartements(new Map([...parDep].map(([c, f]) => [c, f.filter(enActivite).length]))))
-  const chemins = [...fichiers.keys()].map((f) => f.replace(/index\.html$/, '')).sort()
-  fichiers.set('sitemap.xml', planDuSite(chemins))
-  return { fichiers, ids }
+  return brasseries.map((b) => {
+    const id = ids.get(b.n) ?? ''
+    return { chemin: `${DOSSIER_DES_BRASSERIES}/${id}/index.html`, contenu: pageDeBrasserie(b, id) }
+  })
 }
 
 export { POLITIQUE_DES_PAGES, identifiantDAdresse, identifiants }

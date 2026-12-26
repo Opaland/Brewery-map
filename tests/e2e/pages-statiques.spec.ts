@@ -4,30 +4,29 @@ import { POLITIQUE_DES_PAGES, identifiantDAdresse } from '../../src/core/adresse
 import { expect, test } from './position'
 
 /**
- * S411 (#380) : une page statique par brasserie et par département, écrites
- * au build pour qu'un moteur de recherche lise ce que l'application ne
+ * S411 (#380) : une page statique par brasserie, écrite au build à côté des
+ * pages par département (S432, `pages-departements.spec.ts`), pour qu'un moteur de recherche lise ce que l'application ne
  * montre qu'après son script.
  */
 interface Ligne {
   n: string
   d: string
   cat: number
+  fermee?: unknown
 }
 const DONNEES = JSON.parse(readFileSync('data/breweries.json', 'utf8')) as Ligne[]
 const NOM = 'Ninkasi Brignais'
-const PAGE = `/b/${identifiantDAdresse(NOM)}/`
+const PAGE = `/brasseries/${identifiantDAdresse(NOM)}/`
 
-test('le build écrit une page par fiche, une par département, le sommaire et le plan du site (CA7)', () => {
-  const brasseries = readdirSync('dist/b')
+test('le build écrit une page par fiche, et le plan du site les nomme avec les départements (CA7)', () => {
+  const brasseries = readdirSync('dist/brasseries')
   expect(brasseries).toHaveLength(DONNEES.length)
-  for (const id of brasseries) expect(existsSync(`dist/b/${id}/index.html`), id).toBe(true)
-  const departements = [...new Set(DONNEES.map((b) => b.d))]
-  for (const d of departements) expect(existsSync(`dist/d/${d}/index.html`), d).toBe(true)
-  expect(existsSync('dist/d/index.html')).toBe(true)
-  const plan = readFileSync('dist/sitemap.xml', 'utf8')
-  expect(plan.match(/<url>/g)).toHaveLength(DONNEES.length + departements.length + 2)
-  // La couche OpenStreetMap, non vérifiée, n'a pas de page : rien d'autre sous b/.
+  for (const id of brasseries) expect(existsSync(`dist/brasseries/${id}/index.html`), id).toBe(true)
+  // La couche OpenStreetMap, non vérifiée, n'a pas de page : rien d'autre sous brasseries/.
   expect(new Set(brasseries)).toEqual(new Set(DONNEES.map((b) => identifiantDAdresse(b.n))))
+  const plan = readFileSync('dist/sitemap.xml', 'utf8')
+  const departements = new Set(DONNEES.filter((b) => b.fermee === undefined).map((b) => b.d))
+  expect(plan.match(/<url>/g)).toHaveLength(DONNEES.length + departements.size + 2)
 })
 
 test('les pages ne sont pas dans le précache : le premier écran ne les charge pas (CA11)', () => {
@@ -35,7 +34,7 @@ test('les pages ne sont pas dans le précache : le premier écran ne les charge 
   const liste = /self\.__PRECACHE__ = (\[[^\]]*\])/.exec(sw)?.[1] ?? '[]'
   const fichiers = JSON.parse(liste) as string[]
   expect(fichiers.length).toBeGreaterThan(5)
-  expect(fichiers.filter((f) => /^\.\/(b|d)\//.test(f) || f.includes('sitemap') || f.includes('pages.css'))).toEqual([])
+  expect(fichiers.filter((f) => /^\.\/(brasseries|departements)\//.test(f) || f.includes('sitemap') || f.includes('pages.css'))).toEqual([])
 })
 
 test.describe('une page statique', () => {
@@ -98,21 +97,20 @@ test.describe('une page statique', () => {
     await expect(page.getByTestId('fiche').getByRole('heading', { name: NOM })).toBeVisible()
   })
 
-  test('mène à son département, puis au sommaire, par des liens ordinaires', async ({ page }) => {
+  test('mène à son département, qui renvoie à elle, par des liens ordinaires', async ({ page }) => {
     await page.goto(PAGE)
     await page.locator('main').getByRole('link', { name: /Rhône \(69\)/ }).click()
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Brasseries artisanales : Rhône (69)')
-    await expect(page.getByRole('link', { name: NOM })).toBeVisible()
+    await page.locator('article', { has: page.getByRole('heading', { name: NOM, exact: true }) }).getByRole('link', { name: 'Sa page' }).click()
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(NOM)
     await page.getByRole('link', { name: 'Toutes les brasseries, par département' }).click()
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Brasseries artisanales, par département')
-    const departements = new Set(DONNEES.map((b) => b.d)).size
-    await expect(page.locator('ul.liste li')).toHaveCount(departements)
+    await expect(page).toHaveURL(/\/departements\/$/)
   })
 
   for (const schema of ['light', 'dark'] as const) {
     test(`n’a aucune violation d’accessibilité mesurable (thème ${schema === 'light' ? 'clair' : 'sombre'})`, async ({ page }) => {
       await page.emulateMedia({ colorScheme: schema })
-      for (const chemin of [PAGE, '/d/69/', '/d/']) {
+      for (const chemin of [PAGE, '/brasseries/brasserie-st-rieul/']) {
         await page.goto(chemin)
         const { violations } = await new AxeBuilder({ page }).analyze()
         expect(violations.map((v) => `${chemin} ${v.id}`)).toEqual([])
@@ -125,12 +123,4 @@ test.describe('une page statique', () => {
     await page.goto(PAGE)
     await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320)
   })
-})
-
-test('l’accueil mène aux pages par un lien ordinaire (CA10)', async ({ page }) => {
-  await page.goto('/')
-  const lien = page.getByTestId('lien-departements')
-  await expect(lien).toHaveAttribute('href', 'd/')
-  await lien.click()
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Brasseries artisanales, par département')
 })

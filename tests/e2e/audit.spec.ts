@@ -1,5 +1,5 @@
 import { expect, test } from './position'
-import { ouvrirDepart, sansTuiles, versLaCarte } from './reseau'
+import { choisirCommune, ouvrirDepart, sansTuiles, versLaCarte } from './reseau'
 
 /** S26 — corrections de l'audit applicatif (docs/AUDIT.md). */
 test.beforeEach(async ({ page }) => {
@@ -31,12 +31,8 @@ for (const largeur of [320, 412]) {
 
 test('M2 — depuis Paris, « Lyon » : le bouton nomme ce qui est cherché, et trouve Lyon', async ({ page }) => {
   await page.goto('/')
-  // Paris depuis Brignais : une commune proche répond en partie, le bouton
-  // élargit — comme le ferait la personne.
-  await ouvrirDepart(page)
-  await page.getByTestId('commune-depart').fill('paris')
-  await page.getByTestId('chercher-partout').click()
-  await page.getByRole('option', { name: 'Paris (75)', exact: true }).click()
+  // Sans départ choisi, « paris » se cherche dans toute la France (S433).
+  await choisirCommune(page, 'paris', 'Paris (75)')
   await ouvrirDepart(page)
   await page.getByTestId('commune-depart').pressSequentially('lyon', { delay: 40 })
   const bouton = page.getByTestId('chercher-partout')

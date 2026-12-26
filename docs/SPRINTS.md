@@ -3365,6 +3365,18 @@ Story : `docs/stories/S429.md`.
 
 `texteComparable` ne garde d'un lien Markdown que son texte, dans l'extrait comme dans la page : l'adresse ne prouve rien. Un extrait rendu par `web_fetch` se retrouve ainsi sur la page HTML. La revue adverse a refusé un premier correctif qui laissait l'adresse prouver un style ou une catégorie. Story : `docs/stories/S430.md`.
 
-## S411 — Une page par brasserie et par département *(26/12, demande de Cédric : « regarde si l'application doit prendre un virage », #380)*
+## S431 — Un jour ouvert sans heures s'annonce *(26/12, #456, Hugo)*
 
-Revue stratégique du jour (`docs/REVUE-STRATEGIQUE-2026-12-26.md`, cinq regards dont une persona nouvelle, Chloé) : l'application est introuvable, une seule page, des fiches derrière un fragment qu'aucun moteur ne lit. Le build écrit maintenant `b/<id>/` pour chaque fiche de `data/`, `d/<code>/` pour chaque département, un sommaire `d/` et `sitemap.xml` (`src/core/pages.ts`, `build/pages-statiques.ts`). Chaque page dit seulement ce que la fiche porte, avec la mention sanitaire, des données structurées `Brewery` et un lien qui ouvre l'application sur la fiche. Aucun script, rien hors de l'origine, hors du précache. L'adresse se tire du nom, qu'un lot ne peut pas changer : `data/` n'est pas touché, et le reste de #192 (favoris par identifiant) reste à faire. Revue adverse : cinq trouvailles corrigées (un test qui ne pouvait pas échouer, deux phrases trop affirmatives, les fiches fermées, le service worker sans test). Story : `docs/stories/S411.md`.
+Quand la semaine n'a aucun créneau mais un jour « heures non précisées », la fiche nomme ce jour au lieu de dire que la source ne dit pas quand elle rouvre. Story : `docs/stories/S431.md`.
+
+## Revue stratégique du 26/12, et S432 à S434 *(demande de Cédric du 26/12)*
+
+Demande de Cédric : regarder si l'application doit prendre un virage, et la faire avancer. Revue : `docs/REVUE-STRATEGIQUE-2026-12-26.md` (une persona nouvelle, Nora ; la découvrabilité ; les données ; un regard d'architecte). Verdict : ne rien refaire, changer de cap vers « faire trouver, faire répondre, tenir à jour » ; sept questions à Cédric.
+
+- **S434** : la ligne de liste dit l'heure de fin quand c'est ouvert, et la prochaine ouverture quand c'est fermé (`etatPourLaListe`, `quandProchaine` partagée avec la fiche). Story : `docs/stories/S434.md`.
+- **S432** : une page par département, lisible sans JavaScript, écrite au build (`build/pages-departements.ts`), avec un index et `sitemap.xml` ; hors du précache ; le service worker ne les remplace pas par l'application hors ligne. Story : `docs/stories/S432.md`.
+- **S433** : sans départ choisi, la recherche de commune lit toute la France dans l'ordre de la population (« Nantes » trouve Nantes, et non Nantes-en-Ratier près de Brignais). Story : `docs/stories/S433.md`.
+
+## S411 — Une page par brasserie *(26/12, demande de Cédric : « regarde si l'application doit prendre un virage », #380)*
+
+Suite de S432 le même jour (plusieurs sessions travaillaient en parallèle sur la demande de Cédric ; les pages par département de celle-ci ont laissé la place à celles de S432). Le build écrit `brasseries/<id>/` pour chaque fiche de `data/` (`src/core/pages.ts`, `build/pages-statiques.ts`) : ce que la fiche porte et rien d'autre, la mention sanitaire, des données structurées `Brewery`, un lien qui ouvre l'application sur la fiche. Les pages par département y renvoient (« Sa page »), et le plan du site les nomme toutes. Aucun script, rien hors de l'origine, hors du précache. L'adresse se tire du nom, qu'un lot ne peut pas changer : `data/` n'est pas touché, et le reste de #192 (favoris par identifiant) reste à faire. Revue adverse : cinq trouvailles corrigées (un test qui ne pouvait pas échouer, deux phrases trop affirmatives, les fiches fermées, le service worker sans test). Story : `docs/stories/S411.md`.
