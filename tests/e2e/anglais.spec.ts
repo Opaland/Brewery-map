@@ -12,7 +12,7 @@ import { ouvrirRepliFinal, sansTuiles, versLaCarte } from './reseau'
 async function texteSansCitations(page: Page, testId: string): Promise<string> {
   return page.getByTestId(testId).evaluate((el) => {
     const copie = el.cloneNode(true) as HTMLElement
-    copie.querySelectorAll('.ligne-note').forEach((n) => {
+    copie.querySelectorAll('.ligne-note, .fiche-source-dit [lang="fr"]').forEach((n) => {
       n.remove()
     })
     return copie.innerText
@@ -65,9 +65,11 @@ test.describe('navigateur en anglais', () => {
     await expect(bloc).not.toContainText('(in French)')
     await expect(bloc.locator('[lang="fr"]')).toHaveCount(0)
     // Garde : la note d'une fiche du fichier reste une citation, en français.
-    const citee = page.locator('button.ligne').first()
-    await expect(citee.locator('.ligne-note')).toContainText('(in French)')
-    await expect(citee.locator('.ligne-note [lang="fr"]')).toHaveCount(1)
+    // S486 (#472) : cette citation se lit dans la fiche, plus sur la ligne.
+    await page.locator('button.ligne:not(.cat-0)').first().click()
+    const citee = page.getByTestId('fiche-source-dit')
+    await expect(citee).toContainText('(in French)')
+    await expect(citee.locator('[lang="fr"]')).toHaveCount(1)
   })
 
   test('S480 : l’affichette d’un point OpenStreetMap reste en français, raison comprise (S49)', async ({ page }) => {

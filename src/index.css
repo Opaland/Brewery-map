@@ -166,6 +166,17 @@ a { color: inherit; }
 
 .ligne-lieu { color: var(--encre-douce); font-size: var(--taille-1); }
 .ligne-note { font-size: var(--taille-1); }
+/* S486 (#472, choix de Cédric du 26/12) : fermée, une ligne « À confirmer »
+   peint sa raison sur une ligne de texte ; ouverte, ou imprimée, en entier.
+   `min-width: 0` : sans lui, la cellule de grille s'élargit au texte. */
+@media screen {
+  .ligne[aria-expanded='false'] .ligne-note {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
 .badge-osm { color: var(--encre-douce); }
 .badge-fermee { font-weight: 700; }
 

@@ -277,7 +277,7 @@ test('Inès : chercher, ouvrir la fiche et la parcourir au clavier seul', async 
   // Depuis S399, le téléphone est dans les actions de tête : « Joindre la
   // brasserie » se tait quand il n'a rien d'autre à dire, et la provenance
   // est dans le repli final, dont le résumé se lit en fin de fiche.
-  await expect(page.getByTestId('fiche').getByRole('heading', { level: 4 })).toHaveText(['Horaires', 'Y aller', 'Pour moi'])
+  await expect(page.getByTestId('fiche').getByRole('heading', { level: 4 })).toHaveText(['Ce que dit la source', 'Horaires', 'Y aller', 'Pour moi'])
   await expect(page.getByRole('region', { name: 'Fiche de Caribrew' })).toHaveCount(1)
 
   // Échap n'est pas promis : la ligne se referme comme elle s'est ouverte.
@@ -474,7 +474,7 @@ test('le nom lu d’une ligne marque des pauses entre ses parties', async ({ pag
   await page.clock.setFixedTime(new Date('2026-10-23T17:00:00Z'))
   await ouvrir(page)
   await expect(ligne(page, /Caribrew/)).toHaveAccessibleName(
-    /^Caribrew ?, Soucieu-en-Jarrest \(69\) · .+ km ?, Ouvert au public maintenant, jusqu’à 22 h 30, sous réserve ?, Acheter et consommer sur place ?, Ce que dit la source : /,
+    /^Caribrew ?, Soucieu-en-Jarrest \(69\) · .+ km ?, Ouvert au public maintenant, jusqu’à 22 h 30, sous réserve ?, Acheter et consommer sur place ?$/,
   )
 })
 

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type RefObject } from 'react'
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type RefObject, type SyntheticEvent } from 'react'
 import { lirePreferences, type Note, type Visite } from './core/preferences'
 
 /*
@@ -265,4 +265,76 @@ function abonnerALaMinute(prevenir: () => void): () => void {
     abonnes.delete(prevenir)
     if (abonnes.size === 0) window.clearInterval(minuterie)
   }
+}
+
+/**
+ * S486 (#472, choix de Cédric du 26/12 : « la liste remonte à l'écran après
+ * un filtre ») : « Plus de filtres » déplié, la liste commence sous l'écran,
+ * et seul le compte disait l'effet d'une case. Après un geste sur un filtre
+ * qui change la liste, la première ligne est amenée à l'écran, au-dessus de
+ * la barre du compte.
+ *
+ * Tranché à la présentation (§2), pistes écartées :
+ * - amener le haut de la liste en haut de l'écran : les filtres disparaissent
+ *   d'un coup, alors qu'on en coche souvent plusieurs ; la première ligne
+ *   seule fait le plus petit défilement qui montre un résultat ;
+ * - défiler aussi au clavier : le contrôle qui a le focus sortirait de
+ *   l'écran (WCAG 2.4.11). Le dernier geste dit qui conduit, une touche ou
+ *   un pointeur ; `:focus-visible` ne le dit pas : sous Chromium, une liste
+ *   déroulante touchée du doigt y répond vrai (revue adverse S486) ;
+ * - défiler pendant la frappe ou le réglage du rayon : la page bougerait
+ *   sous le doigt à chaque lettre.
+ * Le focus ne bouge jamais.
+ *
+ * `cle` : la suite des brasseries affichées ; un geste qui la laisse telle
+ * quelle ne fait rien défiler. Rend le gestionnaire à poser sur la zone des
+ * filtres (`onChange`, `onClick`).
+ */
+export function useListeApresFiltre(cle: string, barre: RefObject<HTMLElement>): (e: SyntheticEvent) => void {
+  const geste = useRef(false)
+  const auClavier = useRef(false)
+  const vue = useRef(cle)
+  useEffect(() => {
+    const touche = () => {
+      auClavier.current = true
+    }
+    const pointeur = () => {
+      auClavier.current = false
+    }
+    window.addEventListener('keydown', touche, true)
+    window.addEventListener('pointerdown', pointeur, true)
+    return () => {
+      window.removeEventListener('keydown', touche, true)
+      window.removeEventListener('pointerdown', pointeur, true)
+    }
+  }, [])
+  useEffect(() => {
+    const change = vue.current !== cle
+    vue.current = cle
+    // Un geste qui n'a rien changé à la liste est oublié au rendu suivant.
+    const demande = geste.current
+    geste.current = false
+    if (!demande || !change) return
+    const ligne = document.querySelector('[data-testid="liste"] > li')
+    if (ligne === null) return
+    const cadre = ligne.getBoundingClientRect()
+    const b = barre.current
+    const limite = b === null || b.hasAttribute('data-decollee') ? window.innerHeight : b.getBoundingClientRect().top
+    // Déjà à l'écran : rien à faire. « À l'écran » = son nom se lit au-dessus
+    // de la barre ; pas de seuil en pixels, le nom dit quelle brasserie c'est.
+    const nom = ligne.querySelector('.ligne-nom') ?? ligne
+    if (nom.getBoundingClientRect().bottom <= limite) return
+    // Jamais plus que ce qui garde le haut de la ligne à l'écran.
+    window.scrollBy({ top: Math.min(cadre.bottom - limite, cadre.top), behavior: 'instant' })
+  })
+  return useCallback((e: SyntheticEvent) => {
+    const cible = e.target
+    if (!(cible instanceof HTMLElement)) return
+    const filtre =
+      e.type === 'click'
+        ? cible.closest('button[aria-pressed]') !== null
+        : cible instanceof HTMLSelectElement ||
+          (cible instanceof HTMLInputElement && (cible.type === 'checkbox' || cible.type === 'radio'))
+    if (filtre && !auClavier.current) geste.current = true
+  }, [])
 }

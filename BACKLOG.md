@@ -596,6 +596,15 @@ Le détail et les preuves sont dans `docs/REVUE-ENSEMBLE.md`.
 - La partie « Y aller » d'une fiche fermée ne rappelle pas la fermeture (Bernard).
 - Texte à 130 % sur 320 px : la ligne « Fermée » fait défiler l'aperçu de la carte de l'intérieur (234 px pour 224), mesuré dans un Chromium émulé (Bernard).
 
+## Restes de S486 (#472, lignes compactes)
+
+- **Question à Cédric** (revue adverse) : coupée à une ligne, la raison d'un « À confirmer » perd souvent sa réserve, qui est à la fin de la note. Mesuré à 412 px : Coldie Brewery peint « Bar de quartier confirmé en 2018, vente » et perd « à emporter non citée. Source ancienne. » ; à 320 px et 200 % de texte il reste « Pourquoi : Aucun ». La raison entière est dans le nom lu, à l'ouverture et à l'impression. Trois voies : garder ; deux lignes ; une « raison courte » écrite fiche par fiche dans `data/`, par lots.
+- « ses horaires en tableau (la note en cite) » (`src/core/fiche.ts`) : la fiche appelle maintenant cette note « Ce que dit la source » ; le mot « note » n'y désigne plus que « Ma note » (Inès).
+- La fiche d'une brasserie du fichier « À confirmer » ne redit pas la raison : elle est sur la ligne, au-dessus du titre de la fiche (Inès).
+- Après un filtre, une seule ligne vient à l'écran ; le filtre touché peut sortir par le haut (Hugo, accepté : arbitrage écrit dans `useListeApresFiltre`).
+- Non essayé : le défilement sous Firefox et Safari, sur un vrai téléphone, et avec un lecteur d'écran qui active une case sans touche (TalkBack, VoiceOver) : la page défilerait.
+- Un filtre qui vide la liste ne fait rien défiler ; le compte, collé en bas, le dit.
+
 ## Restes de S468 (26/12)
 
 - **Données** : 25 fiches de catégorie 1 ou 4 (sur 195 avec horaires) n'ont que des blocs « vente » ; avec « Boire sur place », elles ne passent plus « Ouvertes ce week-end » ni « Ouvertes maintenant ». Pour quatre au moins (Brasserie Cheval, The Baboon, La Boussole, Naùera), la note ou la remarque dit que le bar suit ces heures : un lot qui ajoute le bloc « accueil » là où la source le dit (règle de Cédric du 18/10, PR listant les lignes). Relevé par la relecture adverse, les 25 notes non relues une à une.

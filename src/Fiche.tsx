@@ -323,6 +323,19 @@ export function Fiche({
       </div>
       <EnBref brasserie={brasserie} sansCategorie />
       <CeQuiManque brasserie={brasserie} />
+      {/* S486 (#472, choix de Cédric du 26/12) : la citation a quitté la ligne
+          de liste, elle se lit ici, entière. Libellé : décision de Cédric du
+          15/10, `note` n'est pas une note chiffrée. Pas en catégorie 0 : la
+          raison reste sur la ligne, ou dans le bloc d'une fiche OSM plus bas. */}
+      {brasserie.cat !== 0 && !estDeOsm(brasserie) && (
+        <div className="fiche-source-dit" data-testid="fiche-source-dit">
+          {/* Un titre : au lecteur d'écran, on y saute (Inès, revue S486). */}
+          <h4 className="fiche-titre">{t('Ce que dit la source')}</h4>
+          <p data-testid="fiche-source-texte">
+            <EnFrancais>{brasserie.note}</EnFrancais>
+          </p>
+        </div>
+      )}
       {/* Les mots du métier de la note, en langue courante (S295, Marie). */}
       {motsExpliques(brasserie.note).length > 0 && (
         <dl className="fiche-lexique" data-testid="fiche-lexique">
