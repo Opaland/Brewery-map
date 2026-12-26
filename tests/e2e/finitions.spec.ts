@@ -38,7 +38,9 @@ test('A23 : à 320 px, aucun mot d’une catégorie n’est coupé entre deux li
       const marche = document.createTreeWalker(caseEl, NodeFilter.SHOW_TEXT)
       for (let n = marche.nextNode(); n !== null; n = marche.nextNode()) {
         const texte = n.textContent ?? ''
-        for (const m of texte.matchAll(/\S+/g)) {
+        // Un passage à la ligne après un trait d'union (« week- / end ») est une
+        // césure normale, pas un mot coupé : chaque partie se mesure seule (S451).
+        for (const m of texte.matchAll(/[^\s-]+-?|-+/g)) {
           const r = document.createRange()
           r.setStart(n, m.index)
           r.setEnd(n, m.index + m[0].length)

@@ -111,9 +111,10 @@ a { color: inherit; }
   flex: none;
 }
 
-/* « À confirmer » : un anneau tireté, creux, cohérent avec la bande rayée de
-   sa ligne. La forme la distingue sans la couleur (S451). */
-.cat-0 .pastille { background: transparent; border: 2px dashed var(--cat-0); box-sizing: border-box; }
+/* « À confirmer » : un anneau creux. La forme la distingue sans la couleur
+   (S451). Piste écartée : l'anneau tireté, qui à 12 px se peignait en trois
+   arcs inégaux, comme un défaut de rendu (revues adverse et de design). */
+.cat-0 .pastille { background: transparent; border: 2px solid var(--cat-0); box-sizing: border-box; }
 .cat-1 .pastille { background: var(--cat-1); }
 .cat-2 .pastille { background: var(--cat-2); }
 .cat-3 .pastille { background: var(--cat-3); }
@@ -234,9 +235,9 @@ a { color: inherit; }
    La légende garde le bord blanc des marqueurs : sur le fond sombre de la
    page, c'est lui qui la détache. */
 .carte, .legende-carte { --cat-0: #a35200; --cat-1: #2e7d32; --cat-2: #1d5f9a; --cat-3: #5f6368; --cat-4: #6a3d9a; --carte-encre: #241c14; --carte-focus: #7a3410; }
-/* La légende de la carte montre le marqueur, qui reste plein (S451 : la
-   forme des marqueurs est une autre story, #364). */
-.legende-carte .cat-0 .pastille { background: var(--cat-0); border: 0; }
+/* Sur la carte, le marqueur « À confirmer » reste plein (la forme des
+   marqueurs est une autre story, #364) : sa légende et son aperçu aussi. */
+.legende-carte .cat-0 .pastille, .apercu-carte .cat-0 .pastille { background: var(--cat-0); border: 0; }
 @media (prefers-color-scheme: dark) {
   .legende-carte [class^='cat-'] .pastille { border: 2px solid var(--marqueur-bord); box-sizing: border-box; }
 }
@@ -493,8 +494,6 @@ ul.fiche-liens { list-style: none; margin: var(--espace-2) 0 0; padding: 0; }
   --texte-sur-entete: #fff;
   --entete-voile: rgba(255, 255, 255, 0.14);
   --entete-voile-bord: rgba(255, 255, 255, 0.55);
-  --ombre-logo: 0 2px 8px rgba(0, 0, 0, 0.25);
-  --ombre-champ: inset 0 1px 2px rgba(60, 40, 20, 0.05);
   --cuivre-appuye: #7a3410;
   --marqueur-bord: #fff;
   --ombre-marqueur: 0 1px 4px rgba(0, 0, 0, 0.35);
@@ -531,8 +530,7 @@ ul.fiche-liens { list-style: none; margin: var(--espace-2) 0 0; padding: 0; }
 
 :focus-visible { outline: 3px solid var(--cuivre-vif); outline-offset: 2px; }
 
-/* L'en-tête : une bande cuivrée, la marque, la promesse. Blanc sur #7a3410
-   et #9c4a17 : 9,03:1 et 6,17:1 (WCAG AA, calcul du 20/10). */
+/* L'en-tête : une bande cuivrée, la marque, la promesse. */
 .entete {
   margin: 0 calc(-1 * var(--espace-7));
   padding: var(--espace-8) var(--espace-7) var(--espace-7);
@@ -543,7 +541,7 @@ ul.fiche-liens { list-style: none; margin: var(--espace-2) 0 0; padding: 0; }
   color: var(--texte-sur-entete);
 }
 .entete .marque { display: flex; align-items: center; gap: var(--espace-6); }
-.entete .logo { width: 48px; height: 48px; border-radius: 12px; box-shadow: var(--ombre-logo); flex: none; }
+.entete .logo { width: 48px; height: 48px; border-radius: 12px; flex: none; }
 .entete h1 { font-family: var(--font-titre); font-weight: 700; font-size: var(--taille-6); line-height: 1.1; margin: 0; letter-spacing: -0.01em; }
 .entete .sous-titre { color: var(--texte-sur-entete); opacity: 1; margin-top: var(--espace-4); font-size: var(--taille-3); }
 .entete .champ-aide, .entete a, .entete button { color: var(--texte-sur-entete); }
@@ -572,7 +570,8 @@ ul.fiche-liens { list-style: none; margin: var(--espace-2) 0 0; padding: 0; }
    Saint-… ») : flottante, sur toute la largeur (revue S28, 4). */
 .depart legend, .categories legend { float: left; width: 100%; padding: 0; margin: 0 0 var(--espace-4); font-family: var(--font-titre); font-weight: 650; font-size: var(--taille-3); }
 /* Rien de choisi : le bloc s'annonce comme la première étape (S21). */
-.depart-a-choisir { border: 2px solid var(--cuivre); }
+/* À l'encre : au cuivre, il avait le dessin d'un champ au focus (S451). */
+.depart-a-choisir { border: 1px solid var(--encre); }
 .depart-a-choisir legend { font-size: var(--taille-4); }
 
 /* Boutons : pilules. Le premier geste (« Autour de moi ») en plein. */
@@ -617,17 +616,19 @@ button:disabled { opacity: 0.75; border-style: dashed; cursor: not-allowed; }
   cursor: pointer;
 }
 
-/* Champs. Bord à 3:1 au moins (WCAG 1.4.11) : 3,93:1 et 4,30:1 (revue S28,
+/* Champs. Bord à 3:1 au moins (WCAG 1.4.11) : 3,93:1 et 4,35:1 (revue S28, recalculé en S451,
    jeton --bord-champ). Le focus, le même anneau que partout. */
 .champ input[type='search'], .champ select {
   border-radius: var(--rayon-md);
   border: 1.5px solid var(--bord-champ);
   background: var(--blanc-carte);
-  box-shadow: var(--ombre-champ);
 }
 .champ input[type='search']:focus, .champ select:focus { outline: 3px solid var(--cuivre-vif); outline-offset: 2px; border-color: var(--cuivre); }
 .champ > span { font-weight: 600; }
-input[type='range'], input[type='checkbox'], input[type='radio'] { accent-color: var(--cuivre); }
+/* S451 : la coche dit une sélection, donc à l'encre ; le curseur est une
+   action, il garde le cuivre. */
+input[type='range'] { accent-color: var(--cuivre); }
+input[type='checkbox'], input[type='radio'] { accent-color: var(--encre); }
 /* S392 (#333) : la croix qui vide un champ de recherche, dessinée au cuivre
    plutôt qu'en bleu du navigateur (Chromium et Safari seuls la dessinent). */
 input[type='search']::-webkit-search-cancel-button {
@@ -661,8 +662,10 @@ input[type='search']::-webkit-search-cancel-button {
 .categories legend { width: 100%; }
 .categories .case {
   border: 1.5px solid var(--gris-vert-clair);
-  border-radius: var(--rayon-pilule);
-  padding: 0 var(--espace-4);
+  /* Pas une pilule : un libellé sur trois lignes sortait de sa courbe et
+     touchait le bord (revue de design S451). La pilule reste aux raccourcis. */
+  border-radius: var(--rayon-lg);
+  padding: var(--espace-2) var(--espace-4);
   background: var(--papier);
   font-size: var(--taille-1);
   font-weight: 500;
@@ -673,7 +676,8 @@ input[type='search']::-webkit-search-cancel-button {
 }
 /* « L'étiquette » (S451) : la sélection se dit à l'encre, plus au cuivre. Le
    fond reste clair : plein à l'encre, trois pastilles de catégorie sur cinq
-   tombaient sous 3:1 (2,5, 2,8 et 2,1, calculés). Le bord épaissit sans
+   tombaient sous 3:1 en clair (2,58, 2,84 et 2,25, calculés), et les cinq
+   en sombre (1,71 à 1,79). Le bord épaissit sans
    déplacer le texte : `box-shadow` intérieur, pas `border-width`. */
 .categories .case:has(input:checked) { border-color: var(--encre); background: var(--blanc-carte); box-shadow: inset 0 0 0 1px var(--encre); font-weight: 650; }
 /* Les deux raccourcis : une ligne à eux, des pilules ; plein quand actif. */
@@ -743,7 +747,8 @@ input[type='search']::-webkit-search-cancel-button {
   transition: border-color 140ms ease, transform 140ms ease;
 }
 @media (hover: hover) {
-  .ligne:hover { border-color: var(--encre-douce); }
+  /* `.liste` devant : `.ligne.cat-N`, plus bas, reprenait le bord gauche. */
+  .liste .ligne[aria-expanded='false']:hover { border-color: var(--encre-douce); }
 }
 .ligne-nom { font-family: var(--font-titre); font-size: var(--taille-4); font-weight: 650; line-height: 1.25; }
 .ligne-distance {
@@ -790,9 +795,9 @@ input[type='search']::-webkit-search-cancel-button {
 }
 /* L'option active se voit sans la couleur seule : bord et graisse (A20 :
    le fond pâle faisait 1,20:1 avec ses voisines). */
-.choix-commune-liste li.active { background: var(--cuivre-pale); border-left: 3px solid var(--cuivre); padding-left: calc(var(--espace-6) - 3px); font-weight: 600; }
+.choix-commune-liste li.active { background: var(--papier); border-left: 3px solid var(--encre); padding-left: calc(var(--espace-6) - 3px); font-weight: 600; }
 @media (hover: hover) {
-  .choix-commune-liste li:hover { background: var(--cuivre-pale); }
+  .choix-commune-liste li:hover { background: var(--papier); }
 }
 
 /* Les colonnes de la grille peuvent rétrécir sous leur contenu : à 200 % de
@@ -808,7 +813,7 @@ input[type='search']::-webkit-search-cancel-button {
 }
 
 @media (min-width: 900px) {
-  .entete { margin: 0; border-radius: 0 0 var(--rayon-lg) var(--rayon-lg); padding: var(--espace-8); }
+  .entete { margin: 0; padding: var(--espace-8); }
 }
 
 /* ── Revue UI/UX S28 : corrections mesurées ───────────────────────────── */
@@ -890,6 +895,9 @@ input[type='search']::-webkit-search-cancel-button {
 .plus-de-filtres > summary { display: list-item; min-height: 44px; padding: var(--espace-6) 0; line-height: 20px; cursor: pointer; font-weight: 600; }
 .plus-de-filtres[open] > summary { margin-bottom: var(--espace-4); }
 .plus-de-filtres-corps { display: grid; gap: var(--espace-6); padding-bottom: var(--espace-6); }
+/* Dans le repli, pas de cadre dans le cadre : un filet au-dessus suffit
+   (revue de design S451). */
+.plus-de-filtres-corps .categories, .plus-de-filtres-corps .depart { border: 0; border-top: 1px solid var(--gris-vert-clair); border-radius: 0; padding: var(--espace-6) 0 0; background: transparent; }
 /* S394 (#337) : le geste de l'état vide, décollé de sa phrase (revue adverse). */
 .etat-vide-actions { margin-top: var(--espace-4); }
 /* S393 (#335) : « Tout afficher », sous le repli, visible replié. */
@@ -935,9 +943,12 @@ input[type='search']::-webkit-search-cancel-button {
   align-items: center;
   gap: var(--espace-4);
   margin: var(--espace-4) 0;
-  background: color-mix(in srgb, var(--papier) 97%, transparent);
+  /* Opaque, et le filet sur toute la barre : à 97 %, les filets des lignes
+     se lisaient au travers, et le filet s'arrêtait avant « Carte » (S451). */
+  background: var(--papier);
+  border-top: 1px solid var(--gris-vert-clair);
 }
-.barre-compte .compte { position: static; margin: 0; flex: 1; min-width: 0; background: transparent; }
+.barre-compte .compte { position: static; margin: 0; flex: 1; min-width: 0; background: transparent; border-top: 0; backdrop-filter: none; }
 /* Trop haute (texte agrandi, annonce longue), elle se décolle : voir
    `useHauteurBarre` (revue globale du 19/10, A7). */
 .barre-compte[data-decollee] { position: static; }
@@ -1122,7 +1133,7 @@ input[type='search']::-webkit-search-cancel-button {
    « Y aller » ; un h3 caché nomme la fiche pour un lecteur d'écran. */
 .fiche h4.fiche-titre, .fiche h5.fiche-titre { margin: var(--espace-6) 0 var(--espace-2); font-size: var(--taille-3); line-height: 1.3; }
 .fiche h5.fiche-titre { font-size: var(--taille-2); margin-top: var(--espace-4); }
-.fiche-en-bref { margin-bottom: var(--espace-2); padding-bottom: var(--espace-6); border-bottom: 1px solid var(--cuivre-pale); }
+.fiche-en-bref { margin-bottom: var(--espace-2); padding-bottom: var(--espace-6); border-bottom: 1px solid var(--gris-vert-clair); }
 /* S308 : ce qui manque, dit une fois sous « En bref » ; la provenance en
    une phrase (cible de 44 px hors carte, comme les boutons :
    `accessibilite.spec.ts`). */

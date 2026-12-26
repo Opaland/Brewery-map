@@ -18,7 +18,7 @@ Une étiquette de bouteille imprimée : du papier, de l'encre, un seul cuivre.
 - Un filet d'un pixel à la place des ombres ; l'ombre reste à ce qui flotte
   (la liste des communes, l'aperçu de la carte, le lien d'évitement).
 - La forme dit la catégorie autant que la couleur : « À confirmer » est un
-  anneau tireté, creux.
+  anneau creux.
 - L'en-tête est d'un cuivre uni ; le dégradé de la marque reste aux images
   (tournée, aperçu de partage).
 - Rayons : 10 et 14 px, la pilule pour les puces et les boutons.
@@ -48,14 +48,13 @@ cases) ; hors `@media`, aucun sélecteur n'ouvre deux règles (S397, #359).
 | `--gris-vert-clair` | `#cdbfa9` | `#4a4036` | le filet : bords et séparateurs |
 | `--cuivre` | `#9c4a17` | `#e38a4c` | marque, bouton principal |
 | `--cuivre-vif` | `#c0652a` | `#f0a066` | anneau de focus |
-| `--cuivre-pale` | `#f6e6d6` | `#3a2617` | fonds de survol, distance |
+| `--cuivre-pale` | `#f6e6d6` | `#3a2617` | fond de la distance, fonds de survol des boutons |
 | `--cuivre-appuye` | `#7a3410` | — | bouton principal survolé, en clair seulement (en sombre, le survol prend `--cuivre-vif`) |
 | `--texte-sur-cuivre` | `#fff` | `#1a120b` | texte posé sur le cuivre |
 | `--bord-champ` | `#8c7d6b` | `#8a7d6d` | bord des champs (3:1 au moins) |
 | `--attention-fond` | `#fdf6e3` | `#332c16` | encadré d'avertissement |
 | `--attention-bord` | `#d9a400` | `#d9a400` | bord de l'encadré d'avertissement |
 | `--ombre`, `--ombre-forte` | ombres brunes | ombres noires | ce qui flotte seulement (S451) |
-| `--ombre-champ` | ombre intérieure | même | creux des champs |
 
 ### Catégories de vente
 
@@ -84,11 +83,10 @@ Ces couleurs ne suivent pas le thème.
 
 | Jeton | Valeur | Usage |
 |---|---|---|
-| `--entete-debut`, `--entete-fin` | `#7a3410` → `#9c4a17` | dégradé de la marque : images de la tournée et de l'aperçu, couleur du thème du navigateur ; l'en-tête, uni depuis S451, prend `--entete-fin` (texte blanc : 6,17:1) |
+| `--entete-debut`, `--entete-fin` | `#7a3410` → `#9c4a17` | dégradé de la marque, recopié en dur dans les images de la tournée et de l'aperçu et dans la couleur du thème du navigateur (un test les tient d'accord) ; l'en-tête, uni depuis S451, prend `--entete-fin` (texte blanc : 6,17:1) |
 | `--texte-sur-entete` | `#fff` | texte et focus de l'en-tête |
 | `--entete-voile`, `--entete-voile-bord` | blanc à 14 % et 55 % | boutons de l'en-tête |
-| `--ombre-logo` | ombre noire | logo |
-| `--carte-encre` | `#241c14` | texte et anneaux sur la carte |
+| `--carte-encre` | `#241c14` | texte et anneaux sur la carte (l'encre de la v2, gardée : la carte a son propre fond, #364) |
 | `--carte-focus` | `#7a3410` | marqueur choisi |
 | `--marqueur-bord` | `#fff` | bord des marqueurs et des pastilles |
 | `--ombre-marqueur` | ombre noire | marqueurs |
@@ -138,10 +136,10 @@ Six pas : marges, retraits et écarts n'écrivent pas de longueur en dur, sauf
 
 - **Bouton principal** (« Autour de moi », la tournée) : pilule pleine
   cuivre. **Secondaire** : pilule à bord.
-- **Ligne de liste** : carte arrondie, bande de 6 px à la couleur de sa
+- **Ligne de liste** : un cadre au filet, bande de 6 px à la couleur de sa
   catégorie. « À confirmer » est rayé : son orange se confond avec le cuivre
   (1,11:1), il faut donc un second indice que la couleur (WCAG 1.4.1).
-- **Fiche** : continue la ligne ouverte, bord cuivre, apparition de 180 ms,
+- **Fiche** : continue la ligne ouverte, bord à l'encre, apparition de 180 ms,
   sans animation si l'on demande moins de mouvement.
 - **Catégories** : des puces en grille de deux colonnes ; ce sont toujours de
   vraies cases à cocher.

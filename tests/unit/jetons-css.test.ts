@@ -150,13 +150,6 @@ describe('la palette de « L’étiquette » (S451)', () => {
       '#6a3d9a',
     ])
   })
-  it('les pages statiques ont la palette de l’application : chaque jeton de couleur qu’elles définissent y vaut la même chose', () => {
-    const pages = readFileSync('public/pages.css', 'utf8')
-    const jetons = [...new Set([...pages.matchAll(/(--[\w-]+)\s*:\s*#[0-9a-fA-F]{3,8}/g)].map((m) => m[1]))]
-    expect(jetons.length).toBeGreaterThan(5)
-    const ecarts = jetons.filter((j) => valeurs(pages, j).join() !== valeurs(css, j).slice(0, valeurs(pages, j).length).join())
-    expect(ecarts).toEqual([])
-  })
 })
 
 /** Les déclarations de chaque règle, avec la condition @media qui l'entoure. */

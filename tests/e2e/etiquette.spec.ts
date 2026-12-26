@@ -65,30 +65,58 @@ for (const schema of ['light', 'dark'] as const) {
     expect(contraste(lu.texte, lu.fond)).toBeGreaterThanOrEqual(4.5)
   })
 
-  test(`CA6 : un filet, pas d’ombre, sur les lignes, les cadres, la fiche et la carte (thème ${theme})`, async ({ page }) => {
+  test(`CA6 : un filet qui se voit, pas d’ombre, sur les lignes, les cadres, le repli, la fiche et la carte (thème ${theme})`, async ({ page }) => {
     await ouvrir(page, schema)
     await ouvrirFiltres(page)
     await page.locator('button.ligne').first().click()
     await expect(page.locator('.fiche')).toBeVisible()
-    const lus = await page.evaluate(() =>
-      ['button.ligne[aria-expanded="false"]', 'button.ligne[aria-expanded="true"]', '.fiche', '.depart', '.categories', '.entete'].map(
-        (s) => {
-          const e = document.querySelector(s)
-          if (e === null) return [s, 'absent', 0] as const
-          const c = getComputedStyle(e)
-          return [s, c.boxShadow, parseFloat(c.borderBottomWidth) + parseFloat(c.borderLeftWidth)] as const
-        },
-      ),
-    )
-    for (const [selecteur, ombre, bords] of lus) {
-      expect(ombre, selecteur).toBe('none')
-      // L'en-tête est un aplat, sans bord ; les autres ont leur filet.
-      if (selecteur !== '.entete') expect(bords, selecteur).toBeGreaterThanOrEqual(1)
+    const lus = await page.evaluate(() => {
+      const fondDe = (e: Element | null): string => {
+        for (let n = e; n !== null; n = n.parentElement) {
+          const f = getComputedStyle(n).backgroundColor
+          if (!/^rgba\(.*, 0\)$/.test(f) && f !== 'transparent') return f
+        }
+        return 'rgb(255, 255, 255)'
+      }
+      return ['button.ligne[aria-expanded="false"]', 'button.ligne[aria-expanded="true"]', '.fiche', '.depart', '.plus-de-filtres', '.carte', '.entete'].map((s) => {
+        const e = document.querySelector(s)
+        if (e === null) return { s, ombre: 'absent', large: 0, trait: '', fond: '' }
+        const c = getComputedStyle(e)
+        // Le bord droit : le gauche d'une ligne porte la bande de sa catégorie.
+        return { s, ombre: c.boxShadow, large: parseFloat(c.borderRightWidth), trait: c.borderRightColor, fond: fondDe(e.parentElement) }
+      })
+    })
+    for (const lu of lus) {
+      expect(lu.ombre, lu.s).toBe('none')
+      // L'en-tête est un aplat, sans bord ; les autres ont un filet peint.
+      // Seuil de présentation (§2) : 1,3:1 contre ce qui l'entoure, le filet
+      // le plus pâle du système (1,6:1 en clair) passe, un bord transparent
+      // ou de la couleur du fond, non.
+      if (lu.s === '.entete') continue
+      expect(lu.large, lu.s).toBeGreaterThanOrEqual(1)
+      expect(lu.trait, lu.s).not.toMatch(/^rgba\(.*, 0\)$/)
+      expect(contraste(lu.trait, lu.fond), `${lu.s} : ${lu.trait} sur ${lu.fond}`).toBeGreaterThanOrEqual(1.3)
     }
+  })
+
+  test(`CA7 : la pastille « À confirmer » est un anneau creux, les autres sont pleines (thème ${theme})`, async ({ page }) => {
+    await ouvrir(page, schema)
+    await ouvrirFiltres(page)
+    // « rgba(…, 0) » : un rgb() dont le bleu vaut 0 (l'orange d'« À confirmer »
+    // en clair) n'est pas transparent, et passait pour tel (vu par mutation).
+    const lire = (n: number) =>
+      page.getByTestId(`categorie-${String(n)}`).evaluate((e) => {
+        const c = getComputedStyle((e.closest('label') as HTMLElement).querySelector('.pastille') as HTMLElement)
+        return { creuse: /^rgba\(.*, 0\)$/.test(c.backgroundColor), trait: parseFloat(c.borderTopWidth), style: c.borderTopStyle }
+      })
+    expect(await lire(0)).toEqual({ creuse: true, trait: 2, style: 'solid' })
+    for (const n of [1, 2, 3, 4]) expect((await lire(n)).creuse, `catégorie ${String(n)}`).toBe(false)
   })
 }
 
-test('CA5 : l’en-tête est d’un cuivre uni, aux coins droits', async ({ page }) => {
+for (const largeur of [390, 1280]) {
+  test(`CA5 : l’en-tête est d’un cuivre uni, aux coins droits, sans ombre sur le logo (${String(largeur)} px)`, async ({ page }) => {
+  await page.setViewportSize({ width: largeur, height: 844 })
   await ouvrir(page, 'light')
   const lu = await page.locator('.entete').evaluate((e) => {
     const c = getComputedStyle(e)
@@ -97,9 +125,12 @@ test('CA5 : l’en-tête est d’un cuivre uni, aux coins droits', async ({ page
     e.appendChild(sonde)
     const cuivre = getComputedStyle(sonde).color
     sonde.remove()
-    return { image: c.backgroundImage, fond: c.backgroundColor, cuivre, rayon: c.borderBottomLeftRadius }
+    const logo = getComputedStyle(e.querySelector('.logo') as HTMLElement).boxShadow
+    return { image: c.backgroundImage, fond: c.backgroundColor, cuivre, rayon: c.borderBottomLeftRadius, logo }
   })
   expect(lu.image).toBe('none')
   expect(lu.fond).toBe(lu.cuivre)
   expect(lu.rayon).toBe('0px')
+  expect(lu.logo).toBe('none')
 })
+}

@@ -18,7 +18,7 @@ const INSTANT = new Date('2026-10-17T15:00:00+02:00')
 
 // Comparaison exacte : la tolérance par défaut de Playwright (0,2 d'écart de
 // couleur par pixel) laissait passer une couleur de texte changée
-// (`--encre-douce` #5f5447 → #5f5457 : 5 écrans verts ; en exact, 4 rouges, la
+// (`--encre-douce`, alors #5f5447, → #5f5457 : 5 écrans verts ; en exact, 4 rouges, la
 // carte ne l'emploie pas). Les références venant de la même machine
 // que la comparaison, aucune tolérance n'est nécessaire (S240, §2).
 
