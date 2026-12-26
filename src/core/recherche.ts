@@ -270,6 +270,21 @@ export function videAussiSans(brasseries: readonly Brasserie[], criteres: Criter
   return rechercher(brasseries, sans).length === 0
 }
 
+/**
+ * La liste est-elle vide à cause des mots tapés (S481, #501) ? Vrai quand
+ * aucune brasserie du département choisi (de toutes, sans département) ne
+ * répond aux mots, filtres ignorés : alors ce ne sont pas eux qu'il faut
+ * accuser. « La liste ne serait pas vide sans le texte » ne suffisait pas :
+ * une brasserie nommée et cachée par une case décochée faisait dire que
+ * rien ne correspondait (revue adverse S481).
+ */
+export function videParLeTexte(brasseries: readonly Brasserie[], criteres: Criteres): boolean {
+  const mots = motsCherches(criteres.texte)
+  if (mots.length === 0) return false
+  const duLieu = brasseries.filter((b) => criteres.departement === undefined || b.d === criteres.departement)
+  return duLieu.length > 0 && duLieu.every((b) => raisonsAvecMots(b, criteres, mots).some((r) => r.type === 'texte'))
+}
+
 export function rechercher(brasseries: readonly Brasserie[], criteres: Criteres): Resultat[] {
   const mots = motsCherches(criteres.texte)
   const resultats: Resultat[] = []

@@ -9,6 +9,7 @@ export const EN: Readonly<Record<string, string>> = {
   "à moins de {km} km de {origine}": "within {km} km of {origine}",
   "Aucune brasserie dans le département {dep} avec ces filtres : décochez-en dans « Plus de filtres ».": "No brewery in the département {dep} with these filters: untick some in “More filters”.",
   "Aucune brasserie ne correspond.": "No brewery matches.",
+  "Aucune brasserie du département {dep} ne correspond à votre recherche. Effacez-la pour revoir ses brasseries.": "No brewery in the département {dep} matches your search. Clear it to see its breweries again.",
   "Aucune brasserie {ou}.": "No brewery {ou}.",
   "{n} brasseries {ou}": "{n} breweries {ou}",
   "{n} brasserie {ou}": "{n} brewery {ou}",
