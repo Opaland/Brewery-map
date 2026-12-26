@@ -28,6 +28,7 @@ import {
   normaliser,
   plusProche,
   videAussiSans,
+  videParLeTexte,
   rechercher,
   rechercherPartout,
   compterParDepartement,
@@ -111,6 +112,7 @@ function texteDuCompte(
   ouvertesMaintenant = false,
   videSansMaintenant = false,
   departementLieEnAttente = false,
+  videParTexte = false,
 ): string {
   // Toutes catégories décochées : c'est la seule cause, la dire (revue
   // globale du 19/10, A6 : « aucune brasserie à moins de 30 km » trompait).
@@ -175,6 +177,17 @@ function texteDuCompte(
     // disait pas que le fichier s'arrête loin de là (S21).
     // Un département choisi qui ne garde rien dit que ce sont les filtres
     // (revue adverse S31 : le menu annonce « (0) », le compte ne disait pas pourquoi).
+    // Sauf quand ce sont les mots tapés qui la vident (« Vannes » dans le
+    // Morbihan) : rien n'est coché, et le message envoyait aux filtres
+    // (Marie, S466, #501).
+    if (n === 0 && departement !== undefined && videParTexte) {
+      // Le texte tapé n'est pas cité : le compte est une région vivante,
+      // qui se serait redite à chaque frappe, et un long collage débordait
+      // la barre (revue adverse S481).
+      return t('Aucune brasserie du département {dep} ne correspond à votre recherche. Effacez-la pour revoir ses brasseries.', {
+        dep: libelleDepartement(departement),
+      })
+    }
     if (n === 0 && departement !== undefined) {
       return t('Aucune brasserie dans le département {dep} avec ces filtres : décochez-en dans « Plus de filtres ».', {
         dep: libelleDepartement(departement),
@@ -706,6 +719,11 @@ export function App({
       delete sansWeekEnd.weekEnd
       return videAussiSans(cherchees, sansWeekEnd, 'maintenant')
     },
+    [resultats, cherchees, criteres],
+  )
+  // Dans un département, les mots tapés qui vident la liste à eux seuls (S481).
+  const videParTexte = useMemo(
+    () => resultats.length === 0 && criteres.departement !== undefined && videParLeTexte(cherchees, criteres),
     [resultats, cherchees, criteres],
   )
   const videSansCarnet = useMemo(
@@ -1538,6 +1556,7 @@ export function App({
             ouvertesMaintenant,
             videSansMaintenant,
             suite.etat === 'attente' && departementLie !== undefined && departementChoisi === departementLie,
+            videParTexte,
           )}
           {carnetSeulement && resultats.length > 0 ? ` ${phraseCarnetCacheParOsm(nbCarnetCacheParOsm)}` : ''}
           {pasVisitees && resultats.length > 0 ? ` ${t('(pas encore visitées)')}` : ''}
