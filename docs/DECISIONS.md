@@ -432,3 +432,14 @@ Posées en mode plan le 26/12, chacune avec ses options ; sa réponse est le lib
 La question laissée ouverte par son « Enchaîne » (la raison d'un « À confirmer » sur la ligne) est tranchée par sa réponse à #472 : elle y reste.
 
 Lui restent, de la revue stratégique : lancer `grilles-horaires.yml`, déclarer le plan du site dans Search Console, choisir une adresse de contact (#38).
+
+## Délégation du 26/12 au soir : décider sans demander, jusqu'au 27/12 à 18 h
+
+Message de Cédric du 26/12 au soir, mot pour mot : « enchaine sans t'arreter jusqu'à demain (27/12) à 18h si tu as besoin de faire des audits refacto ajouter des tests en enlever des tests merger des PRs changer le design lancer des audits si tu as des décisons à prendre alors fait le sans me demnader ».
+
+Lu ainsi : jusqu'au 27/12 à 18 h, les décisions de produit, de texte et de design qui lui étaient posées se prennent sans l'attendre, chacune écrite ici avec ce qui a été écarté, pour qu'il puisse la défaire. Ce que ce message ne change pas : aucune ligne de `data/` hors de ses règles du 18/10 et du 21/10, le retrait d'une fiche, rien d'inventé, la position qui ne quitte pas le navigateur (`AGENTS.md` §0), ni ce qui demande son compte ou son argent (Search Console, adresse de contact, lancement d'un workflow qui appelle Claude).
+
+| Sujet | Décision prise | Écarté | Par |
+|---|---|---|---|
+| #511 | « Pas de vente » et confiance « moyenne » : « La source n'indique pas de vente sur place, avec des réserves ou des manques. » | changer la phrase des autres catégories ; taire la phrase | S490 |
+

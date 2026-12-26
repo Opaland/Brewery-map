@@ -28,3 +28,21 @@ describe('Provenance', () => {
     )
   })
 })
+
+describe('S490 (#511) : la fiche « Pas de vente »', () => {
+  it('dit la phrase de sa catégorie, pas « La source cite la vente »', () => {
+    const b = {
+      n: 'Essai',
+      c: 'Lyon',
+      d: '69',
+      cat: 3,
+      conf: 'moyenne',
+      note: '',
+      src: 'https://exemple.fr/',
+      verifieLe: '2026-10-19',
+    } as unknown as Brasserie
+    render(<Provenance brasserie={b} />)
+    expect(screen.getByTestId('fiche-confiance').textContent).toBe('La source n’indique pas de vente sur place, avec des réserves ou des manques.')
+  })
+})
+

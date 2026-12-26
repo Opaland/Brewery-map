@@ -43,6 +43,7 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 
 #### Nouveauté bug
 
+- S490 : une fiche « Pas de vente » ne dit plus « La source cite la vente ou l'accueil » : elle dit « La source n'indique pas de vente sur place, avec des réserves ou des manques. »
 - S453 : Échap referme la fiche ; le repli « D'où vient cette fiche » retrouve son triangle ; l'écran dit « cet appareil », plus « ce téléphone ».
 - S442 : les pages par département et par brasserie ont le même en-tête, le même pied et la même feuille ; le bouton de l'affichette n'est plus en Arial.
 - S437 : une ville tapée dans la recherche se propose comme point de départ.

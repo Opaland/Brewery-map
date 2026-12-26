@@ -3474,3 +3474,8 @@ La page du Rhône fait 17 171 px de haut sur un téléphone de 390 px, pour 35 c
 ## S485 — Les pages statiques montrent la pastille de la catégorie *(26/12, #470)*
 
 Devant le libellé de la catégorie, sur la page d'un département et sur celle d'une brasserie en activité : la pastille de l'application, par une seule fonction (`pastilleDeCategorie`). Les cinq couleurs sont copiées dans `public/pages.css`, tenues d'accord et mesurées à 3:1 dans les deux thèmes par `tests/unit/pages-css.test.ts` ; « À confirmer » est un anneau creux. Revue adverse : impression et couleurs forcées corrigées. Story : `docs/stories/S485.md`.
+
+## S490 — « Pas de vente » ne se dit plus « La source cite la vente » *(26/12, #511)*
+
+Sur une fiche « Pas de vente » de confiance « moyenne », la phrase de la confiance contredisait la catégorie. Elle devient « La source n'indique pas de vente sur place, avec des réserves ou des manques. », dans la fiche, sur la page du département et dans le signalement (`phraseConfiance` lit la catégorie). Décision prise par la délégation de Cédric du 26/12 au soir (`docs/DECISIONS.md`). `data/` intact.
+
