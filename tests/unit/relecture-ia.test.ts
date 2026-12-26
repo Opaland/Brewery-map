@@ -331,3 +331,14 @@ describe('CA4 : validerRelecture', () => {
     }
   })
 })
+
+describe('S430 (#453) : les liens Markdown et le sens d’un extrait', () => {
+  it('l’adresse d’un lien ne prouve pas la catégorie (revue adverse)', () => {
+    expect(defautsDeSens(1, '[Notre histoire](https://x.fr/bar-boutique/) commence en 2015')).not.toEqual([])
+  })
+
+  it('une négation autour d’un lien se lit toujours', () => {
+    const page = '<p>Il n’y a pas de <a href="/v">vente à emporter</a> le samedi.</p>'
+    expect(defautsDeSens(2, '[vente à emporter](/v) le samedi', page)).toContain('négation dans la phrase de l’extrait')
+  })
+})

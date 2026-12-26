@@ -9,6 +9,7 @@ import {
   lotSuivant,
   numeroSurLaPage,
   extraitSurLaPage,
+  texteComparable,
   ajoutSchema,
   contactSurLaPage,
   horairesSurLaPage,
@@ -899,3 +900,34 @@ describe('la période d’un bloc se relit sur sa page (revue adverse S299)', ()
     expect(horairesSurLaPage(fin, 'Du 31 décembre 2025 au 30 juin 2026 : samedi 15h-22h')).toEqual(['jusqu’au 2026-12-31'])
   })
 })
+
+describe('S430 (#453) : un extrait qui garde la syntaxe des liens', () => {
+  // Ce que web_fetch rend à Claude (Beauseigne, lot du 25/12) ; la page, elle, est en HTML.
+  const extrait = '[Blonde Verveine](https://brasserie-beauseigne.com/produit/blonde-verveine/)\n\nCette bière éphémère est brassée avec de la verveine.'
+  const page = '<h2><a href="/produit/blonde-verveine/">Blonde Verveine</a></h2><p>Cette bière éphémère est brassée avec de la verveine.</p>'
+
+  it('se retrouve sur la page : le texte du lien compte, pas son adresse', () => {
+    expect(extraitSurLaPage(extrait, page)).toBe(true)
+  })
+
+  it('reste absent quand le texte du lien n’est pas sur la page', () => {
+    expect(extraitSurLaPage(extrait.replace('[Blonde Verveine]', '[Brune Verveine]'), page)).toBe(false)
+  })
+
+  // Revue adverse S430 : l'adresse d'un lien n'est écrite par personne.
+  it('l’adresse d’un lien ne compte jamais comme un mot de l’extrait', () => {
+    const e = '[La Cigale](https://x.fr/produit/blonde-ete/) brassée au miel'
+    expect(texteComparable(e)).toBe('la cigale brassee au miel')
+  })
+
+  it('une page rendue en Markdown se compare de même', () => {
+    const md = 'Nous avons une [boutique](https://x.fr/b) ouverte'
+    expect(extraitSurLaPage(md, md)).toBe(true)
+    expect(extraitSurLaPage('[Triple](https://x.fr/t/)\n\nUne bière des moines.', '[Triple](https://x.fr/autre/)\n\nUne bière des moines.')).toBe(true)
+  })
+
+  it('des parenthèses après des crochets, sans adresse, ne sont pas un lien', () => {
+    expect(extraitSurLaPage('[Triple](abbaye)', '<p>Triple</p>')).toBe(false)
+  })
+})
+
