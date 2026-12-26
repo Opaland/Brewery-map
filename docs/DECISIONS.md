@@ -410,4 +410,6 @@ Lu comme le choix de la voie A. Ce que la maquette montrait et qui n'est pas enc
 |---|---|
 | la palette, les filets, la sélection à l'encre, l'en-tête uni, l'anneau « À confirmer » | S454 |
 
+**La puce de filtre cochée.** La planche avant/après lui montrait deux variantes : A, fond plein à l'encre ; B, fond clair et bord à l'encre. Sa réponse du 26/12, mot pour mot : « Variante B bord encre ». C'est ce que S454 avait livré (le fond plein faisait tomber les pastilles de catégorie sous 3:1) : rien à changer. La planche montrait aussi la case décochée en tireté ; S454 ne l'a pas repris, et sa réponse ne le demande pas.
+
 Un point n'est pas tranché par ce « Enchaîne » et lui est reposé : dans la liste, la raison d'un « À confirmer » reste-t-elle sur la ligne (§0 : « avec sa raison ») ou seulement dans la fiche ?
