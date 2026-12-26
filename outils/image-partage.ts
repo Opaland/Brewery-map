@@ -24,7 +24,7 @@ const html = `<!doctype html><html><head><meta charset="utf-8"><style>
 @font-face { font-family: I; src: url(data:font/woff2;base64,${inter}); font-weight: 100 900; }
 * { box-sizing: border-box; margin: 0; }
 body { width: 1200px; height: 630px; overflow: hidden; font-family: I, sans-serif;
-  background: linear-gradient(135deg, #7a3410 0%, #9c4a17 60%, #b5651d 100%); color: #fff; display: flex; }
+  background: linear-gradient(135deg, #9c4a17 0%, #9c4a17 60%, #9c4a17 100%); color: #fff; display: flex; }
 .texte { flex: 1; padding: 72px 0 72px 80px; display: flex; flex-direction: column; justify-content: center; gap: 28px; }
 .marque { display: flex; align-items: center; gap: 20px; }
 .marque img { width: 84px; height: 84px; border-radius: 20px; box-shadow: 0 6px 20px rgba(0,0,0,.3); }
@@ -33,7 +33,7 @@ h1 { font-family: F; font-weight: 750; font-size: 76px; line-height: 1; letter-s
 .preuves { font-size: 24px; line-height: 1.5; opacity: .95; }
 .mention { font-size: 20px; line-height: 1.35; max-width: 470px; margin-top: 8px; }
 .telephone { width: 380px; margin: 40px 70px 0 0; align-self: flex-start; border-radius: 36px 36px 0 0;
-  overflow: hidden; box-shadow: 0 30px 60px rgba(0,0,0,.35); border: 10px solid #1f1a15; border-bottom: none; }
+  overflow: hidden; box-shadow: 0 30px 60px rgba(0,0,0,.35); border: 10px solid #1e1914; border-bottom: none; }
 .telephone img { width: 100%; display: block; }
 </style></head><body>
 <div class="texte">

@@ -39,23 +39,24 @@ test('S392 (CA4) : le texte d’« Appeler » ne touche pas le bord du bouton', 
 })
 
 for (const theme of ['clair', 'sombre'] as const) {
-  test(`S392 (CA2) : les radios d’« Apparence » sont au cuivre du thème (${theme})`, async ({ page }) => {
+  // S451 (« L'étiquette ») : ce qui est coché se dit à l'encre, plus au cuivre.
+  test(`S392 (CA2), S451 : les radios d’« Apparence » sont à l’encre du thème, pas au bleu du navigateur (${theme})`, async ({ page }) => {
     await page.emulateMedia({ colorScheme: theme === 'clair' ? 'dark' : 'light' })
     await sansTuiles(page)
     await page.goto('/')
     const radio = page.getByTestId(`theme-${theme}`)
-    // Forcé à l'inverse du système : le cuivre attendu est celui du thème choisi.
+    // Forcé à l'inverse du système : l'encre attendue est celle du thème choisi.
     await radio.check()
     await expect(page.locator('html')).toHaveAttribute('data-theme', theme)
-    const [accent, cuivre] = await radio.evaluate((e) => {
+    const [accent, encre] = await radio.evaluate((e) => {
       const sonde = document.createElement('span')
-      sonde.style.color = 'var(--cuivre)'
+      sonde.style.color = 'var(--encre)'
       document.body.append(sonde)
       const c = getComputedStyle(sonde).color
       sonde.remove()
       return [getComputedStyle(e).accentColor, c]
     })
-    expect(accent).toBe(cuivre)
+    expect(accent).toBe(encre)
   })
 }
 

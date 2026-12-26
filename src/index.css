@@ -380,7 +380,7 @@ ul.fiche-liens { list-style: none; margin: var(--espace-2) 0 0; padding: 0; }
   cursor: pointer;
 }
 
-/* Couleur du texte : l'or de --attention-bord mesurait 2,27:1 sur blanc, sous les 3:1 de WCAG 1.4.11 (revue S9). */
+/* Couleur du texte : l'or d'alors (#d9a400) mesurait 2,27:1 sur blanc, sous les 3:1 de WCAG 1.4.11 (revue S9). */
 .ligne-favori { color: var(--encre); }
 
 .fiche-signaler { margin: var(--espace-6) 0 0; }
@@ -432,26 +432,29 @@ ul.fiche-liens { list-style: none; margin: var(--espace-2) 0 0; padding: 0; }
    ════════════════════════════════════════════════════════════════════════ */
 :root {
   color-scheme: light dark;
-  --papier: #fbf6ee;
-  --encre: #241c14;
-  --encre-douce: #5f5447;
+  /* « L'étiquette » (S451, #475) : papier, encre, un seul cuivre, des filets. */
+  --papier: #f7f1e6;
+  --encre: #211a13;
+  --encre-douce: #5a4f43;
   --gris-vert-clair: #eadfce;
-  --blanc-carte: #fffdf9;
+  /* Le filet : le bord d'une carte au repos, à la place de son ombre. */
+  --filet: #cdbfa9;
+  --blanc-carte: #fffdf8;
   --cuivre: #9c4a17;
   --cuivre-vif: #c0652a;
   --cuivre-pale: #f6e6d6;
   --texte-sur-cuivre: #fff;
   --ombre: 0 1px 2px rgba(60, 40, 20, 0.06), 0 6px 18px rgba(60, 40, 20, 0.08);
   --ombre-forte: 0 2px 4px rgba(60, 40, 20, 0.08), 0 12px 32px rgba(60, 40, 20, 0.14);
-  --rayon-md: 12px;
-  --rayon-lg: 18px;
+  --rayon-md: 10px;
+  --rayon-lg: 14px;
   --rayon-pilule: 999px;
   --font-titre: 'Fraunces Variable', Georgia, 'Times New Roman', serif;
   --font-sans: 'Inter Variable', system-ui, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
   /* Une seule couche de jetons (S396, #339) : celle de Sentiers (S1) et
      les corrections de la revue S28 sont fondues ici. */
   --attention-fond: #fdf6e3;
-  --attention-bord: #d9a400;
+  --attention-bord: #946c00;
   /* Bord des champs, 3:1 au moins (WCAG 1.4.11, revue S28). */
   --bord-champ: #8c7d6b;
   /* Catégories de vente, nommées par l'usage. Les marqueurs de la carte sont
@@ -483,7 +486,10 @@ ul.fiche-liens { list-style: none; margin: var(--espace-2) 0 0; padding: 0; }
   --taille-6: 2rem;
   /* S395 (#339) : les couleurs qui ne suivent pas le thème, nommées par leur
      rôle plutôt qu'écrites en dur (mêmes valeurs qu'avant). */
-  --entete-debut: #7a3410;
+  /* Un aplat depuis S451 : les deux bouts valent le cuivre (l'image de la
+     tournée et l'image de partage les recopient par paire, tenues par
+     tests/unit/jetons-css.test.ts). */
+  --entete-debut: #9c4a17;
   --entete-fin: #9c4a17;
   --texte-sur-entete: #fff;
   --entete-voile: rgba(255, 255, 255, 0.14);
@@ -502,11 +508,12 @@ ul.fiche-liens { list-style: none; margin: var(--espace-2) 0 0; padding: 0; }
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --papier: #15110d;
-    --encre: #f3ece2;
-    --encre-douce: #c4b8a7;
+    --papier: #14100c;
+    --encre: #f1e9dc;
+    --encre-douce: #bfb3a2;
     --gris-vert-clair: #3a3129;
-    --blanc-carte: #1f1a15;
+    --filet: #4a4036;
+    --blanc-carte: #1e1914;
     --cuivre: #e38a4c;
     --cuivre-vif: #f0a066;
     --cuivre-pale: #3a2617;
@@ -514,6 +521,7 @@ ul.fiche-liens { list-style: none; margin: var(--espace-2) 0 0; padding: 0; }
     --ombre: 0 1px 2px rgba(0, 0, 0, 0.4), 0 6px 18px rgba(0, 0, 0, 0.35);
     --ombre-forte: 0 2px 4px rgba(0, 0, 0, 0.5), 0 12px 32px rgba(0, 0, 0, 0.45);
     --attention-fond: #332c16;
+    --attention-bord: #d9a400;
     --bord-champ: #8a7d6d;
     --cat-1: #7bc67e;
     --cat-2: #7fb6e8;
@@ -526,18 +534,17 @@ ul.fiche-liens { list-style: none; margin: var(--espace-2) 0 0; padding: 0; }
 
 :focus-visible { outline: 3px solid var(--cuivre-vif); outline-offset: 2px; }
 
-/* L'en-tête : une bande cuivrée, la marque, la promesse. Blanc sur #7a3410
-   et #9c4a17 : 9,03:1 et 6,17:1 (WCAG AA, calcul du 20/10). */
+/* L'en-tête : un aplat de cuivre, la marque, la promesse. Blanc sur #9c4a17 :
+   6,17:1 (WCAG AA ; recalculé par tests/unit/etiquette.test.ts). */
 .entete {
   margin: 0 calc(-1 * var(--espace-7));
   padding: var(--espace-8) var(--espace-7) var(--espace-7);
-  background: linear-gradient(135deg, var(--entete-debut) 0%, var(--entete-fin) 100%);
+  background: var(--entete-debut);
   color: var(--texte-sur-entete);
   border-radius: 0 0 var(--rayon-lg) var(--rayon-lg);
-  box-shadow: var(--ombre);
 }
 .entete .marque { display: flex; align-items: center; gap: var(--espace-6); }
-.entete .logo { width: 48px; height: 48px; border-radius: 12px; box-shadow: var(--ombre-logo); flex: none; }
+.entete .logo { width: 48px; height: 48px; border-radius: var(--rayon-md); box-shadow: var(--ombre-logo); flex: none; }
 .entete h1 { font-family: var(--font-titre); font-weight: 700; font-size: var(--taille-6); line-height: 1.1; margin: 0; letter-spacing: -0.01em; }
 .entete .sous-titre { color: var(--texte-sur-entete); opacity: 1; margin-top: var(--espace-4); font-size: var(--taille-3); }
 .entete .champ-aide, .entete a, .entete button { color: var(--texte-sur-entete); }
@@ -559,9 +566,8 @@ ul.fiche-liens { list-style: none; margin: var(--espace-2) 0 0; padding: 0; }
   display: grid;
   gap: var(--espace-4);
   background: var(--blanc-carte);
-  border: 1px solid var(--gris-vert-clair);
+  border: 1px solid var(--filet);
   border-radius: var(--rayon-lg);
-  box-shadow: var(--ombre);
 }
 /* La légende reste dans son cadre, même sur deux lignes (« Point de départ :
    Saint-… ») : flottante, sur toute la largeur (revue S28, 4). */
@@ -622,7 +628,10 @@ button:disabled { opacity: 0.75; border-style: dashed; cursor: not-allowed; }
 }
 .champ input[type='search']:focus, .champ select:focus { outline: 3px solid var(--cuivre-vif); outline-offset: 2px; border-color: var(--cuivre); }
 .champ > span { font-weight: 600; }
-input[type='range'], input[type='checkbox'], input[type='radio'] { accent-color: var(--cuivre); }
+/* Le curseur de distance agit : au cuivre. Une case ou un choix cochés disent
+   un état : à l'encre (S451, revue adverse : la case restait cuivre). */
+input[type='range'] { accent-color: var(--cuivre); }
+input[type='checkbox'], input[type='radio'] { accent-color: var(--encre); }
 /* S392 (#333) : la croix qui vide un champ de recherche, dessinée au cuivre
    plutôt qu'en bleu du navigateur (Chromium et Safari seuls la dessinent). */
 input[type='search']::-webkit-search-cancel-button {
@@ -647,9 +656,8 @@ input[type='search']::-webkit-search-cancel-button {
   margin: 0;
   padding: var(--espace-6) var(--espace-7);
   background: var(--blanc-carte);
-  border: 1px solid var(--gris-vert-clair);
+  border: 1px solid var(--filet);
   border-radius: var(--rayon-lg);
-  box-shadow: var(--ombre);
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr));
   gap: var(--espace-4);
@@ -667,10 +675,14 @@ input[type='search']::-webkit-search-cancel-button {
   min-width: 0;
   overflow-wrap: break-word;
 }
-.categories .case:has(input:checked) { border-color: var(--cuivre); background: var(--cuivre-pale); }
+/* S451 (« L'étiquette ») : ce qui est coché se dit à l'encre, plus au cuivre.
+   Piste écartée : le fond à l'encre, comme les raccourcis. La pastille de
+   catégorie y tombait à 2,25:1 en clair et 1,7:1 en sombre (WCAG 1.4.11 :
+   3:1, calculé le 26/12) ; le bord seul la laisse sur la carte. */
+.categories .case:has(input:checked) { border-color: var(--encre); background: var(--blanc-carte); }
 /* Une case cochée prend le bord de sa catégorie (S400, #347) : la case elle-
-   même dit l'état, la couleur dit laquelle. Plus spécifique que la règle
-   cuivre : l'ordre des règles n'y fait rien. */
+   même dit l'état (cochée à l'encre depuis S451), la couleur du bord dit
+   laquelle. Plus spécifique que la règle générale : l'ordre n'y fait rien. */
 .categories .case.cat-0:has(input:checked) { border-color: var(--cat-0); }
 .categories .case.cat-1:has(input:checked) { border-color: var(--cat-1); }
 .categories .case.cat-2:has(input:checked) { border-color: var(--cat-2); }
@@ -690,7 +702,7 @@ input[type='search']::-webkit-search-cancel-button {
   color: var(--encre);
   cursor: pointer;
 }
-.raccourci-categorie[aria-pressed='true'] { background: var(--cuivre); color: var(--texte-sur-cuivre); }
+.raccourci-categorie[aria-pressed='true'] { background: var(--encre); border-color: var(--encre); color: var(--papier); }
 .categories .case input { width: 18px; height: 18px; }
 /* Les cases au texte long (couche OSM, « ouvertes ce week-end » et son
    aide) prennent la ligne entière. Une classe, pas `:last-child` : S70 a
@@ -738,9 +750,8 @@ input[type='search']::-webkit-search-cancel-button {
   background-image: linear-gradient(var(--bande, transparent), var(--bande, transparent));
   background-size: 6px 100%;
   background-repeat: no-repeat;
-  border: 1px solid var(--gris-vert-clair);
+  border: 1px solid var(--filet);
   border-radius: var(--rayon-lg);
-  box-shadow: var(--ombre);
   transition: box-shadow 140ms ease, transform 140ms ease;
 }
 @media (hover: hover) {
@@ -778,7 +789,7 @@ input[type='search']::-webkit-search-cancel-button {
 }
 
 /* La carte : un cadre arrondi, posé. */
-.carte, .carte-attente, .carte-absente { border-radius: var(--rayon-lg); box-shadow: var(--ombre); border-color: var(--gris-vert-clair); }
+.carte, .carte-attente, .carte-absente { border-radius: var(--rayon-lg); border-color: var(--filet); }
 
 .choix-commune-liste {
   list-style: none;

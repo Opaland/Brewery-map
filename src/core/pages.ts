@@ -185,7 +185,7 @@ export function gabaritDePage({ chemin, racine, titre, description, corps, donne
 <meta name="description" content="${echapper(description)}">
 <link rel="canonical" href="${echapper(adresse)}">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#7a3410">
+<meta name="theme-color" content="#9c4a17">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Mousse de Poche">
 <meta property="og:title" content="${echapper(titre)}">

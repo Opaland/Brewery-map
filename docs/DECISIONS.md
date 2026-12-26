@@ -399,3 +399,14 @@ Deux points ne se décident pas par ce « oui » :
 Mot pour mot : « Pour le changelog , on va avoir une partie nouveauté feature, nouveauté enabler nouveau bug nouveauté technical enabler et séparer la partie moteur et la partie applicative ».
 
 Appliqué par S450 : `CHANGELOG.md`, tenu à jour à chaque sprint et à chaque routine (`tests/unit/changelog.test.ts`).
+
+## Réponse de Cédric du 26/12 : la direction artistique
+
+Deux propositions lui étaient posées (#475) : « L'étiquette » (`docs/AUDIT-DESIGN-UX-2026-12-26.md` : faire évoluer cuivre et crème) et « la borne et la bouteille » (`docs/DA-V3-PROPOSITION.md`, en rupture). Sa réponse, mot pour mot : « Pars sur « L'étiquette » et continue en autonomie enchaîne ».
+
+| Point | Sa décision, telle que lue | Sprint |
+|---|---|---|
+| Direction artistique | « L'étiquette » ; « la borne et la bouteille » est écartée | S451 (palette, filets, en-tête uni), S452 (échelle de texte), S453 (logo d'une couleur, formes des marqueurs) |
+| Logo (#340) | réglé par « L'étiquette » : un logo d'une seule couleur dans l'en-tête | S453 |
+
+Ce « oui » ne tranche pas les lots 5 à 7 de l'audit, qui changent ce qui est calculé ou un choix ancien : le week-end jugé sur l'accueil (#467), le sélecteur de moment (#468), la citation de source retirée des lignes (#472). Ils lui restent posés.

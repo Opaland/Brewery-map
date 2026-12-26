@@ -15,9 +15,9 @@ test('« Sombre » assombrit un téléphone réglé en clair, et se garde au ret
   await page.goto('/')
   const clair = await fond(page)
   await page.getByTestId('theme-sombre').check()
-  // Le papier sombre du design system v2 (#15110d), pas « autre chose ».
-  await expect.poll(() => fond(page)).toBe('rgb(21, 17, 13)')
-  expect(clair).not.toBe('rgb(21, 17, 13)')
+  // Le papier sombre du design system (#14100c, S451), pas « autre chose ».
+  await expect.poll(() => fond(page)).toBe('rgb(20, 16, 12)')
+  expect(clair).not.toBe('rgb(20, 16, 12)')
   await attendreGarde(page, { theme: 'sombre' })
   await expect.poll(async () => {
     await page.reload()

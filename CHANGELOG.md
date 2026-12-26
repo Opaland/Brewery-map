@@ -25,6 +25,7 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 - S411 et S432 : une page par brasserie et par département, lisible sans JavaScript.
 - S434 : la ligne de la liste dit jusqu'à quand c'est ouvert, ou quand ça rouvre.
 - S436 : la case « Ouvertes maintenant ».
+- S451 : la direction « L'étiquette », premier pas : papier et encre, un filet à la place des ombres, en-tête en aplat de cuivre, ce qui est coché à l'encre.
 - S441 : le nom exact d'une commune tapé dans la recherche propose « Partir de Lille (59) », en un geste ; la barre dit « Brignais (départ par défaut) ».
 
 #### Nouveauté bug

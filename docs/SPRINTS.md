@@ -3403,3 +3403,8 @@ Regard d'une nouvelle venue à Lille, position refusée : Brignais nommé trois 
 ## S442 — Un seul habillage pour les pages statiques *(26/12, audit design, #470)*
 
 Les pages par département (S432) et par brasserie (S411), nées le même jour dans deux sessions, sortent du même gabarit : en-tête avec le logo et « Par département », pied commun, une seule feuille `pages.css`, plus aucun style en ligne, la politique stricte des pages. Les liens du sommaire font 44 px de haut (17 avant). Le bouton de l'affichette hérite de la police (il sortait en Arial). Revue adverse : six trouvailles corrigées. Proposition de direction artistique : `docs/DA-V3-PROPOSITION.md`. Story : `docs/stories/S442.md`.
+
+## S451 — « L'étiquette » : la palette, les filets, l'en-tête uni *(26/12, #475, décision de Cédric)*
+
+Cédric a choisi la direction « L'étiquette » (« Pars sur « L'étiquette » », `docs/DECISIONS.md`). Premier pas : papier et encre de la proposition, un filet à la place de l'ombre sur les cartes au repos, rayons de 10 et 14 px, en-tête en aplat de cuivre, et ce qui est coché se dit à l'encre (raccourci actif, coche et bord d'une case) ; le curseur de distance reste au cuivre. Écart mesuré : une case cochée garde le fond de carte, sa pastille tombait à 2,25:1 sur l'encre. Revue adverse : huit trouvailles, corrigées ou dites. Suite : S452 (échelle de texte), S453 (logo, marqueurs, captures). Story : `docs/stories/S451.md`.
+

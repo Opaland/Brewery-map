@@ -16,7 +16,7 @@ async function dessiner(etapes: readonly EtapeImage[]): Promise<Blob> {
   if (ctx === null) throw new Error('canvas')
   // Les couleurs de l'en-tête (design system v2, `docs/DESIGN.md`).
   const fond = ctx.createLinearGradient(0, 0, plan.largeur, plan.hauteur)
-  fond.addColorStop(0, '#7a3410')
+  fond.addColorStop(0, '#9c4a17')
   fond.addColorStop(1, '#9c4a17')
   ctx.fillStyle = fond
   ctx.fillRect(0, 0, plan.largeur, plan.hauteur)
