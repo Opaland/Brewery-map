@@ -181,7 +181,12 @@ self.addEventListener('fetch', (event) => {
   if (request.method !== 'GET') return
   const url = new URL(request.url)
   if (request.mode === 'navigate') {
-    event.respondWith(reseauPuisCache(event, request, './index.html'))
+    // Les pages par département (S432) ne sont pas l'application : hors
+    // ligne, `index.html` servi à leur place chercherait ses fichiers au
+    // mauvais endroit (chemins relatifs). Sans repli : la page déjà vue
+    // vient du cache, une page jamais vue échoue franchement.
+    const estApplication = !url.pathname.includes('/departements/')
+    event.respondWith(reseauPuisCache(event, request, estApplication ? './index.html' : undefined))
     return
   }
   if (url.origin === self.location.origin) {

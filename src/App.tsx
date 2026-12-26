@@ -1358,6 +1358,9 @@ export function App({
           {t(SUITE_SIGNALEMENT)}
         </p>
         <p className="pied-lien">
+          {/* S432 : des pages lisibles sans JavaScript, en français. Le lien que suit un moteur de recherche. */}
+          <a href="departements/" data-testid="lien-departements">{t('Les brasseries par département')}</a>
+          {' · '}
           <a href="https://github.com/Opaland/Brewery-map">{t('Code source')}</a>
         </p>
       </footer>

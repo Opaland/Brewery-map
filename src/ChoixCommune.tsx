@@ -14,6 +14,13 @@ interface Props {
    * alors, rangé du plus proche au plus loin.
    */
   depuisPosition: boolean
+  /**
+   * Aucun départ n'a été choisi (S433) : « près du départ » ne veut rien
+   * dire pour qui n'a pas choisi Brignais. Le fichier entier sert alors,
+   * dans son ordre (la population) : « Nantes » trouve Nantes (44), et non
+   * Nantes-en-Ratier parce qu'elle est à moins de 100 km de Brignais.
+   */
+  sansDepart?: boolean
   onChoisir: (c: CommuneFrance) => void
   /**
    * Un nom de commune tapé dans la recherche de brasseries, à proposer
@@ -34,7 +41,9 @@ type Etat = 'attente' | 'pret' | 'echec'
  * l'affichage ; si rien n'y répond (Lille depuis Lyon), ou sur demande, toute
  * la France.
  */
-export function ChoixCommune({ depuis, depuisPosition, onChoisir, suggestion }: Props) {
+export function ChoixCommune({ depuis, depuisPosition, sansDepart = false, onChoisir, suggestion }: Props) {
+  // Le fichier entier d'emblée : la position (§0), ou aucun départ choisi (S433).
+  const franceEntiere = depuisPosition || sansDepart
   const id = useId()
   const [texte, setTexte] = useState('')
   const [proches, setProches] = useState<CommuneIndexee[]>([])
@@ -69,9 +78,15 @@ export function ChoixCommune({ depuis, depuisPosition, onChoisir, suggestion }: 
     if (n !== undefined && n !== nAuMontage.current) champ.current?.focus()
   }, [n])
 
+  // Sans départ choisi, le fichier entier (1,2 Mo) ne se lit qu'à la demande :
+  // au premier caractère tapé. Le champ est monté même replié ; le charger
+  // au montage le faisait lire à chaque première visite (revue adverse S433).
+  // `communesDeFrance` ne le lit qu'une fois.
+  const attendu = sansDepart && texte === ''
   useEffect(() => {
+    if (attendu) return
     let vivant = true
-    ;(depuisPosition ? communesDeFrance() : communesProches(depuis)).then(
+    ;(franceEntiere ? communesDeFrance() : communesProches(depuis)).then(
       (index) => {
         if (!vivant) return
         setProches(index)
@@ -84,9 +99,10 @@ export function ChoixCommune({ depuis, depuisPosition, onChoisir, suggestion }: 
     return () => {
       vivant = false
     }
-  }, [depuis, depuisPosition])
+  }, [depuis, franceEntiere, attendu])
 
-  const pres = useMemo(() => chercherCommunes(proches, texte, 8, depuis), [proches, texte, depuis])
+  // Sans départ choisi, l'ordre du fichier (la population), pas la distance à Brignais (S433).
+  const pres = useMemo(() => chercherCommunes(proches, texte, 8, sansDepart ? undefined : depuis), [proches, texte, depuis, sansDepart])
   // Rien près du départ, ou demandé : toute la France. Pas d'élargissement
   // automatique sur un nom « non exact » : pendant la frappe, tout préfixe
   // l'est, et le fichier de toute la France (1,2 Mo) partait dès la 2e
@@ -150,7 +166,9 @@ export function ChoixCommune({ depuis, depuisPosition, onChoisir, suggestion }: 
 
   let statut = ''
   if (montrer) {
-    if (chercherPartout && toutes === null && !echecToutes) statut = t('Recherche dans toute la France…')
+    // Le fichier entier arrive : « Aucune commune ne correspond » serait faux (revue adverse S433).
+    if (franceEntiere && etatProches === 'attente') statut = t('Recherche dans toute la France…')
+    else if (chercherPartout && toutes === null && !echecToutes) statut = t('Recherche dans toute la France…')
     else if (chercherPartout && echecToutes)
       statut = t('La liste de toutes les communes n’a pas pu se charger (connexion ?).')
     else if (etatProches === 'echec' && !chercherPartout)
@@ -158,7 +176,7 @@ export function ChoixCommune({ depuis, depuisPosition, onChoisir, suggestion }: 
     else if (resultats.length === 0) statut = t('Aucune commune ne correspond.')
     else
       statut = `${resultats.length > 1 ? t('{n} communes', { n: resultats.length }) : t('{n} commune', { n: resultats.length })} ${
-        chercherPartout || depuisPosition
+        chercherPartout || franceEntiere
           ? t('en France')
           : // Les départements à moins de 100 km, pas chaque commune : la
             // Villefranche de l'Allier en est, à 150 km (vu en S23).
@@ -168,7 +186,7 @@ export function ChoixCommune({ depuis, depuisPosition, onChoisir, suggestion }: 
           ? ''
           : ` ${
               // Persona Emma : dire ce que fait Entrée quand le nom exact peut être plus loin.
-              !chercherPartout && !depuisPosition
+              !chercherPartout && !franceEntiere
                 ? t('Aucune ne s’appelle exactement « {texte} » près du départ : Entrée cherche dans toute la France.', {
                     texte: texte.trim(),
                   })
@@ -210,7 +228,7 @@ export function ChoixCommune({ depuis, depuisPosition, onChoisir, suggestion }: 
               if (c !== undefined) {
                 e.preventDefault()
                 choisir(c)
-              } else if (!chercherPartout && !depuisPosition) {
+              } else if (!chercherPartout && !franceEntiere) {
                 // Aucun nom exact près du départ : chercher dans toute la France.
                 e.preventDefault()
                 setPartout(true)
@@ -247,7 +265,7 @@ export function ChoixCommune({ depuis, depuisPosition, onChoisir, suggestion }: 
           ))}
         </ul>
       )}
-      {montrer && !chercherPartout && !depuisPosition && etatProches === 'pret' && (
+      {montrer && !chercherPartout && !franceEntiere && etatProches === 'pret' && (
         <button
           type="button"
           className="lien-bouton"

@@ -367,6 +367,23 @@ export function prochaineOuverture(
 }
 
 /**
+ * « aujourd'hui à 15 h », « demain à 9 h », « jeudi à 18 h » : le « quand »
+ * d'une prochaine ouverture, le même dans la fiche et sur la ligne de liste
+ * (S434, §4).
+ */
+export function quandProchaine(p: Extract<Prochaine, { etat: 'connue' }>): string {
+  const heure = formaterHeure(p.heure)
+  return p.dansJours === 0
+    ? t('aujourd’hui à {heure}', { heure })
+    : p.dansJours === 1
+      ? t('demain à {heure}', { heure })
+      : p.dansJours === 7
+        ? // Le même jour de la semaine, la semaine suivante : « vendredi » seul, dit un vendredi soir, se lit « aujourd'hui » (S384, Hugo).
+          t('{jour} prochain à {heure}', { jour: nomDuJour(p.jour), heure })
+        : t('{jour} à {heure}', { jour: nomDuJour(p.jour), heure })
+}
+
+/**
  * « Prochaine ouverture : vendredi à 14 h. » — ou rien de déduit (S295, RF3).
  * Tous les blocs de la nature : la saison suivante, si elle est publiée,
  * dit quand on rouvre (revue adverse S299).
@@ -391,16 +408,7 @@ export function phraseProchaine(horaires: Horaires, nature: Bloc['nature'], inst
       ? t('Prochain jour ouvert : {jour}, heures non précisées par la source, sous réserve.', { jour })
       : t('Prochain jour ouvert : {jour}, heures non précisées par la source.', { jour })
   }
-  const heure = formaterHeure(p.heure)
-  const quand =
-    p.dansJours === 0
-      ? t('aujourd’hui à {heure}', { heure })
-      : p.dansJours === 1
-        ? t('demain à {heure}', { heure })
-        : p.dansJours === 7
-          ? // Le même jour de la semaine, la semaine suivante : « vendredi » seul, dit un vendredi soir, se lit « aujourd'hui » (S384, Hugo).
-            t('{jour} prochain à {heure}', { jour: nomDuJour(p.jour), heure })
-          : t('{jour} à {heure}', { jour: nomDuJour(p.jour), heure })
+  const quand = quandProchaine(p)
   if (p.joursNonPrecises === true) {
     // S384 : le créneau est publié, les jours d'avant ne le sont pas.
     if (p.ferie !== undefined)
@@ -433,7 +441,22 @@ export function etatPourLaListe(horaires: Horaires | undefined, instant: Date, d
       : ouvert
         ? t('Vente ouverte maintenant')
         : t('Vente fermée maintenant')
-  return m.etat === 'sous-reserve' ? t('{etat}, sous réserve', { etat: texte }) : texte
+  if (ouvert) {
+    // L'heure de fin du créneau (S434) : « ouvert » seul ne disait pas si le détour valait encore la peine.
+    const jusqua = m.jusqua === undefined ? texte : t('{etat}, jusqu’à {heure}', { etat: texte, heure: formaterHeure(m.jusqua) })
+    return m.etat === 'sous-reserve' ? t('{etat}, sous réserve', { etat: jusqua }) : jusqua
+  }
+  // Fermé : quand ça rouvre (S434). Des jours non précisés avant le créneau
+  // trouvé (S384, le cas le plus courant : une source qui ne cite que ses
+  // jours d'ouverture) : « ouverture connue », la fiche dit le reste.
+  const p = prochaineOuverture(horaires, instant, nature, departement)
+  if (p.etat !== 'connue') return texte
+  const quand = quandProchaine(p)
+  const rouvre =
+    p.joursNonPrecises === true
+      ? t('{etat} · ouverture connue : {quand}', { etat: texte, quand })
+      : t('{etat} · ouvre {quand}', { etat: texte, quand })
+  return p.sousReserve ? t('{etat}, sous réserve', { etat: rouvre }) : rouvre
 }
 
 /**

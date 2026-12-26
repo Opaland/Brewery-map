@@ -68,6 +68,16 @@ test.describe('la page publiée', () => {
     expect(erreurs, `erreurs JavaScript : ${erreurs.join(' | ')}`).toEqual([])
   })
 
+  // S432 : les pages par département et le plan du site, tels que Pages les sert (§7).
+  test('une page de département et le plan du site répondent', async ({ page, request }) => {
+    const reponse = await page.goto(new URL('departements/69/', URL_PUBLIEE).href, { timeout: 30_000 })
+    expect(reponse?.status()).toBe(200)
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Brasseries artisanales : Rhône (69)')
+    const plan = await request.get(new URL('sitemap.xml', URL_PUBLIEE).href)
+    expect(plan.status()).toBe(200)
+    expect(await plan.text()).toContain('/departements/69/</loc>')
+  })
+
   // S241 : le parcours, sur la page servie par Pages. Une fiche qui a une
   // source, choisie dans les données : « fiche-source » est rendu même sans
   // source (« Aucune source lue… », 58 fiches sur 166), et la première ligne

@@ -36,15 +36,15 @@ describe('S429 (#448) : le 26 décembre en Alsace-Moselle', () => {
   it('CA7 : en anglais, la ligne de liste ne renvoie pas à une note absente (persona Hugo)', () => {
     choisirLangue('en')
     try {
-      expect(etatDeLaLigne(fiche('67'), SAINT_ETIENNE)).toBe('Sales open now, to be confirmed')
+      expect(etatDeLaLigne(fiche('67'), SAINT_ETIENNE)).toBe('Sales open now, until 12:00, to be confirmed')
     } finally {
       choisirLangue('fr')
     }
   })
 
   it('CA2 : la ligne de liste dit « sous réserve » dans le Bas-Rhin, pas à Paris', () => {
-    expect(etatDeLaLigne(fiche('67'), SAINT_ETIENNE)).toBe('Vente ouverte maintenant, sous réserve')
-    expect(etatDeLaLigne(fiche('75'), SAINT_ETIENNE)).toBe('Vente ouverte maintenant')
+    expect(etatDeLaLigne(fiche('67'), SAINT_ETIENNE)).toBe('Vente ouverte maintenant, jusqu’à 12 h, sous réserve')
+    expect(etatDeLaLigne(fiche('75'), SAINT_ETIENNE)).toBe('Vente ouverte maintenant, jusqu’à 12 h')
   })
 
   it('CA3 : la phrase du moment nomme la Saint-Étienne', () => {

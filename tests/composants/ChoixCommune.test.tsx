@@ -13,16 +13,16 @@ const COMMUNES: CommuneFrance[] = [
   ['Lyons-la-Forêt', '27', 49.398, 1.476],
   ['Anse', '69', 45.936, 4.72],
 ]
-const appels = vi.hoisted(() => ({ proches: 0, france: 0 }))
+const appels = vi.hoisted(() => ({ proches: 0, france: 0, listeProches: undefined as CommuneFrance[] | undefined, listeFrance: undefined as CommuneFrance[] | undefined }))
 vi.mock('../../src/communesFrance', () => ({
   RAYON_PRES_KM: 100,
   communesProches: () => {
     appels.proches++
-    return Promise.resolve(indexerCommunes(COMMUNES))
+    return Promise.resolve(indexerCommunes(appels.listeProches ?? COMMUNES))
   },
   communesDeFrance: () => {
     appels.france++
-    return Promise.resolve(indexerCommunes(COMMUNES))
+    return Promise.resolve(indexerCommunes(appels.listeFrance ?? COMMUNES))
   },
 }))
 const { ChoixCommune } = await import('../../src/ChoixCommune')
@@ -32,6 +32,8 @@ const DEPUIS = { lat: 45.6745, lon: 4.7545 }
 beforeEach(() => {
   appels.proches = 0
   appels.france = 0
+  appels.listeProches = undefined
+  appels.listeFrance = undefined
   Element.prototype.scrollIntoView = () => undefined
 })
 afterEach(cleanup)
@@ -108,5 +110,46 @@ describe('S390 (#334) : la suggestion d’ailleurs ne présélectionne pas un no
     const champ = screen.getByTestId('commune-depart')
     await screen.findAllByRole('option')
     expect(champ.getAttribute('aria-activedescendant')).not.toBeNull()
+  })
+})
+
+describe('S433 : sans départ choisi, la recherche part de toute la France', () => {
+  // L'ordre du fichier de toute la France est la population : Nantes d'abord.
+  const NANTES: CommuneFrance = ['Nantes', '44', 47.218, -1.553]
+  const RATIER: CommuneFrance = ['Nantes-en-Ratier', '38', 44.93, 5.83]
+  beforeEach(() => {
+    appels.listeFrance = [NANTES, RATIER]
+    appels.listeProches = [RATIER]
+  })
+
+  it('CA1, CA2 : « nant » propose Nantes (44) d’abord, sans fichier par département, « en France »', async () => {
+    const choisir = vi.fn()
+    render(<ChoixCommune depuis={DEPUIS} depuisPosition={false} sansDepart onChoisir={choisir} />)
+    await userEvent.type(screen.getByTestId('commune-depart'), 'nant')
+    const options = await screen.findAllByRole('option')
+    expect(options.map((o) => o.textContent)).toEqual(['Nantes (44)', 'Nantes-en-Ratier (38)'])
+    expect(appels.proches).toBe(0)
+    expect(screen.getByRole('status').textContent).toContain('en France')
+    await userEvent.type(screen.getByTestId('commune-depart'), 'es{Enter}')
+    expect(choisir).toHaveBeenCalledExactlyOnceWith(NANTES)
+  })
+
+  it('CA5 : rien n’est lu avant le premier caractère tapé (revue adverse)', async () => {
+    render(<ChoixCommune depuis={DEPUIS} depuisPosition={false} sansDepart onChoisir={() => undefined} />)
+    await new Promise((fin) => setTimeout(fin, 20))
+    expect(appels.france + appels.proches).toBe(0)
+    await userEvent.type(screen.getByTestId('commune-depart'), 'n')
+    await waitFor(() => {
+      expect(appels.france).toBeGreaterThan(0)
+    })
+    expect(appels.proches).toBe(0)
+  })
+
+  it('CA3, témoin : un départ choisi garde la recherche près de lui', async () => {
+    render(<ChoixCommune depuis={DEPUIS} depuisPosition={false} onChoisir={() => undefined} />)
+    await userEvent.type(screen.getByTestId('commune-depart'), 'nant')
+    const options = await screen.findAllByRole('option')
+    expect(options.map((o) => o.textContent)).toEqual(['Nantes-en-Ratier (38)'])
+    expect(appels.france).toBe(0)
   })
 })

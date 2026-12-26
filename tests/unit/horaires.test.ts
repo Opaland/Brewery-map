@@ -334,16 +334,65 @@ describe('etatPourLaListe (S295, Hugo)', () => {
   const a = (iso: string) => new Date(iso)
   it('S424 (revue adverse, Bernard) : la ligne d’une brasserie fermée ne dit aucun état', () => {
     const horaires = [accueil] as unknown as Horaires
-    expect(etatDeLaLigne({ horaires }, a('2026-10-17T16:00:00Z'))).toBe('Ouvert au public maintenant')
+    expect(etatDeLaLigne({ horaires }, a('2026-10-17T16:00:00Z'))).toBe('Ouvert au public maintenant, jusqu’à 22 h')
     expect(etatDeLaLigne({ horaires, fermee: { source: 'https://exemple.test/', verifieLe: '2026-11-01' } }, a('2026-10-17T16:00:00Z'))).toBeUndefined()
   })
   it('dit l’état de l’accueil, ou de la vente, et rien quand la source se tait', () => {
-    expect(etatPourLaListe([accueil] as unknown as Horaires, a('2026-10-17T16:00:00Z'))).toBe('Ouvert au public maintenant')
-    expect(etatPourLaListe([accueil] as unknown as Horaires, a('2026-10-18T12:00:00Z'))).toBe('Fermé au public maintenant')
+    expect(etatPourLaListe([accueil] as unknown as Horaires, a('2026-10-17T16:00:00Z'))).toBe('Ouvert au public maintenant, jusqu’à 22 h')
+    expect(etatPourLaListe([accueil] as unknown as Horaires, a('2026-10-18T12:00:00Z'))).toBe('Fermé au public maintenant · ouverture connue : jeudi à 18 h')
     expect(etatPourLaListe([accueil] as unknown as Horaires, a('2026-10-19T12:00:00Z'))).toBeUndefined()
     expect(etatPourLaListe(undefined, a('2026-10-17T16:00:00Z'))).toBeUndefined()
     const vente = [{ ...accueil, nature: 'vente', remarque: 'sur rendez-vous' }] as unknown as Horaires
-    expect(etatPourLaListe(vente, a('2026-10-17T16:00:00Z'))).toBe('Vente ouverte maintenant, sous réserve')
+    expect(etatPourLaListe(vente, a('2026-10-17T16:00:00Z'))).toBe('Vente ouverte maintenant, jusqu’à 22 h, sous réserve')
+  })
+
+  describe('S434 : la ligne dit jusqu’à quand, et quand ça rouvre', () => {
+    const h = [accueil] as unknown as Horaires
+    it('ouvert : l’heure de fin du créneau, avant la réserve', () => {
+      // Samedi 17/10 à 18 h (Paris) : créneau 15 h – 22 h.
+      expect(etatPourLaListe(h, a('2026-10-17T16:00:00Z'))).toBe('Ouvert au public maintenant, jusqu’à 22 h')
+      // Jeudi 22/10 à 20 h : jusqu'à 21 h 30.
+      expect(etatPourLaListe(h, a('2026-10-22T18:00:00Z'))).toBe('Ouvert au public maintenant, jusqu’à 21 h 30')
+    })
+    it('fermé : aujourd’hui, demain, un jour nommé', () => {
+      // Samedi 17/10 à 12 h : ouvre à 15 h.
+      expect(etatPourLaListe(h, a('2026-10-17T10:00:00Z'))).toBe('Fermé au public maintenant · ouvre aujourd’hui à 15 h')
+      // Toute la semaine dite : mardi 20/10 à 22 h, mercredi à 18 h.
+      const tout = { ...accueil, lun: [], mar: [], mer: [['18:00', '21:30']] }
+      expect(etatPourLaListe([tout] as unknown as Horaires, a('2026-10-20T20:00:00Z'))).toBe('Fermé au public maintenant · ouvre demain à 18 h')
+      // Dimanche 18/10 à 14 h : lundi et mardi sont dits fermés, mercredi ouvert.
+      expect(etatPourLaListe([tout] as unknown as Horaires, a('2026-10-18T12:00:00Z'))).toBe('Fermé au public maintenant · ouvre mercredi à 18 h')
+    })
+    it('la réserve de la prochaine ouverture se dit (remarque, jour férié)', () => {
+      const vente = [{ ...accueil, nature: 'vente', remarque: 'sur rendez-vous' }] as unknown as Horaires
+      expect(etatPourLaListe(vente, a('2026-10-17T10:00:00Z'))).toBe('Vente fermée maintenant · ouvre aujourd’hui à 15 h, sous réserve')
+    })
+    it('des jours non précisés avant le prochain créneau : « ouverture connue », pas « ouvre » (S384)', () => {
+      // Dimanche 18/10 : fermé (dit) ; lundi à mercredi ne sont pas dits, jeudi l'est.
+      const instant = a('2026-10-18T12:00:00Z')
+      const p = prochaineOuverture(h, instant)
+      expect(p.etat === 'connue' && p.joursNonPrecises).toBe(true)
+      expect(etatPourLaListe(h, instant)).toBe('Fermé au public maintenant · ouverture connue : jeudi à 18 h')
+    })
+    it('aucune ouverture connue : la ligne dit « fermé » seulement', () => {
+      const ferme = { nature: 'accueil', lun: [], mar: [], mer: [], jeu: [], ven: [], sam: [], dim: [], source: accueil.source, verifieLe: accueil.verifieLe }
+      expect(etatPourLaListe([ferme] as unknown as Horaires, a('2026-10-18T12:00:00Z'))).toBe('Fermé au public maintenant')
+    })
+    it('la ligne et la fiche disent le même « quand » (§4)', () => {
+      const tout = [{ ...accueil, lun: [], mar: [], mer: [] }] as unknown as Horaires
+      const instant = a('2026-10-18T12:00:00Z')
+      expect(phraseProchaine(tout, 'accueil', instant)).toBe('Prochaine ouverture : jeudi à 18 h.')
+      expect(etatPourLaListe(tout, instant)).toBe('Fermé au public maintenant · ouvre jeudi à 18 h')
+    })
+    it('en anglais', () => {
+      choisirLangue('en')
+      try {
+        expect(etatPourLaListe(h, a('2026-10-17T16:00:00Z'))).toBe('Open to visitors now, until 22:00')
+        expect(etatPourLaListe(h, a('2026-10-18T12:00:00Z'))).toBe('Closed to visitors now · known opening: Thursday at 18:00')
+      } finally {
+        choisirLangue('fr')
+      }
+    })
   })
 })
 
@@ -384,7 +433,7 @@ describe('les horaires d’une saison (S299)', () => {
 
   it('CA6 : la ligne de liste ne dit rien hors période', () => {
     expect(etatPourLaListe([ete] as unknown as Horaires, a('2026-10-17T16:00:00Z'))).toBeUndefined()
-    expect(etatPourLaListe([ete, hiver] as unknown as Horaires, a('2026-10-17T10:00:00Z'))).toBe('Ouvert au public maintenant')
+    expect(etatPourLaListe([ete, hiver] as unknown as Horaires, a('2026-10-17T10:00:00Z'))).toBe('Ouvert au public maintenant, jusqu’à 13 h')
   })
 })
 
@@ -520,7 +569,7 @@ describe('S427 (#432) : la fin de la grille dite le dernier soir, la vente quand
     expect(natureEnTete(h, a('2026-12-16T10:00:00Z'))).toBe('accueil')
     // Samedi 02/01/2027, 11 h à Paris : la vente est ouverte.
     expect(natureEnTete(h, a('2027-01-02T10:00:00Z'))).toBe('vente')
-    expect(etatPourLaListe(h, a('2027-01-02T10:00:00Z'))).toBe('Vente ouverte maintenant')
+    expect(etatPourLaListe(h, a('2027-01-02T10:00:00Z'))).toBe('Vente ouverte maintenant, jusqu’à 12 h')
     // Revue adverse : une vente hors de sa saison ne prend pas la tête.
     const venteEte = { ...vente, periode: { du: '06-01', au: '08-31' } }
     expect(natureEnTete([jusqu, venteEte] as unknown as Horaires, a('2027-01-02T10:00:00Z'))).toBe('accueil')
