@@ -77,8 +77,11 @@ Pas dans une issue détaillée : voir [`SECURITY.md`](SECURITY.md).
 
 `main` n'accepte qu'une PR à jour de `main`, avec `porte` et `visuel` verts sur
 son dernier commit (réglage du 31/10, #209) ; la revue n'est pas imposée. Le
-commit de références que pousse `visuel-references` ne relance pas la CI : le
-mainteneur lance `gh workflow run ci.yml --ref <branche>`.
+commit de références que pousse `visuel-references` ne relance pas la CI, et
+la protection de `main` ne compte pas un run lancé à la main (vu le 03/12 et
+le 26/12 : « 2 of 2 required status checks are expected »). Le commit suivant
+de la branche relance les deux runs ; jamais de commit vide
+(`docs/APPRENTISSAGES.md`).
 
 ### Sous Windows (PowerShell)
 

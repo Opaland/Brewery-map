@@ -101,8 +101,9 @@ Particularités de ce poste :
 - Le quota de recherches web d'une session est de 200 : une campagne
   départementale l'épuise en trois vagues de dix agents.
 - « visuel » rouge après un changement voulu : gh workflow run
-  visuel-references.yml --ref <branche>, puis gh workflow run ci.yml
-  --ref <branche>. Les jobs firefox et webkit sont informatifs (#250).
+  visuel-references.yml --ref <branche>, puis le commit suivant de la
+  branche relance la CI (un run lancé à la main ne compte pas pour la
+  protection de main). Les jobs firefox et webkit sont informatifs (#250).
 - La branche distante ccr-ad453556-sw7aqp porte une S345 déjà faite : ne la
   reprends pas.
 

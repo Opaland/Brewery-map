@@ -3435,3 +3435,7 @@ Le CSS dessinait neuf boutons ; il en reste trois, chacun écrit une fois : le p
 
 « La liste à 200 % de texte » a échoué deux fois le 26/12 sans changement de code, sur `main` puis sur la PR #498. Mesuré sur l'artefact : 24 pixels, tous d'un niveau sur 255, sur les coins arrondis des cadres. Le seuil de couleur de la comparaison passe de 0 à 0,01, choisi sur une table mesurée avec le comparateur de Playwright : ce bruit passe, une couleur de texte décalée de 16 ou de 8 niveaux reste rouge, de 4 niveaux non. Aucun pixel d'écart n'est toléré au-delà. Limite : `visuel` ne tourne qu'en CI, la preuve est la mesure. Story : `docs/stories/S464.md`.
 
+## S465 — Un seul repli, un seul bord de champ *(26/12, audit design, #473, seconde partie)*
+
+La boîte du titre d'un repli (44 px, rembourrage, hauteur de ligne, triangle) était écrite cinq fois, dont une à 2 px près ; elle l'est une fois, et les cinq replis ne diffèrent plus que par la graisse, la couleur et la taille. La note d'une fiche prend le bord de la recherche et des listes (1,5 px au lieu de 1 px). Revue adverse : à 200 % de texte, les lignes d'un titre de repli se recouvraient (20 px de ligne sous 30 px de police), défaut déjà là sur quatre replis ; la hauteur de ligne suit maintenant le texte, 20 px au moins. L'épaisseur du bord ne se mesure pas à densité émulée : elle est tenue par le test qui lit la règle. Reste de N9 : les rangées d'actions de la fiche à 390 px, avec #343 et #472. Story : `docs/stories/S465.md`.
+
