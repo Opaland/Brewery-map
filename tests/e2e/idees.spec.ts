@@ -28,6 +28,12 @@ test('ma tournée : deux favoris, un lien Google Maps sans le départ', async ({
   await ouvrirFiltres(page)
   const lien = page.getByTestId('tournee-lien')
   await expect(lien).toBeVisible()
+  // S410 (#379) : penser au retour, peint avant le lien de la tournée.
+  const retour = page.getByTestId('tournee-retour')
+  await expect(retour).toHaveText('Pensez au retour : prévoyez qui conduit, ou prenez les transports.')
+  await retour.scrollIntoViewIfNeeded()
+  await expect(retour).toBeInViewport()
+  expect((await retour.boundingBox())?.y ?? Infinity).toBeLessThan((await lien.boundingBox())?.y ?? -Infinity)
   const url = new URL((await lien.getAttribute('href')) ?? '')
   expect(url.hostname).toBe('www.google.com')
   expect(url.searchParams.get('origin')).toBeNull()

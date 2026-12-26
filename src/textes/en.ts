@@ -522,6 +522,7 @@ export const EN: Readonly<Record<string, string>> = {
   "Fermée, selon": "Closed, according to",
   "Fermée": "Closed",
   "Le lien ne contient que la destination, pas votre position.": "The link contains only the destination, not your location.",
+  "Pensez au retour : prévoyez qui conduit, ou prenez les transports.": "Plan your way back: decide who drives, or go by public transport.",
   "Pas encore dans la fiche : {liste}.": "Not in this listing yet: {liste}.",
   " (à vérifier)": " (to be checked)",
   "Chercher sur Google Maps": "Look up on Google Maps",

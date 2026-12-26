@@ -1,6 +1,7 @@
 import { t } from './i18n'
 import { LienExterne } from './LienExterne'
 import { useState, type ReactNode } from 'react'
+import { PHRASE_DU_RETOUR } from './core/itineraire'
 import type { EtapeImage } from './core/image-tournee'
 import { ImageTournee } from './ImageTournee'
 import { texteDesFavoris } from './core/favoris-texte'
@@ -156,6 +157,10 @@ export function MesFavoris({
               ? ` ${t('(les {n} plus proches sur {total} : Google Maps n’en ouvre pas plus d’un coup sur téléphone)', { n: tournee.etapes.length, total: tournee.total })}`
               : ''}
             .
+          </p>
+          {/* Une tournée enchaîne plusieurs brasseries : penser au retour (S410, #379). */}
+          <p className="champ-aide" data-testid="tournee-retour">
+            {t(PHRASE_DU_RETOUR)}
           </p>
           <LienExterne className="bouton-lien" href={tournee.lien} testid="tournee-lien">
             {t('Ouvrir la tournée dans Google Maps')}
