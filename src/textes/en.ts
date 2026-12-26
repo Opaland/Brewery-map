@@ -113,6 +113,7 @@ export const EN: Readonly<Record<string, string>> = {
   "7 brasseries de plus dans le Lot, d’après leur site ou un office de tourisme.": "7 more breweries in Lot, from their website or a tourist office.",
   "1 brasserie de plus dans le Nord, d’après son site.": "1 more brewery in Nord, from its own website.",
   "1 brasserie de plus dans la Marne, d’après un office de tourisme.": "1 more brewery in Marne, from a tourist office.",
+  "Les bières de 4 brasseries de plus, lues sur leur site.": "The beers of 4 more breweries, read on their own website.",
   "2 brasseries de plus dans le Bas-Rhin, d’après leur site ou l’office de tourisme.": "2 more breweries in Bas-Rhin, from their own website or the tourist office.",
   "3 brasseries de plus en Moselle, d’après leur site ou l’office de tourisme.": "3 more breweries in Moselle, from their own website or the tourist office.",
   "1 brasserie de plus dans la Meuse, d’après son site.": "1 more brewery in Meuse, from its own website.",
