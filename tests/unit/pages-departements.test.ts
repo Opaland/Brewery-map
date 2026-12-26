@@ -118,6 +118,8 @@ describe('S432 : les pages par département', () => {
       ORIGINE_PUBLIEE,
       `${ORIGINE_PUBLIEE}${DOSSIER}/`,
       ...codes.map((c) => `${ORIGINE_PUBLIEE}${DOSSIER}/${c}/`),
+      // La couverture (S406).
+      `${ORIGINE_PUBLIEE}couverture/`,
       // Les données ouvertes (S408).
       `${ORIGINE_PUBLIEE}donnees/`,
       ...FICHES.map((b) => `${ORIGINE_PUBLIEE}${cheminDeBrasserie(b.n)}`),

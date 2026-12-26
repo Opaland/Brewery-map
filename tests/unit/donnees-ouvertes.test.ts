@@ -204,6 +204,8 @@ describe('S408 (#377) : les données ouvertes', () => {
   it('§4ter : le service worker ne sert pas l’application à la place des pages statiques, données comprises', () => {
     const sw = readFileSync('public/sw.js', 'utf8')
     const motif = /estApplication = !\/\^\(([^)]+)\)\\\/\//.exec(sw)?.[1]
-    expect(motif?.split('|').sort()).toEqual([DOSSIER, DOSSIER_DES_BRASSERIES, DOSSIER_DES_DONNEES].sort())
+    expect(motif?.split('|')).toContain(DOSSIER_DES_DONNEES)
+    // La liste entière : `tests/unit/couverture.test.ts`.
+    expect(motif?.split('|')).toEqual(expect.arrayContaining([DOSSIER, DOSSIER_DES_BRASSERIES]))
   })
 })

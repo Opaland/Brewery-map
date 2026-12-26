@@ -1,6 +1,7 @@
 import { readFile } from 'node:fs/promises'
 import path from 'node:path'
 import type { Plugin } from 'vite'
+import { DOSSIER_DE_LA_COUVERTURE, pageDeCouverture } from '../src/core/couverture.ts'
 import { fichiersDesDonnees } from '../src/core/donnees-ouvertes.ts'
 import { pagesDeBrasseries } from '../src/core/pages.ts'
 import type { Brasserie } from '../src/core/schema.ts'
@@ -27,6 +28,8 @@ export function pagesStatiques(): Plugin {
       for (const page of pagesDeBrasseries(fiches)) this.emitFile({ type: 'asset', fileName: page.chemin, source: page.contenu })
       // Les données ouvertes (S408, #377) : trois fichiers et leur page, hors du précache eux aussi.
       for (const f of fichiersDesDonnees(fiches)) this.emitFile({ type: 'asset', fileName: f.chemin, source: f.contenu })
+      // La couverture par département (S406, #375).
+      this.emitFile({ type: 'asset', fileName: `${DOSSIER_DE_LA_COUVERTURE}/index.html`, source: pageDeCouverture(fiches) })
     },
   }
 }

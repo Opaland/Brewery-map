@@ -221,3 +221,35 @@ test('S408 : la page des données passe axe, et rien d’elle n’est précaché
   expect(sw).toContain('./index.html')
   expect(sw).not.toContain('donnees/')
 })
+
+test.describe('S406 (#375) : la couverture, JavaScript coupé', () => {
+  test.use({ javaScriptEnabled: false })
+
+  test('le tableau se lit, la page ne déborde pas, et un département mène à sa page', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 640 })
+    await page.goto('couverture/')
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Ce que la carte sait, département par département')
+    const cadre = page.getByRole('region', { name: 'Par département' })
+    await expect(cadre).toBeVisible()
+    // La page tient dans 320 px (§1bis : comparée à la largeur posée) ; le tableau, lui, défile dans son cadre.
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320)
+    expect(await cadre.evaluate((e) => e.scrollWidth > e.clientWidth)).toBe(true)
+    // Au clavier : le cadre prend le focus, et la flèche le fait défiler.
+    await cadre.focus()
+    await page.keyboard.press('ArrowRight')
+    await expect.poll(() => cadre.evaluate((e) => e.scrollLeft)).toBeGreaterThan(0)
+    await expect(cadre.getByRole('row', { name: /^France / })).toHaveCount(1)
+    await cadre.getByRole('link', { name: 'Rhône (69)' }).click()
+    await expect(page).toHaveURL(/departements\/69\/$/)
+  })
+})
+
+test('S406 : la couverture passe axe dans les deux thèmes, et n’est pas précachée', async ({ page, request }) => {
+  for (const schema of ['light', 'dark'] as const) {
+    await page.emulateMedia({ colorScheme: schema })
+    await page.goto('couverture/')
+    const { violations } = await new AxeBuilder({ page }).analyze()
+    expect(violations.map((v) => `${schema} ${v.id} : ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`)).toEqual([])
+  }
+  expect(await (await request.get('sw.js')).text()).not.toContain('couverture/index')
+})

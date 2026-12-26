@@ -3491,3 +3491,7 @@ Décision de Cédric du 04/12 : une phrase seule, sans lien. « Pensez au retour
 
 Décision de Cédric du 04/12 : ODbL partout, avec l'attribution OpenStreetMap. Le build écrit `donnees/fiches.json`, `fiches.csv`, `fiches.geojson` et une page `donnees/` lisible sans JavaScript (licence, attribution, champs, limites), à partir de `data/` seulement (`src/core/donnees-ouvertes.ts`). Pris par la délégation du 26/12 (`docs/DECISIONS.md`) : aucun téléphone dans l'export, un numéro cité dans une note y est remplacé ; pas d'identifiant promis stable avant #192 ; la date est celle de la lecture la plus récente. Hors du précache ; au plan du site ; lien au pied des pages statiques.
 
+## S406 — La couverture : ce que la carte sait, département par département *(27/12, #375)*
+
+Une page statique `couverture/`, écrite au build (`src/core/couverture.ts`) : par département, les brasseries en activité, celles dont la catégorie est établie, celles qui ont une grille d'horaires, un téléphone, des bières, et les jours de la plus ancienne et de la plus récente lecture. Mêmes définitions que les outils (`CHAMPS_COMPLETUDE`). Des nombres, pas de pourcentages par département ; pas de « date moyenne ». Liée depuis le sommaire des départements, le pied des pages statiques et la page des données.
+
