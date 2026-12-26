@@ -85,6 +85,48 @@ test.describe('S484 : le sommaire des communes, JavaScript coupé', () => {
   })
 })
 
+test('S485 : la pastille est peinte à la couleur de sa catégorie ; « À confirmer » est un anneau creux', async ({ page }) => {
+  await page.goto('/departements/69/')
+  const lire = (cat: number) =>
+    page
+      .locator(`article .pastille.cat-${String(cat)}`)
+      .first()
+      .evaluate((p, c) => {
+        const r = p.getBoundingClientRect()
+        const style = getComputedStyle(p)
+        const temoin = document.createElement('i')
+        temoin.style.color = `var(--cat-${String(c)})`
+        document.body.append(temoin)
+        const attendue = getComputedStyle(temoin).color
+        temoin.remove()
+        const dessus = document.elementFromPoint(r.left + r.width / 2, r.top + 1)
+        return {
+          largeur: r.width,
+          hauteur: r.height,
+          fond: style.backgroundColor,
+          bord: `${style.borderTopWidth} ${style.borderTopColor}`,
+          attendue,
+          peinte: dessus === p,
+          lue: p.getAttribute('aria-hidden'),
+          libelle: p.parentElement?.textContent ?? '',
+        }
+      }, cat)
+  // Chaque catégorie pleine que la page du Rhône porte : la 4 n'y est pas toujours, la feuille la tient (pages-css.test.ts).
+  const pleines: number[] = []
+  for (const cat of [1, 2, 3, 4]) if ((await page.locator(`article .pastille.cat-${String(cat)}`).count()) > 0) pleines.push(cat)
+  expect(pleines.length).toBeGreaterThanOrEqual(3)
+  for (const cat of pleines) {
+    await page.locator(`article .pastille.cat-${String(cat)}`).first().scrollIntoViewIfNeeded()
+    const p = await lire(cat)
+    expect(p.attendue, String(cat)).toMatch(/^rgb\(\d+, \d+, \d+\)$/)
+    expect(p, String(cat)).toMatchObject({ largeur: 12, hauteur: 12, fond: p.attendue, peinte: true, lue: 'true' })
+    expect(p.libelle.length).toBeGreaterThan(8)
+  }
+  await page.locator('article .pastille.cat-0').first().scrollIntoViewIfNeeded()
+  const creux = await lire(0)
+  expect(creux).toMatchObject({ largeur: 12, hauteur: 12, fond: 'rgba(0, 0, 0, 0)', bord: `2px ${creux.attendue}`, peinte: true })
+})
+
 test('S484 : sommaire déplié, axe ne relève rien sur la page du Rhône', async ({ page }) => {
   await page.goto('/departements/69/')
   await page.locator('details.sommaire summary').click()

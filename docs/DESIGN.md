@@ -62,7 +62,9 @@ Jamais seules : chaque pastille a son libellé en clair ; 3:1 au moins
 contre le fond (WCAG 1.4.11), mesuré par `tests/e2e/accessibilite.spec.ts`.
 Sur la carte, dont le fond reste clair, `.carte` et `.legende-carte` reprennent
 les valeurs claires ; `tests/unit/couleurs-carte.test.ts` tient cette copie
-d'accord avec le thème clair. Deux
+d'accord avec le thème clair. Les pages statiques (`public/pages.css`,
+S485) en portent une autre copie, dans les deux thèmes, tenue d'accord et
+mesurée à 3:1 par `tests/unit/pages-css.test.ts`. Deux
 exceptions, connues : sur autoroute et voie rapide, les catégories tombent à
 2,2 à 3,2:1 (`tests/unit/couleurs-carte.test.ts`, BACKLOG) ; dans la légende
 en thème sombre, la couleur seule descend à 2,46:1 (`--cat-4`), et c'est son

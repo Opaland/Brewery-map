@@ -3466,3 +3466,7 @@ Les favoris ne se partageaient qu'en image (S34 : quatre étapes, ni adresse ni 
 ## S484 — La page d'un département commence par le sommaire de ses communes *(26/12, #470)*
 
 La page du Rhône fait 17 171 px de haut sur un téléphone de 390 px, pour 35 communes. À partir de six communes (seuil de présentation, `SEUIL_DU_SOMMAIRE`), la page porte un repli natif « Aller à une commune (n) » : chaque commune, son nombre de brasseries, un lien vers son titre ; au bout de chaque commune, « Revenir à la liste des communes ». Les ancres passent par `identifiantDAdresse` (revue adverse : « œ »). Marie : rien ne la bloque. Story : `docs/stories/S484.md`.
+
+## S485 — Les pages statiques montrent la pastille de la catégorie *(26/12, #470)*
+
+Devant le libellé de la catégorie, sur la page d'un département et sur celle d'une brasserie en activité : la pastille de l'application, par une seule fonction (`pastilleDeCategorie`). Les cinq couleurs sont copiées dans `public/pages.css`, tenues d'accord et mesurées à 3:1 dans les deux thèmes par `tests/unit/pages-css.test.ts` ; « À confirmer » est un anneau creux. Revue adverse : impression et couleurs forcées corrigées. Story : `docs/stories/S485.md`.
