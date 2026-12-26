@@ -526,10 +526,16 @@ export default function Carte({
               {vue.brasserie.c} ({vue.brasserie.d}) · {formaterDistance(vue.distanceKm)}
             </p>
             {/* La même phrase que la ligne de liste (S434) : rien pour une
-                fiche sans horaires ni pour une fermée (#418 attend Cédric). */}
+                fiche sans horaires ni pour une fermée, qui dit « Fermée »
+                (S467, #418, choix de Cédric du 26/12). */}
             {etatDeLaLigne(vue.brasserie, instant) !== undefined && (
               <p className="ligne-ouvert" data-testid="apercu-etat">
                 {etatDeLaLigne(vue.brasserie, instant)}
+              </p>
+            )}
+            {vue.brasserie.fermee !== undefined && (
+              <p className="badge-fermee" data-testid="apercu-fermee">
+                {t('Fermée')}
               </p>
             )}
             <p className={`badge cat-${String(vue.brasserie.cat)}`}>

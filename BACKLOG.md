@@ -588,3 +588,11 @@ Le détail et les preuves sont dans `docs/REVUE-ENSEMBLE.md`.
 - Échap depuis le repli « D'où vient cette fiche » ouvert referme toute la fiche, pas seulement le repli (Inès).
 - Rien ne dit à l'écran qu'Échap referme la fiche (Inès).
 - Échap n'a été essayé ni sous Safari ni sous Firefox, ni avec un vrai lecteur d'écran.
+
+## Restes de S467 (26/12)
+
+- Le marqueur d'une brasserie fermée s'annonce « nom — À confirmer », sans « fermée » (`src/Carte.tsx`, nom accessible du bouton ; relecture adverse).
+- **Question à Cédric** (Bernard) : une fiche fermée montre encore « À confirmer » et « Rien n'établit encore ce qu'on peut y faire », qui laissent croire que la fermeture n'est pas sûre : (a) les masquer sur une fiche fermée, (b) retirer seulement la phrase, (c) ne rien changer.
+- La partie « Y aller » d'une fiche fermée ne rappelle pas la fermeture (Bernard).
+- Texte à 130 % sur 320 px : la ligne « Fermée » fait défiler l'aperçu de la carte de l'intérieur (234 px pour 224), mesuré dans un Chromium émulé (Bernard).
+
