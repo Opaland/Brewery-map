@@ -77,6 +77,7 @@ test('S393 : chaque filtre est levé, le focus va au compte, et le rechargement 
   const type = page.getByTestId('type')
   if ((await type.count()) > 0) await type.selectOption({ index: 1 })
   await page.getByTestId('week-end').check()
+  await page.getByTestId('maintenant').check()
   await page.getByTestId('favoris-seulement').check()
   await page.getByTestId('pas-visitees').check()
   await page.getByTestId('carnet-seulement').check()

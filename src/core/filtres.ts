@@ -23,6 +23,8 @@ export interface EtatFiltres {
   carnetSeulement?: boolean
   /** « Ouvertes ce week-end » (S70). */
   ceWeekEnd?: boolean
+  /** « Ouvertes maintenant » (S436). */
+  ouvertesMaintenant?: boolean
 }
 
 /**
@@ -44,6 +46,7 @@ export function filtresActifs(f: EtatFiltres): string[] {
   if (f.sansOsm) actifs.push(t('sans OpenStreetMap'))
   if (f.pasVisitees === true) actifs.push(t('pas encore visitées'))
   if (f.carnetSeulement === true) actifs.push(t('seulement mon carnet'))
+  if (f.ouvertesMaintenant === true) actifs.push(t('ouvertes maintenant'))
   if (f.ceWeekEnd === true) actifs.push(t('ouvertes ce week-end'))
   return actifs
 }
