@@ -3388,3 +3388,7 @@ Une fiche ouverte pose une entrée dans l'historique du navigateur, sans changer
 ## S436 — « Ouvertes maintenant » *(26/12, revue stratégique, Hugo)*
 
 Une case « Ouvertes maintenant » dans les filtres, jumelle de « Ouvertes ce week-end » : elle ne garde que les brasseries dont les horaires publiés couvrent la minute en cours, dit combien de fiches elle peut juger, et pourquoi la liste est vide. La ligne de liste dit la vente quand elle seule est ouverte (relecture de Hugo : le filtre gardait des lignes « Fermé »). L'instant jugé ne bouge pas tant qu'une fiche est ouverte ; les formateurs de date de `horaires.ts` sont construits une fois (revue adverse). Story : `docs/stories/S436.md`.
+
+## S437 — Une ville tapée dans la recherche se propose comme départ *(26/12, #463, Marie)*
+
+« Vannes » répondait « Aucune brasserie ne correspond. », « Quimper » une brasserie de Quimperlé à 677 km. La proposition « Compter depuis » regarde maintenant les communes de la couche OpenStreetMap et, liste vide, celles de toute la France (`communeCommencePar`, des mots entiers). La ville prise pour départ quitte la recherche. Story : `docs/stories/S437.md`.

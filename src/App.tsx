@@ -48,6 +48,8 @@ import { t } from './i18n'
 import { LienExterne } from './LienExterne'
 import { ficheDuLien } from './core/partage'
 import { etatDeFiche, ficheDeLEtat, gesteHistorique } from './core/retour'
+import { communeCommencePar, type CommuneIndexee } from './core/communes'
+import { communesDeFrance } from './communesFrance'
 import { lienTournee, ordonnerTournee } from './core/tournee'
 import { formaterDistance } from './core/distance'
 import { lienAjout, SANS_COMPTE, SUITE_SIGNALEMENT } from './core/signalement'
@@ -574,10 +576,13 @@ export function App({
   const departement =
     departementChoisi !== undefined && parDepartement.has(departementChoisi) ? departementChoisi : undefined
   const [suggestion, setSuggestion] = useState<{ texte: string; n: number }>()
-  const communeTapee =
-    origine.type === 'brignais' &&
-    normaliser(texte).length >= 3 &&
-    fiches.some((b) => normaliser(b.c).startsWith(normaliser(texte)))
+  // Un nom de ville tapé dans la recherche de brasseries (S295, S437) :
+  // tant qu'aucun départ n'est choisi, et à partir de trois lettres.
+  const texteCompare = normaliser(texte)
+  const peutProposerUnDepart = origine.type === 'brignais' && texteCompare.length >= 3
+  // Les communes des brasseries cherchées, couche OpenStreetMap comprise :
+  // « Quimper » n'a pas de fiche vérifiée, Quimperlé a un point (#463).
+  const communeDUneBrasserie = peutProposerUnDepart && cherchees.some((b) => normaliser(b.c).startsWith(texteCompare))
   const criteres = useMemo<Criteres>(
     () => ({
       origine: origine.point,
@@ -610,6 +615,39 @@ export function App({
     )
       window.history.back()
   }, [selectionSortie])
+  // Liste vide : le texte est peut-être une ville sans aucune brasserie
+  // (« Vannes »). Le fichier des communes de France, le même pour tous et
+  // gardé d'avance par le service worker, n'est lu que dans ce cas : un nom
+  // de brasserie trouvé ne le fait pas demander (S437).
+  // Tant que les fiches ou la couche arrivent, la liste n'est pas encore
+  // « vide » : un nom de brasserie d'une autre région faisait lire le
+  // fichier sur une connexion lente (revue adverse S437).
+  const chercherEnFrance =
+    peutProposerUnDepart &&
+    !communeDUneBrasserie &&
+    resultats.length === 0 &&
+    suite.etat !== 'attente' &&
+    osm.etat !== 'attente'
+  const [communesFrance, setCommunesFrance] = useState<readonly CommuneIndexee[]>()
+  useEffect(() => {
+    if (!chercherEnFrance || communesFrance !== undefined) return
+    let attendu = true
+    communesDeFrance().then(
+      (index) => {
+        if (attendu) setCommunesFrance(index)
+      },
+      // Sans réseau ni copie : pas de proposition, la recherche reste telle quelle.
+      () => undefined,
+    )
+    return () => {
+      attendu = false
+    }
+  }, [chercherEnFrance, communesFrance])
+  const communeDeFrance = useMemo(
+    () => chercherEnFrance && communesFrance !== undefined && communeCommencePar(communesFrance, texte),
+    [chercherEnFrance, communesFrance, texte],
+  )
+  const communeTapee = communeDUneBrasserie || communeDeFrance
   // Pas `criteres` en entier : marquer une visite change `exclure`, mettre
   // en favori change `seulement`, et l'annonce de ce geste s'effaçait aussitôt.
   const signatureCriteres = JSON.stringify([origine, rayonKm, texte, categories, type, favorisSeulement, pasVisitees, carnetSeulement, departement, weekEnd, ouvertesMaintenant, avecOsm])
@@ -876,12 +914,19 @@ export function App({
         </h2>
         <PointDeDepart
           origine={origine}
-          onChange={choisirOrigine}
+          onChange={(o) => {
+            // La ville tapée dans la recherche vient d'être prise pour
+            // départ : la garder dans la recherche laissait la liste vide
+            // (« Vannes ») ou réduite à une ligne (revue adverse S437).
+            if (suggestion !== undefined && o.type !== 'brignais' && texte.trim() === suggestion.texte) setTexte('')
+            choisirOrigine(o)
+          }}
           relocaliser={ini.depart.type === 'autour'}
           demander={raccourci === 'autour'}
           suggestion={suggestion}
         />
 
+        <div className="recherche-et-proposition">
         <label className="champ">
           {/* « Chercher une brasserie » : à côté du champ de départ, « Nom ou
               commune » se confondait avec lui (revue globale S22). */}
@@ -898,10 +943,15 @@ export function App({
           />
         </label>
         {/* « Lyon » tapé ici gardait Brignais comme départ, un nom que la
-            personne ne connaît pas (S295, Marie). Si le texte ressemble à
-            une commune des fiches, on propose d'en partir ; le choix exact
+            personne ne connaît pas (S295, Marie). Si le texte commence le
+            nom d'une commune, on propose d'en partir (S437) ; le choix exact
             se fait dans la liste des communes. */}
-        {communeTapee && (
+        {/* La région existe avant la proposition : elle arrive après la
+            lecture du fichier, donc après « Aucune brasserie ne
+            correspond », et un lecteur d'écran ne l'apprenait pas (revue
+            adverse S437). */}
+        <div role="status" className="proposition-depart">
+          {communeTapee && (
           <div className="champ-aide" data-testid="compter-depuis">
             <p>{t('Les distances sont comptées depuis {origine}.', { origine: libelleOrigine(origine) })}</p>
             <div className="depart-actions">
@@ -916,6 +966,8 @@ export function App({
             </div>
           </div>
         )}
+        </div>
+        </div>
         {/* Arrivée par un lien partagé : le nom reste dans la recherche, et
             rien ne disait de l'effacer pour revenir à la liste autour du
             départ (revue S27, fait en S31). */}
