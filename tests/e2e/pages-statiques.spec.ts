@@ -60,12 +60,12 @@ test.describe('une page statique', () => {
   })
 
   test('la politique refuse vraiment une image tierce et un script en ligne (CA8)', async ({ page }) => {
-    // Chromium annonce la requête avant de la refuser : c'est le motif du
-    // refus qui prouve la politique (sans elle : un nom introuvable).
-    const refus: string[] = []
-    page.on('requestfailed', (r) => {
-      if (r.url().includes('exemple.invalid')) refus.push(r.failure()?.errorText ?? '')
-    })
+    // L'image tierce existe et répondrait : seule la politique l'empêche de
+    // se charger. Lu sur l'image elle-même, pas sur le motif d'un refus que
+    // chaque moteur dit à sa façon (Firefox n'annonce pas la requête : ce
+    // test y était rouge depuis S411).
+    const PIXEL = 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg=='
+    await page.route('https://exemple.invalid/**', (route) => route.fulfill({ contentType: 'image/png', body: Buffer.from(PIXEL, 'base64') }))
     await page.route(PAGE, async (route) => {
       const reponse = await route.fetch()
       const html = (await reponse.text()).replace(
@@ -76,7 +76,10 @@ test.describe('une page statique', () => {
     })
     await page.goto(PAGE)
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(NOM)
-    await expect.poll(() => refus).toEqual(['csp'])
+    await page.waitForLoadState('load')
+    // Le logo, lui, est de la même origine : il se charge (le témoin que la mesure sait voir une image).
+    await expect.poll(() => page.locator('header img').evaluate((i: HTMLImageElement) => i.naturalWidth)).toBeGreaterThan(0)
+    expect(await page.locator('#tiers').evaluate((i: HTMLImageElement) => i.naturalWidth)).toBe(0)
     expect(await page.title()).not.toBe('script exécuté')
   })
 
