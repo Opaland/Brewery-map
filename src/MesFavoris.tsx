@@ -3,8 +3,12 @@ import { LienExterne } from './LienExterne'
 import { useState, type ReactNode } from 'react'
 import type { EtapeImage } from './core/image-tournee'
 import { ImageTournee } from './ImageTournee'
+import { texteDesFavoris } from './core/favoris-texte'
+import type { Brasserie } from './core/schema'
 
 interface Props {
+  /** Les fiches favorites en activité, une fois toutes les fiches arrivées (S482). */
+  fichesFavorites: readonly Brasserie[]
   /** Les favoris encore présents dans les données. */
   nbFavoris: number
   /** Les favoris dont le nom n'est plus dans les données. */
@@ -34,6 +38,75 @@ interface Props {
 }
 
 /**
+ * Le menu de partage du téléphone, ou le presse-papiers. Le texte se
+ * compose dans l'appareil, au geste ; rien ne part d'ici.
+ */
+function FavorisEnTexte({ fiches }: { fiches: readonly Brasserie[] }) {
+  // Chaque annonce est un nouveau nœud (S317) : une seconde copie, à texte
+  // égal, n'était pas redite (revue adverse S482).
+  const [etat, setEtat] = useState<{ dit: '' | 'partagee' | 'copie' | 'echec'; n: number }>({ dit: '', n: 0 })
+  const dire = (dit: 'partagee' | 'copie' | 'echec') => {
+    setEtat((e) => ({ dit, n: e.n + 1 }))
+  }
+  const copier = (text: string) => {
+    const pressePapiers = (navigator as { clipboard?: Clipboard }).clipboard
+    if (pressePapiers === undefined) {
+      dire('echec')
+      return
+    }
+    pressePapiers.writeText(text).then(
+      () => {
+        dire('copie')
+      },
+      () => {
+        dire('echec')
+      },
+    )
+  }
+  const partager = () => {
+    const text = texteDesFavoris(fiches, window.location.href)
+    if (typeof navigator.share !== 'function') {
+      copier(text)
+      return
+    }
+    navigator.share({ text }).then(
+      () => {
+        dire('partagee')
+      },
+      (e: unknown) => {
+        // Refermer le menu, c'est annuler : rien à dire. Tout autre refus
+        // se replie sur la copie plutôt que de ne rien faire (comme
+        // l'image de la tournée, S34 ; revue adverse S482).
+        if (e instanceof DOMException && e.name === 'AbortError') return
+        copier(text)
+      },
+    )
+  }
+  return (
+    <div className="depart-actions">
+      {/* Dit avant le geste ce qui part, et ce qui ne part pas (Léa, S482). */}
+      <p className="fiche-aide" data-testid="favoris-texte-aide">
+        {t('Noms, communes, adresses et liens de vos favoris ; ni votre départ, ni votre carnet, ni vos notes.')}
+      </p>
+      <button type="button" onClick={partager} data-testid="favoris-texte">
+        {t('Partager la liste en texte')}
+      </button>
+      <span className="champ-aide" role="status" data-testid="favoris-texte-etat">
+        {etat.dit !== '' && (
+          <span key={etat.n}>
+            {etat.dit === 'partagee'
+              ? t('Liste remise au menu de partage.')
+              : etat.dit === 'copie'
+                ? t('Liste copiée.')
+                : t('Copie impossible ici.')}
+          </span>
+        )}
+      </span>
+    </div>
+  )
+}
+
+/**
  * Les favoris et ce qui est gardé (S9). La phrase dit où vivent ces choix :
  * sur l'appareil, nulle part ailleurs — et comment les effacer.
  */
@@ -49,6 +122,7 @@ export function MesFavoris({
   versionFuture,
   onEffacer,
   tournee,
+  fichesFavorites,
   nbVisites,
   pasVisitees,
   onPasVisitees,
@@ -102,6 +176,9 @@ export function MesFavoris({
           {t('Touchez une brasserie de la liste, puis « Ajouter à mes favoris ».')}
         </p>
       )}
+      {/* Les favoris en texte (S482) : adresses et liens, ce que l'image de
+          la tournée ne porte pas. */}
+      {fichesFavorites.length > 0 && <FavorisEnTexte fiches={fichesFavorites} />}
       {/* Ma tournée (S27 ; idée vue sur les circuits des distilleries
           écossaises et la route du cidre). */}
       {tournee !== undefined && tournee.etapes.length >= 2 && (
@@ -177,7 +254,7 @@ export function MesFavoris({
         >
           <summary>{t('Gardés sur cet appareil seulement')}</summary>
           <p className="champ-aide" data-testid="stockage-texte">
-            {t('Vos favoris, votre carnet de visites (le nom et le jour, rien d’autre), vos notes et vos réglages (distance, départ, filtres) sont gardés sur cet appareil seulement. Ils ne sont envoyés à personne. Pour « Autour de moi », seul ce choix est gardé, jamais la position : elle se redemande au retour, sans fenêtre si le navigateur l’a déjà permise. Le fond de carte déjà vu est gardé ici aussi, pour servir sans connexion ; « Effacer » le retire avec le reste.')}
+            {t('Vos favoris, votre carnet de visites (le nom et le jour, rien d’autre), vos notes et vos réglages (distance, départ, filtres) sont gardés sur cet appareil seulement. L’application ne les envoie à personne. Pour « Autour de moi », seul ce choix est gardé, jamais la position : elle se redemande au retour, sans fenêtre si le navigateur l’a déjà permise. Le fond de carte déjà vu est gardé ici aussi, pour servir sans connexion ; « Effacer » le retire avec le reste.')}
           </p>
           <div className="depart-actions">
             {confirmer ? (
