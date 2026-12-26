@@ -3483,3 +3483,7 @@ Choix de Cédric du 26/12, « Raison courte seule ». La citation « Ce que dit 
 
 Sur une fiche « Pas de vente » de confiance « moyenne », la phrase de la confiance contredisait la catégorie. Elle devient « La source n'indique pas de vente sur place, avec des réserves ou des manques. », dans la fiche, sur la page du département et dans le signalement (`phraseConfiance` lit la catégorie). Décision prise par la délégation de Cédric du 26/12 au soir (`docs/DECISIONS.md`). `data/` intact.
 
+## S410 — Penser au retour, près de « Y aller » et de la tournée *(26/12, #379)*
+
+Décision de Cédric du 04/12 : une phrase seule, sans lien. « Pensez au retour : prévoyez qui conduit, ou prenez les transports. » s'affiche dans la partie « Y aller » d'une fiche en activité, avant les liens, et sous la tournée de « Mes favoris », avant son lien. Écrite une fois (`PHRASE_DU_RETOUR`), traduite, passée à la grille « Loi Évin ». Le texte est pris par la délégation du 26/12 (`docs/DECISIONS.md`).
+
