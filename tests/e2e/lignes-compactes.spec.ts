@@ -10,6 +10,9 @@ import { ouvrirFiltres, sansTuiles } from './reseau'
  * la première ligne à l'écran.
  */
 test.beforeEach(async ({ page }) => {
+  // Un samedi à 15 h, heure posée : « Caribrew dit son état » dépend du jour.
+  // Sans cela, le test rougissait chaque dimanche (vu le 27/12 à minuit UTC).
+  await page.clock.setFixedTime(new Date('2026-10-17T15:00:00+02:00'))
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await sansTuiles(page)
   await page.goto('/')
