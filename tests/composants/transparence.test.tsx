@@ -44,7 +44,7 @@ describe('la politique publiée', () => {
     const texte = screen.getByTestId('confidentialite').textContent
     // Le texte est bien dans la langue voulue : le nom du service étant le
     // même dans les deux, le cas anglais passerait sinon sur le français.
-    expect(texte.includes('téléphone')).toBe(langue === 'fr')
+    expect(texte.includes('appareil')).toBe(langue === 'fr')
     const absents = hotesTiers(POLITIQUE)
       .map((h) => NOMS_DES_HOTES[h] ?? h)
       .filter((nom) => !texte.includes(nom))

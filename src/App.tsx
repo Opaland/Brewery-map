@@ -1525,7 +1525,7 @@ export function App({
           <legend>{t('Apparence')}</legend>
           {(
             [
-              ['auto', t('Comme le téléphone')],
+              ['auto', t('Comme l’appareil')],
               ['clair', t('Claire')],
               ['sombre', t('Sombre')],
             ] as const
