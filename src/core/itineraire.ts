@@ -74,3 +74,12 @@ export function liensItineraire(b: Brasserie, plateforme: Plateforme = 'autre'):
   if (plateforme === 'android') return [google, waze, { appli: t('Autre application'), url: geo }]
   return [google, apple, waze, { appli: t('Autre application (Android)'), url: geo }]
 }
+
+/**
+ * S410 (#379) : penser au retour, près de « Y aller » et de la tournée.
+ * Décision de Cédric du 04/12 : une phrase seule, sans lien. Le texte, laissé
+ * à lui dans l'issue, est pris par sa délégation du 26/12 (docs/DECISIONS.md).
+ * Écrite une fois (§4) : `tests/unit/retour-prevu.test.ts`.
+ */
+export const PHRASE_DU_RETOUR = 'Pensez au retour : prévoyez qui conduit, ou prenez les transports.'
+

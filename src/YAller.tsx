@@ -1,5 +1,5 @@
 import { phrasePosition } from './core/fiche'
-import { liensItineraire, plateformeDe } from './core/itineraire'
+import { liensItineraire, PHRASE_DU_RETOUR, plateformeDe } from './core/itineraire'
 import type { Brasserie } from './core/schema'
 import { t } from './i18n'
 import { Icone } from './Icone'
@@ -19,6 +19,13 @@ export function YAller({ brasserie }: { brasserie: Brasserie }) {
       {position !== '' && (
         <p className="fiche-aide" data-testid="fiche-precision">
           {position}
+        </p>
+      )}
+      {/* Penser au retour (S410, #379), avant de choisir son itinéraire.
+          Pas sur une fiche fermée : on n'y va pas boire. */}
+      {brasserie.fermee === undefined && (
+        <p className="fiche-aide" data-testid="y-aller-retour">
+          {t(PHRASE_DU_RETOUR)}
         </p>
       )}
       <ul className="fiche-liens">
