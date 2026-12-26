@@ -1025,6 +1025,11 @@ input[type='search']::-webkit-search-cancel-button {
 .apercu-carte h3 { margin: 0; font-family: var(--font-titre); font-size: var(--taille-4); line-height: 1.2; }
 .apercu-carte p { margin: var(--espace-2) 0 0; }
 .apercu-carte .depart-actions { margin-top: var(--espace-4); }
+/* S461 : trois boutons sur une ligne dès 360 px. Avec les marges de la
+   fiche, « Fermer » passait à la ligne et l'aperçu couvrait 250 px d'une
+   carte de 288 (mesuré à 360 px, revue adverse). À 320 px, il faut 277 px
+   pour 240 : deux lignes, l'aperçu reste dans la carte. */
+.apercu-carte .depart-actions button { padding: 0 var(--espace-4); }
 @media (prefers-reduced-motion: no-preference) {
   .apercu-carte { animation: apercu-entree 160ms ease-out; }
 }

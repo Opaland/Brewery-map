@@ -105,3 +105,68 @@ test('une recherche qui ne la garde plus retire l’aperçu, qui ne revient pas 
   await expect(page.locator('.marqueur:not(.marqueur-groupe)')).toHaveCount(1)
   await expect(page.getByTestId('apercu-carte')).toHaveCount(0)
 })
+
+// S461 (#469) : l'aperçu ne disait ni l'état du moment, ni « Y aller ».
+test('S461 (CA1) : l’aperçu dit l’état du moment, mot pour mot celui de la ligne', async ({ page }) => {
+  // Heure figée (S349) : un vendredi à 18 h, loin d'une ouverture ou d'une fermeture.
+  await page.clock.setFixedTime(new Date('2026-10-16T18:00:00'))
+  await page.reload()
+  await page.getByTestId('recherche').fill('Ninkasi Brignais')
+  await versLaCarte(page)
+  const etat = await page.locator('button.ligne[data-nom="Ninkasi Brignais"]').getByTestId('ligne-ouvert').textContent()
+  // Sans état lu sur la ligne, le test ne dirait rien.
+  expect(etat).toMatch(/\S/)
+  const point = page.getByTestId('carte').locator('.marqueur:not(.marqueur-groupe)')
+  await expect(point).toHaveCount(1)
+  await point.click()
+  await expect(page.getByTestId('apercu-etat')).toHaveText(etat ?? '')
+})
+
+test('S461 (CA2) : sans horaires connus, l’aperçu ne dit aucun état', async ({ page }) => {
+  await expect(page.locator('button.ligne[data-nom="Bulles d\'Orge"]').getByTestId('ligne-ouvert')).toHaveCount(0)
+  await page.getByTestId('carte').locator('.marqueur:not(.marqueur-groupe)').click()
+  await expect(page.getByTestId('apercu-carte')).toContainText("Bulles d'Orge")
+  await expect(page.getByTestId('apercu-etat')).toHaveCount(0)
+})
+
+test('S461 (CA3) : « Y aller » ouvre la fiche sur sa partie « Y aller », focus compris', async ({ page }) => {
+  await page.getByTestId('carte').locator('.marqueur:not(.marqueur-groupe)').click()
+  await page.getByTestId('apercu-y-aller').click()
+  await expect(page.locator('button.ligne[data-nom="Bulles d\'Orge"]')).toHaveAttribute('aria-expanded', 'true')
+  await expect(page.getByTestId('apercu-carte')).toHaveCount(0)
+  const titre = page.getByTestId('fiche-y-aller-titre')
+  await expect(titre).toBeFocused()
+  // Peint à l'écran (§1bis), et les liens d'itinéraire avec lui.
+  await expect
+    .poll(() =>
+      titre.evaluate((h) => {
+        const r = h.getBoundingClientRect()
+        const vu = document.elementFromPoint(r.left + 10, r.top + r.height / 2)
+        return r.top >= -1 && r.bottom <= window.innerHeight && vu !== null && h.contains(vu)
+      }),
+    )
+    .toBe(true)
+  await expect(page.getByTestId('y-aller-confidentialite')).toBeInViewport()
+})
+
+// S461 (CA4, revue adverse) : avec les marges de la fiche, le troisième bouton
+// passait à la ligne et l'aperçu couvrait 250 px d'une carte de 288 (360 px).
+// À 320 px, ils ne tiennent pas (277 px pour 240, mesuré) : deux lignes.
+for (const largeur of [360, 412]) {
+  test(`S461 (CA4) : à ${String(largeur)} px, les trois boutons de l’aperçu tiennent sur une ligne, dans la carte`, async ({ page }) => {
+    await page.setViewportSize({ width: largeur, height: 640 })
+    await page.clock.setFixedTime(new Date('2026-10-16T18:00:00'))
+    await page.reload()
+    await page.getByTestId('recherche').fill('Ninkasi Brignais')
+    await versLaCarte(page)
+    await page.getByTestId('carte').locator('.marqueur:not(.marqueur-groupe)').click()
+    const apercu = page.getByTestId('apercu-carte')
+    await expect(page.getByTestId('apercu-etat')).toHaveText(/\S/)
+    await expect
+      .poll(() => apercu.evaluate((a) => new Set([...a.querySelectorAll('.depart-actions button')].map((b) => Math.round(b.getBoundingClientRect().top))).size))
+      .toBe(1)
+    expect(await apercu.locator('.depart-actions button').count()).toBe(3)
+    // Tout l'aperçu tient dans la carte, sans défiler en lui-même.
+    expect(await apercu.evaluate((a) => a.scrollHeight <= a.clientHeight)).toBe(true)
+  })
+}

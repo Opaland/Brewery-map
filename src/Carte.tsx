@@ -1,5 +1,6 @@
 import { langueCourante, t } from './i18n'
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { useMinute } from './crochets'
 import { mouvementReduit } from './mouvement'
 import {
   Map as CarteMapLibre,
@@ -12,10 +13,12 @@ import {
 import type { FeatureCollection } from 'geojson'
 import urlDuWorker from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url'
 import 'maplibre-gl/dist/maplibre-gl.css'
+import { enActivite } from './core/activite'
 import { CATEGORIES, ORDRE_CATEGORIES } from './core/categories'
 import { formaterDistance, type Point } from './core/distance'
 import { empriseDesPoints, type Emprise } from './core/emprise'
 import { ECRAN_ETROIT } from './core/ecran'
+import { etatDeLaLigne } from './core/horaires'
 import { estDeOsm } from './core/osm-france'
 import type { Resultat } from './core/recherche'
 import type { Categorie } from './core/schema'
@@ -39,6 +42,8 @@ interface Props {
   cadrerSurResultats?: boolean
   selection: string | null
   onChoisir: (nom: string) => void
+  /** Ouvre la fiche sur sa partie « Y aller » (S461, #469). */
+  onYAller?: (nom: string) => void
 }
 
 /**
@@ -164,7 +169,10 @@ export default function Carte({
   cadrerSurResultats = false,
   selection,
   onChoisir,
+  onYAller,
 }: Props) {
+  // L'état du moment dans l'aperçu suit l'heure, comme la ligne (S461).
+  const instant = useMinute()
   const conteneur = useRef<HTMLDivElement>(null)
   const carte = useRef<CarteMapLibre | null>(null)
   const marqueurs = useRef(new Map<string, Marker>())
@@ -517,6 +525,13 @@ export default function Carte({
             <p>
               {vue.brasserie.c} ({vue.brasserie.d}) · {formaterDistance(vue.distanceKm)}
             </p>
+            {/* La même phrase que la ligne de liste (S434) : rien pour une
+                fiche sans horaires ni pour une fermée (#418 attend Cédric). */}
+            {etatDeLaLigne(vue.brasserie, instant) !== undefined && (
+              <p className="ligne-ouvert" data-testid="apercu-etat">
+                {etatDeLaLigne(vue.brasserie, instant)}
+              </p>
+            )}
             <p className={`badge cat-${String(vue.brasserie.cat)}`}>
               <span className="pastille" aria-hidden="true" />
               {t(CATEGORIES[vue.brasserie.cat])}
@@ -534,6 +549,21 @@ export default function Carte({
               >
                 {t('Voir la fiche')}
               </button>
+              {/* Vers la partie « Y aller » de la fiche : le choix de
+                  l'application reste à la personne (S19). */}
+              {onYAller !== undefined && enActivite(vue.brasserie) && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setApercu(null)
+                    onYAller(vue.brasserie.n)
+                  }}
+                  data-testid="apercu-y-aller"
+                >
+                  {t('Y aller')}
+                  <span className="lecteur-seul">{t(' : choisir l’application pour {nom}', { nom: vue.brasserie.n })}</span>
+                </button>
+              )}
               <button type="button" onClick={fermerApercu} data-testid="apercu-fermer">
                 {t('Fermer')}
               </button>

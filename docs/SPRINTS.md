@@ -3407,3 +3407,8 @@ Les pages par département (S432) et par brasserie (S411), nées le même jour d
 ## S451 — Une fiche refusée par Claude ne revient pas avant les autres *(26/12, #425)*
 
 Les deux relectures mensuelles lisent les refus des passages précédents : une fiche refusée passe après toutes les autres, la plus anciennement refusée d'abord. Un lancement sans proposition écrit quand même son fichier. Les 8 refus de catégories du 25/12, restés dans le journal, sont repris dans `curation/refus-ia/`. Story : `docs/stories/S451.md`.
+
+## S461 — L'aperçu de la carte dit l'état du moment et mène à « Y aller » *(26/12, #469)*
+
+Sur téléphone, l'aperçu d'un point de la carte dit la même phrase que la ligne de liste (« Ouvert au public maintenant, jusqu'à 0 h 30 ») et un bouton « Y aller » ouvre la fiche sur sa partie itinéraire. Rien pour une brasserie sans horaires ; l'aperçu d'une fiche fermée ne change pas (#418 attend Cédric). Revue adverse : une seule horloge pour la page (l'aperçu pouvait contredire la ligne près d'une minute), trois boutons sur une ligne dès 360 px. Hugo : aucun bloquant, trois gênes dites dans la story. Story : `docs/stories/S461.md`.
+
