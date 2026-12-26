@@ -181,6 +181,11 @@ pourquoi.
 - **Le géocodeur ne connaît pas toujours un numéro bis** (25/12, « 1b rue du
   Général Gouraud » : seul le « 1 » est dans la BAN). Parade : garder l'adresse lue,
   la fiche part au centre ; ne pas réécrire l'adresse pour la placer.
+- **La page de présentation ne dit pas tout des horaires** (26/12, Réservoir :
+  « seulement le vendredi » en hiver, mais l'actualité du 13/12 annonce « tous les
+  jeudis de 17h à 21h30 » ; persona Cédric). Parade : lire aussi la page des
+  actualités ; une contradiction se dit dans la note, et un jour que la source
+  exclut s'écrit fermé (`[]`), pas « non précisé ».
 
 ## Le dépôt et la CI
 

@@ -1,0 +1,74 @@
+[
+ {
+  "cle": "sirene:895343960",
+  "nom": "BRASSERIE DU RESERVOIR",
+  "communes": [
+   "OLTINGUE"
+  ],
+  "departement": "68",
+  "adresses": [
+   "50 RUE PRINCIPALE 68480 OLTINGUE"
+  ],
+  "sources": [
+   "sirene"
+  ],
+  "personne": false,
+  "siren": "895343960",
+  "sirets": [
+   "89534396000038"
+  ],
+  "osm": [],
+  "lat": 47.4891091273623,
+  "lon": 7.3935289724202,
+  "statut": "nouveau"
+ },
+ {
+  "cle": "sirene:920367612",
+  "nom": "BRASSERIE DU VALLON",
+  "communes": [
+   "BOLLWILLER"
+  ],
+  "departement": "68",
+  "adresses": [
+   "2 RUE DE SOULTZ 68540 BOLLWILLER"
+  ],
+  "sources": [
+   "sirene",
+   "osm"
+  ],
+  "personne": false,
+  "siren": "920367612",
+  "sirets": [
+   "92036761200016"
+  ],
+  "osm": [
+   "node/12110786783"
+  ],
+  "lat": 47.8598559854463,
+  "lon": 7.26136625076857,
+  "statut": "nouveau"
+ },
+ {
+  "cle": "sirene:918286006",
+  "nom": "BRASSERIE NAGALA",
+  "communes": [
+   "BOURBACH-LE-BAS"
+  ],
+  "departement": "68",
+  "adresses": [
+   "2 RUE DE MASEVAUX 68290 BOURBACH-LE-BAS"
+  ],
+  "sources": [
+   "sirene"
+  ],
+  "personne": false,
+  "siren": "918286006",
+  "sirets": [
+   "91828600600013"
+  ],
+  "osm": [],
+  "lat": 47.775120549,
+  "lon": 7.0577178376,
+  "statut": "nouveau"
+ }
+]

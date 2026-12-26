@@ -1,0 +1,45 @@
+[
+ [
+  {
+   "cle": "sirene:895343960",
+   "enseigne": "BRASSERIE DU RESERVOIR",
+   "dep": "68",
+   "communes": [
+    "OLTINGUE"
+   ],
+   "adresses": [
+    "50 RUE PRINCIPALE 68480 OLTINGUE"
+   ],
+   "osm": [],
+   "statut": "nouveau"
+  },
+  {
+   "cle": "sirene:920367612",
+   "enseigne": "BRASSERIE DU VALLON",
+   "dep": "68",
+   "communes": [
+    "BOLLWILLER"
+   ],
+   "adresses": [
+    "2 RUE DE SOULTZ 68540 BOLLWILLER"
+   ],
+   "osm": [
+    "node/12110786783"
+   ],
+   "statut": "nouveau"
+  },
+  {
+   "cle": "sirene:918286006",
+   "enseigne": "BRASSERIE NAGALA",
+   "dep": "68",
+   "communes": [
+    "BOURBACH-LE-BAS"
+   ],
+   "adresses": [
+    "2 RUE DE MASEVAUX 68290 BOURBACH-LE-BAS"
+   ],
+   "osm": [],
+   "statut": "nouveau"
+  }
+ ]
+]
