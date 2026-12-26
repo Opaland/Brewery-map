@@ -32,6 +32,7 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 - S481 : dans un département, une recherche qui ne trouve rien le dit, au lieu de renvoyer aux filtres.
 - S480 : en anglais, la raison d'un point OpenStreetMap n'est plus suivie de « (in French) » : l'application la traduit. L'affichette de comptoir reste entièrement en français.
 - S466 : le bouton d'une page de département ouvre l'application sur ce département, au lieu du départ par défaut ; l'accueil déclare son adresse canonique.
+- S468 : avec « Boire sur place », « Ouvertes ce week-end » et « Ouvertes maintenant » ne gardent que les brasseries dont l'accueil ouvre ; une boutique ouverte ne suffit plus.
 - S467 : une brasserie fermée le dit dans l'aperçu de la carte, et « Y aller » n'y est plus le bouton le plus visible.
 - S465 : les cinq replis ont la même ligne de titre, lisible à 200 % de texte ; la note d'une fiche a le bord des autres champs.
 - S463 : trois allures de bouton au lieu de neuf : plein au cuivre pour le geste principal, bord à l'encre pour les autres, souligné pour un lien ; « Appeler » n'a plus le vert d'une catégorie.

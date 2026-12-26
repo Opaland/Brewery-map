@@ -596,3 +596,9 @@ Le détail et les preuves sont dans `docs/REVUE-ENSEMBLE.md`.
 - La partie « Y aller » d'une fiche fermée ne rappelle pas la fermeture (Bernard).
 - Texte à 130 % sur 320 px : la ligne « Fermée » fait défiler l'aperçu de la carte de l'intérieur (234 px pour 224), mesuré dans un Chromium émulé (Bernard).
 
+## Restes de S468 (26/12)
+
+- **Données** : 25 fiches de catégorie 1 ou 4 (sur 195 avec horaires) n'ont que des blocs « vente » ; avec « Boire sur place », elles ne passent plus « Ouvertes ce week-end » ni « Ouvertes maintenant ». Pour quatre au moins (Brasserie Cheval, The Baboon, La Boussole, Naùera), la note ou la remarque dit que le bar suit ces heures : un lot qui ajoute le bloc « accueil » là où la source le dit (règle de Cédric du 18/10, PR listant les lignes). Relevé par la relecture adverse, les 25 notes non relues une à une.
+- Avec « Boire sur place » et aucun filtre d'ouverture, la ligne de La Rochoise dit encore « Vente ouverte maintenant, jusqu'à 19 h » : exact, mais Hugo y lit « ouvert » (`etatPourLaListe`, `src/core/horaires.ts`). À reprendre avec le sélecteur de moment (#468).
+- Une brasserie écartée par le filtre ne s'explique que cherchée par son nom, ou en favori ; « accueil » n'est relié à « Boire sur place » nulle part à l'écran ; « sur 1491 » compte les catégories décochées (Hugo ; le dernier point date d'avant S468).
+

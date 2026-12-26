@@ -570,6 +570,75 @@ describe('videAussiSans', () => {
   })
 })
 
+describe('S468 (#467) : avec « Boire sur place », l’ouverture se juge sur l’accueil seul', () => {
+  const tom = TOUTES.find((b) => b.n === 'Tom & Co')
+  if (tom === undefined) throw new Error('Tom & Co attendue dans lignes-reelles')
+  const src = { source: 'https://exemple.fr/h', verifieLe: '2026-10-16' }
+  const weekEnd = [
+    { cle: 'sam', mmjj: '10-24', annee: 2026 },
+    { cle: 'dim', mmjj: '10-25', annee: 2026 },
+  ] as const
+  // Samedi 24/10/2026, 16 h à Paris.
+  const maintenant = new Date('2026-10-24T14:00:00Z')
+  const avec = (horaires: Brasserie['horaires']): Brasserie => ({ ...tom, cat: 1, horaires })
+  const boutiqueSeule = avec([
+    { nature: 'accueil', ven: [['17:00', '23:00']], ...src },
+    { nature: 'vente', sam: [['10:00', '18:00']], ...src },
+  ])
+  const accueilFerme = avec([
+    { nature: 'accueil', sam: [['18:00', '22:00']], dim: [], ...src },
+    { nature: 'vente', sam: [['10:00', '18:00']], ...src },
+  ])
+  const bar = avec([{ nature: 'accueil', sam: [['15:00', '22:00']], ...src }])
+  const surPlace = [1, 4] as const
+
+  it('CA2 : le week-end, la boutique ouverte ne suffit plus', () => {
+    expect(raisonsDEcart(boutiqueSeule, { ...base, categories: surPlace, weekEnd })).toEqual([{ type: 'week-end', motif: 'muette', accueil: true }])
+    expect(raisonsDEcart(bar, { ...base, categories: surPlace, weekEnd })).toEqual([])
+    // Une seule des deux cases où l'on boit : même règle.
+    expect(raisonsDEcart(boutiqueSeule, { ...base, categories: [1], weekEnd })).toEqual([{ type: 'week-end', motif: 'muette', accueil: true }])
+  })
+
+  it('CA3 : maintenant, la boutique ouverte ne suffit plus', () => {
+    expect(raisonsDEcart(accueilFerme, { ...base, categories: surPlace, maintenant })).toEqual([{ type: 'maintenant', motif: 'fermee', accueil: true }])
+    expect(raisonsDEcart(boutiqueSeule, { ...base, categories: surPlace, maintenant })).toEqual([{ type: 'maintenant', motif: 'muette', accueil: true }])
+    expect(raisonsDEcart(bar, { ...base, categories: surPlace, maintenant })).toEqual([])
+  })
+
+  it('CA4 : avec une case d’achat cochée, l’accueil ou la vente, comme avant', () => {
+    for (const categories of [[1, 4, 2], [0, 1, 2, 3, 4], [1, 2]] as const) {
+      expect(raisonsDEcart(boutiqueSeule, { ...base, categories, weekEnd })).toEqual([])
+      expect(raisonsDEcart(accueilFerme, { ...base, categories, maintenant })).toEqual([])
+    }
+  })
+
+  it('CA5 : La Rochoise, le cas de l’issue, sur les données réelles', () => {
+    const fichier = JSON.parse(readFileSync('data/breweries.json', 'utf8')) as Brasserie[]
+    const rochoise = fichier.find((b) => b.n === 'Brasserie La Rochoise')
+    if (rochoise === undefined) throw new Error('La Rochoise attendue dans data/')
+    const ici = { ...base, origine: { lat: rochoise.lat, lon: rochoise.lon } }
+    expect(raisonsDEcart(rochoise, { ...ici, categories: surPlace, weekEnd })).toEqual([{ type: 'week-end', motif: 'muette', accueil: true }])
+    expect(raisonsDEcart(rochoise, { ...ici, categories: [0, 1, 2, 3, 4], weekEnd })).toEqual([])
+  })
+
+  it('CA6 : le compte des fiches jugeables suit la même règle', () => {
+    const venteSeule = avec([{ nature: 'vente', sam: [['10:00', '18:00']], dim: [], ...src }])
+    expect(jugeablesCeWeekEnd([venteSeule], weekEnd)).toBe(1)
+    expect(jugeablesCeWeekEnd([venteSeule], weekEnd, surPlace)).toBe(0)
+    expect(jugeablesMaintenant([venteSeule], maintenant)).toBe(1)
+    expect(jugeablesMaintenant([venteSeule], maintenant, surPlace)).toBe(0)
+  })
+
+  it('CA7 : l’écart nomme l’accueil, car la boutique publie peut-être des heures ce jour-là', () => {
+    expect(libelleRaison({ type: 'week-end', motif: 'muette', accueil: true })).toBe('ses horaires d’accueil ne disent rien du week-end')
+    expect(libelleRaison({ type: 'week-end', motif: 'fermee', accueil: true })).toBe('accueil fermé ce week-end d’après ses horaires')
+    expect(libelleRaison({ type: 'maintenant', motif: 'muette', accueil: true })).toBe('ses horaires d’accueil ne disent rien de cette heure')
+    expect(libelleRaison({ type: 'maintenant', motif: 'fermee', accueil: true })).toBe('accueil fermé à cette heure d’après ses horaires')
+    // Sans horaires du tout : la phrase d'avant reste vraie, sans « accueil ».
+    expect(raisonsDEcart(avec(undefined), { ...base, categories: surPlace, weekEnd })).toEqual([{ type: 'week-end', motif: 'sans-horaires' }])
+  })
+})
+
 // S481 (#501) : dans un département, « Vannes » ne trouve rien ; ce sont les mots tapés, pas les filtres.
 describe('videParLeTexte', () => {
   // Le département de la première fiche de l'échantillon : il a des brasseries.
