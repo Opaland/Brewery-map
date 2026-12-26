@@ -158,18 +158,26 @@ const ABREGE: Readonly<Record<string, CleJour>> = {
   Sun: 'dim',
 }
 
+/**
+ * Construits une fois : « Ouvertes maintenant » (S435) juge chaque fiche à
+ * chaque minute, et un `Intl.DateTimeFormat` neuf par appel en faisait
+ * l'essentiel du coût (revue adverse S435).
+ */
+const FORMAT_PARIS = new Intl.DateTimeFormat('en-GB', {
+  timeZone: 'Europe/Paris',
+  weekday: 'short',
+  year: 'numeric',
+  month: '2-digit',
+  day: '2-digit',
+  hour: '2-digit',
+  minute: '2-digit',
+  hourCycle: 'h23',
+})
+const FORMAT_JOUR_PARIS = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Paris', year: 'numeric', month: '2-digit', day: '2-digit' })
+
 /** Le jour et l'heure à Paris, quel que soit le fuseau du téléphone. */
 function aParis(instant: Date): { jour: CleJour; hhmm: string; mmjj: string; annee: number } {
-  const parts = new Intl.DateTimeFormat('en-GB', {
-    timeZone: 'Europe/Paris',
-    weekday: 'short',
-    year: 'numeric',
-    month: '2-digit',
-    day: '2-digit',
-    hour: '2-digit',
-    minute: '2-digit',
-    hourCycle: 'h23',
-  }).formatToParts(instant)
+  const parts = FORMAT_PARIS.formatToParts(instant)
   const val = (t: string) => parts.find((p) => p.type === t)?.value ?? ''
   return {
     jour: ABREGE[val('weekday')] ?? 'lun',
@@ -185,7 +193,7 @@ function aParis(instant: Date): { jour: CleJour; hhmm: string; mmjj: string; ann
  * 25 heures (revue adverse S299).
  */
 function jourDecale(instant: Date, n: number): { mmjj: string; annee: number } {
-  const parts = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Paris', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(instant)
+  const parts = FORMAT_JOUR_PARIS.formatToParts(instant)
   const val = (t: string) => Number(parts.find((p) => p.type === t)?.value ?? '0')
   const jour = new Date(Date.UTC(val('year'), val('month') - 1, val('day') + n))
   return {
@@ -424,12 +432,23 @@ export function phraseProchaine(horaires: Horaires, nature: Bloc['nature'], inst
 
 /**
  * L'état court de la ligne de liste (S295, Hugo : il fallait ouvrir chaque
- * fiche pour savoir). L'accueil du public d'abord, sinon la vente ; rien
- * quand la source ne dit rien de l'instant : la ligne ne devine pas.
+ * fiche pour savoir). L'accueil du public d'abord, sinon la vente, sauf
+ * quand seule la vente est ouverte ; rien quand la source ne dit rien de
+ * l'instant : la ligne ne devine pas.
  */
 export function etatPourLaListe(horaires: Horaires | undefined, instant: Date, departement?: string): string | undefined {
-  const nature = natureEnTete(horaires, instant)
-  if (nature === undefined) return undefined
+  const enTete = natureEnTete(horaires, instant)
+  if (enTete === undefined) return undefined
+  // Quand la nature en tête n'est pas ouverte et que l'autre l'est, la ligne
+  // dit celle qui est ouverte (S435, Hugo : « Ouvertes maintenant » gardait
+  // des lignes qui se disaient fermées, la boutique étant ouverte). « En
+  // bref » et le tableau gardent l'accueil en tête : la fiche dit les deux.
+  const estOuvert = (n: Bloc['nature']) => {
+    const etat = ouvertMaintenant(horaires, instant, n, departement).etat
+    return etat === 'ouvert' || etat === 'sous-reserve'
+  }
+  const autre = horaires?.find((b) => b.nature !== enTete)?.nature
+  const nature = !estOuvert(enTete) && autre !== undefined && estOuvert(autre) ? autre : enTete
   const m = ouvertMaintenant(horaires, instant, nature, departement)
   if (m.etat === 'inconnu') return undefined
   const ouvert = m.etat !== 'ferme'

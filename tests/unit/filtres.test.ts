@@ -46,6 +46,10 @@ describe('filtres repliés (S29)', () => {
     expect(filtresActifs({ ...aucun, ceWeekEnd: true })).toEqual(['ouvertes ce week-end'])
   })
 
+  it('S435 : « ouvertes maintenant » se nomme', () => {
+    expect(filtresActifs({ ...aucun, ouvertesMaintenant: true })).toEqual(['ouvertes maintenant'])
+  })
+
   it('le résumé compte les filtres actifs et les favoris', () => {
     expect(resumeDesFiltres({ ...aucun, departement: '73' }, 0)).toBe(
       'Plus de filtres et mes favoris · 1 filtre actif : 73 · Savoie',

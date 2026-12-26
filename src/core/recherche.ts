@@ -2,7 +2,7 @@ import { t } from '../i18n'
 import { distanceKm, formaterDistance, type Point } from './distance'
 import type { TypeDeBiere } from './bieres'
 import { enActivite } from './activite'
-import { ouvertLe, type JourDate } from './horaires'
+import { ouvertLe, ouvertMaintenant, type JourDate } from './horaires'
 import type { Brasserie, Categorie } from './schema'
 
 export interface Criteres {
@@ -23,6 +23,8 @@ export interface Criteres {
   departement?: string
   /** « Ouvertes ce week-end » (S70) : les jours du week-end, à Paris ; absent = pas de filtre. */
   weekEnd?: readonly JourDate[]
+  /** « Ouvertes maintenant » (S435) : l'instant jugé ; absent = pas de filtre. */
+  maintenant?: Date
 }
 
 export interface Resultat {
@@ -123,7 +125,7 @@ export function plusProche(brasseries: readonly Brasserie[], origine: Point, fil
 }
 
 /** Les filtres qui ne dépendent ni du lieu ni du texte. */
-export type Filtres = Pick<Criteres, 'categories' | 'type' | 'seulement' | 'exclure' | 'carnet' | 'weekEnd'>
+export type Filtres = Pick<Criteres, 'categories' | 'type' | 'seulement' | 'exclure' | 'carnet' | 'weekEnd' | 'maintenant'>
 
 /**
  * Ce qui écarte une brasserie de la liste (S301, issue #53) : la liste dit
@@ -142,6 +144,7 @@ export type Raison =
   | { type: 'distance'; km: number; rayonKm: number }
   | { type: 'couche-osm' }
   | { type: 'week-end'; motif: 'fermee' | 'muette' | 'sans-horaires' }
+  | { type: 'maintenant'; motif: 'fermee' | 'muette' | 'sans-horaires' }
 
 /** Les raisons des filtres qui ne dépendent ni du lieu ni du texte. */
 function raisonsDesFiltres(brasserie: Brasserie, f: Filtres): Raison[] {
@@ -154,6 +157,10 @@ function raisonsDesFiltres(brasserie: Brasserie, f: Filtres): Raison[] {
   if (f.weekEnd !== undefined) {
     const juge = jugeCeWeekEnd(brasserie, f.weekEnd)
     if (juge !== 'ouverte') raisons.push({ type: 'week-end', motif: juge })
+  }
+  if (f.maintenant !== undefined) {
+    const juge = jugeMaintenant(brasserie, f.maintenant)
+    if (juge !== 'ouverte') raisons.push({ type: 'maintenant', motif: juge })
   }
   return raisons
 }
@@ -173,6 +180,33 @@ function jugeCeWeekEnd(brasserie: Brasserie, jours: readonly JourDate[]): 'ouver
   // Fermée seulement si chaque jour est dit fermé : un dimanche non dit
   // laisse le week-end inconnu.
   return parJour.every((lus) => lus.includes('non')) ? 'fermee' : 'muette'
+}
+
+/**
+ * Ce que les horaires publiés disent de cet instant (S435), par l'accueil ou
+ * par la vente, d'après `ouvertMaintenant` : « ouverte » si l'une des deux
+ * l'est, sous réserve comprise (la ligne dit la réserve) ; « fermee » si
+ * l'une est dite fermée et qu'aucune n'est ouverte ; « muette » quand rien
+ * de publié ne couvre cette heure (jour non dit, heures non précisées,
+ * saison, grille passée) ; « sans horaires ». Une brasserie fermée
+ * définitivement est « fermee ».
+ */
+function jugeMaintenant(brasserie: Brasserie, instant: Date): 'ouverte' | 'fermee' | 'muette' | 'sans-horaires' {
+  // Fermée définitivement : ses anciens horaires ne l'ouvrent pas (S424 ;
+  // cherchée par son nom ou dans le carnet, elle passait le filtre).
+  if (!enActivite(brasserie)) return 'fermee'
+  if ((brasserie.horaires ?? []).length === 0) return 'sans-horaires'
+  const lus = (['accueil', 'vente'] as const).map((nature) => ouvertMaintenant(brasserie.horaires, instant, nature, brasserie.d).etat)
+  if (lus.some((e) => e === 'ouvert' || e === 'sous-reserve')) return 'ouverte'
+  return lus.includes('ferme') ? 'fermee' : 'muette'
+}
+
+/** Combien de fiches « ouvertes maintenant » peut juger : ouvertes ou fermées d'après leurs horaires (S435). */
+export function jugeablesMaintenant(brasseries: readonly Brasserie[], instant: Date): number {
+  return fichesEnActivite(brasseries).filter((b) => {
+    const juge = jugeMaintenant(b, instant)
+    return juge === 'ouverte' || juge === 'fermee'
+  }).length
 }
 
 /**
@@ -230,7 +264,7 @@ function raisonsAvecMots(brasserie: Brasserie, criteres: Criteres, mots: readonl
  * qu'il faut accuser d'avoir vidé la liste (A11 pour le week-end, S315 pour
  * le carnet). Une règle, nommée une fois (CLAUDE.md §4).
  */
-export function videAussiSans(brasseries: readonly Brasserie[], criteres: Criteres, cle: 'exclure' | 'carnet' | 'weekEnd'): boolean {
+export function videAussiSans(brasseries: readonly Brasserie[], criteres: Criteres, cle: 'exclure' | 'carnet' | 'weekEnd' | 'maintenant'): boolean {
   const sans: Criteres = { ...criteres }
   Reflect.deleteProperty(sans, cle)
   return rechercher(brasseries, sans).length === 0
@@ -300,18 +334,21 @@ export function libelleRaison(r: Raison): string {
     case 'week-end':
       if (r.motif === 'sans-horaires') return t('pas d’horaires publiés')
       return r.motif === 'muette' ? t('ses horaires ne disent rien du week-end') : t('fermée ce week-end d’après ses horaires')
+    case 'maintenant':
+      if (r.motif === 'sans-horaires') return t('pas d’horaires publiés')
+      return r.motif === 'muette' ? t('ses horaires ne disent rien de cette heure') : t('fermée à cette heure d’après ses horaires')
   }
 }
 
 /**
  * Les favoris cachés à dire. Hors du mode « seulement mes favoris », un
- * favori que seuls le texte tapé, le département choisi ou « ouvertes ce
- * week-end » écartent ne l'est pas : la personne a demandé ce filtre, et
+ * favori que seuls le texte tapé, le département choisi, « ouvertes ce
+ * week-end » ou « ouvertes maintenant » écartent ne l'est pas : la personne a demandé ce filtre, et
  * le paragraphe clignotait à chaque frappe (revue adverse S301). Ce qui se dit : la distance, une case
  * décochée, le type, « pas encore visitées », la couche.
  */
 /** Les filtres que la personne a demandés à l'instant : ils ne se signalent pas seuls (S301, S70). */
-const DEMANDES: ReadonlySet<Raison['type']> = new Set(['texte', 'departement', 'week-end'])
+const DEMANDES: ReadonlySet<Raison['type']> = new Set(['texte', 'departement', 'week-end', 'maintenant'])
 
 export function favorisASignaler<T extends { raisons: readonly Raison[] }>(caches: readonly T[], modeSeulement: boolean): T[] {
   if (modeSeulement) return [...caches]

@@ -573,3 +573,12 @@ Le détail et les preuves sont dans `docs/REVUE-ENSEMBLE.md`.
 - **Les pages par département hors ligne** (revue adverse S432) : le lien du pied de page mène à l'erreur du navigateur si la page n'a jamais été vue.
 - **Les mots relevés par la grille « Loi Évin » dans les notes de 40 fiches** (« gratuite », « happy hour », « apéro ») : des citations de sources, que les pages par département rendent lisibles par un moteur. À voir avec #391.
 - **« Revenir à Brignais »** compte comme « aucun départ choisi » pour la recherche de commune (S433).
+
+## Restes de S435 (26/12)
+
+- **Un raccourci « Ouvertes maintenant » hors de « Plus de filtres »** (Hugo) : sur téléphone la case est sous le repli, à plus d'un écran ; à côté de « Boire sur place » et « Acheter » (S400), si le budget de hauteur du premier écran (S401) le permet.
+- **La liste vide du filtre** (Hugo) : elle ne propose ni d'élargir le rayon ni la prochaine ouverture la plus proche ; « ces brasseries » ne désigne rien à l'écran.
+- **L'aide du filtre compte la France entière**, points OpenStreetMap compris, alors que la personne regarde son rayon (Hugo) ; vrai aussi de l'aide du week-end.
+- **L'aperçu de la carte au tic de la minute** (revue adverse) : filtre coché et aucune fiche ouverte, l'aperçu d'une brasserie qui ferme se referme, et la carte peut se recadrer en recherche « partout ».
+- **« Ouvertes ce week-end » et une fiche fermée définitivement** (revue adverse) : cherchée par son nom avec d'anciens horaires, elle passerait ce filtre ; aucune fiche fermée n'a d'horaires aujourd'hui. Corrigé pour « maintenant » seulement.
+- **« Sous réserve » sur la ligne** (Hugo) : une remarque qui demande de téléphoner ou de réserver ne se lit que dans la fiche.

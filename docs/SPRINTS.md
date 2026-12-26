@@ -3376,3 +3376,7 @@ Demande de Cédric : regarder si l'application doit prendre un virage, et la fai
 - **S434** : la ligne de liste dit l'heure de fin quand c'est ouvert, et la prochaine ouverture quand c'est fermé (`etatPourLaListe`, `quandProchaine` partagée avec la fiche). Story : `docs/stories/S434.md`.
 - **S432** : une page par département, lisible sans JavaScript, écrite au build (`build/pages-departements.ts`), avec un index et `sitemap.xml` ; hors du précache ; le service worker ne les remplace pas par l'application hors ligne. Story : `docs/stories/S432.md`.
 - **S433** : sans départ choisi, la recherche de commune lit toute la France dans l'ordre de la population (« Nantes » trouve Nantes, et non Nantes-en-Ratier près de Brignais). Story : `docs/stories/S433.md`.
+
+## S435 — « Ouvertes maintenant » *(26/12, revue stratégique, Hugo)*
+
+Une case « Ouvertes maintenant » dans les filtres, jumelle de « Ouvertes ce week-end » : elle ne garde que les brasseries dont les horaires publiés couvrent la minute en cours, dit combien de fiches elle peut juger, et pourquoi la liste est vide. La ligne de liste dit la vente quand elle seule est ouverte (relecture de Hugo : le filtre gardait des lignes « Fermé »). L'instant jugé ne bouge pas tant qu'une fiche est ouverte ; les formateurs de date de `horaires.ts` sont construits une fois (revue adverse). Story : `docs/stories/S435.md`.
