@@ -889,6 +889,7 @@ export function App({
           suggestion={suggestion}
         />
 
+        <div className="recherche-et-proposition">
         <label className="champ">
           {/* « Chercher une brasserie » : à côté du champ de départ, « Nom ou
               commune » se confondait avec lui (revue globale S22). */}
@@ -912,7 +913,7 @@ export function App({
             lecture du fichier, donc après « Aucune brasserie ne
             correspond », et un lecteur d'écran ne l'apprenait pas (revue
             adverse S436). */}
-        <div role="status">
+        <div role="status" className="proposition-depart">
           {communeTapee && (
           <div className="champ-aide" data-testid="compter-depuis">
             <p>{t('Les distances sont comptées depuis {origine}.', { origine: libelleOrigine(origine) })}</p>
@@ -928,6 +929,7 @@ export function App({
             </div>
           </div>
         )}
+        </div>
         </div>
         {/* Arrivée par un lien partagé : le nom reste dans la recherche, et
             rien ne disait de l'effacer pour revenir à la liste autour du

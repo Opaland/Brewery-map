@@ -91,9 +91,15 @@ test('un texte qui n’est ni une brasserie ni une commune ne propose rien, un m
 test('la proposition s’annonce : elle arrive dans une région d’état déjà là', async ({ page }) => {
   await sansTuiles(page)
   await page.goto('/')
-  const vide = page.locator('section.filtres > [role="status"]')
+  const vide = page.locator('section.filtres [role="status"].proposition-depart')
   await expect(vide).toHaveCount(1)
   await expect(vide).toBeEmpty()
+  // Vide, elle ne décale rien (le contrôle visuel de la liste l'a vu).
+  const hauteurs = await page.evaluate(() => {
+    const bloc = document.querySelector('.recherche-et-proposition')!
+    return [bloc.getBoundingClientRect().height, bloc.querySelector('label')!.getBoundingClientRect().height]
+  })
+  expect(hauteurs[0]).toBe(hauteurs[1])
   await communesLues(page)
   await expect(vide.getByTestId('compter-depuis')).toBeVisible()
 })
