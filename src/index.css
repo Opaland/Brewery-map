@@ -341,7 +341,21 @@ ul.fiche-liens { list-style: none; margin: var(--espace-2) 0 0; padding: 0; }
 
 /* `display: list-item` garde le triangle qui dit « se déplie » ; `flex` le
    retirait (vu sur les captures de S23). */
-.confidentialite summary { display: list-item; padding: calc(var(--espace-6) - 2px) 0; min-height: 44px; cursor: pointer; color: var(--encre-douce); }
+/* Replis (S465, #473) : la boîte du titre est écrite ici, une fois : une
+   cible de 44 px (WCAG 2.5.5), et `list-item`, pas `flex` : en `flex` le
+   navigateur ne dessine plus le triangle, et le repli se lisait comme une
+   phrase (S453, #474). La hauteur de ligne suit le texte : 20 px fixes sous
+   une police de 30 px (200 % de texte) faisaient se recouvrir les lignes de
+   quatre replis sur cinq (revue adverse S465). 20 px au moins, pour que la
+   page garde ses pixels entiers à taille normale (un rapport seul, 1,35,
+   posait la liste à un quart de pixel et faisait rougir le test de S391).
+   `max()` comme `min()` plus bas : pas de valeur de repli, le build la
+   retire (vu dans `dist/`). Les règles de `summary` plus bas n'ajoutent
+   que ce qui distingue un repli : la graisse de ceux qui titrent une partie,
+   la couleur du repli discret, la taille de celui de l'en-tête.
+   `tests/unit/replis-css.test.ts` le tient. */
+summary { display: list-item; min-height: 44px; padding: var(--espace-6) 0; line-height: max(20px, 1.25em); cursor: pointer; }
+.confidentialite summary { color: var(--encre-douce); }
 
 /* La recherche de commune (S21) : une liste sous le champ, cibles de 44 px. */
 .choix-commune { display: grid; gap: var(--espace-2); }
@@ -608,12 +622,13 @@ button:disabled { opacity: 0.75; border-style: dashed; cursor: not-allowed; }
 
 /* Champs. Bord à 3:1 au moins (WCAG 1.4.11) : 3,93:1 et 4,35:1 (revue S28, recalculé en S454,
    jeton --bord-champ). Le focus, le même anneau que partout. */
-.champ input[type='search'], .champ select {
+/* S465 : la note de la fiche a le même bord (elle avait 1 px). */
+.champ input[type='search'], .champ select, .fiche-note textarea {
   border-radius: var(--rayon-md);
   border: 1.5px solid var(--bord-champ);
   background: var(--blanc-carte);
 }
-.champ input[type='search']:focus, .champ select:focus { outline: 3px solid var(--cuivre-vif); outline-offset: 2px; border-color: var(--cuivre); }
+.champ input[type='search']:focus, .champ select:focus, .fiche-note textarea:focus { outline: 3px solid var(--cuivre-vif); outline-offset: 2px; border-color: var(--cuivre); }
 .champ > span { font-weight: 600; }
 /* S454 : la coche dit une sélection, donc à l'encre ; le curseur est une
    action, il garde le cuivre. */
@@ -802,7 +817,7 @@ input[type='search']::-webkit-search-cancel-button {
    y faisait 1,51:1. */
 .entete :focus-visible { outline-color: var(--texte-sur-entete); }
 /* Le texte centré dans ses 44 px : l'anneau de focus ne mord plus le sous-titre. */
-.installer-repli summary { min-height: 44px; display: list-item; padding: var(--espace-6) 0; margin-top: var(--espace-2); cursor: pointer; font-size: var(--taille-1); line-height: 20px; }
+.installer-repli summary { margin-top: var(--espace-2); font-size: var(--taille-1); }
 .entete .installer-repli .champ-aide { color: var(--texte-sur-entete); margin-top: var(--espace-2); }
 
 /* 3. Sur un écran bas, le compte reste collé — décollé, il sortait de
@@ -872,7 +887,7 @@ input[type='search']::-webkit-search-cancel-button {
 /* Les filtres secondaires repliés : le résumé dit ce qu'ils cachent
    (`core/filtres.ts`). Une cible de 44 px, comme les autres repliés. */
 .plus-de-filtres { border: 1px solid var(--gris-vert-clair); border-radius: var(--rayon-md); padding: 0 var(--espace-6); background: var(--blanc-carte); }
-.plus-de-filtres > summary { display: list-item; min-height: 44px; padding: var(--espace-6) 0; line-height: 20px; cursor: pointer; font-weight: 600; }
+.plus-de-filtres > summary { font-weight: 600; }
 .plus-de-filtres[open] > summary { margin-bottom: var(--espace-4); }
 .plus-de-filtres-corps { display: grid; gap: var(--espace-6); padding-bottom: var(--espace-6); }
 /* Dans le repli, pas de cadre dans le cadre : un filet au-dessus suffit
@@ -1033,9 +1048,6 @@ input[type='search']::-webkit-search-cancel-button {
   font: inherit;
   padding: var(--espace-4) var(--espace-6);
   min-height: 44px;
-  border: 1px solid var(--bord-champ);
-  border-radius: var(--rayon-md);
-  background: var(--blanc-carte);
   color: var(--encre);
   resize: vertical;
   width: 100%;
@@ -1043,7 +1055,6 @@ input[type='search']::-webkit-search-cancel-button {
   box-sizing: border-box;
 }
 .fiche-note textarea::placeholder { color: var(--encre-douce); opacity: 1; }
-.fiche-note textarea:focus { outline: 3px solid var(--cuivre-vif); outline-offset: 2px; border-color: var(--cuivre); }
 /* S378 : sous Firefox, la largeur naturelle du champ faisait déborder la page à 200 % de texte. */
 .fiche-note { margin-bottom: var(--espace-6); min-width: 0; grid-template-columns: minmax(0, 1fr); }
 
@@ -1080,7 +1091,7 @@ input[type='search']::-webkit-search-cancel-button {
 }
 
 /* S44 : « Quoi de neuf ? », replié dans le pied de page. */
-.quoi-de-neuf summary { display: list-item; min-height: 44px; padding: var(--espace-6) 0; line-height: 20px; cursor: pointer; font-weight: 600; }
+.quoi-de-neuf summary { font-weight: 600; }
 .quoi-de-neuf ul { padding-left: var(--espace-8); margin: var(--espace-4) 0; }
 .quoi-de-neuf li { margin-bottom: var(--espace-2); }
 .mot-du-mois { margin: var(--espace-4) 0; padding-top: var(--espace-4); border-top: 1px solid var(--gris-vert-clair); }
@@ -1114,9 +1125,6 @@ input[type='search']::-webkit-search-cancel-button {
 /* S392 (#333) : à 19 px de haut, il restait pourtant sous les 24 px de
    WCAG 2.5.8 ; en bloc en ligne de 24 px, il grandit sans écarter les lignes. */
 .fiche-provenance a { display: inline-block; min-height: 24px; line-height: 24px; }
-/* `list-item`, pas `flex` : en `flex` le navigateur ne dessine plus le
-   triangle, et le repli se lisait comme une phrase (S453, #474). */
-.fiche details > summary { cursor: pointer; min-height: 44px; display: list-item; padding: var(--espace-6) 0; line-height: 20px; }
 .ligne-ouvert { display: block; font-size: var(--taille-1); font-weight: 600; color: var(--encre-douce); }
 .fiche-lexique { margin: 0 0 var(--espace-4); font-size: var(--taille-1); color: var(--encre-douce); }
 .fiche-lexique div { display: flex; flex-wrap: wrap; gap: 0 var(--espace-2); }

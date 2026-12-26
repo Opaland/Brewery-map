@@ -26,6 +26,7 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 - S434 : la ligne de la liste dit jusqu'à quand c'est ouvert, ou quand ça rouvre.
 - S436 : la case « Ouvertes maintenant ».
 - S454 : une nouvelle peinture, « L'étiquette » : un filtre coché se voit à son bord à l'encre, un filet remplace les ombres, l'en-tête est d'un cuivre uni, « À confirmer » est un anneau creux.
+- S465 : les cinq replis ont la même ligne de titre, lisible à 200 % de texte ; la note d'une fiche a le bord des autres champs.
 - S463 : trois allures de bouton au lieu de neuf : plein au cuivre pour le geste principal, bord à l'encre pour les autres, souligné pour un lien ; « Appeler » n'a plus le vert d'une catégorie.
 - S462 : un département tapé dans la recherche (« Ardèche », « 56 ») se propose en un geste.
 - S461 : sur la carte du téléphone, l'aperçu d'un point dit s'il est ouvert maintenant et mène à « Y aller ».

@@ -140,6 +140,13 @@ Six pas : marges, retraits et écarts n'écrivent pas de longueur en dur, sauf
   souligné, sans boîte. Deux cas à part : les boutons de l'en-tête, en voile
   sur le cuivre, et un raccourci de catégorie actif, plein à l'encre (un
   état, pas une allure). Aucun bouton ne prend la couleur d'une catégorie.
+- **Repli** (S465) : une seule boîte pour le titre, écrite une fois : cible de
+  44 px, triangle du navigateur, hauteur de ligne qui suit le texte (20 px au
+  moins). Un repli qui titre une partie de la page (« Plus de filtres »,
+  « Quoi de neuf ? ») est en gras ; celui de la confidentialité est en
+  `--encre-douce`.
+- **Champ** (recherche, listes, note) : bord de 1,5 px `--bord-champ`, rayon
+  de 10 px, fond `--blanc-carte`, écrit une fois.
 - **Ligne de liste** : un cadre au filet, bande de 6 px à la couleur de sa
   catégorie. « À confirmer » est rayé : son orange se confond avec le cuivre
   (1,11:1), il faut donc un second indice que la couleur (WCAG 1.4.1).
