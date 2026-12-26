@@ -16,10 +16,12 @@ import {
   favorisASignaler,
   fichesEnActivite,
   jugeablesCeWeekEnd,
+  jugeablesMaintenant,
   type Criteres,
 } from '../../src/core/recherche'
 import { TYPES_BIERE } from '../../src/core/bieres'
-import { prochainWeekEnd } from '../../src/core/horaires'
+import { readFileSync } from 'node:fs'
+import { etatDeLaLigne, prochainWeekEnd } from '../../src/core/horaires'
 import type { Brasserie } from '../../src/core/schema'
 import { LIGNES_REELLES } from './lignes-reelles'
 
@@ -212,6 +214,107 @@ describe('S70 CA3 : ouvertes ce week-end, par la garde unique', () => {
     expect(rechercher([ouverte, autre], { ...base, rayonKm: 1000, weekEnd }).map((r) => r.brasserie.n)).toEqual(['Tom & Co'])
     expect(compterParDepartement([ouverte, autre], { categories: base.categories, weekEnd }).get(ouverte.d)).toBe(1)
   })
+})
+
+describe('S436 : ouvertes maintenant, par la garde unique', () => {
+  const tom = TOUTES.find((b) => b.n === 'Tom & Co')
+  if (tom === undefined) throw new Error('Tom & Co attendue dans lignes-reelles')
+  const src = { source: 'https://exemple.fr/h', verifieLe: '2026-10-16' }
+  // Samedi 24/10/2026, 16 h à Paris.
+  const maintenant = new Date('2026-10-24T14:00:00Z')
+  const avec = (horaires: Brasserie['horaires']) => ({ ...tom, horaires })
+  const ecart = (b: Brasserie) => raisonsDEcart(b, { ...base, maintenant })
+  const ouverte = avec([{ nature: 'accueil', sam: [['15:00', '22:00']], ...src }])
+  const fermee = avec([{ nature: 'accueil', sam: [['18:00', '22:00']], ...src }])
+  const muette = avec([{ nature: 'accueil', lun: [['10:00', '18:00']], ...src }])
+
+  it('CA1 : garde une brasserie ouverte à cette minute, par l’accueil ou la vente, sous réserve comprise', () => {
+    expect(ecart(ouverte)).toEqual([])
+    expect(ecart(avec([{ nature: 'vente', sam: [['10:00', '18:00']], ...src }]))).toEqual([])
+    expect(ecart(avec([{ nature: 'accueil', sam: [['15:00', '22:00']], remarque: 'sur rendez-vous', ...src }]))).toEqual([])
+    // L'accueil fermé, la vente ouverte : elle reste.
+    expect(
+      ecart(
+        avec([
+          { nature: 'accueil', sam: [['18:00', '22:00']], ...src },
+          { nature: 'vente', sam: [['10:00', '18:00']], ...src },
+        ]),
+      ),
+    ).toEqual([])
+  })
+
+  it('CA2 : écarte une brasserie fermée à cette heure, muette, ou sans horaires, et le dit', () => {
+    expect(ecart(fermee)).toEqual([{ type: 'maintenant', motif: 'fermee' }])
+    expect(ecart(muette)).toEqual([{ type: 'maintenant', motif: 'muette' }])
+    expect(ecart(avec(undefined))).toEqual([{ type: 'maintenant', motif: 'sans-horaires' }])
+    // Un jour ouvert sans heures ne dit pas si c'est ouvert à 16 h.
+    expect(ecart(avec([{ nature: 'accueil', sam: 'heures-non-precisees', ...src }]))).toEqual([{ type: 'maintenant', motif: 'muette' }])
+    expect(libelleRaison({ type: 'maintenant', motif: 'fermee' })).toBe('fermée à cette heure d’après ses horaires')
+    expect(libelleRaison({ type: 'maintenant', motif: 'muette' })).toBe('ses horaires ne disent rien de cette heure')
+    expect(libelleRaison({ type: 'maintenant', motif: 'sans-horaires' })).toBe('pas d’horaires publiés')
+  })
+
+  it('CA2 : une nature fermée et l’autre muette : fermée d’après ce qui est publié', () => {
+    expect(
+      ecart(
+        avec([
+          { nature: 'accueil', sam: [['18:00', '22:00']], ...src },
+          { nature: 'vente', lun: [['10:00', '18:00']], ...src },
+        ]),
+      ),
+    ).toEqual([{ type: 'maintenant', motif: 'fermee' }])
+  })
+
+  it('CA3 : le filtre compte les fiches qu’il peut juger, sans les fermées définitivement', () => {
+    const close = { ...ouverte, fermee: { source: 'https://exemple.test/', verifieLe: '2026-11-01' } }
+    expect(jugeablesMaintenant([ouverte, fermee, muette, avec(undefined), close], maintenant)).toBe(2)
+  })
+
+  it('revue adverse : une brasserie fermée définitivement ne passe pas, même avec d’anciens horaires', () => {
+    const close = { ...ouverte, fermee: { source: 'https://exemple.test/', verifieLe: '2026-11-01' } }
+    // Cherchée par son nom, elle n'a plus la raison « fermée » de la liste : le filtre l'écarte lui-même.
+    expect(raisonsDEcart(close, { ...base, texte: 'Tom', maintenant })).toEqual([{ type: 'maintenant', motif: 'fermee' }])
+  })
+
+  it('CA5 : le filtre qui vide la liste à lui seul n’est pas « vide aussi sans lui »', () => {
+    const criteres = { ...base, rayonKm: 1000, maintenant }
+    expect(rechercher([fermee], criteres)).toHaveLength(0)
+    expect(videAussiSans([fermee], criteres, 'maintenant')).toBe(false)
+    expect(videAussiSans([fermee], { ...criteres, texte: 'zzzzqx' }, 'maintenant')).toBe(true)
+  })
+
+  it('CA6 : un favori que seul ce filtre écarte n’est pas signalé hors du mode « seulement »', () => {
+    const cache = { nom: 'A', raisons: [{ type: 'maintenant' as const, motif: 'fermee' as const }] }
+    expect(favorisASignaler([cache], false)).toEqual([])
+    expect(favorisASignaler([cache], true)).toEqual([cache])
+  })
+
+  it('CA7 : rechercher et le compte des départements suivent le filtre', () => {
+    expect(rechercher([ouverte, { ...fermee, n: 'Autre' }], { ...base, rayonKm: 1000, maintenant }).map((r) => r.brasserie.n)).toEqual(['Tom & Co'])
+    expect(compterParDepartement([ouverte, { ...fermee, n: 'Autre' }], { categories: base.categories, maintenant }).get(ouverte.d)).toBe(1)
+  })
+})
+
+describe('S436 : le filtre et la ligne de liste disent la même chose (AGENTS.md §4ter)', () => {
+  const fiches = JSON.parse(readFileSync('data/breweries.json', 'utf8')) as Brasserie[]
+  const avecHoraires = fiches.filter((b) => (b.horaires ?? []).length > 0)
+
+  it('sur les fiches réelles, une semaine entière : gardée par le filtre ⇔ la ligne dit « ouvert »', () => {
+    expect(avecHoraires.length).toBeGreaterThan(100)
+    const desaccords: string[] = []
+    // Du lundi 18/01/2027, toutes les 45 minutes, sept jours : tous les
+    // quarts d'heure de la journée finissent par être vus.
+    for (let pas = 0; pas < 7 * 32; pas++) {
+      const instant = new Date(Date.UTC(2027, 0, 18, 0, 0) + pas * 45 * 60_000)
+      for (const b of avecHoraires) {
+        const gardee = !raisonsDEcart(b, { ...base, rayonKm: 2000, maintenant: instant }).some((r) => r.type === 'maintenant')
+        const ligne = etatDeLaLigne(b, instant) ?? ''
+        const ditOuvert = /^(Ouvert au public|Vente ouverte) maintenant/.test(ligne)
+        if (b.fermee === undefined && gardee !== ditOuvert) desaccords.push(`${b.n} ${instant.toISOString()} : « ${ligne} »`)
+      }
+    }
+    expect(desaccords.slice(0, 5)).toEqual([])
+  }, 30_000)
 })
 
 describe('S301, revue adverse', () => {
