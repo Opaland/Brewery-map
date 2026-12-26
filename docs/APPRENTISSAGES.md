@@ -457,3 +457,8 @@ pourquoi.
   son état du moment ; trois mutations restaient vertes ; revue adverse). Parade :
   pour chaque appel corrigé, retirer l'argument et voir un test rougir, pas
   seulement le premier.
+
+- **Un script qui enchaîne sans `&&` continue après un refus** (26/12 : merge
+  refusé en 405, `main` ayant avancé, puis reset de la branche ; le commit a
+  dû être rejoué). Parade : lier chaque étape par `&&`, et compter le retard
+  sur `main` juste avant le merge, d'autres sessions fusionnant en parallèle.

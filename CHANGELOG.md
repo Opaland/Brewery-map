@@ -41,6 +41,7 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 
 #### Nouveauté bug
 
+- S452 : l'adresse d'un lien ne prouve plus rien non plus pour une image en lien, un lien avec titre ou une adresse relative.
 - S430 : le contrôle retrouve sur la page un extrait qui garde des liens ; l'adresse d'un lien ne prouve plus rien.
 
 #### Nouveauté enabler

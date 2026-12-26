@@ -14,7 +14,7 @@ où reprendre.
 | Département en cours | relances, la plus ancienne d'abord : la prochaine est la suivante des autres « à relancer » (la plus ancienne d'abord) |
 | Essais sur ce département | 0 |
 | Issue du département | aucune ouverte pour les relances sans fiche ; #311 (Jura) et #308 (le 90) attendent Cédric |
-| Dernier département terminé | relance du Haut-Rhin, 68-r2 (26/12) : Brasserie du Réservoir (Oltingue), Brasserie du Vallon (Bollwiller) et Brasserie Nagala (Bourbach-le-Bas, catégorie 2 : dégustation sur réservation) ; **978 fiches dans 94 départements**, OSM à 522. Les trois candidats « à relancer » sont tous entrés. Persona Hugo : #456 (« La source ne dit pas quand elle rouvre » à tort). Suivante : la relance « à relancer » la plus ancienne après 68-r2, d'après l'ordre des campagnes d'`docs/SPRINTS.md` |
+| Dernier département terminé | relance du Haut-Rhin, 68-r2 (26/12) : Brasserie du Réservoir (Oltingue), Brasserie du Vallon (Bollwiller) et Brasserie Nagala (Bourbach-le-Bas, catégorie 2 : dégustation sur réservation) ; **978 fiches dans 94 départements**, OSM à 522. Les trois candidats « à relancer » sont tous entrés. Persona Hugo : #456 (« La source ne dit pas quand elle rouvre » à tort). Suivante : la relance des Vosges, 88-r2 (ordre des campagnes de `docs/SPRINTS.md`) |
 
 **File** : les relances « à relancer », un département par jour, puis
 compléter les fiches existantes (téléphones, horaires, bières).

@@ -62,10 +62,11 @@ Une PR par sprint ou petit groupe, revue adverse, merge vert, page sondée. Proc
 - **26/12, troisième session cloud, même demande** : S411 (#380, une page par brasserie, `brasseries/<id>/`, `src/core/pages.ts`, reliée aux pages par département et au plan du site, PR #460) ; S441 (« Partir de Lille (59) » depuis la recherche, « Brignais (départ par défaut) ») et S442 (#470, un seul habillage pour les pages statiques ; `docs/DA-V3-PROPOSITION.md`, une seconde voie de direction artistique à côté de « L'étiquette », #475), PR #479. **Plusieurs sessions ont travaillé en parallèle ce jour-là** : avant de commencer un sujet, lire `main` et les PR ouvertes.
 - **26/12, première session, « Enchaîne »** : PR #477 (S436) déployée, sonde verte. Planche avant/après de « L'étiquette » remise à Cédric (#475, **son choix attendu** : puce cochée à fond d'encre ou à bord d'encre). S453 (#474) : Échap referme la fiche, le repli de provenance a son triangle, « cet appareil ». #467 attend Cédric, et « Ouvertes maintenant » (S436) suit la même règle accueil ou vente.
 - **26/12, décision de Cédric** (« Pars sur « L'étiquette » et continue en autonomie enchaîne ») : la direction artistique « L'étiquette » (#475) est menée par une autre session (PR #488) ; la PR #489 de cette session, en doublon, est fermée sans merge. Ici : S461 (#469, l'aperçu de la carte dit l'état du moment et mène à « Y aller » ; une seule horloge pour la page). **Restent posés à Cédric** : #467, #468, #472, #418.
+- **26/12, routine et suite (« Enchaîne »)** : relance du Haut-Rhin (68-r2), 3 fiches, **978 fiches dans 94 départements** ; S430 (l'adresse d'un lien ne prouve rien), S431 (jour ouvert sans heures), S450 (`CHANGELOG.md`, demande de Cédric : à tenir à chaque sprint), S451 (#425, une fiche refusée par Claude ne revient pas avant les autres), S452 (restes de #484). Suite : relance 88-r2 (Vosges).
 - Décision de Cédric (15/10) : **autonome dans les PR** — une PR verte et
   sans conflit se merge sans attendre, et le déploiement se vérifie après.
   Le démarrage d'un sprint reste soumis à son go.
 - Données : `data/breweries.json`, fourni par Cédric le 15/10 (166
   lignes), modifié depuis seulement par ses accords et ses règles du 18/10
-  et du 21/10 (`AGENTS.md` §0) : 975 lignes le 25/12.
+  et du 21/10 (`AGENTS.md` §0) : 978 lignes le 26/12.
 - Suite : `BACKLOG.md` (dont la demande de Cédric du 16/10 : communes de France, open data, vraie position, nouveautés du mois).
