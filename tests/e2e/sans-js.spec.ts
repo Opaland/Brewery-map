@@ -20,6 +20,13 @@ test.describe('JavaScript coupé', () => {
     const site = new URL(page.url()).origin
     expect(demandes.filter((u) => new URL(u).origin !== site)).toEqual([])
   })
+
+  // S411 : sans script, les pages statiques restent à un lien.
+  test('le bloc mène aux brasseries par département', async ({ page }) => {
+    await page.goto('/')
+    await page.getByRole('link', { name: 'Toutes les brasseries, par département' }).click()
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Brasseries artisanales, par département')
+  })
 })
 
 /**

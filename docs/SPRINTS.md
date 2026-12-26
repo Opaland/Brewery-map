@@ -3364,3 +3364,7 @@ Story : `docs/stories/S429.md`.
 ## S430 — Un extrait qui garde la syntaxe des liens *(26/12, #453)*
 
 `texteComparable` ne garde d'un lien Markdown que son texte, dans l'extrait comme dans la page : l'adresse ne prouve rien. Un extrait rendu par `web_fetch` se retrouve ainsi sur la page HTML. La revue adverse a refusé un premier correctif qui laissait l'adresse prouver un style ou une catégorie. Story : `docs/stories/S430.md`.
+
+## S411 — Une page par brasserie et par département *(26/12, demande de Cédric : « regarde si l'application doit prendre un virage », #380)*
+
+Revue stratégique du jour (`docs/REVUE-STRATEGIQUE-2026-12-26.md`, cinq regards dont une persona nouvelle, Chloé) : l'application est introuvable, une seule page, des fiches derrière un fragment qu'aucun moteur ne lit. Le build écrit maintenant `b/<id>/` pour chaque fiche de `data/`, `d/<code>/` pour chaque département, un sommaire `d/` et `sitemap.xml` (`src/core/pages.ts`, `build/pages-statiques.ts`). Chaque page dit seulement ce que la fiche porte, avec la mention sanitaire, des données structurées `Brewery` et un lien qui ouvre l'application sur la fiche. Aucun script, rien hors de l'origine, hors du précache. L'adresse se tire du nom, qu'un lot ne peut pas changer : `data/` n'est pas touché, et le reste de #192 (favoris par identifiant) reste à faire. Revue adverse : cinq trouvailles corrigées (un test qui ne pouvait pas échouer, deux phrases trop affirmatives, les fiches fermées, le service worker sans test). Story : `docs/stories/S411.md`.

@@ -181,7 +181,12 @@ self.addEventListener('fetch', (event) => {
   if (request.method !== 'GET') return
   const url = new URL(request.url)
   if (request.mode === 'navigate') {
-    event.respondWith(reseauPuisCache(event, request, './index.html'))
+    // Une page statique (S411 : `b/<id>/`, `d/<code>/`) n'a pas
+    // l'application pour secours : servie à cette adresse, `index.html`
+    // chercherait ses fichiers sous `b/<id>/assets/` et resterait blanche.
+    const sousLaPortee = url.pathname.slice(new URL(self.registration.scope).pathname.length)
+    const statique = /^(b|d)\//.test(sousLaPortee)
+    event.respondWith(reseauPuisCache(event, request, statique ? undefined : './index.html'))
     return
   }
   if (url.origin === self.location.origin) {

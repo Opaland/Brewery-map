@@ -8,13 +8,14 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
  */
 type Ecouteur = (e: unknown) => void
 
-function charger(reseau: (url: string) => Promise<Response>, { cachePlein = false } = {}) {
+function charger(reseau: (url: string) => Promise<Response>, { cachePlein = false, portee = 'https://exemple.fr/' } = {}) {
   const ecouteurs = new Map<string, Ecouteur>()
   const caches = new Map<string, Map<string, Response>>()
   const ouvrir = (nom: string) => {
     const contenu = caches.get(nom) ?? new Map<string, Response>()
     caches.set(nom, contenu)
-    const cle = (r: Request | string) => (typeof r === 'string' ? r : r.url)
+    // Comme le vrai cache : une adresse relative se lit depuis le service worker.
+    const cle = (r: Request | string) => (typeof r === 'string' ? new URL(r, portee).href : r.url)
     return {
       match: (r: Request | string) => Promise.resolve(contenu.get(cle(r))?.clone()),
       // Comme la spécification : l'entrée remplacée passe en fin de liste.
@@ -34,13 +35,14 @@ function charger(reseau: (url: string) => Promise<Response>, { cachePlein = fals
   }
   let attente = false
   const self = {
-    location: { origin: 'https://exemple.fr', href: 'https://exemple.fr/' },
+    location: { origin: 'https://exemple.fr', href: portee },
     addEventListener: (type: string, f: Ecouteur) => ecouteurs.set(type, f),
     skipWaiting: () => {
       attente = true
       return Promise.resolve()
     },
     clients: { claim: () => Promise.resolve() },
+    registration: { scope: portee },
     __PRECACHE__: [] as string[],
   }
   runInNewContext(readFileSync('public/sw.js', 'utf8'), {
@@ -216,5 +218,31 @@ describe('le service worker', () => {
     sw.caches.set('mousse-app-ancienne', new Map([['https://exemple.fr/index.html', new Response('ancien')]]))
     await sw.installer(['./index.html'])
     expect(demandes).toEqual(['https://exemple.fr/index.html'])
+  })
+
+  // S411 : une page statique (`b/<id>/`, `d/<code>/`) n'a pas l'application
+  // pour secours — servie à cette adresse, `index.html` resterait blanche.
+  describe.each(['https://exemple.fr/', 'https://exemple.fr/Brewery-map/'])('navigation hors ligne, portée %s', (portee) => {
+    const horsLigne = () => {
+      const sw = charger(() => Promise.reject(new TypeError('hors ligne')), { portee })
+      sw.contenu.set(`${portee}index.html`, new Response('application'))
+      return sw
+    }
+
+    it('l’application, même avec un raccourci dans l’adresse, reçoit index.html du cache', async () => {
+      const sw = horsLigne()
+      expect(await (await sw.demander(`${portee}?raccourci=favoris`, 'navigate'))?.text()).toBe('application')
+    })
+
+    it.each(['b/ninkasi-brignais/', 'd/69/', 'd/'])('la page statique %s, jamais visitée, ne reçoit pas l’application', async (chemin) => {
+      const sw = horsLigne()
+      await expect(sw.demander(`${portee}${chemin}`, 'navigate')).rejects.toThrow('hors ligne')
+    })
+
+    it('une page statique déjà visitée est rendue depuis le cache', async () => {
+      const sw = horsLigne()
+      sw.contenu.set(`${portee}b/ninkasi-brignais/`, new Response('page vue'))
+      expect(await (await sw.demander(`${portee}b/ninkasi-brignais/`, 'navigate'))?.text()).toBe('page vue')
+    })
   })
 })
