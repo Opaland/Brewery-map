@@ -3447,6 +3447,10 @@ Le bouton d'une page de département menait à l'accueil, donc aux 30 km autour 
 
 Choix de Cédric du 26/12 : « « Fermée » + bouton secondaire ». L'aperçu de la carte d'une brasserie fermée peint « Fermée » ; sur sa fiche, « Y aller » reste, à l'allure secondaire. Deux tests e2e vus rouges avant le code (`tests/e2e/fiche-fermee.spec.ts`). Relecture adverse sans défaut ; Bernard : restes au BACKLOG, dont une question à Cédric.
 
+## S468 — « Boire sur place » juge l'ouverture sur l'accueil seul *(26/12, #467)*
+
+Choix de Cédric du 26/12 : « Accueil seul ». Quand les cases cochées sont toutes de celles où l'on boit (`seulementSurPlace`), « Ouvertes ce week-end » et « Ouvertes maintenant » jugent l'accueil seul ; les nombres et les phrases (écart d'un favori, liste vide, aides) disent « accueil ». Sur les données du 26/12 et le week-end des 24–25/10 : 125 fiches gardées au lieu de 139. Reste : 25 fiches dont le bar n'est décrit que par un bloc « vente » (BACKLOG).
+
 ## S480 — En anglais, une phrase traduite ne se dit plus « (in French) » *(26/12, #496 ; numéro pris après S467, que deux sessions avaient choisi le même jour)*
 
 La note d'un point OpenStreetMap est écrite par l'application et traduite depuis S50, mais la ligne de liste et la fiche l'enveloppaient dans `EnFrancais` (S295), fait pour les citations : « Why: Found on OpenStreetMap; nothing else is checked. (in French) », avec `lang="fr"` sur un texte anglais, donc la voix française d'un lecteur d'écran. `noteCitee` dit si la note affichée est une citation ; les notes des fiches vérifiées gardent leur mention. Revue adverse : à l'inverse, l'affichette de comptoir, voulue française (S49), imprimait cette raison en anglais ; `t()` peut imposer une langue. Story : `docs/stories/S480.md`.

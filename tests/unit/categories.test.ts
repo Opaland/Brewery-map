@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { CATEGORIES, RACCOURCIS_CATEGORIES, raccourciActif } from '../../src/core/categories'
+import { CATEGORIES, RACCOURCIS_CATEGORIES, raccourciActif, seulementSurPlace } from '../../src/core/categories'
 
 /**
  * S400 (#347, D8) : deux raccourcis tirés des noms des catégories, sans rien
@@ -23,3 +23,18 @@ describe('raccourcis de catégories (S400)', () => {
     expect(raccourciActif('acheter', [2, 1])).toBe(true)
   })
 })
+
+describe('S468 (#467) : ne cherche-t-on qu’à boire sur place ?', () => {
+  it('oui quand toutes les cases cochées sont de celles où l’on boit', () => {
+    expect(seulementSurPlace([1, 4])).toBe(true)
+    expect(seulementSurPlace([4])).toBe(true)
+    expect(seulementSurPlace([1])).toBe(true)
+  })
+  it('non avec une case de plus, ou aucune', () => {
+    expect(seulementSurPlace([1, 4, 2])).toBe(false)
+    expect(seulementSurPlace([0, 1, 2, 3, 4])).toBe(false)
+    expect(seulementSurPlace([2])).toBe(false)
+    expect(seulementSurPlace([])).toBe(false)
+  })
+})
+

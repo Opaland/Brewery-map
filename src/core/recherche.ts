@@ -2,6 +2,7 @@ import { t } from '../i18n'
 import { distanceKm, formaterDistance, type Point } from './distance'
 import type { TypeDeBiere } from './bieres'
 import { enActivite } from './activite'
+import { seulementSurPlace } from './categories'
 import { ouvertLe, ouvertMaintenant, type JourDate } from './horaires'
 import type { Brasserie, Categorie } from './schema'
 
@@ -143,8 +144,10 @@ export type Raison =
   | { type: 'texte' }
   | { type: 'distance'; km: number; rayonKm: number }
   | { type: 'couche-osm' }
-  | { type: 'week-end'; motif: 'fermee' | 'muette' | 'sans-horaires' }
-  | { type: 'maintenant'; motif: 'fermee' | 'muette' | 'sans-horaires' }
+  // `accueil` : le filtre n'a jugé que l'accueil (S468) ; le texte le dit,
+  // car la boutique de cette fiche peut publier des heures ce jour-là.
+  | { type: 'week-end'; motif: 'fermee' | 'muette' | 'sans-horaires'; accueil?: true }
+  | { type: 'maintenant'; motif: 'fermee' | 'muette' | 'sans-horaires'; accueil?: true }
 
 /** Les raisons des filtres qui ne dépendent ni du lieu ni du texte. */
 function raisonsDesFiltres(brasserie: Brasserie, f: Filtres): Raison[] {
@@ -155,14 +158,32 @@ function raisonsDesFiltres(brasserie: Brasserie, f: Filtres): Raison[] {
   if (f.carnet !== undefined && !f.carnet.has(brasserie.n)) raisons.push({ type: 'hors-carnet' })
   if (f.type !== undefined && !brasserie.beers.some((b) => b.type === f.type)) raisons.push({ type: 'type' })
   if (f.weekEnd !== undefined) {
-    const juge = jugeCeWeekEnd(brasserie, f.weekEnd)
-    if (juge !== 'ouverte') raisons.push({ type: 'week-end', motif: juge })
+    const juge = jugeCeWeekEnd(brasserie, f.weekEnd, naturesJugees(f.categories))
+    if (juge !== 'ouverte') raisons.push({ type: 'week-end', motif: juge, ...accueilDit(f.categories, juge) })
   }
   if (f.maintenant !== undefined) {
-    const juge = jugeMaintenant(brasserie, f.maintenant)
-    if (juge !== 'ouverte') raisons.push({ type: 'maintenant', motif: juge })
+    const juge = jugeMaintenant(brasserie, f.maintenant, naturesJugees(f.categories))
+    if (juge !== 'ouverte') raisons.push({ type: 'maintenant', motif: juge, ...accueilDit(f.categories, juge) })
   }
   return raisons
+}
+
+type Nature = 'accueil' | 'vente'
+const DEUX_NATURES: readonly Nature[] = ['accueil', 'vente']
+const ACCUEIL_SEUL: readonly Nature[] = ['accueil']
+
+/**
+ * Sur quoi les filtres d'ouverture jugent (S468, #467, choix de Cédric du
+ * 26/12) : l'accueil seul quand on ne cherche qu'à boire sur place, l'accueil
+ * ou la vente sinon (S70).
+ */
+function naturesJugees(categories: readonly number[] | undefined): readonly Nature[] {
+  return categories !== undefined && seulementSurPlace(categories) ? ACCUEIL_SEUL : DEUX_NATURES
+}
+
+/** Le texte de l'écart nomme l'accueil quand lui seul a été jugé ; « pas d'horaires publiés » reste vrai tel quel. */
+function accueilDit(categories: readonly number[] | undefined, juge: 'fermee' | 'muette' | 'sans-horaires'): { accueil?: true } {
+  return juge !== 'sans-horaires' && naturesJugees(categories) === ACCUEIL_SEUL ? { accueil: true } : {}
 }
 
 /**
@@ -173,9 +194,9 @@ function raisonsDesFiltres(brasserie: Brasserie, f: Filtres): Raison[] {
  * horaires ». « Sous réserve » compte ouverte : la fiche dit la remarque,
  * et l'écarter cachait des brasseries ouvertes.
  */
-function jugeCeWeekEnd(brasserie: Brasserie, jours: readonly JourDate[]): 'ouverte' | 'fermee' | 'muette' | 'sans-horaires' {
+function jugeCeWeekEnd(brasserie: Brasserie, jours: readonly JourDate[], natures: readonly Nature[] = DEUX_NATURES): 'ouverte' | 'fermee' | 'muette' | 'sans-horaires' {
   if ((brasserie.horaires ?? []).length === 0) return 'sans-horaires'
-  const parJour = jours.map((j) => (['accueil', 'vente'] as const).map((nature) => ouvertLe(brasserie.horaires, j, nature, brasserie.d)))
+  const parJour = jours.map((j) => natures.map((nature) => ouvertLe(brasserie.horaires, j, nature, brasserie.d)))
   if (parJour.some((lus) => lus.some((o) => o === 'oui' || o === 'sous-reserve'))) return 'ouverte'
   // Fermée seulement si chaque jour est dit fermé : un dimanche non dit
   // laisse le week-end inconnu.
@@ -191,20 +212,20 @@ function jugeCeWeekEnd(brasserie: Brasserie, jours: readonly JourDate[]): 'ouver
  * saison, grille passée) ; « sans horaires ». Une brasserie fermée
  * définitivement est « fermee ».
  */
-function jugeMaintenant(brasserie: Brasserie, instant: Date): 'ouverte' | 'fermee' | 'muette' | 'sans-horaires' {
+function jugeMaintenant(brasserie: Brasserie, instant: Date, natures: readonly Nature[] = DEUX_NATURES): 'ouverte' | 'fermee' | 'muette' | 'sans-horaires' {
   // Fermée définitivement : ses anciens horaires ne l'ouvrent pas (S424 ;
   // cherchée par son nom ou dans le carnet, elle passait le filtre).
   if (!enActivite(brasserie)) return 'fermee'
   if ((brasserie.horaires ?? []).length === 0) return 'sans-horaires'
-  const lus = (['accueil', 'vente'] as const).map((nature) => ouvertMaintenant(brasserie.horaires, instant, nature, brasserie.d).etat)
+  const lus = natures.map((nature) => ouvertMaintenant(brasserie.horaires, instant, nature, brasserie.d).etat)
   if (lus.some((e) => e === 'ouvert' || e === 'sous-reserve')) return 'ouverte'
   return lus.includes('ferme') ? 'fermee' : 'muette'
 }
 
 /** Combien de fiches « ouvertes maintenant » peut juger : ouvertes ou fermées d'après leurs horaires (S436). */
-export function jugeablesMaintenant(brasseries: readonly Brasserie[], instant: Date): number {
+export function jugeablesMaintenant(brasseries: readonly Brasserie[], instant: Date, categories?: readonly number[]): number {
   return fichesEnActivite(brasseries).filter((b) => {
-    const juge = jugeMaintenant(b, instant)
+    const juge = jugeMaintenant(b, instant, naturesJugees(categories))
     return juge === 'ouverte' || juge === 'fermee'
   }).length
 }
@@ -218,9 +239,9 @@ export function fichesEnActivite<T extends { readonly fermee?: unknown }>(brasse
 }
 
 /** Combien de fiches « ouvertes ce week-end » peut juger : ouvertes ou fermées d'après leurs horaires (S70). */
-export function jugeablesCeWeekEnd(brasseries: readonly Brasserie[], jours: readonly JourDate[]): number {
+export function jugeablesCeWeekEnd(brasseries: readonly Brasserie[], jours: readonly JourDate[], categories?: readonly number[]): number {
   return fichesEnActivite(brasseries).filter((b) => {
-    const juge = jugeCeWeekEnd(b, jours)
+    const juge = jugeCeWeekEnd(b, jours, naturesJugees(categories))
     return juge === 'ouverte' || juge === 'fermee'
   }).length
 }
@@ -348,9 +369,11 @@ export function libelleRaison(r: Raison): string {
       return t('la couche OpenStreetMap est décochée')
     case 'week-end':
       if (r.motif === 'sans-horaires') return t('pas d’horaires publiés')
+      if (r.accueil === true) return r.motif === 'muette' ? t('ses horaires d’accueil ne disent rien du week-end') : t('accueil fermé ce week-end d’après ses horaires')
       return r.motif === 'muette' ? t('ses horaires ne disent rien du week-end') : t('fermée ce week-end d’après ses horaires')
     case 'maintenant':
       if (r.motif === 'sans-horaires') return t('pas d’horaires publiés')
+      if (r.accueil === true) return r.motif === 'muette' ? t('ses horaires d’accueil ne disent rien de cette heure') : t('accueil fermé à cette heure d’après ses horaires')
       return r.motif === 'muette' ? t('ses horaires ne disent rien de cette heure') : t('fermée à cette heure d’après ses horaires')
   }
 }
