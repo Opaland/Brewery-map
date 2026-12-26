@@ -299,7 +299,7 @@ export const MOTIF_DEPARTEMENT = '\\d{2}|2[AB]'
 export const brasserieObjetSchema = z
   .object({
     /**
-     * L'identifiant figé (S490, #192). Absent des lignes d'avant le lot
+     * L'identifiant figé (S492, #192). Absent des lignes d'avant le lot
      * `s490-identifiants`, que la garde de `data/` rejoue depuis le fichier
      * du 15/10 : le schéma le laisse donc facultatif, et c'est le build qui
      * l'exige de chaque fiche publiée (`fichesSansIdentifiant`).
@@ -356,7 +356,7 @@ export const brasserieSchema = brasserieObjetSchema
  */
 export const brasseriesSchema = z.array(brasserieSchema).superRefine((lignes, ctx) => {
   const vus = new Map<string, number>()
-  // Deux fiches n'ont jamais le même `id` (S490) : c'est l'adresse de leur page.
+  // Deux fiches n'ont jamais le même `id` (S492) : c'est l'adresse de leur page.
   const ids = new Map<string, number>()
   lignes.forEach((b, i) => {
     const avant = vus.get(b.n)
@@ -376,7 +376,7 @@ export const brasseriesSchema = z.array(brasserieSchema).superRefine((lignes, ct
 })
 
 /**
- * Les fiches publiées sans `id` (S490) : le build s'arrête sur elles
+ * Les fiches publiées sans `id` (S492) : le build s'arrête sur elles
  * (`build/valider-donnees.ts`), les pages statiques aussi. Vide une fois le
  * lot `s490-identifiants` appliqué, et le reste : une fiche nouvelle reçoit
  * le sien en entrant (`appliquerLot`).

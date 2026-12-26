@@ -10,6 +10,10 @@ import { ouvrirFiltres, sansTuiles } from './reseau'
  * la première ligne à l'écran.
  */
 test.beforeEach(async ({ page }) => {
+  // Un jeudi à 19 h à Paris : sans horloge, la ligne de Caribrew (ouverte le
+  // jeudi soir) ne disait son état que certains jours, et la porte rougissait
+  // la nuit du samedi (vu le 26/12 à 0 h 26, comme S349).
+  await page.clock.setFixedTime(new Date('2026-10-22T17:00:00Z'))
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await sansTuiles(page)
   await page.goto('/')

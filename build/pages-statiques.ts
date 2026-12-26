@@ -12,7 +12,7 @@ import type { Brasserie } from '../src/core/schema.ts'
  *
  * Hors du précache : `build/precache-sw.ts` nomme ses fichiers un par un,
  * ces pages n'y sont pas, et le premier écran ne les charge pas. L'adresse
- * est l'`id` figé de la fiche (S490) ; une fiche sans `id` arrête le build
+ * est l'`id` figé de la fiche (S492) ; une fiche sans `id` arrête le build
  * (§6quater).
  */
 export function pagesStatiques(): Plugin {

@@ -1,7 +1,7 @@
 import { identifiantDAdresse } from './adresse-de-page'
 
 /**
- * L'identifiant figé d'une fiche (S490, #192 ; Cédric le 26/12 : « Oui, `id`
+ * L'identifiant figé d'une fiche (S492, #192 ; Cédric le 26/12 : « Oui, `id`
  * figé », département-commune-nom, jamais recalculé). Il s'écrit une fois
  * dans `data/`, à l'entrée de la fiche, et ne suit plus ni son nom ni sa
  * commune : l'adresse de sa page, et demain le carnet, tiennent à lui.

@@ -37,7 +37,7 @@ export function validerDonnees(motif: RegExp = MOTIF_DONNEES): Plugin {
         const reste = verdict.erreurs.length > 20 ? `\n  … et ${String(verdict.erreurs.length - 20)} autres` : ''
         this.error(`${id} : ${String(verdict.erreurs.length)} erreur(s) de schéma\n  ${extrait}${reste}`)
       }
-      // S490 : une fiche publiée a son `id` ; le schéma seul le laisse
+      // S492 : une fiche publiée a son `id` ; le schéma seul le laisse
       // facultatif, pour que la garde rejoue le fichier du 15/10.
       const sans = fichesSansIdentifiant(verdict.brasseries)
       if (sans.length > 0) {

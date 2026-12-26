@@ -66,13 +66,13 @@ describe('identifiant d’adresse (CA1, CA2)', () => {
     expect(identifiantDAdresse('Cœur & Malt')).toBe('coeur-et-malt')
   })
 
-  // S490 : l'adresse d'une page est l'`id` figé de sa fiche, plus son nom.
+  // S492 : l'adresse d'une page est l'`id` figé de sa fiche, plus son nom.
   it('une fiche sans identifiant arrête le build, nommée', () => {
     expect(() => cheminDeBrasserie({ n: 'Sans Nom Fixe' })).toThrow(/Sans Nom Fixe.*identifiant/)
     expect(() => pagesDeBrasseries([{ ...donnees()[0], id: undefined }])).toThrow(/identifiant/)
   })
 
-  it('un lot ne peut pas renommer une fiche ; l’adresse publiée tient à l’identifiant (S490)', () => {
+  it('un lot ne peut pas renommer une fiche ; l’adresse publiée tient à l’identifiant (S492)', () => {
     const proposition = (changements: object) => ({ n: 'Ninkasi Brignais', verifieLe: '2026-12-26', sources: ['https://www.exemple.fr/'], extrait: 'x', changements })
     // Témoin : la même proposition passe quand elle change autre chose (revue adverse S411).
     expect(propositionSchema.safeParse(proposition({ note: 'Autre note.' })).success).toBe(true)
@@ -232,7 +232,7 @@ describe('l’ensemble des pages (CA7)', () => {
     expect(pages).toHaveLength(fiches.length)
     expect(new Set(pages.map((p) => p.chemin)).size).toBe(fiches.length)
     expect(pages.map((p) => p.chemin)).toContain('brasseries/69-brignais-ninkasi-brignais/index.html')
-    // L'adresse ne suit ni le nom ni la commune (S490, #192) : elle tient à l'`id`.
+    // L'adresse ne suit ni le nom ni la commune (S492, #192) : elle tient à l'`id`.
     expect(cheminDeBrasserie({ id: '69-brignais-ninkasi-brignais', n: 'Ninkasi, nouveau nom' })).toBe('brasseries/69-brignais-ninkasi-brignais/')
   })
 

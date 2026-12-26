@@ -6,7 +6,7 @@
 
 /**
  * Un texte en mots d'adresse : minuscules sans accent, chiffres et tirets.
- * Sert à l'`id` d'une fiche qui entre (`identifiant.ts`, S490) et aux ancres
+ * Sert à l'`id` d'une fiche qui entre (`identifiant.ts`, S492) et aux ancres
  * des communes ; l'adresse d'une page de brasserie est son `id`, écrit dans
  * `data/`, jamais recalculé d'ici.
  */

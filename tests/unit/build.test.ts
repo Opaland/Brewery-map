@@ -50,7 +50,7 @@ afterEach(() => {
   for (const d of dossiers.splice(0)) rmSync(d, { recursive: true, force: true })
 })
 
-/** Les lignes du 15/10 avec l'`id` que le build exige d'une fiche publiée (S490). */
+/** Les lignes du 15/10 avec l'`id` que le build exige d'une fiche publiée (S492). */
 const PUBLIEES = LIGNES_REELLES.map((b, i) => ({ id: `69-commune-fiche-${String(i + 1)}`, ...b }))
 
 describe('vite build et les données', () => {
@@ -58,7 +58,7 @@ describe('vite build et les données', () => {
     await expect(construire(projet(PUBLIEES))).resolves.toBeUndefined()
   })
 
-  // S490 (CA5) : le schéma laisse l'`id` facultatif pour que la garde rejoue
+  // S492 (CA5) : le schéma laisse l'`id` facultatif pour que la garde rejoue
   // le fichier du 15/10 ; c'est le build qui l'exige.
   it('échoue sur une fiche sans identifiant, en la nommant', async () => {
     await expect(construire(projet(LIGNES_REELLES))).rejects.toThrow(/4 fiche\(s\) sans identifiant \(« Caribrew »/)

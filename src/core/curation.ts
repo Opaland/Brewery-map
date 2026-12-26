@@ -67,7 +67,7 @@ const changementsSchema = brasserieObjetSchema
   // « osm » est la précision des fiches venues d'OpenStreetMap (S14, S25), pas
   // une position qu'un vérificateur affirme (revue adverse S54).
   .refine((c) => c.coordPrecision !== 'osm', { error: '« osm » est réservé aux fiches venues d’OpenStreetMap' })
-  // L'`id` (S490) se donne seul : glissé dans une autre proposition, il
+  // L'`id` (S492) se donne seul : glissé dans une autre proposition, il
   // passerait sous les sources et l'extrait d'une autre affirmation.
   .refine((c) => c.id === undefined || Object.keys(c).length === 1, { error: 'un identifiant se propose seul' })
 
@@ -109,7 +109,7 @@ export const ajoutSchema = z
   .refine((a) => brasserieSchema.safeParse({ ...a.fiche, verifieLe: a.verifieLe }).success, {
     error: 'la fiche ajoutée ne passe pas le schéma d’une brasserie',
   })
-  // L'`id` n'est pas une affirmation du vérificateur (S490) : il se calcule à l'entrée.
+  // L'`id` n'est pas une affirmation du vérificateur (S492) : il se calcule à l'entrée.
   .refine((a) => a.fiche.id === undefined, { error: 'une fiche nouvelle ne porte pas d’identifiant : il lui est donné à son entrée dans data/' })
   // Le centre IGN cite sa requête de commune, comme pour une proposition (S269).
   .refine((a) => a.fiche.coordPrecision !== 'centre' || a.sources.some(estUneRequeteDeCommune), {
@@ -218,7 +218,7 @@ export type Proposition = z.infer<typeof propositionSchema>
 export type Lot = z.infer<typeof lotSchema>
 
 /**
- * Une proposition qui ne fait que donner son `id` à une fiche (S490) :
+ * Une proposition qui ne fait que donner son `id` à une fiche (S492) :
  * personne n'a relu la fiche, elle ne compte donc pas parmi les « revues ».
  */
 export function donneUnIdentifiant(p: { changements: { id?: string | undefined } }): boolean {
@@ -273,7 +273,7 @@ export function lireLot(
  * datent pas la fiche : sa « Vérifiée le » couvre ce qui n'a pas de date à
   * soi — statut, confiance, note, source, adresse, bières (docs/DONNEES.md).
  * Une position seule non plus (S52) : la catégorie n'a pas été revue. Un
- * `id` non plus (S490) : personne n'a relu la fiche.
+ * `id` non plus (S492) : personne n'a relu la fiche.
  * Revue métier S11 : un téléphone ajouté faisait lire « vérifiée le 16/10 »
  * sur une catégorie que personne n'avait revue.
  */
@@ -315,7 +315,7 @@ export function appliquerLot(
     if (visee === undefined) {
       erreurs.push(`proposition ${String(i + 1)} : aucune fiche « ${p.n} »`)
     } else if (donneUnIdentifiant(p) && visee.id !== undefined) {
-      // Figé (S490, Cédric le 26/12 : « jamais recalculé »).
+      // Figé (S492, Cédric le 26/12 : « jamais recalculé »).
       erreurs.push(`proposition ${String(i + 1)} : « ${p.n} » a déjà son identifiant (${visee.id}), qui ne change jamais`)
     } else if (parNom.has(p.n)) {
       erreurs.push(`proposition ${String(i + 1)} : « ${p.n} » est déjà visée par une autre acceptée`)
@@ -337,7 +337,7 @@ export function appliquerLot(
     else retires.add(r.n)
   })
   // Un nom sans lettre ni chiffre ne donnerait que « 69-lyon » pour `id`
-  // (revue adverse S490) : la fiche est refusée, nommée.
+  // (revue adverse S492) : la fiche est refusée, nommée.
   ajouts.forEach((a, i) => {
     const numero = lot.propositions.length + i + 1
     if (acceptees.has(numero) && identifiantDAdresse(a.fiche.n) === '') {
@@ -356,11 +356,11 @@ export function appliquerLot(
     return { ...b, ...p.changements, ...km, ...(dateeFiche ? { verifieLe: p.verifieLe } : {}) }
   })
   // Les ajouts acceptés vont en fin de fichier : aucune ligne existante ne bouge.
-  // Dès que le fichier porte des `id` (S490), une fiche qui entre reçoit le
+  // Dès que le fichier porte des `id` (S492), une fiche qui entre reçoit le
   // sien ; avant le lot des identifiants, le rejeu de la garde n'en pose aucun.
   const avecIdentifiants = modifiees.length > 0 && modifiees.every((b) => b.id !== undefined)
   // Les `id` des fiches que ce lot retire restent pris : une homonyme qui
-  // entre avec lui n'hérite pas de leur adresse (revue adverse S490).
+  // entre avec lui n'hérite pas de leur adresse (revue adverse S492).
   const pris = new Set([...brasseries, ...modifiees].flatMap((b) => (b.id === undefined ? [] : [b.id])))
   const nouvelles = ajouts
     .filter((_, i) => acceptees.has(lot.propositions.length + i + 1))

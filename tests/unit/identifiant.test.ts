@@ -8,7 +8,7 @@ import { identifiantDeFiche, MOTIF_IDENTIFIANT } from '../../src/core/identifian
 import { fichesSansIdentifiant, validerBrasseries, type Brasserie } from '../../src/core/schema'
 import { LIGNES_REELLES } from './lignes-reelles'
 
-/** S490 (#192) : un `id` figé dans chaque fiche, écrit une fois. */
+/** S492 (#192) : un `id` figé dans chaque fiche, écrit une fois. */
 const SANS = LIGNES_REELLES as unknown as Brasserie[]
 const AVEC = SANS.map((b, i) => ({ id: `69-commune-fiche-${String(i + 1)}`, ...b }))
 const UNE = SANS[0]
@@ -90,7 +90,7 @@ describe('une fiche nouvelle (CA4)', () => {
     expect(r.brasseries.at(-1)?.id).toBeUndefined()
   })
 
-  // Revue adverse S490.
+  // Revue adverse S492.
   it('l’identifiant d’une fiche retirée par le même lot n’est pas redonné', () => {
     const homonyme = { ...ajout, fiche: { ...nouvelle, n: 'Fiche 1', c: 'Commune', d: '69' } }
     const retrait = { n: UNE.n, raison: 'aucune trace', sources: ['https://exemple.fr/r'], verifieLe: J }

@@ -85,7 +85,7 @@ sans règle tombe en « autre », et son libellé recopie le style.
 
 ## Identifiant (`id`, figé)
 
-Réponse de Cédric du 26/12 (#192, S490) : « Oui, `id` figé ». Chaque fiche
+Réponse de Cédric du 26/12 (#192, S492) : « Oui, `id` figé ». Chaque fiche
 porte un `id` : son département, sa commune et son nom en minuscules sans
 accent (« 69-brignais-ninkasi-brignais »). Il s'écrit **une fois** : les 978
 fiches l'ont reçu par le lot `curation/s490-identifiants.json`, et une fiche

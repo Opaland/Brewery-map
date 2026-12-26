@@ -131,7 +131,7 @@ Les champs ajoutés au schéma (#381, #383, #384) se remplissent ensuite pendant
 
 | Issue | Sprint | Pourquoi |
 |---|---|---|
-| ~~#380 (V8)~~ | S411 | pages statiques et JSON-LD : fait le 26/12 (l'adresse est l'`id` figé de la fiche depuis S490, #192) |
+| ~~#380 (V8)~~ | S411 | pages statiques et JSON-LD : fait le 26/12 (l'adresse est l'`id` figé de la fiche depuis S492, #192) |
 | #387 (V15) | S418 | « Certifiée bio » : après #192, et seulement si les conditions d'utilisation de l'Agence Bio le permettent (lues d'abord) |
 | #385 (V13) | S416 | pas de code : DATAtourisme vaut un office de tourisme, appliqué par les campagnes |
 | #390 (V18) | S421 | écartée : la bière seulement (issue fermée) |

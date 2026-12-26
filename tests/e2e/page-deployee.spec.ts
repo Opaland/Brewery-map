@@ -107,7 +107,7 @@ test.describe('la page publiée', () => {
     const premiere = (JSON.parse(readFileSync('data/breweries.json', 'utf8')) as { id?: string; n: string }[]).at(0)
     const n = premiere?.n ?? ''
     expect(n, 'une fiche dans les données').not.toBe('')
-    expect(premiere?.id, 'la fiche a son identifiant (S490)').toBeTruthy()
+    expect(premiere?.id, 'la fiche a son identifiant (S492)').toBeTruthy()
     const chemin = `brasseries/${premiere?.id ?? ''}/`
     const reponse = await page.goto(new URL(chemin, URL_PUBLIEE).toString(), { timeout: 30_000 })
     expect(reponse?.status()).toBe(200)

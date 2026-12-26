@@ -17,7 +17,7 @@ interface Ligne {
 }
 const DONNEES = JSON.parse(readFileSync('data/breweries.json', 'utf8')) as Ligne[]
 const NOM = 'Ninkasi Brignais'
-// S490 : l'adresse d'une page est l'`id` figé de sa fiche.
+// S492 : l'adresse d'une page est l'`id` figé de sa fiche.
 const pageDe = (nom: string): string => `/brasseries/${DONNEES.find((b) => b.n === nom)?.id ?? ''}/`
 const PAGE = pageDe(NOM)
 

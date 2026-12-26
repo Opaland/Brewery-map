@@ -234,7 +234,7 @@ export function pastilleDeCategorie(cat: Brasserie['cat']): string {
   return `<span class="pastille cat-${String(cat)}" aria-hidden="true"></span>`
 }
 
-/** La page d'une brasserie. `id` est son identifiant figé (S490), qui fait son adresse. */
+/** La page d'une brasserie. `id` est son identifiant figé (S492), qui fait son adresse. */
 export function pageDeBrasserie(b: Brasserie, id: string): string {
   const racine = '../../'
   const chemin = `${DOSSIER_DES_BRASSERIES}/${id}/`
@@ -290,7 +290,7 @@ export const DOSSIER_DES_BRASSERIES = 'brasseries'
 
 /**
  * Le chemin de la page d'une fiche, sous la racine du site :
- * « brasseries/69-brignais-ninkasi-brignais/ ». Par son `id` figé (S490,
+ * « brasseries/69-brignais-ninkasi-brignais/ ». Par son `id` figé (S492,
  * #192) : la page garde son adresse si la brasserie change de nom ou de
  * commune. Une fiche sans `id` arrête le build plutôt que de publier une
  * adresse qui changerait (§6quater).
