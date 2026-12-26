@@ -28,6 +28,7 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 
 #### Nouveauté bug
 
+- S437 : une ville tapée dans la recherche se propose comme point de départ.
 - S433 : taper « Nantes » trouve Nantes, et non une commune voisine de même début.
 - S435 : le bouton « retour » referme la fiche au lieu de quitter l’application.
 - S431 : la fiche ne dit plus « La source ne dit pas quand elle rouvre » quand un jour ouvert est publié sans heures.
