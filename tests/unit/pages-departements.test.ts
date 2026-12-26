@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest'
 import { DOSSIER, echapper, jsonPourBalise, nomDuDepartement, ORIGINE_PUBLIEE, pagesDepartements, parDepartement, resume } from '../../build/pages-departements'
 import { CATEGORIES } from '../../src/core/categories'
 import { libelleVerification, phraseConfiance } from '../../src/core/fiche'
+import { departementDuLien } from '../../src/core/departements'
 import type { Brasserie } from '../../src/core/schema'
 import { cheminDeBrasserie, pageDeBrasserie, POLITIQUE_DES_PAGES } from '../../src/core/pages'
 
@@ -139,3 +140,24 @@ describe('S432 : les pages par département', () => {
     expect(entete(brasserie, '../../')).toContain('icon.svg')
   })
 })
+
+describe('S466 : d’une page de département à la carte de ce département', () => {
+  it('CA2 : le bouton d’une page mène à l’application sur son département ; le sommaire, à l’accueil', () => {
+    const codes = [...new Set(EN_ACTIVITE.map((b) => b.d))]
+    for (const code of codes) {
+      const boutons = [...page(`${DOSSIER}/${code}/index.html`).matchAll(/<a class="bouton" href="([^"]*)"/g)].map((m) => m[1])
+      expect(boutons, code).toEqual([`../../?dep=${code}`])
+    }
+    expect([...page(`${DOSSIER}/index.html`).matchAll(/<a class="bouton" href="([^"]*)"/g)].map((m) => m[1])).toEqual(['../'])
+  })
+
+  it('CA2 : chaque code écrit dans un bouton est lu par l’application', () => {
+    for (const code of new Set(EN_ACTIVITE.map((b) => b.d))) expect(departementDuLien(`?dep=${code}`), code).toBe(code)
+  })
+
+  it('CA5 : l’accueil déclare son adresse canonique, celle des pages', () => {
+    const accueil = readFileSync('index.html', 'utf8')
+    expect([...accueil.matchAll(/<link rel="canonical" href="([^"]*)"/g)].map((m) => m[1])).toEqual([ORIGINE_PUBLIEE])
+  })
+})
+

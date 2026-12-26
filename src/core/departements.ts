@@ -33,3 +33,15 @@ export function departementTape(texte: string, codes: Iterable<string>): string 
   }
   return undefined
 }
+
+/**
+ * Le département que l'adresse demande (`?dep=56`, S466, #466) : le bouton
+ * d'une page de département ouvre l'application sur ce département. Un code
+ * du Code officiel géographique ou rien : la valeur vient d'une adresse que
+ * n'importe qui peut écrire. `Object.hasOwn`, car « constructor » est aussi
+ * une clé de tout objet.
+ */
+export function departementDuLien(recherche: string): string | undefined {
+  const code = new URLSearchParams(recherche).get('dep')?.toUpperCase()
+  return code !== undefined && Object.hasOwn(NOMS_DEPARTEMENTS, code) ? code : undefined
+}

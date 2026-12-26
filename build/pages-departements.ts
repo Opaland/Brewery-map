@@ -118,7 +118,10 @@ function pageDuDepartement(code: string, fiches: readonly Brasserie[]): Page {
   const corps = [
     `<h1>Brasseries artisanales : ${echapper(nom)}</h1>`,
     `<p>${echapper(resume(fiches))} Pour chacune : ce qu’on peut y faire, son adresse, ses horaires quand une source les dit, et ce que dit la source quand il y en a une.</p>`,
-    `<p><a class="bouton" href="../../">Voir la carte et ce qui est ouvert maintenant</a></p>`,
+    // `?dep=` : l'application s'ouvre sur ce département, pas sur son départ par défaut (S466, #466).
+    // « Ce département », pas « ces brasseries » : l'application y ajoute les points
+    // OpenStreetMap non vérifiés, 32 pour 25 dans le Morbihan (Marie, S466).
+    `<p><a class="bouton" href="../../?dep=${code}">Ouvrir ce département dans l’application : la carte, et ce qui est ouvert maintenant</a></p>`,
     ...[...communes.entries()].map(([commune, liste]) => `<section>\n<h2>${echapper(commune)}</h2>\n${liste.map(article).join('\n')}\n</section>`),
   ].join('\n')
   const etablies = fiches.filter((b) => b.cat !== 0)
