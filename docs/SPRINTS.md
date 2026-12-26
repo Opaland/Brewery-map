@@ -3411,3 +3411,7 @@ Les deux relectures mensuelles lisent les refus des passages précédents : une 
 ## S452 — Aucune adresse de lien ne prouve un extrait *(26/12, restes de la code review, #484)*
 
 Le texte lu d'une page ne garde plus l'adresse d'une image en lien, d'un lien avec titre, d'un texte à crochets ni d'une adresse relative. Story : `docs/stories/S452.md`. Le même jour : état de reprise, `docs/ROUTINE.md` (prochaine relance : 88-r2) et `docs/APPRENTISSAGES.md` mis à jour.
+
+## S453 — Trois petits défauts d'écran *(26/12, audit design, #474, Inès)*
+
+Échap referme la fiche et rend le focus à sa ligne, sauf depuis un champ de texte ; le repli « D'où vient cette fiche, la signaler, l'imprimer » retrouve le triangle natif (`list-item` au lieu de `flex`) ; l'écran dit « cet appareil » et non « ce téléphone », à toute largeur, sans deviner l'appareil. Restent dans #474 : « Y aller » sur ordinateur, les littéraux hors jetons, le focus après un groupe de la carte. Story : `docs/stories/S453.md`.

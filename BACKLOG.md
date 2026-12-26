@@ -582,3 +582,9 @@ Le détail et les preuves sont dans `docs/REVUE-ENSEMBLE.md`.
 - **L'aperçu de la carte au tic de la minute** (revue adverse) : filtre coché et aucune fiche ouverte, l'aperçu d'une brasserie qui ferme se referme, et la carte peut se recadrer en recherche « partout ».
 - **« Ouvertes ce week-end » et une fiche fermée définitivement** (revue adverse) : cherchée par son nom avec d'anciens horaires, elle passerait ce filtre ; aucune fiche fermée n'a d'horaires aujourd'hui. Corrigé pour « maintenant » seulement.
 - **« Sous réserve » sur la ligne** (Hugo) : une remarque qui demande de téléphoner ou de réserver ne se lit que dans la fiche.
+
+## Restes de S453 (26/12)
+
+- Échap depuis le repli « D'où vient cette fiche » ouvert referme toute la fiche, pas seulement le repli (Inès).
+- Rien ne dit à l'écran qu'Échap referme la fiche (Inès).
+- Échap n'a été essayé ni sous Safari ni sous Firefox, ni avec un vrai lecteur d'écran.

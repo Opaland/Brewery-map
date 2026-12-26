@@ -66,7 +66,7 @@ test.describe('« autour de moi » (Léa)', () => {
     expect(Math.max(...zooms)).toBeLessThanOrEqual(14)
   })
 
-  test('l’écran dit ce qui reste dans le téléphone, et ce qui part', async ({ page }) => {
+  test('l’écran dit ce qui reste dans l’appareil, et ce qui part', async ({ page }) => {
     await page.goto('/')
     const texte = page.getByTestId('confidentialite')
     await expect(texte).toContainText('ce site n’envoie vos coordonnées à personne')
@@ -77,7 +77,7 @@ test.describe('« autour de moi » (Léa)', () => {
     await expect(page.getByTestId('stockage-texte')).not.toContainText('jamais gardé')
     // Replié, le texte s'annonce par une phrase visible avant le bouton (revue globale S22).
     await expect(page.locator('[data-testid="depart"] .confidentialite summary')).toHaveText(
-      'Votre position reste dans ce téléphone. Voir ce qui part sur le réseau',
+      'Votre position reste dans cet appareil. Voir ce qui part sur le réseau',
     )
     await expect(texte).toContainText('Le point de départ fait demander à ce site, dès l’ouverture, la liste des communes de sa région')
     // Avec « Autour de moi », le fichier de toute la France : rien ne dit la zone (revue adverse S295).
