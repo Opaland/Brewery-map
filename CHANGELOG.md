@@ -20,6 +20,7 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 
 #### Nouveauté feature
 
+- S408 : les données ouvertes. Les fiches se téléchargent en JSON, CSV et GeoJSON sur la page « Données ouvertes », sous licence ODbL, sans aucun numéro de téléphone.
 - S410 : près de « Y aller » et de la tournée, une phrase : « Pensez au retour : prévoyez qui conduit, ou prenez les transports. »
 - Trois brasseries de plus dans le Haut-Rhin : Réservoir (Oltingue), Vallon (Bollwiller), Nagala (Bourbach-le-Bas).
 - Les bières de quatre brasseries : Autour de la Bière, Monts d'Or, Archimalt, Beauseigne.

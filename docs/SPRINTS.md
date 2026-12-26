@@ -3487,3 +3487,7 @@ Sur une fiche « Pas de vente » de confiance « moyenne », la phrase de la con
 
 Décision de Cédric du 04/12 : une phrase seule, sans lien. « Pensez au retour : prévoyez qui conduit, ou prenez les transports. » s'affiche dans la partie « Y aller » d'une fiche en activité, avant les liens, et sous la tournée de « Mes favoris », avant son lien. Écrite une fois (`PHRASE_DU_RETOUR`), traduite, passée à la grille « Loi Évin ». Le texte est pris par la délégation du 26/12 (`docs/DECISIONS.md`).
 
+## S408 — Les données ouvertes : JSON, CSV, GeoJSON *(26/12, #377)*
+
+Décision de Cédric du 04/12 : ODbL partout, avec l'attribution OpenStreetMap. Le build écrit `donnees/fiches.json`, `fiches.csv`, `fiches.geojson` et une page `donnees/` lisible sans JavaScript (licence, attribution, champs, limites), à partir de `data/` seulement (`src/core/donnees-ouvertes.ts`). Pris par la délégation du 26/12 (`docs/DECISIONS.md`) : aucun téléphone dans l'export, un numéro cité dans une note y est remplacé ; pas d'identifiant promis stable avant #192 ; la date est celle de la lecture la plus récente. Hors du précache ; au plan du site ; lien au pied des pages statiques.
+

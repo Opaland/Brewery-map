@@ -118,6 +118,8 @@ describe('S432 : les pages par département', () => {
       ORIGINE_PUBLIEE,
       `${ORIGINE_PUBLIEE}${DOSSIER}/`,
       ...codes.map((c) => `${ORIGINE_PUBLIEE}${DOSSIER}/${c}/`),
+      // Les données ouvertes (S408).
+      `${ORIGINE_PUBLIEE}donnees/`,
       ...FICHES.map((b) => `${ORIGINE_PUBLIEE}${cheminDeBrasserie(b.n)}`),
     ])
     expect(plan).toMatch(/<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/)

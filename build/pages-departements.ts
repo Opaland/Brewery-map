@@ -5,6 +5,7 @@ import type { Plugin } from 'vite'
 import { enActivite } from '../src/core/activite.ts'
 import { CATEGORIES, ORDRE_CATEGORIES } from '../src/core/categories.ts'
 import { libelleVerification, phraseConfiance } from '../src/core/fiche.ts'
+import { dateDesDonnees, DOSSIER_DES_DONNEES } from '../src/core/donnees-ouvertes.ts'
 import { formaterCreneaux, JOURS, libellePeriode, type Bloc } from '../src/core/horaires.ts'
 import { ADRESSE_PUBLIQUE, cheminDeBrasserie, gabaritDePage, identifiantDAdresse, pastilleDeCategorie } from '../src/core/pages.ts'
 import { lienDeFiche } from '../src/core/partage.ts'
@@ -251,6 +252,8 @@ export function pagesDepartements(fiches: readonly Brasserie[]): Page[] {
     { loc: ORIGINE_PUBLIEE, date: derniereVerification(fiches) },
     { loc: `${ORIGINE_PUBLIEE}${DOSSIER}/`, date: derniereVerification(fiches) },
     ...[...groupes.entries()].map(([code, g]) => ({ loc: `${ORIGINE_PUBLIEE}${DOSSIER}/${code}/`, date: derniereVerification(g) })),
+    // Les données ouvertes (S408).
+    { loc: `${ORIGINE_PUBLIEE}${DOSSIER_DES_DONNEES}/`, date: dateDesDonnees(fiches) },
     // Une page par fiche (S411), fermées comprises : leur page le dit.
     ...fiches.map((b) => ({ loc: `${ORIGINE_PUBLIEE}${cheminDeBrasserie(b.n)}`, date: b.verifieLe })),
   ]
