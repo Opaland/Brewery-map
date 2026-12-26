@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { readFileSync } from 'node:fs'
 import {
+  communeCommencePar,
   exactDAbord,
   nomExact,
   chercherCommunes,
@@ -151,5 +152,37 @@ describe('S390 (#334) : le nom exact de la commune d’abord', () => {
   it('met les noms exacts en tête et garde l’ordre des autres', () => {
     expect(exactDAbord([parisHopital, saintFlour, paris], 'paris')).toEqual([paris, parisHopital, saintFlour])
     expect(exactDAbord([parisHopital, saintFlourEtang], 'paris')).toEqual([parisHopital, saintFlourEtang])
+  })
+})
+
+describe('S436 (#463) : un texte tapé commence-t-il le nom d’une commune ?', () => {
+  const index = indexerCommunes([
+    ['Vannes', '56', 47.66, -2.76],
+    ['Quimper', '29', 48.0, -4.1],
+    ['L\'Abergement-Clémenciat', '01', 46.15, 4.92],
+    ['Saint-Étienne', '42', 45.43, 4.39],
+  ])
+
+  it('oui pour les premiers mots entiers d’un nom, sans casse ni accent, apostrophe comprise', () => {
+    expect(communeCommencePar(index, 'Vannes')).toBe(true)
+    expect(communeCommencePar(index, 'vannes ')).toBe(true)
+    expect(communeCommencePar(index, 'labergement')).toBe(true)
+    expect(communeCommencePar(index, 'saint etienne')).toBe(true)
+    expect(communeCommencePar(index, 'Saint')).toBe(true)
+  })
+
+  it('non pour un début de mot, un mot du milieu, un texte inconnu, ou moins de trois lettres', () => {
+    // « lager » proposait un départ par Lagery (revue adverse S436).
+    expect(communeCommencePar(index, 'vann')).toBe(false)
+    expect(communeCommencePar(index, 'etienne')).toBe(false)
+    expect(communeCommencePar(index, 'zzzzqq')).toBe(false)
+    expect(communeCommencePar(index, 'va')).toBe(false)
+    expect(communeCommencePar(index, '')).toBe(false)
+  })
+
+  it('un numéro de département ou un code postal restreint', () => {
+    expect(communeCommencePar(index, 'Vannes 56')).toBe(true)
+    expect(communeCommencePar(index, '56000 Vannes')).toBe(true)
+    expect(communeCommencePar(index, 'Vannes 29')).toBe(false)
   })
 })

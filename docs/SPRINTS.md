@@ -3384,3 +3384,7 @@ Suite de S432 le même jour (plusieurs sessions travaillaient en parallèle sur 
 ## S435 — Le bouton retour referme la fiche *(26/12, #462, Inès)*
 
 Une fiche ouverte pose une entrée dans l'historique du navigateur, sans changer l'adresse : « retour » la referme au lieu de quitter l'application. La règle est dans `src/core/retour.ts`. La revue adverse a trouvé que refermer une fiche lue plus bas faisait remonter la page ; corrigé avant la PR. Story : `docs/stories/S435.md`.
+
+## S436 — Une ville tapée dans la recherche se propose comme départ *(26/12, #463, Marie)*
+
+« Vannes » répondait « Aucune brasserie ne correspond. », « Quimper » une brasserie de Quimperlé à 677 km. La proposition « Compter depuis » regarde maintenant les communes de la couche OpenStreetMap et, liste vide, celles de toute la France (`communeCommencePar`, des mots entiers). La ville prise pour départ quitte la recherche. Story : `docs/stories/S436.md`.
