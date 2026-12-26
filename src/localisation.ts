@@ -86,7 +86,7 @@ export function avertissementPrecision(precisionM: number): string | null {
   if (precisionM <= 1000) return null
   const km = Math.round(precisionM / 1000)
     return t(
-    'Position approximative : le téléphone la donne à environ {km} km près. Les distances et la carte peuvent être décalées d’autant.',
+    'Position approximative : l’appareil la donne à environ {km} km près. Les distances et la carte peuvent être décalées d’autant.',
     { km },
   )
 }

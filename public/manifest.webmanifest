@@ -1,7 +1,7 @@
 {
   "name": "Mousse de Poche — brasseries artisanales",
   "short_name": "Mousse de Poche",
-  "description": "Les brasseries artisanales autour de vous, et ce qu'on peut y faire. Les distances se calculent dans votre téléphone.",
+  "description": "Les brasseries artisanales autour de vous, et ce qu'on peut y faire. Les distances se calculent dans votre appareil.",
   "lang": "fr",
   "start_url": ".",
   "scope": ".",
@@ -38,7 +38,7 @@
     {
       "name": "Autour de moi",
       "short_name": "Autour de moi",
-      "description": "Les brasseries autour de votre position, calculée dans le téléphone.",
+      "description": "Les brasseries autour de votre position, calculée dans votre appareil.",
       "url": "./?raccourci=autour",
       "icons": [
         {

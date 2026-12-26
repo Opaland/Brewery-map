@@ -1150,7 +1150,9 @@ input[type='search']::-webkit-search-cancel-button {
 /* S392 (#333) : à 19 px de haut, il restait pourtant sous les 24 px de
    WCAG 2.5.8 ; en bloc en ligne de 24 px, il grandit sans écarter les lignes. */
 .fiche-provenance a { display: inline-block; min-height: 24px; line-height: 24px; }
-.fiche details > summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; }
+/* `list-item`, pas `flex` : en `flex` le navigateur ne dessine plus le
+   triangle, et le repli se lisait comme une phrase (S453, #474). */
+.fiche details > summary { cursor: pointer; min-height: 44px; display: list-item; padding: var(--espace-6) 0; line-height: 20px; }
 .ligne-ouvert { display: block; font-size: var(--taille-1); font-weight: 600; color: var(--encre-douce); }
 .fiche-lexique { margin: 0 0 var(--espace-4); font-size: var(--taille-1); color: var(--encre-douce); }
 .fiche-lexique div { display: flex; flex-wrap: wrap; gap: 0 var(--espace-2); }

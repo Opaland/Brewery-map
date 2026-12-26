@@ -3408,6 +3408,10 @@ Les pages par département (S432) et par brasserie (S411), nées le même jour d
 
 Les deux relectures mensuelles lisent les refus des passages précédents : une fiche refusée passe après toutes les autres, la plus anciennement refusée d'abord. Un lancement sans proposition écrit quand même son fichier. Les 8 refus de catégories du 25/12, restés dans le journal, sont repris dans `curation/refus-ia/`. Story : `docs/stories/S451.md`.
 
+## S453 — Trois petits défauts d'écran *(26/12, audit design, #474, Inès)*
+
+Échap referme la fiche et rend le focus à sa ligne, sauf depuis un champ de texte ; le repli « D'où vient cette fiche, la signaler, l'imprimer » retrouve le triangle natif (`list-item` au lieu de `flex`) ; l'écran dit « cet appareil » et non « ce téléphone », à toute largeur, sans deviner l'appareil. Restent dans #474 : « Y aller » sur ordinateur, les littéraux hors jetons, le focus après un groupe de la carte. Story : `docs/stories/S453.md`.
+
 ## S454 — Les jetons de « L'étiquette » *(26/12, choix de Cédric, #475, #471)*
 
 La voie A de la direction artistique, côté peinture seulement : la palette de l'audit dans les deux thèmes (papier, carte, encre, encre douce, filet), la même sur les pages statiques ; la sélection à l'encre (case cochée, raccourci actif, ligne ouverte), plus au cuivre ; un filet d'un pixel à la place des ombres ; l'en-tête d'un cuivre uni ; « À confirmer » en anneau creux ; rayons de 10 et 14 px. Une case cochée garde son fond clair : plein à l'encre, trois pastilles sur cinq tombaient sous 3:1. La structure (barre du bas, sélecteur de moment, lignes compactes) vient ensuite. Story : `docs/stories/S454.md`.
