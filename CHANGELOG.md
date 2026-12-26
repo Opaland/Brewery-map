@@ -41,6 +41,10 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 
 - S430 : le contrôle retrouve sur la page un extrait qui garde des liens ; l'adresse d'un lien ne prouve plus rien.
 
+#### Nouveauté enabler
+
+- S451 : une fiche refusée par Claude ne revient pas avant les autres, pour ne pas la payer deux fois.
+
 #### Nouveauté technical enabler
 
 - S450 : ce changelog, et un test qui refuse un sprint qui n'y est pas.

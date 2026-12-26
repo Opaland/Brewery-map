@@ -22,6 +22,8 @@ import { validerBrasseries } from '../src/core/schema'
 import { cleDisponible, clientClaude, messageSansCle } from './claude'
 import { proposerBieres } from './relecture-ia-redaction'
 import { validerBieres } from './validateurs-ia'
+import { lireRefus } from './refus-ia'
+import { refusRetenus } from '../src/core/relecture-ia'
 
 const CHEMIN = /^curation\/ia\/bieres-(\d{4}-\d{2}-\d{2})\.json$/
 const args = process.argv.slice(2)
@@ -52,6 +54,11 @@ if (args[0] === 'lot') {
     console.error(`${sortie} existe déjà : rien n’est écrasé.`)
     process.exit(1)
   }
+  // S451 : un passage qui n'a que des refus les garde, sans lot à relire.
+  if (fichier.lot.propositions.length === 0) {
+    console.log('Aucune bière proposée : pas de lot, les refus restent dans le fichier.')
+    process.exit(0)
+  }
   writeFileSync(sortie, `${JSON.stringify(fichier.lot, null, 2)}\n`)
   console.log(`Lot écrit : ${sortie} (${String(fichier.lot.propositions.length)} propositions). Suite : npx tsx outils/curation.ts controler ${sortie}`)
   process.exit(0)
@@ -72,7 +79,7 @@ if (!v.ok) {
   console.error(`data/breweries.json est invalide :\n${v.erreurs.join('\n')}`)
   process.exit(1)
 }
-const fiches = fichesSansBieres(v.brasseries)
+const fiches = fichesSansBieres(v.brasseries, undefined, lireRefus('bieres'))
 if (fiches.length === 0) {
   console.log('Aucune fiche sans bière à relire : rien n’est demandé.')
   process.exit(0)
@@ -94,8 +101,8 @@ const fichier: FichierDeBieres = {
   refus: r.refus,
 }
 const chemin = `curation/ia/bieres-${date}.json`
-if (r.propositions.length === 0) {
-  // Rien à relire : aucun fichier, donc aucune PR. Les refus restent dans le journal.
+if (r.propositions.length === 0 && refusRetenus(r.refus).length === 0) {
+  // Rien à relire ni à retenir : aucun fichier, donc aucune PR.
   console.log(`Aucune bière proposée (${String(r.refus.length)} refus, environ ${String(r.usage.coutUsd)} $) :`)
   for (const x of r.refus) console.log(`- ${x.n} : ${x.raison}`)
   process.exit(0)

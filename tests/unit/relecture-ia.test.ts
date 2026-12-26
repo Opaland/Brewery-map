@@ -9,6 +9,7 @@ import {
   defautsDeSens,
   defautsSurLaPage,
   erreursDuFichierDeRelecture,
+  datesDeRefus,
   fichesARelire,
   hotesDeLaFiche,
   hotesPartages,
@@ -342,3 +343,28 @@ describe('S430 (#453) : les liens Markdown et le sens d’un extrait', () => {
     expect(defautsDeSens(2, '[vente à emporter](/v) le samedi', page)).toContain('négation dans la phrase de l’extrait')
   })
 })
+
+describe('S451 (#425) : une fiche refusée passe après les autres', () => {
+  const f = (n: string) => ({ n, c: 'X', note: '', cat: 0 as const, src: `https://${n.toLowerCase()}.fr/`, fermee: undefined, contact: undefined, verifieLe: undefined })
+  const fiches = [f('Alpha'), f('Beta'), f('Gamma')]
+
+  it('jamais refusées d’abord, puis la plus anciennement refusée', () => {
+    const refus = datesDeRefus([
+      { date: '2026-11-01', refus: [{ n: 'Beta', raison: 'refus de Claude : rien' }] },
+      { date: '2026-12-01', refus: [{ n: 'Alpha', raison: 'refus de Claude : rien' }] },
+    ])
+    expect(fichesARelire(fiches, 8, refus).map((b) => b.n)).toEqual(['Gamma', 'Beta', 'Alpha'])
+  })
+
+  it('un appel interrompu n’est pas un refus', () => {
+    const refus = datesDeRefus([{ date: '2026-12-01', refus: [{ n: 'Alpha', raison: 'appel interrompu : Plafond de dépense atteint' }] }])
+    expect([...refus]).toEqual([])
+  })
+
+  it('un fichier sans proposition mais avec des refus est valide', () => {
+    const fichier = { date: '2026-12-25', modele: 'm', usage: { requetes: 1, jetonsEntree: 1, jetonsSortie: 1, jetonsCacheLus: 0, coutUsd: 0.1 }, lot: { lot: 'ia-relecture-2026-12-25', propositions: [] }, refus: [{ n: 'Alpha', raison: 'refus de Claude : rien' }] }
+    expect(erreursDuFichierDeRelecture(fichier, fiches)).toEqual([])
+    expect(erreursDuFichierDeRelecture({ ...fichier, refus: [] }, fiches)).toContain('aucune proposition : rien à relire')
+  })
+})
+
