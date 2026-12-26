@@ -1,4 +1,4 @@
-# Design system — « L'étiquette » (v3, S451), né de « cuivre et houblon » (v2, S28)
+# Design system — « L'étiquette » (v3, S454), né de « cuivre et houblon » (v2, S28)
 
 Demande de Cédric du 16/10 : « changement de design system », « la rendre
 sexy ». Ce fichier dit les choix. Le code fait foi : `src/index.css`,
@@ -11,7 +11,7 @@ lisible à vélo, en plein soleil. La marque est le cuivre ; les cinq
 catégories de vente gardent leurs couleurs et leurs contrastes, mesurés
 depuis S18.
 
-**« L'étiquette » (S451, choix de Cédric du 26/12, `docs/DECISIONS.md`).**
+**« L'étiquette » (S454, choix de Cédric du 26/12, `docs/DECISIONS.md`).**
 Une étiquette de bouteille imprimée : du papier, de l'encre, un seul cuivre.
 - Le cuivre ne dit plus que la marque et l'action principale ; la sélection
   (case cochée, raccourci actif, ligne ouverte) se dit à l'encre.
@@ -54,7 +54,7 @@ cases) ; hors `@media`, aucun sélecteur n'ouvre deux règles (S397, #359).
 | `--bord-champ` | `#8c7d6b` | `#8a7d6d` | bord des champs (3:1 au moins) |
 | `--attention-fond` | `#fdf6e3` | `#332c16` | encadré d'avertissement |
 | `--attention-bord` | `#d9a400` | `#d9a400` | bord de l'encadré d'avertissement |
-| `--ombre`, `--ombre-forte` | ombres brunes | ombres noires | ce qui flotte seulement (S451) |
+| `--ombre`, `--ombre-forte` | ombres brunes | ombres noires | ce qui flotte seulement (S454) |
 
 ### Catégories de vente
 
@@ -83,7 +83,7 @@ Ces couleurs ne suivent pas le thème.
 
 | Jeton | Valeur | Usage |
 |---|---|---|
-| `--entete-debut`, `--entete-fin` | `#7a3410` → `#9c4a17` | dégradé de la marque, recopié en dur dans les images de la tournée et de l'aperçu et dans la couleur du thème du navigateur (un test les tient d'accord) ; l'en-tête, uni depuis S451, prend `--entete-fin` (texte blanc : 6,17:1) |
+| `--entete-debut`, `--entete-fin` | `#7a3410` → `#9c4a17` | dégradé de la marque, recopié en dur dans les images de la tournée et de l'aperçu et dans la couleur du thème du navigateur (un test les tient d'accord) ; l'en-tête, uni depuis S454, prend `--entete-fin` (texte blanc : 6,17:1) |
 | `--texte-sur-entete` | `#fff` | texte et focus de l'en-tête |
 | `--entete-voile`, `--entete-voile-bord` | blanc à 14 % et 55 % | boutons de l'en-tête |
 | `--carte-encre` | `#241c14` | texte et anneaux sur la carte (l'encre de la v2, gardée : la carte a son propre fond, #364) |

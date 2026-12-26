@@ -39,13 +39,13 @@ test('S392 (CA4) : le texte d’« Appeler » ne touche pas le bord du bouton', 
 })
 
 for (const theme of ['clair', 'sombre'] as const) {
-  test(`S392 (CA2) : les radios d’« Apparence » sont à l’encre du thème, depuis S451 (${theme})`, async ({ page }) => {
+  test(`S392 (CA2) : les radios d’« Apparence » sont à l’encre du thème, depuis S454 (${theme})`, async ({ page }) => {
     await page.emulateMedia({ colorScheme: theme === 'clair' ? 'dark' : 'light' })
     await sansTuiles(page)
     await page.goto('/')
     const radio = page.getByTestId(`theme-${theme}`)
     // Forcé à l'inverse du système : l'encre attendue est celle du thème choisi.
-    // S451 : une sélection se dit à l'encre ; le bleu du navigateur reste exclu.
+    // S454 : une sélection se dit à l'encre ; le bleu du navigateur reste exclu.
     await radio.check()
     await expect(page.locator('html')).toHaveAttribute('data-theme', theme)
     const [accent, encre] = await radio.evaluate((e) => {

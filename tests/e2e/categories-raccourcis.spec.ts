@@ -4,7 +4,7 @@ import { ouvrirFiltres, sansTuiles } from './reseau'
 /**
  * S400 (#347, D8) : « Boire sur place » et « Acheter » cochent en un geste
  * les catégories que leur nom désigne ; une case cochée a le bord à l'encre depuis
- * S451 (« L'étiquette »), sa pastille dit la catégorie, et la case elle-même
+ * S454 (« L'étiquette »), sa pastille dit la catégorie, et la case elle-même
  * reste visible.
  */
 const coches = async (page: import('@playwright/test').Page) => {
@@ -50,7 +50,7 @@ test('S400 : « Boire sur place » puis « Acheter » cochent exactement leurs c
   await expect(page.getByTestId('categories-sans-a-confirmer')).toHaveCount(0)
 })
 
-test('S400, S451 : une case cochée a le bord à l’encre, sa pastille dit la catégorie, et sa case reste visible', async ({ page }) => {
+test('S400, S454 : une case cochée a le bord à l’encre, sa pastille dit la catégorie, et sa case reste visible', async ({ page }) => {
   await sansTuiles(page)
   await page.goto('/')
   await ouvrirFiltres(page)
@@ -77,7 +77,7 @@ test('S400, S451 : une case cochée a le bord à l’encre, sa pastille dit la c
     // jeton doit exister et différer de l'encre (revue adverse S400).
     expect(defini, `--cat-${String(c)} défini`).not.toBe('')
     expect(jeton, `catégorie ${String(c)}`).not.toBe(encre)
-    // S451 : la sélection se dit à l'encre ; la pastille dit laquelle.
+    // S454 : la sélection se dit à l'encre ; la pastille dit laquelle.
     expect(bord, `catégorie ${String(c)}`).toBe(encre)
     expect(peinte, `catégorie ${String(c)}`).toBe(jeton)
     // L'état coché se voit par la case elle-même, pas seulement par la couleur.

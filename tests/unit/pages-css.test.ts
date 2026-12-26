@@ -24,7 +24,7 @@ it('les couleurs des pages statiques sont celles de l’application, en clair et
   }
 })
 
-it('S451 : la bande de l’en-tête des pages statiques a le cuivre de l’en-tête de l’application', () => {
+it('S454 : la bande de l’en-tête des pages statiques a le cuivre de l’en-tête de l’application', () => {
   const pages = readFileSync('public/pages.css', 'utf8')
   const fin = /--entete-fin:\s*(#[0-9a-f]{6});/.exec(readFileSync('src/index.css', 'utf8'))?.[1]
   expect(fin).toBeDefined()

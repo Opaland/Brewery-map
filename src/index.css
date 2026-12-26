@@ -112,7 +112,7 @@ a { color: inherit; }
 }
 
 /* « À confirmer » : un anneau creux. La forme la distingue sans la couleur
-   (S451). Piste écartée : l'anneau tireté, qui à 12 px se peignait en trois
+   (S454). Piste écartée : l'anneau tireté, qui à 12 px se peignait en trois
    arcs inégaux, comme un défaut de rendu (revues adverse et de design). */
 .cat-0 .pastille { background: transparent; border: 2px solid var(--cat-0); box-sizing: border-box; }
 .cat-1 .pastille { background: var(--cat-1); }
@@ -534,7 +534,7 @@ ul.fiche-liens { list-style: none; margin: var(--espace-2) 0 0; padding: 0; }
 .entete {
   margin: 0 calc(-1 * var(--espace-7));
   padding: var(--espace-8) var(--espace-7) var(--espace-7);
-  /* « L'étiquette » (S451) : un cuivre uni, sans dégradé ni ombre, aux
+  /* « L'étiquette » (S454) : un cuivre uni, sans dégradé ni ombre, aux
      coins droits. Blanc sur #9c4a17 : 6,17:1. Le dégradé de la marque reste
      aux images (tournée, aperçu de partage). */
   background: var(--entete-fin);
@@ -570,7 +570,7 @@ ul.fiche-liens { list-style: none; margin: var(--espace-2) 0 0; padding: 0; }
    Saint-… ») : flottante, sur toute la largeur (revue S28, 4). */
 .depart legend, .categories legend { float: left; width: 100%; padding: 0; margin: 0 0 var(--espace-4); font-family: var(--font-titre); font-weight: 650; font-size: var(--taille-3); }
 /* Rien de choisi : le bloc s'annonce comme la première étape (S21). */
-/* À l'encre : au cuivre, il avait le dessin d'un champ au focus (S451). */
+/* À l'encre : au cuivre, il avait le dessin d'un champ au focus (S454). */
 .depart-a-choisir { border: 1px solid var(--encre); }
 .depart-a-choisir legend { font-size: var(--taille-4); }
 
@@ -616,7 +616,7 @@ button:disabled { opacity: 0.75; border-style: dashed; cursor: not-allowed; }
   cursor: pointer;
 }
 
-/* Champs. Bord à 3:1 au moins (WCAG 1.4.11) : 3,93:1 et 4,35:1 (revue S28, recalculé en S451,
+/* Champs. Bord à 3:1 au moins (WCAG 1.4.11) : 3,93:1 et 4,35:1 (revue S28, recalculé en S454,
    jeton --bord-champ). Le focus, le même anneau que partout. */
 .champ input[type='search'], .champ select {
   border-radius: var(--rayon-md);
@@ -625,7 +625,7 @@ button:disabled { opacity: 0.75; border-style: dashed; cursor: not-allowed; }
 }
 .champ input[type='search']:focus, .champ select:focus { outline: 3px solid var(--cuivre-vif); outline-offset: 2px; border-color: var(--cuivre); }
 .champ > span { font-weight: 600; }
-/* S451 : la coche dit une sélection, donc à l'encre ; le curseur est une
+/* S454 : la coche dit une sélection, donc à l'encre ; le curseur est une
    action, il garde le cuivre. */
 input[type='range'] { accent-color: var(--cuivre); }
 input[type='checkbox'], input[type='radio'] { accent-color: var(--encre); }
@@ -663,7 +663,7 @@ input[type='search']::-webkit-search-cancel-button {
 .categories .case {
   border: 1.5px solid var(--gris-vert-clair);
   /* Pas une pilule : un libellé sur trois lignes sortait de sa courbe et
-     touchait le bord (revue de design S451). La pilule reste aux raccourcis. */
+     touchait le bord (revue de design S454). La pilule reste aux raccourcis. */
   border-radius: var(--rayon-lg);
   padding: var(--espace-2) var(--espace-4);
   background: var(--papier);
@@ -674,7 +674,7 @@ input[type='search']::-webkit-search-cancel-button {
   min-width: 0;
   overflow-wrap: break-word;
 }
-/* « L'étiquette » (S451) : la sélection se dit à l'encre, plus au cuivre. Le
+/* « L'étiquette » (S454) : la sélection se dit à l'encre, plus au cuivre. Le
    fond reste clair : plein à l'encre, trois pastilles de catégorie sur cinq
    tombaient sous 3:1 en clair (2,58, 2,84 et 2,25, calculés), et les cinq
    en sombre (1,71 à 1,79). Le bord épaissit sans
@@ -853,7 +853,7 @@ input[type='search']::-webkit-search-cancel-button {
 .ligne.cat-2 { --bande: var(--cat-2); border-left-color: var(--gris-vert-clair); }
 .ligne.cat-3 { --bande: var(--cat-3); border-left-color: var(--gris-vert-clair); }
 .ligne.cat-4 { --bande: var(--cat-4); border-left-color: var(--gris-vert-clair); }
-/* La ligne ouverte : bord à l'encre (S451 : la sélection n'est plus au
+/* La ligne ouverte : bord à l'encre (S454 : la sélection n'est plus au
    cuivre), sans trait entre elle et sa fiche (8).
    Après `.ligne.cat-N`, qui a la même spécificité : son bord gauche gagne. */
 .ligne[aria-expanded='true'] {
@@ -896,7 +896,7 @@ input[type='search']::-webkit-search-cancel-button {
 .plus-de-filtres[open] > summary { margin-bottom: var(--espace-4); }
 .plus-de-filtres-corps { display: grid; gap: var(--espace-6); padding-bottom: var(--espace-6); }
 /* Dans le repli, pas de cadre dans le cadre : un filet au-dessus suffit
-   (revue de design S451). */
+   (revue de design S454). */
 .plus-de-filtres-corps .categories, .plus-de-filtres-corps .depart { border: 0; border-top: 1px solid var(--gris-vert-clair); border-radius: 0; padding: var(--espace-6) 0 0; background: transparent; }
 /* S394 (#337) : le geste de l'état vide, décollé de sa phrase (revue adverse). */
 .etat-vide-actions { margin-top: var(--espace-4); }
@@ -944,7 +944,7 @@ input[type='search']::-webkit-search-cancel-button {
   gap: var(--espace-4);
   margin: var(--espace-4) 0;
   /* Opaque, et le filet sur toute la barre : à 97 %, les filets des lignes
-     se lisaient au travers, et le filet s'arrêtait avant « Carte » (S451). */
+     se lisaient au travers, et le filet s'arrêtait avant « Carte » (S454). */
   background: var(--papier);
   border-top: 1px solid var(--gris-vert-clair);
 }

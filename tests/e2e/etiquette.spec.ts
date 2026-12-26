@@ -3,7 +3,7 @@ import { expect, test } from './position'
 import { ouvrirFiltres, sansTuiles } from './reseau'
 
 /**
- * S451, « L'étiquette » (choix de Cédric du 26/12) : la sélection se dit à
+ * S454, « L'étiquette » (choix de Cédric du 26/12) : la sélection se dit à
  * l'encre, un filet remplace les ombres, l'en-tête est d'un cuivre uni.
  * Seuils nommés : WCAG 1.4.11 (3:1 pour ce qui dit un état) et 1.4.3
  * (4,5:1 pour un texte).

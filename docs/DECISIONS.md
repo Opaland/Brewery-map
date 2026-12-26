@@ -408,6 +408,6 @@ Lu comme le choix de la voie A. Ce que la maquette montrait et qui n'est pas enc
 
 | Appliqué | Par |
 |---|---|
-| la palette, les filets, la sélection à l'encre, l'en-tête uni, l'anneau « À confirmer » | S451 |
+| la palette, les filets, la sélection à l'encre, l'en-tête uni, l'anneau « À confirmer » | S454 |
 
 Un point n'est pas tranché par ce « Enchaîne » et lui est reposé : dans la liste, la raison d'un « À confirmer » reste-t-elle sur la ligne (§0 : « avec sa raison ») ou seulement dans la fiche ?

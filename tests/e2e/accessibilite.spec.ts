@@ -332,7 +332,7 @@ for (const schema of ['light', 'dark'] as const) {
       for (const p of document.querySelectorAll('.pastille')) {
         const cat = p.closest('[class*="cat-"]')?.className.match(/cat-\d/)?.[0] ?? '?'
         // Ce qui est peint : le fond, ou le trait quand la pastille est
-        // creuse (« À confirmer », un anneau depuis S451).
+        // creuse (« À confirmer », un anneau depuis S454).
         const style = getComputedStyle(p)
         const plein = rgb(style.backgroundColor)
         const creuse = plein.length === 4 && plein[3] === 0

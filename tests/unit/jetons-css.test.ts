@@ -122,10 +122,10 @@ describe('les couleurs vivent dans les jetons (S395)', () => {
 })
 
 /**
- * S451 (« L'étiquette », choix de Cédric du 26/12) : la palette de l'audit,
+ * S454 (« L'étiquette », choix de Cédric du 26/12) : la palette de l'audit,
  * et la même sur les pages statiques, dont la feuille est à part.
  */
-describe('la palette de « L’étiquette » (S451)', () => {
+describe('la palette de « L’étiquette » (S454)', () => {
   const valeurs = (source: string, jeton: string): string[] =>
     [...source.replace(/\/\*[\s\S]*?\*\//g, '').matchAll(new RegExp(`${jeton}\\s*:\\s*([^;{}]+)`, 'g'))].map((m) =>
       m[1].trim().toLowerCase(),

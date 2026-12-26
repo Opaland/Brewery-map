@@ -1,6 +1,6 @@
 # Direction artistique v3 : une seconde voie, « la borne et la bouteille »
 
-**Tranché le 26/12 : voie A, « L'étiquette » (`docs/DECISIONS.md`, S451).** Ce fichier reste comme trace de la voie B et des mesures du second audit.
+**Tranché le 26/12 : voie A, « L'étiquette » (`docs/DECISIONS.md`, S454).** Ce fichier reste comme trace de la voie B et des mesures du second audit.
 
 Demande de Cédric du 26/12 : « Tu peux proposer un meilleur design system et une DA meilleur ». Ce fichier propose ; rien n'est appliqué. Le design system en place reste `docs/DESIGN.md` (« cuivre et houblon », v2, choisi le 16/10).
 
