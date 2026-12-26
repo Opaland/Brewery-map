@@ -49,6 +49,49 @@ test('la page porte la politique stricte des pages statiques, sans violation ni 
   expect(erreurs).toEqual([])
 })
 
+test.describe('S484 : le sommaire des communes, JavaScript coupé', () => {
+  test.use({ javaScriptEnabled: false })
+
+  test('ouvrir « Aller à une commune », toucher une commune : son titre est peint à l’écran', async ({ page }) => {
+    await page.goto('/departements/69/')
+    const repli = page.locator('details.sommaire')
+    // Par la balise : replié, le lien n'est pas dans l'arbre d'accessibilité.
+    const lien = repli.locator('a[href="#c-villie-morgon"]')
+    // Présent dans la page, mais replié : « caché » seul passerait aussi pour un lien absent (§1bis).
+    await expect(lien).toHaveCount(1)
+    await expect(lien).toBeHidden()
+    await repli.locator('summary').click()
+    await expect(lien).toBeVisible()
+    // 44 px : la cible que l'application s'impose, mesurée sur ce qui est posé.
+    const boites = await repli.locator('a, summary').evaluateAll((els) => els.map((e) => e.getBoundingClientRect().height))
+    expect(boites.length).toBeGreaterThan(30)
+    expect(Math.min(...boites)).toBeGreaterThanOrEqual(44)
+    await lien.click()
+    await expect(page).toHaveURL(/#c-villie-morgon$/)
+    const titre = page.getByRole('heading', { level: 2, name: 'Villié-Morgon', exact: true })
+    await expect
+      .poll(() =>
+        titre.evaluate((h) => {
+          const r = h.getBoundingClientRect()
+          const dessus = document.elementFromPoint(r.left + 4, r.top + r.height / 2)
+          return r.top >= 0 && r.bottom <= window.innerHeight && dessus !== null && h.contains(dessus)
+        }),
+      )
+      .toBe(true)
+    // Le chemin du retour : la liste des communes revient à l'écran.
+    await page.locator('section', { has: titre }).getByRole('link', { name: 'Revenir à la liste des communes' }).click()
+    await expect(page).toHaveURL(/#communes$/)
+    await expect(repli.locator('summary')).toBeInViewport()
+  })
+})
+
+test('S484 : sommaire déplié, axe ne relève rien sur la page du Rhône', async ({ page }) => {
+  await page.goto('/departements/69/')
+  await page.locator('details.sommaire summary').click()
+  const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze()
+  expect(violations.map((v) => v.id)).toEqual([])
+})
+
 test('un nom mène à sa fiche, ouverte dans l’application', async ({ page }) => {
   await sansTuiles(page)
   await page.goto('/departements/69/')

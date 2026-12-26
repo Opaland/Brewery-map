@@ -79,3 +79,13 @@ h3 { font-size: 1.05rem; margin: 0; }
 /* La cible que l'application s'impose (44 px) : le lien remplit sa ligne. */
 .colonnes li { break-inside: avoid; }
 .colonnes a { display: inline-flex; align-items: center; min-height: 44px; }
+/* Le sommaire des communes d'un département (S484) : un repli natif, lisible sans JavaScript. */
+.sommaire { margin: 1rem 0 0; border: 1px solid var(--gris-vert-clair); border-radius: 10px; background: var(--blanc-carte); padding: 0 0.85rem; }
+/* Sans `display: flex`, qui retirerait le triangle du repli ; 44 px par le retrait. */
+.sommaire summary { padding: 0.65rem 0; font-weight: 600; cursor: pointer; }
+.sommaire .colonnes { margin: 0 0 0.5rem; }
+/* Le titre visé ne colle pas au bord de l'écran. */
+h2[id] { scroll-margin-top: 0.75rem; }
+/* Le titre où l'on arrive se voit : en bas de page, il ne peut pas monter jusqu'en haut de l'écran (Marie, S484). */
+h2:target { border-left: 4px solid var(--cuivre); padding-left: 0.5rem; }
+.sommaire:target { border-color: var(--cuivre); }

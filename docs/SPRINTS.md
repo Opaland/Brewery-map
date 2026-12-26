@@ -3466,3 +3466,7 @@ Les favoris ne se partageaient qu'en image (S34 : quatre étapes, ni adresse ni 
 ## S483 — « Partager » d'une fiche : un refus du menu de partage se replie sur la copie *(26/12, #509)*
 
 `BoutonPartager` (S27) avalait tout refus de `navigator.share`, pas seulement l'annulation : toucher ne faisait rien. Le repli « menu de partage, sinon copie » est écrit une fois, dans `src/partager.ts` (`usePartage`), pour la fiche et pour « Partager la liste en texte » (S482) ; `tests/unit/partager-une-fois.test.ts` tient qu'il reste le seul. Une seconde copie est redite, et un nouveau geste efface le message du précédent (revue adverse). Story : `docs/stories/S483.md`.
+
+## S484 — La page d'un département commence par le sommaire de ses communes *(26/12, #470)*
+
+La page du Rhône fait 17 171 px de haut sur un téléphone de 390 px, pour 35 communes. À partir de six communes (seuil de présentation, `SEUIL_DU_SOMMAIRE`), la page porte un repli natif « Aller à une commune (n) » : chaque commune, son nombre de brasseries, un lien vers son titre ; au bout de chaque commune, « Revenir à la liste des communes ». Les ancres passent par `identifiantDAdresse` (revue adverse : « œ »). Marie : rien ne la bloque. Story : `docs/stories/S484.md`.
