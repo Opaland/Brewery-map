@@ -6,6 +6,8 @@ import {
   dejaDansLeFichier,
   equivalencesDesLots,
   estDeOsm,
+  noteCitee,
+  noteDeFiche,
   noteDeLigne,
   siteOsm,
   siteSur,
@@ -18,6 +20,7 @@ import {
   validerFichierOsm,
   type FichierOsm,
 } from '../../src/core/osm-france'
+import { choisirLangue } from '../../src/i18n'
 
 const COMMUNES: CommuneFrance[] = [
   ['Lille', '59', 50.6365, 3.0635],
@@ -323,6 +326,35 @@ describe('affichage d’une fiche OSM (revue persona S25)', () => {
     expect(estDeOsm(b)).toBe(true)
     expect(siteOsm(b)).toBe('https://exemple.fr')
     expect(noteDeLigne(b)).toBe('Repérée sur OpenStreetMap ; rien d’autre n’est vérifié. Commune déduite de sa position.')
+  })
+
+  it('S480 : sa note est un texte de l’application, pas une citation ; celle d’une fiche du fichier en est une', () => {
+    expect(noteCitee(b, 'ligne')).toBe(false)
+    expect(noteCitee(b, 'fiche')).toBe(false)
+    // Une note OSM qui ne commence pas par la phrase de l'application s'affiche telle quelle dans la fiche.
+    const autre = { ...b, note: 'Une note venue d’ailleurs.' }
+    expect(noteCitee(autre, 'fiche')).toBe(true)
+    expect(noteCitee(autre, 'ligne')).toBe(false)
+    const duFichier = { ...b, coordPrecision: 'address' as const, src: 'https://exemple.fr' }
+    expect(noteCitee(duFichier, 'ligne')).toBe(true)
+    expect(noteCitee(duFichier, 'fiche')).toBe(true)
+  })
+
+  it('S480 (§4ter) : en anglais, « citée » veut dire « affichée telle que le fichier l’écrit », pour la ligne comme pour la fiche', () => {
+    const autre = { ...b, note: 'Une note venue d’ailleurs.' }
+    const duFichier = { ...b, coordPrecision: 'address' as const, src: 'https://exemple.fr' }
+    choisirLangue('en')
+    try {
+      for (const x of [b, autre, duFichier]) {
+        expect(noteCitee(x, 'ligne'), x.note).toBe(noteDeLigne(x) === x.note)
+        expect(noteCitee(x, 'fiche'), x.note).toBe(noteDeFiche(x) === x.note)
+      }
+      // L'affichette reste en français (S49) : la note de la ligne, sans traduction.
+      expect(noteDeLigne(b, 'fr')).toBe('Repérée sur OpenStreetMap ; rien d’autre n’est vérifié. Commune déduite de sa position.')
+      expect(noteDeLigne(b)).toBe('Found on OpenStreetMap; nothing else is checked. Town deduced from its position.')
+    } finally {
+      choisirLangue('fr')
+    }
   })
 })
 
