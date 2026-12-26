@@ -573,4 +573,5 @@ export const EN: Readonly<Record<string, string>> = {
   "Votre carnet arrive avec les fiches…": "Your logbook is coming with the brewery pages…",
   "Filtres levés pour montrer {nom}.": "Filters cleared to show {nom}.",
   "Ma note : ": "My note: ",
+  "Sur téléphone, une barre en bas de l’écran : la liste, la carte et « Mon carnet » en un geste. Le carnet a son écran : favoris, visites, notes, tournée, sauvegarde.": "On a phone, a bar at the bottom of the screen: the list, the map and “My logbook” in one tap. The logbook has its own screen: favourites, visits, notes, tour, backup.",
 }
