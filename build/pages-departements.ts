@@ -6,7 +6,7 @@ import { enActivite } from '../src/core/activite.ts'
 import { CATEGORIES, ORDRE_CATEGORIES } from '../src/core/categories.ts'
 import { libelleVerification, phraseConfiance } from '../src/core/fiche.ts'
 import { formaterCreneaux, JOURS, libellePeriode, type Bloc } from '../src/core/horaires.ts'
-import { ADRESSE_PUBLIQUE, cheminDeBrasserie, gabaritDePage } from '../src/core/pages.ts'
+import { ADRESSE_PUBLIQUE, cheminDeBrasserie, gabaritDePage, identifiantDAdresse } from '../src/core/pages.ts'
 import { lienDeFiche } from '../src/core/partage.ts'
 import type { Brasserie } from '../src/core/schema.ts'
 
@@ -111,10 +111,64 @@ export function resume(fiches: readonly Brasserie[]): string {
   return `${total} : ${parts.join(', ')}.`
 }
 
+/**
+ * À partir de combien de communes la page d'un département commence par
+ * leur sommaire (S484, #470). Un seuil de présentation, tranché au jugement
+ * (CLAUDE.md §2) : en dessous, la page tient en quelques écrans et le repli
+ * ne ferait qu'ajouter une ligne. Écartés : un sommaire partout (une ligne
+ * de plus sur les pages d'une ou deux communes), un seuil sur la hauteur de
+ * la page (elle dépend de l'écran, que le build ne connaît pas).
+ */
+export const SEUIL_DU_SOMMAIRE = 6
+
+/** L'ancre du sommaire. Sans préfixe `c-` : aucune commune ne peut la prendre. */
+const ANCRE_DU_SOMMAIRE = 'communes'
+
+/**
+ * « Saint-Étienne » → `c-saint-etienne` : l'ancre du titre d'une commune,
+ * sans rien à échapper. Par la fonction des adresses de brasserie (§4ter) :
+ * écrite ici une seconde fois, elle coupait « Vandœuvre » en `vand-uvre`
+ * (revue adverse S484).
+ */
+function ancreDeCommune(commune: string): string {
+  const mots = identifiantDAdresse(commune)
+  return `c-${mots === '' ? 'commune' : mots}`
+}
+
+/** Une ancre par commune de la page ; deux noms qui donnent la même (« Saint-Étienne », « Saint Etienne ») reçoivent un numéro. */
+function ancresDesCommunes(communes: readonly string[]): Map<string, string> {
+  const prises = new Set<string>()
+  const ancres = new Map<string, string>()
+  for (const commune of communes) {
+    const base = ancreDeCommune(commune)
+    let ancre = base
+    for (let n = 2; prises.has(ancre); n++) ancre = `${base}-${String(n)}`
+    prises.add(ancre)
+    ancres.set(commune, ancre)
+  }
+  return ancres
+}
+
+/**
+ * Un repli natif : il s'ouvre sans JavaScript, et la première brasserie
+ * reste près du haut de la page (35 liens de 44 px, dépliés d'office,
+ * la repousseraient de plusieurs écrans sur téléphone).
+ */
+function sommaireDesCommunes(communes: ReadonlyMap<string, readonly Brasserie[]>, ancres: ReadonlyMap<string, string>): string {
+  if (communes.size < SEUIL_DU_SOMMAIRE) return ''
+  const liens = [...communes.entries()].map(
+    ([commune, liste]) =>
+      // « 2 brasseries », pas « 2 » : à côté de « (35) », qui compte des communes, le chiffre seul faisait hésiter (Marie, S484).
+      `<li><a href="#${ancres.get(commune) ?? ''}">${echapper(commune)}</a> <span class="douce">· ${liste.length === 1 ? '1 brasserie' : `${String(liste.length)} brasseries`}</span></li>`,
+  )
+  return `<details class="sommaire" id="${ANCRE_DU_SOMMAIRE}">\n<summary>Aller à une commune (${String(communes.size)})</summary>\n<ul class="colonnes">\n${liens.join('\n')}\n</ul>\n</details>`
+}
+
 function pageDuDepartement(code: string, fiches: readonly Brasserie[]): Page {
   const nom = nomDuDepartement(code)
   const communes = new Map<string, Brasserie[]>()
   for (const b of fiches) communes.set(b.c, [...(communes.get(b.c) ?? []), b])
+  const ancres = ancresDesCommunes([...communes.keys()])
   const corps = [
     `<h1>Brasseries artisanales : ${echapper(nom)}</h1>`,
     `<p>${echapper(resume(fiches))} Pour chacune : ce qu’on peut y faire, son adresse, ses horaires quand une source les dit, et ce que dit la source quand il y en a une.</p>`,
@@ -122,8 +176,17 @@ function pageDuDepartement(code: string, fiches: readonly Brasserie[]): Page {
     // « Ce département », pas « ces brasseries » : l'application y ajoute les points
     // OpenStreetMap non vérifiés, 32 pour 25 dans le Morbihan (Marie, S466).
     `<p><a class="bouton" href="../../?dep=${code}">Ouvrir ce département dans l’application : la carte, et ce qui est ouvert maintenant</a></p>`,
-    ...[...communes.entries()].map(([commune, liste]) => `<section>\n<h2>${echapper(commune)}</h2>\n${liste.map(article).join('\n')}\n</section>`),
-  ].join('\n')
+    sommaireDesCommunes(communes, ancres),
+    ...[...communes.entries()].map(
+      ([commune, liste]) =>
+        `<section>\n<h2 id="${ancres.get(commune) ?? ''}">${echapper(commune)}</h2>\n${liste.map(article).join('\n')}${
+          // Arrivée par le sommaire au milieu d'une longue page, rien ne ramenait à la liste (Marie, S484).
+          communes.size < SEUIL_DU_SOMMAIRE ? '' : `\n<p class="douce"><a href="#${ANCRE_DU_SOMMAIRE}">Revenir à la liste des communes</a></p>`
+        }\n</section>`,
+    ),
+  ]
+    .filter((l) => l !== '')
+    .join('\n')
   const etablies = fiches.filter((b) => b.cat !== 0)
   return {
     chemin: `${DOSSIER}/${code}/index.html`,

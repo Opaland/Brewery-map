@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { DOSSIER, echapper, jsonPourBalise, nomDuDepartement, ORIGINE_PUBLIEE, pagesDepartements, parDepartement, resume } from '../../build/pages-departements'
+import { DOSSIER, echapper, jsonPourBalise, nomDuDepartement, ORIGINE_PUBLIEE, pagesDepartements, parDepartement, resume, SEUIL_DU_SOMMAIRE } from '../../build/pages-departements'
 import { CATEGORIES } from '../../src/core/categories'
 import { libelleVerification, phraseConfiance } from '../../src/core/fiche'
 import { departementDuLien } from '../../src/core/departements'
@@ -47,7 +47,7 @@ describe('S432 : les pages par département', () => {
     expect(caribrew).toContain('<strong>Ce que dit la source :</strong>')
     expect(caribrew).toContain(`Vérifiée le ${libelleVerification(base.verifieLe)}`)
     expect(base.verifieLe).toBeDefined()
-    expect(rhone).toContain('<h2>Soucieu-en-Jarrest</h2>')
+    expect(rhone).toContain('<h2 id="c-soucieu-en-jarrest">Soucieu-en-Jarrest</h2>')
     expect(rhone).toContain('<h1>Brasseries artisanales : Rhône (69)</h1>')
   })
 
@@ -161,3 +161,73 @@ describe('S466 : d’une page de département à la carte de ce département', (
   })
 })
 
+
+describe('S484 : le sommaire des communes d’un département', () => {
+  const sommaire = (html: string) => /<details class="sommaire"[^>]*>[\s\S]*?<\/details>/.exec(html)?.[0] ?? ''
+  const communesDe = (code: string) => [...new Set((parDepartement(FICHES).get(code) ?? []).map((b) => b.c))]
+
+  it('CA1 : avant la première brasserie, chaque commune de la page, dans son ordre, avec son compte', () => {
+    const html = page(`${DOSSIER}/69/index.html`)
+    const bloc = sommaire(html)
+    const communes = communesDe('69')
+    expect(communes.length).toBeGreaterThanOrEqual(SEUIL_DU_SOMMAIRE)
+    expect(bloc).toContain(`<summary>Aller à une commune (${String(communes.length)})</summary>`)
+    expect(html.indexOf(bloc)).toBeLessThan(html.indexOf('<article>'))
+    const liens = [...bloc.matchAll(/<li><a href="#([^"]+)">([^<]+)<\/a> <span class="douce">· (\d+) brasseries?<\/span><\/li>/g)]
+    expect(liens.map((l) => l[2])).toEqual(communes.map(echapper))
+    const duRhone = parDepartement(FICHES).get('69') ?? []
+    for (const [, , commune, n] of liens) expect(Number(n), commune).toBe(duRhone.filter((b) => echapper(b.c) === commune).length)
+    expect(bloc).toContain('· 1 brasserie</span>')
+    expect(bloc).not.toContain('· 1 brasseries')
+    // Au bout de chaque commune, le chemin du retour vers la liste.
+    expect(bloc.startsWith('<details class="sommaire" id="communes">')).toBe(true)
+    expect(html.split('<a href="#communes">Revenir à la liste des communes</a>').length - 1).toBe(communes.length)
+  })
+
+  it('CA2 : chaque lien du sommaire a son titre, une seule fois, dans tous les départements', () => {
+    let vus = 0
+    for (const [code] of parDepartement(FICHES)) {
+      const html = page(`${DOSSIER}/${code}/index.html`)
+      const ancres = [...sommaire(html).matchAll(/href="#([^"]+)"/g)].map((m) => m[1])
+      expect(new Set(ancres).size, code).toBe(ancres.length)
+      for (const ancre of ancres) {
+        expect(ancre, code).toMatch(/^c-[a-z0-9-]+$/)
+        expect(html.split(`<h2 id="${ancre}">`).length - 1, `${code} ${ancre}`).toBe(1)
+        vus++
+      }
+    }
+    expect(vus).toBeGreaterThan(100)
+    // « œ » ne se décompose pas : l'ancre était coupée en `vand-uvre` (revue adverse).
+    expect(page(`${DOSSIER}/54/index.html`)).toContain('<a href="#c-vandoeuvre-les-nancy">Vandœuvre-lès-Nancy</a>')
+  })
+
+  it('CA3 : en dessous du seuil, pas de sommaire ; au seuil, il y est', () => {
+    for (const [code] of parDepartement(FICHES)) {
+      const html = page(`${DOSSIER}/${code}/index.html`)
+      expect(html.includes('<details class="sommaire"'), code).toBe(communesDe(code).length >= SEUIL_DU_SOMMAIRE)
+    }
+    const six = Array.from({ length: SEUIL_DU_SOMMAIRE }, (_, i) => fiche({ n: `B${String(i)}`, c: `Commune ${String(i)}`, d: '01' }))
+    const contenu = (fiches: Brasserie[]) => pagesDepartements(fiches).find((p) => p.chemin === `${DOSSIER}/01/index.html`)?.contenu ?? ''
+    expect(contenu(six)).toContain('<details class="sommaire"')
+    expect(contenu(six.slice(1))).not.toContain('<details class="sommaire"')
+    expect(contenu(six.slice(1))).not.toContain('#communes')
+  })
+
+  it('CA5 : un nom de commune ne devient ni une balise ni un attribut ; deux noms voisins gardent deux ancres', () => {
+    const fiches = [
+      ...Array.from({ length: SEUIL_DU_SOMMAIRE }, (_, i) => fiche({ n: `B${String(i)}`, c: `Commune ${String(i)}`, d: '01' })),
+      fiche({ n: 'X', c: '"><script>alert(1)</script>', d: '01' }),
+      fiche({ n: 'Y', c: 'Saint-Étienne', d: '01' }),
+      fiche({ n: 'Z', c: 'Saint Etienne', d: '01' }),
+    ]
+    const html = pagesDepartements(fiches).find((p) => p.chemin === `${DOSSIER}/01/index.html`)?.contenu ?? ''
+    expect(html).not.toContain('<script>alert')
+    const ancres = [...sommaire(html).matchAll(/href="#([^"]+)"/g)].map((m) => m[1])
+    expect(ancres.length).toBe(SEUIL_DU_SOMMAIRE + 3)
+    expect(new Set(ancres).size).toBe(ancres.length)
+    for (const ancre of ancres) {
+      expect(ancre).toMatch(/^c-[a-z0-9-]+$/)
+      expect(html.split(`<h2 id="${ancre}">`).length - 1, ancre).toBe(1)
+    }
+  })
+})
