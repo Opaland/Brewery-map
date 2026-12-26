@@ -3,7 +3,7 @@ import { expect, test } from './position'
 import { ORDRE_CATEGORIES } from '../../src/core/categories'
 import { VERSION_PREFERENCES } from '../../src/core/preferences'
 import { attendreGarde, lireGarde } from './garde'
-import { attendreSuite, choisirCommune, sansTuiles, ouvrirFiltres } from './reseau'
+import { attendreSuite, choisirCommune, ouvrirFiltres, ouvrirGardes, sansTuiles, versLeCarnet } from './reseau'
 
 const ligne = (page: Page, nom: string) => page.locator(`button.ligne[data-nom="${nom}"]`)
 
@@ -195,13 +195,11 @@ test.describe('les réglages gardés', () => {
     await page.getByTestId('bouton-favori').click()
     await attendreGarde(page, { rayonKm: 80 })
     // Replié depuis S24 : on l'ouvre, comme la personne.
-    await ouvrirFiltres(page)
-    await page.getByTestId('stockage-details').locator('summary').click()
-    await ouvrirFiltres(page)
+    await ouvrirGardes(page)
     await page.getByTestId('tout-effacer').click()
     // Un toucher seul n'efface rien : il faut confirmer.
     await expect(page.getByTestId('mes-favoris')).toContainText('mes favoris (1)')
-    await ouvrirFiltres(page)
+    await expect(page.getByTestId('carnet-entree')).toHaveCount(1)
     await page.getByTestId('confirmer-effacer').click()
     await expect(page.getByTestId('compte')).toContainText('30 km de Brignais')
     await expect(page.getByTestId('annonce')).toHaveText(/effacés de cet appareil/)
@@ -256,7 +254,7 @@ test.describe('un stockage qui ne correspond plus aux données', () => {
     expect(await lireGarde(page)).toEqual(futur)
     // La raison dite est la vraie, et la sauvegarde par fichier reste
     // offerte (revue adverse S238 : « navigation privée », sans issue).
-    await ouvrirFiltres(page)
+    await versLeCarnet(page)
     await expect(page.getByTestId('stockage-texte')).toContainText('Une version plus récente')
     await expect(page.getByTestId('stockage-texte')).not.toContainText('navigation privée')
     await expect(page.getByTestId('enregistrer-sauvegarde')).toBeVisible()
@@ -323,10 +321,11 @@ test.describe('un stockage qui ne correspond plus aux données', () => {
       favorisSeulement: true,
     })
     await page.reload()
-    await expect(page.getByTestId('favoris-orphelins')).toContainText('Brasserie disparue')
     await expect(page.getByTestId('mes-favoris')).toContainText('mes favoris (0)')
     await expect(page.getByTestId('compte')).toContainText('pas encore de favori')
-    await ouvrirFiltres(page)
+    // Dit dans « Mon carnet » (S495), où sont les favoris.
+    await versLeCarnet(page)
+    await expect(page.getByTestId('favoris-orphelins')).toContainText('Brasserie disparue')
     await page.getByTestId('retirer-orphelins').click()
     await expect(page.getByTestId('favoris-orphelins')).toHaveCount(0)
     await attendreGarde(page, { favoris: [] })
@@ -403,11 +402,8 @@ test('deux onglets : « tout effacer » dans l’un n’est pas défait par l’
   const autre = await context.newPage()
   await autre.goto('/')
   await autre.getByTestId('rayon').fill('80')
-  await ouvrirFiltres(page)
-  await page.getByTestId('stockage-details').locator('summary').click()
-  await ouvrirFiltres(page)
+  await ouvrirGardes(page)
   await page.getByTestId('tout-effacer').click()
-  await ouvrirFiltres(page)
   await page.getByTestId('confirmer-effacer').click()
   await expect(page.getByTestId('annonce')).toContainText('effacés')
   // L'autre onglet suit : ses réglages reviennent aux défauts, sans réécrire.

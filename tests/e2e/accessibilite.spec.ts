@@ -2,7 +2,7 @@ import AxeBuilder from '@axe-core/playwright'
 import { type Page } from '@playwright/test'
 import { expect, test } from './position'
 import { CATEGORIES } from '../../src/core/categories'
-import { ouvrirRepliFinal, sansTuiles, versLaCarte } from './reseau'
+import { ouvrirGardes, ouvrirRepliFinal, sansTuiles, versLaCarte, versLaListe, versLeCarnet } from './reseau'
 
 /**
  * Accessibilité (S18, persona Inès) : ce qui se mesure se mesure
@@ -75,10 +75,20 @@ for (const schema of ['light', 'dark'] as const) {
     await ouvrir(page, schema)
     // La carte comprise : chargée à l'approche (S20), elle n'était plus
     // balayée sur téléphone (revue code S20).
+    // S495 : sur téléphone, trois écrans ; chacun est balayé quand il est montré.
+    expect(await violations(page)).toEqual([])
     await carteChargee(page)
     expect(await violations(page)).toEqual([])
+    await versLaListe(page)
     await ligne(page, /Caribrew/).click()
     await expect(page.getByTestId('fiche')).toBeVisible()
+    expect(await violations(page)).toEqual([])
+    // Le carnet rempli : un favori, une visite, une note.
+    await page.getByTestId('bouton-favori').click()
+    await page.getByTestId('bouton-visite').click()
+    await page.getByTestId('ma-note').fill('note')
+    await ouvrirGardes(page)
+    await expect(page.getByTestId('carnet-entree')).toHaveCount(1)
     expect(await violations(page)).toEqual([])
   })
 }
@@ -163,10 +173,19 @@ async function carteChargee(page: Page) {
 
 test('cibles : 44 px hors carte, 24 px dans la carte (WCAG 2.5.5 et 2.5.8)', async ({ page }) => {
   await ouvrir(page)
+  // S495 : la liste, la carte, puis le carnet rempli, chacun sur son écran.
+  expect(await ciblesTropPetites(page, CIBLE, CIBLE_CARTE)).toEqual([])
   await carteChargee(page)
   expect(await ciblesTropPetites(page, CIBLE, CIBLE_CARTE)).toEqual([])
+  await versLaListe(page)
   await ligne(page, /Caribrew/).click()
   await expect(page.getByTestId('fiche')).toBeVisible()
+  expect(await ciblesTropPetites(page, CIBLE, CIBLE_CARTE)).toEqual([])
+  await page.getByTestId('bouton-favori').click()
+  await page.getByTestId('bouton-visite').click()
+  await page.getByTestId('ma-note').fill('note')
+  await ouvrirGardes(page)
+  await expect(page.getByTestId('carnet-entree')).toHaveCount(1)
   expect(await ciblesTropPetites(page, CIBLE, CIBLE_CARTE)).toEqual([])
 })
 
@@ -198,26 +217,43 @@ test('au clavier, chaque arrêt montre où est le focus, carte et pied compris (
   await versLaCarte(page)
   await expect(page.getByRole('button', { name: 'Zoomer', exact: true })).toBeVisible()
   await expect.poll(() => page.locator('.maplibregl-marker.marqueur').count()).toBeGreaterThan(0)
-  // Depuis le haut : la carte, venue après la liste (S29), aurait fait
-  // partir la tabulation de là où l'on a défilé.
-  await page.evaluate(() => {
-    window.scrollTo(0, 0)
-    document.querySelector<HTMLElement>('.entete summary, .entete button')?.focus()
-  })
   const invisibles: string[] = []
   const vus = new Set<string>()
-  // Du haut de la page jusqu'au dernier lien du pied : filtres, liste,
-  // carte et marqueurs, pied (la liste passe avant la carte depuis S29).
-  for (let i = 0; i < 300 && !vus.has('Code source'); i++) {
-    await page.keyboard.press('Tab')
-    const etat = await focusVisible(page)
-    if (etat !== 'visible') invisibles.push(etat)
-    const quoi = await page.evaluate(() => {
-      const e = document.activeElement
-      return e?.getAttribute('data-nom') ?? (e?.classList.contains('marqueur') ? 'marqueur' : e?.textContent.trim()) ?? ''
+  // S495 : sur téléphone, un écran à la fois. Chacun est parcouru du haut
+  // (l'en-tête, la barre des écrans, puis son contenu) jusqu'à sa fin : le
+  // dernier lien du pied pour la liste et le carnet ; pour la carte, qui n'a
+  // pas de pied, le retour de la tabulation à la barre des écrans.
+  const parcourir = async (fin: (quoi: string, deja: boolean) => boolean) => {
+    await page.evaluate(() => {
+      window.scrollTo(0, 0)
+      document.querySelector<HTMLElement>('.entete summary, .entete button')?.focus()
     })
-    vus.add(quoi)
+    const ici = new Set<string>()
+    for (let i = 0; i < 300; i++) {
+      await page.keyboard.press('Tab')
+      const quoi = await page.evaluate(() => {
+        const e = document.activeElement
+        if (e === null || e === document.body) return ''
+        return e.getAttribute('data-nom') ?? (e.classList.contains('marqueur') ? 'marqueur' : e.textContent.trim())
+      })
+      // Sorti de la page (la tabulation fait le tour) : rien à juger.
+      if (quoi !== '' || (await page.evaluate(() => document.activeElement !== document.body))) {
+        const etat = await focusVisible(page)
+        if (etat !== 'visible') invisibles.push(etat)
+      }
+      const deja = ici.has(quoi)
+      ici.add(quoi)
+      vus.add(quoi)
+      if (fin(quoi, deja)) break
+    }
   }
+  await parcourir((quoi, deja) => quoi === 'Liste' && deja)
+  await versLaListe(page)
+  await parcourir((quoi) => quoi === 'Code source')
+  await versLeCarnet(page)
+  await parcourir((quoi) => quoi === 'Code source')
+  // Les trois entrées de la barre ont été des arrêts.
+  expect([...vus]).toEqual(expect.arrayContaining(['Liste', 'Carte', 'Mon carnet']))
   // Le parcours a bien traversé ce qu'il prétend garder.
   expect([...vus]).toEqual(expect.arrayContaining(['marqueur', 'Caribrew', 'Code source']))
   expect(invisibles).toEqual([])
@@ -360,8 +396,17 @@ for (const schema of ['light', 'dark'] as const) {
 test('repères : une région principale et un titre par partie (lecteur d’écran)', async ({ page }) => {
   await ouvrir(page)
   await expect(page.getByRole('main')).toHaveCount(1)
-  const titres = await page.getByRole('heading', { level: 2 }).allTextContents()
-  expect(titres).toEqual(['Rechercher et filtrer', 'Brasseries', 'Carte'])
+  // S495 : sur téléphone, chaque écran a ses titres ; un écran caché n'en donne aucun.
+  const titres = () => page.getByRole('heading', { level: 2 }).allTextContents()
+  expect(await titres()).toEqual(['Rechercher et filtrer', 'Brasseries'])
+  await versLaCarte(page)
+  expect(await titres()).toEqual(['Carte'])
+  await versLeCarnet(page)
+  expect(await titres()).toEqual(['Mon carnet'])
+  await expect(page.getByRole('main')).toHaveCount(1)
+  // Sur ordinateur, tout est dans la page.
+  await page.setViewportSize({ width: 1280, height: 800 })
+  await expect.poll(titres).toEqual(['Rechercher et filtrer', 'Brasseries', 'Carte', 'Mon carnet'])
 })
 
 test('au clavier, un lien évite la liste et mène à la carte (S29)', async ({ page }) => {
@@ -511,7 +556,6 @@ for (const schema of ['light', 'dark'] as const) {
     await ouvrir(page, schema)
     // Plus de filtres, le carnet, la sauvegarde, « Quoi de neuf ? », l'apparence.
     await page.getByTestId('plus-de-filtres-resume').click()
-    await page.getByTestId('stockage-details').locator('summary').click()
     await page.getByTestId('quoi-de-neuf').locator('summary').click()
     // Une fiche avec une visite et une note.
     await ligne(page, /Caribrew/).click()
@@ -519,6 +563,13 @@ for (const schema of ['light', 'dark'] as const) {
     await page.getByTestId('ma-note').fill('note')
     expect(await violations(page)).toEqual([])
     expect(await ciblesTropPetites(page, CIBLE, CIBLE_CARTE)).toEqual([])
+    // S495 : le carnet et la sauvegarde sont dans l'écran « Mon carnet », déplié lui aussi.
+    await ouvrirGardes(page)
+    await expect(page.getByTestId('carnet-entree')).toHaveCount(1)
+    await expect(page.getByTestId('sauvegarde')).toBeVisible()
+    expect(await violations(page)).toEqual([])
+    expect(await ciblesTropPetites(page, CIBLE, CIBLE_CARTE)).toEqual([])
+    await versLaListe(page)
     // L'aperçu de la carte.
     await page.getByTestId('recherche').fill('oullins')
     await carteChargee(page)

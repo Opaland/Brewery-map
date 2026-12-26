@@ -67,20 +67,26 @@ export const PART_RECOLLE_BARRE = 0.2
  * défilement du bas : le navigateur amène le focus au-dessus. Trop haute,
  * elle se décolle, et la marge retombe à 0.
  */
-export function useHauteurBarre(): RefObject<HTMLDivElement> {
+export function useHauteurBarre(avecEcrans = false): RefObject<HTMLDivElement> {
   const barre = useRef<HTMLDivElement>(null)
   useEffect(() => {
     const p = barre.current
     if (p === null || typeof ResizeObserver === 'undefined') return
     const racine = document.documentElement
     const mesurer = () => {
-      const part = p.offsetHeight / window.innerHeight
+      // Avec la barre des écrans dessous (S495), c'est la part des deux qui
+      // compte : à 320 px et 200 % de texte, le compte seul restait sous le
+      // seuil (22 %) quand les deux couvraient 40 % de l'écran.
+      const ecrans = document.querySelector<HTMLElement>('.barre-ecrans')
+      const part = (p.offsetHeight + (ecrans?.offsetHeight ?? 0)) / window.innerHeight
       const decollee = p.hasAttribute('data-decollee') ? part >= PART_RECOLLE_BARRE : part > PART_MAX_BARRE
       p.toggleAttribute('data-decollee', decollee)
       racine.style.setProperty('--hauteur-compte', `${String(decollee ? 0 : p.offsetHeight)}px`)
     }
     const suivre = new ResizeObserver(mesurer)
     suivre.observe(p)
+    const ecrans = document.querySelector('.barre-ecrans')
+    if (ecrans !== null) suivre.observe(ecrans)
     window.addEventListener('resize', mesurer)
     // S379 : Firefox ne défile pas vers un élément déjà en partie visible, et
     // laissait une ligne sous la barre. Seule la touche Tab demande ce
@@ -107,7 +113,7 @@ export function useHauteurBarre(): RefObject<HTMLDivElement> {
       document.removeEventListener('pointerdown', noterPointeur, true)
       document.removeEventListener('focusin', montrerFocus)
     }
-  }, [])
+  }, [avecEcrans])
   return barre
 }
 

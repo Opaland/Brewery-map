@@ -1,6 +1,6 @@
 import { attendreGarde } from './garde'
 import { expect, test } from './position'
-import { choisirCommune, communeSeulementOsm, derniereCopie, ouvrirFiltres, ouvrirRepliFinal, releverCopies, sansTuiles } from './reseau'
+import { choisirCommune, communeSeulementOsm, derniereCopie, ouvrirFiltres, ouvrirGardes, ouvrirRepliFinal, releverCopies, sansTuiles, versLaListe } from './reseau'
 
 /** S35 — mon carnet : les brasseries visitées, sur l'appareil. */
 test.beforeEach(async ({ page }) => {
@@ -103,8 +103,7 @@ test('« seulement mon carnet » montre les visitées et les notées, et rien d�
 test('« tout effacer » efface aussi le carnet', async ({ page }) => {
   await page.locator('button.ligne').first().click()
   await page.getByTestId('bouton-visite').click()
-  await ouvrirFiltres(page)
-  await page.getByTestId('stockage-details').locator('summary').click()
+  await ouvrirGardes(page)
   await expect(page.getByTestId('stockage-texte')).toContainText(
     'carnet de visites (le nom et le jour, rien d’autre)',
   )
@@ -117,6 +116,8 @@ test('« tout effacer » efface aussi le carnet', async ({ page }) => {
   await page.getByTestId('tout-effacer').click()
   await page.getByTestId('confirmer-effacer').click()
   await expect(page.getByTestId('marque-visite')).toHaveCount(0)
+  await versLaListe(page)
+  await ouvrirFiltres(page)
   await expect(page.getByTestId('pas-visitees')).toHaveAccessibleName(/\(0 visitée\)/)
   await expect.poll(() => page.evaluate(() => caches.has('mousse-tuiles-v1'))).toBe(false)
 })
@@ -235,8 +236,7 @@ test.describe('mes notes (S36)', () => {
     const ligne = page.locator('button.ligne').first()
     await ligne.click()
     await page.getByTestId('ma-note').fill('à effacer')
-    await ouvrirFiltres(page)
-    await page.getByTestId('stockage-details').locator('summary').click()
+    await ouvrirGardes(page)
     await expect(page.getByTestId('stockage-texte')).toContainText('vos notes')
     await page.getByTestId('tout-effacer').click()
     await page.getByTestId('confirmer-effacer').click()
@@ -258,8 +258,7 @@ test.describe('sauvegarder et transférer (S37)', () => {
     await page.getByTestId('bouton-favori').click()
     await page.getByTestId('bouton-visite').click()
     await page.getByTestId('ma-note').fill('à reprendre')
-    await ouvrirFiltres(page)
-    await page.getByTestId('stockage-details').locator('summary').click()
+    await ouvrirGardes(page)
     const requetes: string[] = []
     const noter = (r: { url: () => string }) => {
       if (!/^(blob|data):/.test(r.url())) requetes.push(r.url())
@@ -281,12 +280,12 @@ test.describe('sauvegarder et transférer (S37)', () => {
     const p2 = await autre.newPage()
     await p2.route(/tile\.openstreetmap/, (r) => r.abort())
     await p2.goto('/')
-    await ouvrirFiltres(p2)
-    await p2.getByTestId('stockage-details').locator('summary').click()
+    await ouvrirGardes(p2)
     // L'ouverture non plus ne demande rien au réseau (revue adverse S37).
     p2.on('request', noter)
     await p2.getByTestId('fichier-sauvegarde').setInputFiles(chemin)
     await expect(p2.getByTestId('sauvegarde-etat')).toContainText('1 favori(s), 1 visite(s) et 1 note(s) en plus')
+    await versLaListe(p2)
     const ligne2 = p2.locator(`button.ligne[data-nom="${nom}"]`)
     await expect(ligne2.getByTestId('marque-favori')).toHaveCount(1)
     await expect(ligne2.getByTestId('marque-visite')).toHaveCount(1)
@@ -297,8 +296,7 @@ test.describe('sauvegarder et transférer (S37)', () => {
   })
 
   test('un fichier qui n’est pas une sauvegarde est refusé, avec la raison, sans rien changer', async ({ page }) => {
-    await ouvrirFiltres(page)
-    await page.getByTestId('stockage-details').locator('summary').click()
+    await ouvrirGardes(page)
     await page.getByTestId('fichier-sauvegarde').setInputFiles({
       name: 'autre.json',
       mimeType: 'application/json',

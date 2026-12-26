@@ -203,9 +203,12 @@ test('CA7 : « retour » depuis la carte ou le carnet ramène à la liste sans q
   await expect.poll(() => page.url()).toBe('about:blank')
 })
 
-test('CA7 : rechargée sur le carnet, la page rouvre sur la liste et « retour » la quitte', async ({ page }) => {
+test('CA7 : rechargée sur le carnet, la page y revient ; « retour » ramène à la liste, puis quitte', async ({ page }) => {
   await page.getByTestId('ecran-carnet').click()
   await page.reload()
+  await expect(page.getByTestId('ecran-carnet')).toHaveAttribute('aria-current', 'page')
+  await expect.poll(() => peint(page.locator('#titre-carnet'))).toBe(true)
+  await page.goBack()
   await expect(page.getByTestId('ecran-liste')).toHaveAttribute('aria-current', 'page')
   await expect.poll(() => peint(page.locator('button.ligne').first())).toBe(true)
   await page.goBack()
@@ -295,4 +298,27 @@ test('CA1 : à 320 px et texte à 200 %, les trois libellés restent peints en e
   // La barre ne mange pas l'écran : elle reste sous le quart.
   const part = await page.getByTestId('barre-ecrans').evaluate((b) => b.getBoundingClientRect().height / window.innerHeight)
   expect(part).toBeLessThan(0.25)
+})
+
+// Revue des tests S495 : à 320 px et 200 % de texte, le compte (145 px) et la
+// barre des écrans (111 px) couvraient 40 % de l'écran, et la carte passait à
+// moitié sous le compte : le seuil de décollement ne comptait que le compte.
+test('CA9 : à 320 px et 200 % de texte, le compte se décolle et la carte se voit au-dessus de la barre', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 })
+  await page.addStyleTag({ content: 'html { font-size: 200% !important; }' })
+  await versLaCarte(page)
+  await expect(page.locator('.barre-compte')).toHaveAttribute('data-decollee', '')
+  await page.getByTestId('carte').evaluate((c) => {
+    c.scrollIntoView({ block: 'start' })
+  })
+  // Le milieu de la carte est peint par la carte, pas par une barre.
+  await expect.poll(() => peint(page.getByTestId('carte'))).toBe(true)
+  const libre = await page.evaluate(() => {
+    const c = document.querySelector('[data-testid="carte"]')?.getBoundingClientRect()
+    const b = document.querySelector('.barre-ecrans')?.getBoundingClientRect()
+    if (c === undefined || b === undefined) return 0
+    return Math.round(Math.min(c.bottom, b.top) - Math.max(c.top, 0))
+  })
+  // Au moins la hauteur minimale de la carte, au-dessus de la barre des écrans.
+  expect(libre).toBeGreaterThanOrEqual(260)
 })

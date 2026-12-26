@@ -2,7 +2,7 @@ import { type Page } from '@playwright/test'
 import { expect, test } from './position'
 import { readFileSync } from 'node:fs'
 import type { Brasserie } from '../../src/core/schema'
-import { ouvrirRepliFinal, sansTuiles, versLaCarte } from './reseau'
+import { ouvrirRepliFinal, sansTuiles, versLaCarte, versLaListe } from './reseau'
 
 const DONNEES = JSON.parse(readFileSync('data/breweries.json', 'utf8')) as Brasserie[]
 
@@ -159,7 +159,10 @@ test.describe('la fiche détaillée (Cédric)', () => {
 
   test('choisie sur la carte, sa fiche s’ouvre et vient à l’écran', async ({ page }) => {
     await versLaCarte(page)
+    // S495 : la recherche et la liste sont un écran, la carte un autre.
+    await versLaListe(page)
     await page.getByTestId('recherche').fill('oullins')
+    await versLaCarte(page)
     await page.getByTestId('carte').locator('.marqueur:not(.marqueur-groupe)').click()
     // Sur téléphone, l'aperçu d'abord (S32).
     await page.getByTestId('apercu-voir-fiche').click()

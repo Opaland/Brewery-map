@@ -1,7 +1,7 @@
 import { type Page } from '@playwright/test'
 import { attendreGarde, lireGarde } from './garde'
 import { expect, test } from './position'
-import { ouvrirFiltres, sansTuiles } from './reseau'
+import { ouvrirFiltres, sansTuiles, versLeCarnet } from './reseau'
 
 /** S333 — ce qu'on garde sur l'appareil, sans perte (revue globale du 19/10). */
 const OSM = /brasseries-osm-.*\.js$/
@@ -57,7 +57,7 @@ test('A16 : une visite et une note sur une brasserie disparue sont dites, et ret
     notes: [{ nom: 'Brasserie disparue', texte: 'Fermée ?' }],
   })
   await page.reload()
-  await ouvrirFiltres(page)
+  await versLeCarnet(page)
   await expect(page.getByTestId('carnet-orphelins')).toContainText('Brasserie disparue')
   await page.getByTestId('retirer-carnet-orphelins').click()
   await expect(page.getByTestId('carnet-orphelins')).toHaveCount(0)

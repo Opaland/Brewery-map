@@ -1,5 +1,5 @@
 import { expect, test } from './position'
-import { sansTuiles, versLaCarte } from './reseau'
+import { sansTuiles, versLaCarte, versLaListe } from './reseau'
 
 /** S32 — sur téléphone, un marqueur touché montre un aperçu dans la carte. */
 test.beforeEach(async ({ page }) => {
@@ -99,9 +99,14 @@ test('à 320 px et 200 % de texte, l’aperçu reste dans la carte (revue advers
 test('une recherche qui ne la garde plus retire l’aperçu, qui ne revient pas seul', async ({ page }) => {
   await page.getByTestId('carte').locator('.marqueur:not(.marqueur-groupe)').click()
   await expect(page.getByTestId('apercu-carte')).toBeVisible()
+  // S495 : la recherche est dans l'écran de la liste ; on y va, puis on revient voir la carte.
+  await versLaListe(page)
   await page.getByTestId('recherche').fill('zzzz')
+  await versLaCarte(page)
   await expect(page.getByTestId('apercu-carte')).toHaveCount(0)
+  await versLaListe(page)
   await page.getByTestId('recherche').fill('oullins')
+  await versLaCarte(page)
   await expect(page.locator('.marqueur:not(.marqueur-groupe)')).toHaveCount(1)
   await expect(page.getByTestId('apercu-carte')).toHaveCount(0)
 })
@@ -111,9 +116,11 @@ test('S461 (CA1) : l’aperçu dit l’état du moment, mot pour mot celui de la
   // Heure figée (S349) : un vendredi à 18 h, loin d'une ouverture ou d'une fermeture.
   await page.clock.setFixedTime(new Date('2026-10-16T18:00:00'))
   await page.reload()
+  // La page rechargée garde son écran (S495) : la recherche est dans celui de la liste.
+  await versLaListe(page)
   await page.getByTestId('recherche').fill('Ninkasi Brignais')
-  await versLaCarte(page)
   const etat = await page.locator('button.ligne[data-nom="Ninkasi Brignais"]').getByTestId('ligne-ouvert').textContent()
+  await versLaCarte(page)
   // Sans état lu sur la ligne, le test ne dirait rien.
   expect(etat).toMatch(/\S/)
   const point = page.getByTestId('carte').locator('.marqueur:not(.marqueur-groupe)')
@@ -157,6 +164,8 @@ for (const largeur of [360, 412]) {
     await page.setViewportSize({ width: largeur, height: 640 })
     await page.clock.setFixedTime(new Date('2026-10-16T18:00:00'))
     await page.reload()
+    // La page rechargée garde son écran (S495) : la recherche est dans celui de la liste.
+    await versLaListe(page)
     await page.getByTestId('recherche').fill('Ninkasi Brignais')
     await versLaCarte(page)
     await page.getByTestId('carte').locator('.marqueur:not(.marqueur-groupe)').click()

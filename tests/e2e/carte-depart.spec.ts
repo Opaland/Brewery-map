@@ -1,5 +1,5 @@
 import { expect, test } from './position'
-import { sansTuiles, versLaCarte } from './reseau'
+import { sansTuiles, versLaCarte, versLaListe } from './reseau'
 
 /** S39 — le point de départ reste visible au-dessus des groupes. */
 test.beforeEach(async ({ page }) => {
@@ -47,6 +47,8 @@ test.describe('une brasserie choisie dans un groupe (S40)', () => {
     // La Furieuse), un groupe « 2 » à tout zoom (decouverte.spec.ts).
     // Fontaines-sur-Saône l'était jusqu'à S297 (Le Brass'in à son adresse),
     // puis Rillieux-la-Pape jusqu'à S298 (FFAKE retirée).
+    // S495 : la recherche et la liste sont un écran, la carte un autre.
+    await versLaListe(page)
     await page.getByTestId('recherche').fill('sassenage')
     await expect(page.locator('button.ligne')).toHaveCount(2)
     const nom = (await page.locator('button.ligne').nth(1).getAttribute('data-nom')) ?? ''
@@ -55,8 +57,10 @@ test.describe('une brasserie choisie dans un groupe (S40)', () => {
     const groupe = page.getByTestId('carte').locator('.marqueur-groupe.contient-choisie')
     await expect(groupe).toHaveCount(1)
     await expect(groupe).toHaveAttribute('aria-label', `2 brasseries ici, voir le détail, dont «\u00a0${nom}\u00a0», choisie`)
-    // Refermée, plus rien n'est marqué.
+    // Refermée (dans la liste : un autre écran sur téléphone, S495), plus rien n'est marqué.
+    await versLaListe(page)
     await page.locator(`button.ligne[data-nom="${nom}"]`).click()
+    await versLaCarte(page)
     await expect(page.getByTestId('carte').locator('.contient-choisie')).toHaveCount(0)
   })
 })

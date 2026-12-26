@@ -24,8 +24,8 @@ Une étiquette de bouteille imprimée : du papier, de l'encre, un seul cuivre.
 - Rayons : 10 et 14 px, la pilule pour les puces et les boutons.
 
 Les lignes compactes sont livrées (S486 : la citation dans la fiche, la raison
-d'un « À confirmer » sur une ligne). Le reste de la proposition (tailles de texte en quatre pas,
-barre du bas, sélecteur de moment) est dans
+d'un « À confirmer » sur une ligne), la barre du bas aussi (S495). Le reste de la proposition (tailles de texte en quatre pas,
+sélecteur de moment) est dans
 `docs/AUDIT-DESIGN-UX-2026-12-26.md` et viendra par stories.
 
 ## Jetons
@@ -157,7 +157,16 @@ Six pas : marges, retraits et écarts n'écrivent pas de longueur en dur, sauf
   sans animation si l'on demande moins de mouvement.
 - **Catégories** : des puces en grille de deux colonnes ; ce sont toujours de
   vraies cases à cocher.
-- **Compte** : une barre collée au bas de l'écran. Sous 700 px de hauteur,
+- **Barre des écrans** (S495, téléphone seulement) : Liste · Carte · Mon
+  carnet, fixée au bas de l'écran, trois parts égales, l'icône sur le
+  libellé. L'écran montré : libellé à l'encre, en gras, filet de 3 px
+  au-dessus (jamais la couleur seule). Des boutons dans une navigation, avec
+  `aria-current`. Sa hauteur est mesurée : la page et la barre du compte se
+  posent au-dessus.
+- **Mon carnet** (S495) : une entrée par brasserie gardée, séparées d'un
+  filet ; nom, commune, « Favori », « Visitée le… », la note en entier,
+  « Voir la fiche ». Dessous : partage, tournée, ce qui est gardé.
+- **Compte** : une barre collée au bas de l'écran, au-dessus de la barre des écrans. Sous 700 px de hauteur,
   elle reste collée, plus fine et sur une ligne (revue adverse S28) ; plus
   haute qu'un quart de l'écran (texte agrandi), elle se décolle (S304).
 

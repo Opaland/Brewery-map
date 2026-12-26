@@ -419,14 +419,16 @@ export function App({
       large.removeEventListener('change', suivre)
     }
   }, [])
-  const [ecran, setEcran] = useState<Ecran>('liste')
+  // Page rechargée sur la carte ou le carnet : l'entrée d'historique le dit,
+  // l'écran revient, et « retour » ramène toujours à la liste.
+  const [ecran, setEcran] = useState<Ecran>(() => ecranDeLEtat(window.history.state) ?? 'liste')
   const titreCarte = useRef<HTMLHeadingElement>(null)
   const titreCarnet = useRef<HTMLHeadingElement>(null)
   // Le défilement de chaque écran, rendu quand on y revient ; et le titre à
   // focaliser après un changement fait par la barre (clavier, lecteur d'écran).
   const defilements = useRef<Record<Ecran, number>>({ liste: 0, carte: 0, carnet: 0 })
   const focusApresEcran = useRef(false)
-  const ecranPeint = useRef<Ecran>('liste')
+  const ecranPeint = useRef<Ecran>(ecran)
   useLayoutEffect(() => {
     if (ecranPeint.current === ecran) return
     ecranPeint.current = ecran
@@ -453,9 +455,6 @@ export function App({
     setEcran(vers)
   }, [])
   useEffect(() => {
-    // Page rechargée sur la carte ou le carnet : on rouvre sur la liste, et
-    // l'entrée oublie son écran, sinon « retour » ne ferait rien de visible.
-    if (ecranDeLEtat(window.history.state) !== undefined) window.history.replaceState(null, '')
     const suivre = () => {
       setEcran(ecranDeLEtat(window.history.state) ?? 'liste')
     }
@@ -491,7 +490,7 @@ export function App({
     setAnnonceCompte((a) => ({ texte, n: a.n + 1, ...(criteres === undefined ? {} : { criteres }) }))
   }, [])
   const compte = useRef<HTMLParagraphElement>(null)
-  const barre = useHauteurBarre()
+  const barre = useHauteurBarre(telephone)
   const recherche = useRef<HTMLInputElement>(null)
   /**
    * Après un geste qui fait disparaître le bouton touché, le focus va au
@@ -1052,8 +1051,11 @@ export function App({
 
   /** Mène à la carte ou à la liste : le focus suit, pour le clavier et le lecteur d'écran. */
   const allerA = (id: string) => {
-    if (telephone) {
-      montrer(id === 'titre-carte' ? 'carte' : 'liste')
+    // Sur téléphone, la cible est peut-être sur un autre écran (S495) ; déjà
+    // sur le bon, le geste reste celui d'avant : défiler et focaliser.
+    const vers: Ecran = id === 'titre-carte' ? 'carte' : 'liste'
+    if (telephone && ecran !== vers) {
+      montrer(vers)
       return
     }
     const titre = document.getElementById(id)

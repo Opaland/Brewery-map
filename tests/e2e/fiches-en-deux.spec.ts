@@ -2,7 +2,7 @@ import { type Page } from '@playwright/test'
 import { attendreGarde } from './garde'
 import { expect, test } from './position'
 import { ORDRE_CATEGORIES } from '../../src/core/categories'
-import { ouvrirFiltres, sansTuiles } from './reseau'
+import { ouvrirFiltres, sansTuiles, versLeCarnet } from './reseau'
 
 /**
  * S294 : les fiches en deux temps. Celles d'Auvergne-Rhône-Alpes sont dans
@@ -119,7 +119,7 @@ test('la tournée attend la suite : elle ne paraît qu’avec tous les favoris',
   const liberer = await retenirLaSuite(page)
   await page.reload()
   await expect(page.locator('button.ligne').first()).toBeVisible()
-  await ouvrirFiltres(page)
+  await versLeCarnet(page)
   await expect(page.getByTestId('tournee')).toHaveCount(0)
   liberer()
   await expect(page.getByTestId('tournee')).toBeVisible()

@@ -1,6 +1,6 @@
 import { attendreGarde, lireGarde } from './garde'
 import { expect, test } from './position'
-import { choisirCommune, ouvrirFiltres, sansTuiles } from './reseau'
+import { choisirCommune, ouvrirFiltres, ouvrirGardes, sansTuiles } from './reseau'
 
 /**
  * S330 — ce que l'écran disait encore de faux (revue adverse du 21/10 ;
@@ -46,8 +46,7 @@ test('le stockage effacé mais pas le fond de carte : la phrase dit ce qui l’a
   await page.goto('/')
   await page.getByTestId('rayon').fill('80')
   await attendreGarde(page, { rayonKm: 80 })
-  await ouvrirFiltres(page)
-  await page.getByTestId('stockage-details').locator('summary').click()
+  await ouvrirGardes(page)
   await page.getByTestId('tout-effacer').click()
   await page.getByTestId('confirmer-effacer').click()
   await expect(page.getByTestId('annonce')).toHaveText(
@@ -66,8 +65,7 @@ test('ouvert par le raccourci « Mes favoris », « Tout effacer » ne regarde p
   await attendreGarde(page, { favorisSeulement: true })
   await page.goto('/?raccourci=favoris')
   await expect(page.getByTestId('favoris-seulement')).toBeChecked()
-  await ouvrirFiltres(page)
-  await page.getByTestId('stockage-details').locator('summary').click()
+  await ouvrirGardes(page)
   await page.getByTestId('tout-effacer').click()
   await page.getByTestId('confirmer-effacer').click()
   await expect(page.getByTestId('annonce')).toHaveText(/effacés de cet appareil/)

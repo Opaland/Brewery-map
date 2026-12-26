@@ -11,14 +11,22 @@ for (const largeur of [899, 900]) {
   test.describe(`${String(largeur)} px`, () => {
     test.use({ viewport: { width: largeur, height: 800 }, isMobile: false, hasTouch: false })
 
-    test(ordinateur ? 'filtres ouverts, carte à côté de la liste' : 'filtres repliés, carte sous la liste', async ({ page }) => {
+    test(ordinateur ? 'filtres ouverts, carte à côté de la liste' : 'filtres repliés, la carte est un écran de la barre du bas (S495)', async ({ page }) => {
       await sansTuiles(page)
       await page.goto('/')
       await expect(page.getByTestId('liste').getByRole('listitem').first()).toBeVisible()
 
       await expect(page.getByTestId('plus-de-filtres')).toHaveJSProperty('open', ordinateur)
-      if (ordinateur) await expect(page.getByTestId('vers-carte')).toBeHidden()
-      else await expect(page.getByTestId('vers-carte')).toBeVisible()
+      await expect(page.getByTestId('barre-ecrans')).toHaveCount(ordinateur ? 0 : 1)
+      if (!ordinateur) {
+        // Un écran à la fois : la carte n'est pas sous la liste, elle est ailleurs.
+        await expect(page.locator('.liste-conteneur')).toBeVisible()
+        await expect(page.locator('.carte-conteneur')).toBeHidden()
+        await page.getByTestId('ecran-carte').click()
+        await expect(page.locator('.carte-conteneur')).toBeVisible()
+        await expect(page.locator('.liste-conteneur')).toBeHidden()
+        return
+      }
 
       // Comparées l'une à l'autre, les deux colonnes, mesurées après coup.
       await expect
@@ -32,7 +40,7 @@ for (const largeur of [899, 900]) {
             return 'chevauchées'
           }),
         )
-        .toBe(ordinateur ? 'à côté' : 'dessous')
+        .toBe('à côté')
     })
 
     // `Carte.tsx` (revue adverse S274) : un marqueur touché montre un aperçu

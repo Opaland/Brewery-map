@@ -23,6 +23,7 @@ export interface Nouveaute {
 
 /** Les plus récentes d'abord. */
 export const NOUVEAUTES: readonly Nouveaute[] = [
+  { date: '2026-12-27', texte: 'Sur téléphone, une barre en bas de l’écran : la liste, la carte et « Mon carnet » en un geste. Le carnet a son écran : favoris, visites, notes, tournée, sauvegarde.' },
   { date: '2026-12-26', texte: 'Le filtre « Ouvertes maintenant », d’après les horaires publiés ; il dit combien de brasseries il peut juger.' },
   { date: '2026-12-26', texte: '3 brasseries de plus dans le Haut-Rhin, d’après leur site.' },
   { date: '2026-12-26', texte: 'Les bières de 4 brasseries de plus, lues sur leur site.' },

@@ -1,5 +1,5 @@
 import { expect, test } from './position'
-import { sansTuiles, versLaCarte } from './reseau'
+import { sansTuiles, versLaCarte, versLaListe } from './reseau'
 
 /**
  * La carte ne se charge qu'à l'approche (S20, persona Bernard). Mesuré le
@@ -44,16 +44,22 @@ test('si la carte ne se charge pas, la liste reste et la page peut être recharg
   await page.goto('/')
   await expect(page.getByTestId('liste').getByRole('listitem').first()).toBeVisible()
 
-  await page.getByTestId('carte-en-attente').scrollIntoViewIfNeeded()
+  // S495 : la carte est un écran de la barre du bas ; c'est en y allant qu'elle se charge.
+  await page.getByTestId('ecran-carte').click()
   const echec = page.getByTestId('carte-echec')
   await expect(echec).toContainText('La carte n’a pas pu se charger')
-  await expect(page.getByTestId('liste').getByRole('listitem').first()).toBeVisible()
   await expect(page.getByRole('heading', { name: 'Mousse de Poche', level: 1 })).toBeVisible()
+  // La liste est restée : on y revient, elle est là ; puis retour au message.
+  await versLaListe(page)
+  await expect(page.getByTestId('liste').getByRole('listitem').first()).toBeVisible()
+  await page.getByTestId('ecran-carte').click()
 
   // « Recharger la page » : le navigateur garde en mémoire l'échec d'un
   // import dynamique, un nouvel import le rendait tel quel.
   await page.unroute(CHUNK)
   await echec.getByRole('button', { name: 'Recharger la page' }).click()
+  // La page rechargée garde son écran (S495) : la liste se regarde sur le sien.
+  await versLaListe(page)
   await expect(page.getByTestId('liste').getByRole('listitem').first()).toBeVisible()
   await versLaCarte(page)
   await expect(page.getByTestId('carte')).toBeVisible()

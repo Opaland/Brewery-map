@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { expect, test } from './position'
-import { derniereCopie, ouvrirFiltres, ouvrirRepliFinal, releverCopies, sansTuiles, versLaCarte } from './reseau'
+import { derniereCopie, ouvrirFiltres, ouvrirRepliFinal, releverCopies, sansTuiles, versLaCarte, versLeCarnet } from './reseau'
 
 /** S27 — les meilleures idées de la veille concurrentielle (docs/VEILLE-CONCURRENCE.md). */
 test.beforeEach(async ({ page }) => {
@@ -25,7 +25,7 @@ test('ma tournée : deux favoris, un lien Google Maps sans le départ', async ({
     await page.getByTestId('bouton-favori').click()
     await page.locator('button.ligne').nth(rang).click()
   }
-  await ouvrirFiltres(page)
+  await versLeCarnet(page)
   const lien = page.getByTestId('tournee-lien')
   await expect(lien).toBeVisible()
   const url = new URL((await lien.getAttribute('href')) ?? '')
@@ -204,7 +204,7 @@ test.describe('ma tournée en image (S34)', () => {
       await page.getByTestId('bouton-favori').click()
       await page.locator('button.ligne').nth(rang).click()
     }
-    await ouvrirFiltres(page)
+    await versLeCarnet(page)
   }
 
   test('sans menu de partage de fichiers, l’image se télécharge, sans requête réseau', async ({ page }) => {
@@ -273,7 +273,7 @@ test('un partage refusé (geste expiré) se replie sur le téléchargement (revu
     await page.getByTestId('bouton-favori').click()
     await page.locator('button.ligne').nth(rang).click()
   }
-  await ouvrirFiltres(page)
+  await versLeCarnet(page)
   const telechargement = page.waitForEvent('download')
   await page.getByTestId('tournee-image').click()
   expect((await telechargement).suggestedFilename()).toBe('tournee.png')

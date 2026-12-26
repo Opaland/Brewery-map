@@ -472,6 +472,8 @@ summary { display: list-item; min-height: 44px; padding: var(--espace-6) 0; line
   --cat-0: #a35200; /* à confirmer */
   --cat-4: #6a3d9a; /* consommer sur place seulement (S368) */
   /* Espacements : six pas. */
+  /* La hauteur de la barre des écrans (S495) : 0 sans barre ; `useHauteurEcrans` y pose la hauteur mesurée. */
+  --hauteur-ecrans: 0px;
   --espace-1: 2px;
   --espace-2: 4px;
   --espace-4: 8px;
@@ -581,7 +583,7 @@ summary { display: list-item; min-height: 44px; padding: var(--espace-6) 0; line
    L'audit du 26/12 en comptait neuf ; `tests/unit/boutons-css.test.ts`
    tient la liste des règles qui peignent un bouton, et
    `tests/e2e/boutons.spec.ts` compare ce qui est peint. */
-.depart-actions button, .depart-actions .bouton-action, .bandeau-mise-a-jour button, .carte-absente button, .raccourci-categorie, .tout-afficher, .aller-vers, .bouton-lien, .bouton-appeler {
+.depart-actions button, .depart-actions .bouton-action, .bandeau-mise-a-jour button, .carte-absente button, .raccourci-categorie, .tout-afficher, .bouton-lien, .bouton-appeler {
   font: inherit;
   font-weight: 600;
   min-height: 44px;
@@ -596,10 +598,10 @@ summary { display: list-item; min-height: 44px; padding: var(--espace-6) 0; line
 /* Survols seulement là où le survol existe : au doigt, la couleur restait
    après le toucher (revue globale du 19/10, A27). */
 @media (hover: hover) {
-  .depart-actions button:hover, .depart-actions .bouton-action:hover, .bandeau-mise-a-jour button:hover, .carte-absente button:hover, .raccourci-categorie:hover, .tout-afficher:hover, .aller-vers:hover { background: var(--cuivre-pale); }
+  .depart-actions button:hover, .depart-actions .bouton-action:hover, .bandeau-mise-a-jour button:hover, .carte-absente button:hover, .raccourci-categorie:hover, .tout-afficher:hover { background: var(--cuivre-pale); }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .depart-actions button:active, .depart-actions .bouton-action:active, .bandeau-mise-a-jour button:active, .carte-absente button:active, .raccourci-categorie:active, .tout-afficher:active, .aller-vers:active { transform: scale(0.98); }
+  .depart-actions button:active, .depart-actions .bouton-action:active, .bandeau-mise-a-jour button:active, .carte-absente button:active, .raccourci-categorie:active, .tout-afficher:active { transform: scale(0.98); }
 }
 /* Désactivé : un bord en tirets, et une opacité qui garde le texte lisible (0,55 faisait 3,79:1, revue Inès S332). */
 button:disabled { opacity: 0.75; border-style: dashed; cursor: not-allowed; }
@@ -911,10 +913,7 @@ input[type='search']::-webkit-search-cancel-button {
 /* S393 (#335) : « Tout afficher », sous le repli, visible replié. */
 .tout-afficher { margin-top: var(--espace-4); }
 
-/* Aller de la liste à la carte et retour : sur téléphone seulement. */
-.aller-vers { margin: 0 0 var(--espace-6); }
 @media (min-width: 900px) {
-  .aller-vers { display: none; }
   /* La carte reste collée en haut pendant qu'on lit la liste : son
      conteneur prend toute la hauteur de la rangée. */
   .carte-conteneur { align-self: stretch; }
@@ -955,7 +954,7 @@ input[type='search']::-webkit-search-cancel-button {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   background: var(--blanc-carte);
   border-top: 1px solid var(--gris-vert-clair);
-  padding-bottom: env(safe-area-inset-bottom, 0px);
+  padding-bottom: env(safe-area-inset-bottom);
 }
 .barre-ecrans button {
   display: flex;
@@ -984,7 +983,7 @@ input[type='search']::-webkit-search-cancel-button {
 }
 .barre-ecrans button:focus-visible { outline-offset: -3px; }
 /* La page laisse la place de la barre : son pied ne passe pas dessous. */
-.page[data-ecran] { padding-bottom: var(--hauteur-ecrans, 0px); }
+.page[data-ecran] { padding-bottom: var(--hauteur-ecrans); }
 /* Un écran à la fois : sur la carte et le carnet, le compte de la liste se
    tait à l'œil (il reste annoncé), et la carte prend la hauteur libre. */
 .page[data-ecran='carnet'] .barre-compte { display: none; }
@@ -993,10 +992,10 @@ input[type='search']::-webkit-search-cancel-button {
 
 /* Mon carnet (S495) : une entrée par brasserie gardée, séparées d'un filet. */
 .carnet { margin: var(--espace-7) 0; }
-.carnet > h2 { margin: 0 0 var(--espace-4); }
+.carnet > h2 { margin: 0 0 var(--espace-4); font-family: var(--font-titre); font-weight: 650; font-size: var(--taille-4); }
 .carnet-liste { list-style: none; margin: 0 0 var(--espace-6); padding: 0; }
 .carnet-entree { padding: var(--espace-4) 0; border-top: 1px solid var(--gris-vert-clair); }
-.carnet-entree h3 { margin: 0; font-size: var(--taille-3); }
+.carnet-entree h3 { margin: 0; font-family: var(--font-titre); font-weight: 650; font-size: var(--taille-3); }
 .carnet-entree p { margin: var(--espace-1) 0 0; }
 .carnet-marques { display: flex; flex-wrap: wrap; gap: var(--espace-1) var(--espace-4); color: var(--encre-douce); }
 .carnet-note { white-space: pre-wrap; overflow-wrap: anywhere; }

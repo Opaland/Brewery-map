@@ -24,6 +24,8 @@ test('la carte, ou son message, jamais rien', async ({ page }) => {
     .poll(
       async () => {
         await page.evaluate(() => {
+          // Sur téléphone, la carte est un écran de la barre du bas (S495).
+          document.querySelector<HTMLElement>('[data-testid="ecran-carte"]:not([aria-current])')?.click()
           document.querySelector('[data-testid="carte-en-attente"]')?.scrollIntoView()
         })
         return carte.count()

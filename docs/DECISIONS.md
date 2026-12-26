@@ -432,3 +432,16 @@ Posées en mode plan le 26/12, chacune avec ses options ; sa réponse est le lib
 La question laissée ouverte par son « Enchaîne » (la raison d'un « À confirmer » sur la ligne) est tranchée par sa réponse à #472 : elle y reste.
 
 Lui restent, de la revue stratégique : lancer `grilles-horaires.yml`, déclarer le plan du site dans Search Console, choisir une adresse de contact (#38).
+
+## Mandat de Cédric du 26/12 au soir : une journée en autonomie
+
+Mot pour mot : « enchaine sans t'arreter jusqu'à demain (27/12) à 18h / si tu as besoin de / faire des audits / refacto / ajouter des tests / en enlever des tests / merger des PRs / changer le design / lancer des audits / si tu as des décisons à prendre / alors fait le sans me demnader ».
+
+Ce qui est de lui : la durée (jusqu'au 27/12 à 18 h), et la liste de ce qui se fait sans lui demander. Ce qui est interprétation : le mandat ne lève aucune règle d'`AGENTS.md` (§0 : `data/`, le retrait d'une fiche, la position ; §12 : une PR par sujet, jamais de poussée forcée ; §13 : le harnais) ; il dispense de son go pour démarrer un sprint et pour trancher un choix de présentation, chaque choix étant écrit dans la story.
+
+Tranché sous ce mandat :
+
+| Story | Choix | Pistes écartées |
+|---|---|---|
+| S495 (#342) | Sur téléphone, trois écrans par une barre du bas ; les trois cases qui filtrent sur les favoris et le carnet restent dans « Plus de filtres » ; « Voir la fiche » depuis le carnet met le nom dans la recherche et lève les filtres qui la cachent, en le disant | des onglets ARIA ; les cases dans le carnet ; garder l'écran d'une visite à l'autre |
+
