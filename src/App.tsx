@@ -42,7 +42,7 @@ import { libelleVerification } from './core/fiche'
 import { DONNEES, NOUVEAUTES } from './core/nouveautes'
 import motDuMois from 'virtual:mot-du-mois'
 import { MotDuMois } from './MotDuMois'
-import { lireRaccourci } from './core/raccourcis'
+import { lireDepartement, lireRaccourci } from './core/raccourcis'
 import { t } from './i18n'
 import { LienExterne } from './LienExterne'
 import { ficheDuLien } from './core/partage'
@@ -231,10 +231,13 @@ export function App({
   // Un raccourci de l'application installée (S46), lu une fois puis retiré
   // de l'adresse : un lien partagé ensuite ne le porte pas.
   const [raccourci] = useState(() => lireRaccourci(window.location.search))
+  // Le département d'une page de département (`?dep=69`, S411) : lu une
+  // fois, puis retiré de l'adresse comme le raccourci.
+  const [departementDuLien] = useState(() => lireDepartement(window.location.search))
   useEffect(() => {
-    if (raccourci === undefined) return
+    if (raccourci === undefined && departementDuLien === undefined) return
     window.history.replaceState(null, '', window.location.pathname + window.location.hash)
-  }, [raccourci])
+  }, [raccourci, departementDuLien])
   const [favorisSeulement, setFavorisSeulement] = useState(ini.favorisSeulement || raccourci === 'favoris')
   // « Mes favoris » est une vue, pas un réglage : tant que la personne n'a
   // pas touché la case, ce qui est gardé reste son choix d'avant. Sans cela,
@@ -266,7 +269,7 @@ export function App({
   useEffect(() => {
     appliquerTheme(theme)
   }, [theme])
-  const [departementChoisi, setDepartement] = useState<string | undefined>(undefined)
+  const [departementChoisi, setDepartement] = useState<string | undefined>(departementDuLien)
   // Sur téléphone, les filtres secondaires sont repliés (S29 : la première
   // brasserie était à 2,1 écrans). Ouverts sur ordinateur, où ils tiennent
   // à côté du départ, et à l'ouverture si l'un d'eux est actif : un filtre
@@ -276,6 +279,7 @@ export function App({
       window.matchMedia(ECRAN_LARGE).matches ||
       ini.favorisSeulement ||
       raccourci === 'favoris' ||
+      departementDuLien !== undefined ||
       ini.pasVisitees ||
       ini.carnetSeulement ||
       ini.type !== undefined ||
@@ -1356,6 +1360,9 @@ export function App({
           </LienExterne>{' '}
           {t('(sur GitHub, compte gratuit nécessaire, signalement public).')} {t(SANS_COMPTE)}{' '}
           {t(SUITE_SIGNALEMENT)}
+        </p>
+        <p className="pied-lien" data-testid="par-departement">
+          <a href="d/">{t('Toutes les brasseries, département par département')}</a>
         </p>
         <p className="pied-lien">
           <a href="https://github.com/Opaland/Brewery-map">{t('Code source')}</a>

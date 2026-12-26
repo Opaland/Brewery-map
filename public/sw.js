@@ -176,12 +176,25 @@ async function cachePuisReseau(event, request) {
   return reponse
 }
 
+/**
+ * `d/`, `d/69/`, `d/2A/index.html` : les pages écrites par
+ * `build/pages-departement.ts`. Et `d/69` sans barre finale : GitHub Pages
+ * y répond par une redirection, qu'un service worker reçoit opaque (ni
+ * `ok`, ni lisible) ; avec le repli, c'est l'application qui sortait à
+ * cette adresse, ses fichiers introuvables (revue adverse S411).
+ */
+const PAGE_STATIQUE = /\/d(?:\/[^/]+)?\/?$|\/d\/(?:[^/]+\/)?index\.html$/
+
 self.addEventListener('fetch', (event) => {
   const { request } = event
   if (request.method !== 'GET') return
   const url = new URL(request.url)
   if (request.mode === 'navigate') {
-    event.respondWith(reseauPuisCache(event, request, './index.html'))
+    // Une page par département (S411) n'est pas l'application : `index.html`
+    // servi à sa place chercherait `./assets/` sous `d/69/`, et rendrait une
+    // page blanche. Sans réseau ni copie, elle échoue comme une page
+    // ordinaire ; déjà visitée, elle se relit du cache.
+    event.respondWith(reseauPuisCache(event, request, PAGE_STATIQUE.test(url.pathname) ? undefined : './index.html'))
     return
   }
   if (url.origin === self.location.origin) {

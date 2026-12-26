@@ -19,6 +19,9 @@ test.describe('le service worker', () => {
     // La suite des fiches (S294), hors du premier écran : hors ligne aussi.
     expect(liste.some((f) => /\/assets\/breweries-.*\.js$/.test(f))).toBe(true)
     expect(empreinte).toBeDefined()
+    // S411 (CA11) : les pages par département servent à arriver, pas à
+    // rester hors ligne ; 96 pages de plus alourdiraient chaque installation.
+    expect(liste.filter((f) => /^\.\/d\/|sitemap/.test(f))).toEqual([])
 
     await page.goto('/')
     // L'icône masquable, que la page ne demande jamais, ne peut être dans le

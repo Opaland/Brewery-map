@@ -18,6 +18,7 @@ describe('S404 : la mention sanitaire', () => {
     ['l’image de la tournée', 'src/core/image-tournee.ts'],
     ['l’image d’aperçu (og.jpg)', 'outils/image-partage.ts'],
     ['la grille « Loi Évin » des textes de l’IA (S409)', 'src/core/registre-evin.ts'],
+    ['les pages par département (S411)', 'src/core/pages-departement.ts'],
   ])('%s la porte, mot pour mot', (_, fichier) => {
     expect(readFileSync(fichier, 'utf8')).toContain(MENTION)
   })

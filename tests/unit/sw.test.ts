@@ -217,4 +217,40 @@ describe('le service worker', () => {
     await sw.installer(['./index.html'])
     expect(demandes).toEqual(['https://exemple.fr/index.html'])
   })
+
+  describe('les pages par département (S411)', () => {
+    const horsLigne = () => Promise.reject(new TypeError('Failed to fetch'))
+
+    it('sans réseau, une adresse de l’application reçoit index.html du cache', async () => {
+      const sw = charger(horsLigne)
+      sw.contenu.set('./index.html', new Response('<!-- application -->'))
+      const r = await sw.demander('https://exemple.fr/Brewery-map/?raccourci=autour', 'navigate')
+      expect(await r?.text()).toBe('<!-- application -->')
+    })
+
+    it.each(['d', 'd/', 'd/69', 'd/69/', 'd/2A/index.html', 'd/index.html'])(
+      'sans réseau, %s jamais visitée ne reçoit pas index.html à sa place : ses chemins relatifs y seraient faux',
+      async (chemin) => {
+        const sw = charger(horsLigne)
+        sw.contenu.set('./index.html', new Response('<!-- application -->'))
+        await expect(sw.demander(`https://exemple.fr/Brewery-map/${chemin}`, 'navigate')).rejects.toThrow('Failed to fetch')
+      },
+    )
+
+    it('une redirection opaque (`d/69` sans barre finale) est rendue telle quelle, pas remplacée par l’application', async () => {
+      // Ce qu'un service worker reçoit d'un 301 en navigation : ni `ok`, ni corps.
+      const opaque = Object.defineProperties(new Response(null), { ok: { value: false }, type: { value: 'opaqueredirect' } })
+      const sw = charger(() => Promise.resolve(opaque))
+      sw.contenu.set('./index.html', new Response('<!-- application -->'))
+      expect(await sw.demander('https://exemple.fr/Brewery-map/d/69', 'navigate')).toBe(opaque)
+    })
+
+    it('une page de département déjà visitée se relit sans réseau', async () => {
+      const sw = charger(horsLigne)
+      sw.contenu.set('./index.html', new Response('<!-- application -->'))
+      sw.contenu.set('https://exemple.fr/Brewery-map/d/69/', new Response('<!-- Rhône -->'))
+      const r = await sw.demander('https://exemple.fr/Brewery-map/d/69/', 'navigate')
+      expect(await r?.text()).toBe('<!-- Rhône -->')
+    })
+  })
 })

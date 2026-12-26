@@ -607,7 +607,7 @@ La veille du 04/12 (`docs/VEILLE-CONCURRENCE.md`) : ce que font les projets proc
 | S408 | Les données ouvertes : JSON, CSV, GeoJSON (S219) | #377 | ODbL partout |
 | S409 | Une grille « Loi Évin » dans le validateur de l'IA | #378 | liste large |
 | S410 | Rentrer sans conduire : une phrase de prévention | #379 | une phrase, sans lien |
-| S411 | Une page statique par brasserie et par département, JSON-LD | #380 | oui, après #192 |
+| S411 | Une page statique par brasserie et par département, JSON-LD | #380 | oui, après #192 ; les départements, qui n'en dépendent pas, faits le 26/12 |
 | S412 | Les identifiants OpenStreetMap et Wikidata des fiches | #381 | oui, règle du 21/10 |
 | S413 | Signaler une brasserie par une note OpenStreetMap | #382 | points OSM seulement |
 | S414 | L'accessibilité des lieux (fauteuil) | #383 | oui, règle du 21/10, et une persona |

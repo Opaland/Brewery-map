@@ -1,4 +1,5 @@
 import { t } from '../i18n'
+import { ADRESSE_COURTE } from './site'
 /**
  * L'image de « Ma tournée » (S34), décrite comme un plan de dessin : une
  * liste de textes placés. Le dessin sur un canvas est dans `ImageTournee`
@@ -81,7 +82,7 @@ export function planTournee(etapes: readonly EtapeImage[]): PlanImage {
   })
   textes.push({ texte: 'Mousse de Poche', x: MARGE, y: HAUTEUR - 190, taille: 52, gras: true, largeurMax: max(MARGE), role: 'marque' })
   textes.push({
-    texte: 'opaland.github.io/Brewery-map',
+    texte: ADRESSE_COURTE,
     x: MARGE,
     y: HAUTEUR - 135,
     taille: 34,

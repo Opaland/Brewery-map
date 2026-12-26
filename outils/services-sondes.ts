@@ -1,4 +1,5 @@
 import type { ServiceSonde } from '../src/core/sonde'
+import { ADRESSE_DU_SITE } from '../src/core/site.ts'
 
 /**
  * S277 — les services dont Mousse de Poche dépend, sondés à la demande
@@ -13,7 +14,7 @@ import type { ServiceSonde } from '../src/core/sonde'
 export const SERVICES: readonly ServiceSonde[] = [
   // La page seule, pas ses fichiers : leur intégrité est sondée après chaque
   // déploiement (`page-deployee.spec.ts`) ; ici, que GitHub Pages la sert.
-  { nom: 'Page publiée', url: 'https://opaland.github.io/Brewery-map/', attendu: 'Mousse de Poche' },
+  { nom: 'Page publiée', url: ADRESSE_DU_SITE, attendu: 'Mousse de Poche' },
   { nom: 'Tuiles de la carte (OpenStreetMap)', url: 'https://tile.openstreetmap.org/0/0/0.png', attendu: 'PNG' },
   {
     nom: 'Géocodeur IGN (positions, centres de commune)',

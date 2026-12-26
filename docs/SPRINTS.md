@@ -3368,3 +3368,11 @@ Story : `docs/stories/S429.md`.
 ## S431 — Un jour ouvert sans heures s'annonce *(26/12, #456, Hugo)*
 
 Quand la semaine n'a aucun créneau mais un jour « heures non précisées », la fiche nomme ce jour au lieu de dire que la source ne dit pas quand elle rouvre. Story : `docs/stories/S431.md`.
+
+## S411 — Une page par département, lisible par un moteur de recherche *(26/12, #380 première partie)*
+
+Demande de Cédric du 26/12 : un audit, et dire si l'application doit prendre un virage (`docs/AUDIT-VIRAGE-2026-12-26.md`). Premier manque relevé : personne ne peut trouver l'application par une recherche. Le build écrit donc, depuis `data/breweries.json` (`src/core/pages-departement.ts`, `build/pages-departement.ts`) :
+- une page `d/<code>/` par département qui a une fiche non fermée, sans script, avec ses brasseries par catégorie, leur adresse, leur téléphone, et un `ItemList` de `Brewery` en JSON-LD (`geo` seulement pour un point à l'adresse) ;
+- un sommaire `d/`, une feuille de style et `sitemap.xml`.
+
+L'accueil porte une adresse canonique et un lien vers le sommaire (pied de page et bloc `<noscript>`). `?dep=69` ouvre l'application sur un département. Le service worker ne sert plus `index.html` à la place d'une page de département jamais visitée. L'adresse du site est écrite une fois (`src/core/site.ts`). Les pages ne sont pas précachées. La page par brasserie reste liée à #192. Revue adverse : six trouvailles corrigées, dont `d/69` sans barre finale, qui servait l'application cassée sous le service worker. Deux visiteurs neufs : tri par commune, compte par usage, « Horaires connus ». Story : `docs/stories/S411.md`.
