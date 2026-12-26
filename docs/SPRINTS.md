@@ -3380,3 +3380,7 @@ Demande de Cédric : regarder si l'application doit prendre un virage, et la fai
 ## S411 — Une page par brasserie *(26/12, demande de Cédric : « regarde si l'application doit prendre un virage », #380)*
 
 Suite de S432 le même jour (plusieurs sessions travaillaient en parallèle sur la demande de Cédric ; les pages par département de celle-ci ont laissé la place à celles de S432). Le build écrit `brasseries/<id>/` pour chaque fiche de `data/` (`src/core/pages.ts`, `build/pages-statiques.ts`) : ce que la fiche porte et rien d'autre, la mention sanitaire, des données structurées `Brewery`, un lien qui ouvre l'application sur la fiche. Les pages par département y renvoient (« Sa page »), et le plan du site les nomme toutes. Aucun script, rien hors de l'origine, hors du précache. L'adresse se tire du nom, qu'un lot ne peut pas changer : `data/` n'est pas touché, et le reste de #192 (favoris par identifiant) reste à faire. Revue adverse : cinq trouvailles corrigées (un test qui ne pouvait pas échouer, deux phrases trop affirmatives, les fiches fermées, le service worker sans test). Story : `docs/stories/S411.md`.
+
+## S435 — Le bouton retour referme la fiche *(26/12, #462, Inès)*
+
+Une fiche ouverte pose une entrée dans l'historique du navigateur, sans changer l'adresse : « retour » la referme au lieu de quitter l'application. La règle est dans `src/core/retour.ts`. La revue adverse a trouvé que refermer une fiche lue plus bas faisait remonter la page ; corrigé avant la PR. Story : `docs/stories/S435.md`.
