@@ -1,5 +1,6 @@
 import { BRIGNAIS, type Point } from './distance'
 import { t } from '../i18n'
+import { nomExact } from './communes'
 import type { Brasserie } from './schema'
 
 /**
@@ -63,4 +64,16 @@ export function libelleOrigine(o: Origine): string {
       // Le département départage les homonymes : « Château (71) » (S21).
       return `${o.nom} (${o.cle.split('|')[1] ?? ''})`
   }
+}
+
+/**
+ * La commune des fiches qui porte exactement le nom tapé, s'il n'y en a
+ * qu'une (S441, Chloé) : « Lille » → Lille (59). Casse et accents ignorés. Deux communes de même nom, ou aucune : rien — on ne
+ * devine pas pour la personne laquelle elle veut (S295, S390).
+ */
+export function communeExacte(communes: readonly CommuneConnue[], texte: string): CommuneConnue | undefined {
+  // La même règle que le choix d'une commune (`nomExact`, S390) : accents,
+  // casse, tirets et apostrophes ne comptent pas ; « Paris 75 » passe.
+  const memes = communes.filter((c) => nomExact([c.nom, c.cle.split('|')[1] ?? '', c.point.lat, c.point.lon], texte))
+  return memes.length === 1 ? memes[0] : undefined
 }

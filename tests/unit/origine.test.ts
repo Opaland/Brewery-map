@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { BRIGNAIS } from '../../src/core/distance'
-import { communesConnues, libelleOrigine, origineDeCommune } from '../../src/core/origine'
+import { communeExacte, communesConnues, libelleOrigine, origineDeCommune } from '../../src/core/origine'
 import type { Brasserie } from '../../src/core/schema'
 import { LIGNES_REELLES } from './lignes-reelles'
 
@@ -49,5 +49,31 @@ describe('« votre position », près de quelle commune (S21)', () => {
     expect(libelleOrigine({ type: 'position', point, pres: 'Tassin-la-Demi-Lune' })).toBe(
       'votre position (près de Tassin-la-Demi-Lune)',
     )
+  })
+})
+
+describe('la commune au nom exact (S441, Chloé)', () => {
+  const p = { lat: 0, lon: 0 }
+  const communes = [
+    { cle: 'Lille|59', nom: 'Lille', point: p },
+    { cle: 'Lillebonne|76', nom: 'Lillebonne', point: p },
+    { cle: 'Saint-Étienne|42', nom: 'Saint-Étienne', point: p },
+    { cle: 'Château|71', nom: 'Château', point: p },
+    { cle: 'Château|01', nom: 'Château', point: p },
+  ]
+
+  it('rend la seule commune qui porte ce nom, casse, accents et tirets ignorés', () => {
+    expect(communeExacte(communes, 'lille')?.cle).toBe('Lille|59')
+    expect(communeExacte(communes, '  Saint etienne ')?.cle).toBe('Saint-Étienne|42')
+  })
+
+  it('un préfixe ne suffit pas : « lil » ne désigne ni Lille ni Lillebonne', () => {
+    expect(communeExacte(communes, 'lil')).toBeUndefined()
+    expect(communeExacte(communes, '')).toBeUndefined()
+  })
+
+  it('deux communes de même nom : aucune, sauf si le département tapé les départage', () => {
+    expect(communeExacte(communes, 'Château')).toBeUndefined()
+    expect(communeExacte(communes, 'Château 71')?.cle).toBe('Château|71')
   })
 })

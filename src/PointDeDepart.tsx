@@ -63,6 +63,26 @@ export function PointDeDepart({ origine, onChange, relocaliser = false, demander
   // après un autre geste (une commune choisie entre-temps) est ignorée : le
   // dernier geste l'emporte (revue code S21).
   const geste = useRef(0)
+  // Le départ que ce composant vient de demander. Un départ changé ailleurs
+  // (« Partir de Lille » dans la recherche, S441) est un geste aussi : il
+  // annule la localisation en cours et efface son message (revue adverse).
+  const demande = useRef(origine)
+  const poser = useCallback(
+    (o: Origine) => {
+      demande.current = o
+      onChange(o)
+    },
+    [onChange],
+  )
+  useEffect(() => {
+    if (origine === demande.current) return
+    demande.current = origine
+    geste.current += 1
+    setMessage(null)
+    setPrecision(null)
+    setEnCours(false)
+    setReprendre(false)
+  }, [origine])
 
   const changer = useCallback(
     (o: Origine) => {
@@ -71,9 +91,9 @@ export function PointDeDepart({ origine, onChange, relocaliser = false, demander
       setPrecision(null)
       setEnCours(false)
       setReprendre(false)
-      onChange(o)
+      poser(o)
     },
-    [onChange],
+    [poser],
   )
 
   const autourDeMoi = useCallback(() => {
@@ -88,7 +108,7 @@ export function PointDeDepart({ origine, onChange, relocaliser = false, demander
         if (geste.current !== moi) return
         setEnCours(false)
         setPrecision(avertissementPrecision(precisionM))
-        onChange({ type: 'position', point })
+        poser({ type: 'position', point })
         // « Près de … » : la commune la plus proche, calculée ici. Le fichier
         // de toute la France, le même pour tous : un fichier choisi selon la
         // position la dirait au serveur (revues S21). Sans lui, on s'en passe.
@@ -99,7 +119,7 @@ export function PointDeDepart({ origine, onChange, relocaliser = false, demander
               index.map((i) => i.commune),
               point,
             )
-            if (c !== undefined) onChange({ type: 'position', point, pres: c[0] })
+            if (c !== undefined) poser({ type: 'position', point, pres: c[0] })
           },
           () => undefined,
         )
@@ -110,7 +130,7 @@ export function PointDeDepart({ origine, onChange, relocaliser = false, demander
         setMessage(e instanceof Error ? t(e.message) : String(e))
       },
     )
-  }, [onChange])
+  }, [poser])
 
   useEffect(() => {
     if (!demander || dejaRelocalise.current) return

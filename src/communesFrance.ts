@@ -1,6 +1,7 @@
 import {
   departementsProches,
   indexerCommunes,
+  nomExact,
   type CommuneFrance,
   type CommuneIndexee,
   type Rectangle,
@@ -64,4 +65,17 @@ export function communesDeFrance(): Promise<CommuneIndexee[]> {
   )
   toutes.catch(() => (toutes = undefined))
   return toutes
+}
+
+/**
+ * La commune de ce nom exact dans ce département, à son point de la liste
+ * des communes (S441) : un seul fichier demandé, celui du département que la
+ * personne vient de nommer. Absente ou fichier en échec : `undefined`.
+ */
+export async function communeDuDepartement(nom: string, dep: string): Promise<CommuneFrance | undefined> {
+  try {
+    return (await departement(dep)).find((c) => nomExact(c, nom))
+  } catch {
+    return undefined
+  }
 }
