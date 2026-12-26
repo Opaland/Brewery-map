@@ -16,11 +16,18 @@ import { ouvrirFiltres, sansTuiles, versLaCarte } from './reseau'
  */
 const INSTANT = new Date('2026-10-17T15:00:00+02:00')
 
-// Comparaison exacte : la tolérance par défaut de Playwright (0,2 d'écart de
+// Comparaison serrée : la tolérance par défaut de Playwright (0,2 d'écart de
 // couleur par pixel) laissait passer une couleur de texte changée
 // (`--encre-douce`, alors #5f5447, → #5f5457 : 5 écrans verts ; en exact, 4 rouges, la
-// carte ne l'emploie pas). Les références venant de la même machine
-// que la comparaison, aucune tolérance n'est nécessaire (S240, §2).
+// carte ne l'emploie pas) (S240, §2).
+//
+// Pas tout à fait exacte depuis S464 (#495) : sur la même machine, le lissage
+// des coins arrondis varie d'un niveau de couleur sur 255 d'une exécution à
+// l'autre, et le test rougissait sans changement d'écran (deux fois le
+// 26/12). Mesuré avec le comparateur de Playwright : à 0,01, ce bruit passe,
+// et un texte décalé de 16 niveaux de bleu (le cas de S240) reste rouge, de 8
+// niveaux aussi ; de 4 niveaux, non. Écartés : 0,02 (8 niveaux passent) et
+// `maxDiffPixels` (un vrai pixel déplacé passerait). Table : docs/stories/S464.md.
 
 /**
  * La barre collée en bas (compte et bouton « Carte ») est peinte par-dessus
@@ -30,7 +37,7 @@ const INSTANT = new Date('2026-10-17T15:00:00+02:00')
  * est masquée dans les écrans pleins ; son texte et sa place sont tenus par
  * les e2e (uiux.spec.ts, raccourcis.spec.ts).
  */
-const exact = (page: Page) => ({ threshold: 0, maxDiffPixels: 0, mask: [page.locator('.barre-compte')] })
+const exact = (page: Page) => ({ threshold: 0.01, maxDiffPixels: 0, mask: [page.locator('.barre-compte')] })
 
 async function ouvrir(page: Page): Promise<void> {
   await page.clock.setFixedTime(INSTANT)
