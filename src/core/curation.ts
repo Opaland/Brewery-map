@@ -736,10 +736,16 @@ const ENTITES: Record<string, string> = {
   hellip: '…',
 }
 
+/** Un lien Markdown à adresse web ou relative au site : le texte en groupe 1. */
+const LIEN_MARKDOWN = /\[([^\]]*)\]\((?:https?:\/\/|\/)[^)\s]*\)/g
+
 /** Le texte lu d'une page : sans balises, entités décodées, sans accents ni casse, espaces réduits. */
 export function texteComparable(t: string): string {
   return normaliser(
     t
+      // web_fetch rend les liens en Markdown : seul le texte compte, jamais
+      // l'adresse, qui prouverait sinon un style ou une catégorie (S430, #453).
+      .replace(LIEN_MARKDOWN, '$1')
       .replace(/<[^>]*>/g, ' ')
       .replace(/&#(\d+);/g, (_, n: string) => String.fromCodePoint(Number(n)))
       .replace(/&#x([0-9a-f]+);/gi, (_, n: string) => String.fromCodePoint(parseInt(n, 16)))
