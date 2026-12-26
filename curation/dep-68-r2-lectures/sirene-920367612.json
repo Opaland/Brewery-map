@@ -1,0 +1,96 @@
+{
+ "candidat": "sirene:920367612",
+ "ajout": {
+  "fiche": {
+   "n": "Brasserie du Vallon",
+   "c": "Bollwiller",
+   "d": "68",
+   "lat": 47.8596,
+   "lon": 7.26137,
+   "km": 309,
+   "cat": 1,
+   "conf": "solide",
+   "note": "Bar et boutique à la brasserie, ouverts du mercredi au samedi, de 10 h à 22 h, avec des bières à la pression ; à d’autres moments, prendre rendez-vous.",
+   "addr": "2 rue de Soultz, 68540 Bollwiller",
+   "src": "https://brasserieduvallon.fr/a-propos/brasserie-visite-et-boutique-horaires-douverture-adresse-et-infos/",
+   "coordPrecision": "address",
+   "beers": [
+    {
+     "type": "ipa",
+     "libelle": "Pâtissière",
+     "url": "https://untappd.com/b/brasserie-du-vallon-patissiere/4295537"
+    },
+    {
+     "type": "ipa",
+     "libelle": "La Houblonnière",
+     "url": "https://untappd.com/b/brasserie-du-vallon-la-houblonniere/4882947"
+    },
+    {
+     "type": "sour",
+     "libelle": "La Bonne Barrique",
+     "url": "https://untappd.com/b/brasserie-du-vallon-la-bonne-barrique/5883202"
+    },
+    {
+     "type": "blanche",
+     "libelle": "Bière Au Pain D'a Cote",
+     "url": "https://untappd.com/b/brasserie-du-vallon-biere-au-pain-d-a-cote/5469689"
+    },
+    {
+     "type": "blonde",
+     "libelle": "Douceur Dorée",
+     "url": "https://untappd.com/b/brasserie-du-vallon-douceur-doree/4295542"
+    },
+    {
+     "type": "brune",
+     "libelle": "Ténébreuse",
+     "url": "https://untappd.com/b/brasserie-du-vallon-tenebreuse/5673575"
+    }
+   ],
+   "contact": {
+    "tel": "06 29 21 74 00",
+    "site": "https://brasserieduvallon.fr/",
+    "source": "https://brasserieduvallon.fr/",
+    "verifieLe": "2026-12-26"
+   },
+   "horaires": [
+    {
+     "nature": "accueil",
+     "source": "https://brasserieduvallon.fr/",
+     "mer": [
+      [
+       "10:00",
+       "22:00"
+      ]
+     ],
+     "jeu": [
+      [
+       "10:00",
+       "22:00"
+      ]
+     ],
+     "ven": [
+      [
+       "10:00",
+       "22:00"
+      ]
+     ],
+     "sam": [
+      [
+       "10:00",
+       "22:00"
+      ]
+     ],
+     "verifieLe": "2026-12-26"
+    }
+   ]
+  },
+  "verifieLe": "2026-12-26",
+  "sources": [
+   "https://brasserieduvallon.fr/a-propos/brasserie-visite-et-boutique-horaires-douverture-adresse-et-infos/",
+   "https://brasserieduvallon.fr/",
+   "https://data.geopf.fr/geocodage/search?q=2+rue+de+Soultz%2C+68540+Bollwiller&limit=5"
+  ],
+  "extrait": "j’ai maintenant 8 bières pressions différentes dispo au bar",
+  "choix": "Lu le 26/12 sur le site (copyright 2026). Portable : seule ligne publiée par la brasserie. D’anciens horaires d’annuaires sont écartés. Hydromels écartés des bières."
+ }
+}

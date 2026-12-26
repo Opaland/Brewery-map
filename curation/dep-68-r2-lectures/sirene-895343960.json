@@ -1,0 +1,80 @@
+{
+ "candidat": "sirene:895343960",
+ "ajout": {
+  "fiche": {
+   "n": "Brasserie du Réservoir",
+   "c": "Oltingue",
+   "d": "68",
+   "lat": 47.48915,
+   "lon": 7.3938,
+   "km": 285.3,
+   "cat": 1,
+   "conf": "solide",
+   "note": "Bar, biergarten et boutique à la brasserie, avec quatre bières à la pression. Jeudi et vendredi en été ; en hiver, son site écrit « seulement le vendredi » mais annonçait aussi, en décembre 2026, les jeudis de 17 h à 21 h 30.",
+   "addr": "50 rue Principale, 68480 Oltingue",
+   "src": "https://www.brasseriedureservoir.fr/la-brasserie/",
+   "coordPrecision": "address",
+   "beers": [
+    {
+     "type": "lager",
+     "libelle": "Egen’s Pils",
+     "url": "https://www.brasseriedureservoir.fr/produit/egens-pils/"
+    },
+    {
+     "type": "blanche",
+     "libelle": "La Claudine",
+     "url": "https://www.brasseriedureservoir.fr/produit/la-claudine/"
+    },
+    {
+     "type": "ipa",
+     "libelle": "Nelson Gewurtz",
+     "url": "https://www.brasseriedureservoir.fr/produit/nelson-gewurtz/"
+    },
+    {
+     "type": "brune",
+     "libelle": "Robert Porter",
+     "url": "https://www.brasseriedureservoir.fr/produit/robert-porter/"
+    },
+    {
+     "type": "autre",
+     "libelle": "Peter Cascade",
+     "url": "https://www.brasseriedureservoir.fr/produit/peter-cascade/"
+    },
+    {
+     "type": "ipa",
+     "libelle": "Walter",
+     "url": "https://www.brasseriedureservoir.fr/produit/walter-white-ipa/"
+    }
+   ],
+   "contact": {
+    "site": "https://www.brasseriedureservoir.fr/",
+    "untappd": "https://untappd.com/w/brasserie-du-reservoir/506838",
+    "source": "https://untappd.com/w/brasserie-du-reservoir/506838",
+    "verifieLe": "2026-12-26"
+   },
+   "horaires": [
+    {
+     "nature": "accueil",
+     "source": "https://www.brasseriedureservoir.fr/la-brasserie/",
+     "ven": "heures-non-precisees",
+     "remarque": "Le jeudi est à vérifier en hiver : le site se contredit.",
+     "lun": [],
+     "mar": [],
+     "mer": [],
+     "jeu": "heures-non-precisees",
+     "sam": [],
+     "dim": [],
+     "verifieLe": "2026-12-26"
+    }
+   ]
+  },
+  "verifieLe": "2026-12-26",
+  "sources": [
+   "https://www.brasseriedureservoir.fr/la-brasserie/",
+   "https://untappd.com/w/brasserie-du-reservoir/506838",
+   "https://data.geopf.fr/geocodage/search?q=50+rue+Principale%2C+68480+Oltingue&limit=5"
+  ],
+  "extrait": "Vous pouvez y acheter nos bières en vente directe et aussi les déguster sur place (4 bières différentes à la pression)",
+  "choix": "Lu le 26/12 sur le site. Aucun téléphone : le seul numéro lu (office du Sundgau) est celui de l’office. Le site donne les jours sans les heures ; l’office ajoute des heures et le samedi en été, ce qui contredit le site : seul le site est repris. Cidre écarté des bières. Jeudi d’hiver : la page de la brasserie (« seulement le vendredi ») contredit l’actualité du 13/12/2026 (https://www.brasseriedureservoir.fr/actualites/, « Ouverture tous les jeudis de 17h à 21h30 »). Samedi exclu par le site."
+ }
+}

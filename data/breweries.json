@@ -37151,5 +37151,248 @@
     "verifieLe": "2026-12-25"
    }
   ]
+ },
+ {
+  "n": "Brasserie du Réservoir",
+  "c": "Oltingue",
+  "d": "68",
+  "lat": 47.48915,
+  "lon": 7.3938,
+  "km": 285.3,
+  "cat": 1,
+  "conf": "solide",
+  "note": "Bar, biergarten et boutique à la brasserie, avec quatre bières à la pression. Jeudi et vendredi en été ; en hiver, son site écrit « seulement le vendredi » mais annonçait aussi, en décembre 2026, les jeudis de 17 h à 21 h 30.",
+  "addr": "50 rue Principale, 68480 Oltingue",
+  "src": "https://www.brasseriedureservoir.fr/la-brasserie/",
+  "coordPrecision": "address",
+  "beers": [
+   {
+    "type": "lager",
+    "libelle": "Egen’s Pils",
+    "url": "https://www.brasseriedureservoir.fr/produit/egens-pils/"
+   },
+   {
+    "type": "blanche",
+    "libelle": "La Claudine",
+    "url": "https://www.brasseriedureservoir.fr/produit/la-claudine/"
+   },
+   {
+    "type": "ipa",
+    "libelle": "Nelson Gewurtz",
+    "url": "https://www.brasseriedureservoir.fr/produit/nelson-gewurtz/"
+   },
+   {
+    "type": "brune",
+    "libelle": "Robert Porter",
+    "url": "https://www.brasseriedureservoir.fr/produit/robert-porter/"
+   },
+   {
+    "type": "autre",
+    "libelle": "Peter Cascade",
+    "url": "https://www.brasseriedureservoir.fr/produit/peter-cascade/"
+   },
+   {
+    "type": "ipa",
+    "libelle": "Walter",
+    "url": "https://www.brasseriedureservoir.fr/produit/walter-white-ipa/"
+   }
+  ],
+  "verifieLe": "2026-12-26",
+  "contact": {
+   "site": "https://www.brasseriedureservoir.fr/",
+   "untappd": "https://untappd.com/w/brasserie-du-reservoir/506838",
+   "source": "https://untappd.com/w/brasserie-du-reservoir/506838",
+   "verifieLe": "2026-12-26"
+  },
+  "horaires": [
+   {
+    "nature": "accueil",
+    "lun": [],
+    "mar": [],
+    "mer": [],
+    "jeu": "heures-non-precisees",
+    "ven": "heures-non-precisees",
+    "sam": [],
+    "dim": [],
+    "remarque": "Le jeudi est à vérifier en hiver : le site se contredit.",
+    "source": "https://www.brasseriedureservoir.fr/la-brasserie/",
+    "verifieLe": "2026-12-26"
+   }
+  ]
+ },
+ {
+  "n": "Brasserie Nagala",
+  "c": "Bourbach-le-Bas",
+  "d": "68",
+  "lat": 47.77504,
+  "lon": 7.05771,
+  "km": 292.2,
+  "cat": 2,
+  "conf": "solide",
+  "note": "Vente à emporter à la brasserie, du mardi au samedi l’après-midi ou sur rendez-vous ; des dégustations sur réservation le vendredi (à la brasserie ou au marché paysan de Bourbach-le-Bas) et le samedi.",
+  "addr": "2 rue de Masevaux, 68290 Bourbach-le-Bas",
+  "src": "https://www.brasserie-nagala.fr/",
+  "coordPrecision": "address",
+  "beers": [
+   {
+    "type": "blonde",
+    "libelle": "Bière Blonde",
+    "url": "https://www.brasserie-nagala.fr/biere-artisanale/blonde/"
+   },
+   {
+    "type": "ipa",
+    "libelle": "Bière IPA",
+    "url": "https://www.brasserie-nagala.fr/biere-artisanale/ipa/"
+   },
+   {
+    "type": "blanche",
+    "libelle": "Bière Blanche",
+    "url": "https://www.brasserie-nagala.fr/biere-artisanale/blanche/"
+   },
+   {
+    "type": "brune",
+    "libelle": "Bière Brune",
+    "url": "https://www.brasserie-nagala.fr/biere-artisanale/brune/"
+   },
+   {
+    "type": "ambree",
+    "libelle": "Bière Ambrée",
+    "url": "https://www.brasserie-nagala.fr/biere-artisanale/ambree/"
+   },
+   {
+    "type": "autre",
+    "libelle": "Bière Triple",
+    "url": "https://www.brasserie-nagala.fr/biere-artisanale/triple/"
+   }
+  ],
+  "verifieLe": "2026-12-26",
+  "contact": {
+   "tel": "06 38 19 52 00",
+   "site": "https://www.brasserie-nagala.fr/",
+   "source": "https://www.brasserie-nagala.fr/",
+   "verifieLe": "2026-12-26"
+  },
+  "horaires": [
+   {
+    "nature": "vente",
+    "mar": [
+     [
+      "15:00",
+      "18:00"
+     ]
+    ],
+    "mer": [
+     [
+      "15:00",
+      "18:00"
+     ]
+    ],
+    "jeu": [
+     [
+      "15:00",
+      "18:00"
+     ]
+    ],
+    "ven": [
+     [
+      "15:00",
+      "19:00"
+     ]
+    ],
+    "sam": [
+     [
+      "15:00",
+      "19:00"
+     ]
+    ],
+    "remarque": "Les horaires peuvent changer selon les saisons.",
+    "source": "https://www.brasserie-nagala.fr/",
+    "verifieLe": "2026-12-26"
+   }
+  ]
+ },
+ {
+  "n": "Brasserie du Vallon",
+  "c": "Bollwiller",
+  "d": "68",
+  "lat": 47.8596,
+  "lon": 7.26137,
+  "km": 309.0,
+  "cat": 1,
+  "conf": "solide",
+  "note": "Bar et boutique à la brasserie, ouverts du mercredi au samedi, de 10 h à 22 h, avec des bières à la pression ; à d’autres moments, prendre rendez-vous.",
+  "addr": "2 rue de Soultz, 68540 Bollwiller",
+  "src": "https://brasserieduvallon.fr/a-propos/brasserie-visite-et-boutique-horaires-douverture-adresse-et-infos/",
+  "coordPrecision": "address",
+  "beers": [
+   {
+    "type": "ipa",
+    "libelle": "Pâtissière",
+    "url": "https://untappd.com/b/brasserie-du-vallon-patissiere/4295537"
+   },
+   {
+    "type": "ipa",
+    "libelle": "La Houblonnière",
+    "url": "https://untappd.com/b/brasserie-du-vallon-la-houblonniere/4882947"
+   },
+   {
+    "type": "sour",
+    "libelle": "La Bonne Barrique",
+    "url": "https://untappd.com/b/brasserie-du-vallon-la-bonne-barrique/5883202"
+   },
+   {
+    "type": "blanche",
+    "libelle": "Bière Au Pain D'a Cote",
+    "url": "https://untappd.com/b/brasserie-du-vallon-biere-au-pain-d-a-cote/5469689"
+   },
+   {
+    "type": "blonde",
+    "libelle": "Douceur Dorée",
+    "url": "https://untappd.com/b/brasserie-du-vallon-douceur-doree/4295542"
+   },
+   {
+    "type": "brune",
+    "libelle": "Ténébreuse",
+    "url": "https://untappd.com/b/brasserie-du-vallon-tenebreuse/5673575"
+   }
+  ],
+  "verifieLe": "2026-12-26",
+  "contact": {
+   "tel": "06 29 21 74 00",
+   "site": "https://brasserieduvallon.fr/",
+   "source": "https://brasserieduvallon.fr/",
+   "verifieLe": "2026-12-26"
+  },
+  "horaires": [
+   {
+    "nature": "accueil",
+    "mer": [
+     [
+      "10:00",
+      "22:00"
+     ]
+    ],
+    "jeu": [
+     [
+      "10:00",
+      "22:00"
+     ]
+    ],
+    "ven": [
+     [
+      "10:00",
+      "22:00"
+     ]
+    ],
+    "sam": [
+     [
+      "10:00",
+      "22:00"
+     ]
+    ],
+    "source": "https://brasserieduvallon.fr/",
+    "verifieLe": "2026-12-26"
+   }
+  ]
  }
 ]

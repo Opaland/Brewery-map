@@ -14,7 +14,7 @@ d’accueil. La définition revient à Cédric (`docs/DECISIONS.md`).
 
 | | Fiches | Complètes | Sans source | À confirmer | Sans site | Sans adresse vérifiée | Sans téléphone | Sans horaires | Sans bières |
 |---|---|---|---|---|---|---|---|---|---|
-| **Total** | 975 | 24 (2 %) | 42 | 356 | 298 | 365 | 508 | 638 | 778 |
+| **Total** | 978 | 26 (3 %) | 42 | 356 | 298 | 365 | 509 | 638 | 778 |
 | 01 · Ain | 14 | 0 (0 %) | 5 | 8 | 9 | 14 | 10 | 13 | 11 |
 | 02 · Aisne | 3 | 0 (0 %) | 0 | 0 | 0 | 1 | 0 | 2 | 3 |
 | 03 · Allier | 4 | 0 (0 %) | 0 | 0 | 0 | 0 | 0 | 2 | 4 |
@@ -82,7 +82,7 @@ d’accueil. La définition revient à Cédric (`docs/DECISIONS.md`).
 | 65 · Hautes-Pyrénées | 7 | 0 (0 %) | 0 | 3 | 2 | 1 | 3 | 3 | 4 |
 | 66 · Pyrénées-Orientales | 5 | 0 (0 %) | 0 | 2 | 2 | 2 | 2 | 4 | 5 |
 | 67 · Bas-Rhin | 26 | 0 (0 %) | 0 | 7 | 5 | 2 | 10 | 19 | 24 |
-| 68 · Haut-Rhin | 19 | 0 (0 %) | 0 | 6 | 6 | 3 | 8 | 11 | 19 |
+| 68 · Haut-Rhin | 22 | 2 (9 %) | 0 | 6 | 6 | 3 | 9 | 11 | 19 |
 | 69 · Rhône | 43 | 1 (2 %) | 10 | 16 | 24 | 30 | 32 | 33 | 31 |
 | 70 · Haute-Saône | 4 | 0 (0 %) | 0 | 3 | 2 | 1 | 2 | 2 | 4 |
 | 71 · Saône-et-Loire | 8 | 0 (0 %) | 4 | 6 | 6 | 7 | 7 | 8 | 6 |

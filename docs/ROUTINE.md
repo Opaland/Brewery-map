@@ -14,7 +14,7 @@ où reprendre.
 | Département en cours | relances, la plus ancienne d'abord : la prochaine est la suivante des autres « à relancer » (la plus ancienne d'abord) |
 | Essais sur ce département | 0 |
 | Issue du département | aucune ouverte pour les relances sans fiche ; #311 (Jura) et #308 (le 90) attendent Cédric |
-| Dernier département terminé | relance du Bas-Rhin, 67-r2 (25/12) : Brasserie Meteor (Hochfelden, catégorie 2, au centre de la commune : « 1b » absent de la BAN) et Brasserie La Houblonnière (Wingersheim les Quatre Bans, catégorie 2, d'après Visit Alsace) ; **975 fiches dans 94 départements**, OSM à 523. La Narcose, La Saint-Pierre et Le Refuge « à relancer » (rien de daté de moins de deux ans, ou site en 403) ; 3 Mâts en liquidation (#447, son point OSM attend Cédric) ; #448, fériés d'Alsace-Moselle (persona Hugo). Suivante : 68-r2 (Haut-Rhin) |
+| Dernier département terminé | relance du Haut-Rhin, 68-r2 (26/12) : Brasserie du Réservoir (Oltingue), Brasserie du Vallon (Bollwiller) et Brasserie Nagala (Bourbach-le-Bas, catégorie 2 : dégustation sur réservation) ; **978 fiches dans 94 départements**, OSM à 522. Les trois candidats « à relancer » sont tous entrés. Persona Hugo : #456 (« La source ne dit pas quand elle rouvre » à tort). Suivante : la relance « à relancer » la plus ancienne après 68-r2, d'après l'ordre des campagnes d'`docs/SPRINTS.md` |
 
 **File** : les relances « à relancer », un département par jour, puis
 compléter les fiches existantes (téléphones, horaires, bières).
