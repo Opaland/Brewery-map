@@ -3388,3 +3388,7 @@ Une fiche ouverte pose une entrée dans l'historique du navigateur, sans changer
 ## S436 — « Ouvertes maintenant » *(26/12, revue stratégique, Hugo)*
 
 Une case « Ouvertes maintenant » dans les filtres, jumelle de « Ouvertes ce week-end » : elle ne garde que les brasseries dont les horaires publiés couvrent la minute en cours, dit combien de fiches elle peut juger, et pourquoi la liste est vide. La ligne de liste dit la vente quand elle seule est ouverte (relecture de Hugo : le filtre gardait des lignes « Fermé »). L'instant jugé ne bouge pas tant qu'une fiche est ouverte ; les formateurs de date de `horaires.ts` sont construits une fois (revue adverse). Story : `docs/stories/S436.md`.
+
+## S450 — Un changelog en quatre rubriques *(26/12, demande de Cédric)*
+
+`CHANGELOG.md` : feature, enabler, bug, technical enabler, l'application à part du moteur. Numéro S450, pour ne pas heurter les sessions menées en parallèle. Story : `docs/stories/S450.md`.
