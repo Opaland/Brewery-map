@@ -28,6 +28,7 @@ import {
   normaliser,
   plusProche,
   videAussiSans,
+  videParLeTexte,
   rechercher,
   rechercherPartout,
   compterParDepartement,
@@ -111,6 +112,7 @@ function texteDuCompte(
   ouvertesMaintenant = false,
   videSansMaintenant = false,
   departementLieEnAttente = false,
+  videParTexte = false,
   accueilSeul = false,
 ): string {
   // Toutes catégories décochées : c'est la seule cause, la dire (revue
@@ -179,6 +181,17 @@ function texteDuCompte(
     // disait pas que le fichier s'arrête loin de là (S21).
     // Un département choisi qui ne garde rien dit que ce sont les filtres
     // (revue adverse S31 : le menu annonce « (0) », le compte ne disait pas pourquoi).
+    // Sauf quand ce sont les mots tapés qui la vident (« Vannes » dans le
+    // Morbihan) : rien n'est coché, et le message envoyait aux filtres
+    // (Marie, S466, #501).
+    if (n === 0 && departement !== undefined && videParTexte) {
+      // Le texte tapé n'est pas cité : le compte est une région vivante,
+      // qui se serait redite à chaque frappe, et un long collage débordait
+      // la barre (revue adverse S481).
+      return t('Aucune brasserie du département {dep} ne correspond à votre recherche. Effacez-la pour revoir ses brasseries.', {
+        dep: libelleDepartement(departement),
+      })
+    }
     if (n === 0 && departement !== undefined) {
       return t('Aucune brasserie dans le département {dep} avec ces filtres : décochez-en dans « Plus de filtres ».', {
         dep: libelleDepartement(departement),
@@ -715,6 +728,11 @@ export function App({
     },
     [resultats, cherchees, criteres],
   )
+  // Dans un département, les mots tapés qui vident la liste à eux seuls (S481).
+  const videParTexte = useMemo(
+    () => resultats.length === 0 && criteres.departement !== undefined && videParLeTexte(cherchees, criteres),
+    [resultats, cherchees, criteres],
+  )
   const videSansCarnet = useMemo(
     () => resultats.length === 0 && criteres.exclure !== undefined && videAussiSans(cherchees, criteres, 'exclure'),
     [resultats, cherchees, criteres],
@@ -738,9 +756,13 @@ export function App({
   // Ma tournée (S27) : les favoris encore présents, de proche en proche. Pas
   // de tournée sans toutes les fiches : les favoris de la suite en seraient
   // absents, sans le dire (S294, revue adverse).
+  // Les mêmes fiches pour le texte à partager (S482).
+  const fichesFavorites = useMemo(
+    () => (suite.etat === 'pret' ? fichesEnActivite(toutes).filter((b) => ensembleFavoris.has(b.n)) : []),
+    [toutes, ensembleFavoris, suite.etat],
+  )
   const tournee = useMemo(() => {
-    const etapes =
-      suite.etat === 'pret' ? fichesEnActivite(toutes).filter((b) => ensembleFavoris.has(b.n)) : []
+    const etapes = fichesFavorites
     const ordre = ordonnerTournee(etapes, origine.point)
     return {
       etapes: ordre.map((b) => b.n),
@@ -749,7 +771,7 @@ export function App({
       lien: lienTournee(ordre),
       total: etapes.length,
     }
-  }, [toutes, ensembleFavoris, origine, suite.etat])
+  }, [fichesFavorites, origine])
   const partout = rechercherPartout({ texte, ...(departement === undefined ? {} : { departement }), ...(carnet === undefined ? {} : { carnet }) })
   // Avec sa raison, et aussi hors du mode « seulement » : un favori hors du
   // rayon passait pour disparu (S301, issue #53).
@@ -1302,6 +1324,7 @@ export function App({
               versionFuture={stockage.versionFuture}
               onEffacer={toutEffacer}
               tournee={tournee}
+              fichesFavorites={fichesFavorites}
               nbVisites={visites.filter((v) => nomsCherches.has(v.nom)).length}
               pasVisitees={pasVisitees}
               onPasVisitees={setPasVisitees}
@@ -1555,6 +1578,7 @@ export function App({
             ouvertesMaintenant,
             videSansMaintenant,
             suite.etat === 'attente' && departementLie !== undefined && departementChoisi === departementLie,
+            videParTexte,
             accueilSeul,
           )}
           {carnetSeulement && resultats.length > 0 ? ` ${phraseCarnetCacheParOsm(nbCarnetCacheParOsm)}` : ''}

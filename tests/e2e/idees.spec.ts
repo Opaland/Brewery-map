@@ -97,6 +97,57 @@ test('un département qui n’a que des fiches OSM, puis OSM décoché : le choi
   await expect(page.getByTestId('compte')).toContainText('à moins de 30 km')
 })
 
+test('S483 (#509) : le menu de partage refuse ; le lien se replie sur la copie, et une seconde copie se redit', async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, 'share', {
+      value: () => Promise.reject(new DOMException('refusé', 'NotAllowedError')),
+      configurable: true,
+    })
+  })
+  await page.goto('/')
+  await releverCopies(page)
+  await page.locator('button.ligne').first().click()
+  const etat = page.getByTestId('partage-etat')
+  await page.getByTestId('bouton-partager').click()
+  await expect(etat).toHaveText('Lien copié.')
+  expect(await derniereCopie(page)).toMatch(/^http:\/\/localhost:4317\/#fiche=[^&?]+$/)
+  // Second geste : un nouveau nœud, que la région vivante redit (S317).
+  await etat.evaluate((e) => {
+    ;(window as unknown as { redit: number }).redit = 0
+    new MutationObserver((m) => {
+      ;(window as unknown as { redit: number }).redit += m.length
+    }).observe(e, { childList: true })
+  })
+  await page.getByTestId('bouton-partager').click()
+  await expect.poll(() => page.evaluate(() => (window as unknown as { redit: number }).redit)).toBeGreaterThan(0)
+  await expect(etat).toHaveText('Lien copié.')
+  // Troisième geste, menu refermé : l'ancien « Lien copié. » ne reste pas.
+  await page.evaluate(() => {
+    Object.defineProperty(navigator, 'share', {
+      value: () => Promise.reject(new DOMException('annulé', 'AbortError')),
+      configurable: true,
+    })
+  })
+  await page.getByTestId('bouton-partager').click()
+  await expect(etat).toHaveText('')
+})
+
+test('S483 : le menu de partage refermé ; rien n’est dit, rien n’est copié', async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, 'share', {
+      value: () => Promise.reject(new DOMException('annulé', 'AbortError')),
+      configurable: true,
+    })
+  })
+  await page.goto('/')
+  await releverCopies(page)
+  await page.locator('button.ligne').first().click()
+  await page.getByTestId('bouton-partager').click()
+  await expect(page.getByTestId('bouton-partager')).toBeVisible()
+  await expect(page.getByTestId('partage-etat')).toHaveText('')
+  expect(await derniereCopie(page)).toBe('')
+})
+
 test('ni menu de partage ni presse-papiers : l’écran le dit (revue S27)', async ({ page }) => {
   const erreurs: string[] = []
   page.on('pageerror', (e) => erreurs.push(e.message))

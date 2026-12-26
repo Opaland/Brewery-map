@@ -26,6 +26,9 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 - S434 : la ligne de la liste dit jusqu'à quand c'est ouvert, ou quand ça rouvre.
 - S436 : la case « Ouvertes maintenant ».
 - S454 : une nouvelle peinture, « L'étiquette » : un filtre coché se voit à son bord à l'encre, un filet remplace les ombres, l'en-tête est d'un cuivre uni, « À confirmer » est un anneau creux.
+- S483 : « Partager » d'une fiche copie le lien quand le menu de partage du téléphone refuse, au lieu de ne rien faire.
+- S482 : « Partager la liste en texte » dans « Mes favoris » : noms, communes, adresses et liens, pour une messagerie.
+- S481 : dans un département, une recherche qui ne trouve rien le dit, au lieu de renvoyer aux filtres.
 - S480 : en anglais, la raison d'un point OpenStreetMap n'est plus suivie de « (in French) » : l'application la traduit. L'affichette de comptoir reste entièrement en français.
 - S466 : le bouton d'une page de département ouvre l'application sur ce département, au lieu du départ par défaut ; l'accueil déclare son adresse canonique.
 - S468 : avec « Boire sur place », « Ouvertes ce week-end » et « Ouvertes maintenant » ne gardent que les brasseries dont l'accueil ouvre ; une boutique ouverte ne suffit plus.

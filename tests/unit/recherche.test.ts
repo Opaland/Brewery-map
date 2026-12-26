@@ -11,6 +11,7 @@ import {
   rechercher,
   rechercherPartout,
   videAussiSans,
+  videParLeTexte,
   raisonsDEcart,
   libelleRaison,
   favorisASignaler,
@@ -635,5 +636,37 @@ describe('S468 (#467) : avec « Boire sur place », l’ouverture se juge sur l�
     expect(libelleRaison({ type: 'maintenant', motif: 'fermee', accueil: true })).toBe('accueil fermé à cette heure d’après ses horaires')
     // Sans horaires du tout : la phrase d'avant reste vraie, sans « accueil ».
     expect(raisonsDEcart(avec(undefined), { ...base, categories: surPlace, weekEnd })).toEqual([{ type: 'week-end', motif: 'sans-horaires' }])
+  })
+})
+
+// S481 (#501) : dans un département, « Vannes » ne trouve rien ; ce sont les mots tapés, pas les filtres.
+describe('videParLeTexte', () => {
+  // Le département de la première fiche de l'échantillon : il a des brasseries.
+  const uneFiche = TOUTES[0]
+  const dep = { ...base, departement: uneFiche.d }
+  it('aucune brasserie du département ne répond aux mots : le texte est la cause', () => {
+    const cherche = { ...dep, texte: 'zzzzqx' }
+    expect(rechercher(TOUTES, dep).length).toBeGreaterThan(0)
+    expect(rechercher(TOUTES, cherche)).toHaveLength(0)
+    expect(videParLeTexte(TOUTES, cherche)).toBe(true)
+  })
+  it('sans texte, ou avec des espaces seuls, même liste vidée par les filtres : jamais la cause', () => {
+    expect(videParLeTexte(TOUTES, { ...dep, categories: [] })).toBe(false)
+    expect(videParLeTexte(TOUTES, { ...dep, categories: [], texte: '   ' })).toBe(false)
+  })
+  it('une brasserie nommée, cachée par une case décochée : ce sont les filtres, pas le texte (revue adverse)', () => {
+    const cachee = { ...dep, texte: uneFiche.n, categories: TOUTES_CATEGORIES.filter((c) => c !== uneFiche.cat) }
+    expect(rechercher(TOUTES, { ...dep, texte: uneFiche.n }).map((r) => r.brasserie.n)).toContain(uneFiche.n)
+    expect(rechercher(TOUTES, cachee)).toHaveLength(0)
+    expect(videParLeTexte(TOUTES, cachee)).toBe(false)
+  })
+  it('un texte qui trouve : rien à accuser', () => {
+    expect(videParLeTexte(TOUTES, { ...dep, texte: uneFiche.n })).toBe(false)
+  })
+  it('les mots ne trouvent rien ET aucune catégorie : le texte reste la cause dite', () => {
+    expect(videParLeTexte(TOUTES, { ...dep, categories: [], texte: 'zzzzqx' })).toBe(true)
+  })
+  it('un département sans aucune fiche : rien à dire du texte', () => {
+    expect(videParLeTexte(TOUTES, { ...base, departement: 'ZZ', texte: 'zzzzqx' })).toBe(false)
   })
 })
