@@ -7,14 +7,25 @@ import { formaterDistance } from './core/distance'
 import { etatDeLaLigne } from './core/horaires'
 import { citeDesHoraires, idFiche, libelleVerification } from './core/fiche'
 import { estDeOsm, noteCitee, noteDeLigne } from './core/osm-france'
-import type { Resultat } from './core/recherche'
+import { GROUPES, titreDuGroupe, type Groupe, type Moment, type Resultat } from './core/recherche'
 import type { Brasserie } from './core/schema'
 import { useMinute } from './crochets'
 import { Fiche } from './Fiche'
 import { mouvementReduit } from './mouvement'
+import { NIVEAU_DE_FICHE } from './niveau'
+
+/** Un identifiant par groupe (S487), écrit en toutes lettres : l'audit des e2e le retrouve. */
+const TESTID_GROUPE: Readonly<Record<Groupe, string>> = {
+  ouvertes: 'groupe-ouvertes',
+  inconnus: 'groupe-inconnus',
+  'a-confirmer': 'groupe-a-confirmer',
+  fermees: 'groupe-fermees',
+}
 
 interface Props {
   resultats: readonly Resultat[]
+  /** Le moment choisi sous « Quand ? » (S487) : la liste se range en groupes titrés. */
+  moment?: Moment | undefined
   selection: string | null
   /** Change à chaque choix fait sur la carte : le focus va sur la ligne. */
   focaliser?: number
@@ -35,6 +46,7 @@ interface Props {
 
 export function Liste({
   resultats,
+  moment,
   selection,
   focaliser = 0,
   versYAller = 0,
@@ -47,13 +59,17 @@ export function Liste({
   onEcrireNote = () => undefined,
   onImprimer = () => undefined,
 }: Props) {
-  const liste = useRef<HTMLOListElement>(null)
+  // La liste entière : un `<ol>` sans moment, un bloc de groupes avec (S487).
+  const liste = useRef<HTMLOListElement & HTMLDivElement>(null)
   // L'état « maintenant » de chaque ligne suit l'heure (S295, Hugo).
   const instant = useMinute()
   // Une fois par ligne et par minute, pas à chaque rendu (revue adverse S295).
+  // Avec « ce soir », « samedi » ou « dimanche », la ligne dit les horaires
+  // de ce moment, à la place de l'état de maintenant (S487, CA7).
+  const momentDuJour = moment === undefined || moment.quand === 'maintenant' ? undefined : moment
   const etats = useMemo(
-    () => new Map(resultats.map((r) => [r.brasserie.n, etatDeLaLigne(r.brasserie, instant)])),
-    [resultats, instant],
+    () => new Map(resultats.map((r) => [r.brasserie.n, etatDeLaLigne(r.brasserie, instant, momentDuJour)])),
+    [resultats, instant, momentDuJour],
   )
 
   // La ligne choisie et sa fiche dépliée sont amenées à l'écran — depuis la
@@ -119,153 +135,187 @@ export function Liste({
     // Sans liste de dépendances : `refermer` change à chaque rendu, et
     // reposer un écouteur ne coûte rien.
   })
-  return (
-    <ol
-      ref={liste}
-      className="liste"
-      aria-label={t('Brasseries, de la plus proche à la plus lointaine')}
-      data-testid="liste"
-    >
-      {resultats.map(({ brasserie, distanceKm }) => {
-        const ouverte = selection === brasserie.n
-        const favori = favoris.has(brasserie.n)
-        const visite = visites.get(brasserie.n)
-        return (
-          <li key={brasserie.n} className={ouverte ? 'ouverte' : undefined}>
-            <button
-              type="button"
-              className={`ligne cat-${String(brasserie.cat)}`}
-              aria-expanded={ouverte}
-              aria-controls={ouverte ? idFiche(brasserie.n) : undefined}
-              data-nom={brasserie.n}
-              onClick={() => {
-                onChoisir(brasserie.n)
-              }}
-            >
-              <span className="ligne-nom">
-                {brasserie.n}
-                {favori && (
-                  <span className="ligne-favori" data-testid="marque-favori">
-                    {' '}
-                    <Icone nom="favori" />
-                    <span className="lecteur-seul">{t('(favori)')}</span>
-                  </span>
-                )}
-                {notes.has(brasserie.n) && (
-                  <span className="ligne-visite" data-testid="marque-note">
-                    {' '}
-                    <Icone nom="note" />
-                    <span className="lecteur-seul">{t('(avec ma note)')}</span>
-                  </span>
-                )}
-                {visite !== undefined && (
-                  <span className="ligne-visite" data-testid="marque-visite">
-                    {' '}
-                    <Icone nom="visite" />
-                    <span className="lecteur-seul">{t('(visitée le {date})', { date: libelleVerification(visite) })}</span>
-                  </span>
-                )}
+  const ligne = ({ brasserie, distanceKm }: Resultat) => {
+    const ouverte = selection === brasserie.n
+    const favori = favoris.has(brasserie.n)
+    const visite = visites.get(brasserie.n)
+    return (
+      <li key={brasserie.n} className={ouverte ? 'ouverte' : undefined}>
+        <button
+          type="button"
+          className={`ligne cat-${String(brasserie.cat)}`}
+          aria-expanded={ouverte}
+          aria-controls={ouverte ? idFiche(brasserie.n) : undefined}
+          data-nom={brasserie.n}
+          onClick={() => {
+            onChoisir(brasserie.n)
+          }}
+        >
+          <span className="ligne-nom">
+            {brasserie.n}
+            {favori && (
+              <span className="ligne-favori" data-testid="marque-favori">
+                {' '}
+                <Icone nom="favori" />
+                <span className="lecteur-seul">{t('(favori)')}</span>
               </span>
-              {/* Les virgules invisibles : des pauses à l'écoute entre les
-                  parties du nom lu (revue Inès S18). */}
-              <span className="lecteur-seul">, </span>
-              <span className="ligne-lieu">
-                {brasserie.c} ({brasserie.d}) ·{' '}
-                <span className="ligne-distance">{formaterDistance(distanceKm)}</span>
-              </span>
-              {etats.get(brasserie.n) !== undefined && (
-                <>
-                  <span className="lecteur-seul">, </span>
-                  <span className="ligne-ouvert" data-testid="ligne-ouvert">
-                    {etats.get(brasserie.n)}
-                  </span>
-                </>
-              )}
-              {/* Sans grille, mais la citation dit des heures : la ligne ne les
-                  porte plus, elle dit où les lire, sans rien promettre de
-                  l'ouverture (Hugo, revue S486 ; `citeDesHoraires`, S383). */}
-              {etats.get(brasserie.n) === undefined &&
-                brasserie.cat !== 0 &&
-                brasserie.horaires === undefined &&
-                brasserie.fermee === undefined &&
-                citeDesHoraires(brasserie.note) && (
-                  <>
-                    <span className="lecteur-seul">, </span>
-                    <span className="ligne-ouvert" data-testid="ligne-horaires-en-fiche">
-                      {t('Horaires à lire dans la fiche')}
-                    </span>
-                  </>
-                )}
-              <span className="lecteur-seul">, </span>
-              <span className={`badge cat-${String(brasserie.cat)}`}>
-                <span className="pastille" aria-hidden="true" />
-                {t(CATEGORIES[brasserie.cat])}
-                {/* Distincte du vérifié sans ouvrir la fiche (revue persona S25). */}
-                {estDeOsm(brasserie) && (
-                  <span className="badge-osm" data-testid="badge-osm">
-                    {' '}
-                    · OpenStreetMap
-                  </span>
-                )}
-                {/* Décision #39 : la confiance faible dit quoi faire, dès la ligne. */}
-                {brasserie.conf === 'faible' && (
-                  <span className="badge-verifier" data-testid="badge-verifier">
-                    {' '}
-                    {t('Vérifiez avant d’y aller.')}
-                  </span>
-                )}
-                {/* Décision #35 : une fiche fermée ne paraît que cherchée par son nom. */}
-                {brasserie.fermee !== undefined && (
-                  <span className="badge-fermee" data-testid="badge-fermee">
-                    {' '}
-                    · {t('fermée')}
-                  </span>
-                )}
-              </span>
-              {/*
-                S486 (#472, choix de Cédric du 26/12 : « Raison courte seule ») :
-                la citation « Ce que dit la source » n'est plus sur la ligne,
-                la fiche la dit. La raison d'un « À confirmer » y reste
-                (AGENTS.md §0 : « avec sa raison »), entière dans le DOM,
-                donc dans le nom lu ; le CSS n'en peint qu'une ligne tant que
-                la ligne est fermée.
-              */}
-              {brasserie.cat === 0 && (
-                <>
-                  <span className="lecteur-seul">, </span>
-                  <span className="ligne-note">
-                    <span className="ligne-note-titre">{t('Pourquoi : ')}</span>
-                    <EnFrancais cite={noteCitee(brasserie, 'ligne')}>{noteDeLigne(brasserie)}</EnFrancais>
-                  </span>
-                </>
-              )}
-            </button>
-            {ouverte && (
-              <Fiche
-                brasserie={brasserie}
-                favori={favori}
-                onBasculerFavori={() => {
-                  onBasculerFavori(brasserie.n)
-                }}
-                visite={visite}
-                onBasculerVisite={() => {
-                  onBasculerVisite(brasserie.n)
-                }}
-                note={notes.get(brasserie.n) ?? ''}
-                onEcrireNote={(texte) => {
-                  onEcrireNote(brasserie.n, texte)
-                }}
-                onImprimer={() => {
-                  onImprimer(brasserie)
-                }}
-                onRefermer={() => {
-                  refermer(brasserie.n)
-                }}
-              />
             )}
-          </li>
+            {notes.has(brasserie.n) && (
+              <span className="ligne-visite" data-testid="marque-note">
+                {' '}
+                <Icone nom="note" />
+                <span className="lecteur-seul">{t('(avec ma note)')}</span>
+              </span>
+            )}
+            {visite !== undefined && (
+              <span className="ligne-visite" data-testid="marque-visite">
+                {' '}
+                <Icone nom="visite" />
+                <span className="lecteur-seul">{t('(visitée le {date})', { date: libelleVerification(visite) })}</span>
+              </span>
+            )}
+          </span>
+          {/* Les virgules invisibles : des pauses à l'écoute entre les
+              parties du nom lu (revue Inès S18). */}
+          <span className="lecteur-seul">, </span>
+          <span className="ligne-lieu">
+            {brasserie.c} ({brasserie.d}) ·{' '}
+            <span className="ligne-distance">{formaterDistance(distanceKm)}</span>
+          </span>
+          {etats.get(brasserie.n) !== undefined && (
+            <>
+              <span className="lecteur-seul">, </span>
+              <span className="ligne-ouvert" data-testid="ligne-ouvert">
+                {etats.get(brasserie.n)}
+              </span>
+            </>
+          )}
+          {/* Sans grille, mais la citation dit des heures : la ligne ne les
+              porte plus, elle dit où les lire, sans rien promettre de
+              l'ouverture (Hugo, revue S486 ; `citeDesHoraires`, S383). */}
+          {etats.get(brasserie.n) === undefined &&
+            brasserie.cat !== 0 &&
+            brasserie.horaires === undefined &&
+            brasserie.fermee === undefined &&
+            citeDesHoraires(brasserie.note) && (
+              <>
+                <span className="lecteur-seul">, </span>
+                <span className="ligne-ouvert" data-testid="ligne-horaires-en-fiche">
+                  {t('Horaires à lire dans la fiche')}
+                </span>
+              </>
+            )}
+          <span className="lecteur-seul">, </span>
+          <span className={`badge cat-${String(brasserie.cat)}`}>
+            <span className="pastille" aria-hidden="true" />
+            {t(CATEGORIES[brasserie.cat])}
+            {/* Distincte du vérifié sans ouvrir la fiche (revue persona S25). */}
+            {estDeOsm(brasserie) && (
+              <span className="badge-osm" data-testid="badge-osm">
+                {' '}
+                · OpenStreetMap
+              </span>
+            )}
+            {/* Décision #39 : la confiance faible dit quoi faire, dès la ligne. */}
+            {brasserie.conf === 'faible' && (
+              <span className="badge-verifier" data-testid="badge-verifier">
+                {' '}
+                {t('Vérifiez avant d’y aller.')}
+              </span>
+            )}
+            {/* Décision #35 : une fiche fermée ne paraît que cherchée par son nom. */}
+            {brasserie.fermee !== undefined && (
+              <span className="badge-fermee" data-testid="badge-fermee">
+                {' '}
+                · {t('fermée')}
+              </span>
+            )}
+          </span>
+          {/*
+            S486 (#472, choix de Cédric du 26/12 : « Raison courte seule ») :
+            la citation « Ce que dit la source » n'est plus sur la ligne,
+            la fiche la dit. La raison d'un « À confirmer » y reste
+            (AGENTS.md §0 : « avec sa raison »), entière dans le DOM,
+            donc dans le nom lu ; le CSS n'en peint qu'une ligne tant que
+            la ligne est fermée.
+          */}
+          {brasserie.cat === 0 && (
+            <>
+              <span className="lecteur-seul">, </span>
+              <span className="ligne-note">
+                <span className="ligne-note-titre">{t('Pourquoi : ')}</span>
+                <EnFrancais cite={noteCitee(brasserie, 'ligne')}>{noteDeLigne(brasserie)}</EnFrancais>
+              </span>
+            </>
+          )}
+        </button>
+        {ouverte && (
+          <Fiche
+            brasserie={brasserie}
+            favori={favori}
+            onBasculerFavori={() => {
+              onBasculerFavori(brasserie.n)
+            }}
+            visite={visite}
+            onBasculerVisite={() => {
+              onBasculerVisite(brasserie.n)
+            }}
+            note={notes.get(brasserie.n) ?? ''}
+            onEcrireNote={(texte) => {
+              onEcrireNote(brasserie.n, texte)
+            }}
+            onImprimer={() => {
+              onImprimer(brasserie)
+            }}
+            onRefermer={() => {
+              refermer(brasserie.n)
+            }}
+          />
+        )}
+      </li>
+    )
+  }
+  if (moment === undefined) {
+    return (
+      <ol
+        ref={liste}
+        className="liste"
+        aria-label={t('Brasseries, de la plus proche à la plus lointaine')}
+        data-testid="liste"
+      >
+        {resultats.map(ligne)}
+      </ol>
+    )
+  }
+  // Un moment choisi (S487, CA6) : un titre par groupe non vide, avec son
+  // nombre, et sous chacun sa liste, nommée par ce titre. Les lignes restent
+  // des `li` : le focus, l'ouverture et le défilement les retrouvent par
+  // `li.ouverte`, comme dans la liste sans groupe.
+  return (
+    <div ref={liste} className="liste-groupes" data-testid="liste">
+      {/* L'ordre, que l'`aria-label` de la liste simple disait : il ne vaut
+          plus que dans chaque groupe (Inès, relecture S487). */}
+      <p className="lecteur-seul" data-testid="liste-ordre">
+        {t('Dans chaque groupe, de la plus proche à la plus lointaine.')}
+      </p>
+      {/* Sous un titre de groupe (h3), la fiche et ses parties descendent d'un niveau. */}
+      <NIVEAU_DE_FICHE.Provider value={4}>
+      {GROUPES.map((groupe) => {
+        const lignes = resultats.filter((r) => r.groupe === groupe)
+        if (lignes.length === 0) return null
+        const id = `titre-${TESTID_GROUPE[groupe]}`
+        return (
+          <section key={groupe} className="liste-groupe">
+            <h3 id={id} className="liste-groupe-titre" data-testid={TESTID_GROUPE[groupe]}>
+              {titreDuGroupe(groupe, moment)} <span className="liste-groupe-nombre">({lignes.length})</span>
+            </h3>
+            <ol className="liste" aria-labelledby={id}>
+              {lignes.map(ligne)}
+            </ol>
+          </section>
         )
       })}
-    </ol>
+      </NIVEAU_DE_FICHE.Provider>
+    </div>
   )
 }

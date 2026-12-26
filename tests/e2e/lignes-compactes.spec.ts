@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs'
-import { type Locator, type Page } from '@playwright/test'
+import { type Locator } from '@playwright/test'
 import { expect, test } from './position'
 import { ouvrirFiltres, sansTuiles } from './reseau'
 
@@ -33,8 +33,6 @@ const peint = (cible: Locator) =>
     const dessus = document.elementFromPoint(x, y)
     return dessus !== null && e.contains(dessus)
   })
-
-const defilement = (page: Page) => page.evaluate(() => Math.round(window.scrollY))
 
 test('CA1, CA2 : la citation n’est plus sur la ligne ; la fiche la dit en entier', async ({ page }) => {
   await page.getByTestId('recherche').fill('caribrew')
@@ -70,6 +68,12 @@ test('CA1, CA2 : la citation n’est plus sur la ligne ; la fiche la dit en enti
 })
 
 test('une ligne sans grille dont la citation dit des heures renvoie à la fiche (Hugo)', async ({ page }) => {
+  // Un samedi à 16 h à Paris : la grille de Caribrew ne dit rien du dimanche
+  // au mercredi, et la ligne n'a alors aucun état à dire ; à l'heure réelle,
+  // ce test rougissait ces jours-là (vu le dimanche 27/12 à 0 h 15).
+  await page.clock.setFixedTime(new Date('2026-10-24T14:00:00Z'))
+  await page.reload()
+  await expect(page.locator('button.ligne').first()).toBeVisible()
   await page.getByTestId('recherche').fill('bière des loups')
   const loups = page.locator('button.ligne', { hasText: 'La Bière des Loups' })
   await expect(loups.getByTestId('ligne-horaires-en-fiche')).toHaveText('Horaires à lire dans la fiche')
@@ -148,6 +152,10 @@ test.describe('un filtre touché amène la première ligne à l’écran', () =>
   })
 
   test('CA5 : au clavier, à la recherche et au rayon, rien ne défile', async ({ page }) => {
+    // Pas le défilement au pixel : une aide qui paraît décale la page de quelques
+    // pixels, et WebKit ne l'ancre pas (CI du 26/12). Ce qui compte : la liste
+    // n'est pas venue à l'écran, et le contrôle qui a le focus y est resté.
+    const premiere = page.locator('button.ligne .ligne-nom').first()
     const caseA = page.getByTestId('categorie-0')
     await caseA.scrollIntoViewIfNeeded()
     await caseA.focus()
@@ -155,41 +163,37 @@ test.describe('un filtre touché amène la première ligne à l’écran', () =>
     await page.keyboard.press('Shift+Tab')
     await page.keyboard.press('Tab')
     await expect(caseA).toBeFocused()
-    const avant = await defilement(page)
     const cochee = await caseA.isChecked()
     await page.keyboard.press('Space')
     await expect(caseA).toBeChecked({ checked: !cochee })
     // Attente fixe : on prouve une absence (aucun défilement), rien à guetter ; le défilement fautif suivrait le rendu.
     await page.waitForTimeout(300)
-    expect(await defilement(page)).toBe(avant)
+    expect(await peint(premiere)).toBe(false)
     await expect.poll(() => peint(caseA)).toBe(true)
 
     // Une liste déroulante et un raccourci, au clavier aussi.
     const type = page.getByTestId('type')
     await type.focus()
-    const avantType = await defilement(page)
     await page.keyboard.press('ArrowDown')
     await expect(type).not.toHaveValue('')
     // Attente fixe : on prouve une absence (aucun défilement), rien à guetter ; le défilement fautif suivrait le rendu.
     await page.waitForTimeout(300)
-    expect(await defilement(page)).toBe(avantType)
+    expect(await peint(premiere)).toBe(false)
     const racc = page.getByTestId('raccourci-acheter')
     await racc.focus()
-    const avantRacc = await defilement(page)
     await page.keyboard.press('Enter')
     await expect(racc).toHaveAttribute('aria-pressed', 'true')
     // Attente fixe : on prouve une absence (aucun défilement), rien à guetter ; le défilement fautif suivrait le rendu.
     await page.waitForTimeout(300)
-    expect(await defilement(page)).toBe(avantRacc)
+    expect(await peint(premiere)).toBe(false)
 
     await page.getByTestId('recherche').fill('bra')
     // Attente fixe : on prouve une absence (aucun défilement), rien à guetter ; le défilement fautif suivrait le rendu.
     await page.waitForTimeout(300)
-    const apresTexte = await defilement(page)
     await page.getByTestId('rayon').fill('80')
     // Attente fixe : on prouve une absence (aucun défilement), rien à guetter ; le défilement fautif suivrait le rendu.
     await page.waitForTimeout(300)
-    expect(await defilement(page)).toBe(apresTexte)
+    expect(await peint(premiere)).toBe(false)
     expect(await peint(page.locator('button.ligne').first())).toBe(false)
   })
 })
@@ -201,17 +205,26 @@ test('CA7 : un filtre touché qui laisse la liste telle quelle ne fait rien déf
   // Autour de Brignais, aucune fiche « sur place seulement » : la case ne change rien à la liste.
   const caseSansEffet = page.getByTestId('categorie-4')
   await caseSansEffet.scrollIntoViewIfNeeded()
-  const defile = await defilement(page)
+  // Où est la case à l'écran, pas le défilement en pixels : le résumé des
+  // filtres, plus haut que l'écran depuis que « Quand ? » précède les cases
+  // (S487), prend une ligne (« 1 filtre actif »), et le navigateur ancre la
+  // page pour que la case reste sous le doigt. Un défilement vers la liste
+  // la déplacerait de centaines de pixels.
+  const haut = () => caseSansEffet.evaluate((c) => Math.round(c.getBoundingClientRect().top))
+  const defile = await haut()
   await caseSansEffet.tap()
   await expect(caseSansEffet).not.toBeChecked()
   // Attente fixe : on prouve une absence (aucun défilement), rien à guetter ; le défilement fautif suivrait le rendu.
   await page.waitForTimeout(300)
   // Sans cela, le test ne prouverait rien : la liste est bien la même.
   expect(await noms()).toBe(avant)
-  expect(await defilement(page)).toBe(defile)
+  expect(await haut()).toBe(defile)
 })
 
 test('CA6 : la liste déjà à l’écran ne bouge pas', async ({ page }) => {
+  // Un écran assez haut pour montrer ensemble un filtre et la première ligne :
+  // sur celui de l'iPhone du projet WebKit, aucun ne tenait (CI du 26/12).
+  await page.setViewportSize({ width: page.viewportSize()?.width ?? 412, height: 1100 })
   await ouvrirFiltres(page)
   const premiere = page.locator('button.ligne').first()
   // La première ligne juste au-dessus de la barre du compte : le bas des filtres est encore à l'écran.
@@ -223,7 +236,10 @@ test('CA6 : la liste déjà à l’écran ne bouge pas', async ({ page }) => {
   await expect.poll(() => peint(premiere)).toBe(true)
   // Un filtre encore peint, qui change la liste.
   let filtre: Locator | undefined
-  for (const id of ['week-end', 'maintenant', 'case-osm', 'categorie-0', 'categorie-3', 'categorie-2']) {
+  // Pas un choix de « Quand ? » : il ajoute un titre de groupe au-dessus de la
+  // première ligne, qui passerait sous la barre ; la liste ne serait plus
+  // « déjà à l'écran », et l'amener serait le comportement voulu (S487).
+  for (const id of ['case-osm', 'categorie-0', 'categorie-3', 'categorie-2']) {
     if (filtre === undefined && (await peint(page.getByTestId(id)))) filtre = page.getByTestId(id)
   }
   if (filtre === undefined) throw new Error('aucun filtre à l’écran avec la première ligne')

@@ -1,4 +1,5 @@
 import { usePartage } from './partager'
+import { Titre } from './Titre'
 import { enActivite } from './core/activite'
 import { t } from './i18n'
 import { EnFrancais } from './EnFrancais'
@@ -242,9 +243,9 @@ export function Fiche({
   const idYAller = `${idFiche(brasserie.n)}-y-aller`
   return (
     <section className="fiche" id={idFiche(brasserie.n)} aria-labelledby={titre} data-testid="fiche">
-      <h3 className="lecteur-seul" id={titre}>
+      <Titre className="lecteur-seul" id={titre}>
         {t('Fiche de {nom}', { nom: brasserie.n })}
-      </h3>
+      </Titre>
       {/* Une fiche fermée le dit avant « Y aller » (code review du 03/12 :
           sous les actions, on partait sans l'avoir vu). */}
       {brasserie.fermee !== undefined && (
@@ -330,7 +331,7 @@ export function Fiche({
       {brasserie.cat !== 0 && !estDeOsm(brasserie) && (
         <div className="fiche-source-dit" data-testid="fiche-source-dit">
           {/* Un titre : au lecteur d'écran, on y saute (Inès, revue S486). */}
-          <h4 className="fiche-titre">{t('Ce que dit la source')}</h4>
+          <Titre partie className="fiche-titre">{t('Ce que dit la source')}</Titre>
           <p data-testid="fiche-source-texte">
             <EnFrancais>{brasserie.note}</EnFrancais>
           </p>
@@ -352,9 +353,9 @@ export function Fiche({
           aller (revue Hugo S19). */}
       <Contact brasserie={brasserie} horsActions />
       <Horaires brasserie={brasserie} />
-      <h4 className="fiche-titre" id={idYAller} tabIndex={-1} data-testid="fiche-y-aller-titre">
+      <Titre partie className="fiche-titre" id={idYAller} tabIndex={-1} data-testid="fiche-y-aller-titre">
         {t('Y aller')}
-      </h4>
+      </Titre>
       <YAller brasserie={brasserie} />
       <Bieres brasserie={brasserie} />
       {/* La confiance porte sur la catégorie, jamais sur les horaires (revue
@@ -380,7 +381,7 @@ export function Fiche({
           <EnFrancais testid="fiche-note-osm" cite={noteCitee(brasserie, 'fiche')}>{noteDeFiche(brasserie)}</EnFrancais>
         </p>
       )}
-      <h4 className="fiche-titre">{t('Pour moi')}</h4>
+      <Titre partie className="fiche-titre">{t('Pour moi')}</Titre>
       {/* Ma note (S36) : pour soi, gardée à la saisie, jamais envoyée. */}
       <label className="champ fiche-note">
         <span>{t('Ma note (sur cet appareil seulement)')}</span>

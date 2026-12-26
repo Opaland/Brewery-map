@@ -43,6 +43,8 @@
     "src/MotDuMois.tsx",
     "src/EnBref.tsx",
     "src/Fiche.tsx",
+    "src/Titre.tsx",
+    "src/niveau.ts",
     "src/partager.ts",
     "src/apercu.ts",
     "src/cacheTuiles.ts",

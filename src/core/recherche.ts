@@ -3,7 +3,7 @@ import { distanceKm, formaterDistance, type Point } from './distance'
 import type { TypeDeBiere } from './bieres'
 import { enActivite } from './activite'
 import { seulementSurPlace } from './categories'
-import { ouvertLe, ouvertMaintenant, type JourDate } from './horaires'
+import { ceSoir, dateEnMots, nomDuJour, ouvertLe, ouvertLeSoir, ouvertMaintenant, prochainJour, type MomentDuJour, type Ouverture } from './horaires'
 import type { Brasserie, Categorie } from './schema'
 
 export interface Criteres {
@@ -22,15 +22,48 @@ export interface Criteres {
   carnet?: ReadonlySet<string>
   /** Un département (« 73 ») : ses brasseries, à toute distance (S27). */
   departement?: string
-  /** « Ouvertes ce week-end » (S70) : les jours du week-end, à Paris ; absent = pas de filtre. */
-  weekEnd?: readonly JourDate[]
-  /** « Ouvertes maintenant » (S436) : l'instant jugé ; absent = pas de filtre. */
-  maintenant?: Date
+  /**
+   * « Quand ? » (S487, à la place des filtres « ce week-end », S70, et
+   * « maintenant », S436) : le moment jugé ; absent = « peu importe ». Il
+   * n'écarte que les brasseries dites fermées à ce moment, et range les
+   * autres en groupes.
+   */
+  moment?: Moment
 }
+
+/** Le moment demandé (S487) : cet instant, ce soir, le prochain samedi ou dimanche. */
+export type Moment = { quand: 'maintenant'; instant: Date } | MomentDuJour
+
+/** Ce que la personne choisit sous « Quand ? » (S487) ; « tout » : peu importe. */
+export type Quand = 'tout' | Moment['quand']
+export const QUANDS: readonly Quand[] = ['tout', 'maintenant', 'soir', 'sam', 'dim']
+
+/** Le moment que ce choix désigne à cet instant, à Paris ; aucun pour « peu importe ». */
+export function momentDemande(quand: Quand, instant: Date): Moment | undefined {
+  switch (quand) {
+    case 'tout':
+      return undefined
+    case 'maintenant':
+      return { quand, instant }
+    case 'soir':
+      return { quand, soir: ceSoir(instant) }
+    default:
+      return { quand, jour: prochainJour(instant, quand) }
+  }
+}
+
+/**
+ * Les groupes de la liste quand un moment est choisi (S487, choix de Cédric
+ * du 26/12), dans l'ordre où ils se lisent.
+ */
+export const GROUPES = ['ouvertes', 'inconnus', 'a-confirmer', 'fermees'] as const
+export type Groupe = (typeof GROUPES)[number]
 
 export interface Resultat {
   brasserie: Brasserie
   distanceKm: number
+  /** Avec un moment seulement (S487). */
+  groupe?: Groupe
 }
 
 /**
@@ -126,7 +159,7 @@ export function plusProche(brasseries: readonly Brasserie[], origine: Point, fil
 }
 
 /** Les filtres qui ne dépendent ni du lieu ni du texte. */
-export type Filtres = Pick<Criteres, 'categories' | 'type' | 'seulement' | 'exclure' | 'carnet' | 'weekEnd' | 'maintenant'>
+export type Filtres = Pick<Criteres, 'categories' | 'type' | 'seulement' | 'exclure' | 'carnet' | 'moment'>
 
 /**
  * Ce qui écarte une brasserie de la liste (S301, issue #53) : la liste dit
@@ -144,10 +177,11 @@ export type Raison =
   | { type: 'texte' }
   | { type: 'distance'; km: number; rayonKm: number }
   | { type: 'couche-osm' }
-  // `accueil` : le filtre n'a jugé que l'accueil (S468) ; le texte le dit,
-  // car la boutique de cette fiche peut publier des heures ce jour-là.
-  | { type: 'week-end'; motif: 'fermee' | 'muette' | 'sans-horaires'; accueil?: true }
-  | { type: 'maintenant'; motif: 'fermee' | 'muette' | 'sans-horaires'; accueil?: true }
+  // Un moment n'écarte que ce qui est dit fermé par ses horaires (S487) ;
+  // une fiche fermée définitivement n'en est pas : voir `groupeAuMoment`. `accueil` : seul
+  // l'accueil a été jugé (S468) ; le texte le dit, car la boutique de cette
+  // fiche peut publier des heures ce jour-là.
+  | { type: 'moment'; quand: Moment['quand']; motif: 'fermee'; accueil?: true }
 
 /** Les raisons des filtres qui ne dépendent ni du lieu ni du texte. */
 function raisonsDesFiltres(brasserie: Brasserie, f: Filtres): Raison[] {
@@ -157,13 +191,12 @@ function raisonsDesFiltres(brasserie: Brasserie, f: Filtres): Raison[] {
   if (f.exclure?.has(brasserie.n) === true) raisons.push({ type: 'visitee' })
   if (f.carnet !== undefined && !f.carnet.has(brasserie.n)) raisons.push({ type: 'hors-carnet' })
   if (f.type !== undefined && !brasserie.beers.some((b) => b.type === f.type)) raisons.push({ type: 'type' })
-  if (f.weekEnd !== undefined) {
-    const juge = jugeCeWeekEnd(brasserie, f.weekEnd, naturesJugees(f.categories))
-    if (juge !== 'ouverte') raisons.push({ type: 'week-end', motif: juge, ...accueilDit(f.categories, juge) })
-  }
-  if (f.maintenant !== undefined) {
-    const juge = jugeMaintenant(brasserie, f.maintenant, naturesJugees(f.categories))
-    if (juge !== 'ouverte') raisons.push({ type: 'maintenant', motif: juge, ...accueilDit(f.categories, juge) })
+  // Une fiche fermée définitivement n'est pas écartée par le moment : la
+  // décision #35 la montre à qui la cherche par son nom, et le compte disait
+  // d'elle « dite fermée samedi par ses horaires publiés », ce qui est faux
+  // (relecture adverse S487). Elle a son groupe.
+  if (f.moment !== undefined && enActivite(brasserie) && jugeAuMoment(brasserie, f.moment, f.categories) === 'fermee') {
+    raisons.push({ type: 'moment', quand: f.moment.quand, motif: 'fermee', ...(naturesJugees(f.categories) === ACCUEIL_SEUL ? { accueil: true as const } : {}) })
   }
   return raisons
 }
@@ -173,61 +206,102 @@ const DEUX_NATURES: readonly Nature[] = ['accueil', 'vente']
 const ACCUEIL_SEUL: readonly Nature[] = ['accueil']
 
 /**
- * Sur quoi les filtres d'ouverture jugent (S468, #467, choix de Cédric du
- * 26/12) : l'accueil seul quand on ne cherche qu'à boire sur place, l'accueil
- * ou la vente sinon (S70).
+ * Sur quoi le moment se juge (S468, #467, choix de Cédric du 26/12) :
+ * l'accueil seul quand on ne cherche qu'à boire sur place, l'accueil ou la
+ * vente sinon (S70).
  */
 function naturesJugees(categories: readonly number[] | undefined): readonly Nature[] {
   return categories !== undefined && seulementSurPlace(categories) ? ACCUEIL_SEUL : DEUX_NATURES
 }
 
-/** Le texte de l'écart nomme l'accueil quand lui seul a été jugé ; « pas d'horaires publiés » reste vrai tel quel. */
-function accueilDit(categories: readonly number[] | undefined, juge: 'fermee' | 'muette' | 'sans-horaires'): { accueil?: true } {
-  return juge !== 'sans-horaires' && naturesJugees(categories) === ACCUEIL_SEUL ? { accueil: true } : {}
+/** Ce qu'une nature dit du moment, dans les mots d'`ouvertLe`. */
+function ouvertureAuMoment(brasserie: Brasserie, moment: Moment, nature: Nature): Ouverture {
+  switch (moment.quand) {
+    case 'maintenant': {
+      const { etat } = ouvertMaintenant(brasserie.horaires, moment.instant, nature, brasserie.d)
+      return etat === 'ouvert' ? 'oui' : etat === 'ferme' ? 'non' : etat
+    }
+    case 'soir':
+      return ouvertLeSoir(brasserie.horaires, moment.soir, nature, brasserie.d)
+    default:
+      return ouvertLe(brasserie.horaires, moment.jour, nature, brasserie.d)
+  }
 }
 
 /**
- * Ce que les horaires publiés disent de ces jours (S70), par l'accueil ou
- * par la vente : « ouverte » l'un d'eux ; « fermee » si chacun est dit
- * fermé ; « muette » s'ils n'en disent rien (des horaires de semaine
- * seuls, une saison qui ne les couvre pas : revue adverse S70) ; « sans
- * horaires ». « Sous réserve » compte ouverte : la fiche dit la remarque,
- * et l'écarter cachait des brasseries ouvertes.
+ * Le seul juge des moments (S487 ; il reprend ceux de S70 et de S436). Ce
+ * que les horaires publiés disent de ce moment, par l'accueil ou par la
+ * vente (par l'accueil seul quand on ne cherche qu'à boire sur place, S468) :
+ * « ouverte » si l'une des deux l'est, sous réserve comprise (la ligne et la
+ * fiche disent la réserve, et l'écarter cachait des brasseries ouvertes) ;
+ * « fermee » si l'une est dite fermée et qu'aucune n'est ouverte ;
+ * « muette » quand rien de publié ne couvre ce moment (jour non dit, heures
+ * non précisées, saison, grille passée : revue adverse S70) ;
+ * « sans-horaires ». Une brasserie fermée définitivement est « fermee » :
+ * ses anciens horaires ne l'ouvrent pas (S424 ; cherchée par son nom ou dans
+ * le carnet, elle passait le filtre).
  */
-function jugeCeWeekEnd(brasserie: Brasserie, jours: readonly JourDate[], natures: readonly Nature[] = DEUX_NATURES): 'ouverte' | 'fermee' | 'muette' | 'sans-horaires' {
-  if ((brasserie.horaires ?? []).length === 0) return 'sans-horaires'
-  const parJour = jours.map((j) => natures.map((nature) => ouvertLe(brasserie.horaires, j, nature, brasserie.d)))
-  if (parJour.some((lus) => lus.some((o) => o === 'oui' || o === 'sous-reserve'))) return 'ouverte'
-  // Fermée seulement si chaque jour est dit fermé : un dimanche non dit
-  // laisse le week-end inconnu.
-  return parJour.every((lus) => lus.includes('non')) ? 'fermee' : 'muette'
-}
-
-/**
- * Ce que les horaires publiés disent de cet instant (S436), par l'accueil ou
- * par la vente, d'après `ouvertMaintenant` : « ouverte » si l'une des deux
- * l'est, sous réserve comprise (la ligne dit la réserve) ; « fermee » si
- * l'une est dite fermée et qu'aucune n'est ouverte ; « muette » quand rien
- * de publié ne couvre cette heure (jour non dit, heures non précisées,
- * saison, grille passée) ; « sans horaires ». Une brasserie fermée
- * définitivement est « fermee ».
- */
-function jugeMaintenant(brasserie: Brasserie, instant: Date, natures: readonly Nature[] = DEUX_NATURES): 'ouverte' | 'fermee' | 'muette' | 'sans-horaires' {
-  // Fermée définitivement : ses anciens horaires ne l'ouvrent pas (S424 ;
-  // cherchée par son nom ou dans le carnet, elle passait le filtre).
+export function jugeAuMoment(brasserie: Brasserie, moment: Moment, categories?: readonly number[]): 'ouverte' | 'fermee' | 'muette' | 'sans-horaires' {
   if (!enActivite(brasserie)) return 'fermee'
   if ((brasserie.horaires ?? []).length === 0) return 'sans-horaires'
-  const lus = natures.map((nature) => ouvertMaintenant(brasserie.horaires, instant, nature, brasserie.d).etat)
-  if (lus.some((e) => e === 'ouvert' || e === 'sous-reserve')) return 'ouverte'
-  return lus.includes('ferme') ? 'fermee' : 'muette'
+  const lus = naturesJugees(categories).map((nature) => ouvertureAuMoment(brasserie, moment, nature))
+  if (lus.some((o) => o === 'oui' || o === 'sous-reserve')) return 'ouverte'
+  return lus.includes('non') ? 'fermee' : 'muette'
 }
 
-/** Combien de fiches « ouvertes maintenant » peut juger : ouvertes ou fermées d'après leurs horaires (S436). */
-export function jugeablesMaintenant(brasseries: readonly Brasserie[], instant: Date, categories?: readonly number[]): number {
-  return fichesEnActivite(brasseries).filter((b) => {
-    const juge = jugeMaintenant(b, instant, naturesJugees(categories))
-    return juge === 'ouverte' || juge === 'fermee'
-  }).length
+/**
+ * Le groupe d'une brasserie que le moment garde (S487). Un « À confirmer »
+ * va dans le sien quoi que disent ses horaires : rien n'établit encore ce
+ * qu'on peut y faire, des heures publiées ne le changent pas (tranché à la
+ * présentation, AGENTS.md §2 ; piste écartée : le ranger parmi les ouvertes,
+ * avec son anneau).
+ */
+function groupeAuMoment(brasserie: Brasserie, moment: Moment, categories: readonly number[]): Groupe {
+  // Fermée définitivement (cherchée par son nom ou dans le carnet, décision
+  // #35) : à part et en dernier, quoi que disent sa catégorie et ses anciens
+  // horaires.
+  if (!enActivite(brasserie)) return 'fermees'
+  if (brasserie.cat === 0) return 'a-confirmer'
+  return jugeAuMoment(brasserie, moment, categories) === 'ouverte' ? 'ouvertes' : 'inconnus'
+}
+
+/**
+ * Ce que le compte dit d'un moment (S487, CA8) : combien de résultats sont
+ * rangés parmi les ouvertes, et combien d'« À confirmer » annoncent ouvrir
+ * d'après le même juge. Ces derniers restent dans leur groupe, mais leur
+ * ligne dit « Samedi : 15 h – 19 h » : sans eux, le compte disait « aucune
+ * annoncée ouverte » juste au-dessus (relectures adverse, Inès et Hugo).
+ */
+export function ouvertesAuMoment(resultats: readonly Resultat[], criteres: Pick<Criteres, 'moment' | 'categories'>): { ouvertes: number; aConfirmer: number } {
+  const { moment, categories } = criteres
+  if (moment === undefined) return { ouvertes: 0, aConfirmer: 0 }
+  return {
+    ouvertes: resultats.filter((r) => r.groupe === 'ouvertes').length,
+    aConfirmer: resultats.filter((r) => r.groupe === 'a-confirmer' && jugeAuMoment(r.brasserie, moment, categories) === 'ouverte').length,
+  }
+}
+
+/**
+ * Le titre d'un groupe de la liste (S487, CA6) : il nomme le moment, et le
+ * jour en mots pour samedi et dimanche (« Ouvertes samedi 24 octobre » : le
+ * jour même comme celui de la semaine suivante se lisent sans calcul).
+ */
+export function titreDuGroupe(groupe: Groupe, moment: Moment): string {
+  if (groupe === 'inconnus') return t('Horaires inconnus pour ce moment')
+  if (groupe === 'a-confirmer') return t('À confirmer')
+  if (groupe === 'fermees') return t('Fermées définitivement')
+  switch (moment.quand) {
+    case 'maintenant':
+      return t('Ouvertes maintenant')
+    case 'soir':
+      // Avec sa date : après minuit, « ce soir » est le soir qui vient, et
+      // rien ne le disait (Hugo, relecture S487).
+      return t('Ouvertes ce soir, {jour} {date}', { jour: nomDuJour(moment.soir.jour.cle), date: dateEnMots(moment.soir.jour.mmjj) })
+    case 'sam':
+      return t('Ouvertes samedi {date}', { date: dateEnMots(moment.jour.mmjj) })
+    case 'dim':
+      return t('Ouvertes dimanche {date}', { date: dateEnMots(moment.jour.mmjj) })
+  }
 }
 
 /**
@@ -236,14 +310,6 @@ export function jugeablesMaintenant(brasseries: readonly Brasserie[], instant: D
  */
 export function fichesEnActivite<T extends { readonly fermee?: unknown }>(brasseries: readonly T[]): T[] {
   return brasseries.filter(enActivite)
-}
-
-/** Combien de fiches « ouvertes ce week-end » peut juger : ouvertes ou fermées d'après leurs horaires (S70). */
-export function jugeablesCeWeekEnd(brasseries: readonly Brasserie[], jours: readonly JourDate[], categories?: readonly number[]): number {
-  return fichesEnActivite(brasseries).filter((b) => {
-    const juge = jugeCeWeekEnd(b, jours, naturesJugees(categories))
-    return juge === 'ouverte' || juge === 'fermee'
-  }).length
 }
 
 /**
@@ -282,10 +348,10 @@ function raisonsAvecMots(brasserie: Brasserie, criteres: Criteres, mots: readonl
 
 /**
  * La liste resterait-elle vide sans ce critère ? Alors ce n'est pas lui
- * qu'il faut accuser d'avoir vidé la liste (A11 pour le week-end, S315 pour
+ * qu'il faut accuser d'avoir vidé la liste (A11 pour le moment, S315 pour
  * le carnet). Une règle, nommée une fois (CLAUDE.md §4).
  */
-export function videAussiSans(brasseries: readonly Brasserie[], criteres: Criteres, cle: 'exclure' | 'carnet' | 'weekEnd' | 'maintenant'): boolean {
+export function videAussiSans(brasseries: readonly Brasserie[], criteres: Criteres, cle: 'exclure' | 'carnet' | 'moment'): boolean {
   const sans: Criteres = { ...criteres }
   Reflect.deleteProperty(sans, cle)
   return rechercher(brasseries, sans).length === 0
@@ -311,9 +377,17 @@ export function rechercher(brasseries: readonly Brasserie[], criteres: Criteres)
   const resultats: Resultat[] = []
   for (const brasserie of brasseries) {
     if (raisonsAvecMots(brasserie, criteres, mots).length > 0) continue
-    resultats.push({ brasserie, distanceKm: distanceKm(criteres.origine, brasserie) })
+    const { moment } = criteres
+    resultats.push({
+      brasserie,
+      distanceKm: distanceKm(criteres.origine, brasserie),
+      ...(moment === undefined ? {} : { groupe: groupeAuMoment(brasserie, moment, criteres.categories) }),
+    })
   }
-  return resultats.sort((a, b) => a.distanceKm - b.distanceKm)
+  // Avec un moment (S487) : par groupe, puis de la plus proche à la plus
+  // lointaine dans chacun. Sans moment, aucun groupe : la distance seule.
+  const rang = (r: Resultat) => (r.groupe === undefined ? 0 : GROUPES.indexOf(r.groupe))
+  return resultats.sort((a, b) => rang(a) - rang(b) || a.distanceKm - b.distanceKm)
 }
 
 /**
@@ -367,26 +441,34 @@ export function libelleRaison(r: Raison): string {
       return t('pas dans vos favoris')
     case 'couche-osm':
       return t('la couche OpenStreetMap est décochée')
-    case 'week-end':
-      if (r.motif === 'sans-horaires') return t('pas d’horaires publiés')
-      if (r.accueil === true) return r.motif === 'muette' ? t('ses horaires d’accueil ne disent rien du week-end') : t('accueil fermé ce week-end d’après ses horaires')
-      return r.motif === 'muette' ? t('ses horaires ne disent rien du week-end') : t('fermée ce week-end d’après ses horaires')
-    case 'maintenant':
-      if (r.motif === 'sans-horaires') return t('pas d’horaires publiés')
-      if (r.accueil === true) return r.motif === 'muette' ? t('ses horaires d’accueil ne disent rien de cette heure') : t('accueil fermé à cette heure d’après ses horaires')
-      return r.motif === 'muette' ? t('ses horaires ne disent rien de cette heure') : t('fermée à cette heure d’après ses horaires')
+    case 'moment':
+      // Des appels littéraux : le test des traductions les retrouve (§4ter).
+      if (r.accueil === true)
+        return {
+          maintenant: t('accueil fermé à cette heure d’après ses horaires'),
+          soir: t('accueil fermé ce soir d’après ses horaires'),
+          sam: t('accueil fermé samedi d’après ses horaires'),
+          dim: t('accueil fermé dimanche d’après ses horaires'),
+        }[r.quand]
+      return {
+        maintenant: t('fermée à cette heure d’après ses horaires'),
+        soir: t('fermée ce soir d’après ses horaires'),
+        sam: t('fermée samedi d’après ses horaires'),
+        dim: t('fermée dimanche d’après ses horaires'),
+      }[r.quand]
   }
 }
 
 /**
  * Les favoris cachés à dire. Hors du mode « seulement mes favoris », un
- * favori que seuls le texte tapé, le département choisi, « ouvertes ce
- * week-end » ou « ouvertes maintenant » écartent ne l'est pas : la personne a demandé ce filtre, et
- * le paragraphe clignotait à chaque frappe (revue adverse S301). Ce qui se dit : la distance, une case
- * décochée, le type, « pas encore visitées », la couche.
+ * favori que seul le texte tapé, le département choisi ou le moment
+ * demandé écartent ne l'est pas : la personne a demandé ce filtre, et le
+ * paragraphe clignotait à chaque frappe (revue adverse S301). Ce qui se
+ * dit : la distance, une case décochée, le type, « pas encore visitées »,
+ * la couche.
  */
 /** Les filtres que la personne a demandés à l'instant : ils ne se signalent pas seuls (S301, S70). */
-const DEMANDES: ReadonlySet<Raison['type']> = new Set(['texte', 'departement', 'week-end', 'maintenant'])
+const DEMANDES: ReadonlySet<Raison['type']> = new Set(['texte', 'departement', 'moment'])
 
 export function favorisASignaler<T extends { raisons: readonly Raison[] }>(caches: readonly T[], modeSeulement: boolean): T[] {
   if (modeSeulement) return [...caches]
