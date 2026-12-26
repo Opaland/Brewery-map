@@ -136,3 +136,21 @@ test('un second échec de l’affichette est annoncé de nouveau (S317)', async 
   await expect(page.locator('[data-testid="compte"] [data-premiere]')).toHaveCount(0)
   await expect(annonce).toContainText('L’affichette n’a pas pu se charger')
 })
+
+// S442 (mesure 8 de l'annexe de docs/DA-V3-PROPOSITION.md) : un <button> ne
+// prend pas la police de la page tout seul ; celui de l'affichette sortait
+// dans la police du navigateur.
+test('S442 : le bouton de l’affichette a la police et la taille du texte qui l’entoure', async ({ page }) => {
+  await page.locator('button.ligne').first().click()
+  await ouvrirRepliFinal(page)
+  const bouton = page.getByTestId('imprimer-affichette')
+  await expect(bouton).toBeVisible()
+  const lu = await bouton.evaluate((b) => {
+    const s = getComputedStyle(b)
+    // Hériter, c'est prendre la police et la taille de ce qui l'entoure.
+    const corps = getComputedStyle(b.parentElement ?? document.body)
+    return { police: s.fontFamily, taille: s.fontSize, corps: corps.fontFamily, tailleCorps: corps.fontSize }
+  })
+  expect(lu.police).toBe(lu.corps)
+  expect(lu.taille).toBe(lu.tailleCorps)
+})

@@ -3,7 +3,8 @@ import { useCarnetEntreOnglets, useCarteEnVue, useConnexion, useHauteurBarre, us
 import { compterTypes, type TypeDeBiere } from './core/bieres'
 import { CATEGORIES, ORDRE_CATEGORIES, RACCOURCIS_CATEGORIES, raccourciActif, type Raccourci } from './core/categories'
 import { chargerSuite, FICHES_PREMIER_ECRAN } from './core/donnees'
-import { communesConnues, libelleOrigine, type Origine } from './core/origine'
+import { communeExacte, communesConnues, libelleOrigine, origineDeCommune, type Origine } from './core/origine'
+import { communeDuDepartement } from './communesFrance'
 import { ECRAN_LARGE } from './core/ecran'
 import { aDesDonneesPersonnelles } from './core/persistance'
 import {
@@ -576,6 +577,26 @@ export function App({
   const departement =
     departementChoisi !== undefined && parDepartement.has(departementChoisi) ? departementChoisi : undefined
   const [suggestion, setSuggestion] = useState<{ texte: string; n: number }>()
+  // S441 (Chloé) : le nom exact d'une seule commune des fiches se propose
+  // comme départ en un geste, sans passer par la liste des communes.
+  const communesDesFiches = useMemo(() => communesConnues(fiches), [fiches])
+  // « Lille 59 » aussi : le département tapé départage, même si aucune commune ne commence par ce texte.
+  const exacte = origine.type === 'brignais' && normaliser(texte).length >= 3 ? communeExacte(communesDesFiches, texte) : undefined
+  const partirDe = (c: NonNullable<typeof exacte>) => {
+    const [nom = c.nom, dep = ''] = c.cle.split('|')
+    setTexte('')
+    // Tout de suite, depuis le milieu des fiches de la commune : la liste
+    // change au geste. Puis le point de la liste des communes de France,
+    // comme « Une commune », si son fichier vient ET si ce départ est encore
+    // celui-là : une réponse tardive n'écrase pas un geste fait entre-temps
+    // (revue adverse S441 ; même règle que la localisation, S21).
+    choisirOrigine(origineDeCommune(c))
+    focusApresGeste(recherche.current)
+    void communeDuDepartement(nom, dep).then((trouvee) => {
+      if (trouvee === undefined) return
+      setOrigine((o) => (o.type === 'commune' && o.cle === c.cle ? { ...o, point: { lat: trouvee[2], lon: trouvee[3] } } : o))
+    })
+  }
   // Un nom de ville tapé dans la recherche de brasseries (S295, S437) :
   // tant qu'aucun départ n'est choisi, et à partir de trois lettres.
   const texteCompare = normaliser(texte)
@@ -937,7 +958,7 @@ export function App({
             onChange={(e) => {
               setTexte(e.target.value)
             }}
-            placeholder={t('ex. Lyon, Oullins, Ninkasi…')}
+            placeholder={t('ex. Lille, Quimper, Ninkasi…')}
             ref={recherche}
             data-testid="recherche"
           />
@@ -951,17 +972,32 @@ export function App({
             correspond », et un lecteur d'écran ne l'apprenait pas (revue
             adverse S437). */}
         <div role="status" className="proposition-depart">
-          {communeTapee && (
+          {(communeTapee || exacte !== undefined) && (
           <div className="champ-aide" data-testid="compter-depuis">
             <p>{t('Les distances sont comptées depuis {origine}.', { origine: libelleOrigine(origine) })}</p>
             <div className="depart-actions">
+              {exacte !== undefined && (
+                <button
+                  type="button"
+                  className="bouton-principal"
+                  onClick={() => {
+                    partirDe(exacte)
+                  }}
+                  data-testid="partir-de"
+                >
+                  {t('Partir de {commune}', { commune: libelleOrigine(origineDeCommune(exacte)) })}
+                </button>
+              )}
+              {/* Gardé à côté : une autre commune de France peut porter ce nom (revue adverse S441). */}
               <button
                 type="button"
                 onClick={() => {
                   setSuggestion((avant) => ({ texte: texte.trim(), n: (avant?.n ?? 0) + 1 }))
                 }}
               >
-                {t('Compter depuis « {commune} »', { commune: texte.trim() })}
+                {exacte === undefined
+                  ? t('Compter depuis « {commune} »', { commune: texte.trim() })
+                  : t('Une autre commune nommée « {commune} »', { commune: texte.trim() })}
               </button>
             </div>
           </div>
@@ -1416,7 +1452,8 @@ export function App({
             suite.etat === 'attente',
             resultats.length,
             rayonKm,
-            libelleOrigine(origine),
+            // S441 (Chloé) : Brignais n'a pas été choisi, le dire.
+            origine.type === 'brignais' ? t('{origine} (départ par défaut)', { origine: libelleOrigine(origine) }) : libelleOrigine(origine),
             favorisSeulement,
             nbFavorisConnus,
             partout,

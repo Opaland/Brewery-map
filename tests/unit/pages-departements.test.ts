@@ -1,11 +1,10 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { POLITIQUE } from '../../build/csp'
 import { DOSSIER, echapper, jsonPourBalise, nomDuDepartement, ORIGINE_PUBLIEE, pagesDepartements, parDepartement, resume } from '../../build/pages-departements'
 import { CATEGORIES } from '../../src/core/categories'
 import { libelleVerification, phraseConfiance } from '../../src/core/fiche'
 import type { Brasserie } from '../../src/core/schema'
-import { cheminDeBrasserie } from '../../src/core/pages'
+import { cheminDeBrasserie, pageDeBrasserie, POLITIQUE_DES_PAGES } from '../../src/core/pages'
 
 /** S432 : une page par département, lisible sans JavaScript. */
 const FICHES = JSON.parse(readFileSync('data/breweries.json', 'utf8')) as Brasserie[]
@@ -71,7 +70,9 @@ describe('S432 : les pages par département', () => {
     const piege = fiche({ n: '<script>alert(1)</script>', c: 'A"b<i>', note: '</p><img src=x onerror=1> & \'co\'', addr: '<b>1 rue</b>' })
     const html = pagesDepartements([piege]).find((p) => p.chemin === `${DOSSIER}/69/index.html`)?.contenu ?? ''
     expect(html).not.toContain('<script>alert')
-    expect(html).not.toContain('<img')
+    // La seule image est le logo de l'en-tête (S442).
+    expect(html.match(/<img/g)).toHaveLength(1)
+    expect(html).not.toContain('<img src=x')
     expect(html).not.toContain('<b>1 rue')
     expect(html).not.toContain('<i>')
     expect(html).toContain('&lt;script&gt;alert(1)&lt;/script&gt;')
@@ -87,12 +88,12 @@ describe('S432 : les pages par département', () => {
     expect(page(`${DOSSIER}/${accent.d}/index.html`)).toContain(`href="../../#fiche=${echapper(encodeURIComponent(accent.n))}"`)
   })
 
-  it('CA6, CA7 : la politique de sécurité du build et la mention sanitaire sont sur chaque page', () => {
+  it('CA6, CA7 : la politique stricte des pages statiques et la mention sanitaire sont sur chaque page', () => {
     for (const p of PAGES.filter((x) => x.chemin.endsWith('.html'))) {
-      expect(p.contenu, p.chemin).toContain(`<meta http-equiv="Content-Security-Policy" content="${echapper(POLITIQUE)}">`)
+      expect(p.contenu, p.chemin).toContain(`<meta http-equiv="Content-Security-Policy" content="${POLITIQUE_DES_PAGES}">`)
       expect(p.contenu, p.chemin).toContain('L’abus d’alcool est dangereux pour la santé, à consommer avec modération.')
       // Aucun script exécutable, aucune ressource d'un autre site (les liens vers les sources mis à part).
-      expect(p.contenu.replace(/<script type="application\/ld\+json">/g, ''), p.chemin).not.toMatch(/<script|<img|<iframe|<link[^>]+href="https?:(?!\/\/opaland\.github\.io)/)
+      expect(p.contenu.replace(/<script type="application\/ld\+json">/g, ''), p.chemin).not.toMatch(/<script|<img(?! src="(?:\.\.\/){1,2}icon\.svg")|<iframe|<style|<link[^>]+href="https?:(?!\/\/opaland\.github\.io)/)
     }
   })
 
@@ -121,5 +122,20 @@ describe('S432 : les pages par département', () => {
     expect(plan).toMatch(/<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/)
     // §4ter : l'origine est celle qu'`index.html` écrit dans `og:url`.
     expect(readFileSync('index.html', 'utf8')).toContain(`<meta property="og:url" content="${ORIGINE_PUBLIEE}" />`)
+  })
+
+  // S442 : un seul habillage pour toutes les pages statiques.
+  it('S442 : même en-tête, même pied et même feuille que la page d’une brasserie, sans style en ligne', () => {
+    const entete = (html: string, racine: string) => (/<header>.*?<\/header>/s.exec(html)?.[0] ?? 'absent').split(racine).join('@/')
+    const pied = (html: string, racine: string) => (/<footer>.*?<\/footer>/s.exec(html)?.[0] ?? 'absent').split(racine).join('@/')
+    const brasserie = pageDeBrasserie(base, 'caribrew')
+    for (const [chemin, racine] of [[`${DOSSIER}/69/index.html`, '../../'], [`${DOSSIER}/index.html`, '../']] as const) {
+      const html = page(chemin)
+      expect(entete(html, racine), chemin).toBe(entete(brasserie, '../../'))
+      expect(pied(html, racine), chemin).toBe(pied(brasserie, '../../'))
+      expect(html, chemin).toContain(`<link rel="stylesheet" href="${racine}pages.css">`)
+      expect(html, chemin).not.toContain('<style')
+    }
+    expect(entete(brasserie, '../../')).toContain('icon.svg')
   })
 })

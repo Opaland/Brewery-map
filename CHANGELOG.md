@@ -25,9 +25,11 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 - S411 et S432 : une page par brasserie et par département, lisible sans JavaScript.
 - S434 : la ligne de la liste dit jusqu'à quand c'est ouvert, ou quand ça rouvre.
 - S436 : la case « Ouvertes maintenant ».
+- S441 : le nom exact d'une commune tapé dans la recherche propose « Partir de Lille (59) », en un geste ; la barre dit « Brignais (départ par défaut) ».
 
 #### Nouveauté bug
 
+- S442 : les pages par département et par brasserie ont le même en-tête, le même pied et la même feuille ; le bouton de l'affichette n'est plus en Arial.
 - S437 : une ville tapée dans la recherche se propose comme point de départ.
 - S433 : taper « Nantes » trouve Nantes, et non une commune voisine de même début.
 - S435 : le bouton « retour » referme la fiche au lieu de quitter l’application.

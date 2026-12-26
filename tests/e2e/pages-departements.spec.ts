@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs'
 import AxeBuilder from '@axe-core/playwright'
-import { POLITIQUE } from '../../build/csp'
+import { POLITIQUE_DES_PAGES } from '../../src/core/adresse-de-page'
 import { expect, test } from './position'
 import { promessePrecache } from './precache'
 import { sansTuiles } from './reseau'
@@ -33,14 +33,14 @@ test.describe('JavaScript coupé', () => {
   })
 })
 
-test('la page porte la politique de sécurité du build, sans violation ni erreur, et passe axe', async ({ page }) => {
+test('la page porte la politique stricte des pages statiques, sans violation ni erreur, et passe axe', async ({ page }) => {
   const erreurs: string[] = []
   page.on('console', (m) => {
     if (m.type() === 'error') erreurs.push(m.text())
   })
   page.on('pageerror', (e) => erreurs.push(String(e)))
   await page.goto('/departements/69/')
-  await expect(page.locator('meta[http-equiv="Content-Security-Policy"]')).toHaveAttribute('content', POLITIQUE)
+  await expect(page.locator('meta[http-equiv="Content-Security-Policy"]')).toHaveAttribute('content', POLITIQUE_DES_PAGES)
   // Rien ne déborde sur un téléphone (§1bis : comparer à la largeur posée).
   const largeur = page.viewportSize()?.width ?? 0
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(largeur)
@@ -71,4 +71,37 @@ test('les pages ne sont pas précachées ; le plan du site est servi', async ({ 
   const plan = await request.get('/sitemap.xml')
   expect(plan.ok()).toBe(true)
   expect(await plan.text()).toContain('<loc>https://opaland.github.io/Brewery-map/departements/69/</loc>')
+})
+
+// S442 : un seul habillage, et les cibles que l'application s'impose.
+test('S442 : dans le sommaire, chaque lien de département fait au moins 44 px de haut', async ({ page }) => {
+  await page.goto('/departements/')
+  const hauteurs = await page.locator('ul.colonnes a').evaluateAll((liens) => liens.map((a) => Math.round(a.getBoundingClientRect().height)))
+  expect(hauteurs.length).toBeGreaterThan(90)
+  expect(hauteurs.filter((h) => h < 44)).toEqual([])
+})
+
+for (const schema of ['light', 'dark'] as const) {
+  test(`S442 : sommaire et département sans violation mesurable, la feuille appliquée (thème ${schema === 'light' ? 'clair' : 'sombre'})`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme: schema })
+    for (const chemin of ['/departements/', '/departements/69/']) {
+      await page.goto(chemin)
+      // La feuille est appliquée : le bouton a son fond.
+      const fond = await page.locator('a.bouton').first().evaluate((e) => getComputedStyle(e).backgroundColor)
+      expect(fond, chemin).not.toBe('rgba(0, 0, 0, 0)')
+      const { violations } = await new AxeBuilder({ page }).analyze()
+      expect(violations.map((v) => `${chemin} ${v.id}`)).toEqual([])
+    }
+  })
+}
+
+test('S442 : le sommaire et la page d’un département tiennent dans 320 px, le sommaire à portée dès l’en-tête', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 })
+  for (const chemin of ['/departements/', '/departements/69/']) {
+    await page.goto(chemin)
+    await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth), { message: chemin }).toBeLessThanOrEqual(320)
+    const boite = await page.locator('header a', { hasText: 'Par département' }).boundingBox()
+    expect(boite?.height, chemin).toBeGreaterThanOrEqual(44)
+    expect((boite?.y ?? 999) + (boite?.height ?? 0), chemin).toBeLessThan(640)
+  }
 })

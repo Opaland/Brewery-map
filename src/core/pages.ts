@@ -161,7 +161,7 @@ export function donneesStructurees(b: Brasserie, adresse: string): Record<string
   }
 }
 
-interface Gabarit {
+export interface Gabarit {
   /** Le chemin de la page sous l'adresse publique : « brasseries/ninkasi-brignais/ ». */
   chemin: string
   /** De la page à la racine de l'application : « ../../ ». */
@@ -172,7 +172,8 @@ interface Gabarit {
   donnees?: unknown
 }
 
-function page({ chemin, racine, titre, description, corps, donnees }: Gabarit): string {
+/** Le gabarit de toute page statique : brasserie ici, département et sommaire dans `build/pages-departements.ts` (S442). */
+export function gabaritDePage({ chemin, racine, titre, description, corps, donnees }: Gabarit): string {
   const adresse = `${ADRESSE_PUBLIQUE}${chemin}`
   return `<!doctype html>
 <html lang="fr">
@@ -184,6 +185,7 @@ function page({ chemin, racine, titre, description, corps, donnees }: Gabarit): 
 <meta name="description" content="${echapper(description)}">
 <link rel="canonical" href="${echapper(adresse)}">
 <meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#7a3410">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Mousse de Poche">
 <meta property="og:title" content="${echapper(titre)}">
@@ -196,13 +198,14 @@ function page({ chemin, racine, titre, description, corps, donnees }: Gabarit): 
 <link rel="stylesheet" href="${racine}pages.css">
 ${donnees === undefined ? '' : `<script type="application/ld+json">${jsonPourScript(donnees)}</script>\n`}</head>
 <body>
-<header><a href="${racine}"><img src="${racine}icon.svg" alt="" width="32" height="32"> Mousse de Poche</a></header>
+<header><a class="marque" href="${racine}"><img src="${racine}icon.svg" alt="" width="32" height="32"> Mousse de Poche</a> <a href="${racine}departements/">Par département</a></header>
 <main>
 ${corps}
 </main>
 <footer>
 <p>${lien(`${racine}departements/`, 'Toutes les brasseries, par département')} · ${lien(racine, 'Ouvrir l’application')}</p>
 <p>Mousse de Poche dit, quand une source l’établit, si l’on peut acheter ou boire sur place dans une brasserie artisanale, et cite cette source. Sans compte, sans traceur.</p>
+<p>Ce qui n’est pas établi est marqué « À confirmer ». Une erreur ? Ouvrez la fiche dans l’application : elle dit comment la signaler. ${lien('https://github.com/Opaland/Brewery-map', 'Code source')}</p>
 <p class="mention">${echapper(MENTION_SANITAIRE)}</p>
 </footer>
 </body>
@@ -262,7 +265,7 @@ export function pageDeBrasserie(b: Brasserie, id: string): string {
         : '<p>Aucune source n’a encore été lue pour cette brasserie.</p>',
     `<p>Une erreur, ou c’est votre brasserie ? ${lien(lienVersLApplication(racine, b.n), 'Ouvrez la fiche dans l’application')} : elle dit comment la signaler ou la compléter.</p>`,
   )
-  return page({
+  return gabaritDePage({
     chemin,
     racine,
     titre: `${b.n}, brasserie à ${b.c} (${b.d}) · Mousse de Poche`,

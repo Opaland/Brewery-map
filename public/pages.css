@@ -1,4 +1,4 @@
-/* Les pages statiques (S411, #380) : une par brasserie (les pages par département, S432, portent leur style en ligne).
+/* Les pages statiques : une par brasserie (S411, #380), une par département et leur sommaire (S432) ; une seule feuille depuis S442.
    Mêmes couleurs que l'application (src/index.css), tenues d'accord par
    tests/unit/pages-css.test.ts. Polices du système : celles de
    l'application portent un nom haché que ces pages ne connaissent pas. */
@@ -40,8 +40,9 @@ h1 { font-size: 1.75rem; margin: 1.25rem 0 0.25rem; }
 h2 { font-size: 1.25rem; margin: 1.75rem 0 0.25rem; }
 a { color: var(--cuivre); }
 :focus-visible { outline: 3px solid var(--cuivre-vif); outline-offset: 2px; }
-header { padding: 0.75rem 0; border-bottom: 1px solid var(--gris-vert-clair); }
-header a { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; font-family: Georgia, serif; font-size: 1.25rem; font-weight: 700; color: var(--encre); text-decoration: none; }
+header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 1rem; padding: 0.75rem 0; border-bottom: 1px solid var(--gris-vert-clair); }
+header a { display: inline-flex; align-items: center; min-height: 44px; }
+header .marque { gap: 0.5rem; font-family: Georgia, serif; font-size: 1.25rem; font-weight: 700; color: var(--encre); text-decoration: none; }
 .lieu { margin: 0; color: var(--encre-douce); }
 .etat { font-size: 1.1rem; }
 .aide, footer { color: var(--encre-douce); font-size: 0.9rem; }
@@ -49,8 +50,9 @@ header a { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 4
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  padding: 0 1.25rem;
-  border-radius: 999px;
+  /* Un libellé long passe sur deux lignes sur un téléphone (S442). */
+  padding: 0.5rem 1.25rem;
+  border-radius: 22px;
   background: var(--cuivre);
   color: var(--texte-sur-cuivre);
   font-weight: 600;
@@ -64,3 +66,12 @@ th { width: 8rem; font-weight: 600; }
 .liste li { padding: 0.3rem 0; }
 footer { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--gris-vert-clair); }
 .mention { font-weight: 600; }
+/* Pages par département (S432, S442). */
+article { background: var(--blanc-carte); border: 1px solid var(--gris-vert-clair); border-radius: 12px; padding: 0.75rem 1rem; margin: 0.75rem 0; }
+article p, article ul { margin: 0.35rem 0; }
+h3 { font-size: 1.05rem; margin: 0; }
+.douce { color: var(--encre-douce); font-size: 0.9rem; }
+.colonnes { columns: 14rem; padding: 0; list-style: none; }
+/* La cible que l'application s'impose (44 px) : le lien remplit sa ligne. */
+.colonnes li { break-inside: avoid; }
+.colonnes a { display: inline-flex; align-items: center; min-height: 44px; }

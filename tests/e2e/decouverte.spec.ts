@@ -41,7 +41,7 @@ test.describe('trouver une brasserie (Marie)', () => {
     await expect(lignes(page)).toHaveCount(1)
     await expect(lignes(page).first()).toContainText("Bulles d'Orge")
     await expect(lignes(page).first()).toContainText('Oullins (69)')
-    await expect(page.getByTestId('compte')).toHaveText('1 brasserie toutes distances, comptées depuis Brignais')
+    await expect(page.getByTestId('compte')).toHaveText('1 brasserie toutes distances, comptées depuis Brignais (départ par défaut)')
   })
 
   test('« À confirmer » dit pourquoi, dans la liste même', async ({ page }) => {
