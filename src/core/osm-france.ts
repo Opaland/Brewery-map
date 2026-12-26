@@ -354,11 +354,26 @@ export function noteDeFiche(b: Brasserie): string {
  * toutes (la longue reste dans la fiche) ; ailleurs, la note du fichier.
  * Revue persona S25 : 200 caractères répétés à chaque ligne.
  */
-export function noteDeLigne(b: Brasserie): string {
+export function noteDeLigne(b: Brasserie, langue?: 'fr'): string {
   if (!estDeOsm(b)) return b.note
-    return b.note.endsWith(NOTE_COMMUNE_DEDUITE)
-    ? t('Repérée sur OpenStreetMap ; rien d’autre n’est vérifié. Commune déduite de sa position.')
-    : t('Repérée sur OpenStreetMap ; rien d’autre n’est vérifié.')
+  // `langue: 'fr'` : l'affichette reste en français quelle que soit
+  // l'interface (S49) ; en anglais, sa raison s'imprimait en anglais (S467).
+  return b.note.endsWith(NOTE_COMMUNE_DEDUITE)
+    ? t('Repérée sur OpenStreetMap ; rien d’autre n’est vérifié. Commune déduite de sa position.', undefined, langue)
+    : t('Repérée sur OpenStreetMap ; rien d’autre n’est vérifié.', undefined, langue)
+}
+
+/**
+ * La note affichée est-elle une citation de la source, donc en français quelle
+ * que soit la langue de l'interface (S467, #496) ? Non quand l'application
+ * l'a écrite et la traduit : sur la ligne d'une fiche OSM (`noteDeLigne`),
+ * et dans sa fiche quand `noteDeFiche` la reconnaît. Les mêmes conditions
+ * que ces deux fonctions, lues ici pour que l'écran ne dise pas
+ * « (en français) » d'une phrase traduite.
+ */
+export function noteCitee(b: Brasserie, ou: 'ligne' | 'fiche'): boolean {
+  if (!estDeOsm(b)) return true
+  return ou === 'fiche' && !b.note.startsWith(NOTE_OSM)
 }
 
 /**

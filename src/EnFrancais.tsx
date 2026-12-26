@@ -7,8 +7,10 @@ import { langueCourante, t } from './i18n'
  * avec la bonne voix ; en anglais, la mention « (in French) » dit que ce
  * n'est pas un oubli de traduction.
  */
-export function EnFrancais({ children, testid }: { children: ReactNode; testid?: string }) {
-  if (langueCourante() === 'fr') return <span data-testid={testid}>{children}</span>
+export function EnFrancais({ children, testid, cite = true }: { children: ReactNode; testid?: string; cite?: boolean }) {
+  // `cite` faux : un texte que l'application a écrit et traduit (la note d'un
+  // point OpenStreetMap, S467, #496) ; ni mention ni voix française.
+  if (langueCourante() === 'fr' || !cite) return <span data-testid={testid}>{children}</span>
   return (
     <>
       <span lang="fr" data-testid={testid}>

@@ -42,9 +42,10 @@ export function langueCourante(): Langue {
 
 /**
  * Le texte dans la langue de l'interface. `{nom}` est remplacé par
- * `params.nom`, dans les deux langues.
+ * `params.nom`, dans les deux langues. `dans` impose une langue : l'affichette
+ * reste en français quelle que soit l'interface (S49, S467).
  */
-export function t(fr: string, params?: Readonly<Record<string, string | number>>): string {
-  const texte = langue === 'en' ? (EN[fr] ?? fr) : fr
+export function t(fr: string, params?: Readonly<Record<string, string | number>>, dans: Langue = langue): string {
+  const texte = dans === 'en' ? (EN[fr] ?? fr) : fr
   return params === undefined ? texte : texte.replace(/\{(\w+)\}/g, (m, k: string) => String(params[k] ?? m))
 }

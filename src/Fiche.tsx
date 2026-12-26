@@ -19,7 +19,7 @@ import {
   phraseDuManque,
 } from './core/fiche'
 import { rechercheGoogleMaps } from './core/google-maps'
-import { estDeOsm, noteDeFiche, siteOsm } from './core/osm-france'
+import { estDeOsm, noteCitee, noteDeFiche, siteOsm } from './core/osm-france'
 import { lienDeFiche } from './core/partage'
 import { NOTE_MAX } from './core/preferences'
 import type { Brasserie } from './core/schema'
@@ -378,7 +378,7 @@ export function Fiche({
       {estDeOsm(brasserie) && (
         <p data-testid="fiche-note-osm-bloc">
           <strong>{t('Pourquoi « À confirmer » : ')}</strong>
-          <EnFrancais testid="fiche-note-osm">{noteDeFiche(brasserie)}</EnFrancais>
+          <EnFrancais testid="fiche-note-osm" cite={noteCitee(brasserie, 'fiche')}>{noteDeFiche(brasserie)}</EnFrancais>
         </p>
       )}
       <h4 className="fiche-titre">{t('Pour moi')}</h4>
