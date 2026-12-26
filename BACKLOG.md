@@ -461,8 +461,8 @@ chacun demande une décision ou une vérification de source.
   - `mutation.yml` installe Stryker par `npm install --no-save` : ses
     dépendances ne sont pas verrouillées (job en lecture seule, sans secret).
   - Un commit poussé par `visuel-references` (jeton du dépôt) ne relance pas
-    la CI : `gh workflow run ci.yml --ref <branche>`, condition du merge depuis
-    la protection de `main` du 31/10 (`CONTRIBUTING.md`).
+    la CI, et un run lancé à la main ne compte pas pour la protection de
+    `main` : le commit suivant de la branche la relance (`CONTRIBUTING.md`).
 - **Contribution, relevé par l'angle « contributrice externe » (S288)** : le
   README parle de « Cédric » sans le présenter, renvoie à `docs/SPRINTS.md`
   (interne), et la licence des données est « à préciser » — à trancher par
