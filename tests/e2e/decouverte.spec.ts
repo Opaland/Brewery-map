@@ -248,3 +248,60 @@ test.describe('la carte (marqueurs groupés)', () => {
     await expect(point).toHaveAttribute('aria-pressed', 'true')
   })
 })
+
+// S462 (#478) : « Ardèche » ne donnait que « Aucune brasserie ne correspond ».
+test('S462 : un département tapé dans la recherche se propose, et se choisit en un geste', async ({ page }) => {
+  await sansTuiles(page)
+  await page.goto('/')
+  await page.getByTestId('recherche').fill('Ardèche')
+  const bouton = page.getByTestId('voir-departement')
+  await expect(bouton).toHaveText('Voir le département 07 · Ardèche')
+  // Dans la région qui s'annonce (CA3), et peint (§1bis).
+  expect(await bouton.evaluate((b) => b.closest('[role="status"]') !== null)).toBe(true)
+  await expect
+    .poll(() =>
+      bouton.evaluate((b) => {
+        const r = b.getBoundingClientRect()
+        const vu = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2)
+        return vu !== null && b.contains(vu)
+      }),
+    )
+    .toBe(true)
+  await bouton.focus()
+  await page.keyboard.press('Enter')
+  await expect(page.getByTestId('recherche')).toHaveValue('')
+  await expect(bouton).toHaveCount(0)
+  // Le bouton a disparu : le focus ne tombe pas sur la page (revue adverse). Il va au
+  // compte, qui dit le résultat, ou à la recherche quand la barre est décollée (S319).
+  await expect.poll(() => page.evaluate(() => document.activeElement?.tagName)).not.toBe('BODY')
+  expect(await page.evaluate(() => document.activeElement?.closest('[data-testid="recherche"], .compte, [data-testid="compte"]') !== null)).toBe(true)
+  const attendues = FICHIER.filter((b) => b.d === '07' && b.fermee === undefined).map((b) => b.n)
+  expect(attendues.length).toBeGreaterThan(0)
+  for (const nom of attendues) await expect(page.locator(`button.ligne[data-nom="${nom.replace(/"/g, '\\"')}"]`)).toHaveCount(1)
+  // Retaper le département déjà choisi n'est plus une impasse (revues adverse et Marie).
+  await page.getByTestId('recherche').fill('ardeche')
+  await expect(page.getByTestId('departement-retape')).toContainText('Vous voyez déjà le département 07 · Ardèche.')
+  await expect(bouton).toHaveCount(0)
+  await page.getByTestId('departement-retape-effacer').click()
+  await expect(page.getByTestId('recherche')).toHaveValue('')
+  for (const nom of attendues) await expect(page.locator(`button.ligne[data-nom="${nom.replace(/"/g, '\\"')}"]`)).toHaveCount(1)
+  await ouvrirFiltres(page)
+  await expect(page.getByTestId('departement')).toHaveValue('07')
+})
+
+test('S462 : « Paris », commune et département, ne montre qu’un bouton plein', async ({ page }) => {
+  await sansTuiles(page)
+  await page.goto('/')
+  await page.getByTestId('recherche').fill('Paris')
+  await expect(page.getByTestId('voir-departement')).toHaveText('Voir le département 75 · Paris')
+  await expect(page.getByTestId('partir-de')).toBeVisible()
+  await expect(page.locator('.proposition-depart .bouton-principal')).toHaveCount(1)
+})
+
+test('S462 (CA4) : un nom de brasserie ne propose aucun département', async ({ page }) => {
+  await sansTuiles(page)
+  await page.goto('/')
+  await page.getByTestId('recherche').fill('Ninkasi')
+  await expect(page.locator('button.ligne').first()).toBeVisible()
+  await expect(page.getByTestId('voir-departement')).toHaveCount(0)
+})
