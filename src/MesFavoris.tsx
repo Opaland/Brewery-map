@@ -122,7 +122,7 @@ export function MesFavoris({
             <ImageTournee etapes={tournee.image} />
           </div>
           <p className="fiche-aide">
-            {t('L’ordre se calcule dans ce téléphone, de proche en proche depuis votre départ. Le lien ne contient que les brasseries ; Google Maps part de votre position s’il y a accès. Vérifiez avant de partir que chacune vous accueille. L’image ne nomme que les étapes, dans l’ordre : elle ne dit pas d’où vous partez, mais la première étape est la plus proche de vous.')}
+            {t('L’ordre se calcule dans cet appareil, de proche en proche depuis votre départ. Le lien ne contient que les brasseries ; Google Maps part de votre position s’il y a accès. Vérifiez avant de partir que chacune vous accueille. L’image ne nomme que les étapes, dans l’ordre : elle ne dit pas d’où vous partez, mais la première étape est la plus proche de vous.')}
           </p>
         </div>
       )}

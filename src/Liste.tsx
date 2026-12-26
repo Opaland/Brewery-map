@@ -75,6 +75,36 @@ export function Liste({
     liste.current?.querySelector<HTMLButtonElement>('li.ouverte > .ligne')?.focus({ preventScroll: true })
   }, [focaliser])
 
+  // Le focus et l'écran reviennent sur la ligne : on reprend la liste là
+  // où on l'avait laissée. Par le bouton de la fiche comme par Échap.
+  const refermer = (nom: string) => {
+    const ligne = liste.current?.querySelector<HTMLButtonElement>('li.ouverte > .ligne')
+    onChoisir(nom)
+    ligne?.focus({ preventScroll: true })
+    ligne?.scrollIntoView({ block: 'nearest' })
+  }
+  // Échap referme la fiche ouverte (S451, #474). Écouté sur le document, pas
+  // sur la ligne : après un clic sur un texte de la fiche, ou sous Safari
+  // après un clic sur la ligne, le focus est sur `body` (revue adverse).
+  // Ailleurs dans la page (recherche, aperçu de la carte), Échap appartient à
+  // ce qui a le focus ; dans un champ de la fiche aussi.
+  useEffect(() => {
+    const surEchap = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape' || e.defaultPrevented) return
+      const ouverte = liste.current?.querySelector<HTMLElement>('li.ouverte')
+      const nom = ouverte?.querySelector<HTMLElement>(':scope > .ligne')?.dataset.nom
+      if (ouverte == null || nom === undefined || !(e.target instanceof Element)) return
+      if (e.target !== document.body && !ouverte.contains(e.target)) return
+      if (e.target.closest('input, textarea, select') !== null) return
+      refermer(nom)
+    }
+    document.addEventListener('keydown', surEchap)
+    return () => {
+      document.removeEventListener('keydown', surEchap)
+    }
+    // Sans liste de dépendances : `refermer` change à chaque rendu, et
+    // reposer un écouteur ne coûte rien.
+  })
   return (
     <ol
       ref={liste}
@@ -198,12 +228,7 @@ export function Liste({
                   onImprimer(brasserie)
                 }}
                 onRefermer={() => {
-                  // Le focus et l'écran reviennent sur la ligne : on reprend
-                  // la liste là où on l'avait laissée.
-                  const ligne = liste.current?.querySelector<HTMLButtonElement>('li.ouverte > .ligne')
-                  onChoisir(brasserie.n)
-                  ligne?.focus({ preventScroll: true })
-                  ligne?.scrollIntoView({ block: 'nearest' })
+                  refermer(brasserie.n)
                 }}
               />
             )}

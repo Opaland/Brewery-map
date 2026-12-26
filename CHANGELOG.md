@@ -29,6 +29,7 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 
 #### Nouveauté bug
 
+- S451 : Échap referme la fiche ; le repli « D'où vient cette fiche » retrouve son triangle ; l'écran dit « cet appareil », plus « ce téléphone ».
 - S442 : les pages par département et par brasserie ont le même en-tête, le même pied et la même feuille ; le bouton de l'affichette n'est plus en Arial.
 - S437 : une ville tapée dans la recherche se propose comme point de départ.
 - S433 : taper « Nantes » trouve Nantes, et non une commune voisine de même début.

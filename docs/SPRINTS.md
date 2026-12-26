@@ -3403,3 +3403,7 @@ Regard d'une nouvelle venue à Lille, position refusée : Brignais nommé trois 
 ## S442 — Un seul habillage pour les pages statiques *(26/12, audit design, #470)*
 
 Les pages par département (S432) et par brasserie (S411), nées le même jour dans deux sessions, sortent du même gabarit : en-tête avec le logo et « Par département », pied commun, une seule feuille `pages.css`, plus aucun style en ligne, la politique stricte des pages. Les liens du sommaire font 44 px de haut (17 avant). Le bouton de l'affichette hérite de la police (il sortait en Arial). Revue adverse : six trouvailles corrigées. Proposition de direction artistique : `docs/DA-V3-PROPOSITION.md`. Story : `docs/stories/S442.md`.
+
+## S451 — Trois petits défauts d'écran *(26/12, audit design, #474, Inès)*
+
+Échap referme la fiche et rend le focus à sa ligne, sauf depuis un champ de texte ; le repli « D'où vient cette fiche, la signaler, l'imprimer » retrouve le triangle natif (`list-item` au lieu de `flex`) ; l'écran dit « cet appareil » et non « ce téléphone », à toute largeur, sans deviner l'appareil. Restent dans #474 : « Y aller » sur ordinateur, les littéraux hors jetons, le focus après un groupe de la carte. Story : `docs/stories/S451.md`.
