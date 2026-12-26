@@ -413,3 +413,22 @@ Lu comme le choix de la voie A. Ce que la maquette montrait et qui n'est pas enc
 **La puce de filtre cochée.** La planche avant/après lui montrait deux variantes : A, fond plein à l'encre ; B, fond clair et bord à l'encre. Sa réponse du 26/12, mot pour mot : « Variante B bord encre ». C'est ce que S454 avait livré (le fond plein faisait tomber les pastilles de catégorie sous 3:1) : rien à changer. La planche montrait aussi la case décochée en tireté ; S454 ne l'a pas repris, et sa réponse ne le demande pas.
 
 Un point n'est pas tranché par ce « Enchaîne » et lui est reposé : dans la liste, la raison d'un « À confirmer » reste-t-elle sur la ligne (§0 : « avec sa raison ») ou seulement dans la fiche ?
+
+## Réponses de Cédric du 26/12 : les choix restants
+
+Posées en mode plan le 26/12, chacune avec ses options ; sa réponse est le libellé qu'il a choisi, mot pour mot.
+
+| Sujet | Question | Sa réponse | Suite |
+|---|---|---|---|
+| #467 | Avec « Boire sur place », juger le week-end et « maintenant » sur l'accueil seul ? | « Accueil seul » | une story ; revient sur S70 |
+| #472 | Que montre une ligne de la liste, à la place de la citation entière ? | « Raison courte seule » : la citation dans la fiche, la raison d'un « À confirmer » sur la ligne, en une ligne ; la liste remonte à l'écran après un filtre | une story |
+| #418 | Fiche fermée : l'aperçu de la carte et « Y aller » ? | « « Fermée » + bouton secondaire » | une story |
+| #468 | Un sélecteur de moment à la place de la case week-end ? | « Oui, « ce soir » dès 18 h » : Maintenant · Ce soir · Samedi · Dimanche ; liste groupée (ouvertes à ce moment, horaires inconnus, à confirmer), la distance dans chaque groupe | une story |
+| #192 | Un `id` figé dans chaque fiche de `data/` ? | « Oui, `id` figé » (département-commune-nom, jamais recalculé) | une story ; PR listant les lignes |
+| Catégorie 4 | Un « À confirmer » dont la source déjà notée établit qu'on y boit sur place passe-t-il en « Consommer sur place seulement » ? | « Oui, par règle » : relu un par un, listé ligne par ligne dans la PR, appliqué sans attendre sa relecture | un lot |
+| Départ par défaut | Que voit-on sans départ choisi ? | « « Par où commencer ? » seul » : aucune liste tant qu'un départ n'est pas choisi | une story |
+| Méthode | Alléger l'état de reprise et la règle des stories ? | « Les deux » : l'état de reprise de `CLAUDE.md` réduit à l'état courant ; pas de story pour une relance de département qui ne livre que des données | une PR |
+
+La question laissée ouverte par son « Enchaîne » (la raison d'un « À confirmer » sur la ligne) est tranchée par sa réponse à #472 : elle y reste.
+
+Lui restent, de la revue stratégique : lancer `grilles-horaires.yml`, déclarer le plan du site dans Search Console, choisir une adresse de contact (#38).
