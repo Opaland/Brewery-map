@@ -111,7 +111,7 @@ export const EN: Readonly<Record<string, string>> = {
   "Communes : Code officiel géographique de l’INSEE (Licence ouverte, via le paquet d’Etalab), points tirés de Wikidata (CC0).": "Towns: INSEE’s official geographic code (Open Licence, via Etalab’s package), points taken from Wikidata (CC0).",
   "Mes brasseries favorites (Mousse de Poche)": "My favourite breweries (Mousse de Poche)",
   "À confirmer : sa fiche dit pourquoi.": "To be confirmed: its listing says why.",
-  "Le texte porte les noms, les communes, les adresses et les liens de vos favoris ; ni votre départ, ni votre carnet, ni vos notes. Il va là où vous choisissez de le coller ou de l’envoyer.": "The text carries the names, towns, addresses and links of your favourites; not your starting point, your log or your notes. It goes wherever you choose to paste or send it.",
+  "Noms, communes, adresses et liens de vos favoris ; ni votre départ, ni votre carnet, ni vos notes.": "Names, towns, addresses and links of your favourites; not your starting point, your log or your notes.",
   "Partager la liste en texte": "Share the list as text",
   "Liste copiée.": "List copied.",
   "Liste remise au menu de partage.": "List handed to the share menu.",

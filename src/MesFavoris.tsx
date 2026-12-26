@@ -86,7 +86,7 @@ function FavorisEnTexte({ fiches }: { fiches: readonly Brasserie[] }) {
     <div className="depart-actions">
       {/* Dit avant le geste ce qui part, et ce qui ne part pas (Léa, S482). */}
       <p className="fiche-aide" data-testid="favoris-texte-aide">
-        {t('Le texte porte les noms, les communes, les adresses et les liens de vos favoris ; ni votre départ, ni votre carnet, ni vos notes. Il va là où vous choisissez de le coller ou de l’envoyer.')}
+        {t('Noms, communes, adresses et liens de vos favoris ; ni votre départ, ni votre carnet, ni vos notes.')}
       </p>
       <button type="button" onClick={partager} data-testid="favoris-texte">
         {t('Partager la liste en texte')}
