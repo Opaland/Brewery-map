@@ -3422,3 +3422,8 @@ La voie A de la direction artistique, côté peinture seulement : la palette de 
 ## S461 — L'aperçu de la carte dit l'état du moment et mène à « Y aller » *(26/12, #469)*
 
 Sur téléphone, l'aperçu d'un point de la carte dit la même phrase que la ligne de liste (« Ouvert au public maintenant, jusqu'à 0 h 30 ») et un bouton « Y aller » ouvre la fiche sur sa partie itinéraire. Rien pour une brasserie sans horaires ; l'aperçu d'une fiche fermée ne change pas (#418 attend Cédric). Revue adverse : une seule horloge pour la page (l'aperçu pouvait contredire la ligne près d'une minute), trois boutons sur une ligne dès 360 px. Hugo : aucun bloquant, trois gênes dites dans la story. Story : `docs/stories/S461.md`.
+
+## S462 — Un département tapé dans la recherche se propose *(26/12, #478)*
+
+« Ardèche », « 56 » ou « 2a » dans la recherche proposent « Voir le département 07 · Ardèche », qui choisit le département et vide la recherche ; avant, « Aucune brasserie ne correspond ». L'égalité seule, après normalisation : ni fautes de frappe, ni régions (toujours dans #478). Revue adverse : focus après le geste, département retapé, un seul bouton plein. Marie : aucun bloquant, trois restes dits dans la story. Story : `docs/stories/S462.md`.
+

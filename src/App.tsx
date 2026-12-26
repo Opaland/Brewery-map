@@ -38,7 +38,7 @@ import {
   jugeablesMaintenant,
   type Criteres,
 } from './core/recherche'
-import { libelleDepartement } from './core/departements'
+import { departementTape, libelleDepartement } from './core/departements'
 import { filtresActifs, phraseCarnetCacheParOsm, resumeDesFiltres, type EtatFiltres } from './core/filtres'
 import { libelleVerification } from './core/fiche'
 import { DONNEES, NOUVEAUTES } from './core/nouveautes'
@@ -576,6 +576,12 @@ export function App({
   // gardé, il filtrait la liste sans plus paraître dans le menu (revue S27).
   const departement =
     departementChoisi !== undefined && parDepartement.has(departementChoisi) ? departementChoisi : undefined
+  // Le département que la recherche nomme, s'il n'est pas déjà choisi (S462).
+  const departementNomme = departementTape(texte, parDepartement.keys())
+  const departementCherche = departementNomme === departement ? undefined : departementNomme
+  // Le département déjà choisi, retapé : son nom ne trouve aucune brasserie,
+  // et le compte accusait les filtres (revues adverse et Marie, S462).
+  const departementRetape = departementNomme !== undefined && departementNomme === departement ? departementNomme : undefined
   const [suggestion, setSuggestion] = useState<{ texte: string; n: number }>()
   // S441 (Chloé) : le nom exact d'une seule commune des fiches se propose
   // comme départ en un geste, sans passer par la liste des communes.
@@ -979,6 +985,47 @@ export function App({
             correspond », et un lecteur d'écran ne l'apprenait pas (revue
             adverse S437). */}
         <div role="status" className="proposition-depart">
+          {/* S462 (#478) : « Ardèche » ou « 56 » ne donnaient que « Aucune
+              brasserie ne correspond », le filtre étant replié plus bas. */}
+          {departementCherche !== undefined && (
+            <div className="champ-aide" data-testid="departement-tape">
+              <div className="depart-actions">
+                {/* Un seul bouton plein : quand le texte est aussi une commune
+                    (« Paris », « Vienne »), « Partir de… » le garde. */}
+                <button
+                  type="button"
+                  className={exacte === undefined ? 'bouton-principal' : undefined}
+                  onClick={() => {
+                    setDepartement(departementCherche)
+                    setTexte('')
+                    // Le bouton disparaît : le focus revient à la recherche.
+                    focusApresGeste(recherche.current)
+                  }}
+                  data-testid="voir-departement"
+                >
+                  {t('Voir le département {dep}', { dep: libelleDepartement(departementCherche) })}
+                </button>
+              </div>
+            </div>
+          )}
+          {departementRetape !== undefined && (
+            <div className="champ-aide" data-testid="departement-retape">
+              <p>{t('Vous voyez déjà le département {dep}.', { dep: libelleDepartement(departementRetape) })}</p>
+              <div className="depart-actions">
+                <button
+                  type="button"
+                  className="bouton-principal"
+                  onClick={() => {
+                    setTexte('')
+                    focusApresGeste(recherche.current)
+                  }}
+                  data-testid="departement-retape-effacer"
+                >
+                  {t('Effacer la recherche')}
+                </button>
+              </div>
+            </div>
+          )}
           {(communeTapee || exacte !== undefined) && (
           <div className="champ-aide" data-testid="compter-depuis">
             <p>{t('Les distances sont comptées depuis {origine}.', { origine: libelleOrigine(origine) })}</p>
