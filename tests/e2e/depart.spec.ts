@@ -127,3 +127,19 @@ test('partir d’une commune, plus loin que Brignais', async ({ page }) => {
     'Ninkasi Fabriques',
   )
 })
+
+// S433 (parcours de la nouvelle venue du 26/12) : sans départ choisi, la
+// recherche de commune ne part pas de Brignais. « Nantes » ne proposait que
+// « Nantes-en-Ratier (38) », à moins de 100 km du départ par défaut.
+test('S433 : première visite, « Nantes » propose Nantes (44) d’abord, et Entrée la choisit', async ({ page }) => {
+  await sansTuiles(page)
+  await page.goto('/')
+  await page.getByTestId('depart-une-commune').click()
+  const champ = page.getByTestId('commune-depart')
+  await champ.pressSequentially('Nantes', { delay: 30 })
+  const options = page.getByTestId('depart-commune').getByRole('option')
+  await expect(options.first()).toHaveText('Nantes (44)')
+  await expect(options.first()).toHaveAttribute('aria-selected', 'true')
+  await champ.press('Enter')
+  await expect(page.getByTestId('depart').locator('legend')).toHaveText('Point de départ : Nantes (44)')
+})

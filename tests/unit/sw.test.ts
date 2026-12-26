@@ -96,6 +96,18 @@ function charger(reseau: (url: string) => Promise<Response>, { cachePlein = fals
 }
 
 describe('le service worker', () => {
+  // S432 : hors ligne, une page de département n'est pas remplacée par l'application.
+  it('hors ligne, l’application reçoit index.html en repli ; une page de département jamais vue, non', async () => {
+    const sw = charger(() => Promise.reject(new TypeError('hors ligne')))
+    sw.contenu.set('./index.html', new Response('<application>'))
+    // Témoin : une adresse de l'application reçoit le repli.
+    expect(await (await sw.demander('https://exemple.fr/', 'navigate'))?.text()).toBe('<application>')
+    await expect(sw.demander('https://exemple.fr/departements/01/', 'navigate')).rejects.toThrow('hors ligne')
+    // Déjà vue, elle vient du cache.
+    sw.contenu.set('https://exemple.fr/departements/69/', new Response('<rhône>'))
+    expect(await (await sw.demander('https://exemple.fr/departements/69/', 'navigate'))?.text()).toBe('<rhône>')
+  })
+
   it('sert son cache quand le serveur répond 404 : un fichier d’une version remplacée', async () => {
     const sw = charger(() => Promise.resolve(new Response('absent', { status: 404 })))
     sw.contenu.set('https://exemple.fr/assets/Carte-ancien.js', new Response('// carte'))

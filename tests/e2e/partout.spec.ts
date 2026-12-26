@@ -17,6 +17,10 @@ test.describe('chercher une commune de départ, partout en France', () => {
     const demandes: string[] = []
     page.on('request', (r) => demandes.push(new URL(r.url()).pathname))
     await page.goto('/')
+    // Un départ choisi d'abord : sans lui, la recherche part de toute la
+    // France (S433). Les demandes se comptent à partir de ce choix.
+    await choisirCommune(page, 'lyon', 'Lyon (69)')
+    demandes.length = 0
     // Lettre par lettre, comme une personne : chaque préfixe compte (revue
     // adverse S26, le remplissage d'un coup ne voyait pas les préfixes).
     await ouvrirDepart(page)
@@ -90,6 +94,8 @@ test.describe('chercher une commune de départ, partout en France', () => {
 
   test('« Chercher dans toute la France » élargit sur demande', async ({ page }) => {
     await page.goto('/')
+    // Le bouton n'existe qu'avec un départ choisi (S433).
+    await choisirCommune(page, 'lyon', 'Lyon (69)')
     await ouvrirDepart(page)
     await page.getByTestId('commune-depart').fill('saint-etienne')
     await expect(page.getByRole('option').first()).toBeVisible()
@@ -295,12 +301,14 @@ test('« Quoi de neuf ? » dit ce qui a changé, fiches comprises (S44, S266)', 
 
 test('S390 (#334) : « paris » puis Entrée ne part pas de Paris-l’Hôpital, Paris arrive en tête', async ({ page }) => {
   await page.goto('/')
+  // Un départ choisi : sans lui, « paris » trouve Paris d'emblée (S433).
+  await choisirCommune(page, 'lyon', 'Lyon (69)')
   await ouvrirDepart(page)
   const champ = page.getByTestId('commune-depart')
   await champ.fill('paris')
   const options = page.getByRole('option')
   await expect(options.first()).toBeVisible()
-  // Près de Brignais, seul un nom voisin répond : rien n'est présélectionné, et l'écran le dit.
+  // Près de Lyon, seul un nom voisin répond : rien n'est présélectionné, et l'écran le dit.
   await expect(champ).not.toHaveAttribute('aria-activedescendant')
   await expect(page.getByTestId('commune-statut')).toContainText('Aucune ne s’appelle exactement « paris » près du départ : Entrée cherche dans toute la France.')
   await champ.press('Enter')

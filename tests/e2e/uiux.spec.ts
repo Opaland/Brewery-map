@@ -60,6 +60,8 @@ test('le texte de confidentialité montre qu’il se déplie', async ({ page }) 
 test('le statut des communes ne dit pas « à moins de 100 km » de communes plus lointaines', async ({
   page,
 }) => {
+  // Un départ choisi : sans lui, la recherche lit toute la France (S433).
+  await choisirCommune(page, 'brignais', 'Brignais (69)')
   await ouvrirDepart(page)
   await page.getByTestId('commune-depart').fill('villefranche')
   await expect(page.getByRole('option', { name: "Villefranche-d'Allier (03)" })).toBeVisible()

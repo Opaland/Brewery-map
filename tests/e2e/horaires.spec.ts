@@ -21,9 +21,9 @@ test('une fiche restée ouverte passe d’« ouvert » à « fermé » à l’he
   await expect(page.getByTestId('horaires-maintenant')).toHaveCount(0)
   // La ligne le dit aussi, sans ouvrir la fiche (S295, Hugo).
   const surLaLigne = page.locator('button.ligne', { hasText: 'Brasserie Stéphanoise' }).getByTestId('ligne-ouvert')
-  await expect(surLaLigne).toHaveText('Vente ouverte maintenant, sous réserve')
+  await expect(surLaLigne).toHaveText('Vente ouverte maintenant, jusqu’à 18 h 30, sous réserve')
   await page.clock.runFor('02:00')
-  await expect(surLaLigne).toHaveText('Vente fermée maintenant')
+  await expect(surLaLigne).toHaveText('Vente fermée maintenant · ouvre demain à 14 h, sous réserve')
   await expect(etat).toContainText('À 18 h 31 (heure de Paris), vente : fermé')
   // Et quand ça rouvre (RF3).
   await expect(etat).toHaveText(
