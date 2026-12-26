@@ -36,7 +36,7 @@ test('un nom de brasserie tapé ne propose rien', async ({ page }) => {
 })
 
 /**
- * S436 (#463) : la proposition ne regardait que les communes des fiches
+ * S437 (#463) : la proposition ne regardait que les communes des fiches
  * vérifiées. « Quimper » rendait une brasserie de Quimperlé à 677 km, et
  * « Vannes » une liste vide, sans rien proposer.
  */
@@ -63,7 +63,7 @@ test('une ville sans aucune brasserie se propose comme départ, et mène à la c
   await expect(page.getByTestId('depart').locator('legend')).toContainText('Point de départ : Vannes')
   await expect(aide).toHaveCount(0)
   // La ville prise pour départ quitte la recherche : la liste est celle
-  // d'autour de Vannes, pas une liste vide (revue adverse S436).
+  // d'autour de Vannes, pas une liste vide (revue adverse S437).
   await expect(page.getByTestId('recherche')).toHaveValue('')
   await expect(page.getByTestId('compte')).toContainText('de Vannes')
   await expect(page.locator('button.ligne').first()).toBeVisible()

@@ -552,7 +552,7 @@ export function App({
   const departement =
     departementChoisi !== undefined && parDepartement.has(departementChoisi) ? departementChoisi : undefined
   const [suggestion, setSuggestion] = useState<{ texte: string; n: number }>()
-  // Un nom de ville tapé dans la recherche de brasseries (S295, S436) :
+  // Un nom de ville tapé dans la recherche de brasseries (S295, S437) :
   // tant qu'aucun départ n'est choisi, et à partir de trois lettres.
   const texteCompare = normaliser(texte)
   const peutProposerUnDepart = origine.type === 'brignais' && texteCompare.length >= 3
@@ -593,10 +593,10 @@ export function App({
   // Liste vide : le texte est peut-être une ville sans aucune brasserie
   // (« Vannes »). Le fichier des communes de France, le même pour tous et
   // gardé d'avance par le service worker, n'est lu que dans ce cas : un nom
-  // de brasserie trouvé ne le fait pas demander (S436).
+  // de brasserie trouvé ne le fait pas demander (S437).
   // Tant que les fiches ou la couche arrivent, la liste n'est pas encore
   // « vide » : un nom de brasserie d'une autre région faisait lire le
-  // fichier sur une connexion lente (revue adverse S436).
+  // fichier sur une connexion lente (revue adverse S437).
   const chercherEnFrance =
     peutProposerUnDepart &&
     !communeDUneBrasserie &&
@@ -880,7 +880,7 @@ export function App({
           onChange={(o) => {
             // La ville tapée dans la recherche vient d'être prise pour
             // départ : la garder dans la recherche laissait la liste vide
-            // (« Vannes ») ou réduite à une ligne (revue adverse S436).
+            // (« Vannes ») ou réduite à une ligne (revue adverse S437).
             if (suggestion !== undefined && o.type !== 'brignais' && texte.trim() === suggestion.texte) setTexte('')
             choisirOrigine(o)
           }}
@@ -907,12 +907,12 @@ export function App({
         </label>
         {/* « Lyon » tapé ici gardait Brignais comme départ, un nom que la
             personne ne connaît pas (S295, Marie). Si le texte commence le
-            nom d'une commune, on propose d'en partir (S436) ; le choix exact
+            nom d'une commune, on propose d'en partir (S437) ; le choix exact
             se fait dans la liste des communes. */}
         {/* La région existe avant la proposition : elle arrive après la
             lecture du fichier, donc après « Aucune brasserie ne
             correspond », et un lecteur d'écran ne l'apprenait pas (revue
-            adverse S436). */}
+            adverse S437). */}
         <div role="status" className="proposition-depart">
           {communeTapee && (
           <div className="champ-aide" data-testid="compter-depuis">

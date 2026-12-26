@@ -155,7 +155,7 @@ describe('S390 (#334) : le nom exact de la commune d’abord', () => {
   })
 })
 
-describe('S436 (#463) : un texte tapé commence-t-il le nom d’une commune ?', () => {
+describe('S437 (#463) : un texte tapé commence-t-il le nom d’une commune ?', () => {
   const index = indexerCommunes([
     ['Vannes', '56', 47.66, -2.76],
     ['Quimper', '29', 48.0, -4.1],
@@ -172,7 +172,7 @@ describe('S436 (#463) : un texte tapé commence-t-il le nom d’une commune ?', 
   })
 
   it('non pour un début de mot, un mot du milieu, un texte inconnu, ou moins de trois lettres', () => {
-    // « lager » proposait un départ par Lagery (revue adverse S436).
+    // « lager » proposait un départ par Lagery (revue adverse S437).
     expect(communeCommencePar(index, 'vann')).toBe(false)
     expect(communeCommencePar(index, 'etienne')).toBe(false)
     expect(communeCommencePar(index, 'zzzzqq')).toBe(false)

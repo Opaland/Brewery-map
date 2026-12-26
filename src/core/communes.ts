@@ -154,13 +154,13 @@ export function exactDAbord(liste: readonly CommuneFrance[], texte: string): Com
 /**
  * Le texte nomme-t-il une commune, par ses premiers mots entiers ? Pour
  * proposer « Compter depuis » à qui tape sa ville dans la recherche de
- * brasseries (S436, #463). Un numéro de département ou un code postal
+ * brasseries (S437, #463). Un numéro de département ou un code postal
  * restreint, comme dans `chercherCommunes`.
  *
  * Seuil de présentation, tranché au jugement (§2) : des mots entiers, et
  * trois lettres au moins. Pistes écartées : le début d'un mot (« lager »
  * proposait un départ par Lagery, « vente » par Ventenac : revue adverse
- * S436) ; un mot du milieu (« etienne »), qui proposerait un départ pour
+ * S437) ; un mot du milieu (« etienne »), qui proposerait un départ pour
  * bien des noms de brasserie. Ce que la règle coûte : « Vann » ne propose
  * rien avant « Vannes ».
  */
