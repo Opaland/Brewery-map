@@ -65,7 +65,7 @@ test.describe('navigateur en anglais', () => {
     await expect(fiche).toContainText('Get there')
     // La confiance dite en phrase anglaise (S320), une des quatre.
     await expect(fiche.getByTestId('fiche-confiance')).toHaveText(
-      /^(The source describes precisely what you can do there.|The source mentions sales or visits, with caveats or gaps.|What you can do there is likely, not established by the source: .* before you go.|Nothing establishes yet what you can do there.)$/,
+      /^(The source describes precisely what you can do there.|The source mentions sales or visits, with caveats or gaps.|What you can do there is likely, not established by the source: .* before you go.|What you can do there is still to be confirmed: the source is not enough to establish it.)$/,
     )
     // Le repli final aussi parle anglais : ouvert pour être lu (revue adverse S399).
     await ouvrirRepliFinal(page)

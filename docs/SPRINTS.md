@@ -3570,3 +3570,7 @@ Un menu « Trajet » dans la partie « Y aller » : Google Maps et Plans reçoiv
 ## S555 — Un seul run de CI par PR *(27/12, délégation du 26/12 ; `docs/stories/S555.md`)*
 
 Une PR lançait deux fois la même suite (`push` et `pull_request`), huit jobs au lieu de quatre. Sur 33 commits mesurés, aucun verdict contraire entre les deux. `push` ne vaut plus que pour `main` ; la règle de merge (§7bis) ne change pas.
+
+## S560 — « À confirmer » sans se contredire, et d'où vient le numéro *(27/12, #292, #257 ; `docs/stories/S560.md`)*
+
+La phrase des « À confirmer » ne nie plus ce que la note décrit ; 44 numéros disent où ils ont été lus, faute d'être sur un site connu comme celui de la brasserie (11 sur un office alors que son site est connu, 33 sans site renseigné) ; le signalement invite la brasserie à corriger aussi la page lue.

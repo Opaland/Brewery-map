@@ -133,7 +133,7 @@ export function lienSignalement(b: Brasserie): string {
       // S389 (#336) : la phrase que la fiche montre (S320), pas « Confiance : moyenne ».
       `- Ce que la fiche affiche sur la source ci-dessus : « ${phraseConfiance(
         // Le fuzz (S282) passe des fiches hors schéma : une note absente ne doit pas tout faire tomber.
-        { conf: b.conf, note: typeof b.note === 'string' ? b.note : '', contact: b.contact, cat: b.cat },
+        { conf: b.conf, note: typeof b.note === 'string' ? b.note : '', contact: b.contact, cat: b.cat, src: typeof b.src === 'string' ? b.src : '' },
         'fr',
       )} »`,
       `- Point sur la carte : ${PRECISION[b.coordPrecision]}`,

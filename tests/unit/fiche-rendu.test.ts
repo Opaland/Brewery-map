@@ -128,7 +128,7 @@ describe('la fiche (S308)', () => {
       ...complete,
       src: SITE,
       verifieLe: '2026-10-17',
-      contact: { tel: '04 00 00 00 00', source: `${SITE}contact`, verifieLe: '2026-10-16' },
+      contact: { tel: '04 00 00 00 00', site: SITE, source: `${SITE}contact`, verifieLe: '2026-10-16' },
       horaires: [{ nature: 'accueil', sam: [['10:00', '18:00']], source: `${SITE}horaires`, verifieLe: '2026-10-18' }],
     } as Brasserie
     const html = rendu(riche)

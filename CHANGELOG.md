@@ -24,6 +24,7 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 - S557 : 90 brasseries quittent le centre de leur village pour le point qu'OpenStreetMap leur donne ; « Y aller » y mène. Elles en étaient à 1,3 km en médiane.
 - S554 : les heures du bar, et plus seulement de la vente, pour sept brasseries : Tête de Chou (Épernay), Vauclair, L'Etincelle, Brasserie de Bretagne (Le Bek), Cheval, The Baboon et Les Brasseurs de la Jonte. Elles paraissent enfin dans « Ouvertes maintenant » avec « Boire sur place ». La boutique de Toussaint retrouve son samedi.
 - S493 : onze brasseries quittent « À confirmer » : neuf où l'on boit sur place (Déferle, Entre 2 Mondes, Brass.Art, Aurignac Ale, La Singulière, Toria, La Vacqueroise, Baudille, Les Brasseurs de l'Adour) et deux où l'on boit et achète (Uncle, Jumie).
+- S560 : une fiche « À confirmer » ne dit plus que rien n'est établi quand sa note cite un bar ; un numéro lu sur un autre site que celui de la brasserie dit lequel ; « Signaler une erreur » invite à corriger aussi la page lue.
 - S488 : à la première visite, l'écran demande « Par où commencer ? » (autour de moi, une commune, un département, un nom) au lieu de compter les distances depuis Brignais ; sans départ choisi, la liste d'une recherche se range par nom, sans distance.
 
 #### Nouveauté bug

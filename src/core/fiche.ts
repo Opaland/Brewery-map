@@ -125,7 +125,7 @@ export function phraseDuManque(manque: readonly Manque[]): string {
  * « Appelez » seulement si un numéro est connu (revue métier S17, Bernard).
  */
 export function phraseConfiance(
-  b: Pick<Brasserie, 'conf' | 'note' | 'contact' | 'fermee'> & Partial<Pick<Brasserie, 'cat'>>,
+  b: Pick<Brasserie, 'conf' | 'note' | 'contact' | 'fermee'> & Partial<Pick<Brasserie, 'cat' | 'src'>>,
   langue: 'interface' | 'fr' = 'interface',
 ): string {
   // S389 (#336) : le signalement la veut en français, quelle que soit la
@@ -150,7 +150,11 @@ export function phraseConfiance(
         ? t('Ce qu’on peut y faire est probable, pas établi par la source : appelez ou lisez-la avant d’y aller.')
         : t('Ce qu’on peut y faire est probable, pas établi par la source : lisez-la avant d’y aller.')
     case '':
-      return t('Rien n’établit encore ce qu’on peut y faire.')
+      // Pas « rien n'établit » : la note peut décrire un bar que la source
+      // cite sans dire s'il accueille le public (S560, #292).
+      return b.src === undefined || b.src === ''
+        ? t('Ce qu’on peut y faire reste à confirmer : aucune source ne l’établit.')
+        : t('Ce qu’on peut y faire reste à confirmer : la source ne suffit pas à l’établir.')
   }
 }
 
@@ -192,6 +196,17 @@ export function lecturesDeLaFiche(b: Pick<Brasserie, 'src' | 'verifieLe' | 'cont
     groupe.lectures.push(l.date === undefined ? { quoi: l.quoi, url: l.url } : { quoi: l.quoi, url: l.url, date: l.date })
   }
   return groupes
+}
+
+/**
+ * Le site où le numéro a été lu, quand ce n'est pas celui de la brasserie
+ * (S560, #257) : un office de tourisme, le plus souvent.
+ */
+export function origineDuNumero(b: Pick<Brasserie, 'contact'>): string | undefined {
+  const { tel, source, site } = b.contact ?? {}
+  if (tel === undefined || source === undefined) return undefined
+  const hote = hoteDeSource(source)
+  return hote === null || (site !== undefined && hoteDeSource(site) === hote) ? undefined : hote
 }
 
 /** Le site de la source, lisible (« nomadebiere.fr »), ou null s'il n'y en a pas. */

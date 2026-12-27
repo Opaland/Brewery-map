@@ -16,6 +16,7 @@ import {
   type Lecture,
   libelleVerification,
   lienTelephone,
+  origineDuNumero,
   phraseConfiance,
   phraseDuManque,
 } from './core/fiche'
@@ -263,6 +264,7 @@ export function Fiche({
   // Le nom de la brasserie, pour qui parcourt les boutons sans la ligne (S295, Inès).
   const pour = <span className="lecteur-seul"> {brasserie.n}</span>
   const titre = `${idFiche(brasserie.n)}-titre`
+  const origine = enActivite(brasserie) ? origineDuNumero(brasserie) : undefined
   const idYAller = `${idFiche(brasserie.n)}-y-aller`
   return (
     <section className="fiche" id={idFiche(brasserie.n)} aria-labelledby={titre} data-testid="fiche">
@@ -345,6 +347,13 @@ export function Fiche({
         </button>
         <BoutonPartager nom={brasserie.n} />
       </div>
+      {/* Un office de tourisme n'est pas la brasserie : le nom du site le dit
+          sans liste d'offices à tenir (S560, #257, Bernard). */}
+      {origine !== undefined && (
+        <p className="fiche-aide" data-testid="origine-du-numero">
+          {t('Numéro lu sur {hote}.', { hote: origine })}
+        </p>
+      )}
       <EnBref brasserie={brasserie} sansCategorie />
       <CeQuiManque brasserie={brasserie} />
       {/* S486 (#472, choix de Cédric du 26/12) : la citation a quitté la ligne
@@ -432,6 +441,13 @@ export function Fiche({
             {t('Signaler une erreur sur cette fiche')}
           </LienExterne>
           <span className="fiche-aide">{aideSignalement()}</span>
+          {/* Corrigée ici seulement, l'erreur reviendrait à la lecture
+              suivante (S560, #292). */}
+          {(brasserie.src !== '' || brasserie.fermee !== undefined) && !estDeOsm(brasserie) && (
+            <span className="fiche-aide" data-testid="corriger-a-la-source">
+              {t('Si l’erreur vient de la page que nous avons lue, faites-la corriger là-bas aussi : elle pourrait revenir.')}
+            </span>
+          )}
         </p>
         {/* Une fiche OSM se corrige d'abord à la source, pour tout le monde
             (revue persona S25 ; idée vue sur OpenBeerMap, veille S27). */}

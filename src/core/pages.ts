@@ -3,7 +3,7 @@ import { TYPES_BIERE } from './bieres'
 import { CATEGORIES } from './categories'
 import { NOMS_DEPARTEMENTS } from './departements'
 import { POLITIQUE_DES_PAGES, identifiantDAdresse } from './adresse-de-page'
-import { adresseDeRue, hoteDeSource, lienTelephone } from './fiche'
+import { adresseDeRue, hoteDeSource, origineDuNumero, lienTelephone } from './fiche'
 import { JOURS, phraseFermeture, type Bloc, type CleJour } from './horaires'
 import { MENTION_SANITAIRE } from './registre-evin'
 import { estLienWeb } from './lien'
@@ -238,6 +238,12 @@ export function pastilleDeCategorie(cat: Brasserie['cat']): string {
   return `<span class="pastille cat-${String(cat)}" aria-hidden="true"></span>`
 }
 
+/** D'où vient le numéro, comme sur la fiche (S560, revue adverse) : la page disait « Lu sur » le site de la note, pas le sien. */
+function luSur(b: Brasserie): string {
+  const hote = origineDuNumero(b)
+  return hote === undefined || b.contact === undefined ? '' : `. Numéro lu sur ${lienSortant(b.contact.source, hote)}.`
+}
+
 /** La page d'une brasserie. `id` est son identifiant figé (S492), qui fait son adresse. */
 export function pageDeBrasserie(b: Brasserie, id: string): string {
   const racine = '../../'
@@ -264,7 +270,7 @@ export function pageDeBrasserie(b: Brasserie, id: string): string {
   // Fermée et « À confirmer » : la note n'est pas une raison d'attendre, mais elle reste dite.
   else if (!actif) parties.push('<h2>Ce que dit la fiche</h2>', `<p>${echapper(b.note)}</p>`)
   if (adresseDeRue(b)) parties.push('<h2>Adresse</h2>', `<p>${echapper(b.addr)}</p>`)
-  if (actif && b.contact?.tel !== undefined) parties.push('<h2>Téléphone</h2>', `<p>${lien(lienTelephone(b.contact.tel), b.contact.tel)}</p>`)
+  if (actif && b.contact?.tel !== undefined) parties.push('<h2>Téléphone</h2>', `<p>${lien(lienTelephone(b.contact.tel), b.contact.tel)}${luSur(b)}</p>`)
   if (b.contact?.site !== undefined) parties.push('<h2>Site</h2>', `<p>${lienSortant(b.contact.site, hoteDeSource(b.contact.site) ?? b.contact.site)}</p>`)
   if (actif && b.horaires !== undefined) parties.push('<h2>Horaires</h2>', ...b.horaires.map(blocEnHtml))
   if (b.beers.length > 0) parties.push('<h2>Bières</h2>', `<ul>${b.beers.map(biereEnHtml).join('')}</ul>`)
