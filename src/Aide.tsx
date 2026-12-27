@@ -13,7 +13,7 @@ const SENS_CATEGORIE: Readonly<Record<(typeof ORDRE_CATEGORIES)[number], () => s
   4: () => t('On y boit ; la source dit qu’on n’y vend pas à emporter.'),
   2: () => t('La source cite la vente, sans bar ni dégustation ouverte.'),
   3: () => t('La source dit que rien n’est vendu sur place.'),
-  0: () => t('Rien n’est établi. La raison est dans la fiche : vérifiez avant d’y aller.'),
+  0: () => t('Pas établi en entier. La raison est dans la fiche : vérifiez avant d’y aller.'),
 }
 
 const TITRES: Readonly<Record<SujetAide, () => string>> = {

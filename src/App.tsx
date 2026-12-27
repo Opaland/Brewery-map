@@ -717,7 +717,7 @@ export function App({
   const accueilSeul = seulementSurPlace(categories)
 
   const parDepartement = useMemo(() => compterParDepartement(cherchees), [cherchees])
-  const apercu = useMemo(() => compterApercu(fiches, osm.brasseries), [fiches, osm.brasseries])
+  const apercu = useMemo(() => compterApercu(fiches, avecOsm ? osm.brasseries : []), [fiches, osm.brasseries, avecOsm])
   // Les nombres du menu suivent les filtres en cours (revue S27, fait en
   // S31). Un département à 0 reste dans le menu : le retirer aurait fait
   // tomber le choix au premier filtre décoché.

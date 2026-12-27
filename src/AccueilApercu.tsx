@@ -14,7 +14,7 @@ export function AccueilApercu({ apercu }: { apercu: Apercu }) {
   return (
     <aside className="accueil-apercu" aria-labelledby="titre-apercu" data-testid="accueil-apercu">
       <h2 id="titre-apercu">
-        {t('{n} brasseries artisanales, dans {d} départements', { n: apercu.total.toLocaleString(langueCourante()), d: apercu.departements })}
+        {t('{n} brasseries, dans {d} départements', { n: apercu.total.toLocaleString(langueCourante()).replace('\u202f', '\u00a0'), d: apercu.departements })}
       </h2>
       <p>{t('Ce qu’on peut y faire, d’après leurs sources :')}</p>
       <ul className="aide-categories">
@@ -29,7 +29,8 @@ export function AccueilApercu({ apercu }: { apercu: Apercu }) {
         ))}
       </ul>
       <p className="champ-aide">
-        {t('« À confirmer » : rien n’est établi, la fiche dit pourquoi. {n} d’entre elles sont seulement repérées sur OpenStreetMap.', { n: apercu.osm })}
+        {t('« À confirmer » : pas établi en entier, la fiche dit pourquoi.')}
+        {apercu.osm > 0 && ` ${t('{n} d’entre elles sont seulement repérées sur OpenStreetMap.', { n: apercu.osm })}`}
       </p>
       <button
         type="button"

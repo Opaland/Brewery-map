@@ -1310,6 +1310,8 @@ html:has(.retour-carnet) { scroll-padding-top: 4rem; }
 .aide {
   width: min(40rem, calc(100vw - 2 * var(--espace-4)));
   max-height: calc(100dvh - 2 * var(--espace-4));
+  /* Calé en haut : centré, il se déplaçait quand son contenu arrive ou se déplie, « Fermer » sous le doigt. */
+  margin-top: var(--espace-4);
   padding: 0;
   border: 1px solid var(--gris-vert-clair);
   border-radius: var(--rayon-lg);
