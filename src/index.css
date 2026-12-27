@@ -289,6 +289,9 @@ a { color: inherit; }
   .zones > .contenu > * { grid-column: 1; }
   .zones .barre-compte { grid-row: 20; align-self: end; width: calc(50% - var(--espace-7) / 2); }
   .zones .barre-compte[data-annonce] { grid-row: 20 / 22; }
+  /* La place de l'annonce sous le carnet : sans elle, ses derniers boutons
+     restaient dessous, où qu'on défile (S671). */
+  .contenu:has(> .barre-compte[data-annonce]) > .carnet-conteneur::after { content: ''; display: block; height: calc(var(--hauteur-compte, 0px) + 2 * var(--espace-4)); }
   /* Rien à montrer : la phrase qui le dit en tête, pas sous un grand vide. */
   .zones .contenu-vide .barre-compte { align-self: start; position: static; margin: 0; border-top: 0; }
 }
@@ -833,7 +836,7 @@ button:disabled { opacity: 0.75; border-style: dashed; cursor: not-allowed; }
 }
 /* Fait (favori, visitée) : un bord plus épais, pris sur la marge, rien ne se
    déplace (S670). Pas une ombre : les couleurs forcées l'effacent. */
-.fiche-actions > .fiche-tuile[data-fait] { box-shadow: inset 0 0 0 2px var(--encre); }
+.fiche-actions > .fiche-tuile[data-fait] { border-width: 3px; padding: calc(var(--espace-4) - 2px) calc(var(--espace-2) - 2px); }
 .fiche-actions > .fiche-tuile .icone { width: 1.5em; height: 1.5em; margin-inline-end: 0; }
 /* Un lien qui a l'allure d'un bouton : Ma tournée (S27), l'affichette. */
 .bouton-lien {

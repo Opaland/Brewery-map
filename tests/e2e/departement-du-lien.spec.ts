@@ -133,6 +133,18 @@ test('S507 (CA6, Marie) : dans un département, la réglette de distance, sans e
   await expect(page.getByTestId('sans-rayon')).toHaveCount(0)
 })
 
+test('S671 (CA3) : pendant une recherche, la réglette laisse la place à une phrase', async ({ page }) => {
+  await page.goto('./')
+  await expect(page.getByTestId('rayon')).toBeVisible()
+  await page.getByTestId('recherche').fill('Lille')
+  await expect(page.getByTestId('compte')).toContainText('toutes distances')
+  await expect(page.getByTestId('sans-rayon')).toHaveText('Toutes distances, le temps de cette recherche.')
+  await expect(page.getByTestId('rayon')).toHaveCount(0)
+  await page.getByTestId('recherche').fill('')
+  await expect(page.getByTestId('rayon')).toBeVisible()
+  await expect(page.getByTestId('sans-rayon')).toHaveCount(0)
+})
+
 test.describe('avec une position', () => {
   test.use({ geolocation: LYON, permissions: ['geolocation'] })
 

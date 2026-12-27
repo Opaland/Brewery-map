@@ -53,7 +53,10 @@ export function PointDeDepart({ origine, onChange, departement, relocaliser = fa
   const rienChoisi = sansDepart(origine)
   // Sans départ (S488), tout est ouvert d'office : il n'y a pas de liste à
   // garder dans le premier écran, et un toucher de moins.
-  const ouverte = rienChoisi || deplie || (suggestion !== undefined && suggestion.n > propositionVue)
+  // Sauf dans un département (S671) : il y a une liste, et le bloc la
+  // repoussait à 559 px sur 844.
+  const uneLigne = !rienChoisi || departement !== undefined
+  const ouverte = !uneLigne || deplie || (suggestion !== undefined && suggestion.n > propositionVue)
   const derniereSuggestion = useRef(0)
   useEffect(() => {
     derniereSuggestion.current = suggestion?.n ?? 0
@@ -199,25 +202,25 @@ export function PointDeDepart({ origine, onChange, departement, relocaliser = fa
   return (
     // Focalisable par le code seulement : le focus y vient quand l'écran
     // redevient « Par où commencer ? » ; sa légende est alors lue.
-    <fieldset className={rienChoisi ? 'depart depart-a-choisir' : 'depart depart-choisi'} data-testid="depart" ref={bloc} tabIndex={-1}>
+    <fieldset className={uneLigne ? 'depart depart-choisi' : 'depart depart-a-choisir'} data-testid="depart" ref={bloc} tabIndex={-1}>
       <legend>
-        {rienChoisi ? t('Par où commencer ?') : t('Point de départ : {origine}', { origine: libelleOrigine(origine) }).replace(' :', '\u00a0:')}
+        {!uneLigne ? t('Par où commencer ?') : rienChoisi ? t('Aucun point de départ') : t('Point de départ : {origine}', { origine: libelleOrigine(origine) }).replace(' :', '\u00a0:')}
       </legend>
-      {!rienChoisi && (
+      {uneLigne && (
         <div className="depart-actions depart-changer">
           <button
             type="button"
             ref={boutonChanger}
             aria-expanded={ouverte}
             aria-controls="depart-choix"
-            aria-label={t('Changer le point de départ')}
+            aria-label={rienChoisi ? t('Choisir un point de départ') : t('Changer le point de départ')}
             onClick={() => {
               if (ouverte) replier()
               else setDeplie(true)
             }}
             data-testid="changer-depart"
           >
-            {t('Changer')}
+            {rienChoisi ? t('Choisir') : t('Changer')}
           </button>
         </div>
       )}

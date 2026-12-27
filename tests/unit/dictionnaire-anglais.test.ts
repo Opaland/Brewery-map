@@ -40,3 +40,11 @@ describe('S559 : le dictionnaire anglais ne vient que pour qui le lit', () => {
     expect(langueCourante()).toBe('fr')
   })
 })
+
+describe('S671 (CA4) : un mot anglais, un sens', () => {
+  it('« sous réserve » ne se dit pas comme la catégorie « À confirmer »', () => {
+    const reserves = Object.entries(EN).filter(([fr]) => fr.includes('sous réserve') && !/à confirmer/i.test(fr))
+    expect(reserves.length).toBeGreaterThan(10)
+    expect(reserves.filter(([, en]) => /to be confirmed/i.test(en))).toEqual([])
+  })
+})

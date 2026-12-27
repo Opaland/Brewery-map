@@ -3799,3 +3799,7 @@ Trois boutons étaient séparés par cinq paragraphes. L'image et le fichier GPX
 ## S670 — Le favori se voit et se dit *(27/12, #544, #525)*
 
 Seule l'étoile distinguait un favori : sa tuile, comme celle d'une visite, prend un bord épaissi. Le nom lu commence par le mot affiché, pour qui commande à la voix. La note, limitée à 500 caractères, prévient à 50 de la fin.
+
+## S671 — Après les fusions du 27/12 *(27/12)*
+
+Une revue d'ensemble de `main`, six personas, a cherché ce que les travaux de quatre sessions se faisaient entre eux : un défaut haut, quatre moyens, cinq bas. Le haut : sur ordinateur, l'annonce d'un favori restait collée sur les derniers boutons du carnet. Corrigés avec lui, trois moyens (le bloc du départ dans un département, la réglette pendant une recherche, un mot anglais à deux sens) et un bas (« Fermée » partout). Le quatrième moyen, chercher par style, est en issue.

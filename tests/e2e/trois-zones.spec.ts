@@ -216,3 +216,32 @@ test('CA5 : la lecture va des filtres à la liste, puis à la carte, puis au com
   })
   expect(ordre).toBe(true)
 })
+
+for (const largeur of [1000, 1280]) {
+  test(`S671 (CA1) : après deux favoris, aucun bouton du carnet ne reste sous l’annonce, à ${String(largeur)} px`, async ({ page }) => {
+    await page.setViewportSize({ width: largeur, height: 800 })
+    for (const i of [0, 1]) {
+      await page.locator('button.ligne').nth(i).click()
+      await page.getByTestId('bouton-favori').click()
+    }
+    await expect(page.getByTestId('annonce')).toBeVisible()
+    const boutons = page.locator('.carnet-conteneur button:visible, .carnet-conteneur a:visible, .carnet-conteneur summary:visible')
+    expect(await boutons.count()).toBeGreaterThan(5)
+    // Comme qui défile jusqu'à la fin : une position au moins où il est peint.
+    const couverts = await boutons.evaluateAll((els) =>
+      els
+        .filter((e) => {
+          for (let part = 0.1; part < 1; part += 0.1) {
+            const r = e.getBoundingClientRect()
+            window.scrollBy({ top: r.top - window.innerHeight * part, behavior: 'instant' })
+            const vu = e.getBoundingClientRect()
+            const peint = document.elementFromPoint(vu.left + vu.width / 2, vu.bottom - 4)
+            if (peint !== null && e.contains(peint)) return false
+          }
+          return true
+        })
+        .map((e) => e.textContent),
+    )
+    expect(couverts).toEqual([])
+  })
+}

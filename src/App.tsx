@@ -1732,7 +1732,11 @@ export function App({
         {!sansDep && departement !== undefined && (
           <p className="champ-aide" data-testid="sans-rayon">{t('Tout le département, sans limite de distance.')}</p>
         )}
-        {!sansDep && departement === undefined && (
+        {/* Un nom cherché l'est partout (S21) : « 30 km » au-dessus d'une ligne à 527 km (S671). */}
+        {!sansDep && departement === undefined && texte.trim() !== '' && (
+          <p className="champ-aide" data-testid="sans-rayon">{t('Toutes distances, le temps de cette recherche.')}</p>
+        )}
+        {!sansDep && departement === undefined && texte.trim() === '' && (
         <label className="champ">
           <span>
             {t('Distance maximale depuis {origine} :', { origine: libelleOrigine(origine) })} <strong>{`${String(rayonKm)}\u00a0km`}</strong>

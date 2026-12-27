@@ -310,7 +310,7 @@ describe('phraseProchaine', () => {
         'Next known opening: next Friday at 14:00, subject to the note; the source does not say anything about the days before.',
       )
       expect(phraseProchaine([noel], 'vente', new Date('2026-12-23T18:00:00Z'))).toMatch(
-        /^Next known opening: Friday at 14:00, to be confirmed \(.+, public holiday\); the source does not say anything about the days before\.$/,
+        /^Next known opening: Friday at 14:00, subject to change \(.+, public holiday\); the source does not say anything about the days before\.$/,
       )
     } finally {
       choisirLangue('fr')
