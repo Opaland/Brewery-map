@@ -158,9 +158,9 @@ test('S461 (CA3) : « Y aller » ouvre la fiche sur sa partie « Y aller », foc
 
 // S461 (CA4, revue adverse) : avec les marges de la fiche, le troisième bouton
 // passait à la ligne et l'aperçu couvrait 250 px d'une carte de 288 (360 px).
-// À 320 px, « Fermer » passe à côté du nom (S563, `restes-de-la-barre.spec.ts`).
+// À 320 px aussi depuis S563 (`restes-de-la-barre.spec.ts`).
 for (const largeur of [360, 412]) {
-  test(`S461 (CA4) : à ${String(largeur)} px, les boutons de l’aperçu tiennent sur une ligne, dans la carte`, async ({ page }) => {
+  test(`S461 (CA4) : à ${String(largeur)} px, les trois boutons de l’aperçu tiennent sur une ligne, dans la carte`, async ({ page }) => {
     await page.setViewportSize({ width: largeur, height: 640 })
     await page.clock.setFixedTime(new Date('2026-10-16T18:00:00'))
     await page.reload()
@@ -172,9 +172,9 @@ for (const largeur of [360, 412]) {
     const apercu = page.getByTestId('apercu-carte')
     await expect(page.getByTestId('apercu-etat')).toHaveText(/\S/)
     await expect
-      .poll(() => apercu.evaluate((a) => new Set([...a.querySelectorAll('.depart-actions:not(.apercu-fermer) button')].map((b) => Math.round(b.getBoundingClientRect().top))).size))
+      .poll(() => apercu.evaluate((a) => new Set([...a.querySelectorAll('.depart-actions button')].map((b) => Math.round(b.getBoundingClientRect().top))).size))
       .toBe(1)
-    expect(await apercu.locator('.depart-actions:not(.apercu-fermer) button').count()).toBe(2)
+    expect(await apercu.locator('.depart-actions button').count()).toBe(3)
     // Tout l'aperçu tient dans la carte, sans défiler en lui-même.
     expect(await apercu.evaluate((a) => a.scrollHeight <= a.clientHeight)).toBe(true)
   })

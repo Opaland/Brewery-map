@@ -618,7 +618,7 @@ export const EN: Readonly<Record<string, string>> = {
   "Voir toute la liste": "See the whole list",
   "Une seule fiche, ouverte depuis votre carnet.": "One brewery, opened from your logbook.",
   "Tout effacer de cet appareil ? Sans sauvegarde, rien ne pourra être retrouvé.": "Erase everything from this device? Without a backup, nothing can be recovered.",
-  "filtres : {noms}": "filters: {noms}",
+  "Filtres : {noms}": "Filters: {noms}",
   "« Mon carnet » dit l’ouverture du moment quand les horaires sont connus et, avec un point de départ, la distance : la plus proche en premier.": "“My logbook” tells what is open now when opening hours are known and, with a starting point, how far each brewery is: nearest first.",
   "fermée définitivement": "permanently closed",
   "Sur la carte, chaque point montre par un dessin ce qu’on peut y faire : une chope, un verre, un sac, un tiret, ou « ? » quand c’est à confirmer.": "On the map, each point shows with a drawing what you can do there: a mug, a glass, a bag, a dash, or “?” when it is to be confirmed.",

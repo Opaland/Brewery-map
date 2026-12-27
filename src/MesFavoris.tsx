@@ -1,6 +1,6 @@
 import { t } from './i18n'
 import { LienExterne } from './LienExterne'
-import { useRef, useState, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { flushSync } from 'react-dom'
 import { PHRASE_DU_RETOUR } from './core/itineraire'
 import type { EtapeImage } from './core/image-tournee'
@@ -8,6 +8,9 @@ import { ImageTournee } from './ImageTournee'
 import { texteDesFavoris } from './core/favoris-texte'
 import { usePartage } from './partager'
 import type { Brasserie } from './core/schema'
+
+/** Seuil de présentation (AGENTS.md §2) : plus long qu'un double toucher (300 ms au plus sur Android), trop court pour gêner. */
+const DELAI_AVANT_OUI_MS = 700
 
 interface PropsFiltres {
   /** Sur « Par où commencer ? » (S488), sans liste : ce qui la filtre ou la montre du doigt se tait. */
@@ -40,6 +43,8 @@ interface PropsGarde {
   /** Vrai quand ce navigateur ne laisse rien garder (navigation privée…). */
   stockageDisponible: boolean
   versionFuture: boolean
+  /** Le carnet est à l'écran : ni sur un autre écran du téléphone, ni replié. */
+  montre: boolean
   onEffacer: () => void
   /** Ma tournée (S27) : les étapes dans l'ordre, et le lien qui les ouvre. */
   tournee?: { etapes: readonly string[]; image: readonly EtapeImage[]; lien: string; total: number; sansDepart?: boolean }
@@ -169,6 +174,7 @@ export function CarnetGarde({
   onRetirerCarnetOrphelins,
   stockageDisponible,
   versionFuture,
+  montre,
   onEffacer,
   tournee,
   children,
@@ -176,6 +182,26 @@ export function CarnetGarde({
   // Effacer se confirme : un toucher de travers ne doit pas coûter tous les
   // favoris (revue Marie S9).
   const [confirmer, setConfirmer] = useState(false)
+  // « Oui, tout effacer » attend un instant (S563) : au doigt, le navigateur
+  // recale le toucher sur le bouton voisin, et le second d'un double toucher
+  // effaçait tout.
+  const [arme, setArme] = useState(false)
+  useEffect(() => {
+    if (!confirmer) return
+    const minuterie = window.setTimeout(() => {
+      setArme(true)
+    }, DELAI_AVANT_OUI_MS)
+    return () => {
+      window.clearTimeout(minuterie)
+      setArme(false)
+    }
+  }, [confirmer])
+  // On quitte l'écran : la question ne reste pas posée (S24, S563).
+  const [montreVu, setMontreVu] = useState(montre)
+  if (montreVu !== montre) {
+    setMontreVu(montre)
+    setConfirmer(false)
+  }
   const boutonEffacer = useRef<HTMLButtonElement>(null)
   const boutonAnnuler = useRef<HTMLButtonElement>(null)
   return (
@@ -300,6 +326,7 @@ export function CarnetGarde({
                     setConfirmer(false)
                     onEffacer()
                   }}
+                  disabled={!arme}
                   data-testid="confirmer-effacer"
                 >
                   {t('Oui, tout effacer')}
@@ -309,15 +336,12 @@ export function CarnetGarde({
               <button
                 type="button"
                 ref={boutonEffacer}
-                onClick={(e) => {
-                  // Au doigt (`detail` > 0), la page ne défile pas : « Oui, tout
-                  // effacer » venait sous le second toucher. Au clavier, le
-                  // bouton qui a le focus se montre.
-                  const auDoigt = e.detail > 0
+                onClick={() => {
+                  // Le focus fait défiler : les deux réponses ne restent pas sous la barre du bas.
                   flushSync(() => {
                     setConfirmer(true)
                   })
-                  boutonAnnuler.current?.focus({ preventScroll: auDoigt })
+                  boutonAnnuler.current?.focus()
                 }}
                 data-testid="tout-effacer"
               >

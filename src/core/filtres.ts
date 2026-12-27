@@ -104,9 +104,20 @@ export function filtresActifs(f: EtatFiltres): string[] {
   return actifs
 }
 
-/** Les filtres actifs que le compte ne dit pas déjà (département, favoris, moment, visites y sont). */
-export function filtresTus(f: EtatFiltres): string[] {
-  return filtresActifs({ categories: f.categories, ...(f.type === undefined ? {} : { type: f.type }), sansOsm: f.sansOsm, favorisSeulement: false })
+/**
+ * Les filtres actifs que le compte ne dit pas déjà (département, favoris,
+ * moment et carnet y sont). « Pas encore visitées » n'y est que s'il reste
+ * des brasseries ; aucune catégorie cochée, le compte ne parle que de cela.
+ */
+export function filtresTus(f: EtatFiltres, vide: boolean): string[] {
+  if (f.categories.length === 0) return []
+  return filtresActifs({
+    categories: f.categories,
+    ...(f.type === undefined ? {} : { type: f.type }),
+    sansOsm: f.sansOsm,
+    favorisSeulement: false,
+    ...(vide && f.pasVisitees === true ? { pasVisitees: true } : {}),
+  })
 }
 
 /** Seuil de présentation seulement (AGENTS.md §2) : au-delà, « et n autres ». */

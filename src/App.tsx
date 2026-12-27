@@ -1090,8 +1090,11 @@ export function App({
     stockage
       .effacer()
       .then(() => {
-        remettreAZero()
+        flushSync(remettreAZero)
         annoncerEffacement()
+        // Déjà sans départ, l'écran ne change pas : l'effet d'`accueil` ne
+        // rendait pas le focus, tombé sur `body` avec le bouton touché (S563).
+        if (accueil) document.querySelector<HTMLElement>('[data-testid="depart"]')?.focus()
         return oublierLesTuiles().then(
           () => {
             setAnnonce(t('Favoris, visites, notes, réglages et fond de carte gardé effacés de cet appareil.'))
@@ -1309,6 +1312,7 @@ export function App({
         onRetirerCarnetOrphelins={retirerCarnetOrphelins}
         stockageDisponible={stockage.disponible}
         versionFuture={stockage.versionFuture}
+        montre={accueil ? carnetDeplie : !cache('carnet')}
         onEffacer={toutEffacer}
         tournee={tournee}
         fichesFavorites={fichesFavorites}
@@ -2005,8 +2009,11 @@ export function App({
           {carnetSeulement && resultats.length > 0 ? ` ${phraseCarnetCacheParOsm(nbCarnetCacheParOsm)}` : ''}
           {pasVisitees && resultats.length > 0 ? ` ${t('(pas encore visitées)')}` : ''}
           {/* Sur l'écran de la carte, les filtres ne se voient plus : ceux que le compte ne dit pas (S563). */}
-          {telephone && ecran === 'carte' && filtresTus(etatFiltres).length > 0 && (
-            <span data-testid="compte-filtres"> · {t('filtres : {noms}', { noms: filtresTus(etatFiltres).join(', ') })}</span>
+          {telephone && ecran === 'carte' && filtresTus(etatFiltres, resultats.length === 0).length > 0 && (
+            <span data-testid="compte-filtres">
+              {resultats.length > 0 ? ' · ' : ' '}
+              {t('Filtres : {noms}', { noms: filtresTus(etatFiltres, resultats.length === 0).join(', ') })}
+            </span>
           )}
           </>}
           </span>

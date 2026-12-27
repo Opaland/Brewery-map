@@ -3513,7 +3513,7 @@ Dans « Mon carnet », une entrée dit l'état du moment quand sa fiche donne de
 
 ## S563 — Les restes de la barre du bas *(27/12, #525)*
 
-Six défauts bas des revues de S495. Le plus utile : la page défilait sous le doigt, et le second toucher d'un double toucher sur « Effacer favoris… » tombait sur « Oui, tout effacer ». La question prend la place du bouton, « Annuler » vient en premier avec le focus. Écarté : retirer l'entrée d'historique de l'écran au-delà de 900 px, qui ferait perdre la carte à qui tourne son téléphone.
+Six défauts bas des revues de S495. Le plus utile : le second toucher d'un double toucher sur « Effacer favoris… » pouvait tomber sur « Oui, tout effacer ». « Annuler » vient en premier avec le focus, et « Oui » attend 700 ms. Écarté : retirer l'entrée d'historique de l'écran au-delà de 900 px, qui ferait perdre la carte à qui tourne son téléphone.
 
 ## S564 — Un pictogramme dans chaque marqueur *(27/12, #364)*
 
