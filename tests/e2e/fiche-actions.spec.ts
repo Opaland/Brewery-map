@@ -73,7 +73,14 @@ test('S399 : « Y aller » mène à la partie Y aller, qui garde le choix de l�
   const retour = page.getByTestId('y-aller-retour')
   await expect(retour).toHaveText('Pensez au retour : prévoyez qui conduit, ou prenez les transports.')
   await expect(retour).toBeInViewport()
-  expect((await retour.boundingBox())?.y ?? Infinity).toBeLessThan((await page.getByTestId('fiche-y-aller').locator('a').first().boundingBox())?.y ?? -Infinity)
+  // Les deux positions lues dans la même image : prises l'une après l'autre
+  // pendant le défilement, elles s'inversaient (vu le 27/12, deux fois).
+  const avantLesLiens = await page.getByTestId('fiche-y-aller').evaluate((bloc) => {
+    const phrase = bloc.ownerDocument.querySelector('[data-testid="y-aller-retour"]')
+    const lien = bloc.querySelector('a')
+    return phrase !== null && lien !== null && phrase.getBoundingClientRect().top < lien.getBoundingClientRect().top
+  })
+  expect(avantLesLiens).toBe(true)
   const apres = await page.getByTestId('fiche-y-aller').locator('a').evaluateAll((as) => as.map((a) => a.getAttribute('href')))
   expect(apres).toEqual(avant)
   expect(apres.length).toBeGreaterThan(1)
