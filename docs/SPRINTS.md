@@ -3490,6 +3490,14 @@ Sur une fiche « Pas de vente » de confiance « moyenne », la phrase de la con
 
 Décision de Cédric du 04/12 : une phrase seule, sans lien. « Pensez au retour : prévoyez qui conduit, ou prenez les transports. » s'affiche dans la partie « Y aller » d'une fiche en activité, avant les liens, et sous la tournée de « Mes favoris », avant son lien. Écrite une fois (`PHRASE_DU_RETOUR`), traduite, passée à la grille « Loi Évin ». Le texte est pris par la délégation du 26/12 (`docs/DECISIONS.md`).
 
+## S408 — Les données ouvertes : JSON, CSV, GeoJSON *(26/12, #377)*
+
+Décision de Cédric du 04/12 : ODbL partout, avec l'attribution OpenStreetMap. Le build écrit `donnees/fiches.json`, `fiches.csv`, `fiches.geojson` et une page `donnees/` lisible sans JavaScript (licence, attribution, champs, limites), à partir de `data/` seulement (`src/core/donnees-ouvertes.ts`). Pris par la délégation du 26/12 (`docs/DECISIONS.md`) : aucun téléphone dans l'export, un numéro cité dans une note y est remplacé ; pas d'identifiant promis stable avant #192 ; la date est celle de la lecture la plus récente. Hors du précache ; au plan du site ; lien au pied des pages statiques.
+
+## S406 — La couverture : ce que la carte sait, département par département *(27/12, #375)*
+
+Une page statique `couverture/`, écrite au build (`src/core/couverture.ts`) : par département, les brasseries en activité, celles dont la catégorie est établie, celles qui ont une grille d'horaires, un téléphone, des bières, et les jours de la plus ancienne et de la plus récente lecture. Mêmes définitions que les outils (`CHAMPS_COMPLETUDE`). Des nombres, pas de pourcentages par département ; pas de « date moyenne ». Liée depuis le sommaire des départements, le pied des pages statiques et la page des données.
+
 ## S495 — Une barre du bas Liste · Carte · Mon carnet, et un écran du carnet *(26–27/12, #342, D3)*
 
 Sur téléphone (moins de 900 px), trois écrans, un à la fois, par une barre fixée en bas : la liste et ses filtres, la carte seule, le carnet. La carte s'atteint en un geste au lieu de faire défiler toute la liste. « Mon carnet » liste chaque brasserie favorite, visitée ou notée (`src/core/carnet.ts`), avec la note en entier et « Voir la fiche » ; la tournée, le partage en texte, la sauvegarde et l'effacement y vivent, et « Plus de filtres » ne garde que des filtres. Le geste « retour » ramène à la liste (`src/core/retour.ts`). Sur ordinateur, pas de barre : le carnet est une partie de la page. Le bouton « Carte » de la barre du compte et le crochet `useCarteEnVue` disparaissent. Story : `docs/stories/S495.md`.

@@ -239,10 +239,12 @@ export function lienTelephone(tel: string): string {
  * juste avant ni juste après : un SIRET ou un code postal suivi de chiffres
  * ne passe pas.
  */
+export const MOTIF_DU_NUMERO = /(?<!\d)0[1-9]([ .]?)\d{2}(?:\1\d{2}){3}(?!\d)/g
+
 export function numerosCites(texte: string): string[] {
   // Un seul séparateur d'un bout à l'autre (S425, B3) : « 05.12.2026 14h »
   // mêlait points, rien et espace, et passait pour un numéro.
-  const enPaires = [...texte.matchAll(/(?<!\d)0[1-9]([ .]?)\d{2}(?:\1\d{2}){3}(?!\d)/g)].map((m) =>
+  const enPaires = [...texte.matchAll(MOTIF_DU_NUMERO)].map((m) =>
     m[0].replace(/[ .]/g, '').replace(/(\d{2})(?=\d)/g, '$1 '),
   )
   // Un numéro écrit deux fois n'en fait qu'un (revue adverse S382).

@@ -258,6 +258,7 @@ describe('l’ensemble des pages (CA7)', () => {
 
   // §4ter : le service worker écrit ces deux dossiers à la main (il ne peut rien importer).
   it('le service worker nomme les dossiers des pages statiques', () => {
-    expect(readFileSync('public/sw.js', 'utf8')).toContain(`/^(${DOSSIER}|${DOSSIER_DES_BRASSERIES})\\//`)
+    // Données ouvertes comprises (S408) : la liste entière est tenue par `tests/unit/donnees-ouvertes.test.ts`.
+    expect(readFileSync('public/sw.js', 'utf8')).toContain(`/^(${DOSSIER}|${DOSSIER_DES_BRASSERIES}|`)
   })
 })
