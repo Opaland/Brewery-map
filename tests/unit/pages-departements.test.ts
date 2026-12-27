@@ -168,13 +168,12 @@ describe('S466 : d’une page de département à la carte de ce département', (
 
 describe('S645 : le sommaire des départements, par région', () => {
   const html = page(`${DOSSIER}/index.html`)
-  const blocs = [...html.matchAll(/<details class="sommaire">[\s\S]*?<summary>(.*?) <span class="douce">· (\d+) brasseries?, (\d+) départements?<\/span>[\s\S]*?<\/details>/g)]
+  const blocs = [...html.matchAll(/<details class="sommaire">[\s\S]*?<summary>(.*?) <span class="douce">· (\d+) brasseries?<\/span>[\s\S]*?<\/details>/g)]
   const codes = (bloc: string) => [...bloc.matchAll(/<a href="([^"/]+)\/">/g)].map((m) => m[1])
 
   it('CA1 : chaque département une seule fois, dans sa région ; les comptes tombent juste', () => {
     expect(blocs.flatMap((b) => codes(b[0])).sort()).toEqual([...parDepartement(FICHES).keys()].sort())
     for (const b of blocs) {
-      expect(codes(b[0]), b[1]).toHaveLength(Number(b[3]))
       expect(EN_ACTIVITE.filter((f) => codes(b[0]).includes(f.d)), b[1]).toHaveLength(Number(b[2]))
     }
     const noms = blocs.map((b) => b[1])

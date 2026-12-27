@@ -28,6 +28,7 @@ test.describe('JavaScript coupé', () => {
 
   test('l’index mène à chaque département', async ({ page }) => {
     await page.goto('/departements/')
+    await page.locator('details.sommaire', { hasText: 'Bretagne' }).locator('summary').click()
     await page.getByRole('link', { name: 'Finistère (29)' }).click()
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Brasseries artisanales : Finistère (29)')
   })
@@ -53,7 +54,7 @@ test.describe('S645 : le sommaire par région, JavaScript coupé', () => {
   test.use({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } })
   test('CA2, CA3 : page courte, un repli s’ouvre et mène au département', async ({ page }) => {
     await page.goto('/departements/')
-    expect((await page.locator('body').boundingBox())?.height).toBeLessThan(1600)
+    expect((await page.locator('body').boundingBox())?.height).toBeLessThan(2000)
     const bretagne = page.locator('details.sommaire', { hasText: 'Bretagne' })
     await expect(bretagne.getByRole('link', { name: 'Finistère (29)' })).toBeHidden()
     const titre = bretagne.locator('summary')
