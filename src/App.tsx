@@ -1128,9 +1128,9 @@ export function App({
       })
   }
 
-  const basculerUneVisite = (nom: string) => {
+  const basculerUneVisite = (nom: string, date = dateDuJour(new Date())) => {
     const retrait = visites.some((v) => v.nom === nom)
-    setVisites((avant) => basculerVisite(avant, nom, dateDuJour(new Date())))
+    setVisites((avant) => basculerVisite(avant, nom, date))
     if (!retrait) stockage.proteger()
     setAnnonce(retrait ? t('« {nom} » retirée de vos visites.', { nom }) : t('« {nom} » marquée comme visitée.', { nom }), signatureCriteres)
   }

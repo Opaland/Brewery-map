@@ -517,6 +517,8 @@ summary { display: list-item; min-height: 44px; padding: var(--espace-6) 0; line
 /* Vide, l'état du partage prenait un espace de plus. Pas `display: none` : une
    région absente n'annonce pas sa première phrase. */
 .fiche-actions > .fiche-aide:empty { position: absolute; }
+/* Copier la fiche ne doit pas rendre deux fois « Favori » (S646). */
+.fiche-actions > .bouton-action > .lecteur-seul, .fiche-tuile > .lecteur-seul { user-select: none; }
 .fiche-repli-final { margin-top: var(--espace-6); }
 
 /* Nouvelle version prête (revue globale S22). */
@@ -532,6 +534,9 @@ summary { display: list-item; min-height: 44px; padding: var(--espace-6) 0; line
 }
 
 .tournee { display: grid; gap: var(--espace-2); }
+/* L'état d'un geste vient sous les deux boutons ; vide, il ne prend pas de place (S649). */
+.tournee .depart-actions > [role='status'] { order: 1; flex-basis: 100%; }
+.tournee .depart-actions > [role='status']:empty { position: absolute; }
 
 /* Légende de la carte (S27). */
 .legende-carte {

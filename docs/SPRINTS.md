@@ -3638,3 +3638,11 @@ Le crochet criait « EN ÉCHEC » dès qu'un des trois derniers runs de `main` �
 ## S647 — Au clavier, ouvrir un groupe de la carte garde le focus *(27/12, #474)*
 
 Entrée sur un groupe zoomait, le marqueur disparaissait et le focus retombait en haut de la page. Il passe maintenant au marqueur le plus proche.
+
+## S648 — Une adresse inconnue ramène à l'application *(27/12)*
+
+Un lien mort menait à la page 404 de GitHub, en anglais, sans chemin de retour. Le build écrit `404.html` au gabarit des autres pages, aux liens absolus, non indexé. La sonde vérifie après publication qu'une adresse inconnue la rend.
+
+## S649 — « Ma tournée » : les gestes avant les explications *(27/12)*
+
+Trois boutons étaient séparés par cinq paragraphes. L'image et le fichier GPX tiennent sur une rangée ; le détail passe dans un repli. Ce qui touche à la vie privée reste visible : le départ n'est pas écrit, mais se devine.

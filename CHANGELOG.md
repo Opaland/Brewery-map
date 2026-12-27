@@ -20,6 +20,9 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 
 #### Nouveauté feature
 
+- S649 : dans « Ma tournée », l'image et le fichier GPX sont côte à côte ; ce qu'ils contiennent est dans un repli, la réserve sur le départ reste à la vue.
+- S648 : une adresse inconnue du site rend une page en français qui ramène à l'application, au lieu de celle de GitHub, en anglais.
+- S646 : une visite retirée par erreur se remet, à son jour ; le jour se lit sous les actions.
 - S646 : les actions d'une fiche tiennent sur deux rangées au lieu de quatre, dès 360 px de large ; le bouton du téléphone montre le numéro seul, « Favori » et « Visitée » tiennent en un mot.
 - S645 : le sommaire des pages par département se range par région, un repli chacune : deux écrans de téléphone au lieu de six.
 - S644 : le panneau de l'aide s'ouvre tout de suite, même si son contenu tarde ; l'onglet porte le nom de la fiche ouverte depuis « Mon carnet ».

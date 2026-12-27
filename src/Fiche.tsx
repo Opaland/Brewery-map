@@ -1,3 +1,4 @@
+import { useRef, useState } from 'react'
 import { ouvrirAide } from './ouvrirAide'
 import { usePartage } from './partager'
 import { Titre } from './Titre'
@@ -270,7 +271,8 @@ export function Fiche({
   favori: boolean
   onBasculerFavori: () => void
   visite: string | undefined
-  onBasculerVisite: () => void
+  /** `date` : celle d'une visite retirée par erreur, qu'on remet. */
+  onBasculerVisite: (date?: string) => void
   note: string
   onEcrireNote: (texte: string) => void
   onImprimer: () => void
@@ -280,6 +282,9 @@ export function Fiche({
   const pour = <span className="lecteur-seul"> {brasserie.n}</span>
   const titre = `${idFiche(brasserie.n)}-titre`
   const idYAller = `${idFiche(brasserie.n)}-y-aller`
+  // Le jour d'une visite qu'on vient de retirer : la noter de nouveau écrirait aujourd'hui.
+  const [retiree, setRetiree] = useState<string>()
+  const boutonVisite = useRef<HTMLButtonElement>(null)
   return (
     <section className="fiche" id={idFiche(brasserie.n)} aria-labelledby={titre} data-testid="fiche">
       <Titre className="lecteur-seul" id={titre}>
@@ -354,7 +359,14 @@ export function Fiche({
           <Court nom={`${favori ? t('Retirer de mes favoris') : t('Ajouter à mes favoris')} ${brasserie.n}`}>{t('Favori')}</Court>
         </button>
         {/* Mon carnet (S35) : le jour seulement, gardé sur l'appareil. */}
-        <button type="button" className="fiche-tuile" onClick={onBasculerVisite} data-testid="bouton-visite">
+        <button type="button" className="fiche-tuile"
+          ref={boutonVisite}
+          onClick={() => {
+            setRetiree(visite)
+            onBasculerVisite()
+          }}
+          data-testid="bouton-visite"
+        >
           <Icone nom={visite === undefined ? 'lieu' : 'visite'} />
           {visite === undefined ? (
             <>
@@ -366,6 +378,31 @@ export function Fiche({
           )}
         </button>
         <BoutonPartager nom={brasserie.n} />
+        {/* « Visitée » est un mot d'état : le toucher retire la visite. Son
+            jour se lit ici, et se remet (revue Marie, S646). */}
+        {visite !== undefined ? (
+          <p className="fiche-aide" data-testid="visite-jour">
+            {t('Visitée le {date}', { date: libelleVerification(visite) })}
+          </p>
+        ) : (
+          retiree !== undefined && (
+            <p className="fiche-aide" data-testid="visite-retiree">
+              {t('Visite du {date} retirée.', { date: libelleVerification(retiree) })}{' '}
+              <button
+                type="button"
+                onClick={() => {
+                  setRetiree(undefined)
+                  onBasculerVisite(retiree)
+                  boutonVisite.current?.focus()
+                }}
+                data-testid="visite-remettre"
+              >
+                {t('La remettre')}
+                {pour}
+              </button>
+            </p>
+          )
+        )}
       </div>
       <EnBref brasserie={brasserie} sansCategorie />
       <CeQuiManque brasserie={brasserie} />

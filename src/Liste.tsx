@@ -38,7 +38,7 @@ interface Props {
   onBasculerFavori: (nom: string) => void
   /** Mon carnet (S35) : nom → date de la visite (AAAA-MM-JJ). */
   visites?: ReadonlyMap<string, string>
-  onBasculerVisite?: (nom: string) => void
+  onBasculerVisite?: (nom: string, date?: string) => void
   /** Mes notes (S36) : nom → texte. */
   notes?: ReadonlyMap<string, string>
   onEcrireNote?: (nom: string, texte: string) => void
@@ -238,8 +238,8 @@ export function Liste({
               onBasculerFavori(brasserie.n)
             }}
             visite={visite}
-            onBasculerVisite={() => {
-              onBasculerVisite(brasserie.n)
+            onBasculerVisite={(date) => {
+              onBasculerVisite(brasserie.n, date)
             }}
             note={notes.get(brasserie.n) ?? ''}
             onEcrireNote={(texte) => {

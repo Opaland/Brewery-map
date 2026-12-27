@@ -602,7 +602,6 @@ Le détail et les preuves sont dans `docs/REVUE-ENSEMBLE.md`.
 - À 320 px, une recherche sans départ laisse le bloc « Par où commencer ? » au-dessus de la liste : seule la barre du compte se voit (Marie).
 - **Le lendemain, un département parcouru est oublié** : l'écran redevient « Par où commencer ? » (Marie).
 - « Brasserie 767 » (Lyon) : sa note dit « établissement fermé », sans statut fermé ; à relire avec sa source (Marie).
-- Le GIF du README (`parcours.gif`) montre encore l'ancien accueil : l'enregistrement vidéo demande un `ffmpeg` de Playwright absent du conteneur cloud (#494) ; les autres captures sont refaites.
 - Non sondé : lecteur d'écran réel, deux onglets sur l'écran d'accueil.
 
 ## Restes de S487 (#468, sélecteur de moment)

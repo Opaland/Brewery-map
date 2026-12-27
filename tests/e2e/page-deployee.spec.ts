@@ -77,6 +77,14 @@ test.describe('la page publiée', () => {
     expect(erreurs, `erreurs JavaScript : ${erreurs.join(' | ')}`).toEqual([])
   })
 
+  // S648 : Pages rend notre page à une adresse inconnue, pas la sienne, en anglais.
+  test('une adresse inconnue rend la page 404 de Mousse de Poche', async ({ request }) => {
+    test.skip(!PUBLIEE, '`vite preview` rend l’application à une adresse inconnue')
+    const r = await request.get(new URL('brasseries/nexistepas/', URL_SONDEE).href)
+    expect(r.status()).toBe(404)
+    expect(await r.text()).toContain('Cette page n’existe pas')
+  })
+
   // S432 : les pages par département et le plan du site, tels que Pages les sert (§7).
   test('une page de département et le plan du site répondent', async ({ page, request }) => {
     const reponse = await page.goto(new URL('departements/69/', URL_SONDEE).href, { timeout: 30_000 })

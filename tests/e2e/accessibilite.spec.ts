@@ -565,6 +565,30 @@ for (const largeur of [390, 1280]) {
   })
 }
 
+test('S647, CA3 : de nouveaux résultats redessinent la carte sans perdre le focus', async ({ page }) => {
+  await sansTuiles(page)
+  await page.setViewportSize({ width: 1280, height: 800 })
+  // Sur un réseau lent, la couche OpenStreetMap arrive après les fiches.
+  let laisser: () => void = () => undefined
+  const attente = new Promise<void>((ok) => {
+    laisser = ok
+  })
+  await page.route(/brasseries-osm-/, async (r) => {
+    await attente
+    await r.continue()
+  })
+  await page.goto('/')
+  const premier = page.locator('.marqueur').first()
+  await expect(premier).toBeVisible()
+  await premier.evaluate((e: HTMLElement) => {
+    e.dataset['ancien'] = 'oui'
+    e.focus()
+  })
+  laisser()
+  await expect(page.locator('.marqueur[data-ancien]')).toHaveCount(0)
+  await expect.poll(() => page.evaluate(() => document.activeElement?.classList.contains('marqueur') ?? false)).toBe(true)
+})
+
 test('S647, CA2 : un marqueur sans focus qui disparaît ne prend le focus à personne', async ({ page }) => {
   await sansTuiles(page)
   await page.setViewportSize({ width: 1280, height: 800 })

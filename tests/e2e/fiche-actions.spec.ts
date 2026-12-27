@@ -138,6 +138,21 @@ test.describe('S646 : deux rangées', () => {
     }
   }
 
+  test('une visite touchée par erreur se remet, à son jour', async ({ page }) => {
+    await page.clock.setFixedTime(new Date('2026-03-10T12:00:00'))
+    await ouvrir(page, 'georges', NOM)
+    await page.getByTestId('bouton-visite').click()
+    await expect(page.getByTestId('visite-jour')).toHaveText('Visitée le 10 mars 2026')
+    await page.clock.setFixedTime(new Date('2026-12-27T12:00:00'))
+    await page.getByTestId('bouton-visite').click()
+    await expect(page.getByTestId('visite-retiree')).toContainText('Visite du 10 mars 2026 retirée.')
+    await page.getByTestId('visite-remettre').click()
+    await expect(page.getByTestId('visite-jour')).toHaveText('Visitée le 10 mars 2026')
+    await expect(page.getByTestId('visite-retiree')).toHaveCount(0)
+    // Le bouton touché a disparu : le focus revient à la tuile.
+    await expect(page.getByTestId('bouton-visite')).toBeFocused()
+  })
+
   test('le nom lu contient le mot affiché (WCAG 2.5.3), favori et visite compris', async ({ page }) => {
     await ouvrir(page, 'georges', NOM)
     for (let i = 0; i < 2; i++) {

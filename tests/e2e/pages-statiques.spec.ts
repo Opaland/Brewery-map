@@ -130,3 +130,12 @@ test.describe('une page statique', () => {
     await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320)
   })
 })
+
+test('S648 : la page 404 est écrite par le build, tient sur un téléphone, et n’est pas précachée', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 })
+  // `vite preview` rend l'application à une adresse inconnue : le fichier est lu par son nom.
+  await page.goto('/404.html')
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Cette page n’existe pas')
+  await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320)
+  expect(readFileSync('dist/sw.js', 'utf8')).not.toContain('404.html')
+})

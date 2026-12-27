@@ -4,6 +4,7 @@ import { useMinute } from './crochets'
 import { mouvementReduit } from './mouvement'
 import {
   Map as CarteMapLibre,
+  type LngLat,
   Marker,
   NavigationControl,
   setWorkerUrl,
@@ -208,6 +209,8 @@ export default function Carte({
   const conteneur = useRef<HTMLDivElement>(null)
   const carte = useRef<CarteMapLibre | null>(null)
   const marqueurs = useRef(new Map<string, Marker>())
+  // Où était le marqueur qui avait le focus, quand de nouveaux résultats l'ont retiré (S647).
+  const focusPerdu = useRef<LngLat | null>(null)
   const repere = useRef<Marker | null>(null)
   /** Le cadre posé par l'application, tant que rien ni personne n'a bougé la carte depuis. */
   const cadrage = useRef<Emprise | null>(null)
@@ -366,7 +369,11 @@ export default function Carte({
       // Un marqueur retiré avec le focus (un groupe qu'on vient d'ouvrir) le
       // rendait à `body`, en haut de la page (Inès, #474) : il passe au plus
       // proche, ou à la carte s'il n'en reste aucun (S647).
-      let perdu: { x: number; y: number } | undefined
+      // Les résultats changés retirent les marqueurs avant ce dessin : le focus
+      // ne se rend que si personne ne l'a repris entre-temps.
+      let perdu =
+        focusPerdu.current !== null && document.activeElement === document.body ? map.project(focusPerdu.current) : undefined
+      focusPerdu.current = null
       for (const [cle, marqueur] of actifs) {
         if (!vus.has(cle)) {
           if (marqueur.getElement() === document.activeElement) perdu = map.project(marqueur.getLngLat())
@@ -472,7 +479,10 @@ export default function Carte({
   // recalculée les redessine.
   useEffect(() => {
     if (!prete) return
-    for (const m of marqueurs.current.values()) m.remove()
+    for (const m of marqueurs.current.values()) {
+      if (m.getElement() === document.activeElement) focusPerdu.current = m.getLngLat()
+      m.remove()
+    }
     marqueurs.current.clear()
     void carte.current?.getSource<GeoJSONSource>('brasseries')?.setData(versGeoJSON(resultats))
   }, [prete, resultats])

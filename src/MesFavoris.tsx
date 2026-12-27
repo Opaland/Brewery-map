@@ -5,7 +5,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { flushSync } from 'react-dom'
 import { PHRASE_DU_RETOUR } from './core/itineraire'
 import type { EtapeImage } from './core/image-tournee'
-import { GpxTournee, JoursDeTournee } from './GpxTournee'
+import { AideGpx, GpxTournee, JoursDeTournee } from './GpxTournee'
 import { ImageTournee } from './ImageTournee'
 import { texteDesFavoris } from './core/favoris-texte'
 import { usePartage } from './partager'
@@ -247,15 +247,23 @@ export function CarnetGarde({
           </LienExterne>
           {/* Les jours où toutes sont annoncées ouvertes (S407, #376). */}
           <JoursDeTournee etapes={tournee.fiches} />
-          {/* L'image de la tournée (S34), composée dans ce téléphone. */}
+          {/* Dit avant les gestes, à la vue (Léa, S34, S407) ; le détail se replie (S649). */}
+          <p className="champ-aide" data-testid="tournee-vie-privee">
+            {t('Rien de ce que vous emportez n’écrit votre départ ni votre position, mais il se devine : la première étape en est la plus proche. Vérifiez avant de partir que chaque brasserie vous accueille.')}
+          </p>
+          <details className="tournee-detail" data-testid="tournee-detail">
+            <summary>{t('Ce que contiennent le lien, l’image et le fichier')}</summary>
+            <p className="champ-aide">
+              {t('L’ordre se calcule dans cet appareil, de proche en proche depuis votre départ. Le lien ne contient que les brasseries ; Google Maps part de votre position s’il y a accès. L’image ne nomme que les étapes, dans l’ordre.')}
+            </p>
+            <AideGpx etapes={tournee.fiches} />
+          </details>
           <div className="depart-actions">
+            {/* L'image de la tournée (S34), composée dans ce téléphone. */}
             <ImageTournee etapes={tournee.image} />
             {/* Le même trajet pour une application de vélo ou de randonnée (S407). */}
             <GpxTournee etapes={tournee.fiches} />
           </div>
-          <p className="fiche-aide">
-            {t('L’ordre se calcule dans cet appareil, de proche en proche depuis votre départ. Le lien ne contient que les brasseries ; Google Maps part de votre position s’il y a accès. Vérifiez avant de partir que chacune vous accueille. L’image ne nomme que les étapes, dans l’ordre : elle ne dit pas d’où vous partez, mais la première étape est la plus proche de votre départ.')}
-          </p>
         </div>
       )}
       {orphelins.length > 0 && (
