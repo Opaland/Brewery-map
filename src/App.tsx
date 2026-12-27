@@ -4,7 +4,7 @@ import { flushSync } from 'react-dom'
 import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { useCarnetEntreOnglets, useConnexion, useHauteurBarre, useHauteurEcrans, useListeApresFiltre, useMinute } from './crochets'
 import { compterTypes, type TypeCherche } from './core/bieres'
-import { CATEGORIES, ORDRE_CATEGORIES, RACCOURCIS_CATEGORIES, raccourciActif, seulementSurPlace, type Raccourci } from './core/categories'
+import { CATEGORIES, ORDRE_CATEGORIES, RACCOURCIS, RACCOURCIS_CATEGORIES, raccourciActif, seulementSurPlace, type Raccourci } from './core/categories'
 import { chargerSuite, FICHES_PREMIER_ECRAN } from './core/donnees'
 import { communeExacte, communesConnues, DEPART_BRIGNAIS, libelleOrigine, origineDeCommune, pointDeDepart, sansDepart, type Origine } from './core/origine'
 import { communeDuDepartement } from './communesFrance'
@@ -440,7 +440,8 @@ export function App({
       ini.pasVisitees ||
       ini.carnetSeulement ||
       ini.type !== undefined ||
-      ini.categories.length < ORDRE_CATEGORIES.length ||
+      // Un raccourci se voit déjà, pressé, au-dessus du repli (S618, revue adverse).
+      (ini.categories.length < ORDRE_CATEGORIES.length && !RACCOURCIS.some((r) => raccourciActif(r, ini.categories))) ||
       (couche !== null && !ini.avecOsm),
   )
   // Passé à 900 px de large (tablette tournée), le repli s'ouvre : les

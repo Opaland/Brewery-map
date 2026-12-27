@@ -6,6 +6,10 @@ import { sansTuiles } from './reseau'
 // Samedi 26/09/2026, 18 h 30 à Paris : Ninkasi Brignais est ouvert.
 const SAMEDI_SOIR = new Date('2026-09-26T16:30:00Z')
 
+// Le même samedi à 11 h : Ninkasi Brignais est ouvert, Caribrew n'ouvre qu'à 15 h.
+const SAMEDI_MATIN = new Date('2026-09-26T09:00:00Z')
+const FERMEE = 'Caribrew'
+
 test.beforeEach(async ({ page }) => {
   await sansTuiles(page)
   await page.clock.setFixedTime(SAMEDI_SOIR)
@@ -37,15 +41,20 @@ for (const largeur of [360, 390, 1280]) {
 }
 
 test('CA2 : « Ouvert » filtre, s’accorde avec « Quand ? », et se défait d’un second toucher', async ({ page }) => {
+  await page.clock.setFixedTime(SAMEDI_MATIN)
   await page.goto('/')
   const lignes = page.locator('button.ligne')
   await expect(lignes.first()).toBeVisible()
   const avant = await page.getByTestId('compte').textContent()
+  // Présente avant, retirée ensuite : ses horaires la disent fermée ce soir-là.
+  const fermee = lignes.filter({ hasText: FERMEE })
+  await expect(fermee).toHaveCount(1)
   const ouvert = page.getByRole('button', { name: 'Ouvert maintenant' })
   await expect(ouvert).toHaveAttribute('aria-pressed', 'false')
   await ouvert.click()
   await expect(ouvert).toHaveAttribute('aria-pressed', 'true')
   await expect(page.getByTestId('compte')).not.toHaveText(avant ?? '')
+  await expect(fermee).toHaveCount(0)
   await expect(lignes.first()).toContainText(/ouvert/i)
   // Le même état, lu dans le repli, et rendu par lui.
   await page.getByTestId('plus-de-filtres-resume').click()
@@ -65,4 +74,25 @@ test('CA4 : « Boire sur place » dit ce qu’il laisse de côté, repli fermé'
   await page.getByTestId('raccourci-surPlace').click()
   await expect(page.getByTestId('plus-de-filtres')).not.toHaveAttribute('open')
   await expect.poll(() => peint(note)).toBe(true)
+})
+
+test('CA2 : quand « Ouvert » écarte tout, le message dit de le retoucher, repli fermé', async ({ page }) => {
+  await page.clock.setFixedTime(SAMEDI_MATIN)
+  await page.goto('/')
+  await page.getByRole('searchbox').fill(FERMEE)
+  await page.getByRole('button', { name: 'Ouvert maintenant' }).click()
+  await expect(page.getByTestId('compte')).toContainText('Touchez de nouveau « Ouvert » pour les revoir.')
+})
+
+test('CA3 : un raccourci gardé ne rouvre pas le repli à la visite suivante', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 740 })
+  await page.goto('/')
+  const bouton = page.getByTestId('raccourci-surPlace')
+  await bouton.click()
+  await expect(bouton).toHaveAttribute('aria-pressed', 'true')
+  // L'écriture en base suit le geste sans rien montrer : rien à guetter à l'écran.
+  await page.waitForTimeout(500)
+  await page.reload()
+  await expect(bouton).toHaveAttribute('aria-pressed', 'true')
+  await expect(page.getByTestId('plus-de-filtres')).not.toHaveAttribute('open')
 })

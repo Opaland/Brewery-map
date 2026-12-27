@@ -85,6 +85,8 @@ export const EN: Readonly<Record<string, string>> = {
   "dont 1 ouverte {moment}": "1 of them open {moment}",
   "dont {n} ouvertes {moment}": "{n} of them open {moment}",
   "Toutes ces brasseries sont dites fermées {moment} par leurs horaires publiés. Choisissez « Peu importe » sous « Quand ? » pour les revoir.": "All these breweries are listed as closed {moment} in their published hours. Choose “Any time” under “When?” to see them again.",
+  "Toutes ces brasseries sont dites fermées maintenant par leurs horaires publiés. Touchez de nouveau « Ouvert » pour les revoir.": "All these breweries are listed as closed now in their published opening hours. Tap “Open” again to see them.",
+  "L’accueil de toutes ces brasseries est dit fermé maintenant par leurs horaires publiés. Touchez de nouveau « Ouvert » pour les revoir.": "All these breweries are listed as closed to visitors now in their published opening hours. Tap “Open” again to see them.",
   "L’accueil de toutes ces brasseries est dit fermé {moment} par leurs horaires publiés. Choisissez « Peu importe » sous « Quand ? » pour les revoir.": "All these breweries are listed as closed to visitors {moment} in their published hours. Choose “Any time” under “When?” to see them again.",
   "Ouvertes ce soir, {jour} {date}": "Open tonight, {jour} {date}",
   "Fermées définitivement": "Permanently closed",

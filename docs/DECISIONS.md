@@ -480,7 +480,5 @@ Lu ainsi : jusqu'au 27/12 à 18 h, les décisions de produit, de texte et de des
 | #448 | le Vendredi saint est « sous réserve, selon la commune » dans tout le 57, le 67 et le 68 | n'en rien dire ; dresser la liste des communes, absente du dépôt | S616 |
 | Deux aides écrites en même temps (S610, S640) | celle de S640, plus complète, est gardée | la mienne ; un mélange des deux | S616 |
 | #49 | les nouveautés du mois sont une page par mois, ouverte depuis « Quoi de neuf ? » | une icône et un écran dans l'application ; lister aussi les téléphones, horaires et bières ajoutés | S617 |
-| #537 | un point OpenStreetMap du même nom qu'une fiche reste retiré, même loin | le garder au-delà de 20 km : l'ancienne adresse des brasseries déménagées (Sagesse, Hoodo, Cabule…) reviendrait sur la carte | S617 |
-| #465, P5 | « Ouvert », « Boire sur place », « Acheter » sortent du repli | trier d'office les lieux ouverts en tête (la distance ne dirait plus l'ordre) ; un curseur de distance replié | S618 |
-
 | #537 | un point OpenStreetMap du même nom qu'une fiche reste retiré, même loin | le garder au-delà de 20 km : l'ancienne adresse des brasseries déménagées (Sagesse, Hoodo…) reviendrait sur la carte | S617 |
+| #465, P5 | « Ouvert », « Boire sur place », « Acheter » sortent du repli | trier d'office les lieux ouverts en tête (la distance ne dirait plus l'ordre) ; un curseur de distance replié | S618 |

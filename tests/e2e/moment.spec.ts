@@ -357,7 +357,7 @@ test('une brasserie fermée à cette heure sort de la liste ; une liste vide pou
   await expect(page.locator('button.ligne', { hasText: 'Brasserie Stéphanoise' })).toHaveCount(1)
   await page.getByTestId('moment-maintenant').check()
   await expect(page.locator('button.ligne')).toHaveCount(0)
-  await expect(page.getByTestId('compte')).toContainText('Toutes ces brasseries sont dites fermées maintenant par leurs horaires publiés. Choisissez « Peu importe » sous « Quand ? » pour les revoir.')
+  await expect(page.getByTestId('compte')).toContainText('Toutes ces brasseries sont dites fermées maintenant par leurs horaires publiés. Touchez de nouveau « Ouvert » pour les revoir.')
   // « Ce soir », passé 18 h, commence à l'heure qu'il est : fermée à 18 h 30, elle n'est plus « ouverte ce soir ».
   await page.getByTestId('moment-soir').check()
   await expect(page.locator('button.ligne')).toHaveCount(0)

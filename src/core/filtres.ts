@@ -70,12 +70,19 @@ export function phraseOuvertesAuMoment(n: number, quand: Moment['quand'], plus: 
  * Le compte quand le moment écarte tout (S487, CA8). Il n'écarte que les
  * brasseries en activité dites fermées par leurs horaires (une fiche fermée
  * définitivement reste, dans son groupe) : la phrase peut donc le dire de
- * toutes, et comment en sortir. « Quand ? » est en tête de « Plus de
+ * toutes, et comment en sortir. Hors « maintenant », « Quand ? » est en tête de « Plus de
  * filtres » : la phrase ne redit pas où il est (Hugo). Jugé sur l'accueil seul (S468) : des boutiques peuvent
  * ouvrir, le dire juste.
  */
 export function phraseToutesFermeesAuMoment(quand: Moment['quand'], accueilSeul: boolean): string {
   const moment = nomDuMoment(quand)
+  // S618 : « maintenant » se choisit d'un bouton au-dessus de la liste, repli
+  // fermé ; renvoyer à « Quand ? » menait à un réglage caché (revue adverse).
+  if (quand === 'maintenant') {
+    return accueilSeul
+      ? t('L’accueil de toutes ces brasseries est dit fermé maintenant par leurs horaires publiés. Touchez de nouveau « Ouvert » pour les revoir.')
+      : t('Toutes ces brasseries sont dites fermées maintenant par leurs horaires publiés. Touchez de nouveau « Ouvert » pour les revoir.')
+  }
   return accueilSeul
     ? t('L’accueil de toutes ces brasseries est dit fermé {moment} par leurs horaires publiés. Choisissez « Peu importe » sous « Quand ? » pour les revoir.', { moment })
     : t('Toutes ces brasseries sont dites fermées {moment} par leurs horaires publiés. Choisissez « Peu importe » sous « Quand ? » pour les revoir.', { moment })

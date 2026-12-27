@@ -273,11 +273,12 @@ test('S617 (#49) : « Quoi de neuf ? » mène aux nouveautés du mois ; axe, 320
 })
 
 test('S660 : l’index par région, et les voisins d’un département ; axe, sans débordement', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 740 })
   await page.goto('/departements/')
   await expect(page.getByRole('heading', { level: 2, name: /^Bretagne/ })).toBeVisible()
   for (const adresse of ['/departements/', '/departements/29/']) {
     await page.goto(adresse)
-    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(page.viewportSize()?.width ?? 0)
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390)
     const r = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze()
     expect(r.violations.map((v) => v.id)).toEqual([])
   }
