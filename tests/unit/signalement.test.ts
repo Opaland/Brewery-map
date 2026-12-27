@@ -8,7 +8,7 @@ import {
   SUITE_SIGNALEMENT,
 } from '../../src/core/signalement'
 import { LIGNES_REELLES } from './lignes-reelles'
-import { phraseConfiance } from '../../src/core/fiche'
+import { numerosAppelables, phraseConfiance } from '../../src/core/fiche'
 import { choisirLangue } from '../../src/i18n'
 
 const TOUTES = LIGNES_REELLES as unknown as Brasserie[]
@@ -150,3 +150,79 @@ it('S490 : le signalement d’une fiche « Pas de vente » cite la phrase de sa 
   expect(parametres(lienSignalement(b)).get('body') ?? '').toContain(`« ${phraseConfiance(b, 'fr')} »`)
 })
 
+
+describe('S500 (#439) : l’issue recopie les bières, pas le téléphone', () => {
+  const fichier = JSON.parse(readFileSync('data/breweries.json', 'utf8')) as Brasserie[]
+  const corps = (b: Brasserie) => parametres(lienSignalement(b)).get('body') ?? ''
+
+  it('CA3 : les bières telles que la fiche les affiche, libellé et type', () => {
+    const b: Brasserie = {
+      ...B,
+      beers: [
+        { type: 'ipa', libelle: 'La Houblonnée' },
+        { type: 'blonde' },
+        { type: 'autre', libelle: 'Saison & miel' },
+      ],
+    }
+    expect(corps(b)).toContain('- Bières : La Houblonnée (IPA), Blonde, Saison & miel (Autre)')
+    expect(corps({ ...B, beers: [] })).toContain('- Bières : aucune sur la fiche')
+  })
+
+  it('CA4 : dit si un téléphone est affiché, sans le recopier, pour chaque fiche', () => {
+    const avec = fichier.filter((b) => b.contact?.tel !== undefined)
+    expect(avec.length).toBeGreaterThan(100)
+    for (const b of fichier) {
+      const c = corps(b)
+      const tel = b.contact?.tel
+      expect(c, b.n).toContain(tel === undefined && numerosAppelables(b.note).length === 0 ? '- Téléphone : aucun sur la fiche' : '- Téléphone : affiché, non recopié ici')
+      if (tel !== undefined) {
+        // Ni tel quel, ni sans ses espaces, ni en +33.
+        const chiffres = tel.replace(/\D/g, '')
+        expect(c.replace(/[\s.-]/g, ''), b.n).not.toContain(chiffres)
+        expect(c.replace(/[\s.-]/g, ''), b.n).not.toContain(chiffres.replace(/^0/, '+33'))
+      }
+    }
+  })
+
+  it('CA5 : une longue liste de bières se coupe, le lien tient', () => {
+    const b: Brasserie = { ...B, beers: Array.from({ length: 60 }, (_, i) => ({ type: 'ipa' as const, libelle: `Une bière au nom assez long numéro ${String(i)}` })) }
+    const u = lienSignalement(b)
+    expect(u.length).toBeLessThanOrEqual(LONGUEUR_MAX_URL)
+    expect(parametres(u).get('body')).toContain('- Bières : Une bière au nom assez long numéro 0 (IPA)')
+    expect(parametres(u).get('body')).toMatch(/, et \d+ autres sur la fiche\n/)
+    expect(parametres(u).get('body')).toContain(SUITE_SIGNALEMENT)
+  })
+
+  it('revue : les bières se retirent entières, la dernière d’abord, en disant combien manquent ; la source n’est jamais coupée pour elles', () => {
+    let coupees = 0
+    for (const b of fichier) {
+      const c = corps(b)
+      // La source reste entière, pour chaque fiche : un lien coupé est un lien mort.
+      expect(c, b.n).toContain(`- Source : ${b.src === '' ? 'aucune' : b.src}\n`)
+      const ligne = /^- Bières : (.*)$/m.exec(c)?.[1] ?? ''
+      expect(ligne, b.n).not.toContain('…')
+      const reste = /^(.*?)(?:, et | ?)(\d+) (?:autres?|bières?) sur la fiche$/.exec(ligne)
+      if (reste !== null) coupees += 1
+      const dites = b.beers.length === 0 ? 0 : reste === null ? b.beers.length : b.beers.length - Number(reste[2])
+      // Chaque bière dite l'est en entier, dans l'ordre de la fiche.
+      const attendu = b.beers.slice(0, dites).map((x) => x.libelle ?? '').filter((x) => x !== '')
+      for (const libelle of attendu) expect(ligne, b.n).toContain(libelle)
+    }
+    // Des listes sont trop longues pour un lien : le test regarde bien ce cas.
+    expect(coupees).toBeGreaterThan(0)
+  })
+
+  it('revue : un numéro cité dans la note s’affiche sur la fiche (S382) ; l’issue ne dit pas « aucun »', () => {
+    const b = { ...B, contact: undefined, note: 'Vente sur place. Tél. 04 30 34 14 21.' } as unknown as Brasserie
+    expect(corps(b)).toContain('- Téléphone : affiché, non recopié ici')
+    expect(corps(b)).not.toContain('04 30 34 14 21')
+  })
+
+  it('revue : le formulaire accueille aussi qui vient compléter', () => {
+    expect(corps(B)).toContain('## Ce qui est faux ou manque')
+  })
+
+  it('les exemples du gabarit parlent aussi des bières', () => {
+    expect(corps(B)).toMatch(/par exemple[^)]*bière/)
+  })
+})

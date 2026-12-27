@@ -3502,3 +3502,7 @@ Une page statique `couverture/`, écrite au build (`src/core/couverture.ts`) : p
 
 « Télécharger en GPX » sous la tournée (`src/core/gpx.ts`, `src/GpxTournee.tsx`) : les étapes affichées, en points et en route, fabriquées dans le navigateur, sans départ, sans heure, sans requête ; un point qui n'est pas à l'adresse le dit. Une ligne dit les jours, parmi les sept à venir, où chaque étape est annoncée ouverte par l'accueil ou la vente (`joursDeLaTournee`), « sous réserve » comprise, ou « non précisé » en nommant l'étape sans horaires.
 
+## S500 — La brasserie est invitée à compléter sa fiche, et le signalement recopie ses bières *(27/12, #412, #439)*
+
+Sur une fiche en activité « À confirmer », une phrase et un lien « Compléter cette fiche » paraissent hors du repli final (`InvitationBrasserie`, `src/Fiche.tsx`). L'issue préremplie (`src/core/signalement.ts`) liste les bières, libellé et type, et dit si la fiche affiche un téléphone, sans le recopier.
+

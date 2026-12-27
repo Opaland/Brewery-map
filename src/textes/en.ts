@@ -596,4 +596,6 @@ export const EN: Readonly<Record<string, string>> = {
   "Dans les {n} jours qui viennent, aucun jour où toutes sont annoncées ouvertes d’après leurs horaires publiés.": "In the next {n} days, no day when all are listed as open according to their published hours.",
   "D’après leurs horaires publiés, toutes sont annoncées ouvertes à un moment de la journée, boutique comprise, pas forcément aux mêmes heures : {jours}. Les heures sont sur chaque fiche.": "According to their published hours, all are listed as open at some point in the day, shop included, not necessarily at the same times: {jours}. The times are on each brewery’s page.",
   "{jour} (sous réserve)": "{jour} (to be confirmed)",
+  "Vous êtes cette brasserie ? Dites ce qu’on peut faire chez vous (vente, bar, horaires), avec un lien vers votre site. Il faut un compte GitHub, gratuit, et votre message sera public.": "Are you this brewery? Tell us what visitors can do at your place (sales, bar, opening hours), with a link to your website. You need a free GitHub account, and your message will be public.",
+  "Compléter cette fiche": "Complete this page",
 }
