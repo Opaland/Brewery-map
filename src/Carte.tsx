@@ -177,6 +177,8 @@ export default function Carte({
   const carte = useRef<CarteMapLibre | null>(null)
   const marqueurs = useRef(new Map<string, Marker>())
   const repere = useRef<Marker | null>(null)
+  /** Le cadre posé par l'application, tant que rien ni personne n'a bougé la carte depuis. */
+  const cadrage = useRef<Emprise | null>(null)
   const [prete, setPrete] = useState(false)
   // Le fond de carte n'a pas pu charger (hors connexion, serveur de tuiles
   // indisponible) : on le dit, au lieu d'un fond vide sans explication.
@@ -296,6 +298,7 @@ export default function Carte({
           el.addEventListener('click', () => {
             void source.getClusterExpansionZoom(idGroupe).then((zoom) => {
               if (zoom <= ZOOM_MAX && zoom > map.getZoom()) {
+                cadrage.current = null
                 map.easeTo({ center: [lon, lat], zoom, ...(mouvementReduit() ? { duration: 0 } : {}) })
                 return
               }
@@ -359,6 +362,17 @@ export default function Carte({
         echecs = 0
         setFondAbsent(false)
       }
+    })
+
+    // Sur téléphone, la carte prend la hauteur que lui laissent le compte et
+    // la légende (S495) : une annonce de deux lignes la raccourcissait après
+    // son cadrage, et des brasseries sortaient du cadre (44 sur 45, vu en
+    // e2e). Tant que personne ne l'a bougée, elle se recadre.
+    map.on('movestart', (e) => {
+      if ((e as { originalEvent?: unknown }).originalEvent !== undefined) cadrage.current = null
+    })
+    map.on('resize', () => {
+      if (cadrage.current !== null && map.getContainer().clientHeight > 0) map.fitBounds(cadrage.current, { duration: 0 })
     })
 
     map.on('load', () => {
@@ -432,7 +446,9 @@ export default function Carte({
     repere.current?.setLngLat([origine.lon, origine.lat])
     repere.current?.getElement().setAttribute('aria-label', t('Point de départ : {origine}', { origine: libelleOrigine }))
     if (!prete) return
-    carte.current?.fitBounds(cadreDesResultats ?? emprise(origine, rayonKm), {
+    const cadre = cadreDesResultats ?? emprise(origine, rayonKm)
+    cadrage.current = cadre
+    carte.current?.fitBounds(cadre, {
       duration: mouvementReduit() ? 0 : 300,
     })
   }, [prete, origine, libelleOrigine, rayonKm, cadreDesResultats])
@@ -485,6 +501,7 @@ export default function Carte({
     if (cible === null) return
     const trouvee = resultatsCourants.current.find((r) => r.brasserie.n === cible)
     if (!trouvee) return
+    cadrage.current = null
     carte.current?.easeTo({
       center: [trouvee.brasserie.lon, trouvee.brasserie.lat],
       zoom: Math.max(carte.current.getZoom(), 11),

@@ -705,11 +705,17 @@ input[type='search']::-webkit-search-cancel-button {
 .raccourci-note { grid-column: 1 / -1; }
 .raccourci-categorie[aria-pressed='true'] { background: var(--encre); border-color: var(--encre); color: var(--papier); }
 .categories .case input { width: 18px; height: 18px; }
-/* Les cases au texte long (couche OSM, « ouvertes ce week-end » et son
-   aide) prennent la ligne entière. Une classe, pas `:last-child` : S70 a
+/* Les cases au texte long (la couche OSM) prennent la ligne entière. Une classe, pas `:last-child` : S70 a
    ajouté une case après celle d'OSM, qui a perdu sa largeur sans que rien
    ne rougisse (revue globale du 19/10, A10). */
 .categories .case-large { width: 100%; border-radius: var(--rayon-md); }
+/* « Quand ? » (S487) : les mêmes puces que les catégories, la sélection à
+   l'encre (`.categories .case:has(input:checked)`), mais en ligne qui se
+   replie plutôt qu'en grille : cinq choix courts tiennent sur deux lignes à
+   320 px, là où la grille en prenait trois sur ordinateur et cinq à 200 % de
+   texte. Chaque puce garde sa cible de 44 px (`.case`). */
+.categories.moment { display: flex; flex-wrap: wrap; }
+.categories.moment .case { padding-right: var(--espace-6); }
 
 /* Le compte : collé au bas de l'écran tant qu'il est plus bas, on règle la
    distance ou une case et on lit aussitôt combien il en reste (revue UI/UX
@@ -734,6 +740,13 @@ input[type='search']::-webkit-search-cancel-button {
    bande est un fond de 6 px, pas un bord : le bord de 6 px s'effilait dans
    l'arrondi (revue S28, 6). Sa couleur : `.ligne.cat-N`. */
 .liste { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--espace-6); }
+/* Un moment choisi (S487) : la liste en groupes titrés. Le titre est celui
+   d'une partie de la liste, à la police des titres, sous un filet : il se
+   lit en parcourant, sans peser plus que le nom d'une brasserie. */
+.liste-groupes { display: grid; gap: var(--espace-8); }
+.liste-groupe { display: grid; gap: var(--espace-6); min-width: 0; }
+.liste-groupe-titre { margin: 0; padding-bottom: var(--espace-2); border-bottom: 1px solid var(--encre); font-family: var(--font-titre); font-size: var(--taille-3); font-weight: 650; line-height: 1.25; overflow-wrap: anywhere; }
+.liste-groupe-nombre { font-weight: 500; color: var(--encre-douce); }
 .ligne {
   width: 100%;
   min-width: 0;
@@ -1003,13 +1016,23 @@ input[type='search']::-webkit-search-cancel-button {
 .page[data-ecran='carte'] .carte-conteneur:not([hidden]) {
   display: flex;
   flex-direction: column;
-  height: calc(100dvh - var(--hauteur-ecrans, 0px) - var(--hauteur-compte, 0px) - 6.5rem);
-  min-height: 20rem;
+  /* Une hauteur minimale, pas une hauteur : à 200 % de texte, la légende
+     (432 px) débordait du cadre et passait sous le compte. */
+  min-height: calc(100dvh - var(--hauteur-ecrans, 0px) - var(--hauteur-compte, 0px) - 6.5rem);
 }
-/* 200 px au moins de carte, au jugé (§2) : à 320 × 568, 260 px poussaient la légende sous le compte. */
+/* 12.5rem (200 px) au moins de carte, au jugé (§2) : à 320 × 568, 260 px
+   poussaient la légende sous le compte. En rem : à 200 % de texte, l'aperçu
+   d'une brasserie n'avait plus la place d'être lu. */
 .page[data-ecran='carte'] .carte-cadre { flex: 1 1 auto; display: flex; flex-direction: column; }
-.page[data-ecran='carte'] .carte-zone { flex: 1 1 auto; min-height: 200px; display: flex; flex-direction: column; }
-.page[data-ecran='carte'] .carte { flex: 1 1 auto; height: auto; min-height: 200px; }
+.page[data-ecran='carte'] .carte-zone { flex: 1 1 auto; min-height: 12.5rem; display: flex; flex-direction: column; }
+.page[data-ecran='carte'] .carte { flex: 1 1 auto; height: auto; min-height: 0; }
+/* Fond de carte absent : le message prenait la hauteur de la carte, et
+   l'aperçu d'une brasserie y était coupé (172 px pour 198, mesuré à 360 px).
+   La carte garde 260 px, comme ailleurs ; le message passe avant la légende,
+   qui se lit en défilant. */
+.page[data-ecran='carte'] .carte-cadre:has(.carte-fond-absent) .carte-zone { min-height: 16.25rem; }
+.page[data-ecran='carte'] .carte-fond-absent { order: 1; }
+.page[data-ecran='carte'] .legende-carte { order: 2; }
 /* Sur la carte, le compte en une ligne plus fine : il prenait 97 px. */
 .page[data-ecran='carte'] .compte { font-family: inherit; font-size: var(--taille-1); font-weight: 600; padding: var(--espace-2); line-height: 1.25; }
 
@@ -1210,8 +1233,9 @@ input[type='search']::-webkit-search-cancel-button {
 /* S295 : la fiche a des titres (Inès) et s'ouvre sur « En bref » (la fiche
    face à la concurrence). Les titres gardent la taille de l'ancien
    « Y aller » ; un h3 caché nomme la fiche pour un lecteur d'écran. */
-.fiche h4.fiche-titre, .fiche h5.fiche-titre { margin: var(--espace-6) 0 var(--espace-2); font-size: var(--taille-3); line-height: 1.3; }
-.fiche h5.fiche-titre { font-size: var(--taille-2); margin-top: var(--espace-4); }
+/* Par la classe, pas par la balise : sous un titre de groupe, les parties de
+   la fiche sont des h5 (S487) et gardent la même allure. */
+.fiche .fiche-titre { margin: var(--espace-6) 0 var(--espace-2); font-size: var(--taille-3); line-height: 1.3; }
 .fiche-en-bref { margin-bottom: var(--espace-2); padding-bottom: var(--espace-6); border-bottom: 1px solid var(--gris-vert-clair); }
 /* S308 : ce qui manque, dit une fois sous « En bref » ; la provenance en
    une phrase (cible de 44 px hors carte, comme les boutons :

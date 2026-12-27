@@ -393,6 +393,37 @@ test.describe('barre décollée (320 × 568, texte à 200 %)', () => {
       .poll(() => page.evaluate(() => { const t = document.activeElement?.getBoundingClientRect().top ?? -9; return t > -1 && t < window.innerHeight }))
       .toBe(true)
   })
+
+  // Relecture adverse S487 : avec un moment, deux favoris seuls chacun dans
+  // son groupe n'ont pas de ligne sœur ; la voisine se cherche dans l'ordre
+  // de toutes les lignes, sinon le focus partait au compte, en fin de page.
+  test('retirer un favori seul dans son groupe (un moment choisi) : le focus va à la ligne du groupe voisin', async ({ page }) => {
+    // Caribrew ouvre le samedi ; La Bière des Loups ne publie pas d'horaires.
+    for (const nom of ['Caribrew', 'La Bière des Loups']) {
+      await page.getByTestId('recherche').fill(nom)
+      const bouton = page.locator('button.ligne', { hasText: nom })
+      await expect(bouton).toHaveCount(1)
+      await bouton.dispatchEvent('click')
+      await page.getByTestId('bouton-favori').dispatchEvent('click')
+      await bouton.dispatchEvent('click')
+    }
+    await page.getByTestId('recherche').fill('')
+    await ouvrirFiltres(page)
+    await page.getByTestId('favoris-seulement').check()
+    await page.getByTestId('moment-sam').check()
+    await expect(page.locator('button.ligne')).toHaveCount(2)
+    // Chacune seule sous son titre.
+    await expect(page.locator('section').filter({ has: page.getByTestId('groupe-ouvertes') }).locator('button.ligne')).toHaveText([/Caribrew/])
+    await expect(page.locator('section').filter({ has: page.getByTestId('groupe-inconnus') }).locator('button.ligne')).toHaveText([/La Bière des Loups/])
+    await page.locator('button.ligne', { hasText: 'Caribrew' }).dispatchEvent('click')
+    await decollee(page)
+    await page.getByTestId('bouton-favori').scrollIntoViewIfNeeded()
+    await page.getByTestId('bouton-favori').focus()
+    await page.keyboard.press('Enter')
+    await expect(page.locator('button.ligne')).toHaveCount(1)
+    await expect(page.locator('button.ligne', { hasText: 'La Bière des Loups' })).toBeFocused()
+    await expect.poll(() => peintALEcran(page)).toBe(true)
+  })
 })
 
 // S379 : Firefox ne défile pas vers un élément déjà en partie visible ; Tab le demande, un clic non.

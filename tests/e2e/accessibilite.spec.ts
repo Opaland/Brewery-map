@@ -2,7 +2,7 @@ import AxeBuilder from '@axe-core/playwright'
 import { type Page } from '@playwright/test'
 import { expect, test } from './position'
 import { CATEGORIES } from '../../src/core/categories'
-import { ouvrirGardes, ouvrirRepliFinal, sansTuiles, versLaCarte, versLaListe, versLeCarnet } from './reseau'
+import { ouvrirFiltres, ouvrirGardes, ouvrirRepliFinal, sansTuiles, versLaCarte, versLaListe, versLeCarnet } from './reseau'
 
 /**
  * Accessibilité (S18, persona Inès) : ce qui se mesure se mesure
@@ -534,6 +534,44 @@ test('à 320 px de large (zoom 400 %), rien ne déborde à l’horizontale (WCAG
   // page s'élargit au contenu, et la différence restait nulle même quand la
   // page débordait (vu à l'audit S26 : 544 px pour 320 ; CLAUDE.md §1bis).
   await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320)
+})
+
+/**
+ * S487 (Inès) : avec un moment choisi, la liste est en groupes titrés. Axe
+ * la balaie, fiche ouverte ; et les niveaux de titres se suivent : le groupe
+ * (h3), la fiche (h4), ses parties (h5).
+ */
+test('S487 : la liste groupée par moment passe axe, et ses titres se suivent (h3 groupe, h4 fiche, h5 parties)', async ({ page }) => {
+  await ouvrir(page)
+  await ouvrirFiltres(page)
+  await page.getByTestId('moment-sam').check()
+  await expect(page.getByTestId('groupe-ouvertes')).toBeVisible()
+  expect(await violations(page)).toEqual([])
+  expect(await ciblesTropPetites(page, CIBLE, CIBLE_CARTE)).toEqual([])
+  await ligne(page, /Caribrew/).click()
+  const fiche = page.getByTestId('fiche')
+  await expect(fiche).toBeVisible()
+  expect(await violations(page)).toEqual([])
+  const liste = page.getByTestId('liste')
+  // Les titres de groupe sont les seuls h3 de la liste : la fiche n'en porte plus.
+  await expect(liste.getByRole('heading', { level: 3 })).toHaveText([/^Ouvertes samedi /, /^Horaires inconnus pour ce moment /, /^À confirmer /])
+  await expect(fiche.getByRole('heading', { level: 3 })).toHaveCount(0)
+  await expect(fiche.getByRole('heading', { level: 4 })).toHaveText(['Fiche de Caribrew'])
+  await expect(fiche.getByRole('heading', { level: 5 })).toHaveText(['Ce que dit la source', 'Horaires', 'Y aller', 'Pour moi'])
+  await expect(page.getByRole('region', { name: 'Fiche de Caribrew' })).toHaveCount(1)
+  // Un h5 se peint comme le h4 d'avant : l'allure tient à la classe, pas à la balise.
+  const allure = (niveau: number) =>
+    fiche.getByRole('heading', { level: niveau, name: 'Horaires' }).evaluate((h) => {
+      const s = getComputedStyle(h)
+      return [s.fontSize, s.fontWeight, s.fontFamily, s.marginTop, s.marginBottom, s.lineHeight].join(' | ')
+    })
+  const sousUnGroupe = await allure(5)
+  // Sans moment : la fiche redevient h3, ses parties h4, comme avant.
+  await page.getByTestId('moment-tout').check()
+  await expect(fiche.getByRole('heading', { level: 3 })).toHaveText(['Fiche de Caribrew'])
+  await expect(fiche.getByRole('heading', { level: 4 })).toHaveText(['Ce que dit la source', 'Horaires', 'Y aller', 'Pour moi'])
+  await expect(fiche.getByRole('heading', { level: 5 })).toHaveCount(0)
+  expect(await allure(4)).toBe(sousUnGroupe)
 })
 
 test('sur grand écran aussi : axe et cibles (1280 × 800)', async ({ page }) => {

@@ -14,6 +14,12 @@ export async function sansTuiles(page: Page): Promise<void> {
   await page.route(TUILE_OSM, (route) => route.abort())
 }
 
+/** Des tuiles vides, comme en connexion : sans elles, le message « Fond de carte incomplet » prend de la place sous la carte. */
+export async function avecTuiles(page: Page): Promise<void> {
+  const vide = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==', 'base64')
+  await page.route(TUILE_OSM, (route) => route.fulfill({ status: 200, contentType: 'image/png', body: vide }))
+}
+
 /**
  * La carte ne se charge qu'à l'approche de l'écran (S20) : un test qui en a
  * besoin y va, comme la personne qui fait défiler. Attend la carte montée, ou

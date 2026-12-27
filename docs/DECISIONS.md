@@ -442,4 +442,5 @@ Lu ainsi : jusqu'au 27/12 à 18 h, les décisions de produit, de texte et de des
 | Sujet | Décision prise | Écarté | Par |
 |---|---|---|---|
 | #511 | « Pas de vente » et confiance « moyenne » : « La source n'indique pas de vente sur place, avec des réserves ou des manques. » | changer la phrase des autres catégories ; taire la phrase | S490 |
+| #379 | le texte : « Pensez au retour : prévoyez qui conduit, ou prenez les transports. » ; pas sur une fiche fermée | un lien vers Alcool Info Service ; une version qui cite le vélo | S410 |
 | #342 | Sur téléphone, trois écrans par une barre du bas (Liste · Carte · Mon carnet) ; les trois cases qui filtrent sur les favoris et le carnet restent dans « Plus de filtres » ; « Voir la fiche » depuis le carnet met le nom dans la recherche et lève les filtres qui la cachent, en le disant | des onglets ARIA ; les cases dans le carnet ; garder l'écran d'une visite à l'autre | S495 |

@@ -166,6 +166,12 @@ Six pas : marges, retraits et écarts n'écrivent pas de longueur en dur, sauf
 - **Mon carnet** (S495) : une entrée par brasserie gardée, séparées d'un
   filet ; nom, commune, « Favori », « Visitée le… », la note en entier,
   « Voir la fiche ». Dessous : partage, tournée, ce qui est gardé.
+- **Quand ?** (S487) : en tête de « Plus de filtres », les mêmes puces, en
+  ligne qui se replie ; ce sont de vrais boutons radio, le choix se dit par
+  le bord à l'encre. Avec un moment, la liste porte un titre par groupe
+  (quatre au plus, « Fermées définitivement » en dernier), à la police des
+  titres, sous un filet à l'encre, son nombre en encre douce ; la fiche et
+  ses parties descendent alors d'un niveau de titre (`src/Titre.tsx`).
 - **Compte** : une barre collée au bas de l'écran, au-dessus de la barre des écrans. Sous 700 px de hauteur,
   elle reste collée, plus fine et sur une ligne (revue adverse S28) ; plus
   haute qu'un quart de l'écran (texte agrandi), elle se décolle (S304).

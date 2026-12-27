@@ -326,7 +326,10 @@ export function useListeApresFiltre(cle: string, barre: RefObject<HTMLElement>):
     const demande = geste.current
     geste.current = false
     if (!demande || !change) return
-    const ligne = document.querySelector('[data-testid="liste"] > li')
+    // La première ligne, dans la liste simple comme sous le premier titre de
+    // groupe quand un moment est choisi (S487) : par son bouton, car une
+    // fiche ouverte peut contenir d'autres `li`.
+    const ligne = document.querySelector('[data-testid="liste"] .ligne')?.closest('li') ?? null
     if (ligne === null) return
     const cadre = ligne.getBoundingClientRect()
     const b = barre.current

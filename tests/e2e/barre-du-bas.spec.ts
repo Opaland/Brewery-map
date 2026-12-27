@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test } from './position'
-import { attendreSuite, ouvrirFiltres, sansTuiles, versLaCarte, versLeCarnet } from './reseau'
+import { attendreSuite, avecTuiles, ouvrirFiltres, sansTuiles, versLaCarte, versLeCarnet } from './reseau'
 import type { Locator, Page } from '@playwright/test'
 
 /**
@@ -155,6 +155,7 @@ test('CA5 : tournée, partage, sauvegarde et effacement sont dans le carnet ; «
   for (const id of ['favoris-seulement', 'pas-visitees', 'carnet-seulement']) await expect(repli.getByTestId(id)).toHaveCount(1)
   await versLeCarnet(page)
   const carnet = page.getByTestId('mon-carnet')
+  await carnet.getByTestId('tournee-lien').scrollIntoViewIfNeeded()
   await expect.poll(() => peint(carnet.getByTestId('tournee-lien'))).toBe(true)
   await expect(carnet.getByTestId('favoris-texte')).toBeVisible()
   await carnet.getByTestId('stockage-details').locator('summary').click()
@@ -416,6 +417,7 @@ test('CA5 : sur le carnet, l’effacement est dit à l’écran et la région d�
 for (const largeur of [390, 320]) {
   test(`CA2 : à ${String(largeur)} px, la légende de la carte se lit en entier au-dessus du compte`, async ({ page }) => {
     await page.setViewportSize({ width: largeur, height: largeur === 390 ? 844 : 568 })
+    await avecTuiles(page)
     await versLaCarte(page)
     await expect(page.getByTestId('legende-carte')).toBeVisible()
     await expect
