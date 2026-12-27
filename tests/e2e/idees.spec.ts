@@ -45,6 +45,13 @@ test('ma tournée : deux favoris, un lien Google Maps sans le départ', async ({
   await expect(page.getByTestId('tournee-jours')).toContainText(/toutes sont annoncées ouvertes|non précisé|aucun jour/)
   const etapes = ((await page.getByTestId('tournee').locator('p').first().textContent()) ?? '').replace(/^Ma tournée :\s*/, '').replace(/\.$/, '').split(' → ')
   expect(etapes).toHaveLength(2)
+  // S508 (CA4) : une étape dont la carte ne situe pas l'adresse est nommée avant le lien.
+  const fiches = JSON.parse(readFileSync('data/breweries.json', 'utf8')) as { n: string; coordPrecision: string }[]
+  const nonVerifiees = etapes.filter((n) => fiches.find((f) => f.n === n)?.coordPrecision !== 'address')
+  expect(nonVerifiees, 'une étape au moins dont le point n’est pas à l’adresse, sinon ce test ne garde rien').not.toEqual([])
+  const aVerifier = page.getByTestId('tournee-a-verifier')
+  await expect(aVerifier).toHaveText(`À vérifier dans Google Maps avant de partir, car cette carte n’en situe pas l’adresse : ${nonVerifiees.join(', ')}.`)
+  expect((await aVerifier.boundingBox())?.y ?? Infinity).toBeLessThan((await lien.boundingBox())?.y ?? -Infinity)
   const requetes: string[] = []
   page.on('request', (r) => requetes.push(r.url()))
   const [fichier] = await Promise.all([page.waitForEvent('download'), page.getByTestId('tournee-gpx').click()])

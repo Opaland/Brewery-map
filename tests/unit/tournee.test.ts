@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { Brasserie } from '../../src/core/schema'
-import { ETAPES_MAX, joursDeLaTournee, lienTournee, ordonnerTournee } from '../../src/core/tournee'
+import { ETAPES_MAX, etapesAVerifier, joursDeLaTournee, lienTournee, ordonnerTournee } from '../../src/core/tournee'
 import { LIGNES_REELLES } from './lignes-reelles'
 
 const base = (LIGNES_REELLES as unknown as Brasserie[])[0]
@@ -30,6 +30,12 @@ describe('ma tournée (S27, idée de la veille : les circuits whisky, la route d
     expect(url.searchParams.get('destination')).toBe('45.3,4')
     expect(url.searchParams.get('waypoints')).toBe('45.05,4|45.15,4')
     expect(url.toString()).not.toContain('45,4')
+  })
+
+  it('S508 (CA4) : les étapes dont le point n’est pas à l’adresse sont à vérifier, les autres non', () => {
+    const de = (n: string, coordPrecision: Brasserie['coordPrecision']) => ({ ...b(n, 45, 4), coordPrecision })
+    const etapes = [de('Vérifiée', 'address'), de('Centre', 'centre'), de('Approchée', 'commune'), de('OSM', 'osm')]
+    expect(etapesAVerifier(etapes).map((x) => x.n)).toEqual(['Centre', 'Approchée', 'OSM'])
   })
 
   it('une étape à adresse : l’adresse', () => {

@@ -53,7 +53,10 @@ test('si la carte ne se charge pas, la liste reste et la page peut être recharg
   // « Recharger la page » : le navigateur garde en mémoire l'échec d'un
   // import dynamique, un nouvel import le rendait tel quel.
   await page.unroute(CHUNK)
+  // Le rechargement suit la nouvelle demande du fichier (S504) : l'attendre.
+  const rechargee = page.waitForEvent('load')
   await echec.getByRole('button', { name: 'Recharger la page' }).click()
+  await rechargee
   await expect(page.getByTestId('liste').getByRole('listitem').first()).toBeVisible()
   await versLaCarte(page)
   await expect(page.getByTestId('carte')).toBeVisible()
