@@ -31,8 +31,8 @@ export interface JourDate {
  * « inconnu » dès que la source ne le dit pas, ou ne publie rien pour la
  * saison de ce jour (S299) ; « sous-reserve » quand une remarque accompagne
  * les horaires (saison, rendez-vous) : un « oui » sec la contredirait. Rien
- * n'est déduit du texte `note`. Lu par le filtre « ouvertes ce week-end »
- * (S70).
+ * n'est déduit du texte `note`. Lu par le juge des moments « samedi » et
+ * « dimanche » (S70, S487).
  */
 export function ouvertLe(
   horaires: Horaires | undefined,
@@ -108,7 +108,7 @@ export function blocDuJour(
 }
 
 /** « 07-01 » → « 1er juillet » (français), « 1 July » (anglais). */
-function dateEnMots(mmjj: string): string {
+export function dateEnMots(mmjj: string): string {
   const [m = 1, j = 1] = mmjj.split('-').map(Number)
   // Des appels littéraux : le test des traductions les retrouve (§4ter).
   const mois = [t('janvier'), t('février'), t('mars'), t('avril'), t('mai'), t('juin'), t('juillet'), t('août'), t('septembre'), t('octobre'), t('novembre'), t('décembre')][m - 1] ?? ''
@@ -159,7 +159,7 @@ const ABREGE: Readonly<Record<string, CleJour>> = {
 }
 
 /**
- * Construits une fois : « Ouvertes maintenant » (S436) juge chaque fiche à
+ * Construits une fois : le moment « maintenant » (S436, S487) juge chaque fiche à
  * chaque minute, et un `Intl.DateTimeFormat` neuf par appel en faisait
  * l'essentiel du coût (revue adverse S436).
  */
@@ -214,19 +214,65 @@ const ferieDecale = (instant: Date, n: number, departement: string | undefined):
   return jourFerie(j.annee, j.mmjj, departement)
 }
 
+/** Le prochain samedi ou dimanche, à Paris (S487) ; le jour même compte. */
+export function prochainJour(instant: Date, cle: 'sam' | 'dim'): JourDate {
+  const ecart = (ORDRE.indexOf(cle) - ORDRE.indexOf(aParis(instant).jour) + 7) % 7
+  return { cle, ...jourDecale(instant, ecart) }
+}
+
 /**
- * Les jours du prochain week-end, à Paris (S70) : le samedi et le dimanche
- * à venir ; un samedi, ce samedi et le lendemain ; un dimanche, ce dimanche
- * seul.
+ * L'heure où commence « ce soir » : choix de Cédric du 26/12 (#468, « Oui,
+ * "ce soir" dès 18 h »), consigné dans `docs/DECISIONS.md`. La soirée finit
+ * à minuit.
  */
-export function prochainWeekEnd(instant: Date): JourDate[] {
-  const aujourdhui = aParis(instant).jour
-  if (aujourdhui === 'dim') return [{ cle: 'dim', ...jourDecale(instant, 0) }]
-  const jusquauSamedi = ORDRE.indexOf('sam') - ORDRE.indexOf(aujourdhui)
-  return [
-    { cle: 'sam', ...jourDecale(instant, jusquauSamedi) },
-    { cle: 'dim', ...jourDecale(instant, jusquauSamedi + 1) },
-  ]
+export const SOIR_DES = '18:00'
+
+/** Une soirée : son jour, et l'heure « HH:MM » à partir de laquelle on la juge. */
+export interface Soir {
+  jour: JourDate
+  des: string
+}
+
+/**
+ * « Ce soir », à Paris (S487) : le soir du jour en cours, à partir de 18 h,
+ * ou de l'heure qu'il est quand la soirée a commencé : à 21 h 30, un bar
+ * qui a fermé à 21 h n'est plus « ouvert ce soir ».
+ */
+export function ceSoir(instant: Date): Soir {
+  const { jour, hhmm } = aParis(instant)
+  return { jour: { cle: jour, ...jourDecale(instant, 0) }, des: hhmm > SOIR_DES ? hhmm : SOIR_DES }
+}
+
+/**
+ * Un créneau du jour touche-t-il la soirée qui commence à `des` ? Il finit
+ * après `des`, à minuit, ou le lendemain. Une règle, lue par le juge
+ * (`ouvertLeSoir`) et par la phrase de la ligne (`etatAuMoment`) : §4.
+ */
+const toucheLaSoiree =
+  (des: string) =>
+  ([debut, fin]: readonly [string, string]): boolean =>
+    fin <= debut || fin > des
+
+/**
+ * Ouvert ce soir-là, pour telle nature (S487) ? Oui dès qu'un créneau publié
+ * du jour touche la soirée : il finit après `des`, à minuit, ou le
+ * lendemain. Comme `ouvertLe` : « inconnu » quand la source ne dit rien du
+ * jour ou ne donne pas d'heures, « sous-reserve » avec une remarque ou un
+ * jour férié. Un créneau de la veille qui passe minuit ne compte pas : il
+ * est fini avant 18 h.
+ */
+export function ouvertLeSoir(
+  horaires: Horaires | undefined,
+  soir: Soir,
+  nature: Bloc['nature'] = 'accueil',
+  departement?: string,
+): Ouverture {
+  const { jour, des } = soir
+  const { bloc } = blocDuJour(horaires, nature, `${String(jour.annee)}-${jour.mmjj}`)
+  const valeur = bloc?.[jour.cle]
+  if (bloc === undefined || valeur === undefined || valeur === 'heures-non-precisees') return 'inconnu'
+  if (!valeur.some(toucheLaSoiree(des))) return 'non'
+  return bloc.remarque === undefined && jourFerie(jour.annee, jour.mmjj, departement) === undefined ? 'oui' : 'sous-reserve'
 }
 
 /** « AAAA-MM-JJ » à Paris : le jour qui choisit le bloc de saison (S299) et dit si une grille vaut encore (S426). */
@@ -440,7 +486,7 @@ export function etatPourLaListe(horaires: Horaires | undefined, instant: Date, d
   const enTete = natureEnTete(horaires, instant)
   if (enTete === undefined) return undefined
   // Quand la nature en tête n'est pas ouverte et que l'autre l'est, la ligne
-  // dit celle qui est ouverte (S436, Hugo : « Ouvertes maintenant » gardait
+  // dit celle qui est ouverte (S436, Hugo : le filtre « maintenant » gardait
   // des lignes qui se disaient fermées, la boutique étant ouverte). « En
   // bref » et le tableau gardent l'accueil en tête : la fiche dit les deux.
   const estOuvert = (n: Bloc['nature']) => {
@@ -497,15 +543,52 @@ export function natureEnTete(horaires: Horaires | undefined, instant: Date): Blo
 }
 
 /** « samedi » en français, « Saturday » en anglais : les jours anglais prennent une majuscule. */
-function nomDuJour(cle: CleJour): string {
+export function nomDuJour(cle: CleJour): string {
   const nom = t(JOURS.find((j) => j.cle === cle)?.nom ?? '')
   return langueCourante() === 'fr' ? nom.toLowerCase() : nom
+}
+
+/** Un moment qui n'est pas « maintenant » (S487) : ce soir, le prochain samedi ou dimanche. */
+export type MomentDuJour = { quand: 'soir'; soir: Soir } | { quand: 'sam' | 'dim'; jour: JourDate }
+
+/**
+ * Ce que la ligne de liste dit d'un moment demandé (S487, CA7) : « Samedi :
+ * 15 h – 22 h », « Ce soir : 17 h – 23 h », « , sous réserve » avec une
+ * remarque ou un jour férié, « Samedi : fermé » ; rien quand la source ne
+ * dit rien de ce jour, la ligne ne devine pas. Pour « ce soir », seuls les
+ * créneaux qui touchent la soirée sont dits ; un jour « ouvert, heures non
+ * précisées » ne dit rien du soir.
+ *
+ * L'accueil d'abord ; la vente, nommée, quand l'accueil ne dit rien du
+ * moment ou n'ouvre pas alors qu'elle ouvre : comme pour « maintenant »
+ * (S436, Hugo), une ligne rangée parmi les ouvertes ne se dit pas fermée.
+ */
+export function etatAuMoment(horaires: Horaires | undefined, moment: MomentDuJour, departement?: string): string | undefined {
+  const jour = moment.quand === 'soir' ? moment.soir.jour : moment.jour
+  const lire = (nature: Bloc['nature']): { ouvert: boolean; heures: string } | undefined => {
+    const ouverture = moment.quand === 'soir' ? ouvertLeSoir(horaires, moment.soir, nature, departement) : ouvertLe(horaires, moment.jour, nature, departement)
+    if (ouverture === 'inconnu') return undefined
+    if (ouverture === 'non') return { ouvert: false, heures: t('fermé') }
+    const valeur = blocDuJour(horaires, nature, `${String(jour.annee)}-${jour.mmjj}`).bloc?.[jour.cle]
+    const dits = moment.quand === 'soir' && Array.isArray(valeur) ? valeur.filter(toucheLaSoiree(moment.soir.des)) : valeur
+    const heures = formaterCreneaux(dits)
+    return { ouvert: true, heures: ouverture === 'sous-reserve' ? t('{etat}, sous réserve', { etat: heures }) : heures }
+  }
+  const accueil = lire('accueil')
+  const vente = lire('vente')
+  // Des appels littéraux : le test des traductions les retrouve (§4ter).
+  const quand = { soir: t('Ce soir'), sam: t('Samedi'), dim: t('Dimanche') }[moment.quand]
+  if (accueil !== undefined && (accueil.ouvert || vente?.ouvert !== true)) return t('{quand} : {heures}', { quand, heures: accueil.heures })
+  return vente === undefined ? undefined : t('{quand}, vente : {heures}', { quand, heures: vente.heures })
 }
 
 /**
  * L'état de la ligne d'une brasserie : aucun quand elle est fermée (S424,
  * revue adverse et Bernard : la ligne disait « ouvert » à côté de « fermée »).
+ * Avec un moment demandé (S487), ses horaires de ce moment, à la place de
+ * l'état de maintenant.
  */
-export function etatDeLaLigne(b: Pick<Brasserie, 'horaires' | 'fermee'> & { d?: string }, instant: Date): string | undefined {
-  return enActivite(b) ? etatPourLaListe(b.horaires, instant, b.d) : undefined
+export function etatDeLaLigne(b: Pick<Brasserie, 'horaires' | 'fermee'> & { d?: string }, instant: Date, moment?: MomentDuJour): string | undefined {
+  if (!enActivite(b)) return undefined
+  return moment === undefined ? etatPourLaListe(b.horaires, instant, b.d) : etatAuMoment(b.horaires, moment, b.d)
 }

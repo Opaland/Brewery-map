@@ -27,6 +27,7 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 - S434 : la ligne de la liste dit jusqu'à quand c'est ouvert, ou quand ça rouvre.
 - S436 : la case « Ouvertes maintenant ».
 - S454 : une nouvelle peinture, « L'étiquette » : un filtre coché se voit à son bord à l'encre, un filet remplace les ombres, l'en-tête est d'un cuivre uni, « À confirmer » est un anneau creux.
+- S487 : « Quand ? » remplace « Ouvertes maintenant » et « Ouvertes ce week-end » : Maintenant, Ce soir (dès 18 h), Samedi ou Dimanche. La liste se range alors en groupes (ouvertes à ce moment, horaires inconnus, à confirmer), chaque ligne dit ses heures de ce moment, et seules les brasseries dites fermées sont écartées.
 - S486 : les lignes de la liste sont plus courtes (108 à 153 px sur un téléphone, 153 à 279 avant) : « Ce que dit la source » se lit dans la fiche ; une brasserie « À confirmer » garde sa raison sur une ligne, et une brasserie sans grille dont la source cite des heures dit « Horaires à lire dans la fiche ». Toucher un filtre amène la première brasserie à l'écran.
 - S485 : les pages d'un département et d'une brasserie montrent la pastille de couleur de la catégorie, celle de l'application.
 - S484 : la page d'un département d'au moins six communes commence par « Aller à une commune », un sommaire lisible sans JavaScript.

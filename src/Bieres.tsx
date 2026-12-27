@@ -1,4 +1,5 @@
 import { lienDeBiere, TYPES_BIERE } from './core/bieres'
+import { Titre } from './Titre'
 import { motsDesBieres } from './core/lexique'
 import type { Brasserie } from './core/schema'
 import { rechercheUntappd } from './core/untappd'
@@ -14,7 +15,7 @@ const LIBELLE = new Map(TYPES_BIERE.map((ty) => [ty.type, ty]))
  * bières de la brasserie : un seul lien (S295).
  */
 export function Bieres({ brasserie }: { brasserie: Brasserie }) {
-  const titre = <h4 className="fiche-titre">{t('Ses bières')}</h4>
+  const titre = <Titre partie className="fiche-titre">{t('Ses bières')}</Titre>
   // Pour une bière sans page, une piste : la recherche Untappd par le nom de
   // la brasserie (S295, Karim et Marie : « plus haut » ne désignait rien).
   const untappd = (

@@ -1,4 +1,5 @@
 import { enActivite } from './core/activite'
+import { Titre } from './Titre'
 import { lienTelephone, numerosAppelables } from './core/fiche'
 import type { Brasserie } from './core/schema'
 import { t } from './i18n'
@@ -35,7 +36,7 @@ export function Contact({ brasserie, horsActions = false }: { brasserie: Brasser
     ) : null
   // Le nom de la brasserie, pour qui écoute la liste des liens.
   const pour = <span className="lecteur-seul"> {brasserie.n}</span>
-  const titre = <h4 className="fiche-titre">{t('Joindre la brasserie')}</h4>
+  const titre = <Titre partie className="fiche-titre">{t('Joindre la brasserie')}</Titre>
   if (contact === undefined) {
     if (numeroCite === null) return null
     return (
