@@ -1,4 +1,5 @@
 import AxeBuilder from '@axe-core/playwright'
+import { attendreGarde } from './garde'
 import { expect, test } from './position'
 import { attendreSuite, avecTuiles, ouvrirFiltres, ouvrirGardes, sansTuiles, versLaCarte, versLeCarnet } from './reseau'
 import type { Locator, Page } from '@playwright/test'
@@ -707,6 +708,7 @@ test('CA4 : arrivé par un lien partagé, voir une fiche du carnet ne remet pas 
   const noms = await page.locator('button.ligne').evaluateAll((l) => l.slice(0, 2).map((b) => (b as HTMLElement).dataset.nom ?? ''))
   await page.locator('button.ligne').first().click()
   await page.getByTestId('bouton-favori').click()
+  await attendreGarde(page, { favoris: [noms[0]] })
   await page.goto(`/#fiche=${encodeURIComponent(noms[1] ?? '')}`)
   await page.reload()
   await attendreSuite(page)
