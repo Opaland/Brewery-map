@@ -112,6 +112,29 @@ export function CeQuiManque({ brasserie }: { brasserie: Brasserie }) {
   )
 }
 
+/**
+ * Une fiche « À confirmer » invite la brasserie à dire ce qu'on peut faire
+ * chez elle (S500, #412) : à la vue, hors du repli final où est « Signaler
+ * une erreur ». La phrase, puis le lien à part : un lien de la fiche a 44 px
+ * de haut et étire la ligne qui le porte (S308).
+ */
+export function InvitationBrasserie({ brasserie }: { brasserie: Brasserie }) {
+  if (brasserie.cat !== 0 || !enActivite(brasserie)) return null
+  return (
+    <div className="fiche-manque" data-testid="fiche-invitation">
+      <p className="fiche-aide">
+        {t('Vous êtes cette brasserie ? Dites ce qu’on peut faire chez vous (vente, bar, horaires), avec un lien vers votre site. Il faut un compte GitHub, gratuit, et votre message sera public.')}
+      </p>
+      <p className="fiche-liens">
+        <LienExterne href={lienSignalement(brasserie)} testid="fiche-inviter">
+          {t('Compléter cette fiche')}
+          <span className="lecteur-seul"> {brasserie.n}</span>
+        </LienExterne>
+      </p>
+    </div>
+  )
+}
+
 // Des fonctions : la langue est choisie après le chargement du module.
 const CE_QUI_EST_LU: Readonly<Record<Lecture['quoi'], () => string>> = {
   fiche: () => t('la fiche'),
@@ -368,6 +391,7 @@ export function Fiche({
       <p className="fiche-aide" data-testid="fiche-confiance">
         {phraseConfiance(brasserie)}
       </p>
+      <InvitationBrasserie brasserie={brasserie} />
       {brasserie.horaires !== undefined && enActivite(brasserie) && (
         <p className="fiche-aide" data-testid="fiche-avertissement">
           {avertissementHoraires(brasserie)}

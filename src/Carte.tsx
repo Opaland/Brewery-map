@@ -594,7 +594,9 @@ export default function Carte({
               </p>
             )}
             <p className={`badge cat-${String(vue.brasserie.cat)}`}>
-              <span className="pastille" aria-hidden="true" />
+              <span className="pastille" aria-hidden="true">
+                <Picto cat={vue.brasserie.cat} />
+              </span>
               {t(CATEGORIES[vue.brasserie.cat])}
               {estDeOsm(vue.brasserie) ? ' · OpenStreetMap' : ''}
             </p>

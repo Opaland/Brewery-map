@@ -23,6 +23,8 @@ describe('les pictogrammes de la carte', () => {
 
   it('blancs, ils tiennent 4,5:1 sur chaque couleur de la carte', () => {
     expect(/--marqueur-bord: (#\w+)/.exec(CSS)?.[1]).toBe('#fff')
+    expect(/\.picto \{[^}]*stroke: var\(--marqueur-bord\)/.test(CSS)).toBe(true)
+    expect(/\.picto-plein \{ fill: var\(--marqueur-bord\)/.test(CSS)).toBe(true)
     for (const cat of ORDRE_CATEGORIES) {
       const fond = new RegExp(`--cat-${String(cat)}: (#[0-9a-f]{6})`).exec(surCarte)?.[1]
       if (fond === undefined) throw new Error(`pas de couleur pour ${String(cat)}`)

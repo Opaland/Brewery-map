@@ -208,6 +208,11 @@ a { color: inherit; }
      (une ligne de gagnée, il en fallait trois) et replier la section des
      favoris (un geste de plus pour ce qui se consulte souvent). */
   .page .filtres > .plus-de-filtres { break-inside: auto; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+  /* Un bloc, pas une grille : WebKit ne lit pas `break-inside` sur les
+     éléments d'une grille, et coupait un menu en deux entre deux colonnes
+     sous Safari de bureau (S503). */
+  .page .plus-de-filtres-corps { display: block; }
+  .page .plus-de-filtres-corps > * + * { margin-top: var(--espace-6); }
   .plus-de-filtres > summary, .plus-de-filtres-corps > * { break-inside: avoid; }
   .plus-de-filtres > summary { break-after: avoid; }
   .vues { grid-template-columns: 1fr 1fr; align-items: start; }
@@ -217,6 +222,8 @@ a { color: inherit; }
 
 /* Marqueurs de la carte : des boutons HTML (voir `Carte.tsx`, en-tête). */
 .marqueur {
+  /* Au-dessus du repère de départ (0), sous les contrôles (2). */
+  z-index: 1;
   display: grid;
   place-items: center;
   width: 26px;
@@ -229,7 +236,7 @@ a { color: inherit; }
 }
 /* Le pictogramme de la catégorie (S564, #364), en blanc sur sa couleur :
    il tient 5:1 au moins, comme le texte d'un groupe. */
-.picto { display: block; width: 16px; height: 16px; fill: none; stroke: var(--marqueur-bord); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+.picto { display: block; width: 16px; height: 16px; fill: none; stroke: var(--marqueur-bord); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
 .picto-plein { fill: var(--marqueur-bord); }
 .marqueur.cat-0 { background: var(--cat-0); }
 .marqueur.cat-1 { background: var(--cat-1); }
@@ -258,7 +265,8 @@ a { color: inherit; }
    (S564) : sa légende et son aperçu aussi. */
 .legende-carte .cat-0 .pastille, .apercu-carte .cat-0 .pastille { background: var(--cat-0); border: 0; }
 @media (prefers-color-scheme: dark) {
-  .legende-carte [class^='cat-'] .pastille { border: 2px solid var(--marqueur-bord); box-sizing: border-box; }
+  /* Le bord autour, pas dedans : il mangeait le bas du sac (S564). */
+  .legende-carte [class^='cat-'] .pastille { box-shadow: 0 0 0 2px var(--marqueur-bord); }
 }
 
 .marqueur-groupe {
@@ -276,17 +284,20 @@ a { color: inherit; }
 .marqueur-origine[hidden] { display: none; }
 
 .marqueur-origine {
-  width: 14px;
-  height: 14px;
+  /* Un anneau autour du point, pas un disque dessus (S564) : à Montbrison
+     ou à La Palme, la brasserie est au centre de la commune, et le disque
+     cachait son pictogramme. 38 px : le marqueur (26 px) et son anneau
+     « choisi » tiennent dedans. */
+  width: 38px;
+  height: 38px;
+  box-sizing: border-box;
   border-radius: 50%;
-  background: var(--depart-fond);
   border: 3px solid var(--depart-bord);
-  /* Au-dessus des marqueurs : un marqueur de la commune de départ le
-     recouvrait en zoomant (S39). Il ne capte pas le toucher, pour que le
-     marqueur dessous reste choisissable. 1 et pas plus : les contrôles de
-     zoom, l'attribution d'OpenStreetMap et la barre collée sont à 2 (revue
-     adverse S39 : à 3, il se peignait sur eux). */
-  z-index: 1;
+  box-shadow: 0 0 0 2px var(--depart-fond), inset 0 0 0 2px var(--depart-fond);
+  /* Sous les marqueurs, qu'il déborde de 6 px : il se voit (S39) sans
+     couper le chiffre d'un groupe décalé. Les contrôles de zoom,
+     l'attribution d'OpenStreetMap et la barre collée sont à 2. */
+  z-index: 0;
   pointer-events: none;
 }
 
@@ -308,6 +319,7 @@ a { color: inherit; }
 ul.fiche-liens { list-style: none; margin: var(--espace-2) 0 0; padding: 0; }
 .fiche-y-aller { margin-bottom: var(--espace-6); }
 .fiche-y-aller p { margin: 0; }
+.y-aller-trajet { margin-top: var(--espace-4); }
 
 /* Lu par les lecteurs d'écran, invisible à l'œil (motif usuel « sr-only »). */
 .lecteur-seul {
@@ -435,13 +447,12 @@ summary { display: list-item; min-height: 44px; padding: var(--espace-6) 0; line
 }
 .legende-carte li { display: inline-flex; align-items: center; gap: var(--espace-2); }
 /* Le marqueur en plus petit, avec son pictogramme (S564). */
-.legende-carte .pastille { display: inline-grid; place-items: center; width: 18px; height: 18px; }
-.legende-carte .picto { width: 12px; height: 12px; }
+.legende-carte .pastille, .apercu-carte .pastille { display: inline-grid; place-items: center; width: 1.125rem; height: 1.125rem; }
+.legende-carte .picto, .apercu-carte .picto { width: 0.75rem; height: 0.75rem; }
 .legende-carte .pastille-groupe { border-radius: var(--rayon-sm); }
-.legende-carte .pastille-depart { width: 14px; height: 14px; margin: 0 var(--espace-1); }
 /* Bord blanc comme le marqueur : visible aussi en thème sombre (audit S26, m2 : 1,17:1). */
 .pastille-groupe { background: var(--groupe-fond); border: 2px solid var(--marqueur-bord); box-sizing: border-box; }
-.pastille-depart { background: var(--depart-fond); border: 3px solid var(--depart-bord); box-sizing: border-box; }
+.pastille-depart { background: transparent; border: 3px solid var(--depart-bord); box-shadow: 0 0 0 1px var(--depart-fond), inset 0 0 0 1px var(--depart-fond); box-sizing: border-box; }
 
 /* ════════════════════════════════════════════════════════════════════════
    Design system v2 « cuivre et houblon » (S28, demande de Cédric du 16/10 :

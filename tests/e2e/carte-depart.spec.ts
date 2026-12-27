@@ -9,7 +9,7 @@ test.beforeEach(async ({ page }) => {
   await expect.poll(() => page.locator('.maplibregl-marker.marqueur').count()).toBeGreaterThan(0)
 })
 
-test('depuis Brignais, en zoomant, le repère de départ reste peint par-dessus les marqueurs', async ({ page }) => {
+test('depuis Brignais, en zoomant, le repère de départ reste visible autour des marqueurs', async ({ page }) => {
   const repere = page.getByTestId('repere-depart')
   await expect(repere).toBeAttached()
   // Mesuré le 17/10 : au zoom d'ouverture + 2, un marqueur de Brignais
@@ -21,19 +21,24 @@ test('depuis Brignais, en zoomant, le repère de départ reste peint par-dessus 
     // le repère, et un `expect.poll` y trouvait un faux vert (§1bis).
     await page.waitForTimeout(800)
   }
-  // Ce qui est peint au centre du repère (CLAUDE.md §1bis).
-  // Le repère ne capte pas le toucher (`pointer-events: none`), ce
-  // qu'`elementFromPoint` ignore : on le rend touchable le temps de lire ce
-  // qui est peint au-dessus, puis on le remet.
-  const peint = await repere.evaluate((r) => {
+  // Ce qui est peint le long de l'anneau (CLAUDE.md §1bis) : depuis S564, le
+  // repère passe sous les marqueurs et les déborde. Il ne capte pas le
+  // toucher, ce qu'`elementFromPoint` ignore : on le rend touchable le temps
+  // de lire, puis on le remet.
+  const peints = await repere.evaluate((r) => {
     const e = r as HTMLElement
     e.style.pointerEvents = 'auto'
     const b = e.getBoundingClientRect()
-    const vu = document.elementFromPoint(b.left + b.width / 2, b.top + b.height / 2)
+    const rayon = b.width / 2 - 1.5
+    const vus = Array.from({ length: 16 }, (_, i) => (i * Math.PI) / 8).filter((angle) => {
+      const vu = document.elementFromPoint(b.left + b.width / 2 + rayon * Math.cos(angle), b.top + b.height / 2 + rayon * Math.sin(angle))
+      return vu === e
+    }).length
     e.style.pointerEvents = ''
-    return vu !== null && (vu === e || e.contains(vu))
+    return vus
   })
-  expect(peint).toBe(true)
+  // Au moins la moitié de l'anneau.
+  expect(peints).toBeGreaterThanOrEqual(8)
 })
 
 test('le repère ne capte pas le toucher : un marqueur dessous reste choisissable', async ({ page }) => {
@@ -74,7 +79,8 @@ test('le repère reste sous les contrôles de zoom et l’attribution (revue adv
       attribution: n('.maplibregl-ctrl-bottom-right'),
     }
   })
-  expect(z.repere).toBeGreaterThan(0)
+  // 0 et non « auto » : sous les marqueurs (1), au-dessus du fond (S564).
+  expect(z.repere).toBe(0)
   expect(z.repere).toBeLessThan(z.zoom)
   expect(z.repere).toBeLessThan(z.attribution)
 })

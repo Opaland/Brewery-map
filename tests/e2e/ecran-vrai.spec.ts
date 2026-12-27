@@ -41,7 +41,8 @@ test('la couche OSM décochée, un lien vers un point OSM l’ouvre quand même'
 
 test('le stockage effacé mais pas le fond de carte : la phrase dit ce qui l’a été', async ({ page }) => {
   await page.addInitScript(() => {
-    if (typeof caches !== 'undefined') caches.delete = () => Promise.reject(new Error('refus'))
+    // Sur le prototype : WebKit rend un nouvel objet `caches`, sans ce qu'on y a posé.
+    if (typeof CacheStorage !== 'undefined') CacheStorage.prototype.delete = () => Promise.reject(new Error('refus'))
   })
   await page.goto('/')
   await page.getByTestId('rayon').fill('80')

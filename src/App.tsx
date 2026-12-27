@@ -75,6 +75,7 @@ import { Sauvegarde } from './Sauvegarde'
 import { appliquerTheme } from './theme'
 import { oublierLesTuiles } from './cacheTuiles'
 import type { Stockage } from './stockage'
+import { rechargerLaPage } from './recharger'
 
 // L'affichette et son QR (S38) : chargés au premier clic, hors du chemin
 // d'ouverture (revue adverse S38 : ~57 ko de source dans le paquet principal).
@@ -310,7 +311,9 @@ export function App({
       // Sans cela, le navigateur remet au retour le défilement du moment
       // de l'ouverture : refermer une fiche lue plus bas faisait sauter la
       // page (revue adverse S435). Le réglage vaut pour l'entrée d'avant,
-      // et la nouvelle en hérite.
+      // et la nouvelle en hérite. Jamais remis à « auto » : dès `popstate`,
+      // WebKit le lisait avant de remettre le sien, et la page sautait sur
+      // iPhone (S503) ; un rechargement repart du haut dans les deux cas.
       window.history.scrollRestoration = 'manual'
       window.history.pushState(etatDeFiche(selection), '')
     } else if (selection !== null && geste === 'remplacer') window.history.replaceState(etatDeFiche(selection), '')
@@ -331,9 +334,6 @@ export function App({
       }
       const nom = ficheDeLEtat(window.history.state) ?? null
       if (nom === null) {
-        // Revenu à l'entrée d'avant la fiche : son défilement redevient
-        // celui du navigateur (un rechargement le retrouve).
-        window.history.scrollRestoration = 'auto'
         // La fiche se referme : si le focus y était, il va à sa ligne, qui
         // reste, plutôt qu'au haut de la page. Ailleurs (le champ de
         // recherche), il ne bouge pas (Inès, revue S435).
@@ -819,8 +819,10 @@ export function App({
   }, [selectionSortie])
   // Liste vide : le texte est peut-être une ville sans aucune brasserie
   // (« Vannes »). Le fichier des communes de France, le même pour tous et
-  // gardé d'avance par le service worker, n'est lu que dans ce cas : un nom
-  // de brasserie trouvé ne le fait pas demander (S437).
+  // gardé d'avance par le service worker, n'est lu que dans ce cas : une
+  // brasserie trouvée ne le fait pas demander (S437). Une brasserie cachée
+  // par un filtre, si : la liste est vide. Laissé ainsi (S502, #483) : le
+  // texte peut aussi être une ville, et le service worker garde le fichier.
   // Tant que les fiches ou la couche arrivent, la liste n'est pas encore
   // « vide » : un nom de brasserie d'une autre région faisait lire le
   // fichier sur une connexion lente (revue adverse S437).
@@ -907,6 +909,8 @@ export function App({
       // Pour l'image à partager (S34) : nom et commune, rien du départ.
       image: ordre.map((b) => ({ nom: b.n, commune: b.c, departement: b.d })),
       lien: lienTournee(ordre),
+      // Pour le fichier GPX et les jours communs (S407).
+      fiches: ordre,
       total: etapes.length,
       sansDepart: depart === undefined,
     }
@@ -1011,7 +1015,7 @@ export function App({
         <button
           type="button"
           onClick={() => {
-            window.location.reload()
+            void rechargerLaPage()
           }}
         >
           {t('Recharger la page')}
@@ -1857,7 +1861,7 @@ export function App({
             <button
               type="button"
               onClick={() => {
-                window.location.reload()
+                void rechargerLaPage()
               }}
             >
               {t('Recharger la page')}

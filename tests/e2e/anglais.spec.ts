@@ -22,6 +22,28 @@ async function texteSansCitations(page: Page, testId: string): Promise<string> {
 /** Des mots français d'interface, qui ne doivent pas rester en anglais. */
 const FRANCAIS = /\b(vous|votre|vos|les|des|une|pas|avec|sans|pour|sur|dans|brasseries?|fiche|carte)\b|[éèàùç]/i
 
+test('S559 : un navigateur en français ne demande pas le dictionnaire anglais ; coupé, l’anglais part en français', async ({ browser }) => {
+  for (const [locale, coupe, demande, lang] of [
+    ['fr-FR', false, false, 'fr'],
+    ['en-US', false, true, 'en'],
+    ['en-US', true, true, 'fr'],
+  ] as const) {
+    const contexte = await browser.newContext({ locale, serviceWorkers: 'block' })
+    const page = await contexte.newPage()
+    await sansTuiles(page)
+    let demandes = 0
+    await page.route(/\/assets\/en-[^/]+\.js$/, (route) => {
+      demandes++
+      return coupe ? route.abort() : route.continue()
+    })
+    await page.goto('/')
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+    await expect(page.locator('html')).toHaveAttribute('lang', lang)
+    expect(demandes > 0, `${locale}, dictionnaire demandé`).toBe(demande)
+    await contexte.close()
+  }
+})
+
 test.describe('navigateur en anglais', () => {
   test.use({ locale: 'en-US' })
 

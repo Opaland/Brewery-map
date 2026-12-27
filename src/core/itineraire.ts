@@ -49,17 +49,50 @@ export function plateformeDe(agent: string): Plateforme {
   return 'autre'
 }
 
+/**
+ * Comment on y va (S405, #374). Les libellés se traduisent par constante
+ * (`CLES_PAR_CONSTANTE`, tests/unit/i18n.test.ts).
+ */
+export type Trajet = 'pied' | 'velo' | 'transports' | 'voiture'
+export const TRAJETS: readonly { trajet: Trajet; libelle: string }[] = [
+  { trajet: 'pied', libelle: 'À pied' },
+  { trajet: 'velo', libelle: 'À vélo' },
+  { trajet: 'transports', libelle: 'En transports' },
+  { trajet: 'voiture', libelle: 'En voiture' },
+]
+
+/** « Maps URLs » de Google, `travelmode`, lu le 27/12. */
+const TRAJET_GOOGLE: Readonly<Record<Trajet, string>> = { pied: 'walking', velo: 'bicycling', transports: 'transit', voiture: 'driving' }
+/**
+ * « Map Links » d'Apple, `dirflg` : page retirée, valeurs connues par un
+ * extrait cité le 27/12, sans rien pour le vélo ; pas essayé sur un iPhone.
+ * La forme nouvelle (`/directions?mode=cycling`) demande iOS 18.4 : écartée.
+ */
+const TRAJET_APPLE: Readonly<Partial<Record<Trajet, string>>> = { pied: 'w', transports: 'r', voiture: 'd' }
+
 export interface LienItineraire {
   appli: string
   url: string
+  /** Un trajet est choisi, et ce lien ne sait pas le porter : l'écran le dit. */
+  sansTrajet?: true
 }
 
-export function liensItineraire(b: Brasserie, plateforme: Plateforme = 'autre'): LienItineraire[] {
+/** Sans `trajet`, chaque application garde le mode qu'elle préfère. */
+export function liensItineraire(b: Brasserie, plateforme: Plateforme = 'autre', trajet?: Trajet): LienItineraire[] {
   const d = destination(b)
   const point = d.mode === 'adresse' ? '' : `${String(d.lat)},${String(d.lon)}`
   const q = d.mode === 'adresse' ? encodeURIComponent(d.adresse) : point
-  const google = { appli: 'Google Maps', url: `https://www.google.com/maps/dir/?api=1&destination=${q}` }
-  const apple = { appli: t('Plans (Apple)'), url: `https://maps.apple.com/?daddr=${q}` }
+  const muet = trajet === undefined ? {} : { sansTrajet: true as const }
+  const google = {
+    appli: 'Google Maps',
+    url: `https://www.google.com/maps/dir/?api=1&destination=${q}${trajet === undefined ? '' : `&travelmode=${TRAJET_GOOGLE[trajet]}`}`,
+  }
+  const parApple = trajet === undefined ? undefined : TRAJET_APPLE[trajet]
+  const apple = {
+    appli: t('Plans (Apple)'),
+    url: `https://maps.apple.com/?daddr=${q}${parApple === undefined ? '' : `&dirflg=${parApple}`}`,
+    ...(parApple === undefined ? muet : {}),
+  }
   const waze = {
     appli: 'Waze',
     url:
@@ -70,9 +103,11 @@ export function liensItineraire(b: Brasserie, plateforme: Plateforme = 'autre'):
   // Android ouvre le choix de ses applications (OsmAnd, Organic Maps…). Sans
   // libellé « (nom) » : un nom à parenthèses le cassait (revue code S19).
   const geo = d.mode === 'adresse' ? `geo:0,0?q=${q}` : `geo:${point}?q=${point}`
-  if (plateforme === 'ios') return [apple, google, waze]
-  if (plateforme === 'android') return [google, waze, { appli: t('Autre application'), url: geo }]
-  return [google, apple, waze, { appli: t('Autre application (Android)'), url: geo }]
+  // Waze ne guide que des véhicules.
+  const enVoiture = trajet === undefined || trajet === 'voiture' ? [waze] : []
+  if (plateforme === 'ios') return [apple, google, ...enVoiture]
+  if (plateforme === 'android') return [google, ...enVoiture, { appli: t('Autre application'), url: geo, ...muet }]
+  return [google, apple, ...enVoiture, { appli: t('Autre application (Android)'), url: geo, ...muet }]
 }
 
 /**

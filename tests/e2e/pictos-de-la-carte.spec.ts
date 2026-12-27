@@ -1,5 +1,5 @@
 import { expect, test } from './position'
-import { attendreSuite, sansTuiles, versLaCarte } from './reseau'
+import { attendreSuite, choisirCommune, sansTuiles, versLaCarte, versLaListe } from './reseau'
 
 /** S564 (#364, #471) : sur la carte, la forme dit la catégorie, pas la seule couleur. */
 test.beforeEach(async ({ page }) => {
@@ -51,4 +51,28 @@ test('CA5 : toucher le pictogramme choisit la brasserie ; la cible fait 26 px', 
   const nom = await marqueur.getAttribute('data-nom')
   await marqueur.click()
   await expect(page.locator('#apercu-titre')).toHaveText(nom ?? '')
+})
+
+test('CA6 : au centre de la commune de départ, le repère entoure le marqueur sans cacher son dessin', async ({ page }) => {
+  await versLaListe(page)
+  await choisirCommune(page, 'La Palme', 'La Palme (11)')
+  await versLaCarte(page)
+  const repere = page.getByTestId('repere-depart')
+  const marqueur = page.locator('.marqueur[data-nom="Brasserie du 5 bis"]')
+  await expect(marqueur).toBeVisible()
+  const [r, m] = await Promise.all([repere.boundingBox(), marqueur.boundingBox()])
+  if (r === null || m === null) throw new Error('repère ou marqueur absent')
+  // Superposés, sinon le test ne prouve rien.
+  expect(Math.hypot(r.x + r.width / 2 - m.x - m.width / 2, r.y + r.height / 2 - m.y - m.height / 2)).toBeLessThan(8)
+  // Le marqueur est peint au-dessus, en son centre.
+  expect(await marqueur.evaluate((e) => {
+    const b = e.getBoundingClientRect()
+    return document.elementFromPoint(b.left + b.width / 2, b.top + b.height / 2)?.closest('.marqueur') === e
+  })).toBe(true)
+  const style = await repere.evaluate((e) => {
+    const s = getComputedStyle(e)
+    return { z: Number(s.zIndex), dedans: e.clientWidth }
+  })
+  expect(style.z).toBeLessThan(await marqueur.evaluate((e) => Number(getComputedStyle(e).zIndex)))
+  expect(style.dedans).toBeGreaterThanOrEqual(26)
 })

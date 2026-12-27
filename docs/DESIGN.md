@@ -93,7 +93,7 @@ Ces couleurs ne suivent pas le thème.
 | `--marqueur-bord` | `#fff` | bord des marqueurs et des pastilles |
 | `--ombre-marqueur` | ombre noire | marqueurs |
 | `--groupe-fond`, `--texte-sur-groupe` | `#7a3410`, `#fff` | marqueur d'un groupe |
-| `--depart-fond`, `--depart-bord` | `#fff`, `#1e2b23` | point de départ |
+| `--depart-fond`, `--depart-bord` | `#fff`, `#1e2b23` | point de départ : un anneau sous les marqueurs, qui les déborde (S564) |
 | `--impression-fond`, `--impression-encre` | `#fff`, `#000` | affichette imprimée |
 
 ### Formes
