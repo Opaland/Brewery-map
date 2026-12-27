@@ -527,9 +527,14 @@ export function Fiche({
           aria-describedby={reste <= NOTE_PREVIENT ? `${titre}-reste` : undefined}
         />
       </label>
+      {/* Dit une fois à qui écoute, au seuil puis à la fin : le compte exact,
+          lu à chaque frappe, couvrirait ce qu'on écrit (Inès, S670). */}
+      <span className="lecteur-seul" role="status" data-testid="note-annonce">
+        {reste === 0 ? t('Votre note est pleine : la suite n’est pas gardée.') : reste <= NOTE_PREVIENT ? t('Votre note approche de sa fin.') : ''}
+      </span>
       {reste <= NOTE_PREVIENT && (
         <p className="fiche-aide" id={`${titre}-reste`} data-testid="note-reste">
-          {reste === 0 ? t('Votre note est pleine.') : reste === 1 ? t('Encore 1 caractère.') : t('Encore {n} caractères.', { n: reste })}
+          {reste === 0 ? t('Votre note est pleine : la suite n’est pas gardée.') : reste === 1 ? t('Encore 1 caractère.') : t('Encore {n} caractères.', { n: reste })}
         </p>
       )}
       {/* Ce qui sert rarement, replié en fin de fiche (S399, #343) : d'où

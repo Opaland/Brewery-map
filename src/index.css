@@ -831,8 +831,9 @@ button:disabled { opacity: 0.75; border-style: dashed; cursor: not-allowed; }
   /* Un mot ne se coupe pas : la tuile s'élargit, ou passe à la rangée suivante. */
   overflow-wrap: normal;
 }
-/* Fait (favori, visitée) : un bord plus épais, sans rien déplacer (S670). */
-.fiche-tuile[data-fait] { box-shadow: inset 0 0 0 2px var(--encre); }
+/* Fait (favori, visitée) : un bord plus épais, pris sur la marge, rien ne se
+   déplace (S670). Pas une ombre : les couleurs forcées l'effacent. */
+.fiche-actions > .fiche-tuile[data-fait] { box-shadow: inset 0 0 0 2px var(--encre); }
 .fiche-actions > .fiche-tuile .icone { width: 1.5em; height: 1.5em; margin-inline-end: 0; }
 /* Un lien qui a l'allure d'un bouton : Ma tournée (S27), l'affichette. */
 .bouton-lien {
