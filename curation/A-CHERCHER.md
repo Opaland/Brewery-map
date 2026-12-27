@@ -14,7 +14,7 @@ d’accueil. La définition revient à Cédric (`docs/DECISIONS.md`).
 
 | | Fiches | Complètes | Sans source | À confirmer | Sans site | Sans adresse vérifiée | Sans téléphone | Sans horaires | Sans bières |
 |---|---|---|---|---|---|---|---|---|---|
-| **Total** | 981 | 187 (19 %) | 42 | 317 | 298 | 332 | 397 | 581 | 473 |
+| **Total** | 981 | 186 (19 %) | 42 | 317 | 298 | 333 | 397 | 581 | 473 |
 | 01 · Ain | 14 | 0 (0 %) | 5 | 8 | 9 | 12 | 10 | 13 | 10 |
 | 02 · Aisne | 3 | 0 (0 %) | 0 | 0 | 0 | 1 | 0 | 1 | 1 |
 | 03 · Allier | 4 | 4 (100 %) | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -28,7 +28,7 @@ d’accueil. La définition revient à Cédric (`docs/DECISIONS.md`).
 | 11 · Aude | 7 | 1 (14 %) | 0 | 0 | 2 | 0 | 4 | 1 | 4 |
 | 12 · Aveyron | 11 | 2 (18 %) | 0 | 3 | 5 | 4 | 7 | 6 | 7 |
 | 13 · Bouches-du-Rhône | 18 | 3 (17 %) | 0 | 7 | 4 | 6 | 8 | 8 | 11 |
-| 14 · Calvados | 10 | 3 (30 %) | 0 | 5 | 3 | 4 | 4 | 6 | 2 |
+| 14 · Calvados | 10 | 2 (20 %) | 0 | 5 | 3 | 5 | 4 | 6 | 2 |
 | 15 · Cantal | 2 | 1 (50 %) | 0 | 0 | 1 | 0 | 1 | 1 | 1 |
 | 16 · Charente | 6 | 2 (33 %) | 0 | 3 | 1 | 1 | 1 | 4 | 1 |
 | 17 · Charente-Maritime | 7 | 0 (0 %) | 0 | 3 | 3 | 3 | 4 | 6 | 5 |

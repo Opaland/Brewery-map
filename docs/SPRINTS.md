@@ -3701,3 +3701,11 @@ Trente-trois fiches passent du centre de leur commune à leur adresse (de 0,2 à
 ## S612 — Douze grilles de plus *(27/12)*
 
 Suite de S571 : douze grilles lues sur le site de la brasserie, quand la page nomme le bar, la boutique ou le magasin. Dix sites se contredisent et quatre annoncent une fermeture de fin d'année : pas de grille. À relire après le 12 janvier. Lot `curation/s612-horaires.json`.
+
+## S613 — Sagesse est à Dives-sur-Mer *(27/12)*
+
+Son site et SIRENE la disent partie du Breuil-en-Auge ; la fiche suit. Dam Bière est à la même adresse : les deux fiches restent, un retrait appartient à Cédric (`curation/A-MONTRER.md`). Lot `curation/s613-sagesse-a-dives.json`.
+
+## S614 — La suite refuse le serveur d'un autre build *(27/12)*
+
+Playwright réutilise un serveur déjà lancé sur 4317 : celui d'un autre worktree a servi 9 minutes de tests sur le mauvais `dist/`. `tests/e2e/dist-a-jour.ts` compare maintenant ce que le serveur donne au disque.

@@ -648,7 +648,7 @@ Le détail et les preuves sont dans `docs/REVUE-ENSEMBLE.md`.
 
 Entreprises actives, dont l'établissement à l'adresse de la fiche est fermé. Un siège peut bouger sans la brasserie : à confirmer sur une source publique avant de déménager la fiche.
 - Vers une autre adresse : Hoodo (Tarare, 69 ; restauration), Brasserie Longue Vie (Saint-Félicien, 07), Brasserie de Cluny (Bergesserin, 71), Brasserie du Marrel (Saint-Julien-Molin-Molette, 42), Brasserie Solstice (Sassenage, 38 ; marchand de vin), Une Petite Mousse (Grenoble ; vente à distance), Brasserie L'Olifant (Ancenis-Saint-Géréon, 44), Brasserie du Pays Flamand (Merville, 59), L'Once Troy (Géraudot, 10), Brasserie Cheval (Chaudeney-sur-Moselle, 54), La Brasserie du Pépère (Condom, 32), Brasserie L'Excentrique (Verniolle et Varilhes, 09).
-- Aucun établissement ouvert, entreprise pas encore cessée : Malt Emoi, Brasserie du Vercors (Biercors), Brasserie Sagesse, Fabrik2Bulles, La Clé de Voûte, La Bistraille, Brasserie Lub', La Petite Landaise, Brasserie Baltringue. Sans doute fermées ; la règle du 20/10 attend que l'entreprise soit cessée. À relire dans quelques mois.
+- Aucun établissement ouvert, entreprise pas encore cessée : Malt Emoi, Brasserie du Vercors (Biercors), Fabrik2Bulles, La Clé de Voûte, La Bistraille, Brasserie Lub', La Petite Landaise, Brasserie Baltringue. Sans doute fermées ; la règle du 20/10 attend que l'entreprise soit cessée. À relire dans quelques mois.
 
 ## Restes de S550 et S551 (27/12, sources relues)
 
