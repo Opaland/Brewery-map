@@ -1,4 +1,5 @@
 import { distanceKm, type Point } from './distance'
+import { blocDuJour, heureDeParis, joursAVenir, ouvertLe, type JourDate } from './horaires'
 import { destination } from './itineraire'
 import type { Brasserie } from './schema'
 
@@ -57,4 +58,54 @@ export function lienTournee(etapes: readonly Brasserie[]): string {
   const intermediaires = etapes.slice(0, -1).map(lieu)
   if (intermediaires.length > 0) url.searchParams.set('waypoints', intermediaires.join('|'))
   return url.toString()
+}
+
+/** Sept jours, pas trente : au-delà, une saison ou la fin d'une grille change la réponse sans que la ligne le montre (S407, présentation). */
+export const JOURS_DE_TOURNEE = 7
+
+export type JoursDeTournee =
+  | { etat: 'non-precise'; sansHoraires: string[] }
+  | { etat: 'jours'; jours: (JourDate & { reserve: boolean })[] }
+
+type Lu = 'oui' | 'sous-reserve' | 'non' | 'inconnu'
+
+/** Un créneau d'aujourd'hui vaut-il encore à cette heure ? Passé minuit (« 18:00 – 01:00 »), oui jusqu'au bout du jour. */
+function resteAujourdhui(b: Brasserie, jour: JourDate, hhmm: string): boolean {
+  return (['accueil', 'vente'] as const).some((nature) => {
+    const valeur = blocDuJour(b.horaires, nature, `${String(jour.annee)}-${jour.mmjj}`).bloc?.[jour.cle]
+    return valeur === 'heures-non-precisees' || (Array.isArray(valeur) && valeur.some(([debut, fin]) => fin > hhmm || fin <= debut))
+  })
+}
+
+/**
+ * Les jours à venir où **chaque** étape est annoncée ouverte par ses
+ * horaires publiés, par l'accueil ou par la vente : la règle du filtre « ce
+ * week-end » (S70), « sous réserve » comprise et dite (S407, #376).
+ *
+ * Une étape dont la fiche ne dit rien de ces jours-là (pas de grille, une
+ * remarque seule, une saison, une grille échue) empêche de répondre : elle
+ * est nommée, et la réponse est « non précisé », pas « aucun jour » (revue
+ * adverse). Aujourd'hui ne compte que si chaque étape a encore un créneau
+ * devant elle. Les étapes sont en activité : la tournée ne prend pas un
+ * favori fermé (S294).
+ */
+export function joursDeLaTournee(etapes: readonly Brasserie[], instant: Date): JoursDeTournee {
+  const jours = joursAVenir(instant, JOURS_DE_TOURNEE)
+  const hhmm = heureDeParis(instant)
+  const lus: Lu[][] = etapes.map((b) =>
+    jours.map((jour, rang) => {
+      const parNature = (['accueil', 'vente'] as const).map((nature) => ouvertLe(b.horaires, jour, nature, b.d))
+      const lu: Lu = parNature.includes('oui') ? 'oui' : parNature.includes('sous-reserve') ? 'sous-reserve' : parNature.includes('non') ? 'non' : 'inconnu'
+      return rang === 0 && (lu === 'oui' || lu === 'sous-reserve') && !resteAujourdhui(b, jour, hhmm) ? 'non' : lu
+    }),
+  )
+  const sansHoraires = etapes.filter((_, e) => (lus[e] ?? []).every((lu) => lu === 'inconnu')).map((b) => b.n)
+  if (sansHoraires.length > 0) return { etat: 'non-precise', sansHoraires }
+  return {
+    etat: 'jours',
+    jours: jours.flatMap((jour, rang) => {
+      const duJour = lus.map((parJour) => parJour[rang] ?? 'inconnu')
+      return duJour.every((lu) => lu === 'oui' || lu === 'sous-reserve') ? [{ ...jour, reserve: duJour.includes('sous-reserve') }] : []
+    }),
+  }
 }

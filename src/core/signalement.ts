@@ -1,5 +1,6 @@
+import { TYPES_BIERE } from './bieres'
 import { CATEGORIES } from './categories'
-import { phraseConfiance } from './fiche'
+import { numerosAppelables, phraseConfiance } from './fiche'
 import type { Brasserie } from './schema'
 
 /**
@@ -44,8 +45,8 @@ function lien(titre: string, corps: string): string {
 }
 
 const QUESTIONS = [
-  '## Ce qui est faux',
-  '(par exemple : « on ne peut pas consommer sur place », « l’adresse a changé », « la phrase sur la source est fausse »)',
+  '## Ce qui est faux ou manque',
+  '(par exemple : « on ne peut pas consommer sur place », « il manque une bière », « la phrase sur la source est fausse »)',
   '',
   '',
   '## La bonne information',
@@ -70,6 +71,21 @@ const PRECISION: Readonly<Record<Brasserie['coordPrecision'], string>> = {
   centre: 'au centre de la commune selon l’IGN',
   commune: 'approximatif',
   osm: 'placé sur OpenStreetMap',
+}
+
+/** « La Houblonnée (IPA) », « Blonde » : le libellé et le type, comme la fiche ; le type seul quand la bière n'a pas de nom. */
+function biereAffichee(x: Brasserie['beers'][number]): string {
+  const type = TYPES_BIERE.find((t) => t.type === x.type)?.libelle ?? x.type
+  return x.libelle === undefined ? type : `${x.libelle} (${type})`
+}
+
+/** Les `dites` premières bières, puis combien d'autres la fiche affiche : jamais un nom coupé. */
+function lesBieres(bieres: readonly string[], dites: number): string {
+  if (bieres.length === 0) return 'aucune sur la fiche'
+  const reste = bieres.length - dites
+  if (reste === 0) return bieres.join(', ')
+  if (dites === 0) return `${String(bieres.length)} ${bieres.length === 1 ? 'bière' : 'bières'} sur la fiche`
+  return `${bieres.slice(0, dites).join(', ')}, et ${String(reste)} ${reste === 1 ? 'autre' : 'autres'} sur la fiche`
 }
 
 /** Au moins ce nombre de caractères reste d'un champ coupé : assez pour le reconnaître. */
@@ -99,6 +115,10 @@ export function lienSignalement(b: Brasserie): string {
     src: b.src,
     fermee: b.fermee?.source ?? '',
   }
+  // Le fuzz (S282) passe des fiches hors schéma : une liste absente ne doit pas tout faire tomber.
+  const bieres = Array.isArray(b.beers) ? b.beers.map(biereAffichee) : []
+  let dites = bieres.length
+  const affiche = typeof b.note === 'string' && numerosAppelables(b.note).length > 0
   const construire = () => {
     const fiche = [
       '## La fiche telle qu’affichée',
@@ -117,11 +137,23 @@ export function lienSignalement(b: Brasserie): string {
         'fr',
       )} »`,
       `- Point sur la carte : ${PRECISION[b.coordPrecision]}`,
+      // S500 (#439) : ce qu'une brasserie vient aussi corriger. Le téléphone
+      // n'est pas recopié : une issue est publique et durable, et une partie
+      // des numéros sont des portables (même choix que les données ouvertes, S408).
+      `- Bières : ${lesBieres(bieres, dites)}`,
+      // Un numéro cité dans la note s'affiche aussi sur la fiche (S382).
+      `- Téléphone : ${b.contact?.tel === undefined && !affiche ? 'aucun sur la fiche' : 'affiché, non recopié ici'}`,
       ...(b.fermee === undefined ? [] : [`- Dite fermée, selon : ${champs.fermee}`]),
     ].join('\n')
     return lien(`Signalement : ${champs.n} (${champs.c})`, `${fiche}\n\n${QUESTIONS}\n`)
   }
   let url = construire()
+  // Les bières d'abord, entières et par la fin, en disant combien restent sur
+  // la fiche : une source coupée est un lien mort (revues S500).
+  while (url.length > LONGUEUR_MAX_URL && dites > 0) {
+    dites -= 1
+    url = construire()
+  }
   while (url.length > LONGUEUR_MAX_URL) {
     const [cle, valeur] = Object.entries(champs).sort(([, a], [, z]) => Array.from(z).length - Array.from(a).length)[0] ?? ['n', '']
     const n = Array.from(valeur).length

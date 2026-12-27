@@ -36,6 +36,9 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 
 #### Nouveauté feature
 
+- S405 : « Y aller » à pied, à vélo, en transports ou en voiture.
+- S500 : une fiche « À confirmer » invite la brasserie à dire ce qu'on peut faire chez elle ; le signalement recopie les bières de la fiche.
+- S407 : la tournée se télécharge en GPX pour une application de vélo ou de randonnée, et dit les jours où toutes ses étapes sont annoncées ouvertes.
 - S406 : une page « Ce que la carte sait, département par département » : combien de brasseries, et pour combien les horaires, le téléphone et les bières sont connus.
 - S408 : les données ouvertes. Les fiches se téléchargent en JSON, CSV et GeoJSON sur la page « Données ouvertes », sous licence ODbL, sans aucun numéro de téléphone.
 - S410 : près de « Y aller » et de la tournée, une phrase : « Pensez au retour : prévoyez qui conduit, ou prenez les transports. »
@@ -64,6 +67,10 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 
 #### Nouveauté bug
 
+- S504 : sur iPhone, « Recharger la page » fait revenir la carte ou les brasseries d'OpenStreetMap coupées par le réseau.
+- S503 : sur iPhone, refermer une fiche ne ramène plus en haut de la page ; sous Safari sur ordinateur, les filtres ne sont plus coupés entre deux colonnes.
+- S502 : la description de la lecture du fichier des communes dit vrai (aucun changement à l'écran).
+- S501 : une brasserie dont la source dit « fermé les jours fériés » s'affiche fermée ces jours-là.
 - S490 : une fiche « Pas de vente » ne dit plus « La source cite la vente ou l'accueil » : elle dit « La source n'indique pas de vente sur place, avec des réserves ou des manques. »
 - S453 : Échap referme la fiche ; le repli « D'où vient cette fiche » retrouve son triangle ; l'écran dit « cet appareil », plus « ce téléphone ».
 - S442 : les pages par département et par brasserie ont le même en-tête, le même pied et la même feuille ; le bouton de l'affichette n'est plus en Arial.

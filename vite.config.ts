@@ -21,7 +21,8 @@ export default defineConfig({
   plugins: [viderDist(), themeAuChoixPlugin(), react(), validerDonnees(), decouperDonnees(), validerDonneesOsm(), precacheServiceWorker(), politiqueDeSecurite(), prechargerCoucheOsm(), motDuMois(), pagesParDepartement(), pagesStatiques(), sansCle()],
   test: {
     // S236 : l'étage « composants » (jsdom, choisi par fichier).
-    include: ['tests/unit/**/*.test.ts', 'tests/composants/**/*.test.tsx'],
+    // Les deux extensions partout : un test `.ts` posé parmi les composants ne tournait pas, sans rien dire (S504).
+    include: ['tests/{unit,composants}/**/*.test.{ts,tsx}'],
     environment: 'node',
     // S387 (AGENTS.md §13) : aucun test n'appelle Claude pour de vrai.
     setupFiles: ['tests/setup-ia.ts'],
