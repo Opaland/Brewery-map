@@ -35,6 +35,7 @@
     "src/FiltreType.tsx",
     "src/Horaires.tsx",
     "src/YAller.tsx",
+    "src/GpxTournee.tsx",
     "src/LienExterne.tsx",
     "src/Icone.tsx",
     "src/icones.tsx",

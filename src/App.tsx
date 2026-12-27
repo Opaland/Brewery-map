@@ -767,6 +767,8 @@ export function App({
       // Pour l'image à partager (S34) : nom et commune, rien du départ.
       image: ordre.map((b) => ({ nom: b.n, commune: b.c, departement: b.d })),
       lien: lienTournee(ordre),
+      // Pour le fichier GPX et les jours communs (S407).
+      fiches: ordre,
       total: etapes.length,
     }
   }, [fichesFavorites, origine])

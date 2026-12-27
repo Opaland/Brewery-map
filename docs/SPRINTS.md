@@ -3498,3 +3498,7 @@ Décision de Cédric du 04/12 : ODbL partout, avec l'attribution OpenStreetMap. 
 
 Une page statique `couverture/`, écrite au build (`src/core/couverture.ts`) : par département, les brasseries en activité, celles dont la catégorie est établie, celles qui ont une grille d'horaires, un téléphone, des bières, et les jours de la plus ancienne et de la plus récente lecture. Mêmes définitions que les outils (`CHAMPS_COMPLETUDE`). Des nombres, pas de pourcentages par département ; pas de « date moyenne ». Liée depuis le sommaire des départements, le pied des pages statiques et la page des données.
 
+## S407 — La tournée : un fichier GPX, et les jours où toutes les étapes sont annoncées ouvertes *(27/12, #376)*
+
+« Télécharger en GPX » sous la tournée (`src/core/gpx.ts`, `src/GpxTournee.tsx`) : les étapes affichées, en points et en route, fabriquées dans le navigateur, sans départ, sans heure, sans requête ; un point qui n'est pas à l'adresse le dit. Une ligne dit les jours, parmi les sept à venir, où chaque étape est annoncée ouverte par l'accueil ou la vente (`joursDeLaTournee`), « sous réserve » comprise, ou « non précisé » en nommant l'étape sans horaires.
+

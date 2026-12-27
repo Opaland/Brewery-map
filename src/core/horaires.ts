@@ -275,6 +275,12 @@ export function ouvertLeSoir(
   return bloc.remarque === undefined && jourFerie(jour.annee, jour.mmjj, departement) === undefined ? 'oui' : 'sous-reserve'
 }
 
+/** Les `n` jours à venir à Paris, aujourd'hui compris, dans l'ordre du calendrier (S407). */
+export function joursAVenir(instant: Date, n: number): JourDate[] {
+  const debut = ORDRE.indexOf(aParis(instant).jour)
+  return Array.from({ length: n }, (_, i) => ({ cle: ORDRE[(debut + i) % ORDRE.length] ?? 'lun', ...jourDecale(instant, i) }))
+}
+
 /** « AAAA-MM-JJ » à Paris : le jour qui choisit le bloc de saison (S299) et dit si une grille vaut encore (S426). */
 export function dateDeParis(instant: Date): string {
   return dateDecalee(instant, 0)
