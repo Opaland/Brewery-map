@@ -267,7 +267,8 @@ test('au clavier, chaque arrêt montre où est le focus, carte et pied compris (
 test('Inès : chercher, ouvrir la fiche et la parcourir au clavier seul', async ({ page }) => {
   await ouvrir(page)
   const recherche = page.getByTestId('recherche')
-  for (let i = 0; i < 10 && !(await recherche.evaluate((e) => e === document.activeElement)); i++) {
+  // 11 : « Aide » dans l'en-tête en ajoute un (S640).
+  for (let i = 0; i < 11 && !(await recherche.evaluate((e) => e === document.activeElement)); i++) {
     await page.keyboard.press('Tab')
   }
   await expect(recherche).toBeFocused()

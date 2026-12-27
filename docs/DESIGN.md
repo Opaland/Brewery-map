@@ -88,6 +88,7 @@ Ces couleurs ne suivent pas le thème.
 | `--entete-debut`, `--entete-fin` | `#7a3410` → `#9c4a17` | dégradé de la marque, recopié en dur dans les images de la tournée et de l'aperçu (un test les tient d'accord) ; l'en-tête, uni depuis S454, et la couleur du thème du navigateur (S508) prennent `--entete-fin` (texte blanc : 6,17:1) |
 | `--texte-sur-entete` | `#fff` | texte et focus de l'en-tête |
 | `--entete-voile`, `--entete-voile-bord` | blanc à 14 % et 55 % | boutons de l'en-tête |
+| `--voile` | `rgba(20, 14, 8, 0.55)` | ce qui est derrière un panneau modal (l'aide, S640) |
 | `--carte-encre` | `#241c14` | texte et anneaux sur la carte (l'encre de la v2, gardée : la carte a son propre fond, #364) |
 | `--carte-focus` | `#7a3410` | marqueur choisi |
 | `--marqueur-bord` | `#fff` | bord des marqueurs et des pastilles |
@@ -113,8 +114,8 @@ garde ses points.
 | `--taille-2` | 0,9375 rem | corps du texte, intitulés et sous-titres (h5) de la fiche |
 | `--taille-3` | 1 rem | compte, sous-titre, titres de la fiche, légendes des blocs |
 | `--taille-4` | 1,25 rem | nom d'une brasserie, « Point de départ » à choisir |
-| `--taille-5` | 1,75 rem | nom de l'application sur téléphone |
-| `--taille-6` | 2 rem | nom de l'application sur ordinateur |
+| `--taille-5` | 1,5 rem, 1,25 à 360 px de large | nom de l'application sur téléphone |
+| `--taille-6` | 2 rem, 3 % de la largeur entre 900 et 1066 px | nom de l'application sur ordinateur |
 
 ### Espacements
 
@@ -141,13 +142,17 @@ Six pas : marges, retraits et écarts n'écrivent pas de longueur en dur, sauf
   l'affichette, « Appeler ») : pilule pleine au cuivre. **Secondaire** (tous
   les autres) : pilule à bord d'encre, fond `--blanc-carte`. **Lien** :
   souligné, sans boîte. Deux cas à part : les boutons de l'en-tête, en voile
-  sur le cuivre, et un raccourci de catégorie actif, plein à l'encre (un
+  sur le cuivre (« Aide » y est un lien souligné sur téléphone), et un raccourci de catégorie actif, plein à l'encre (un
   état, pas une allure). Aucun bouton ne prend la couleur d'une catégorie.
 - **Repli** (S465) : une seule boîte pour le titre, écrite une fois : cible de
   44 px, triangle du navigateur, hauteur de ligne qui suit le texte (20 px au
   moins). Un repli qui titre une partie de la page (« Plus de filtres »,
   « Quoi de neuf ? ») est en gras ; celui de la confidentialité est en
   `--encre-douce`.
+- **Panneau modal** (l'aide, S640, `src/PanneauAide.tsx`) : `dialog` du
+  navigateur, 40 rem au plus, fond `--papier`, derrière lui `--voile` ; titre
+  et « Fermer » collés en haut ; six replis. « Retour », Échap et un toucher à
+  côté le referment seul ; la page ne défile pas derrière.
 - **Champ** (recherche, listes, note) : bord de 1,5 px `--bord-champ`, rayon
   de 10 px, fond `--blanc-carte`, écrit une fois.
 - **Ligne de liste** : un cadre au filet, bande de 6 px à la couleur de sa

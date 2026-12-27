@@ -1,16 +1,23 @@
 // @vitest-environment jsdom
 import { cleanup, render, screen } from '@testing-library/react'
-import { afterEach, describe, expect, it } from 'vitest'
+import { readdirSync, readFileSync } from 'node:fs'
+import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest'
 import { hotesTiers, NOMS_DES_HOTES, POLITIQUE } from '../../build/csp'
 import { choisirLangue } from '../../src/i18n'
-import { ORIGINE_DEFAUT } from '../../src/core/origine'
-import { PointDeDepart } from '../../src/PointDeDepart'
+import Aide from '../../src/Aide'
 
 /**
  * S273 (repris de Sentiers, `transparence.spec.ts`) : la politique de
  * sécurité et le texte « Ce qui part sur le réseau » disent la même chose.
  * Un hôte ajouté à la politique sans être nommé fait échouer la porte.
  */
+// jsdom n'a ni `showModal` ni `scrollIntoView`.
+beforeAll(() => {
+  Element.prototype.scrollIntoView = vi.fn()
+  HTMLDialogElement.prototype.showModal = vi.fn(function (this: HTMLDialogElement) {
+    this.open = true
+  })
+})
 afterEach(() => {
   cleanup()
   choisirLangue('fr')
@@ -40,7 +47,7 @@ describe('la politique publiée', () => {
 
   it.each(['fr', 'en'] as const)('chaque service est nommé dans le texte de confidentialité (%s)', (langue) => {
     choisirLangue(langue)
-    render(<PointDeDepart origine={ORIGINE_DEFAUT} onChange={() => undefined} />)
+    render(<Aide sujet="vie-privee" onFermer={() => undefined} />)
     const texte = screen.getByTestId('confidentialite').textContent
     // Le texte est bien dans la langue voulue : le nom du service étant le
     // même dans les deux, le cas anglais passerait sinon sur le français.
@@ -49,5 +56,14 @@ describe('la politique publiée', () => {
       .map((h) => NOMS_DES_HOTES[h] ?? h)
       .filter((nom) => !texte.includes(nom))
     expect(absents).toEqual([])
+  })
+
+  it('le détail ne s’écrit qu’une fois : dans l’aide (S640, CA5)', () => {
+    // Ce que voit le serveur de tuiles et ce que garde l'appareil : les deux
+    // phrases que l'écran du départ et le carnet disaient chacun à sa façon.
+    for (const phrase of ['auprès d’OpenStreetMap les images de cette zone', 'le nom et le jour, rien d’autre']) {
+      const porteurs = readdirSync('src').filter((f) => f.endsWith('.tsx') && readFileSync(`src/${f}`, 'utf8').includes(phrase))
+      expect(porteurs).toEqual(['Aide.tsx'])
+    }
   })
 })

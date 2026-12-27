@@ -1,3 +1,4 @@
+import { ouvrirAide } from './ouvrirAide'
 import { usePartage } from './partager'
 import { Titre } from './Titre'
 import { enActivite } from './core/activite'
@@ -391,6 +392,16 @@ export function Fiche({
       <p className="fiche-aide" data-testid="fiche-confiance">
         {phraseConfiance(brasserie)}
       </p>
+      <button
+        type="button"
+        className="lien-bouton fiche-aide"
+        onClick={() => {
+          ouvrirAide('confiance')
+        }}
+        data-testid="voir-confiance"
+      >
+        {t('Comment les fiches sont vérifiées')}
+      </button>
       <InvitationBrasserie brasserie={brasserie} />
       {brasserie.horaires !== undefined && enActivite(brasserie) && (
         <p className="fiche-aide" data-testid="fiche-avertissement">

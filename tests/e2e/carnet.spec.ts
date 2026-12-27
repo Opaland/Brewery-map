@@ -104,15 +104,13 @@ test('« tout effacer » efface aussi le carnet', async ({ page }) => {
   await page.locator('button.ligne').first().click()
   await page.getByTestId('bouton-visite').click()
   await ouvrirGardes(page)
-  await expect(page.getByTestId('stockage-texte')).toContainText(
-    'vos visites (le nom et le jour, rien d’autre)',
-  )
+  await expect(page.getByTestId('stockage-texte')).toContainText('l’application ne les envoie à personne')
   // Une tuile gardée, comme le service worker l'aurait fait (S295, Léa).
   await page.evaluate(async () => {
     const cache = await caches.open('mousse-tuiles-v1')
     await cache.put('https://tile.openstreetmap.org/14/1/1.png', new Response('tuile'))
   })
-  await expect(page.getByTestId('stockage-texte')).toContainText('« Effacer » le retire avec le reste')
+  await expect(page.getByTestId('stockage-texte')).toContainText('« Effacer » les retire, avec le fond de carte déjà vu')
   await page.getByTestId('tout-effacer').click()
   await page.getByTestId('confirmer-effacer').click()
   // Le départ est effacé aussi (S488) : on repart de Brignais pour regarder la liste.

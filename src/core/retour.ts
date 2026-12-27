@@ -76,3 +76,16 @@ export function gesteDEcran(vers: Ecran, ecranDeLEntree: Exclude<Ecran, 'liste'>
   if (vers === 'liste') return ecranDeLEntree === undefined ? 'rien' : 'reculer'
   return ecranDeLEntree === undefined ? 'pousser' : 'remplacer'
 }
+
+/**
+ * L'aide (S640) se pose par-dessus ce qui est ouvert : son entrée est celle
+ * d'en dessous, marquée. « Retour » la referme sans toucher à la fiche ni à
+ * l'écran, que l'entrée d'en dessous porte toujours.
+ */
+export function aideDeLEtat(etat: unknown): boolean {
+  return typeof etat === 'object' && etat !== null && (etat as { aide?: unknown }).aide === true
+}
+
+export function etatAvecAide(etat: unknown): Record<string, unknown> {
+  return { ...(typeof etat === 'object' ? etat : {}), aide: true }
+}

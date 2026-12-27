@@ -1,6 +1,6 @@
 import { type Page } from '@playwright/test'
 import { expect, test } from './position'
-import { sansTuiles } from './reseau'
+import { sansTuiles, toucherDepart } from './reseau'
 
 const ANSE = { latitude: 45.9367, longitude: 4.7208 }
 
@@ -32,7 +32,7 @@ test.describe('« Y aller » (Hugo)', () => {
     const depuisBrignais = await liensDe(page, 'Caribrew')
     // Le Pixel 7 émulé est un Android : trois liens, sans Plans (Apple).
     expect(depuisBrignais).toHaveLength(3)
-    await page.getByTestId('autour-de-moi').click()
+    await toucherDepart(page, 'autour-de-moi')
     await expect(page.getByTestId('compte')).toContainText('depuis votre position')
     expect(await liensDe(page, 'Caribrew')).toEqual(depuisBrignais)
   })

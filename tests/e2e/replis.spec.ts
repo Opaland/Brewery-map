@@ -66,7 +66,7 @@ test('S465 : à 200 % de texte, les lignes d’un titre de repli ne se chevauche
   await page.locator('button.ligne').first().click()
   await ouvrirFiltres(page)
   const titres = page.locator('summary:visible')
-  await expect.poll(() => titres.count()).toBeGreaterThanOrEqual(5)
+  await expect.poll(() => titres.count()).toBeGreaterThanOrEqual(4)
   const serres = await titres.evaluateAll((liste) =>
     liste
       .map((e) => {
