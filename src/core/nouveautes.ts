@@ -27,6 +27,7 @@ export const NOUVEAUTES: readonly Nouveaute[] = [
   { date: '2026-12-27', texte: 'Les bières de 305 brasseries de plus, lues sur leur propre site : chercher une blonde ou une IPA en trouve deux fois plus.' },
   { date: '2026-12-27', texte: 'Les horaires de 40 brasseries de plus, lus sur leur propre site.' },
   { date: '2026-12-27', texte: 'Le téléphone de 112 brasseries de plus, lu sur leur propre site.' },
+  { date: '2026-12-27', texte: 'Sur ordinateur, les filtres, la liste et la carte se voient ensemble : un filtre se règle en regardant ce qui reste.' },
   { date: '2026-12-27', texte: 'Sur la carte, chaque point montre par un dessin ce qu’on peut y faire : une chope, un verre, un sac, un tiret, ou « ? » quand c’est à confirmer.' },
   { date: '2026-12-27', texte: '« Mon carnet » dit l’ouverture du moment quand les horaires sont connus et, avec un point de départ, la distance : la plus proche en premier.' },
   { date: '2026-12-27', texte: 'Sur téléphone, une barre en bas de l’écran : la liste, la carte et « Mon carnet » en un geste. Le carnet a son écran : favoris, visites, notes, tournée, sauvegarde.' },
