@@ -1,4 +1,4 @@
-import { cookiesRendus, reponseVerificationAge } from '../src/core/verification-age'
+import { cookiesRendus, reponseVerificationAge } from './verification-age'
 import { fetchCompte } from './requetes'
 
 /** L'en-tête de `controler` (S195) : il ne change pas pour passer une vérification de l'âge (S386). */
@@ -30,7 +30,13 @@ export async function lirePageAvec(
   const texte = await r.text()
   const reponse = reponseVerificationAge(texte)
   if (reponse === null) return { status: r.status, ok: true, texte }
-  const envoi = await lire(r.url !== '' ? r.url : url, {
+  const arrivee = r.url !== '' ? r.url : url
+  // Un cookie ne suit pas une redirection vers un autre hôte, et
+  // biere-leman.com mène à www.biere-leman.com : la même page se relit à son
+  // adresse d'arrivée (S620). Une vérification servie à une autre adresse ne
+  // remplace pas la page demandée.
+  const adresse = new URL(arrivee).pathname === new URL(url).pathname ? arrivee : url
+  const envoi = await lire(arrivee, {
     method: 'POST',
     redirect: 'manual',
     headers: { ...entetes, 'Content-Type': 'application/x-www-form-urlencoded' },
@@ -39,7 +45,7 @@ export async function lirePageAvec(
   // Un refus de la réponse (403, 429…) ne se contourne pas non plus (revue adverse S386).
   if (envoi.status >= 400) return { status: envoi.status, ok: false, texte: '', raison: 'réponse à la vérification de l’âge refusée' }
   const cookie = cookiesRendus(envoi.headers.getSetCookie())
-  const relue = await lire(url, { redirect: 'follow', headers: cookie === '' ? entetes : { ...entetes, Cookie: cookie } })
+  const relue = await lire(adresse, { redirect: 'follow', headers: cookie === '' ? entetes : { ...entetes, Cookie: cookie } })
   if (!relue.ok) return { status: relue.status, ok: false, texte: '' }
   const relu = await relue.text()
   // Toujours la vérification : une porte fermée, pas une page qui a changé (revue adverse S386).

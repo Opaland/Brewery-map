@@ -80,7 +80,7 @@ son dernier commit (réglage du 31/10, #209) ; la revue n'est pas imposée. Le
 commit de références que pousse `visuel-references` ne relance pas la CI, et
 la protection de `main` ne compte pas un run lancé à la main (vu le 03/12 et
 le 26/12 : « 2 of 2 required status checks are expected »). Le commit suivant
-de la branche relance les deux runs ; jamais de commit vide
+de la branche relance la CI ; jamais de commit vide
 (`docs/APPRENTISSAGES.md`).
 
 ### Sous Windows (PowerShell)

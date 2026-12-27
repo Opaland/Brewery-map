@@ -456,8 +456,6 @@ chacun demande une décision ou une vérification de source.
   - Les actions officielles sont fixées par tag (`@v4`), pas par SHA ;
     `deploy-pages` tourne avec `id-token: write`. Fixer par SHA et laisser
     Dependabot (`github-actions`) les tenir à jour.
-  - `push` sur toutes les branches plus `pull_request` : une PR d'une
-    branche du dépôt passe deux fois la porte (un coût, pas un risque).
   - `mutation.yml` installe Stryker par `npm install --no-save` : ses
     dépendances ne sont pas verrouillées (job en lecture seule, sans secret).
   - Un commit poussé par `visuel-references` (jeton du dépôt) ne relance pas
@@ -644,3 +642,9 @@ Le détail et les preuves sont dans `docs/REVUE-ENSEMBLE.md`.
 
 - **Données, à Cédric** : La Beer Fabrique (Lyon 1er) est en « Pas de vente » alors que sa note dit « aucune vente de bière citée » : `docs/DONNEES.md` définit cette catégorie par « une source dit que rien n'est vendu sur place ». La Sun Microbrasserie (Montauban) : « fermé au public » et « ouvert sur réservation » dans la même note. À relire par un lot.
 
+## Restes de S510 (27/12)
+
+- [ ] Deux arbres, un seul port : hors CI, `playwright.config.ts` réutilise un
+      serveur déjà ouvert sur 4317. Un aperçu lancé d'un autre worktree ferait
+      tester son `dist/`. Piste : un port par arbre (revue adverse S510, lu,
+      non reproduit).

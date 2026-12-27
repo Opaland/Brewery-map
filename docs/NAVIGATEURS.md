@@ -11,7 +11,7 @@ sur Chromium) :
 | `firefox` | `firefox-android` | Firefox pour Android : écran 412 × 839, toucher, agent Android (Firefox n'émule pas `isMobile`) |
 
 Le job est **informatif** (`continue-on-error`) tant que ses échecs ne sont
-pas triés ; le rapport HTML est gardé sept jours en artefact.
+pas triés, et ne tourne que sur `main` ou à la main (S621) ; le rapport HTML est gardé sept jours en artefact.
 
 ## Règle de tri
 

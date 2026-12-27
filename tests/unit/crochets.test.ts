@@ -1,5 +1,5 @@
 import { spawnSync } from 'node:child_process'
-import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, utimesSync, writeFileSync } from 'node:fs'
+import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, utimesSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, describe, expect, it } from 'vitest'
@@ -218,6 +218,8 @@ describe('l’état du déploiement au démarrage', () => {
 
   it('dit un main rouge, un main vert, et l’absence de gh', () => {
     expect(contexte(messageDeploiement([{ name: 'CI', conclusion: 'failure' }]))).toMatch(/^⚠ Déploiement de main EN ÉCHEC — CI: failure/)
+    // `gh` rend une conclusion vide pour un run en file (S621).
+    expect(contexte(messageDeploiement([{ name: 'CI', conclusion: '' }, { name: 'CI', conclusion: 'success' }]))).toBe('Déploiement de main : CI: en cours · CI: success')
     expect(contexte(messageDeploiement([{ name: 'CI', conclusion: 'success' }, { name: 'Pages', conclusion: null }]))).toBe(
       'Déploiement de main : CI: success · Pages: en cours',
     )
@@ -272,6 +274,57 @@ describe('le lanceur .claude/hooks/crochet.mjs', () => {
     // S306 (C2) : en panne, le lanceur refuse aussi un commit écrit autrement.
     const autre = lancer(mjs, 'porte-avant-commit', entree('git -C . commit -m x'))
     expect(JSON.parse(autre.stdout)).toMatchObject({ hookSpecificOutput: { permissionDecision: 'deny' } })
+  })
+
+  // S510 : le crochet du dossier d'origine jugeait l'arbre d'origine, pas le
+  // worktree où le commit se fait.
+  it('un commit fait dans un worktree fait juger ce worktree, pas le dossier du crochet', () => {
+    dossier = mkdtempSync(join(tmpdir(), 'crochet-'))
+    const origine = join(dossier, 'origine')
+    const arbre = join(dossier, 'arbre')
+    const ailleurs = join(dossier, 'ailleurs')
+    mkdirSync(join(origine, '.claude', 'hooks'), { recursive: true })
+    mkdirSync(ailleurs)
+    copyFileSync('.claude/hooks/crochet.mjs', join(origine, '.claude', 'hooks', 'crochet.mjs'))
+    const git = (...args: string[]) => {
+      const r = spawnSync('git', ['-C', origine, '-c', 'user.name=t', '-c', 'user.email=t@t', '-c', 'commit.gpgsign=false', ...args], { encoding: 'utf8' })
+      expect(r.status, r.stderr).toBe(0)
+    }
+    git('init', '-q')
+    git('commit', '-q', '--allow-empty', '-m', 'a')
+    git('worktree', 'add', '-q', arbre)
+    // Un autre dépôt, avec ses propres outils : on ne lance pas son code.
+    const etranger = join(dossier, 'etranger')
+    expect(spawnSync('git', ['init', '-q', etranger]).status).toBe(0)
+    // Un faux tsx dans chaque arbre : il dit d'où il a été lancé.
+    for (const d of [origine, arbre, etranger]) {
+      mkdirSync(join(d, 'node_modules', 'tsx', 'dist'), { recursive: true })
+      mkdirSync(join(d, 'outils'), { recursive: true })
+      writeFileSync(join(d, 'node_modules', 'tsx', 'dist', 'cli.mjs'), 'process.stdout.write(process.cwd())')
+      writeFileSync(join(d, 'outils', 'crochet.ts'), '')
+    }
+    const mjs = join(origine, '.claude', 'hooks', 'crochet.mjs')
+    const juge = (cwd: string) => {
+      const stdin = JSON.stringify({ cwd, tool_input: { command: 'git commit -m x' } })
+      return realpathSync(lancer(mjs, 'porte-avant-commit', stdin).stdout)
+    }
+    expect(juge(arbre)).toBe(realpathSync(arbre))
+    expect(juge(join(arbre, 'outils'))).toBe(realpathSync(arbre))
+    // Un dossier hors du dépôt, ou un dossier disparu : la racine du projet.
+    expect(juge(ailleurs)).toBe(realpathSync(origine))
+    expect(juge(join(dossier, 'absent'))).toBe(realpathSync(origine))
+    expect(juge(etranger)).toBe(realpathSync(origine))
+    // Un commit qui vise un autre arbre que celui qu'on juge est refusé.
+    const brut = (cwd: string, command: string) =>
+      lancer(mjs, 'porte-avant-commit', JSON.stringify({ cwd, tool_input: { command } })).stdout
+    for (const [cwd, vise] of [[origine, arbre], [arbre, origine]]) {
+      for (const c of [`cd ${vise} && git commit -m x`, `cd "${vise}"; git commit -m x`, `git -C ${vise} commit -m x`]) {
+        expect(brut(cwd, c), c).toContain('"permissionDecision":"deny"')
+      }
+      expect(brut(cwd, `cd ${cwd} && git commit -m x`)).not.toContain('deny')
+      expect(brut(cwd, `git -C ${etranger} commit -m x`)).not.toContain('deny')
+      expect(brut(cwd, `cd ${vise} && git status`)).not.toContain('deny')
+    }
   })
 
   it('un crochet au nom inconnu ne se tait pas : il sort en erreur, avec la raison', () => {
