@@ -1,7 +1,6 @@
-import departements from '@etalab/decoupage-administratif/data/departements.json'
-import regions from '@etalab/decoupage-administratif/data/regions.json'
 import { CATEGORIES } from './categories'
-import { cheminDeBrasserie, echapper, gabaritDePage, nomDuDepartement, pastilleDeCategorie } from './pages'
+import { cheminDeBrasserie, echapper, gabaritDePage, pastilleDeCategorie } from './pages'
+import { regionDe } from './regions'
 import type { Brasserie } from './schema'
 
 /**
@@ -77,10 +76,6 @@ export function changementsParMois(accords: readonly AccordDuMois[], fiches: rea
     .filter((m) => m.changements.length > 0)
     .sort((a, b) => b.mois.localeCompare(a.mois))
 }
-
-const REGION_DE = new Map((departements as readonly { code: string; region: string }[]).map((d) => [d.code, d.region]))
-const NOM_DE_REGION = new Map((regions as readonly { code: string; nom: string }[]).map((r) => [r.code, r.nom]))
-const regionDe = (d: string): string => NOM_DE_REGION.get(REGION_DE.get(d) ?? '') ?? nomDuDepartement(d)
 
 const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre']
 const enMots = (mois: string): string => `${MOIS[Number(mois.slice(5)) - 1] ?? mois} ${mois.slice(0, 4)}`

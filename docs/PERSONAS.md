@@ -112,6 +112,18 @@ comprendre ce qui est vérifié et ce qui ne l'est pas, sans lire le français
 *Pas encore de constat. Personnage ajouté au plan v4, sans entretien ; ses
 besoins sont supposés, pas observés.*
 
+## Nadia — juge S701 *(proposée le 27/12, #383)*
+
+Se déplace en fauteuil roulant manuel, vient le plus souvent accompagnée ;
+appelle avant de faire la route quand elle a un doute.
+
+**Critère.** Savoir avant de partir si elle peut entrer et aller aux
+toilettes, d'où vient cette information et ce qu'elle vaut, sans que
+l'application promette un accès que personne n'a vérifié.
+
+*Pas encore de constat. Personnage ajouté à la demande de Cédric (04/12,
+« une persona mobilité réduite »), sans entretien ; ses besoins sont supposés.*
+
 ---
 
 ## Deux angles de revue *(S288, 18/10)*

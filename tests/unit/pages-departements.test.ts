@@ -302,3 +302,20 @@ describe('S490 (#511) : « Pas de vente » sur la page d’un département', () 
   })
 })
 
+
+describe('S700 : d’un département à ses voisins', () => {
+  const page = (code: string) => PAGES.find((p) => p.chemin === `departements/${code}/index.html`)?.contenu ?? ''
+
+  it('CA1 : un département mène aux autres de sa région, pas à lui-même ni ailleurs', () => {
+    const bloc = (code: string) => /<h2>Ailleurs en région [^<]+<\/h2>\n<ul class="colonnes">.*?<\/ul>/s.exec(page(code))?.[0] ?? ''
+    expect(bloc('29')).toContain('<h2>Ailleurs en région Bretagne</h2>')
+    expect([...bloc('29').matchAll(/href="\.\.\/([^/]+)\/"/g)].map((m) => m[1])).toEqual(['22', '35', '56'])
+  })
+
+  it('CA1 : seul de sa région, pas de titre sans liste', () => {
+    const rhone = FICHES.filter((b) => b.d === '69')
+    const seule = pagesDepartements(rhone).find((p) => p.chemin === 'departements/69/index.html')?.contenu ?? ''
+    expect(seule).toContain('<h1>')
+    expect(seule).not.toContain('Ailleurs en région')
+  })
+})

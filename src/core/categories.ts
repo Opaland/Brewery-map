@@ -36,6 +36,7 @@ export const RACCOURCIS_CATEGORIES = {
 } as const satisfies Record<string, readonly Code[]>
 
 export type Raccourci = keyof typeof RACCOURCIS_CATEGORIES
+export const RACCOURCIS = Object.keys(RACCOURCIS_CATEGORIES) as readonly Raccourci[]
 
 /** Le raccourci est actif quand les cases cochées sont exactement les siennes. */
 export function raccourciActif(r: Raccourci, cochees: readonly number[]): boolean {

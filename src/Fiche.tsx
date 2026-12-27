@@ -31,6 +31,7 @@ import { lienSignalement, SANS_COMPTE, SUITE_SIGNALEMENT } from './core/signalem
 import { rechercheUntappd } from './core/untappd'
 import { Bieres } from './Bieres'
 import { Contact } from './Contact'
+import { Acces } from './Acces'
 import { EnBref } from './EnBref'
 import { Horaires } from './Horaires'
 import { YAller } from './YAller'
@@ -471,6 +472,7 @@ export function Fiche({
         {t('Y aller')}
       </Titre>
       <YAller brasserie={brasserie} />
+      <Acces brasserie={brasserie} />
       <Bieres brasserie={brasserie} />
       {/* La confiance porte sur la catégorie, jamais sur les horaires (revue
           métier S3) : dit en clair dès qu'il y a des horaires. Sans horaires,

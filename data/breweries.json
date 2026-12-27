@@ -436,7 +436,13 @@
     "source": "https://www.malting-pot.com/adresses",
     "verifieLe": "2026-10-16"
    }
-  ]
+  ],
+  "acces": {
+   "entree": "plain-pied",
+   "toilettes": "adaptees",
+   "source": "https://acceslibre.beta.gouv.fr/app/69-lyon/a/restaurant/erp/malting-pot/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "69-tassin-la-demi-lune-brasserie-demi-lune",
@@ -590,7 +596,13 @@
     "source": "https://www.brasseriegeorges.com/contact/",
     "verifieLe": "2026-10-19"
    }
-  ]
+  ],
+  "acces": {
+   "entree": "plain-pied",
+   "toilettes": "adaptees",
+   "source": "https://acceslibre.beta.gouv.fr/app/69-lyon/a/restaurant/erp/brasserie-georges/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "69-venissieux-la-fabrique-du-faubourg",
@@ -788,7 +800,13 @@
   "addr": "65 rue Trarieux, 69003 Lyon",
   "src": "https://bieredemontchat.com/brewpub/",
   "coordPrecision": "address",
-  "beers": []
+  "beers": [],
+  "acces": {
+   "entree": "plain-pied",
+   "toilettes": "adaptees",
+   "source": "https://acceslibre.beta.gouv.fr/app/69-lyon/a/restaurant/erp/microbrasserie-de-montchat/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "69-rontalon-la-soyeuse",
@@ -861,7 +879,12 @@
     "source": "https://www.lasoyeuse.fr/",
     "verifieLe": "2026-10-18"
    }
-  ]
+  ],
+  "acces": {
+   "entree": "plain-pied",
+   "source": "https://acceslibre.beta.gouv.fr/app/69-rontalon/a/cafeteria/erp/la-soyeuse/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "69-saint-genis-l-argentiere-la-loupiote",
@@ -894,6 +917,11 @@
    "tel": "04 72 30 60 39",
    "site": "https://brasserielaloupiote.fr/",
    "source": "https://brasserielaloupiote.fr/contact/",
+   "verifieLe": "2026-12-27"
+  },
+  "acces": {
+   "entree": "plain-pied",
+   "source": "https://acceslibre.beta.gouv.fr/app/69-saint-genis-largentiere/a/restaurant/erp/brasserie-la-loupiote/",
    "verifieLe": "2026-12-27"
   }
  },
@@ -1134,7 +1162,13 @@
     "source": "https://brasseriedulion.com/pages/le-bar-dulion",
     "verifieLe": "2026-12-27"
    }
-  ]
+  ],
+  "acces": {
+   "entree": "plain-pied",
+   "toilettes": "adaptees",
+   "source": "https://acceslibre.beta.gouv.fr/app/69-rillieux-la-pape/a/restaurant/erp/brasserie-dulion/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "69-genas-nomade-brewery",
@@ -1222,7 +1256,13 @@
     "source": "https://www.nomadebiere.fr",
     "verifieLe": "2026-10-18"
    }
-  ]
+  ],
+  "acces": {
+   "entree": "plain-pied",
+   "toilettes": "adaptees",
+   "source": "https://acceslibre.beta.gouv.fr/app/69-genas/a/cafeteria/erp/nomade-brewery/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "69-fontaines-sur-saone-single-track",
@@ -1243,6 +1283,11 @@
    "tel": "06 11 35 64 65",
    "site": "http://www.brasserie-singletrack.fr",
    "source": "http://www.brasserie-singletrack.fr/",
+   "verifieLe": "2026-12-27"
+  },
+  "acces": {
+   "entree": "plain-pied",
+   "source": "https://acceslibre.beta.gouv.fr/app/69-fontaines-sur-saone/a/cafeteria/erp/brasserie-single-track/",
    "verifieLe": "2026-12-27"
   }
  },
@@ -1347,7 +1392,12 @@
     "source": "https://gredambrasserie.com/",
     "verifieLe": "2026-12-27"
    }
-  ]
+  ],
+  "acces": {
+   "entree": "plain-pied",
+   "source": "https://acceslibre.beta.gouv.fr/app/69-civrieux-dazergues/a/cafeteria/erp/gredam-brasserie/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "69-civrieux-d-azergues-misso",
@@ -1402,6 +1452,11 @@
    "site": "https://www.bieresbio.fr/",
    "source": "https://www.bieresbio.fr/",
    "verifieLe": "2026-12-27"
+  },
+  "acces": {
+   "entree": "plain-pied",
+   "source": "https://acceslibre.beta.gouv.fr/app/69-curis-au-mont-dor/a/cafeteria/erp/biere-bio-des-monts-d-or/",
+   "verifieLe": "2026-12-27"
   }
  },
  {
@@ -1419,7 +1474,12 @@
   "src": "https://www.domainedumanchot.com/la-brasserie/",
   "coordPrecision": "address",
   "beers": [],
-  "verifieLe": "2026-12-27"
+  "verifieLe": "2026-12-27",
+  "acces": {
+   "entree": "plain-pied",
+   "source": "https://acceslibre.beta.gouv.fr/app/69-lachassagne/a/cafeteria/erp/domaine-du-manchot/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "69-neuville-sur-saone-brasserie-nepo",
@@ -1619,6 +1679,12 @@
    "site": "http://www.lafarlodoise.fr",
    "source": "http://www.lafarlodoise.fr",
    "verifieLe": "2026-10-18"
+  },
+  "acces": {
+   "entree": "plain-pied",
+   "toilettes": "aucune",
+   "source": "https://acceslibre.beta.gouv.fr/app/42-chazelles-sur-lyon/a/cafeteria/erp/brasserie-la-farlodoise/",
+   "verifieLe": "2026-12-27"
   }
  },
  {
@@ -1702,7 +1768,13 @@
     "source": "https://www.brasserie-kachmar.fr",
     "verifieLe": "2026-10-18"
    }
-  ]
+  ],
+  "acces": {
+   "entree": "plain-pied",
+   "toilettes": "adaptees",
+   "source": "https://acceslibre.beta.gouv.fr/app/69-anse/a/cafeteria/erp/brasserie-kachmar-2/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "01-saint-jean-de-thurigneux-la-voie-maltee",
@@ -1836,7 +1908,13 @@
     "source": "https://www.terredebieres.fr/",
     "verifieLe": "2026-12-27"
    }
-  ]
+  ],
+  "acces": {
+   "entree": "plain-pied",
+   "toilettes": "adaptees",
+   "source": "https://acceslibre.beta.gouv.fr/app/69-villefranche-sur-saone/a/cafeteria/erp/terre-de-bieres/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "69-denice-l-affoleuse",
@@ -2175,7 +2253,13 @@
     "source": "https://www.ninkasi.fr/lieux/ninkasi-saint-etienne/",
     "verifieLe": "2026-10-19"
    }
-  ]
+  ],
+  "acces": {
+   "entree": "plain-pied",
+   "toilettes": "adaptees",
+   "source": "https://acceslibre.beta.gouv.fr/app/42-saint-etienne/a/cafeteria/erp/ninkasi-saint-etienne/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "38-cremieu-brasserie-des-ursulines",
@@ -2387,6 +2471,11 @@
    "site": "https://www.brasseriedelaloire.fr/",
    "source": "https://www.brasseriedelaloire.fr/où-nous-trouver",
    "verifieLe": "2026-10-19"
+  },
+  "acces": {
+   "entree": "plain-pied",
+   "source": "https://acceslibre.beta.gouv.fr/app/42-saint-just-saint-rambert/a/cafeteria/erp/brasserie-de-la-loire/",
+   "verifieLe": "2026-12-27"
   }
  },
  {
@@ -2447,6 +2536,12 @@
    "site": "http://www.lapartdesautres.com",
    "source": "http://www.lapartdesautres.com",
    "verifieLe": "2026-10-19"
+  },
+  "acces": {
+   "entree": "plain-pied",
+   "toilettes": "adaptees",
+   "source": "https://acceslibre.beta.gouv.fr/app/42-saint-just-la-pendue/a/cafeteria/erp/la-part-des-autres/",
+   "verifieLe": "2026-12-27"
   }
  },
  {
@@ -2848,7 +2943,13 @@
   "addr": "113 route de Bourg, 01400 Neuville-les-Dames",
   "src": "https://www.dombes-tourisme.com/en/offers/brasserie-la-poule-neuville-les-dames-en-2921916/",
   "coordPrecision": "address",
-  "beers": []
+  "beers": [],
+  "acces": {
+   "entree": "plain-pied",
+   "toilettes": "adaptees",
+   "source": "https://acceslibre.beta.gouv.fr/app/01-neuville-les-dames/a/cafeteria/erp/brasserie-la-poule/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "38-la-batie-montgascon-brasserie-des-faux-semblables",
@@ -3002,7 +3103,12 @@
     "source": "https://longue-vie.fr/le-bar/",
     "verifieLe": "2026-12-27"
    }
-  ]
+  ],
+  "acces": {
+   "entree": "plain-pied",
+   "source": "https://acceslibre.beta.gouv.fr/app/07-saint-felicien/a/cafeteria/erp/brasserie-longue-vie/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "43-saint-just-malmont-brasserie-beauseigne",
@@ -3035,7 +3141,13 @@
     "url": "https://brasserie-beauseigne.com/nos-bieres/"
    }
   ],
-  "verifieLe": "2026-12-25"
+  "verifieLe": "2026-12-25",
+  "acces": {
+   "entree": "plain-pied",
+   "toilettes": "adaptees",
+   "source": "https://acceslibre.beta.gouv.fr/app/43-saint-just-malmont/a/cafeteria/erp/brasserie-beauseigne/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "42-saint-germain-laval-la-germanoise",
@@ -3335,6 +3447,11 @@
    "untappd": "https://untappd.com/RiviereDAin",
    "source": "https://rivieredain.fr/",
    "verifieLe": "2026-10-17"
+  },
+  "acces": {
+   "entree": "plain-pied",
+   "source": "https://acceslibre.beta.gouv.fr/app/01-jujurieux/a/cafeteria/erp/riviere-dain-brasserie-artisanale/",
+   "verifieLe": "2026-12-27"
   }
  },
  {
@@ -4347,7 +4464,12 @@
     "source": "http://www.la-dauphine.fr",
     "verifieLe": "2026-12-27"
    }
-  ]
+  ],
+  "acces": {
+   "entree": "plain-pied",
+   "source": "https://acceslibre.beta.gouv.fr/app/38-saint-geoire-en-valdaine/a/cafeteria/erp/brasserie-artisanale-du-val-dainan-la-dauphine/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "01-hauteville-lompnes-brasserie-du-bugey",
@@ -4546,7 +4668,12 @@
   "addr": "125 rue du Chef Lieu, 73330 Domessin",
   "src": "https://www.lac-aiguebelette.com/sit/micro-brasserie-lecume-du-guiers-5117234/",
   "coordPrecision": "address",
-  "beers": []
+  "beers": [],
+  "acces": {
+   "entree": "plain-pied",
+   "source": "https://acceslibre.beta.gouv.fr/app/73-domessin/a/cafeteria/erp/microbrasserie-lecume-du-guiers/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "07-alboussiere-brasserie-haarddrech",
@@ -4724,7 +4851,12 @@
     "source": "http://www.brasserie-libertane.fr/la-brasserie/horaires-douverture/",
     "verifieLe": "2026-10-19"
    }
-  ]
+  ],
+  "acces": {
+   "entree": "plain-pied",
+   "source": "https://acceslibre.beta.gouv.fr/app/07-champis/a/cafeteria/erp/brasserie-de-la-grange-du-seigneur/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "07-desaignes-brasserie-kokine",
@@ -5458,7 +5590,12 @@
     "source": "https://www.brasserie-montblanc.com/nous-contacter/",
     "verifieLe": "2026-10-19"
    }
-  ]
+  ],
+  "acces": {
+   "entree": "plain-pied",
+   "source": "https://acceslibre.beta.gouv.fr/app/73-la-motte-servolex/a/cafeteria/erp/brasserie-distillerie-du-mont-blanc/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "73-voglans-brasserie-b-a-s-sabaudia",
@@ -5588,6 +5725,12 @@
    "site": "https://brasserie-pleinelune.fr/",
    "source": "https://brasserie-pleinelune.fr/",
    "verifieLe": "2026-10-19"
+  },
+  "acces": {
+   "entree": "plain-pied",
+   "toilettes": "adaptees",
+   "source": "https://acceslibre.beta.gouv.fr/app/26-chabeuil/a/cafeteria/erp/brasserie-artisanale-de-la-pleine-lune-bar-boutique/",
+   "verifieLe": "2026-12-27"
   }
  },
  {
@@ -5747,7 +5890,12 @@
     "source": "https://brasseriedescuves.fr",
     "verifieLe": "2026-10-19"
    }
-  ]
+  ],
+  "acces": {
+   "entree": "plain-pied",
+   "source": "https://acceslibre.beta.gouv.fr/app/38-sassenage/a/cafeteria/erp/brasserie-des-cuves/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "38-sassenage-brasserie-la-furieuse",
@@ -6040,7 +6188,12 @@
     "source": "https://www.brasserie-des-cimes.com",
     "verifieLe": "2026-12-27"
    }
-  ]
+  ],
+  "acces": {
+   "entree": "plain-pied",
+   "source": "https://acceslibre.beta.gouv.fr/app/73-aix-les-bains/a/cafeteria/erp/brasserie-des-cimes/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "38-fontaine-brasserie-la-dourbie",
@@ -6202,7 +6355,12 @@
     "type": "blonde"
    }
   ],
-  "verifieLe": "2026-10-19"
+  "verifieLe": "2026-10-19",
+  "acces": {
+   "entree": "plain-pied",
+   "source": "https://acceslibre.beta.gouv.fr/app/71-beaubery/a/cafeteria/erp/brasserie-teddy-beer/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "38-grenoble-brasserie-dr-d-brewpub",
@@ -6725,6 +6883,12 @@
    "site": "https://brasseriedudauphine.fr/",
    "source": "https://brasseriedudauphine.fr/",
    "verifieLe": "2026-10-19"
+  },
+  "acces": {
+   "entree": "plain-pied",
+   "toilettes": "adaptees",
+   "source": "https://acceslibre.beta.gouv.fr/app/38-saint-martin-dheres/a/cafeteria/erp/brasserie-du-dauphine-boutique-brewpub/",
+   "verifieLe": "2026-12-27"
   }
  },
  {
@@ -7365,7 +7529,12 @@
     "source": "https://www.biere-lalie.com",
     "verifieLe": "2026-10-19"
    }
-  ]
+  ],
+  "acces": {
+   "entree": "plain-pied",
+   "source": "https://acceslibre.beta.gouv.fr/app/14-saint-remy/a/cafeteria/erp/brasserie-la-lie/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "14-les-monts-d-aunay-brasserie-de-l-odon",
@@ -7442,7 +7611,12 @@
     "source": "https://www.brasserie-odon.fr/boutique/",
     "verifieLe": "2026-10-19"
    }
-  ]
+  ],
+  "acces": {
+   "entree": "plain-pied",
+   "source": "https://acceslibre.beta.gouv.fr/app/14-les-monts-daunay/a/cafeteria/erp/brasserie-de-lodon/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "14-caen-la-jjap-les-2-terres",
@@ -7641,7 +7815,13 @@
     "source": "https://trip-hop.fr",
     "verifieLe": "2026-12-27"
    }
-  ]
+  ],
+  "acces": {
+   "entree": "plain-pied",
+   "toilettes": "adaptees",
+   "source": "https://acceslibre.beta.gouv.fr/app/14-lisieux/a/cafeteria/erp/trip-hop-microbrasserie/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "14-vaucelles-baya",
@@ -7835,7 +8015,13 @@
     "source": "https://www.brasseriedesutter.com/",
     "verifieLe": "2026-10-18"
    }
-  ]
+  ],
+  "acces": {
+   "entree": "plain-pied",
+   "toilettes": "adaptees",
+   "source": "https://acceslibre.beta.gouv.fr/app/27-gisors/a/cafeteria/erp/brasserie-de-sutter/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "27-charleval-brasserie-insulaire",
@@ -8621,6 +8807,11 @@
    "tel": "06 72 11 39 63",
    "site": "https://brasserie-sainte-beuve.eproshopping.fr/",
    "source": "https://brasserie-sainte-beuve.eproshopping.fr/",
+   "verifieLe": "2026-12-27"
+  },
+  "acces": {
+   "entree": "plain-pied",
+   "source": "https://acceslibre.beta.gouv.fr/app/76-le-caule-sainte-beuve/a/cafeteria/erp/brasserie-sainte-beuve/",
    "verifieLe": "2026-12-27"
   }
  },
@@ -9462,6 +9653,11 @@
    "site": "https://www.brasserie-uncle.com/",
    "source": "https://www.brasserie-uncle.com/",
    "verifieLe": "2026-12-27"
+  },
+  "acces": {
+   "entree": "plain-pied",
+   "source": "https://acceslibre.beta.gouv.fr/app/22-binic-etables-sur-mer/a/cafeteria/erp/brasserie-uncle/",
+   "verifieLe": "2026-12-27"
   }
  },
  {
@@ -9880,7 +10076,13 @@
     "source": "https://brasserielariposte.bzh/",
     "verifieLe": "2026-10-17"
    }
-  ]
+  ],
+  "acces": {
+   "entree": "plain-pied",
+   "toilettes": "adaptees",
+   "source": "https://acceslibre.beta.gouv.fr/app/22-chatelaudren-plouagat/a/cafeteria/erp/brasserie-artisanale-la-riposte-bar-boutique/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "22-saint-judoce-brasserie-carabo",
@@ -10111,7 +10313,12 @@
     "source": "https://www.brasserie-coreff.com/la-brasserie/elle-se-boit-et-elle-se-visite/",
     "verifieLe": "2026-10-18"
    }
-  ]
+  ],
+  "acces": {
+   "entree": "plain-pied",
+   "source": "https://acceslibre.beta.gouv.fr/app/29-carhaix-plouguer/a/cafeteria/erp/coreff/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "29-concarneau-brasserie-de-bretagne",
@@ -10708,7 +10915,12 @@
     "source": "https://sklent.bzh/contact/",
     "verifieLe": "2026-10-17"
    }
-  ]
+  ],
+  "acces": {
+   "entree": "plain-pied",
+   "source": "https://acceslibre.beta.gouv.fr/app/29-landerneau/a/cafeteria/erp/brasserie-sklent/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "29-le-juch-brasserie-diaoul",
@@ -11138,7 +11350,13 @@
     "source": "https://fr.kauribrewery.com/contact",
     "verifieLe": "2026-12-27"
    }
-  ]
+  ],
+  "acces": {
+   "entree": "plain-pied",
+   "toilettes": "adaptees",
+   "source": "https://acceslibre.beta.gouv.fr/app/29-plovan/a/cafeteria/erp/kauri-brewery/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "29-saint-urbain-brasserie-de-trevarn",
@@ -11664,7 +11882,13 @@
     "source": "https://www.brasserie-sainte-colombe.com/bar-et-vente-directe/",
     "verifieLe": "2026-10-19"
    }
-  ]
+  ],
+  "acces": {
+   "entree": "plain-pied",
+   "toilettes": "adaptees",
+   "source": "https://acceslibre.beta.gouv.fr/app/35-corps-nuds/a/restaurant/erp/brasserie-sainte-colombe/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "35-cesson-sevigne-skumenn",
@@ -11746,7 +11970,14 @@
     "source": "https://www.skumenn.com/brewpub",
     "verifieLe": "2026-10-17"
    }
-  ]
+  ],
+  "acces": {
+   "entree": "marches",
+   "rampe": "fixe",
+   "toilettes": "adaptees",
+   "source": "https://acceslibre.beta.gouv.fr/app/35-cesson-sevigne/a/cafeteria/erp/brasserie-skumenn/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "35-le-rheu-brasserie-de-la-bizhhh",
@@ -11815,7 +12046,12 @@
     "source": "https://www.vieuxsinge.com",
     "verifieLe": "2026-10-17"
    }
-  ]
+  ],
+  "acces": {
+   "entree": "plain-pied",
+   "source": "https://acceslibre.beta.gouv.fr/app/35-saint-jacques-de-la-lande/a/cafeteria/erp/brasserie-du-vieux-singe/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "35-rennes-brasserie-beltane",
@@ -11948,6 +12184,12 @@
    "tel": "07 80 02 96 83",
    "site": "https://brasserieminimum.fr/",
    "source": "https://brasserieminimum.fr/",
+   "verifieLe": "2026-12-27"
+  },
+  "acces": {
+   "entree": "plain-pied",
+   "toilettes": "adaptees",
+   "source": "https://acceslibre.beta.gouv.fr/app/35-montreuil-sur-ille/a/caviste/erp/brasserie-minimum/",
    "verifieLe": "2026-12-27"
   }
  },
@@ -12930,7 +13172,12 @@
     "source": "https://morbihan.com/decouvrir/gastronomie-bretonne/degustation-et-vente/brasserie-kerpiton-loyat-fr-4434079/",
     "verifieLe": "2026-12-27"
    }
-  ]
+  ],
+  "acces": {
+   "entree": "plain-pied",
+   "source": "https://acceslibre.beta.gouv.fr/app/56-loyat/a/cafeteria/erp/brasserie-kerpiton/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "56-languidic-brasserie-artisanale-l-ane-dore",
@@ -13310,6 +13557,11 @@
    "site": "https://www.brasserieleskale.fr/",
    "source": "https://www.brasserieleskale.fr/",
    "verifieLe": "2026-12-27"
+  },
+  "acces": {
+   "entree": "plain-pied",
+   "source": "https://acceslibre.beta.gouv.fr/app/56-kernascleden/a/cafeteria/erp/microbrasserie-leskale/",
+   "verifieLe": "2026-12-27"
   }
  },
  {
@@ -13493,7 +13745,13 @@
     "source": "https://brasserie-lancelot.bzh/boutik/",
     "verifieLe": "2026-10-19"
    }
-  ]
+  ],
+  "acces": {
+   "entree": "plain-pied",
+   "toilettes": "adaptees",
+   "source": "https://acceslibre.beta.gouv.fr/app/56-val-doust/a/restaurant/erp/brasserie-lancelot/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "44-joue-sur-erdre-brasserie-de-l-ouche",
@@ -13510,7 +13768,12 @@
   "src": "https://www.atlantic-loire-valley.com/activities/tastings-and-local-products/brasserie-de-l-ouche",
   "coordPrecision": "address",
   "beers": [],
-  "verifieLe": "2026-10-17"
+  "verifieLe": "2026-10-17",
+  "acces": {
+   "entree": "plain-pied",
+   "source": "https://acceslibre.beta.gouv.fr/app/44-joue-sur-erdre/a/cafeteria/erp/brasserie-de-louche/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "44-jans-brasserie-san-roce",
@@ -13674,6 +13937,11 @@
    "site": "https://www.brasserie-du-bouffay.com/",
    "source": "https://www.brasserie-du-bouffay.com/",
    "verifieLe": "2026-10-17"
+  },
+  "acces": {
+   "entree": "plain-pied",
+   "source": "https://acceslibre.beta.gouv.fr/app/44-carquefou/a/cafeteria/erp/la-brasserie-du-bouffay/",
+   "verifieLe": "2026-12-27"
   }
  },
  {
@@ -13861,7 +14129,13 @@
     "source": "http://www.biere-pornic.com",
     "verifieLe": "2026-10-17"
    }
-  ]
+  ],
+  "acces": {
+   "entree": "plain-pied",
+   "toilettes": "adaptees",
+   "source": "https://acceslibre.beta.gouv.fr/app/44-pornic/a/cafeteria/erp/brasserie-de-la-cote-de-jade/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "44-vieillevigne-brasserie-plormel",
@@ -13987,6 +14261,12 @@
    "site": "https://www.lesbrasses.fr/",
    "source": "https://lesbrasses.fr/restaurant_les_brasses/",
    "verifieLe": "2026-10-19"
+  },
+  "acces": {
+   "entree": "plain-pied",
+   "toilettes": "adaptees",
+   "source": "https://acceslibre.beta.gouv.fr/app/44-nantes/a/cafeteria/erp/les-brasses-restaurant/",
+   "verifieLe": "2026-12-27"
   }
  },
  {
@@ -14095,7 +14375,13 @@
     "source": "https://little-atlantique-brewery.fr/",
     "verifieLe": "2026-10-19"
    }
-  ]
+  ],
+  "acces": {
+   "entree": "plain-pied",
+   "toilettes": "adaptees",
+   "source": "https://acceslibre.beta.gouv.fr/app/44-nantes/a/cafeteria/erp/little-atlantique-brewery/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "44-reze-brasserie-nautile",
@@ -14834,7 +15120,12 @@
     "source": "https://deuxbeliers.fr/contact/",
     "verifieLe": "2026-12-27"
    }
-  ]
+  ],
+  "acces": {
+   "entree": "plain-pied",
+   "source": "https://acceslibre.beta.gouv.fr/app/44-basse-goulaine/a/cafeteria/erp/deux-beliers/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "44-nozay-brasserie-lorc-h",
@@ -14851,7 +15142,13 @@
   "src": "https://www.jours-de-marche.fr/producteur-local/brasserie-lorc-h-1749.html",
   "coordPrecision": "address",
   "beers": [],
-  "verifieLe": "2026-10-17"
+  "verifieLe": "2026-10-17",
+  "acces": {
+   "entree": "plain-pied",
+   "toilettes": "adaptees",
+   "source": "https://acceslibre.beta.gouv.fr/app/44-nozay/a/cafeteria/erp/brasserie-lorch/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "44-riaille-brasserie-la-deviation",
@@ -15136,6 +15433,11 @@
    "tel": "06 60 02 62 55",
    "site": "https://www.belledemaine.fr/",
    "source": "https://www.belledemaine.fr/",
+   "verifieLe": "2026-12-27"
+  },
+  "acces": {
+   "entree": "plain-pied",
+   "source": "https://acceslibre.beta.gouv.fr/app/49-bouchemaine/a/cafeteria/erp/brasserie-artisanale-belle-de-maine/",
    "verifieLe": "2026-12-27"
   }
  },
@@ -15486,7 +15788,13 @@
     "source": "https://www.brasserielabestiole.fr/contact/",
     "verifieLe": "2026-12-27"
    }
-  ]
+  ],
+  "acces": {
+   "entree": "plain-pied",
+   "toilettes": "adaptees",
+   "source": "https://acceslibre.beta.gouv.fr/app/49-saint-barthelemy-danjou/a/cafeteria/erp/brasserie-la-bestiole/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "49-montreuil-bellay-brasserie-les-deux-brunes",
@@ -15689,7 +15997,13 @@
     "source": "https://www.guibsbeer.fr/",
     "verifieLe": "2026-10-17"
    }
-  ]
+  ],
+  "acces": {
+   "entree": "plain-pied",
+   "toilettes": "adaptees",
+   "source": "https://acceslibre.beta.gouv.fr/app/53-mayenne/a/cafeteria/erp/brasserie-guibs-beer/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "53-lassay-les-chateaux-brasserie-des-nico",
@@ -15788,7 +16102,13 @@
     "source": "https://mage-malte.com/",
     "verifieLe": "2026-10-17"
    }
-  ]
+  ],
+  "acces": {
+   "entree": "plain-pied",
+   "toilettes": "adaptees",
+   "source": "https://acceslibre.beta.gouv.fr/app/72-mamers/a/cafeteria/erp/brasserie-mage-malte/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "72-le-mans-brasserie-septante-deux",
@@ -16907,6 +17227,11 @@
    "site": "https://www.garatelle.fr/",
    "source": "https://www.garatelle.fr",
    "verifieLe": "2026-10-17"
+  },
+  "acces": {
+   "entree": "plain-pied",
+   "source": "https://acceslibre.beta.gouv.fr/app/85-vaire/a/cafeteria/erp/brasserie-garatelle/",
+   "verifieLe": "2026-12-27"
   }
  },
  {
@@ -16989,7 +17314,12 @@
     "source": "https://brasseriedumarsouin.fr/",
     "verifieLe": "2026-10-18"
    }
-  ]
+  ],
+  "acces": {
+   "entree": "plain-pied",
+   "source": "https://acceslibre.beta.gouv.fr/app/85-bretignolles-sur-mer/a/cafeteria/erp/brasserie-du-marsouin/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "85-l-ile-d-yeu-les-fous-brassant",
@@ -17012,6 +17342,12 @@
    "site": "https://lesfousbrassant.fr/",
    "source": "https://lesfousbrassant.fr",
    "verifieLe": "2026-10-17"
+  },
+  "acces": {
+   "entree": "plain-pied",
+   "toilettes": "adaptees",
+   "source": "https://acceslibre.beta.gouv.fr/app/85-lile-dyeu/a/cafeteria/erp/les-fous-brassant/",
+   "verifieLe": "2026-12-27"
   }
  },
  {
@@ -17074,7 +17410,12 @@
     "source": "https://www.smeele.fr",
     "verifieLe": "2026-10-17"
    }
-  ]
+  ],
+  "acces": {
+   "entree": "plain-pied",
+   "source": "https://acceslibre.beta.gouv.fr/app/85-lucon/a/cafeteria/erp/smeele-fabrique-de-biere/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "85-chateauneuf-brasserie-plume",
@@ -17129,6 +17470,12 @@
    "tel": "02 51 40 97 91",
    "source": "https://www.guide-de-la-vendee.com/en/tourism/tasting/products-of-vendee/beers/bournezeau-23/l-eco-pain-4280.html",
    "verifieLe": "2026-12-01"
+  },
+  "acces": {
+   "entree": "plain-pied",
+   "toilettes": "adaptees",
+   "source": "https://acceslibre.beta.gouv.fr/app/85-bournezeau/a/cafeteria/erp/bar-micro-brasserie-l-eco-pain/",
+   "verifieLe": "2026-12-27"
   }
  },
  {
@@ -17371,6 +17718,12 @@
    "untappd": "https://untappd.com/ARTISANALEBREWING",
    "source": "https://www.artisanalebrewing.fr",
    "verifieLe": "2026-11-01"
+  },
+  "acces": {
+   "entree": "plain-pied",
+   "toilettes": "adaptees",
+   "source": "https://acceslibre.beta.gouv.fr/app/37-amboise/a/cafeteria/erp/art-is-an-ale-brewing-taproom/",
+   "verifieLe": "2026-12-27"
   }
  },
  {
@@ -17503,6 +17856,12 @@
    "site": "https://www.brasserieduvauret.fr/",
    "source": "https://www.brasserieduvauret.fr/",
    "verifieLe": "2026-12-27"
+  },
+  "acces": {
+   "entree": "plain-pied",
+   "toilettes": "adaptees",
+   "source": "https://acceslibre.beta.gouv.fr/app/45-mardie/a/cafeteria/erp/brasserie-du-vauret-biere-artisanale/",
+   "verifieLe": "2026-12-27"
   }
  },
  {
@@ -17616,7 +17975,13 @@
     "source": "https://www.moussbat.com/",
     "verifieLe": "2026-10-21"
    }
-  ]
+  ],
+  "acces": {
+   "entree": "plain-pied",
+   "toilettes": "adaptees",
+   "source": "https://acceslibre.beta.gouv.fr/app/45-chaingy/a/cafeteria/erp/moussbat/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "45-saint-pryve-saint-mesmin-la-riff",
@@ -17638,6 +18003,13 @@
    "site": "https://www.la-riff.fr/",
    "source": "https://www.la-riff.fr/hub/brasserie",
    "verifieLe": "2026-10-21"
+  },
+  "acces": {
+   "entree": "marches",
+   "marches": 1,
+   "rampe": "fixe",
+   "source": "https://acceslibre.beta.gouv.fr/app/45-saint-pryve-saint-mesmin/a/cafeteria/erp/brasserie-la-riff-brasserie-artisanale-a-saint-pryve-saint-mesmin/",
+   "verifieLe": "2026-12-27"
   }
  },
  {
@@ -17773,6 +18145,11 @@
    "site": "https://hoprock.fr/",
    "source": "https://hoprock.fr/",
    "verifieLe": "2026-10-21"
+  },
+  "acces": {
+   "entree": "plain-pied",
+   "source": "https://acceslibre.beta.gouv.fr/app/45-checy/a/cafeteria/erp/brasserie-hoprock/",
+   "verifieLe": "2026-12-27"
   }
  },
  {
@@ -17860,7 +18237,12 @@
     "source": "https://www.brasseriedechambord.com",
     "verifieLe": "2026-10-21"
    }
-  ]
+  ],
+  "acces": {
+   "entree": "plain-pied",
+   "source": "https://acceslibre.beta.gouv.fr/app/41-saint-gervais-la-foret/a/cafeteria/erp/brasserie-de-chambord/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "18-ourouer-les-bourdelins-ouche-nanon",
@@ -17943,7 +18325,13 @@
     "source": "https://www.ouche-nanon.fr/",
     "verifieLe": "2026-10-21"
    }
-  ]
+  ],
+  "acces": {
+   "entree": "plain-pied",
+   "toilettes": "classiques",
+   "source": "https://acceslibre.beta.gouv.fr/app/18-ourouer-les-bourdelins/a/artisanat/erp/ouche-nanon/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "18-bourges-brasserie-bos",
@@ -17978,7 +18366,13 @@
     "source": "https://www.brasserie-bos.fr/",
     "verifieLe": "2026-10-21"
    }
-  ]
+  ],
+  "acces": {
+   "entree": "plain-pied",
+   "toilettes": "adaptees",
+   "source": "https://acceslibre.beta.gouv.fr/app/18-bourges/a/cafeteria/erp/brasserie-bos/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "18-loye-sur-arnon-brasserie-de-l-arnon",
@@ -18100,7 +18494,13 @@
     "source": "https://brasserieducontrevent.com/",
     "verifieLe": "2026-10-21"
    }
-  ]
+  ],
+  "acces": {
+   "entree": "plain-pied",
+   "toilettes": "adaptees",
+   "source": "https://acceslibre.beta.gouv.fr/app/18-brinon-sur-sauldre/a/cafeteria/erp/brasserie-artisanale-du-contrevent/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "36-nuret-le-ferron-brasserie-la-palisse",
@@ -18474,6 +18874,11 @@
    "site": "https://loch-ale.fr/",
    "source": "https://loch-ale.fr/",
    "verifieLe": "2026-12-27"
+  },
+  "acces": {
+   "entree": "plain-pied",
+   "source": "https://acceslibre.beta.gouv.fr/app/56-auray/a/cafeteria/erp/microbrasserie-lochale/",
+   "verifieLe": "2026-12-27"
   }
  },
  {
@@ -18609,7 +19014,12 @@
     "source": "https://www.brasseriebackinmalt.fr/",
     "verifieLe": "2026-10-21"
    }
-  ]
+  ],
+  "acces": {
+   "entree": "plain-pied",
+   "source": "https://acceslibre.beta.gouv.fr/app/03-varennes-sur-allier/a/cafeteria/erp/back-in-malt/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "03-mazerier-brasserie-du-jugement-dernier",
@@ -18693,7 +19103,12 @@
     "source": "https://jugementdernier.beer/",
     "verifieLe": "2026-12-27"
    }
-  ]
+  ],
+  "acces": {
+   "entree": "plain-pied",
+   "source": "https://acceslibre.beta.gouv.fr/app/03-mazerier/a/cafeteria/erp/la-brasserie-du-jugement-dernier/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "03-brout-vernet-brew-vernet",
@@ -18781,7 +19196,12 @@
     "source": "https://brasserie-brewvernet.fr/",
     "verifieLe": "2026-10-21"
    }
-  ]
+  ],
+  "acces": {
+   "entree": "plain-pied",
+   "source": "https://acceslibre.beta.gouv.fr/app/03-brout-vernet/a/cafeteria/erp/brew-vernet/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "15-allanche-brasserie-des-estives",
@@ -19339,6 +19759,12 @@
    "site": "https://www.dark-lab.fr/",
    "source": "https://www.dark-lab.fr/nous-contacter",
    "verifieLe": "2026-10-21"
+  },
+  "acces": {
+   "entree": "plain-pied",
+   "toilettes": "adaptees",
+   "source": "https://acceslibre.beta.gouv.fr/app/63-saint-ours/a/cafeteria/erp/dark-lab-brewpub/",
+   "verifieLe": "2026-12-27"
   }
  },
  {
@@ -19453,6 +19879,12 @@
    "site": "https://brasserie-du-valhalla.fr",
    "source": "https://brasserie-du-valhalla.fr",
    "verifieLe": "2026-10-21"
+  },
+  "acces": {
+   "entree": "plain-pied",
+   "toilettes": "adaptees",
+   "source": "https://acceslibre.beta.gouv.fr/app/63-pontaumur/a/cafeteria/erp/brasserie-du-valhalla/",
+   "verifieLe": "2026-12-27"
   }
  },
  {
@@ -19708,7 +20140,12 @@
     "source": "https://brasseriedugiffre.com/",
     "verifieLe": "2026-10-21"
    }
-  ]
+  ],
+  "acces": {
+   "entree": "plain-pied",
+   "source": "https://acceslibre.beta.gouv.fr/app/74-verchaix/a/cafeteria/erp/brasserie-de-la-vallee-du-giffre/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "74-annecy-art-malte",
@@ -20064,7 +20501,13 @@
     "source": "https://www.larochoise.com",
     "verifieLe": "2026-12-27"
    }
-  ]
+  ],
+  "acces": {
+   "entree": "plain-pied",
+   "toilettes": "adaptees",
+   "source": "https://acceslibre.beta.gouv.fr/app/74-amancy/a/cafeteria/erp/brasserie-la-rochoise/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "74-marcellaz-albanais-brasserie-distillerie-veyrat",
@@ -20086,6 +20529,12 @@
    "tel": "07 69 40 46 19",
    "site": "https://www.brasserie-veyrat.com",
    "source": "https://www.brasserie-veyrat.com/contact/",
+   "verifieLe": "2026-12-27"
+  },
+  "acces": {
+   "entree": "plain-pied",
+   "toilettes": "adaptees",
+   "source": "https://acceslibre.beta.gouv.fr/app/74-marcellaz-albanais/a/cafeteria/erp/brasserie-distillerie-veyrat/",
    "verifieLe": "2026-12-27"
   }
  },
@@ -20354,7 +20803,12 @@
     "source": "https://www.haute-savoie-tourisme.org/commerces/producteurs-locaux/4639273-brasserie-du-mont-saleve",
     "verifieLe": "2026-10-21"
    }
-  ]
+  ],
+  "acces": {
+   "entree": "plain-pied",
+   "source": "https://acceslibre.beta.gouv.fr/app/74-neydens/a/cafeteria/erp/brasserie-du-mont-saleve/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "74-faverges-seythenex-alchimie-brewery",
@@ -20435,7 +20889,13 @@
     "source": "https://bierealchimie.fr",
     "verifieLe": "2026-10-21"
    }
-  ]
+  ],
+  "acces": {
+   "entree": "plain-pied",
+   "toilettes": "adaptees",
+   "source": "https://acceslibre.beta.gouv.fr/app/74-faverges-seythenex/a/restauration-rapide/erp/alchimie-brewery/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "74-burdignin-brasserie-du-bruant",
@@ -20580,7 +21040,13 @@
     "source": "https://brasserieducriou.com",
     "verifieLe": "2026-12-27"
    }
-  ]
+  ],
+  "acces": {
+   "entree": "plain-pied",
+   "toilettes": "aucune",
+   "source": "https://acceslibre.beta.gouv.fr/app/74-verchaix/a/cafeteria/erp/brasserie-du-criou/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "74-thyez-brasserie-de-l-escargot",
@@ -20597,7 +21063,12 @@
   "src": "https://www.haute-savoie-tourisme.org/index.php/5615265-brasserie-de-lescargot",
   "coordPrecision": "address",
   "beers": [],
-  "verifieLe": "2026-10-21"
+  "verifieLe": "2026-10-21",
+  "acces": {
+   "entree": "plain-pied",
+   "source": "https://acceslibre.beta.gouv.fr/app/74-thyez/a/cafeteria/erp/brasserie-de-lescargot/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "74-sallanches-outer-range-brewing-alps",
@@ -20800,6 +21271,13 @@
    "site": "https://brasserie-burgonde.fr/",
    "source": "https://brasserie-burgonde.fr/",
    "verifieLe": "2026-10-22"
+  },
+  "acces": {
+   "entree": "marches",
+   "marches": 3,
+   "toilettes": "aucune",
+   "source": "https://acceslibre.beta.gouv.fr/app/21-vitteaux/a/autre/erp/brasserie-burgonde/",
+   "verifieLe": "2026-12-27"
   }
  },
  {
@@ -20880,7 +21358,13 @@
     "source": "https://la-luxoise.com/pages/bar-brasserie-la-luxoise",
     "verifieLe": "2026-10-22"
    }
-  ]
+  ],
+  "acces": {
+   "entree": "plain-pied",
+   "toilettes": "classiques",
+   "source": "https://acceslibre.beta.gouv.fr/app/21-gemeaux/a/cafeteria/erp/brasserie-artisanale-la-luxoise/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "21-quetigny-brasserie-elixkir",
@@ -20964,7 +21448,13 @@
     "source": "https://www.elixkir.fr/contact/",
     "verifieLe": "2026-12-27"
    }
-  ]
+  ],
+  "acces": {
+   "entree": "plain-pied",
+   "toilettes": "adaptees",
+   "source": "https://acceslibre.beta.gouv.fr/app/21-quetigny/a/cafeteria/erp/brasserie-elixkir/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "21-sainte-marie-sur-ouche-brasserie-la-kanopee",
@@ -21027,7 +21517,12 @@
     "source": "https://www.la-kanopee.com/",
     "verifieLe": "2026-10-22"
    }
-  ]
+  ],
+  "acces": {
+   "entree": "plain-pied",
+   "source": "https://acceslibre.beta.gouv.fr/app/21-sainte-marie-sur-ouche/a/cafeteria/erp/brasserie-la-kanopee/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "21-pouilly-en-auxois-microbrasserie-la-cle-de-voute",
@@ -21175,7 +21670,13 @@
     "source": "https://www.90bpm.beer/",
     "verifieLe": "2026-10-22"
    }
-  ]
+  ],
+  "acces": {
+   "entree": "plain-pied",
+   "toilettes": "adaptees",
+   "source": "https://acceslibre.beta.gouv.fr/app/21-ahuy/a/cafeteria/erp/90-bpm-brewing-co/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "21-flavigny-sur-ozerain-brasserie-de-flavigny",
@@ -21508,7 +22009,12 @@
     "source": "http://www.brasserie-cuc.com/",
     "verifieLe": "2026-12-27"
    }
-  ]
+  ],
+  "acces": {
+   "entree": "plain-pied",
+   "source": "https://acceslibre.beta.gouv.fr/app/25-serre-les-sapins/a/cafeteria/erp/brasserie-cuc/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "25-mamirolle-terra-comtix",
@@ -21697,7 +22203,12 @@
     "source": "https://www.brasseriebonnebouille.beer/",
     "verifieLe": "2026-10-22"
    }
-  ]
+  ],
+  "acces": {
+   "entree": "plain-pied",
+   "source": "https://acceslibre.beta.gouv.fr/app/25-pontarlier/a/cafeteria/erp/brasserie-la-bonne-bouille-brasserie-artisanale-de-pontarlier/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "25-besancon-brasserie-gangloff",
@@ -21878,7 +22389,12 @@
     "source": "https://backporte.com/tap-room/",
     "verifieLe": "2026-10-22"
    }
-  ]
+  ],
+  "acces": {
+   "entree": "plain-pied",
+   "source": "https://acceslibre.beta.gouv.fr/app/25-bart/a/cafeteria/erp/brasserie-backporte/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "25-etalans-brasserie-de-la-quiotte",
@@ -22251,7 +22767,13 @@
     "source": "https://www.lafranche.net/contact/",
     "verifieLe": "2026-10-22"
    }
-  ]
+  ],
+  "acces": {
+   "entree": "plain-pied",
+   "toilettes": "adaptees",
+   "source": "https://acceslibre.beta.gouv.fr/app/39-la-ferte/a/cafeteria/erp/la-franche/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "39-poligny-the-baboon-brasserie-des-babouins-jurassiens",
@@ -22519,7 +23041,13 @@
   "src": "https://en.hautesaonetourisme.com/offers/le-franc-brasseur-biere-la-dormoyse-ronchamp-en-4910463/",
   "coordPrecision": "address",
   "beers": [],
-  "verifieLe": "2026-10-22"
+  "verifieLe": "2026-10-22",
+  "acces": {
+   "entree": "plain-pied",
+   "toilettes": "adaptees",
+   "source": "https://acceslibre.beta.gouv.fr/app/70-ronchamp/a/restaurant/erp/le-franc-brasseur/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "70-chargey-les-gray-brasserie-artisanale-de-la-rente-rouge",
@@ -22655,7 +23183,12 @@
     "source": "https://www.bieresdelacolline.fr/contact/",
     "verifieLe": "2026-12-27"
    }
-  ]
+  ],
+  "acces": {
+   "entree": "plain-pied",
+   "source": "https://acceslibre.beta.gouv.fr/app/89-vezelay/a/cafeteria/erp/brasserie-bieres-de-la-colline/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "89-sens-brasserie-larche",
@@ -22715,7 +23248,12 @@
     "source": "https://www.brasserie-larche.fr/la-brasserie-2/",
     "verifieLe": "2026-12-27"
    }
-  ]
+  ],
+  "acces": {
+   "entree": "plain-pied",
+   "source": "https://acceslibre.beta.gouv.fr/app/89-sens/a/cafeteria/erp/brasserie-larche/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "89-saint-pere-brasserie-de-vezelay",
@@ -22976,7 +23514,12 @@
     "source": "https://www.fayyar.fr/",
     "verifieLe": "2026-10-22"
    }
-  ]
+  ],
+  "acces": {
+   "entree": "plain-pied",
+   "source": "https://acceslibre.beta.gouv.fr/app/89-saint-bris-le-vineux/a/cafeteria/erp/fayyar/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "89-avallon-tipsip-brewing",
@@ -23405,7 +23948,12 @@
     "source": "https://www.montagnes-du-jura.fr/vente-de-produits-regionaux/brasserie-hoptimalt",
     "verifieLe": "2026-10-26"
    }
-  ]
+  ],
+  "acces": {
+   "entree": "plain-pied",
+   "source": "https://acceslibre.beta.gouv.fr/app/39-clairvaux-les-lacs/a/cafeteria/erp/brasserie-artisanale-hoptimalt/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "39-orgelet-brasserie-l-origine-du-monde",
@@ -23919,7 +24467,12 @@
     "source": "https://laserpentine.co/",
     "verifieLe": "2026-12-27"
    }
-  ]
+  ],
+  "acces": {
+   "entree": "plain-pied",
+   "source": "https://acceslibre.beta.gouv.fr/app/04-cereste-en-luberon/a/cafeteria/erp/brasserie-artisanale-la-serpentine/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "04-esparron-de-verdon-brasseur-du-verdon",
@@ -24633,7 +25186,12 @@
     "source": "https://cotedazurfrance.fr/offres/brasserie-lazureenne-grasse-fr-3021414/",
     "verifieLe": "2026-10-27"
    }
-  ]
+  ],
+  "acces": {
+   "entree": "plain-pied",
+   "source": "https://acceslibre.beta.gouv.fr/app/06-grasse/a/cafeteria/erp/brasserie-lazureenne/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "06-nice-brasserie-bleue",
@@ -25895,7 +26453,12 @@
     "source": "https://www.labieredesilesdor.fr/",
     "verifieLe": "2026-10-27"
    }
-  ]
+  ],
+  "acces": {
+   "entree": "plain-pied",
+   "source": "https://acceslibre.beta.gouv.fr/app/83-hyeres/a/cafeteria/erp/la-biere-des-iles-dor/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "83-saint-raphael-les-brasseurs-de-l-esterel",
@@ -25988,7 +26551,13 @@
     "source": "https://www.bieredelarade.com",
     "verifieLe": "2026-10-27"
    }
-  ]
+  ],
+  "acces": {
+   "entree": "plain-pied",
+   "toilettes": "adaptees",
+   "source": "https://acceslibre.beta.gouv.fr/app/83-toulon/a/cafeteria/erp/biere-de-la-rade/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "83-neoules-brasserie-artisanale-la-blonde-et-la-brune",
@@ -26171,7 +26740,12 @@
     "source": "https://brasseriedesmaures.com/",
     "verifieLe": "2026-10-27"
    }
-  ]
+  ],
+  "acces": {
+   "entree": "plain-pied",
+   "source": "https://acceslibre.beta.gouv.fr/app/83-bormes-les-mimosas/a/cafeteria/erp/brasserie-des-maures/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "83-carces-le-brasseur-varois",
@@ -26251,7 +26825,12 @@
     "source": "https://www.la-provence-verte.net/activites/terroir-carces-le-brasseur-varois_2514.html",
     "verifieLe": "2026-10-27"
    }
-  ]
+  ],
+  "acces": {
+   "entree": "plain-pied",
+   "source": "https://acceslibre.beta.gouv.fr/app/83-carces/a/cafeteria/erp/le-brasseur-varois/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "83-cotignac-la-tuf-le-tailleur-de-bieres",
@@ -26291,7 +26870,12 @@
   "src": "https://provence-alpes-cotedazur.com/que-faire/vin-et-gastronomie/toutes-les-activites-vin-et-gastronomie/brasserie-neuja-saint-mandrier-sur-mer-fr-3900509/",
   "coordPrecision": "osm",
   "beers": [],
-  "verifieLe": "2026-10-27"
+  "verifieLe": "2026-10-27",
+  "acces": {
+   "entree": "plain-pied",
+   "source": "https://acceslibre.beta.gouv.fr/app/83-saint-mandrier-sur-mer/a/cafeteria/erp/neuja-brasserie-brewpub/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "83-la-seyne-sur-mer-brasserie-la-cig",
@@ -26564,7 +27148,12 @@
     "source": "https://brasserie-luberon.com/nous-rencontrer",
     "verifieLe": "2026-10-27"
    }
-  ]
+  ],
+  "acces": {
+   "entree": "plain-pied",
+   "source": "https://acceslibre.beta.gouv.fr/app/84-pertuis/a/cafeteria/erp/brasserie-artisanale-du-luberon/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "84-carpentras-brasserie-artisanale-du-mont-ventoux",
@@ -26662,7 +27251,12 @@
     "source": "https://www.brasserie-ventoux.com/nos-boutiques",
     "verifieLe": "2026-10-27"
    }
-  ]
+  ],
+  "acces": {
+   "entree": "plain-pied",
+   "source": "https://acceslibre.beta.gouv.fr/app/84-carpentras/a/cafeteria/erp/brasserie-artisanale-du-mont-ventoux/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "84-l-isle-sur-la-sorgue-la-dejantee",
@@ -27015,7 +27609,12 @@
     "source": "https://www.provenceguide.com/producteurs/luberon/les-ouailles-du-luberon/provence-6449808-1.html",
     "verifieLe": "2026-10-27"
    }
-  ]
+  ],
+  "acces": {
+   "entree": "plain-pied",
+   "source": "https://acceslibre.beta.gouv.fr/app/84-cheval-blanc/a/cafeteria/erp/les-ouailles-du-luberon/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "84-l-isle-sur-la-sorgue-brasseur-de-l-isle-sur-la-sorgue",
@@ -27412,6 +28011,12 @@
    "site": "https://www.walpine.fr",
    "source": "https://www.walpine.fr",
    "verifieLe": "2026-10-27"
+  },
+  "acces": {
+   "entree": "plain-pied",
+   "toilettes": "adaptees",
+   "source": "https://acceslibre.beta.gouv.fr/app/05-saint-jean-saint-nicolas/a/cafeteria/erp/brasserie-walpine/",
+   "verifieLe": "2026-12-27"
   }
  },
  {
@@ -27621,7 +28226,12 @@
     "source": "https://www.brasserieducastellet.com",
     "verifieLe": "2026-10-27"
    }
-  ]
+  ],
+  "acces": {
+   "entree": "plain-pied",
+   "source": "https://acceslibre.beta.gouv.fr/app/83-signes/a/cafeteria/erp/brasserie-du-castellet/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "84-pertuis-la-brasserie-interdite",
@@ -27846,7 +28456,12 @@
     "source": "https://www.brasserieles3loups.fr/contact/",
     "verifieLe": "2026-12-27"
    }
-  ]
+  ],
+  "acces": {
+   "entree": "plain-pied",
+   "source": "https://acceslibre.beta.gouv.fr/app/02-trelou-sur-marne/a/cafeteria/erp/brasserie-les-3-loups/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "02-laon-brasserie-de-la-montagne-couronnee",
@@ -27890,6 +28505,13 @@
    "site": "https://brasserie-bmc.fr/",
    "source": "https://brasserie-bmc.fr/",
    "verifieLe": "2026-10-28"
+  },
+  "acces": {
+   "entree": "marches",
+   "marches": 3,
+   "toilettes": "adaptees",
+   "source": "https://acceslibre.beta.gouv.fr/app/02-laon/a/cafeteria/erp/brasserie-de-la-montagne-couronnee/",
+   "verifieLe": "2026-12-27"
   }
  },
  {
@@ -27913,6 +28535,12 @@
    "site": "https://www.brasserie-felicite.fr",
    "source": "https://www.brasserie-felicite.fr",
    "verifieLe": "2026-10-28"
+  },
+  "acces": {
+   "entree": "plain-pied",
+   "toilettes": "classiques",
+   "source": "https://acceslibre.beta.gouv.fr/app/60-montagny-sainte-felicite/a/cafeteria/erp/brasserie-felicite/",
+   "verifieLe": "2026-12-27"
   }
  },
  {
@@ -28016,6 +28644,11 @@
    "site": "http://brasseriecastelain.com/",
    "source": "http://brasseriecastelain.com/",
    "verifieLe": "2026-10-28"
+  },
+  "acces": {
+   "entree": "plain-pied",
+   "source": "https://acceslibre.beta.gouv.fr/app/62-benifontaine/a/cafeteria/erp/brasserie-castelain/",
+   "verifieLe": "2026-12-27"
   }
  },
  {
@@ -28092,7 +28725,13 @@
     "source": "https://www.page24.fr/nous-visiter",
     "verifieLe": "2026-10-28"
    }
-  ]
+  ],
+  "acces": {
+   "entree": "plain-pied",
+   "toilettes": "adaptees",
+   "source": "https://acceslibre.beta.gouv.fr/app/62-aix-noulette/a/cafeteria/erp/brasserie-saint-germainpage-24/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "62-arques-brasserie-goudale",
@@ -28347,7 +28986,13 @@
     "source": "https://brasseriedemai.fr",
     "verifieLe": "2026-12-27"
    }
-  ]
+  ],
+  "acces": {
+   "entree": "plain-pied",
+   "toilettes": "adaptees",
+   "source": "https://acceslibre.beta.gouv.fr/app/62-carvin/a/cafeteria/erp/brasserie-de-mai/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "62-carvin-wattbeer-la-drache",
@@ -28800,7 +29445,13 @@
     "source": "https://monsieurpaon.fr",
     "verifieLe": "2026-10-29"
    }
-  ]
+  ],
+  "acces": {
+   "entree": "plain-pied",
+   "toilettes": "aucune",
+   "source": "https://acceslibre.beta.gouv.fr/app/59-lille/a/cafeteria/erp/monsieur-paon/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "59-saint-sylvestre-cappel-brasserie-de-saint-sylvestre-3-monts",
@@ -28927,6 +29578,11 @@
    "site": "https://lachoulette.com",
    "source": "https://lachoulette.com/contact/",
    "verifieLe": "2026-10-29"
+  },
+  "acces": {
+   "entree": "plain-pied",
+   "source": "https://acceslibre.beta.gouv.fr/app/59-hordain/a/cafeteria/erp/brasserie-la-choulette-sarl/",
+   "verifieLe": "2026-12-27"
   }
  },
  {
@@ -29233,7 +29889,13 @@
     "source": "https://www.brasserieaubaron.com/",
     "verifieLe": "2026-10-29"
    }
-  ]
+  ],
+  "acces": {
+   "entree": "plain-pied",
+   "toilettes": "adaptees",
+   "source": "https://acceslibre.beta.gouv.fr/app/59-gussignies/a/cafeteria/erp/brasserie-au-baron/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "59-herlies-brasserie-breweppes",
@@ -29299,6 +29961,11 @@
    "site": "https://brasseriedessources.fr",
    "source": "https://brasseriedessources.fr/contact/",
    "verifieLe": "2026-10-29"
+  },
+  "acces": {
+   "entree": "plain-pied",
+   "source": "https://acceslibre.beta.gouv.fr/app/59-saint-amand-les-eaux/a/cafeteria/erp/brasserie-des-sources/",
+   "verifieLe": "2026-12-27"
   }
  },
  {
@@ -29366,7 +30033,12 @@
     "source": "https://www.brasseriedupaysflamand.com/nos-etablissements/",
     "verifieLe": "2026-10-29"
    }
-  ]
+  ],
+  "acces": {
+   "entree": "plain-pied",
+   "source": "https://acceslibre.beta.gouv.fr/app/59-merville/a/cafeteria/erp/brasserie-du-pays-flamand/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "59-ennevelin-brasserie-du-pave",
@@ -29622,6 +30294,12 @@
    "site": "https://brasserie-hardy.fr",
    "source": "https://brasserie-hardy.fr",
    "verifieLe": "2026-10-29"
+  },
+  "acces": {
+   "entree": "plain-pied",
+   "toilettes": "adaptees",
+   "source": "https://acceslibre.beta.gouv.fr/app/59-quesnoy-sur-deule/a/restaurant/erp/micro-brasserie-hardy/",
+   "verifieLe": "2026-12-27"
   }
  },
  {
@@ -29765,7 +30443,12 @@
     "source": "https://diabinte.fr",
     "verifieLe": "2026-12-27"
    }
-  ]
+  ],
+  "acces": {
+   "entree": "plain-pied",
+   "source": "https://acceslibre.beta.gouv.fr/app/59-bray-dunes/a/cafeteria/erp/brasserie-des-dunes-de-flandre/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "59-roncq-brasserie-lilloise",
@@ -30642,7 +31325,13 @@
     "source": "https://www.brasseriefivescail.com",
     "verifieLe": "2026-12-27"
    }
-  ]
+  ],
+  "acces": {
+   "entree": "plain-pied",
+   "toilettes": "adaptees",
+   "source": "https://acceslibre.beta.gouv.fr/app/59-lille/a/cafeteria/erp/brasserie-fives-cail/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "59-roubaix-brasserie-brewbaix",
@@ -30711,7 +31400,12 @@
     "source": "https://www.brewbaix.com/taproom/",
     "verifieLe": "2026-10-29"
    }
-  ]
+  ],
+  "acces": {
+   "entree": "plain-pied",
+   "source": "https://acceslibre.beta.gouv.fr/app/59-roubaix/a/cafeteria/erp/brasserie-brewbaix/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "59-marquette-lez-lille-aux-enfants-terribles",
@@ -30848,7 +31542,13 @@
     "source": "https://soqueebrewing.fr/contact",
     "verifieLe": "2026-10-29"
    }
-  ]
+  ],
+  "acces": {
+   "entree": "plain-pied",
+   "toilettes": "classiques",
+   "source": "https://acceslibre.beta.gouv.fr/app/75-paris/a/cafeteria/erp/romain-dhainaut/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "75-paris-brasserie-la-baleine",
@@ -31380,7 +32080,12 @@
     "source": "https://outland-beer.com",
     "verifieLe": "2026-10-29"
    }
-  ]
+  ],
+  "acces": {
+   "entree": "plain-pied",
+   "source": "https://acceslibre.beta.gouv.fr/app/94-fontenay-sous-bois/a/cafeteria/erp/brasserie-outland/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "94-alfortville-l-alfortvillaise",
@@ -31456,7 +32161,12 @@
     "source": "https://lalfortvillaise.com/a-propos/",
     "verifieLe": "2026-10-29"
    }
-  ]
+  ],
+  "acces": {
+   "entree": "plain-pied",
+   "source": "https://acceslibre.beta.gouv.fr/app/94-alfortville/a/cafeteria/erp/lalfortvillaise/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "77-mondreville-la-gatine",
@@ -31645,7 +32355,12 @@
     "source": "https://brasserie-parisis.com/la-boutique/",
     "verifieLe": "2026-12-27"
    }
-  ]
+  ],
+  "acces": {
+   "entree": "plain-pied",
+   "source": "https://acceslibre.beta.gouv.fr/app/77-combs-la-ville/a/cafeteria/erp/brasserie-parisis/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "77-meaux-brasserie-de-meaux",
@@ -31687,7 +32402,12 @@
     "source": "http://www.brasseriedemeaux.com/",
     "verifieLe": "2026-10-30"
    }
-  ]
+  ],
+  "acces": {
+   "entree": "plain-pied",
+   "source": "https://acceslibre.beta.gouv.fr/app/77-meaux/a/cafeteria/erp/brasserie-de-meaux/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "77-pontault-combault-l-instant",
@@ -31710,6 +32430,12 @@
    "site": "https://bieres-linstant.fr/",
    "source": "https://bieres-linstant.fr/",
    "verifieLe": "2026-10-30"
+  },
+  "acces": {
+   "entree": "plain-pied",
+   "toilettes": "adaptees",
+   "source": "https://acceslibre.beta.gouv.fr/app/77-pontault-combault/a/cafeteria/erp/linstant-brasserie-artisanale/",
+   "verifieLe": "2026-12-27"
   }
  },
  {
@@ -31790,7 +32516,12 @@
     "source": "https://www.brasserierabourdin.com/",
     "verifieLe": "2026-10-30"
    }
-  ]
+  ],
+  "acces": {
+   "entree": "plain-pied",
+   "source": "https://acceslibre.beta.gouv.fr/app/77-courpalay/a/cafeteria/erp/brasserie-rabourdin/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "77-boissise-la-bertrand-brasserie-des-grottes",
@@ -31826,7 +32557,12 @@
     "source": "https://www.visitparisregion.com/fr/brasserie-des-grottes",
     "verifieLe": "2026-10-30"
    }
-  ]
+  ],
+  "acces": {
+   "entree": "plain-pied",
+   "source": "https://acceslibre.beta.gouv.fr/app/77-boissise-la-bertrand/a/cafeteria/erp/brasserie-des-grottes/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "77-provins-la-biere-de-provins",
@@ -31897,7 +32633,13 @@
     "source": "https://labieredeprovins.com/contact",
     "verifieLe": "2026-10-30"
    }
-  ]
+  ],
+  "acces": {
+   "entree": "plain-pied",
+   "toilettes": "adaptees",
+   "source": "https://acceslibre.beta.gouv.fr/app/77-provins/a/cafeteria/erp/la-biere-de-provins/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "77-moret-loing-et-orvanne-les-bieres-de-papa",
@@ -32075,7 +32817,13 @@
     "source": "https://www.brasserievolcelest.fr/contact/",
     "verifieLe": "2026-10-30"
    }
-  ]
+  ],
+  "acces": {
+   "entree": "plain-pied",
+   "toilettes": "adaptees",
+   "source": "https://acceslibre.beta.gouv.fr/app/78-le-perray-en-yvelines/a/cafeteria/erp/brasserie-volcelest/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "78-sartrouville-la-p-tite-soeur",
@@ -32795,7 +33543,13 @@
     "source": "https://brasseriedorville.com/contact/",
     "verifieLe": "2026-10-30"
    }
-  ]
+  ],
+  "acces": {
+   "entree": "plain-pied",
+   "toilettes": "adaptees",
+   "source": "https://acceslibre.beta.gouv.fr/app/95-louvres/a/restaurant/erp/brasserie-dorville/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "95-themericourt-ferme-brasserie-du-vexin",
@@ -32857,7 +33611,12 @@
     "source": "https://www.biere-du-vexin.com/la-boutique-les-horaires/",
     "verifieLe": "2026-10-30"
    }
-  ]
+  ],
+  "acces": {
+   "entree": "plain-pied",
+   "source": "https://acceslibre.beta.gouv.fr/app/95-themericourt/a/cafeteria/erp/ferme-brasserie-du-vexin/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "95-deuil-la-barre-terrabiere",
@@ -32933,7 +33692,15 @@
     "source": "https://brasserie-terrabiere.com",
     "verifieLe": "2026-10-30"
    }
-  ]
+  ],
+  "acces": {
+   "entree": "marches",
+   "marches": 1,
+   "rampe": "amovible",
+   "toilettes": "adaptees",
+   "source": "https://acceslibre.beta.gouv.fr/app/95-deuil-la-barre/a/cafeteria/erp/terrabiere/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "08-launois-sur-vence-ardwen",
@@ -33012,7 +33779,12 @@
   "src": "https://www.ardennes.com/producteur/brasserie-de-montherme/",
   "coordPrecision": "address",
   "beers": [],
-  "verifieLe": "2026-10-31"
+  "verifieLe": "2026-10-31",
+  "acces": {
+   "entree": "plain-pied",
+   "source": "https://acceslibre.beta.gouv.fr/app/08-montherme/a/cafeteria/erp/brasserie-de-montherme/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "08-neuflize-brasserie-chinco",
@@ -33409,7 +34181,12 @@
     "source": "https://www.aube-champagne.com/en/poi/brasserie-jumie/",
     "verifieLe": "2026-10-31"
    }
-  ]
+  ],
+  "acces": {
+   "entree": "plain-pied",
+   "source": "https://acceslibre.beta.gouv.fr/app/10-bucheres/a/restauration-rapide/erp/brasserie-jumie/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "51-reims-senses-brewing",
@@ -34220,7 +34997,13 @@
     "source": "https://www.brasseriecheval.fr/contact/",
     "verifieLe": "2026-12-27"
    }
-  ]
+  ],
+  "acces": {
+   "entree": "plain-pied",
+   "toilettes": "adaptees",
+   "source": "https://acceslibre.beta.gouv.fr/app/54-toul/a/cafeteria/erp/brasserie-cheval-2/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "54-liverdun-the-piggy-brewing-company",
@@ -34306,7 +35089,12 @@
     "source": "https://www.thepiggybrewingcompany.com/contact",
     "verifieLe": "2026-10-31"
    }
-  ]
+  ],
+  "acces": {
+   "entree": "plain-pied",
+   "source": "https://acceslibre.beta.gouv.fr/app/54-liverdun/a/cafeteria/erp/the-piggy-brewing-company/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "54-maxeville-hoppy-road",
@@ -34569,7 +35357,12 @@
     "source": "http://www.bieres-ladoncourt.fr",
     "verifieLe": "2026-12-27"
    }
-  ]
+  ],
+  "acces": {
+   "entree": "plain-pied",
+   "source": "https://acceslibre.beta.gouv.fr/app/54-doncourt-les-longuyon/a/cafeteria/erp/brasserie-zythomaniacs-bieres-la-doncourt/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "54-vandoeuvre-les-nancy-brasserie-d-austrasie",
@@ -34808,6 +35601,11 @@
    "site": "http://www.brasseriecoincoin.fr/",
    "source": "http://www.brasseriecoincoin.fr/contact.html",
    "verifieLe": "2026-10-31"
+  },
+  "acces": {
+   "entree": "plain-pied",
+   "source": "https://acceslibre.beta.gouv.fr/app/54-menil-la-tour/a/cafeteria/erp/brasserie-coincoin/",
+   "verifieLe": "2026-12-27"
   }
  },
  {
@@ -34860,7 +35658,13 @@
     "source": "https://grenaille.fr",
     "verifieLe": "2026-12-27"
    }
-  ]
+  ],
+  "acces": {
+   "entree": "plain-pied",
+   "toilettes": "adaptees",
+   "source": "https://acceslibre.beta.gouv.fr/app/54-rosieres-aux-salines/a/cafeteria/erp/brasserie-grenaille/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "54-praye-okabeer",
@@ -34926,6 +35730,11 @@
    "site": "https://www.brasseriedelasaulx.fr",
    "source": "https://www.brasseriedelasaulx.fr/points-de-vente/",
    "verifieLe": "2026-10-31"
+  },
+  "acces": {
+   "entree": "plain-pied",
+   "source": "https://acceslibre.beta.gouv.fr/app/55-morley/a/cafeteria/erp/brasserie-de-la-saulx/",
+   "verifieLe": "2026-12-27"
   }
  },
  {
@@ -35027,7 +35836,13 @@
     "source": "https://brasserie-hopfarmer.fr",
     "verifieLe": "2026-10-31"
    }
-  ]
+  ],
+  "acces": {
+   "entree": "plain-pied",
+   "toilettes": "classiques",
+   "source": "https://acceslibre.beta.gouv.fr/app/55-grimaucourt-pres-sampigny/a/cafeteria/erp/brasserie-hop-farmer/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "57-jury-la-biere-de-metz",
@@ -35097,7 +35912,12 @@
     "source": "https://www.labieredemetz.fr/contact",
     "verifieLe": "2026-10-31"
    }
-  ]
+  ],
+  "acces": {
+   "entree": "plain-pied",
+   "source": "https://acceslibre.beta.gouv.fr/app/57-jury/a/cafeteria/erp/la-biere-de-metz/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "57-vahl-les-benestroff-la-grenouille-assoiffee",
@@ -35318,7 +36138,13 @@
     "source": "https://brasseriepapyllon.com/clickcollect/",
     "verifieLe": "2026-12-27"
    }
-  ]
+  ],
+  "acces": {
+   "entree": "plain-pied",
+   "toilettes": "adaptees",
+   "source": "https://acceslibre.beta.gouv.fr/app/57-sierck-les-bains/a/cafeteria/erp/brasserie-papyllon/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "57-forbach-brasserie-galibot",
@@ -35360,7 +36186,13 @@
     "source": "https://galibot-taproom.com",
     "verifieLe": "2026-10-31"
    }
-  ]
+  ],
+  "acces": {
+   "entree": "plain-pied",
+   "toilettes": "adaptees",
+   "source": "https://acceslibre.beta.gouv.fr/app/57-forbach/a/cafeteria/erp/brasserie-galibot/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "57-bibiche-brasserie-regal-potes",
@@ -35383,6 +36215,11 @@
    "site": "https://www.brasserie-regal-potes.com/",
    "source": "https://www.brasserie-regal-potes.com/",
    "verifieLe": "2026-10-31"
+  },
+  "acces": {
+   "entree": "plain-pied",
+   "source": "https://acceslibre.beta.gouv.fr/app/57-bibiche/a/cafeteria/erp/brasserie-regalpotes/",
+   "verifieLe": "2026-12-27"
   }
  },
  {
@@ -35504,7 +36341,12 @@
   "src": "https://ot-molsheim-mutzig.com/en/fiche-sit/F218008992_micro-brasserie-laltenbiere-dorlisheim-en",
   "coordPrecision": "address",
   "beers": [],
-  "verifieLe": "2026-11-03"
+  "verifieLe": "2026-11-03",
+  "acces": {
+   "entree": "plain-pied",
+   "source": "https://acceslibre.beta.gouv.fr/app/67-dorlisheim/a/cafeteria/erp/laltenbiere/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "67-saverne-brasserie-licorne",
@@ -35603,7 +36445,13 @@
     "source": "https://www.biere-perle.com/",
     "verifieLe": "2026-11-03"
    }
-  ]
+  ],
+  "acces": {
+   "entree": "plain-pied",
+   "toilettes": "aucune",
+   "source": "https://acceslibre.beta.gouv.fr/app/67-strasbourg/a/cafeteria/erp/bieres-artisanales-perle/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "67-matzenheim-matten",
@@ -35679,6 +36527,12 @@
    "site": "https://www.la-merciere.fr",
    "source": "https://www.la-merciere.fr",
    "verifieLe": "2026-11-03"
+  },
+  "acces": {
+   "entree": "plain-pied",
+   "toilettes": "adaptees",
+   "source": "https://acceslibre.beta.gouv.fr/app/67-cosswiller/a/cafeteria/erp/brasserie-la-merciere/",
+   "verifieLe": "2026-12-27"
   }
  },
  {
@@ -35723,6 +36577,12 @@
    "site": "https://brasseurs-du-ried.fr/",
    "source": "https://brasseurs-du-ried.fr/",
    "verifieLe": "2026-11-03"
+  },
+  "acces": {
+   "entree": "plain-pied",
+   "toilettes": "adaptees",
+   "source": "https://acceslibre.beta.gouv.fr/app/67-muttersholtz/a/restaurant/erp/les-brasseurs-du-ried/",
+   "verifieLe": "2026-12-27"
   }
  },
  {
@@ -35860,7 +36720,12 @@
     "source": "https://www.labbb.fr",
     "verifieLe": "2026-11-03"
    }
-  ]
+  ],
+  "acces": {
+   "entree": "plain-pied",
+   "source": "https://acceslibre.beta.gouv.fr/app/67-bernardswiller/a/cafeteria/erp/brasserie-bucher-bernardswiller/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "67-alteckendorf-brasserie-blueme",
@@ -35896,7 +36761,12 @@
     "source": "https://brasserie.blueme.fr/",
     "verifieLe": "2026-11-03"
    }
-  ]
+  ],
+  "acces": {
+   "entree": "plain-pied",
+   "source": "https://acceslibre.beta.gouv.fr/app/67-alteckendorf/a/cafeteria/erp/brasserie-blueme/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "67-plobsheim-brassin-des-frangins",
@@ -35944,7 +36814,12 @@
     "source": "https://brassindesfrangins.fr/pages/biere-artisanale-alsace-contact",
     "verifieLe": "2026-12-27"
    }
-  ]
+  ],
+  "acces": {
+   "entree": "plain-pied",
+   "source": "https://acceslibre.beta.gouv.fr/app/67-plobsheim/a/cafeteria/erp/brassin-des-frangins/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "67-altwiller-brasserie-le-centieme-singe",
@@ -36238,7 +37113,12 @@
     "source": "https://brasserie-bendorf.fr/contact/",
     "verifieLe": "2026-12-27"
    }
-  ]
+  ],
+  "acces": {
+   "entree": "plain-pied",
+   "source": "https://acceslibre.beta.gouv.fr/app/67-strasbourg/a/cafeteria/erp/brasserie-bendorf/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "67-russ-brobrew",
@@ -36363,7 +37243,13 @@
     "source": "https://brasserie-semblables.fr/contact",
     "verifieLe": "2026-12-27"
    }
-  ]
+  ],
+  "acces": {
+   "entree": "plain-pied",
+   "toilettes": "classiques",
+   "source": "https://acceslibre.beta.gouv.fr/app/67-mietesheim/a/cafeteria/erp/brasserie-les-semblables/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "67-mundolsheim-mogwai-beer-company",
@@ -36572,7 +37458,13 @@
     "source": "https://www.brasserie-timothys.com",
     "verifieLe": "2026-11-03"
    }
-  ]
+  ],
+  "acces": {
+   "entree": "plain-pied",
+   "toilettes": "adaptees",
+   "source": "https://acceslibre.beta.gouv.fr/app/68-eguisheim/a/cafeteria/erp/timothys-le-brasseur-du-pape/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "68-lapoutroie-brasserie-du-pays-welche",
@@ -36871,7 +37763,13 @@
     "source": "https://paysdebarr.fr/en/our-favourites/detail/252002056",
     "verifieLe": "2026-11-03"
    }
-  ]
+  ],
+  "acces": {
+   "entree": "plain-pied",
+   "toilettes": "adaptees",
+   "source": "https://acceslibre.beta.gouv.fr/app/68-saint-louis/a/cafeteria/erp/brasserie-de-saint-louis/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "68-colmar-brasserie-sainte-cru",
@@ -36996,7 +37894,15 @@
     "source": "https://sainte-cru.com",
     "verifieLe": "2026-11-03"
    }
-  ]
+  ],
+  "acces": {
+   "entree": "marches",
+   "marches": 3,
+   "rampe": "fixe",
+   "toilettes": "adaptees",
+   "source": "https://acceslibre.beta.gouv.fr/app/68-colmar/a/cafeteria/erp/brasserie-st-cru/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "68-vogelgrun-brasserie-saint-alphonse",
@@ -37107,7 +38013,13 @@
     "source": "https://bieredurhin.com/contact/",
     "verifieLe": "2026-12-27"
    }
-  ]
+  ],
+  "acces": {
+   "entree": "plain-pied",
+   "toilettes": "adaptees",
+   "source": "https://acceslibre.beta.gouv.fr/app/68-morschwiller-le-bas/a/cafeteria/erp/brasserie-du-rhin/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "68-muhlbach-sur-munster-brasserie-du-marcaire",
@@ -37712,7 +38624,12 @@
     "source": "https://labrasseriedesbuissons.wordpress.com/",
     "verifieLe": "2026-11-03"
    }
-  ]
+  ],
+  "acces": {
+   "entree": "plain-pied",
+   "source": "https://acceslibre.beta.gouv.fr/app/88-rupt-sur-moselle/a/cafeteria/erp/la-brasserie-des-buissons/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "88-gerardmer-brasserie-la-geromoise",
@@ -37756,6 +38673,12 @@
    "site": "https://www.lageromoise.fr/",
    "source": "https://www.lageromoise.fr/",
    "verifieLe": "2026-11-03"
+  },
+  "acces": {
+   "entree": "plain-pied",
+   "toilettes": "adaptees",
+   "source": "https://acceslibre.beta.gouv.fr/app/88-gerardmer/a/cafeteria/erp/la-geromoise/",
+   "verifieLe": "2026-12-27"
   }
  },
  {
@@ -37876,7 +38799,13 @@
     "source": "https://lafouillotte.fr/taproom/",
     "verifieLe": "2026-11-03"
    }
-  ]
+  ],
+  "acces": {
+   "entree": "plain-pied",
+   "toilettes": "adaptees",
+   "source": "https://acceslibre.beta.gouv.fr/app/88-epinal/a/cafeteria/erp/brasserie-la-fouillotte/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "88-senones-l-opercule",
@@ -37951,7 +38880,13 @@
     "source": "https://www.lopercule.fr/content/12-visiter-la-brasserie",
     "verifieLe": "2026-11-03"
    }
-  ]
+  ],
+  "acces": {
+   "entree": "plain-pied",
+   "toilettes": "aucune",
+   "source": "https://acceslibre.beta.gouv.fr/app/88-senones/a/cafeteria/erp/lopercule/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "88-bertrimoutier-brasserie-la-bourlingueuse",
@@ -38101,7 +39036,13 @@
     "source": "https://www.brasserie-ladebauche.com/",
     "verifieLe": "2026-11-06"
    }
-  ]
+  ],
+  "acces": {
+   "entree": "plain-pied",
+   "toilettes": "adaptees",
+   "source": "https://acceslibre.beta.gouv.fr/app/16-angouleme/a/cafeteria/erp/brasserie-la-debauche/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "16-paizay-naudouin-embourie-charentales",
@@ -38254,7 +39195,13 @@
     "source": "https://brasseriejukebox.com/",
     "verifieLe": "2026-12-27"
    }
-  ]
+  ],
+  "acces": {
+   "entree": "plain-pied",
+   "toilettes": "adaptees",
+   "source": "https://acceslibre.beta.gouv.fr/app/16-cognac/a/cafeteria/erp/brasserie-jukebox/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "16-salles-lavalette-la-nouge",
@@ -38711,7 +39658,13 @@
   "src": "https://www.royanatlantique.fr/en/producteurs-locaux/brasserie-des-3-phares-royan/",
   "coordPrecision": "address",
   "beers": [],
-  "verifieLe": "2026-11-06"
+  "verifieLe": "2026-11-06",
+  "acces": {
+   "entree": "plain-pied",
+   "toilettes": "adaptees",
+   "source": "https://acceslibre.beta.gouv.fr/app/17-royan/a/cafeteria/erp/brasserie-des-3-phares/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "17-arvert-brasserie-de-la-presqu-ile-d-arvert",
@@ -38728,7 +39681,13 @@
   "src": "https://www.royanatlantique.fr/en/local-producers/brasserie-of-the-presquile-darvert-arvert/",
   "coordPrecision": "address",
   "beers": [],
-  "verifieLe": "2026-11-06"
+  "verifieLe": "2026-11-06",
+  "acces": {
+   "entree": "plain-pied",
+   "toilettes": "adaptees",
+   "source": "https://acceslibre.beta.gouv.fr/app/17-arvert/a/cafeteria/erp/brasserie-de-la-presquile-darvert/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "19-uzerche-brasserie-de-la-vezere",
@@ -39030,6 +39989,12 @@
    "site": "https://www.brasserieducausse.fr/",
    "source": "https://www.brasserieducausse.fr/",
    "verifieLe": "2026-11-06"
+  },
+  "acces": {
+   "entree": "plain-pied",
+   "toilettes": "adaptees",
+   "source": "https://acceslibre.beta.gouv.fr/app/19-larche/a/cafeteria/erp/brasserie-du-causse/",
+   "verifieLe": "2026-12-27"
   }
  },
  {
@@ -39112,7 +40077,13 @@
     "source": "https://www.brasserielakreuze.fr/",
     "verifieLe": "2026-11-06"
    }
-  ]
+  ],
+  "acces": {
+   "entree": "plain-pied",
+   "toilettes": "adaptees",
+   "source": "https://acceslibre.beta.gouv.fr/app/23-anzeme/a/cafeteria/erp/brasserie-la-kreuze/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "23-la-souterraine-brasserie-sostra",
@@ -39276,7 +40247,12 @@
     "source": "https://www.brasserieduplateau.fr/contact/",
     "verifieLe": "2026-12-27"
    }
-  ]
+  ],
+  "acces": {
+   "entree": "plain-pied",
+   "source": "https://acceslibre.beta.gouv.fr/app/23-aubusson/a/cafeteria/erp/brasserie-du-plateau/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "23-gueret-brasserie-des-monts-de-gueret",
@@ -39413,6 +40389,11 @@
    "site": "https://www.lalutine.com",
    "source": "https://www.dordogne-perigord-tourisme.fr/offres/brasserie-la-lutine-limeuil-fr-2941105/",
    "verifieLe": "2026-11-06"
+  },
+  "acces": {
+   "entree": "plain-pied",
+   "source": "https://acceslibre.beta.gouv.fr/app/24-limeuil/a/cafeteria/erp/brasserie-la-lutine/",
+   "verifieLe": "2026-12-27"
   }
  },
  {
@@ -39633,6 +40614,11 @@
    "site": "https://brasserielalibellule.fr/",
    "source": "https://brasserielalibellule.fr/",
    "verifieLe": "2026-11-06"
+  },
+  "acces": {
+   "entree": "plain-pied",
+   "source": "https://acceslibre.beta.gouv.fr/app/24-bergerac/a/cafeteria/erp/brasserie-la-libellule/",
+   "verifieLe": "2026-12-27"
   }
  },
  {
@@ -39721,7 +40707,12 @@
   "src": "https://en.visitlimousin.com/discover-en/tasty-limousin-specialities/brasserie-lemovice-razes-razes-en-4447683",
   "coordPrecision": "address",
   "beers": [],
-  "verifieLe": "2026-11-06"
+  "verifieLe": "2026-11-06",
+  "acces": {
+   "entree": "plain-pied",
+   "source": "https://acceslibre.beta.gouv.fr/app/87-razes/a/cafeteria/erp/brasserie-artisanale-lemovice/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "87-saint-bonnet-de-bellac-brasserie-de-bel-air-la-bergere",
@@ -39774,6 +40765,11 @@
    "tel": "05 55 68 26 93",
    "site": "https://www.brasseriedebelair.fr/",
    "source": "https://en.visitlimousin.com/discover-en/tasty-limousin-specialities/biere-bio-brasserie-de-bel-air-saint-bonnet-de-bellac-en-4130739/",
+   "verifieLe": "2026-12-27"
+  },
+  "acces": {
+   "entree": "plain-pied",
+   "source": "https://acceslibre.beta.gouv.fr/app/87-saint-bonnet-de-bellac/a/cafeteria/erp/brasserie-de-bel-air-la-bergere/",
    "verifieLe": "2026-12-27"
   }
  },
@@ -39840,6 +40836,11 @@
    "tel": "09 54 42 75 23",
    "source": "https://en.visitlimousin.com/touristic_sheet/brasserie-la-stour-rilhac-lastours-en-6004130/",
    "verifieLe": "2026-11-06"
+  },
+  "acces": {
+   "entree": "plain-pied",
+   "source": "https://acceslibre.beta.gouv.fr/app/87-rilhac-lastours/a/cafeteria/erp/brasserie-la-stour/",
+   "verifieLe": "2026-12-27"
   }
  },
  {
@@ -39962,7 +40963,13 @@
     "source": "https://www.gasconha.fr/",
     "verifieLe": "2026-11-06"
    }
-  ]
+  ],
+  "acces": {
+   "entree": "plain-pied",
+   "toilettes": "adaptees",
+   "source": "https://acceslibre.beta.gouv.fr/app/33-pessac/a/cafeteria/erp/brasserie-artisanale-gasconha/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "33-le-bouscat-brasserie-mascaret",
@@ -40005,6 +41012,12 @@
    "tel": "09 81 11 12 26",
    "site": "https://www.bieremascaret.com/",
    "source": "https://www.bieremascaret.com/contact-2/",
+   "verifieLe": "2026-12-27"
+  },
+  "acces": {
+   "entree": "plain-pied",
+   "toilettes": "adaptees",
+   "source": "https://acceslibre.beta.gouv.fr/app/33-le-bouscat/a/cafeteria/erp/brasserie-artisanale-mascaret/",
    "verifieLe": "2026-12-27"
   }
  },
@@ -40218,7 +41231,13 @@
     "source": "https://www.bieredebordeaux.com/points-de-vente/",
     "verifieLe": "2026-12-27"
    }
-  ]
+  ],
+  "acces": {
+   "entree": "plain-pied",
+   "toilettes": "adaptees",
+   "source": "https://acceslibre.beta.gouv.fr/app/33-gradignan/a/cafeteria/erp/brasserie-burdigala/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "33-saint-laurent-medoc-nauera",
@@ -40342,7 +41361,14 @@
     "source": "https://maisonpip.com/contact",
     "verifieLe": "2026-12-27"
    }
-  ]
+  ],
+  "acces": {
+   "entree": "marches",
+   "marches": 4,
+   "toilettes": "adaptees",
+   "source": "https://acceslibre.beta.gouv.fr/app/33-begles/a/cafeteria/erp/maison-pip/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "33-merignac-brasserie-effet-papillon",
@@ -40512,7 +41538,13 @@
     "source": "https://brasserie.bio/",
     "verifieLe": "2026-11-06"
    }
-  ]
+  ],
+  "acces": {
+   "entree": "plain-pied",
+   "toilettes": "adaptees",
+   "source": "https://acceslibre.beta.gouv.fr/app/33-villenave-dornon/a/cafeteria/erp/brasserie-winterholer/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "33-vensac-la-plagiste",
@@ -40898,7 +41930,13 @@
     "source": "https://www.rosny-beer.com/visite-brasserie-seignosse-landes",
     "verifieLe": "2026-11-06"
    }
-  ]
+  ],
+  "acces": {
+   "entree": "plain-pied",
+   "toilettes": "adaptees",
+   "source": "https://acceslibre.beta.gouv.fr/app/40-seignosse/a/cafeteria/erp/rosny-beer/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "40-biscarrosse-kanaha-beer",
@@ -41255,6 +42293,12 @@
    "site": "https://brasserie-bearnaise.fr",
    "source": "https://brasserie-bearnaise.fr",
    "verifieLe": "2026-11-09"
+  },
+  "acces": {
+   "entree": "plain-pied",
+   "toilettes": "adaptees",
+   "source": "https://acceslibre.beta.gouv.fr/app/64-pau/a/cafeteria/erp/brasserie-bearnaise/",
+   "verifieLe": "2026-12-27"
   }
  },
  {
@@ -41420,7 +42464,13 @@
     "source": "https://www.tourisme64.com/activites/bardos/DEGAQU064V5A4WVO-la-brasserie-du-pays-basque/",
     "verifieLe": "2026-11-09"
    }
-  ]
+  ],
+  "acces": {
+   "entree": "plain-pied",
+   "toilettes": "adaptees",
+   "source": "https://acceslibre.beta.gouv.fr/app/64-bardos/a/artisanat/erp/la-brasserie-du-pays-basque/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "64-pau-brasserie-aussau",
@@ -41464,6 +42514,11 @@
    "site": "https://aussau.fr",
    "source": "https://aussau.fr",
    "verifieLe": "2026-11-09"
+  },
+  "acces": {
+   "entree": "plain-pied",
+   "source": "https://acceslibre.beta.gouv.fr/app/64-pau/a/cafeteria/erp/brasserie-aussau/",
+   "verifieLe": "2026-12-27"
   }
  },
  {
@@ -41754,7 +42809,13 @@
     "source": "https://brasseriedelarrec.fr/contact",
     "verifieLe": "2026-12-27"
    }
-  ]
+  ],
+  "acces": {
+   "entree": "plain-pied",
+   "toilettes": "adaptees",
+   "source": "https://acceslibre.beta.gouv.fr/app/64-estialescq/a/cafeteria/erp/brasserie-de-larrec/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "79-melle-la-brasserie-pelboise",
@@ -42107,6 +43168,12 @@
    "untappd": "https://untappd.com/laManufPoitiers",
    "source": "http://www.lamanufacturedebieres.fr/contact-2/",
    "verifieLe": "2026-12-27"
+  },
+  "acces": {
+   "entree": "plain-pied",
+   "toilettes": "adaptees",
+   "source": "https://acceslibre.beta.gouv.fr/app/86-poitiers/a/cafeteria/erp/la-manufacture-de-bieres/",
+   "verifieLe": "2026-12-27"
   }
  },
  {
@@ -42286,7 +43353,12 @@
     "source": "http://www.legrandbison.fr/",
     "verifieLe": "2026-11-12"
    }
-  ]
+  ],
+  "acces": {
+   "entree": "plain-pied",
+   "source": "https://acceslibre.beta.gouv.fr/app/09-lavelanet/a/cafeteria/erp/le-grand-bison/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "09-taurignan-vieux-brasserie-la-boussole",
@@ -42415,7 +43487,13 @@
     "source": "https://labrasseriedelafourche.fr/",
     "verifieLe": "2026-11-12"
    }
-  ]
+  ],
+  "acces": {
+   "entree": "plain-pied",
+   "toilettes": "adaptees",
+   "source": "https://acceslibre.beta.gouv.fr/app/09-foix/a/cafeteria/erp/restaurant-brasserie-de-la-fourche/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "09-saint-girons-la-brouche",
@@ -42757,7 +43835,13 @@
     "source": "https://www.ariegepyrenees.com/?p=74730",
     "verifieLe": "2026-11-12"
    }
-  ]
+  ],
+  "acces": {
+   "entree": "plain-pied",
+   "toilettes": "adaptees",
+   "source": "https://acceslibre.beta.gouv.fr/app/09-pamiers/a/cafeteria/erp/brasserie-les-trois-clochers/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "09-verniolle-brasserie-l-excentrique",
@@ -42785,7 +43869,12 @@
     "libelle": "NEIPA"
    }
   ],
-  "verifieLe": "2026-11-12"
+  "verifieLe": "2026-11-12",
+  "acces": {
+   "entree": "plain-pied",
+   "source": "https://acceslibre.beta.gouv.fr/app/09-verniolle/a/cafeteria/erp/brasserie-lexcentrique/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "09-massat-brasserie-de-l-ephemere-bim",
@@ -43173,7 +44262,13 @@
     "source": "https://brasserielameraboire.com/",
     "verifieLe": "2026-11-12"
    }
-  ]
+  ],
+  "acces": {
+   "entree": "plain-pied",
+   "toilettes": "adaptees",
+   "source": "https://acceslibre.beta.gouv.fr/app/11-gruissan/a/cafeteria/erp/la-mer-a-boire-2/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "11-la-palme-brasserie-du-5-bis",
@@ -43257,7 +44352,12 @@
     "source": "https://www.tourisme-corbieres-minervois.com/fr/?p=63942",
     "verifieLe": "2026-11-12"
    }
-  ]
+  ],
+  "acces": {
+   "entree": "plain-pied",
+   "source": "https://acceslibre.beta.gouv.fr/app/11-roubia/a/cafeteria/erp/brasserie-du-vertige/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "11-puivert-bdq-taproom-et-kitchen",
@@ -43886,7 +44986,12 @@
     "source": "https://www.brasserieducantou.fr/fr/contacts",
     "verifieLe": "2026-12-27"
    }
-  ]
+  ],
+  "acces": {
+   "entree": "plain-pied",
+   "source": "https://acceslibre.beta.gouv.fr/app/12-curieres/a/cafeteria/erp/brasserie-du-cantou/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "30-cornillon-la-grande-casserole",
@@ -44174,7 +45279,12 @@
     "source": "https://brasseriedesgarrigues.fr/contact",
     "verifieLe": "2026-11-16"
    }
-  ]
+  ],
+  "acces": {
+   "entree": "plain-pied",
+   "source": "https://acceslibre.beta.gouv.fr/app/30-sommieres/a/cafeteria/erp/brasserie-des-garrigues/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "30-bouillargues-la-barbaude",
@@ -44227,7 +45337,13 @@
     "source": "https://brasserielabarbaude.com/",
     "verifieLe": "2026-12-27"
    }
-  ]
+  ],
+  "acces": {
+   "entree": "plain-pied",
+   "toilettes": "adaptees",
+   "source": "https://acceslibre.beta.gouv.fr/app/30-bouillargues/a/cafeteria/erp/brasserie-la-barbaude/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "30-mejannes-les-ales-brasserie-artisanale-meduz",
@@ -44308,7 +45424,13 @@
     "source": "https://meduz.fr",
     "verifieLe": "2026-11-16"
    }
-  ]
+  ],
+  "acces": {
+   "entree": "plain-pied",
+   "toilettes": "adaptees",
+   "source": "https://acceslibre.beta.gouv.fr/app/30-mejannes-les-ales/a/cafeteria/erp/brasserie-artisanale-meduz/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "30-ribaute-les-tavernes-brasserie-triple-a",
@@ -44370,6 +45492,12 @@
    "site": "https://www.brasserieetienne.com/",
    "source": "https://www.brasserieetienne.com/",
    "verifieLe": "2026-12-27"
+  },
+  "acces": {
+   "entree": "plain-pied",
+   "toilettes": "adaptees",
+   "source": "https://acceslibre.beta.gouv.fr/app/30-saint-gervais/a/cafeteria/erp/brasserie-etienne/",
+   "verifieLe": "2026-12-27"
   }
  },
  {
@@ -44418,7 +45546,13 @@
     "source": "https://lacasabieres.fr/nous-trouver",
     "verifieLe": "2026-12-27"
    }
-  ]
+  ],
+  "acces": {
+   "entree": "plain-pied",
+   "toilettes": "adaptees",
+   "source": "https://acceslibre.beta.gouv.fr/app/30-besseges/a/cafeteria/erp/la-casabieres/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "30-aveze-brasserie-artisanale-d-aveze",
@@ -44471,7 +45605,13 @@
     "source": "https://www.labaaz-brasserieartisanaledaveze.fr/pages/contact",
     "verifieLe": "2026-11-16"
    }
-  ]
+  ],
+  "acces": {
+   "entree": "plain-pied",
+   "toilettes": "aucune",
+   "source": "https://acceslibre.beta.gouv.fr/app/30-aveze/a/cafeteria/erp/brasserie-artisanale-daveze/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "30-ales-brasserie-nova-celeste",
@@ -44913,7 +46053,12 @@
     "source": "http://www.brasserie-du-midi.com/",
     "verifieLe": "2026-11-18"
    }
-  ]
+  ],
+  "acces": {
+   "entree": "plain-pied",
+   "source": "https://acceslibre.beta.gouv.fr/app/31-montrabe/a/cafeteria/erp/brasserie-du-midi-2/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "31-pointis-inard-brasserie-moehau",
@@ -45273,7 +46418,13 @@
     "source": "https://www.labrasseriedulevant.fr/",
     "verifieLe": "2026-11-18"
    }
-  ]
+  ],
+  "acces": {
+   "entree": "plain-pied",
+   "toilettes": "adaptees",
+   "source": "https://acceslibre.beta.gouv.fr/app/31-toulouse/a/cafeteria/erp/la-brasserie-du-levant/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "31-boulogne-sur-gesse-brasserie-la-binette",
@@ -45360,7 +46511,13 @@
     "source": "https://www.bierataise.com/la-fabrique",
     "verifieLe": "2026-11-18"
    }
-  ]
+  ],
+  "acces": {
+   "entree": "plain-pied",
+   "toilettes": "adaptees",
+   "source": "https://acceslibre.beta.gouv.fr/app/31-berat/a/cafeteria/erp/la-bierataise/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "32-auch-brasserie-d-augusta",
@@ -45377,7 +46534,13 @@
   "src": "https://www.tourisme-occitanie.com/fr/fiche/degustation/brasserie-d-augusta-auch_TFOSITRA2_DEG_6929266/",
   "coordPrecision": "address",
   "beers": [],
-  "verifieLe": "2026-11-19"
+  "verifieLe": "2026-11-19",
+  "acces": {
+   "entree": "plain-pied",
+   "toilettes": "adaptees",
+   "source": "https://acceslibre.beta.gouv.fr/app/32-auch/a/restaurant/erp/brasserie-daugusta/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "32-pujaudran-la-braxeenne",
@@ -45519,6 +46682,12 @@
    "site": "http://www.jeanbrasse.fr/",
    "source": "http://www.jeanbrasse.fr/",
    "verifieLe": "2026-11-19"
+  },
+  "acces": {
+   "entree": "plain-pied",
+   "toilettes": "adaptees",
+   "source": "https://acceslibre.beta.gouv.fr/app/32-gimont/a/cafeteria/erp/brasserie-jean-brasse-2/",
+   "verifieLe": "2026-12-27"
   }
  },
  {
@@ -45834,6 +47003,12 @@
    "site": "https://brasserie-brescou.com",
    "source": "https://www.tourisme-occitanie.com/fr/fiche/degustation/la-brasserie-brescou-agde_TFOSITRA2_DEG_7569946/",
    "verifieLe": "2026-11-20"
+  },
+  "acces": {
+   "entree": "plain-pied",
+   "toilettes": "classiques",
+   "source": "https://acceslibre.beta.gouv.fr/app/34-agde/a/cafeteria/erp/brasserie-artisanale-brescou/",
+   "verifieLe": "2026-12-27"
   }
  },
  {
@@ -46931,7 +48106,13 @@
     "source": "https://biereratz.fr/la-boutique-et-le-bar/",
     "verifieLe": "2026-11-22"
    }
-  ]
+  ],
+  "acces": {
+   "entree": "plain-pied",
+   "toilettes": "adaptees",
+   "source": "https://acceslibre.beta.gouv.fr/app/46-fontanes/a/cafeteria/erp/brasserie-artisanale-ratz/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "46-cahors-zymotik",
@@ -47731,7 +48912,12 @@
     "source": "https://brasseriedelanaine.fr/partenaires-et-revendeurs/",
     "verifieLe": "2026-12-27"
    }
-  ]
+  ],
+  "acces": {
+   "entree": "plain-pied",
+   "source": "https://acceslibre.beta.gouv.fr/app/48-saint-chely-dapcher/a/restaurant/erp/brasserie-de-la-naine/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "48-saint-julien-des-points-brasserie-cevenole-pbc",
@@ -47825,7 +49011,12 @@
     "source": "https://www.brasseriederocles.com/contact",
     "verifieLe": "2026-11-23"
    }
-  ]
+  ],
+  "acces": {
+   "entree": "plain-pied",
+   "source": "https://acceslibre.beta.gouv.fr/app/48-langogne/a/cafeteria/erp/brasserie-de-rocles/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "48-nasbinals-brasserie-de-nasbinals",
@@ -48107,7 +49298,13 @@
     "source": "https://www.brasseriedesgaves.com/",
     "verifieLe": "2026-11-23"
    }
-  ]
+  ],
+  "acces": {
+   "entree": "plain-pied",
+   "toilettes": "adaptees",
+   "source": "https://acceslibre.beta.gouv.fr/app/65-argeles-gazost/a/cafeteria/erp/la-brasserie-du-pays-des-gaves/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "65-ibos-la-meridienne",
@@ -48511,6 +49708,12 @@
    "site": "https://brasserielacanya.fr/",
    "source": "https://brasserielacanya.fr/",
    "verifieLe": "2026-12-27"
+  },
+  "acces": {
+   "entree": "plain-pied",
+   "toilettes": "adaptees",
+   "source": "https://acceslibre.beta.gouv.fr/app/66-saint-andre/a/cafeteria/erp/brasserie-distillerie-la-canya/",
+   "verifieLe": "2026-12-27"
   }
  },
  {
@@ -48573,6 +49776,12 @@
    "site": "https://tanis-paysanbrasseur.fr/",
    "source": "https://tanis-paysanbrasseur.fr/",
    "verifieLe": "2026-11-25"
+  },
+  "acces": {
+   "entree": "plain-pied",
+   "toilettes": "adaptees",
+   "source": "https://acceslibre.beta.gouv.fr/app/81-garrigues/a/cafeteria/erp/brasserie-tanis/",
+   "verifieLe": "2026-12-27"
   }
  },
  {
@@ -49065,7 +50274,13 @@
     "source": "https://www.tourisme-occitanie.com/fr/fiche/degustation/brasserie-de-l-auros-fabrique-de-biere-livers-cazelles_TFOSITRA2_DEG_5885248/",
     "verifieLe": "2026-12-27"
    }
-  ]
+  ],
+  "acces": {
+   "entree": "plain-pied",
+   "toilettes": "adaptees",
+   "source": "https://acceslibre.beta.gouv.fr/app/81-livers-cazelles/a/cafeteria/erp/brasserie-auros/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "81-gaillac-la-berlue",
@@ -49311,7 +50526,13 @@
     "source": "https://brasserie-iron.com/",
     "verifieLe": "2026-11-27"
    }
-  ]
+  ],
+  "acces": {
+   "entree": "plain-pied",
+   "toilettes": "aucune",
+   "source": "https://acceslibre.beta.gouv.fr/app/82-montauban/a/cafeteria/erp/iron-brasserie/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "82-bressols-brasserie-oc-ale",
@@ -49364,6 +50585,11 @@
    "tel": "09 50 33 54 90",
    "site": "https://www.bieres-ocale.fr",
    "source": "https://www.montauban-tourisme.com/en/offers/brasserie-ocale-bressols-en-3474815",
+   "verifieLe": "2026-12-27"
+  },
+  "acces": {
+   "entree": "plain-pied",
+   "source": "https://acceslibre.beta.gouv.fr/app/82-bressols/a/cafeteria/erp/brasserie-ocale/",
    "verifieLe": "2026-12-27"
   }
  },
@@ -49742,7 +50968,13 @@
     "source": "https://www.biere-leman.com",
     "verifieLe": "2026-12-04"
    }
-  ]
+  ],
+  "acces": {
+   "entree": "plain-pied",
+   "toilettes": "adaptees",
+   "source": "https://acceslibre.beta.gouv.fr/app/74-allinges/a/cafeteria/erp/brasserie-artisanale-du-leman/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "59-hem-brasserie-les-tours-du-malt",
@@ -49805,7 +51037,13 @@
     "source": "https://www.lestoursdumalt.fr/",
     "verifieLe": "2026-12-05"
    }
-  ]
+  ],
+  "acces": {
+   "entree": "plain-pied",
+   "toilettes": "adaptees",
+   "source": "https://acceslibre.beta.gouv.fr/app/59-hem/a/cafeteria/erp/brasserie-les-tours-du-malt/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "93-saint-denis-demory-paris",
@@ -50038,7 +51276,13 @@
     "source": "https://brasserie-respekt.fr/contact/",
     "verifieLe": "2026-12-09"
    }
-  ]
+  ],
+  "acces": {
+   "entree": "plain-pied",
+   "toilettes": "adaptees",
+   "source": "https://acceslibre.beta.gouv.fr/app/78-acheres/a/cafeteria/erp/taproom-brasserie-respekt/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "77-vaux-sur-lunain-crazy-hops",
@@ -50153,7 +51397,13 @@
     "source": "https://www.auseconddegre.com/taproom/",
     "verifieLe": "2026-12-11"
    }
-  ]
+  ],
+  "acces": {
+   "entree": "plain-pied",
+   "toilettes": "adaptees",
+   "source": "https://acceslibre.beta.gouv.fr/app/77-magny-le-hongre/a/cafeteria/erp/microbrasserie-second-degre/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "62-tardinghen-brasserie-des-2-caps",
@@ -50241,6 +51491,11 @@
    "site": "http://www.brasserie-artesienne.fr/",
    "source": "http://www.brasserie-artesienne.fr/",
    "verifieLe": "2026-12-12"
+  },
+  "acces": {
+   "entree": "plain-pied",
+   "source": "https://acceslibre.beta.gouv.fr/app/62-haisnes/a/cafeteria/erp/brasserie-artesienne/",
+   "verifieLe": "2026-12-27"
   }
  },
  {
@@ -50851,6 +52106,11 @@
    "site": "https://www.richmousse.fr/",
    "source": "https://www.richmousse.fr/contact",
    "verifieLe": "2026-12-24"
+  },
+  "acces": {
+   "entree": "plain-pied",
+   "source": "https://acceslibre.beta.gouv.fr/app/57-norroy-le-veneur/a/cafeteria/erp/brasserie-richmousse-2/",
+   "verifieLe": "2026-12-27"
   }
  },
  {
@@ -51006,7 +52266,12 @@
     "source": "https://www.visit.alsace/243001621-brasserie-la-houblonniere/",
     "verifieLe": "2026-12-25"
    }
-  ]
+  ],
+  "acces": {
+   "entree": "plain-pied",
+   "source": "https://acceslibre.beta.gouv.fr/app/67-wingersheim-les-quatre-bans/a/cafeteria/erp/brasserie-la-houblonniere/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "68-oltingue-brasserie-du-reservoir",
@@ -51167,7 +52432,12 @@
     "source": "https://www.brasserie-nagala.fr/",
     "verifieLe": "2026-12-26"
    }
-  ]
+  ],
+  "acces": {
+   "entree": "plain-pied",
+   "source": "https://acceslibre.beta.gouv.fr/app/68-bourbach-le-bas/a/cafeteria/erp/micro-brasserie-nagala/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "68-bollwiller-brasserie-du-vallon",
@@ -51252,7 +52522,13 @@
     "source": "https://brasserieduvallon.fr/",
     "verifieLe": "2026-12-26"
    }
-  ]
+  ],
+  "acces": {
+   "entree": "plain-pied",
+   "toilettes": "adaptees",
+   "source": "https://acceslibre.beta.gouv.fr/app/68-bollwiller/a/cafeteria/erp/brasserie-du-vallon/",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "88-celles-sur-plaine-brasserie-du-pays-des-lacs",
@@ -51330,6 +52606,11 @@
    "untappd": "https://untappd.com/w/brasserie-distillerie-du-pays-des-lacs/263416",
    "source": "https://untappd.com/w/brasserie-distillerie-du-pays-des-lacs/263416",
    "verifieLe": "2026-12-27"
+  },
+  "acces": {
+   "entree": "plain-pied",
+   "source": "https://acceslibre.beta.gouv.fr/app/88-celles-sur-plaine/a/cafeteria/erp/brasserie-distillerie-du-pays-des-lacs/",
+   "verifieLe": "2026-12-27"
   }
  },
  {
@@ -51378,6 +52659,12 @@
    "tel": "06 82 37 83 57",
    "site": "https://www.labonlohi.fr/",
    "source": "https://www.labonlohi.fr/",
+   "verifieLe": "2026-12-27"
+  },
+  "acces": {
+   "entree": "plain-pied",
+   "toilettes": "aucune",
+   "source": "https://acceslibre.beta.gouv.fr/app/88-gerardmer/a/cafeteria/erp/brasserie-la-bonlohi/",
    "verifieLe": "2026-12-27"
   }
  },
@@ -51487,6 +52774,12 @@
     "source": "https://www.labrasspotes.fr/fr/taproom-3",
     "verifieLe": "2026-12-27"
    }
-  ]
+  ],
+  "acces": {
+   "entree": "plain-pied",
+   "toilettes": "adaptees",
+   "source": "https://acceslibre.beta.gouv.fr/app/88-laveline-devant-bruyeres/a/cafeteria/erp/la-brasspotes/",
+   "verifieLe": "2026-12-27"
+  }
  }
 ]

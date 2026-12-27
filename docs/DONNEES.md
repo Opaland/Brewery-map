@@ -50,6 +50,15 @@ horaires que jusqu'à cette date, et le tableau qu'ils ne valent peut-être
 plus. Sans `jusquau`, le tableau dit que la source ne précise pas
 jusqu'à quand ils valent.
 
+**L'entrée, d'après une source (S701, #383).** `acces` dit « plain-pied » ou
+« marches », et seulement si la source l'affirme : le nombre de marches, une
+rampe, les toilettes (adaptées, classiques, aucune). Le tout vient
+d'acceslibre (Licence Ouverte 2.0), relu mot à mot par `controler`, qui refuse
+aussi une fiche dont la page cite un obstacle non repris. Rien n'est
+vérifié sur place, et l'écran le dit ; il n'écrit jamais « accessible ». Ne sont
+pas repris : la largeur de la porte et les places « à proximité », identiques
+sur la plupart des lignes d'acceslibre.
+
 **La confiance porte sur la catégorie, jamais sur les horaires.** La fiche
 le dit sous des horaires (« Les horaires ne sont pas garantis… »). La première définition (15/10) disait « avec
 des horaires » pour `solide` ; la revue métier de S3 a trouvé cinq lignes

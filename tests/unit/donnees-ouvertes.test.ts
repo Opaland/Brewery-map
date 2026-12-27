@@ -137,10 +137,10 @@ describe('S408 (#377) : les données ouvertes', () => {
   })
 
   it('la date est celle de la lecture la plus récente, pas celle du build', () => {
-    const nue = { ...base, contact: undefined, horaires: undefined }
+    const nue = { ...base, contact: undefined, horaires: undefined, acces: undefined }
     expect(dateDesDonnees([{ ...nue, verifieLe: '2026-01-02' }, { ...nue, verifieLe: '2026-03-04' }])).toBe('2026-03-04')
     // Une lecture d'horaires plus récente que la fiche compte aussi.
-    expect(dateDesDonnees([base])).toBe([base.verifieLe, base.contact?.verifieLe, ...(base.horaires ?? []).map((h) => h.verifieLe)].filter((d) => d !== undefined).sort().at(-1))
+    expect(dateDesDonnees([base])).toBe([base.verifieLe, base.contact?.verifieLe, base.acces?.verifieLe, ...(base.horaires ?? []).map((h) => h.verifieLe)].filter((d) => d !== undefined).sort().at(-1))
     expect(exportJson(FICHES)).toBe(json)
   })
 

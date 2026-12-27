@@ -3780,6 +3780,10 @@ Les sites des 283 fiches « Acheter seulement » et des 13 « Pas de vente » re
 
 `nouveautes/` liste les arrivées, les fermetures, les déménagements et les catégories établies ou corrigées, par région puis par commune ; une page par mois depuis octobre. Tout vient des lots et de leurs accords, lus au build : aucune saisie à tenir à jour. Écarté : un écran dans l'application, qui pèserait sur le premier chargement.
 
+## S618 — « Ouvert », « Boire sur place », « Acheter » *(27/12, #465, #347)*
+
+Les deux questions de qui sort étaient dans un repli fermé. Trois pastilles au-dessus de la liste y répondent, dans la place gagnée par S642. Les deux raccourcis de S400 quittent le repli ; les cases et « Quand ? » y restent.
+
 ## S619 — Une porte trop longue refuse le commit *(27/12)*
 
 La porte dépasse dix minutes, le délai du crochet : Claude Code laissait alors passer le commit, sans verdict. S617 est parti ainsi avec cinq tests rouges (un lien haut de 36 px au lieu de 44), corrigés ici. Le crochet se coupe maintenant de lui-même avant ce délai, et refuse.
@@ -3815,6 +3819,18 @@ Seule l'étoile distinguait un favori : sa tuile, comme celle d'une visite, pren
 ## S671 — Après les fusions du 27/12 *(27/12)*
 
 Une revue d'ensemble de `main`, six personas, a cherché ce que les travaux de quatre sessions se faisaient entre eux : un défaut haut, quatre moyens, cinq bas. Le haut : sur ordinateur, l'annonce d'un favori restait collée sur les derniers boutons du carnet. Corrigés avec lui, trois moyens (le bloc du départ dans un département, la réglette pendant une recherche, un mot anglais à deux sens) et un bas (« Fermée » partout). Le quatrième moyen, chercher par style, est en issue.
+
+## S700 — D'un département à ses voisins *(27/12, #466)*
+
+La page d'un département finit par les autres de sa région, avec leur nombre de brasseries. Le sommaire par région, codé ici aussi, est celui de S645, arrivé le premier et plus court.
+
+## S701 — L'entrée est-elle de plain-pied ? *(27/12, #383)*
+
+232 fiches disent ce qu'acceslibre écrit de l'entrée (225 de plain-pied, 7 avec des marches) et, pour 123, des toilettes : 107 adaptées, 7 classiques, 9 lieux sans. La revue adverse a relu les 252 du premier essai : des « plain-pied » cachaient des marches juste derrière, onze adresses divergeaient. Vingt fiches sont écartées, et `controler` refuse désormais un obstacle que la fiche tairait. La fiche dit « d'après acceslibre » et qu'on ne sait pas qui l'a relevé. Persona nouvelle : Nadia, en fauteuil.
+
+## S702 — Des horaires qui s'arrêtent bientôt *(27/12, #432)*
+
+« En bref » dit la date de fin d'une grille quand elle tombe dans les sept jours et que rien ne prend la suite. Les grilles de fêtes de S578, elles, laissent la place aux heures ordinaires : rien à dire.
 
 ## S628 — Sur iPhone, les titres des cadres restent dans leur cadre *(27/12, #250)*
 

@@ -286,6 +286,25 @@ export const horairesSchema = z
     error: 'un seul bloc par nature (accueil, vente), sauf des blocs de saison aux périodes distinctes',
   })
 
+/**
+ * L'entrée et les toilettes, d'après acceslibre (S701, #383, Cédric le 04/12).
+ * Rien que ce que la source affirme ; sans `toilettes`, elle n'en dit rien.
+ */
+export const accesSchema = z
+  .object({
+    entree: z.enum(['plain-pied', 'marches']),
+    marches: z.number().int().min(1).optional(),
+    rampe: z.enum(['fixe', 'amovible']).optional(),
+    toilettes: z.enum(['adaptees', 'classiques', 'aucune']).optional(),
+    // Acceslibre seul pour l'instant : `controler` ne sait relire que ses mots.
+    source: lienSchema.refine((u) => new URL(u).hostname === 'acceslibre.beta.gouv.fr', { error: 'l’accès se cite sur acceslibre' }),
+    verifieLe: z.iso.date(),
+  })
+  .strict()
+  .refine((a) => a.entree === 'marches' || (a.marches === undefined && a.rampe === undefined), {
+    error: 'une entrée de plain-pied n’a ni marche ni rampe',
+  })
+
 export const biereSchema = z
   .object({
     type: typeDeBiereSchema,
@@ -345,6 +364,7 @@ export const brasserieObjetSchema = z
     verifieLe: z.iso.date().optional(),
     contact: contactSchema.optional(),
     horaires: horairesSchema.optional(),
+    acces: accesSchema.optional(),
     /**
      * Fermée (décision #35, `docs/DECISIONS.md`) : la source qui le dit, et
      * quand on l'a lue. Une fiche fermée sort de la liste par défaut et

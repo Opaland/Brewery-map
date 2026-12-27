@@ -30,6 +30,7 @@
     "outils",
     "src/core",
     "src/donnees-decoupees.d.ts",
+    "src/Acces.tsx",
     "src/Contact.tsx",
     "src/Bieres.tsx",
     "src/FiltreType.tsx",
