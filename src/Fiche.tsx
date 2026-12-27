@@ -42,6 +42,21 @@ const aideSignalement = () =>
   `${t('Ouvre GitHub dans un nouvel onglet, avec la fiche déjà recopiée. Il faut un compte GitHub (gratuit).')} ${t(SANS_COMPTE)} ${t('Votre signalement sera public, sous votre nom de compte. Seule la fiche est transmise : ni votre position, ni vos favoris.')} ${t(SUITE_SIGNALEMENT)}`
 
 /**
+ * Un bouton au libellé court pour l'œil, au nom complet pour qui écoute
+ * (S646) : à quatre par rangée, « Visitée le 27 décembre 2026 — retirer cette
+ * visite » coupait ses mots. Le nom contient le mot affiché, pour qui commande
+ * à la voix (WCAG 2.5.3) : `tests/e2e/fiche-actions.spec.ts` le vérifie.
+ */
+function Court({ nom, children }: { nom: string; children: string }) {
+  return (
+    <>
+      <span className="lecteur-seul">{nom}</span>
+      <span aria-hidden="true">{children}</span>
+    </>
+  )
+}
+
+/**
  * Partager une fiche (S27) : le menu de partage du téléphone, ou le lien
  * copié. Le lien ne porte que le nom (`core/partage.ts`).
  */
@@ -316,7 +331,7 @@ export function Fiche({
         {brasserie.contact?.tel !== undefined && enActivite(brasserie) && (
           <a className="bouton-action" href={lienTelephone(brasserie.contact.tel)}>
             <Icone nom="appeler" />
-            {t('Appeler le {tel}', { tel: brasserie.contact.tel })}
+            <Court nom={t('Appeler le {tel}', { tel: brasserie.contact.tel })}>{brasserie.contact.tel}</Court>
           </a>
         )}
         {brasserie.contact?.site !== undefined && (
@@ -336,16 +351,19 @@ export function Fiche({
         */}
         <button type="button" className="fiche-tuile" onClick={onBasculerFavori} data-testid="bouton-favori">
           <Icone nom={favori ? 'favori' : 'favori-vide'} />
-          {favori ? t('Retirer de mes favoris') : t('Ajouter à mes favoris')}
-          {pour}
+          <Court nom={`${favori ? t('Retirer de mes favoris') : t('Ajouter à mes favoris')} ${brasserie.n}`}>{t('Favori')}</Court>
         </button>
         {/* Mon carnet (S35) : le jour seulement, gardé sur l'appareil. */}
         <button type="button" className="fiche-tuile" onClick={onBasculerVisite} data-testid="bouton-visite">
           <Icone nom={visite === undefined ? 'lieu' : 'visite'} />
-          {visite === undefined
-            ? t('J’y suis allé·e')
-            : t('Visitée le {date} — retirer cette visite', { date: libelleVerification(visite) })}
-          {pour}
+          {visite === undefined ? (
+            <>
+              {t('J’y suis allé·e')}
+              {pour}
+            </>
+          ) : (
+            <Court nom={`${t('Visitée le {date} — retirer cette visite', { date: libelleVerification(visite) })} ${brasserie.n}`}>{t('Visitée')}</Court>
+          )}
         </button>
         <BoutonPartager nom={brasserie.n} />
       </div>

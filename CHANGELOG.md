@@ -20,7 +20,7 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 
 #### Nouveauté feature
 
-- S646 : les actions d'une fiche tiennent sur deux rangées sur téléphone au lieu de quatre.
+- S646 : les actions d'une fiche tiennent sur deux rangées au lieu de quatre, dès 360 px de large ; le bouton du téléphone montre le numéro seul, « Favori » et « Visitée » tiennent en un mot.
 - S645 : le sommaire des pages par département se range par région, un repli chacune : deux écrans de téléphone au lieu de six.
 - S644 : le panneau de l'aide s'ouvre tout de suite, même si son contenu tarde ; l'onglet porte le nom de la fiche ouverte depuis « Mon carnet ».
 - S643 : sur ordinateur, l'accueil dit combien de brasseries sont connues et ce qu'on peut y faire, à côté de « Par où commencer ? ».

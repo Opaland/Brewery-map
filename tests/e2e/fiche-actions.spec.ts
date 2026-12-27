@@ -67,7 +67,17 @@ const boites = (page: Page) =>
   page.getByTestId('fiche-actions').locator(':scope > a, :scope > button').evaluateAll((els) =>
     els.map((e) => {
       const r = e.getBoundingClientRect()
-      return { gauche: Math.round(r.left), droite: Math.round(r.right), haut: Math.round(r.top), bas: Math.round(r.bottom), deborde: e.scrollWidth > e.clientWidth + 1 }
+      // Un mot coupé tient sur deux lignes, sans que rien ne déborde (Emma : « favourite / s »).
+      const coupes: string[] = []
+      for (const n of [...e.childNodes].flatMap((c) => (c instanceof Element && c.getAttribute('aria-hidden') === 'true' && c.tagName === 'SPAN' ? [...c.childNodes] : [c])).filter((c) => c instanceof Text)) {
+        for (const m of (n.textContent).matchAll(/\S+/g)) {
+          const mot = document.createRange()
+          mot.setStart(n, m.index)
+          mot.setEnd(n, m.index + m[0].length)
+          if (new Set([...mot.getClientRects()].map((c) => Math.round(c.top))).size > 1) coupes.push(m[0])
+        }
+      }
+      return { coupes, gauche: Math.round(r.left), droite: Math.round(r.right), haut: Math.round(r.top), bas: Math.round(r.bottom), deborde: e.scrollWidth > e.clientWidth + 1 }
     }),
   )
 
@@ -96,6 +106,49 @@ test.describe('S646 : deux rangées', () => {
     expect(new Set(b.slice(1).map((x) => x.haut)).size).toBe(1)
   })
 
+  for (const langue of ['fr-FR', 'en-US']) {
+    for (const largeur of [360, 375, 390]) {
+      test.describe(`${langue}, ${String(largeur)} px`, () => {
+        test.use({ locale: langue, viewport: { width: largeur, height: 844 } })
+        test('CA1 : deux rangées, avant et après favori, visite et partage ; aucun mot coupé, rien ne saute', async ({ page }) => {
+          await page.addInitScript(() => {
+            Object.defineProperty(navigator, 'share', { value: undefined })
+            Object.defineProperty(navigator, 'clipboard', { value: { writeText: () => Promise.resolve() } })
+          })
+          await ouvrir(page, 'georges', NOM)
+          const releve = async () => {
+            const b = await boites(page)
+            expect(b.flatMap((x) => x.coupes)).toEqual([])
+            expect([...new Set(b.map((x) => x.haut))]).toHaveLength(2)
+            return b.map((x) => ({ gauche: x.gauche, haut: x.haut - b[0].haut }))
+          }
+          const avant = await releve()
+          expect((await page.getByTestId('fiche-actions').boundingBox())?.height).toBeLessThan(150)
+          await page.getByTestId('bouton-favori').click()
+          await page.getByTestId('bouton-visite').click()
+          await page.getByTestId('bouton-partager').click()
+          const etat = page.getByTestId('partage-etat')
+          await expect(etat).not.toBeEmpty()
+          expect((await releve()).map((x) => x.haut)).toEqual(avant.map((x) => x.haut))
+          // L'état du partage vient sous les tuiles, il ne les tasse pas.
+          const bas = Math.max(...(await boites(page)).map((x) => x.bas))
+          expect((await etat.boundingBox())?.y).toBeGreaterThanOrEqual(bas)
+        })
+      })
+    }
+  }
+
+  test('le nom lu contient le mot affiché (WCAG 2.5.3), favori et visite compris', async ({ page }) => {
+    await ouvrir(page, 'georges', NOM)
+    for (let i = 0; i < 2; i++) {
+      const noms = await page.getByTestId('fiche-actions').locator('.lecteur-seul + span[aria-hidden]').evaluateAll((els) => els.map((e) => [e.previousElementSibling?.textContent ?? '', e.textContent]))
+      expect(noms.length).toBe(2 + i)
+      for (const [nom, mot] of noms) expect(nom.toLowerCase()).toContain(mot.toLowerCase())
+      await page.getByTestId('bouton-favori').click()
+      await page.getByTestId('bouton-visite').click()
+    }
+  })
+
   for (const [cas, largeur, taille] of [['320 px', 320, '100%'], ['390 px à 200 %', 390, '200%'], ['320 px à 200 %', 320, '200%']] as const) {
     test(`CA2, CA3 : ${cas}, rien ne déborde ni ne se recouvre, l’ordre peint est celui de la lecture`, async ({ page }) => {
       await page.setViewportSize({ width: largeur, height: 844 })
@@ -104,6 +157,7 @@ test.describe('S646 : deux rangées', () => {
       const b = await boites(page)
       for (const [i, x] of b.entries()) {
         expect(x.deborde, String(i)).toBe(false)
+        expect(x.coupes, String(i)).toEqual([])
         // À la largeur posée : la rangée, elle, s'élargit avec ce qui déborde (§1bis).
         expect(x.droite, String(i)).toBeLessThanOrEqual(largeur)
         expect(Math.min(x.droite - x.gauche, x.bas - x.haut), String(i)).toBeGreaterThanOrEqual(44)

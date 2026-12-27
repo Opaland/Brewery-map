@@ -513,9 +513,10 @@ summary { display: list-item; min-height: 44px; padding: var(--espace-6) 0; line
    change pas l'ordre peint, qui reste celui du document. */
 .fiche-actions::before { content: ''; order: 1; flex-basis: 100%; }
 .fiche-actions > .bouton-action:not(.fiche-tuile) { flex: 1 1 auto; justify-content: center; padding: 0 var(--espace-4); }
-.fiche-actions > .fiche-aide { order: 3; }
-/* Vide, l'état du partage prenait un espace au bout de la rangée. */
-.fiche-actions > .fiche-aide:empty { margin-inline-start: calc(-1 * var(--espace-4)); }
+.fiche-actions > .fiche-aide { order: 3; flex-basis: 100%; }
+/* Vide, l'état du partage prenait un espace de plus. Pas `display: none` : une
+   région absente n'annonce pas sa première phrase. */
+.fiche-actions > .fiche-aide:empty { position: absolute; }
 .fiche-repli-final { margin-top: var(--espace-6); }
 
 /* Nouvelle version prête (revue globale S22). */
@@ -806,7 +807,7 @@ button:disabled { opacity: 0.75; border-style: dashed; cursor: not-allowed; }
    quatre actions côte à côte sur un téléphone. */
 .fiche-actions > .fiche-tuile {
   order: 2;
-  flex: 1 1 4.25rem;
+  flex: 1 1 3.75rem;
   display: inline-flex;
   flex-direction: column;
   align-items: center;
@@ -816,8 +817,10 @@ button:disabled { opacity: 0.75; border-style: dashed; cursor: not-allowed; }
   font-size: var(--taille-1);
   line-height: 1.2;
   text-align: center;
+  /* Un mot ne se coupe pas : la tuile s'élargit, ou passe à la rangée suivante. */
+  overflow-wrap: normal;
 }
-.fiche-actions > .fiche-tuile .icone { margin-inline-end: 0; }
+.fiche-actions > .fiche-tuile .icone { width: 1.5em; height: 1.5em; margin-inline-end: 0; }
 /* Un lien qui a l'allure d'un bouton : Ma tournée (S27), l'affichette. */
 .bouton-lien {
   display: inline-flex;

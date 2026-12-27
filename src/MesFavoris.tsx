@@ -149,7 +149,7 @@ export function MesFavoris({
       </label>
       {nbFavoris === 0 && !surAccueil && (
         <p className="champ-aide">
-          {t('Touchez une brasserie de la liste, puis « Ajouter à mes favoris ».')}
+          {t('Touchez une brasserie de la liste, puis « Favori ».')}
         </p>
       )}
       {onCarnet !== undefined && (
