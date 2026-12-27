@@ -67,7 +67,11 @@ test('CA2 : à 320 px et 200 % de texte, l’entrée demandée se lit sous l’e
   await page.addStyleTag({ content: 'html { font-size: 200% !important; }' })
   await page.getByTestId('voir-corriger').click()
   await expect.poll(() => entree(page)).toBe('corriger')
-  expect(await page.getByTestId('aide').evaluate((d) => d.scrollWidth - d.clientWidth)).toBeLessThanOrEqual(0)
+  const deborde = () => page.getByTestId('aide').evaluate((d) => d.scrollWidth - d.clientWidth)
+  await expect.poll(deborde).toBeLessThanOrEqual(0)
+  // Une police de secours plus large (la CI du 27/12) : « Fermer » passe dessous plutôt que dehors.
+  await page.addStyleTag({ content: '* { font-family: "DejaVu Sans", monospace !important; }' })
+  await expect.poll(deborde).toBeLessThanOrEqual(0)
 })
 
 const FERMETURES: Record<string, (page: Page) => Promise<void>> = {
