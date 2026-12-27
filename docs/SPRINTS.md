@@ -3526,3 +3526,15 @@ WebKit garde l'échec d'un module d'un rechargement à l'autre : la carte coupé
 ## S405 — « Y aller » à pied, à vélo, en transports *(27/12, #374)*
 
 Un menu « Trajet » dans la partie « Y aller » : Google Maps et Plans reçoivent le mode documenté, Waze ne se propose qu'en voiture, et l'écran nomme l'application qui ne reçoit pas le choix. Sans choix, les liens d'avant. Aucun lien ne porte autre chose que la destination et le mode. Le choix n'est pas gardé.
+
+## S505 — Contraste élevé et couleurs forcées *(27/12, #276)*
+
+Sous « Augmenter le contraste », chaque texte fait 7:1 au moins, clair et sombre, page et pages statiques : jetons calculés par `tests/unit/contraste-eleve.test.ts`, rendu mesuré par axe. En couleurs forcées (Windows), les pastilles et les marqueurs gardent la couleur de leur catégorie, un raccourci actif se distingue, les boutons de zoom se voient.
+
+## S506 — Un build qui échoue dit pourquoi *(27/12, #442)*
+
+Vite appelle `closeBundle` même après un échec : deux plugins y lisaient un `dist/` absent, et leur erreur remplaçait le message de la garde. Ils se taisent quand rien n'a été écrit. En développement, un mot du mois modifié recharge la page.
+
+## S507 — Quitter un département *(27/12, #501)*
+
+Dans un département, choisir un départ, commune ou « Autour de moi », en fait sortir : la liste compte depuis ce départ. Un « Autour de moi » gardé et repris à l'ouverture laisse le département du lien. Le bouton qui lève les filtres nomme le département qu'il quitte.

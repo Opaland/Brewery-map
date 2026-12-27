@@ -35,6 +35,23 @@
     --cat-4: #c7a6ec;
   }
 }
+/* « Augmenter le contraste » (S505) : les jetons de l'application. */
+@media (prefers-contrast: more) {
+  :root {
+    --encre-douce: #453c32;
+    --gris-vert-clair: #6b5d4c;
+    --cuivre: #7a3410;
+    --cuivre-vif: #7a3410;
+  }
+}
+@media (prefers-contrast: more) and (prefers-color-scheme: dark) {
+  :root {
+    --encre-douce: #dacfbf;
+    --gris-vert-clair: #a89a88;
+    --cuivre: #f5b98a;
+    --cuivre-vif: #f5b98a;
+  }
+}
 * { box-sizing: border-box; }
 body {
   margin: 0 auto;
@@ -54,6 +71,7 @@ a { color: var(--cuivre); }
    deux thèmes ; blanc dessus : 6,17:1), sur toute la largeur de la fenêtre.
    tests/unit/pages-css.test.ts tient la valeur d'accord. */
 header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 1rem; padding: 0.5rem 0; background: #9c4a17; box-shadow: 0 0 0 100vmax #9c4a17; clip-path: inset(0 -100vmax); }
+@media (prefers-contrast: more) { header { background: #7a3410; box-shadow: 0 0 0 100vmax #7a3410; } }
 header a { display: inline-flex; align-items: center; min-height: 44px; color: #fff; }
 header :focus-visible { outline-color: #fff; }
 header .marque { gap: 0.5rem; font-family: Georgia, serif; font-size: 1.25rem; font-weight: 700; text-decoration: none; }
@@ -91,10 +109,11 @@ h3 { font-size: 1.05rem; margin: 0; }
 /* `print-color-adjust` : sans lui, un fond ne s'imprime pas, et la pastille
    pleine laissait un blanc devant le libellé (revue adverse S485). */
 .pastille { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-right: 0.4rem; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-/* Couleurs forcées (contraste élevé de Windows) : le fond est retiré, un bord plein le remplace. */
+/* Couleurs forcées (Windows, « Thèmes de contraste ») : la pastille garde sa
+   couleur, cernée, comme dans l'application ; le bouton, sans fond, a un bord (S505). */
 @media (forced-colors: active) {
-  .pastille { border: 6px solid CanvasText; }
-  .pastille.cat-0 { border-width: 2px; }
+  .pastille { forced-color-adjust: none; outline: 1px solid CanvasText; }
+  .bouton { border: 1px solid; }
 }
 .pastille.cat-0 { background: transparent; border: 2px solid var(--cat-0); }
 .pastille.cat-1 { background: var(--cat-1); }

@@ -138,8 +138,10 @@ describe('la palette de « L’étiquette » (S454)', () => {
     '--gris-vert-clair': ['#cdbfa9', '#4a4036'],
     '--cuivre': ['#9c4a17', '#e38a4c'],
   }
+  // Sans les blocs « plus de contraste », tenus par contraste-eleve.test.ts (S505).
+  const SANS_PLUS = css.replace(/@media \(prefers-contrast: more\)[^{]*\{\s*:root \{[^}]*\}/g, '')
   it('papier, carte, encre, encre douce, filet et cuivre, dans les deux thèmes', () => {
-    for (const [jeton, attendues] of Object.entries(PALETTE)) expect(valeurs(css, jeton), jeton).toEqual(attendues)
+    for (const [jeton, attendues] of Object.entries(PALETTE)) expect(valeurs(SANS_PLUS, jeton), jeton).toEqual(attendues)
   })
   it('les couleurs de catégorie n’ont pas bougé', () => {
     expect(['--cat-0', '--cat-1', '--cat-2', '--cat-3', '--cat-4'].map((j) => valeurs(css, j)[0])).toEqual([

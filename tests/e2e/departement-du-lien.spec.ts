@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs'
+import { attendreGarde } from './garde'
 import { expect, test } from './position'
-import { ouvrirFiltres, sansTuiles } from './reseau'
+import { choisirCommune, ouvrirDepart, ouvrirFiltres, sansTuiles } from './reseau'
 
 // Une fiche vérifiée du Morbihan, en activité, lue dans `data/` : elle arrive avec la suite (S294).
 const LA_56 = (JSON.parse(readFileSync('data/breweries.json', 'utf8')) as { n: string; d: string; cat: number; fermee?: unknown }[]).find(
@@ -89,3 +90,88 @@ for (const recherche of ['?dep=999', '?dep=%3Cscript%3E', '?dep=976']) {
     await expect(page.getByTestId('departement')).toHaveValue('')
   })
 }
+
+/** S507 (#501) : le dernier geste dit où l'on cherche. */
+const LYON = { latitude: 45.764, longitude: 4.8357 }
+
+test('S507 (CA1) : dans un département, choisir une commune de départ en fait sortir', async ({ page }) => {
+  await page.goto('./?dep=56')
+  await expect(page.getByTestId('compte')).toContainText('dans le département 56 · Morbihan')
+  await choisirCommune(page, 'lyon', 'Lyon (69)')
+  await expect(page.getByTestId('compte')).toContainText('à moins de 30 km de Lyon (69)')
+  await expect(page.getByTestId('compte')).not.toContainText('Morbihan')
+  await ouvrirFiltres(page)
+  await expect(page.getByTestId('departement')).toHaveValue('')
+})
+
+test('S507 (CA4) : un départ, puis un département : les deux restent (S27)', async ({ page }) => {
+  await page.goto('./')
+  await choisirCommune(page, 'lyon', 'Lyon (69)')
+  await ouvrirFiltres(page)
+  await page.getByTestId('departement').selectOption('56')
+  await expect(page.getByTestId('compte')).toContainText('dans le département 56 · Morbihan, distances depuis Lyon (69)')
+})
+
+test('S507 (CA5) : le bouton nomme le département qu’il quitte', async ({ page }) => {
+  await page.goto('./?dep=56')
+  const bouton = page.getByTestId('tout-afficher')
+  await expect(bouton).toHaveText('Quitter le département 56 · Morbihan')
+  await ouvrirFiltres(page)
+  await page.getByTestId('raccourci-acheter').click()
+  await expect(bouton).toHaveText('Quitter le département 56 · Morbihan et lever les filtres')
+  await page.getByTestId('departement').selectOption('')
+  await expect(bouton).toHaveText('Tout afficher')
+})
+
+test('S507 (CA6, Marie) : dans un département, la réglette de distance, sans effet, laisse la place à une phrase', async ({ page }) => {
+  await page.goto('./?dep=56')
+  await expect(page.getByTestId('compte')).toContainText('distances depuis Brignais (69)')
+  await expect(page.getByTestId('rayon')).toHaveCount(0)
+  await expect(page.getByTestId('sans-rayon')).toHaveText('Tout le département, sans limite de distance.')
+  await page.getByTestId('tout-afficher').click()
+  await expect(page.getByTestId('rayon')).toBeVisible()
+  await expect(page.getByTestId('sans-rayon')).toHaveCount(0)
+})
+
+test.describe('avec une position', () => {
+  test.use({ geolocation: LYON, permissions: ['geolocation'] })
+
+  test('S507 (CA2) : « Autour de moi », touché, fait sortir du département', async ({ page }) => {
+    await page.goto('./?dep=56')
+    await expect(page.getByTestId('compte')).toContainText('dans le département 56 · Morbihan')
+    await ouvrirDepart(page)
+    await page.getByRole('button', { name: 'Autour de moi' }).click()
+    await expect(page.getByTestId('compte')).toContainText('à moins de 30 km de votre position')
+  })
+
+  test('S507 (CA7, Marie) : un département choisi pendant la localisation l’emporte sur la position qui arrive', async ({ page }) => {
+    await page.addInitScript(() => {
+      const vraie = navigator.geolocation.getCurrentPosition.bind(navigator.geolocation)
+      navigator.geolocation.getCurrentPosition = (ok, ko, o) => {
+        ;(window as unknown as { livrer: () => void }).livrer = () => {
+          vraie(ok, ko, o)
+        }
+      }
+    })
+    await page.goto('./')
+    await ouvrirDepart(page)
+    await page.getByRole('button', { name: 'Autour de moi' }).click()
+    await ouvrirFiltres(page)
+    await page.getByTestId('departement').selectOption('56')
+    await expect(page.getByTestId('compte')).toContainText('dans le département 56 · Morbihan')
+    await page.evaluate(() => {
+      ;(window as unknown as { livrer: () => void }).livrer()
+    })
+    await expect(page.getByTestId('compte')).toContainText('dans le département 56 · Morbihan, distances depuis votre position')
+  })
+
+  test('S507 (CA3) : « Autour de moi » gardé, repris tout seul, laisse le département du lien', async ({ page }) => {
+    await page.goto('./')
+    await ouvrirDepart(page)
+    await page.getByRole('button', { name: 'Autour de moi' }).click()
+    await expect(page.getByTestId('compte')).toContainText('de votre position')
+    await attendreGarde(page, { depart: { type: 'autour' } })
+    await page.goto('./?dep=56')
+    await expect(page.getByTestId('compte')).toContainText('dans le département 56 · Morbihan, distances depuis votre position')
+  })
+})
