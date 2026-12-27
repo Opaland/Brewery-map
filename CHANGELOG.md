@@ -20,6 +20,10 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 
 #### Nouveauté feature
 
+- S607 : les pages publiques des brasseries et des départements ont la lettre de l'application dans leurs titres.
+- S606 : quand le numéro d'une brasserie a été lu sur un site de tourisme, la fiche le dit.
+- S605 : après une faute de frappe, l'écran propose le nom le plus proche (« ninkazi » → « Chercher « ninkasi » »).
+- S604 : sur la carte et dans sa légende, chaque catégorie a son signe (un verre, une bouteille, les deux, « ? »), en plus de la couleur.
 - S601 : quand la source ne dit rien du jour, la liste et la fiche donnent la prochaine ouverture connue ; « En bref » parle de la vente quand elle seule est ouverte.
 - S600 : une fiche dont la source est un site de tourisme invite à le prévenir aussi ; « Acheter seulement » précise qu'une visite ou une dégustation peut exister.
 - S507 : dans un département, choisir un départ en fait sortir ; un bouton dit « Quitter le département … ».
@@ -27,7 +31,7 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 
 #### Nouveauté bug
 
-- S602 : douze brasseries cessées d'après le registre SIRENE sont dites fermées.
+- S602 : onze brasseries cessées d'après le registre SIRENE sont dites fermées.
 - S600 : une brasserie fermée ne se dit plus « À confirmer », ni dans la liste, ni sur la carte ; sa fiche le rappelle avant l'itinéraire.
 
 ### Moteur

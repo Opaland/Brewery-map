@@ -3557,4 +3557,12 @@ Le formulaire « Age Gate » se lit attribut par attribut, comme dans un navigat
 
 ## S602 — Les brasseries que le registre dit fermées *(27/12)*
 
-Le registre SIRENE relu pour toutes les fiches en activité : 12 brasseries cessées passent « fermées » par la règle du 20/10 ; 11 autres restent ouvertes, un repreneur, un site en service ou un doute à l'appui. Les entreprises parties de leur adresse sont au BACKLOG.
+Le registre SIRENE relu pour toutes les fiches en activité : 11 brasseries cessées passent « fermées » par la règle du 20/10 ; 12 autres restent ouvertes, un repreneur, un site en service ou un doute à l'appui. Les entreprises parties de leur adresse sont au BACKLOG.
+
+## S604 à S606 — Un signe sur la carte, une faute de frappe, un numéro *(27/12, #364, #465, #257)*
+
+Un verre, une bouteille, les deux, « ? », un tiret ou une croix dans chaque marqueur : la catégorie se lit sans la couleur. Une recherche mal tapée propose le nom le plus proche, sans l'appliquer. Un numéro lu sur un site de tourisme est dit tel.
+
+## S607 — Les pages publiques avec la lettre de l'application *(27/12, #470)*
+
+Fraunces dans les titres des pages que lisent les moteurs de recherche : le fichier même de l'application, nommé par une feuille écrite au build. Aucun script, aucun hôte tiers.

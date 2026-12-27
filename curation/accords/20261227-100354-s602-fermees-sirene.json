@@ -1,6 +1,6 @@
 {
   "lot": "s602-fermees-sirene",
-  "empreinte": "3433aeaeb077",
+  "empreinte": "3b07d199229b",
   "acceptees": [
     1,
     2,
@@ -12,8 +12,7 @@
     8,
     9,
     10,
-    11,
-    12
+    11
   ],
   "date": "2026-12-27",
   "parole": "Règle de Cédric du 20/10 (docs/DECISIONS.md, « Réponses de Cédric du 20/10 ») : « Les brasseries fermées d'après SIRENE : une simple note, ou le statut « fermée » ? » → « oui fermé ». Règle appliquée par l'assistant, sans réponse ligne par ligne."

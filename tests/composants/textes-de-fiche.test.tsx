@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { cleanup, render, screen } from '@testing-library/react'
 import { afterEach, describe, expect, it } from 'vitest'
-import { AideAchatSeulement, PrevenirLOffice } from '../../src/Fiche'
+import { AideAchatSeulement, NumeroDuTourisme, PrevenirLOffice } from '../../src/Fiche'
 import type { Brasserie } from '../../src/core/schema'
 import { estSiteDeTourisme } from '../../src/core/site-de-tourisme'
 
@@ -52,5 +52,24 @@ describe('S600 : corriger aussi à l’office de tourisme (#292)', () => {
       expect(screen.queryByTestId('fiche-office'), src).toBeNull()
       unmount()
     }
+  })
+})
+
+describe('S606 (#257) : d’où vient le numéro', () => {
+  const avec = (source: string, reste: object = {}) =>
+    ({ n: 'Exemple', c: 'Ici', cat: 1, contact: { tel: '04 72 00 00 00', source, verifieLe: '2026-12-01' }, ...reste }) as unknown as Brasserie
+
+  it('CA1 : lu sur un site de tourisme, la fiche le dit', () => {
+    render(<NumeroDuTourisme brasserie={avec('https://www.doubs.travel/fiche/x')} />)
+    expect(screen.getByTestId('fiche-numero-tourisme').textContent).toBe('Numéro lu sur un site de tourisme, doubs.travel.')
+  })
+
+  it('CA2 : rien quand il vient d’ailleurs, sans numéro, ou fermée', () => {
+    const cas = [
+      avec('https://exemple.fr/'),
+      avec('https://www.doubs.travel/x', { contact: { site: 'https://exemple.fr/', source: 'https://www.doubs.travel/x', verifieLe: '2026-12-01' } }),
+      avec('https://www.doubs.travel/x', { fermee: { source: 'https://exemple.fr/', verifieLe: '2026-12-01' } }),
+    ]
+    for (const b of cas) expect(render(<NumeroDuTourisme brasserie={b} />).container.innerHTML).toBe('')
   })
 })

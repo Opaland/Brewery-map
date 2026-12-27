@@ -116,13 +116,13 @@ export const ABREVIATIONS: Readonly<Record<string, string>> = { st: 'saint', ste
  * sont collées (« Le Brass'in » se trouve par « brassin » comme par
  * « brass in »). Revue adverse du 15/10.
  */
-function cible(brasserie: Brasserie): string {
+export function cible(brasserie: Pick<Brasserie, 'n' | 'c'>): string {
   const brut = `${brasserie.n} ${brasserie.c}`
   return `${normaliser(brut)} ${normaliser(brut.replace(APOSTROPHES, ''))}`
 }
 
 /** Un mot tapé est trouvé tel quel, ou par sa forme développée (« st » → « saint »). */
-function trouve(texte: string, mot: string): boolean {
+export function trouve(texte: string, mot: string): boolean {
   if (texte.includes(mot)) return true
   const developpe = ABREVIATIONS[mot]
   return developpe !== undefined && texte.includes(developpe)
@@ -153,7 +153,7 @@ export function rechercherPartout(criteres: Pick<Criteres, 'texte' | 'departemen
  * L'apostrophe tapée est collée : « brass'in » cherche « brassin », que
  * `cible` contient. La séparer en ferait un mot « in » trouvé partout.
  */
-function motsCherches(texte: string): string[] {
+export function motsCherches(texte: string): string[] {
   return normaliser(texte.replace(APOSTROPHES, ''))
     .split(' ')
     .filter((m) => m !== '')

@@ -1,4 +1,4 @@
-## Lot s602-fermees-sirene — 12 proposition(s)
+## Lot s602-fermees-sirene — 11 proposition(s)
 
 ### 1. Tom & Co
 
@@ -11,7 +11,7 @@ Extrait lu : « SIRENE : TOM AND CO, SIREN 831138904, 5 rue des Capucins, 69001 
 
 Choix du vérificateur : Règle de Cédric du 20/10 (« Les brasseries fermées d'après SIRENE : une simple note, ou le statut « fermée » ? » → « oui fermé ») : entreprise cessée, aucun établissement ouvert, établissement dans la commune de la fiche, et aucun repreneur brassicole à la même adresse dans le registre.
 
-**Aperçu de la fiche** (état du moment calculé le dimanche 27 décembre 2026 à 10:34, heure de Paris) :
+**Aperçu de la fiche** (état du moment calculé le dimanche 27 décembre 2026 à 11:03, heure de Paris) :
 
 > - Ce qu’on peut y faire
 > - Acheter seulement
@@ -37,7 +37,7 @@ Extrait lu : « SIRENE : BRASSERIE DU MONT POPEY, SIREN 840435333, 155 chemin de
 
 Choix du vérificateur : Règle de Cédric du 20/10 (« Les brasseries fermées d'après SIRENE : une simple note, ou le statut « fermée » ? » → « oui fermé ») : entreprise cessée, aucun établissement ouvert, établissement dans la commune de la fiche, et aucun repreneur brassicole à la même adresse dans le registre.
 
-**Aperçu de la fiche** (état du moment calculé le dimanche 27 décembre 2026 à 10:34, heure de Paris) :
+**Aperçu de la fiche** (état du moment calculé le dimanche 27 décembre 2026 à 11:03, heure de Paris) :
 
 > - Ce qu’on peut y faire
 > - À confirmer
@@ -49,30 +49,7 @@ Ne s’affichera plus :
 > - [Chercher sur Google Maps](https://www.google.com/maps/search/?api=1&query=Brasserie+du+Mont+Popey+Saint-Forgeux)[Ses bières sur Untappd](https://untappd.com/search?q=Brasserie+du+Mont+Popey&type=brewery)
 > - Google Maps cherche par le nom et la commune : vérifiez que c’est la bonne brasserie.
 
-### 3. Hoodo
-
-- fermee.source : (vide) → https://recherche-entreprises.api.gouv.fr/search?q=531022051
-- fermee.verifieLe : (vide) → 2026-12-27
-
-Sources (vérifiée le 2026-12-27) : https://recherche-entreprises.api.gouv.fr/search?q=531022051
-
-Extrait lu : « SIRENE : entreprise individuelle HOODO, SIREN 531022051, 1270 chemin du Chambon, 69490 Saint-Forgeux ; entreprise cessée (état C) le 31/12/2020 ; 0 établissement ouvert ; activité 11.05Z (fabrication de bière). »
-
-Choix du vérificateur : Règle de Cédric du 20/10 (« Les brasseries fermées d'après SIRENE : une simple note, ou le statut « fermée » ? » → « oui fermé ») : entreprise cessée, aucun établissement ouvert, établissement dans la commune de la fiche, et aucun repreneur brassicole à la même adresse dans le registre.
-
-**Aperçu de la fiche** (état du moment calculé le dimanche 27 décembre 2026 à 10:34, heure de Paris) :
-
-> - Ce qu’on peut y faire
-> - À confirmer
-> - Source : aucune pour l’instant. Si c’est votre brasserie, envoyez le lien de votre site par « Signaler une erreur », plus bas. Ce qu’on peut y faire reste à confirmer.
-
-Ne s’affichera plus :
-
-> - Pas encore dans la fiche : son adresse, son téléphone, ses horaires et ses bières.
-> - [Chercher sur Google Maps](https://www.google.com/maps/search/?api=1&query=Hoodo+Saint-Forgeux)[Ses bières sur Untappd](https://untappd.com/search?q=Hoodo&type=brewery)
-> - Google Maps cherche par le nom et la commune : vérifiez que c’est la bonne brasserie.
-
-### 4. Brasserie des 2 Roches
+### 3. Brasserie des 2 Roches
 
 - fermee.source : (vide) → https://recherche-entreprises.api.gouv.fr/search?q=829822378
 - fermee.verifieLe : (vide) → 2026-12-27
@@ -83,7 +60,7 @@ Extrait lu : « SIRENE : BRASSERIE DES 2 ROCHES, SIREN 829822378, 1298 chemin Ti
 
 Choix du vérificateur : Règle de Cédric du 20/10 (« Les brasseries fermées d'après SIRENE : une simple note, ou le statut « fermée » ? » → « oui fermé ») : entreprise cessée, aucun établissement ouvert, établissement dans la commune de la fiche, et aucun repreneur brassicole à la même adresse dans le registre.
 
-**Aperçu de la fiche** (état du moment calculé le dimanche 27 décembre 2026 à 10:34, heure de Paris) :
+**Aperçu de la fiche** (état du moment calculé le dimanche 27 décembre 2026 à 11:03, heure de Paris) :
 
 > - Ce qu’on peut y faire
 > - À confirmer
@@ -95,7 +72,7 @@ Ne s’affichera plus :
 > - [Chercher sur Google Maps](https://www.google.com/maps/search/?api=1&query=Brasserie+des+2+Roches+Vergisson)[Ses bières sur Untappd](https://untappd.com/search?q=Brasserie+des+2+Roches&type=brewery)
 > - Google Maps cherche par le nom et la commune : vérifiez que c’est la bonne brasserie.
 
-### 5. Brasserie de la Pérouze
+### 4. Brasserie de la Pérouze
 
 - fermee.source : (vide) → https://recherche-entreprises.api.gouv.fr/search?q=901529529
 - fermee.verifieLe : (vide) → 2026-12-27
@@ -106,7 +83,7 @@ Extrait lu : « SIRENE : entreprise individuelle LA BRASSERIE DE LA PEROUZE, SIR
 
 Choix du vérificateur : Règle de Cédric du 20/10 (« Les brasseries fermées d'après SIRENE : une simple note, ou le statut « fermée » ? » → « oui fermé ») : entreprise cessée, aucun établissement ouvert, établissement dans la commune de la fiche, et aucun repreneur brassicole à la même adresse dans le registre.
 
-**Aperçu de la fiche** (état du moment calculé le dimanche 27 décembre 2026 à 10:34, heure de Paris) :
+**Aperçu de la fiche** (état du moment calculé le dimanche 27 décembre 2026 à 11:03, heure de Paris) :
 
 > - Ce qu’on peut y faire
 > - À confirmer
@@ -121,7 +98,7 @@ Ne s’affichera plus :
 > - Google Maps cherche par le nom et la commune : vérifiez que c’est la bonne brasserie.
 > - Source : [auvergnerhonealpes-tourisme.com](https://www.auvergnerhonealpes-tourisme.com/en/fiches/gaec-ferme-de-la-perouze/). Ce qu’on peut y faire reste à confirmer.
 
-### 6. La Poulette des Ebaudis
+### 5. La Poulette des Ebaudis
 
 - fermee.source : (vide) → https://recherche-entreprises.api.gouv.fr/search?q=794732321
 - fermee.verifieLe : (vide) → 2026-12-27
@@ -132,7 +109,7 @@ Extrait lu : « SIRENE : entreprise individuelle LA POULETTE DES EBAUDIS, SIREN 
 
 Choix du vérificateur : Règle de Cédric du 20/10 (« Les brasseries fermées d'après SIRENE : une simple note, ou le statut « fermée » ? » → « oui fermé ») : entreprise cessée, aucun établissement ouvert, établissement dans la commune de la fiche, et aucun repreneur brassicole à la même adresse dans le registre.
 
-**Aperçu de la fiche** (état du moment calculé le dimanche 27 décembre 2026 à 10:34, heure de Paris) :
+**Aperçu de la fiche** (état du moment calculé le dimanche 27 décembre 2026 à 11:03, heure de Paris) :
 
 > - Ce qu’on peut y faire
 > - À confirmer
@@ -147,7 +124,7 @@ Ne s’affichera plus :
 > - Google Maps cherche par le nom et la commune : vérifiez que c’est la bonne brasserie.
 > - Source : [hophophop.com](https://hophophop.com/brasserie-artisanale/auvergne-rhone-alpes/ain/curtafond/la-poulette-des-ebaudis). Ce qu’on peut y faire reste à confirmer.
 
-### 7. La Mousse du Hérisson
+### 6. La Mousse du Hérisson
 
 - fermee.source : (vide) → https://recherche-entreprises.api.gouv.fr/search?q=852692722
 - fermee.verifieLe : (vide) → 2026-12-27
@@ -158,7 +135,7 @@ Extrait lu : « SIRENE : LA MOUSSE DU HERISSON, SIREN 852692722, ZA de Clape-Lou
 
 Choix du vérificateur : Règle de Cédric du 20/10 (« Les brasseries fermées d'après SIRENE : une simple note, ou le statut « fermée » ? » → « oui fermé ») : entreprise cessée, aucun établissement ouvert, établissement dans la commune de la fiche, et aucun repreneur brassicole à la même adresse dans le registre. MAISON BOURNAS (987593092), seconde brasserie à cette adresse, est cessée aussi, le 07/10/2026.
 
-**Aperçu de la fiche** (état du moment calculé le dimanche 27 décembre 2026 à 10:34, heure de Paris) :
+**Aperçu de la fiche** (état du moment calculé le dimanche 27 décembre 2026 à 11:03, heure de Paris) :
 
 > - Ce qu’on peut y faire
 > - Acheter seulement (à vérifier)
@@ -173,7 +150,7 @@ Ne s’affichera plus :
 > - Google Maps cherche par le nom et la commune : vérifiez que c’est la bonne brasserie.
 > - Source : [hophophop.com](https://www.hophophop.com/). Ce qu’on peut y faire est probable, pas établi par la source : lisez-la avant d’y aller.
 
-### 8. La brasserie des Marais
+### 7. La brasserie des Marais
 
 - fermee.source : (vide) → https://recherche-entreprises.api.gouv.fr/search?q=809690373
 - fermee.verifieLe : (vide) → 2026-12-27
@@ -184,7 +161,7 @@ Extrait lu : « SIRENE : entreprise individuelle LA BRASSERIE DES MARAIS, SIREN 
 
 Choix du vérificateur : Règle de Cédric du 20/10 (« Les brasseries fermées d'après SIRENE : une simple note, ou le statut « fermée » ? » → « oui fermé ») : entreprise cessée, aucun établissement ouvert, établissement dans la commune de la fiche, et aucun repreneur brassicole à la même adresse dans le registre.
 
-**Aperçu de la fiche** (état du moment calculé le dimanche 27 décembre 2026 à 10:34, heure de Paris) :
+**Aperçu de la fiche** (état du moment calculé le dimanche 27 décembre 2026 à 11:03, heure de Paris) :
 
 > - Ce qu’on peut y faire
 > - À confirmer
@@ -199,7 +176,7 @@ Ne s’affichera plus :
 > - Google Maps cherche par le nom et la commune : vérifiez que c’est la bonne brasserie.
 > - Lu sur [labrasseriedesmarais.wordpress.com](https://labrasseriedesmarais.wordpress.com/) le 17 octobre 2026. Ce qu’on peut y faire reste à confirmer.
 
-### 9. B3 Brasserie Bio de Briançon
+### 8. B3 Brasserie Bio de Briançon
 
 - fermee.source : (vide) → https://recherche-entreprises.api.gouv.fr/search?q=799252168
 - fermee.verifieLe : (vide) → 2026-12-27
@@ -210,7 +187,7 @@ Extrait lu : « SIRENE : BRASSERIE BIO DE BRIANCON (BRASSERIE B3), SIREN 7992521
 
 Choix du vérificateur : Règle de Cédric du 20/10 (« Les brasseries fermées d'après SIRENE : une simple note, ou le statut « fermée » ? » → « oui fermé ») : entreprise cessée, aucun établissement ouvert, établissement dans la commune de la fiche, et aucun repreneur brassicole à la même adresse dans le registre.
 
-**Aperçu de la fiche** (état du moment calculé le dimanche 27 décembre 2026 à 10:34, heure de Paris) :
+**Aperçu de la fiche** (état du moment calculé le dimanche 27 décembre 2026 à 11:03, heure de Paris) :
 
 > - Ce qu’on peut y faire
 > - À confirmer
@@ -225,7 +202,7 @@ Ne s’affichera plus :
 > - Google Maps cherche par le nom et la commune : vérifiez que c’est la bonne brasserie.
 > - Lu sur [provence-alpes-cotedazur.com](https://provence-alpes-cotedazur.com/en/offers/b3-brasserie-bio-de-briancon-briancon-en-2878479/) le 27 octobre 2026. Ce qu’on peut y faire reste à confirmer.
 
-### 10. Brasserie la Perle Noire
+### 9. Brasserie la Perle Noire
 
 - fermee.source : (vide) → https://recherche-entreprises.api.gouv.fr/search?q=803309988
 - fermee.verifieLe : (vide) → 2026-12-27
@@ -236,7 +213,7 @@ Extrait lu : « SIRENE : entreprise individuelle BRASSERIE LA PERLE NOIRE, SIREN
 
 Choix du vérificateur : Règle de Cédric du 20/10 (« Les brasseries fermées d'après SIRENE : une simple note, ou le statut « fermée » ? » → « oui fermé ») : entreprise cessée, aucun établissement ouvert, établissement dans la commune de la fiche, et aucun repreneur brassicole à la même adresse dans le registre. Le site de la brasserie répondait déjà « en maintenance » le 30/11.
 
-**Aperçu de la fiche** (état du moment calculé le dimanche 27 décembre 2026 à 10:34, heure de Paris) :
+**Aperçu de la fiche** (état du moment calculé le dimanche 27 décembre 2026 à 11:03, heure de Paris) :
 
 > - Ce qu’on peut y faire
 > - Acheter seulement
@@ -253,7 +230,7 @@ Ne s’affichera plus :
 > - Google Maps cherche par le nom et la commune : vérifiez que c’est la bonne brasserie.
 > - Lu sur [geotrek-cd39-aggregator.makina-corpus.net](https://geotrek-cd39-aggregator.makina-corpus.net/api/v2/touristiccontent/1400/?language=fr) le 30 novembre 2026. La source cite la vente ou l’accueil, avec des réserves ou des manques.
 
-### 11. Coldie Brewery
+### 10. Coldie Brewery
 
 - fermee.source : (vide) → https://recherche-entreprises.api.gouv.fr/search?q=841040553
 - fermee.verifieLe : (vide) → 2026-12-27
@@ -264,7 +241,7 @@ Extrait lu : « SIRENE : COLDIE, SIREN 841040553, 82 rue Jaboulay, 69007 Lyon ; 
 
 Choix du vérificateur : Règle de Cédric du 20/10 (« Les brasseries fermées d'après SIRENE : une simple note, ou le statut « fermée » ? » → « oui fermé ») : entreprise cessée, aucun établissement ouvert, établissement dans la commune de la fiche, et aucun repreneur brassicole à la même adresse dans le registre. Deux bars sont inscrits depuis à cette adresse ; aucun n'est une brasserie.
 
-**Aperçu de la fiche** (état du moment calculé le dimanche 27 décembre 2026 à 10:34, heure de Paris) :
+**Aperçu de la fiche** (état du moment calculé le dimanche 27 décembre 2026 à 11:03, heure de Paris) :
 
 > - Ce qu’on peut y faire
 > - À confirmer
@@ -279,7 +256,7 @@ Ne s’affichera plus :
 > - Google Maps cherche par le nom et la commune : vérifiez que c’est la bonne brasserie.
 > - Source : [tribunedelyon.fr](https://tribunedelyon.fr/2018/11/02/ou-boire-un-verre-coldie-brewery/). Ce qu’on peut y faire reste à confirmer.
 
-### 12. Brasserie Kiltin'
+### 11. Brasserie Kiltin'
 
 - fermee.source : (vide) → https://recherche-entreprises.api.gouv.fr/search?q=832365357
 - fermee.verifieLe : (vide) → 2026-12-27
@@ -290,7 +267,7 @@ Extrait lu : « SIRENE : TAYLOR & SON, SIREN 832365357, 9 rue Chenoise, 38000 Gr
 
 Choix du vérificateur : Règle de Cédric du 20/10 (« Les brasseries fermées d'après SIRENE : une simple note, ou le statut « fermée » ? » → « oui fermé ») : entreprise cessée, aucun établissement ouvert, établissement dans la commune de la fiche, et aucun repreneur brassicole à la même adresse dans le registre.
 
-**Aperçu de la fiche** (état du moment calculé le dimanche 27 décembre 2026 à 10:34, heure de Paris) :
+**Aperçu de la fiche** (état du moment calculé le dimanche 27 décembre 2026 à 11:03, heure de Paris) :
 
 > - Ce qu’on peut y faire
 > - À confirmer
@@ -305,4 +282,4 @@ Ne s’affichera plus :
 > - Google Maps cherche par le nom et la commune : vérifiez que c’est la bonne brasserie.
 > - Source : [brasseries-france.info](https://brasseries-france.info/actu/kiltin-brewpub.php). Ce qu’on peut y faire reste à confirmer.
 
-Empreinte du lot : 3433aeaeb077
+Empreinte du lot : 3b07d199229b

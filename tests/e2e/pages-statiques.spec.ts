@@ -37,10 +37,24 @@ test('les pages ne sont pas dans le précache : le premier écran ne les charge 
   const liste = /self\.__PRECACHE__ = (\[[^\]]*\])/.exec(sw)?.[1] ?? '[]'
   const fichiers = JSON.parse(liste) as string[]
   expect(fichiers.length).toBeGreaterThan(5)
-  expect(fichiers.filter((f) => /^\.\/(brasseries|departements)\//.test(f) || f.includes('sitemap') || f.includes('pages.css'))).toEqual([])
+  expect(fichiers.filter((f) => /^\.\/(brasseries|departements)\//.test(f) || f.includes('sitemap') || f.includes('pages.css') || f.includes('polices.css'))).toEqual([])
 })
 
 test.describe('une page statique', () => {
+  test('S607 : le titre est peint en Fraunces, seule police chargée, celle de l’application', async ({ page }) => {
+    const polices: string[] = []
+    page.on('response', (r) => {
+      if (r.url().endsWith('.woff2')) polices.push(new URL(r.url()).pathname)
+    })
+    await page.goto(PAGE)
+    // `check` seul est vrai pour une famille inconnue : la police doit être chargée.
+    await expect.poll(() => page.evaluate(() => [...document.fonts].map((f) => `${f.family.replace(/"/g, '')} ${f.status}`))).toEqual(['Fraunces Variable loaded'])
+    expect(await page.locator('h1').evaluate((e) => getComputedStyle(e).fontFamily)).toMatch(/^"?Fraunces Variable/)
+    expect(polices).toHaveLength(1)
+    expect(polices[0]).toMatch(/^\/assets\/fraunces-/)
+    expect(existsSync(`dist${polices[0] ?? ''}`)).toBe(true)
+  })
+
   test('ne charge aucun script et rien hors de l’origine ; sa politique l’interdit (CA8)', async ({ page }) => {
     const demandes: string[] = []
     const erreurs: string[] = []

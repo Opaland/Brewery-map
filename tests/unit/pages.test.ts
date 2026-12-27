@@ -257,3 +257,11 @@ describe('l’ensemble des pages (CA7)', () => {
     expect(readFileSync('public/sw.js', 'utf8')).toContain(`/^(${DOSSIER}|${DOSSIER_DES_BRASSERIES}|`)
   })
 })
+
+describe('S606 (#257) : la page dit aussi d’où vient le numéro', () => {
+  it('lu sur un site de tourisme : dit ; ailleurs : rien', () => {
+    const avec = (source: string) => pageDeBrasserie(fiche({ contact: { tel: '04 72 00 00 00', source, verifieLe: '2026-12-01' } }), 'x')
+    expect(avec('https://www.doubs.travel/x')).toContain('Numéro lu sur un site de tourisme, doubs.travel.')
+    expect(avec('https://exemple.fr/')).not.toContain('Numéro lu sur')
+  })
+})

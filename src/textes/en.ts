@@ -561,6 +561,8 @@ export const EN: Readonly<Record<string, string>> = {
   "Ouvert aujourd’hui, heures non précisées": "Open today, hours not given",
   "Vente ouverte aujourd’hui, heures non précisées": "Sales open today, hours not given",
   "ouvert aujourd’hui, d’après la source, qui ne dit pas à quelles heures.": "open today according to the source, which does not give the hours.",
+  "Chercher « {texte} »": "Search “{texte}”",
+  "Numéro lu sur un site de tourisme, {hote}.": "Number read on a tourism website, {hote}.",
   "Rappel : cette brasserie est fermée.": "Reminder: this brewery is closed.",
   "Pourquoi « À confirmer » : ": "Why “To be confirmed”: ",
   "Source : aucune pour l’instant. Si c’est votre brasserie, envoyez le lien de votre site par « Signaler une erreur », plus bas.": "Source: none yet. If this is your brewery, send your website link via “Report an error”, below.",

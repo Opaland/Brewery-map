@@ -32,21 +32,6 @@
       "choix": "Règle de Cédric du 20/10 (« Les brasseries fermées d'après SIRENE : une simple note, ou le statut « fermée » ? » → « oui fermé ») : entreprise cessée, aucun établissement ouvert, établissement dans la commune de la fiche, et aucun repreneur brassicole à la même adresse dans le registre."
     },
     {
-      "n": "Hoodo",
-      "changements": {
-        "fermee": {
-          "source": "https://recherche-entreprises.api.gouv.fr/search?q=531022051",
-          "verifieLe": "2026-12-27"
-        }
-      },
-      "verifieLe": "2026-12-27",
-      "sources": [
-        "https://recherche-entreprises.api.gouv.fr/search?q=531022051"
-      ],
-      "extrait": "SIRENE : entreprise individuelle HOODO, SIREN 531022051, 1270 chemin du Chambon, 69490 Saint-Forgeux ; entreprise cessée (état C) le 31/12/2020 ; 0 établissement ouvert ; activité 11.05Z (fabrication de bière).",
-      "choix": "Règle de Cédric du 20/10 (« Les brasseries fermées d'après SIRENE : une simple note, ou le statut « fermée » ? » → « oui fermé ») : entreprise cessée, aucun établissement ouvert, établissement dans la commune de la fiche, et aucun repreneur brassicole à la même adresse dans le registre."
-    },
-    {
       "n": "Brasserie des 2 Roches",
       "changements": {
         "fermee": {

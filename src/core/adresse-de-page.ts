@@ -24,5 +24,5 @@ export function identifiantDAdresse(nom: string): string {
 }
 
 /** La politique d'une page statique : aucun script, rien hors de l'origine. */
-export const POLITIQUE_DES_PAGES = "default-src 'none'; style-src 'self'; img-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'"
+export const POLITIQUE_DES_PAGES = "default-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'"
 

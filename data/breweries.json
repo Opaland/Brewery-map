@@ -1195,12 +1195,7 @@
   "addr": "Saint-Forgeux",
   "src": "",
   "coordPrecision": "centre",
-  "beers": [],
-  "verifieLe": "2026-12-27",
-  "fermee": {
-   "source": "https://recherche-entreprises.api.gouv.fr/search?q=531022051",
-   "verifieLe": "2026-12-27"
-  }
+  "beers": []
  },
  {
   "id": "38-villette-d-anthon-la-dame-de-malt",

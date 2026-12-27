@@ -22,6 +22,7 @@ import { etatDeLaLigne } from './core/horaires'
 import { estDeOsm } from './core/osm-france'
 import type { Resultat } from './core/recherche'
 import type { Categorie } from './core/schema'
+import { dessinerPictogramme, PICTOGRAMMES } from './pictogrammes'
 
 // Repris de Sentiers (`src/lib/maplibreSetup.ts`) : MapLibre 6 cherche son
 // worker à côté de son module, qui n'existe plus après le bundling. Sans
@@ -331,6 +332,7 @@ export default function Carte({
           const nom = String(p['nom'])
           const cat = Number(p['cat']) as Categorie
           el = bouton(`marqueur ${p['fermee'] === true ? 'cat-fermee' : `cat-${String(cat)}`}`, `${nom} — ${p['fermee'] === true ? t('Fermée') : t(CATEGORIES[cat])}`)
+          el.append(dessinerPictogramme(p['fermee'] === true ? 'fermee' : cat))
           el.dataset['nom'] = nom
           el.setAttribute('aria-pressed', String(choisie.current === nom))
           el.addEventListener('click', () => {
@@ -602,10 +604,25 @@ export default function Carte({
       <ul className="legende-carte" aria-label={t('Légende de la carte')} data-testid="legende-carte">
         {ORDRE_CATEGORIES.map((cat) => (
           <li key={cat} className={`cat-${String(cat)}`}>
-            <span className="pastille" aria-hidden="true" />
+            <span className="pastille" aria-hidden="true">
+              <svg className="pictogramme" viewBox="0 0 16 16" aria-hidden="true">
+                <path d={PICTOGRAMMES[cat]} />
+              </svg>
+            </span>
             {t(CATEGORIES[cat])}
           </li>
         ))}
+        {/* Fermée : seulement quand la carte en montre une (S604). */}
+        {resultats.some((r) => !enActivite(r.brasserie)) && (
+          <li className="cat-fermee">
+            <span className="pastille" aria-hidden="true">
+              <svg className="pictogramme" viewBox="0 0 16 16" aria-hidden="true">
+                <path d={PICTOGRAMMES.fermee} />
+              </svg>
+            </span>
+            {t('Fermée')}
+          </li>
+        )}
         <li>
           <span className="pastille pastille-groupe" aria-hidden="true" />
           {t('Plusieurs brasseries')}
