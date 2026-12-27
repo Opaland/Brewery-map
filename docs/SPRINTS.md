@@ -3523,3 +3523,7 @@ Le carnet et le lien partagé tiennent au nom ; 208 noms ont quitté la couche O
 ## S554 — Les heures du bar là où la source les dit *(27/12, règle de Cédric du 21/10 ; données seules)*
 
 Suite de S468 : 25 fiches où l'on boit sur place n'avaient que des heures de vente, donc jamais « ouvertes » avec « Boire sur place ». Les 14 qui citent un bar ont été relues sur leur site : lot `curation/s554-bars.json`, huit fiches. Sans heures de bar publiées : Ratz, Soma, La Boussole, Rhuys ; La Belle Joie en publie d'échues ; Naùera ne répond pas (503) ; le brewpub de Toussaint est fermé jusqu'au 7 janvier.
+
+## S556 — Un point OpenStreetMap n'est plus pris pour une autre brasserie *(27/12 ; `docs/stories/S556.md`)*
+
+Un nom contenu dans celui d'une fiche ne la désigne plus qu'à moins de 5 km (20 km avant) ; mesuré sur les 996 points portés par la couche. « Beer Company » (Nice) revient ; « La Fabrique » (Pompey), restaurant selon SIRENE, reste dehors. Couche à 523 points.

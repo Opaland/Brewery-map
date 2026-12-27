@@ -1,6 +1,6 @@
 import { type Page } from '@playwright/test'
 import { attendreGarde } from './garde'
-import { expect, test } from './position'
+import { DEPART_DES_TESTS, expect, test } from './position'
 import { ouvrirFiltres, sansTuiles } from './reseau'
 
 /** S553 (#192) — « Météor », point OpenStreetMap, est devenu la fiche « Brasserie Meteor » (67). */
@@ -34,6 +34,8 @@ test('CA1 : un favori, une visite et une note d’avant sont sur la fiche d’au
   await expect(page.locator('button.ligne').first()).toBeVisible()
   await garder(page, {
     version: 1,
+    // Sans départ choisi, la liste et ses filtres ne sont pas là (S488).
+    depart: DEPART_DES_TESTS,
     favoris: [AVANT],
     visites: [{ nom: AVANT, date: '2026-10-01' }],
     notes: [{ nom: AVANT, texte: 'La pils à la pression' }],

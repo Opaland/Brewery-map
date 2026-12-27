@@ -64,6 +64,9 @@ describe('S553 (#192) : un point devenu une fiche garde son carnet', () => {
     expect(memeBrasserieSurement(pompey, gro)).toBe(false)
     expect(memeBrasserieSurement({ ...pompey, lat: gro.lat, lon: gro.lon }, gro)).toBe(true)
     expect(memeBrasserieSurement({ ...pompey, nom: 'Fabrique des GrÔ (Pompey)' }, gro)).toBe(true)
+    // S556 : 5 km, pas 3 (« Célestin - Marquette », à 3,4 km, retiré par son site).
+    expect(memeBrasserieSurement({ ...pompey, lat: gro.lat + 0.036, lon: gro.lon }, gro)).toBe(true) // 4,0 km
+    expect(memeBrasserieSurement({ ...pompey, lat: gro.lat + 0.05, lon: gro.lon }, gro)).toBe(false) // 5,6 km
   })
 
   it('la table publiée est tenue, et le build la garde (CA5)', () => {

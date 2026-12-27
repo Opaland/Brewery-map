@@ -210,8 +210,8 @@ export function validerFichierOsm(
     if (nomsDuFichier.has(nom)) erreurs.push(`${osm} : « ${nom} » est déjà un nom du fichier`)
     if (vus.has(nom)) erreurs.push(`${osm} : « ${nom} » est en double`)
     vus.add(nom)
-    const [, , , , lat, lon] = ligne
-    const meme = fiches.find((b) => b.n !== nom && designeLaFiche({ nom, lat, lon }, b))
+    const [, , commune, , lat, lon] = ligne
+    const meme = fiches.find((b) => b.n !== nom && designeLaFiche({ nom, commune, lat, lon }, b))
     if (meme !== undefined) erreurs.push(`${osm} : « ${nom} » désigne la fiche « ${meme.n} » (npx tsx outils/osm-retirer.ts)`)
   }
   return erreurs.length === 0 ? { ok: true } : { ok: false, erreurs }
@@ -247,13 +247,33 @@ export function brasseriesDepuisFichierOsm(f: FichierOsm): BrasserieOsm[] {
 }
 
 /**
- * Au-delà, deux noms voisins sont deux brasseries. 20 km : seuil qui change
+ * Au-delà, un même cœur de nom désigne deux brasseries. 20 km : seuil qui change
  * ce qui est gardé (CLAUDE.md §2), tranché sur la mesure du 16/10 — des 55
  * paires de noms voisins entre OSM et le fichier, toutes celles à moins de
  * 20 km étaient la même brasserie (Caribrew à 6,6 km, Kura à 18,6 km), et
  * au-delà, des homonymes (« Chez Georges » à 427 km de Brasserie Georges).
  */
 const RAYON_MEME_BRASSERIE_KM = 20
+
+/**
+ * Au-delà, un nom seulement contenu dans l'autre est une autre brasserie
+ * (S556). Mesuré le 27/12 sur les 996 points que la couche a portés, contre
+ * les 978 fiches : la vraie paire la plus lointaine est à 3,0 km (« Drao » et
+ * « Ferme-Brasserie Drao ») ; au-delà, quatre paires, de 7,1 à 13,6 km, toutes
+ * fausses (« Beer Company » et Blue Coast Brewing Company, « La Fabrique » et
+ * La Fabrique des GrÔ). 5 km : entre les deux, au jugé (AGENTS.md §2).
+ */
+const RAYON_NOM_CONTENU_KM = 5
+
+/** Un point OSM, sous le nom que la couche lui donne ; sa commune, si on la connaît. */
+type PointNomme = { nom: string; commune?: string; lat: number; lon: number }
+
+/** Le nom sans la commune que `nomsUniques` lui ajoute : « X (Commune) » ou « X (Commune, node/1) ». */
+function sansCommune({ nom, commune }: PointNomme): string {
+  if (commune === undefined || !nom.endsWith(')')) return nom
+  const i = nom.lastIndexOf(` (${commune}`)
+  return i > 0 && /^(\)|, (node|way|relation)\/\d+\))$/.test(nom.slice(i + commune.length + 2)) ? nom.slice(0, i) : nom
+}
 
 const contientMot = (a: string, b: string) => ` ${a} `.includes(` ${b} `)
 /** « guiers » et « guier » : le pluriel ne fait pas une autre brasserie (revue adverse S25). */
@@ -265,43 +285,39 @@ const auSingulier = (k: string) =>
 
 /**
  * Le nom de la fiche du fichier qui est probablement la même brasserie :
- * même cœur de nom, ou l'un contient l'autre, à moins de 20 km.
+ * la règle de `designeLaFiche`.
  */
 export function dejaDansLeFichier(
-  c: { nom: string; lat: number; lon: number },
+  c: PointNomme,
   fichier: readonly Brasserie[],
 ): string | undefined {
   return fichier.find((b) => designeLaFiche(c, b))?.n
 }
 
 /**
- * La règle de `dejaDansLeFichier`, pour une paire : même cœur de nom, ou
- * l'un contient l'autre, à moins de 20 km. Partagée avec le rapprochement
+ * La règle de `dejaDansLeFichier`, pour une paire : même cœur de nom à moins
+ * de 20 km, ou l'un contient l'autre à moins de 5 km. Partagée avec le rapprochement
  * des étiquettes (S60), pour qu'une seule règle dise « même brasserie » (§4).
  */
 export function designeLaFiche(
-  c: { nom: string; lat: number; lon: number },
+  c: PointNomme,
   b: Pick<Brasserie, 'n' | 'lat' | 'lon'>,
 ): boolean {
-  const k = auSingulier(coeurDuNom(c.nom))
+  const k = auSingulier(coeurDuNom(sansCommune(c)))
   const kb = auSingulier(coeurDuNom(b.n))
-  if (k === '' || kb === '' || !(kb === k || contientMot(kb, k) || contientMot(k, kb))) return false
-  return distanceKm(c, b) < RAYON_MEME_BRASSERIE_KM
+  if (k === '' || kb === '') return false
+  if (kb === k) return distanceKm(c, b) < RAYON_MEME_BRASSERIE_KM
+  return (contientMot(kb, k) || contientMot(k, kb)) && distanceKm(c, b) < RAYON_NOM_CONTENU_KM
 }
 
 /**
- * Assez sûr pour déplacer un favori (S553) : même cœur de nom, ou tout près.
- * Retirer un point de trop de la carte se répare ; envoyer un favori sur une
- * autre brasserie, non. Relus un par un le 27/12, « Beer Company » (Nice) et
- * « La Fabrique » (Pompey) n'étaient que contenus dans le nom d'une fiche à
- * 7 km, et n'étaient pas elle. 3 km : entre ces deux-là et les vrais, dont le
- * plus loin sans même cœur est à 2,2 km ; au jugé (AGENTS.md §2), à relire si la table
- * change.
+ * Assez sûr pour déplacer un favori (S553) : même cœur de nom, ou tout près
+ * (même seuil que ci-dessus, S556). Retirer un point de trop de la carte se
+ * répare ; envoyer un favori sur une autre brasserie, non. S'applique à des
+ * paires déjà rapprochées, par le nom, le site ou un lot.
  */
 export function memeBrasserieSurement(c: { nom: string; commune: string; lat: number; lon: number }, b: Pick<Brasserie, 'n' | 'lat' | 'lon'>): boolean {
-  // La commune entre parenthèses vient de `nomsUniques`, pas de l'enseigne.
-  const nom = c.nom.replace(` (${c.commune})`, '')
-  return auSingulier(coeurDuNom(nom)) === auSingulier(coeurDuNom(b.n)) || distanceKm(c, b) < 3
+  return auSingulier(coeurDuNom(sansCommune(c))) === auSingulier(coeurDuNom(b.n)) || distanceKm(c, b) < RAYON_NOM_CONTENU_KM
 }
 
 /** Ce qui dit la bière dans un nom (« brasserie », « brew », « bière », « malt »…). */
@@ -313,12 +329,16 @@ const MOTS_FERMEE = /\b(ancienne?|incertaine?|fermee?|desaffectee?)\b/
 
 /**
  * S372 (#247, décision de Cédric du 31/10) : les objets OSM qu'on ne publie pas,
- * même si OSM les redonne, parce que leur nom est celui d'une personne et non
- * une enseigne. Relecture un par un : aucune règle ne sait reconnaître un nom de
+ * même si OSM les redonne. Le premier, parce que son nom est celui d'une
+ * personne et non une enseigne. Relecture un par un : aucune règle ne sait reconnaître un nom de
  * personne d'une enseigne (« Chez Isa », « Cidrerie Benoit » restent). L'identifiant
  * seul est écrit ici, jamais le nom.
+ *
+ * S556 : le second est un restaurant de Pompey, d'après le SIRET que porte son
+ * objet OSM (SIRENE, activité 56.10A, relu le 27/12) ; `raisonDEcarter` ne le
+ * voit pas, rien dans ses étiquettes ne dit la restauration.
  */
-export const OSM_ECARTES: ReadonlySet<string> = new Set(['node/13098373138'])
+export const OSM_ECARTES: ReadonlySet<string> = new Set(['node/13098373138', 'node/1432918673'])
 
 /**
  * Pourquoi écarter un objet `craft=brewery`, ou `undefined` (revue persona
@@ -421,12 +441,12 @@ export function retirerCeQuiADesFiches(
       : fiches.find((b) => (hote(b.contact?.site) === h || hote(b.src) === h) && distanceKm(b, { lat, lon }) < 20)?.n
   }
   const retirees: { osm: string; nom: string; fiche: string }[] = []
-  const gardees = couche.brasseries.filter(([nom, osm, , , lat, lon, , site]) => {
+  const gardees = couche.brasseries.filter(([nom, osm, commune, , lat, lon, , site]) => {
     if (OSM_ECARTES.has(osm)) return false
     const dite = memes.get(osm)
     const fiche = noms.has(nom)
       ? nom
-      : (dejaDansLeFichier({ nom, lat, lon }, fiches) ?? memeSite(site, lat, lon) ?? (dite !== undefined && noms.has(dite) ? dite : undefined))
+      : (dejaDansLeFichier({ nom, commune, lat, lon }, fiches) ?? memeSite(site, lat, lon) ?? (dite !== undefined && noms.has(dite) ? dite : undefined))
     if (fiche === undefined) return true
     retirees.push({ osm, nom, fiche })
     return false

@@ -653,5 +653,3 @@ Le détail et les preuves sont dans `docs/REVUE-ENSEMBLE.md`.
 
 ## Restes de S553 (27/12, noms suivis)
 
-- **La couche OSM a perdu à tort au moins deux points** : « La Fabrique » (Pompey, son propre site) retirée comme si elle était La Fabrique des GrÔ (Maxéville, 7 km), et « Beer Company » (Nice) comme si elle était Blue Coast Brewing Company. `designeLaFiche` accepte un nom contenu dans l'autre jusqu'à 20 km ; à resserrer comme `memeBrasserieSurement` (S553), puis remettre ces points à la prochaine extraction.
-- « Drao » (Melesse) et « Célestin - Marquette-lez-Lille » ne sont pas suivis : même mots, plus de 3 km. Un favori posé là reste signalé disparu.

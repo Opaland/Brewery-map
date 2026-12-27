@@ -266,6 +266,22 @@ describe('dejaDansLeFichier (S25 : un même lieu sous deux noms voisins)', () =>
     ).toBe('L’Écume du Guiers')
   })
 
+  // S556 : « La Fabrique » (Pompey) était prise pour La Fabrique des GrÔ, à 7 km.
+  it('un nom contenu dans l’autre ne suffit que tout près', () => {
+    const gro = [fiche('La Fabrique des GrÔ', 48.7105, 6.171)]
+    expect(dejaDansLeFichier({ nom: 'La Fabrique', lat: 48.76925, lon: 6.12881 }, gro)).toBeUndefined()
+    expect(dejaDansLeFichier({ nom: 'La Fabrique', lat: 48.7205, lon: 6.171 }, gro)).toBe('La Fabrique des GrÔ')
+  })
+
+  it('la commune ajoutée par la couche ne fait pas partie du nom', () => {
+    const barbaude = [fiche('La Barbaude', 43.8, 4.42)]
+    const loin = { lat: 43.86, lon: 4.42 } // 6,7 km
+    expect(dejaDansLeFichier({ nom: 'La Barbaude (Nîmes)', commune: 'Nîmes', ...loin }, barbaude)).toBe('La Barbaude')
+    expect(dejaDansLeFichier({ nom: 'La Barbaude (Nîmes, node/12)', commune: 'Nîmes', ...loin }, barbaude)).toBe('La Barbaude')
+    // Une parenthèse qui n'est pas la commune reste dans le nom.
+    expect(dejaDansLeFichier({ nom: 'La Barbaude (Bis)', commune: 'Nîmes', ...loin }, barbaude)).toBeUndefined()
+  })
+
   it('« Chez Georges » à 400 km de « Brasserie Georges » : une autre', () => {
     expect(dejaDansLeFichier({ nom: 'Chez Georges', lat: 48.2, lon: 7.8 }, fichier)).toBeUndefined()
   })
@@ -286,6 +302,9 @@ describe('les points écartés de la couche (S372, #247)', () => {
   it('la couche publiée n’en contient aucun', () => {
     const publiee = JSON.parse(readFileSync('src/donnees-osm/brasseries-osm.json', 'utf8')) as { brasseries: unknown[][] }
     expect(publiee.brasseries.filter((b) => OSM_ECARTES.has(b[1] as string))).toEqual([])
+    // S556 : Beer Company (Nice), rendue ; La Fabrique (Pompey), restaurant selon SIRENE.
+    expect(publiee.brasseries.some((b) => b[1] === 'node/12000605246')).toBe(true)
+    expect(OSM_ECARTES.has('node/1432918673')).toBe(true)
   })
 })
 

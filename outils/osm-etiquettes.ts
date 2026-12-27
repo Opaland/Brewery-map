@@ -64,7 +64,7 @@ writeFileSync(
     '',
     `Pour Cédric. **Ce sont des pistes, pas des propositions** : rien n'est écrit dans \`data/\`, et les lots S61 (téléphones), S62 (sites) et S63 (horaires) reliront chaque valeur sur la page de la brasserie avant de te la proposer. Données OpenStreetMap, base du ${base || '?'} ; licence ODbL : l'attribution « © les contributeurs d'OpenStreetMap » est due si une valeur est reprise.`,
     '',
-    `Rapprochement : même règle que la couche OSM de la carte (\`designeLaFiche\`, même cœur de nom à moins de 20 km). ${String(vus.size)} éléments OSM lus dans ${String(departements.length)} départements.`,
+    `Rapprochement : même règle que la couche OSM de la carte (\`designeLaFiche\`, même cœur de nom à moins de 20 km, ou nom contenu dans l'autre à moins de 5 km). ${String(vus.size)} éléments OSM lus dans ${String(departements.length)} départements.`,
     '',
     '| | Fiches |',
     '|---|---:|',
