@@ -1,3 +1,4 @@
+import { PHRASE_DU_RETOUR } from '../../src/core/itineraire'
 import { readdirSync, readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { choisirLangue, langueDe, t } from '../../src/i18n'
@@ -24,7 +25,7 @@ const CLES_PAR_CONSTANTE = [
   ...LEXIQUE.map((m) => m.sens),
   ...LEXIQUE_BIERES.map((m) => m.sens),
   ...Object.values(MESSAGES_LOCALISATION),
-  NOTE_OSM,
+  NOTE_OSM, PHRASE_DU_RETOUR,
   NOTE_COMMUNE_DEDUITE,
 ]
 
