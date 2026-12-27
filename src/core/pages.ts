@@ -210,7 +210,7 @@ ${donnees === undefined ? '' : `<script type="application/ld+json">${jsonPourScr
 ${corps}
 </main>
 <footer>
-<p>${lien(`${racine}departements/`, 'Toutes les brasseries, par département')} · ${lien(racine, 'Ouvrir l’application')} · ${lien(`${racine}couverture/`, 'Ce que la carte sait')} · ${lien(`${racine}donnees/`, 'Données ouvertes')}</p>
+<p>${lien(`${racine}departements/`, 'Toutes les brasseries, par département')} · ${lien(racine, 'Ouvrir l’application')} · ${lien(`${racine}couverture/`, 'Ce que la carte sait')} · ${lien(`${racine}donnees/`, 'Données ouvertes')} · ${lien(`${racine}nouveautes/`, 'Nouveautés')}</p>
 <p>Mousse de Poche dit, quand une source l’établit, si l’on peut acheter ou boire sur place dans une brasserie artisanale, et cite cette source. Sans compte, sans traceur.</p>
 <p>Ce qui n’est pas établi est marqué « À confirmer ». Une erreur ? Ouvrez la fiche dans l’application : elle dit comment la signaler. ${lien('https://github.com/Opaland/Brewery-map', 'Code source')}</p>
 <p class="mention">${echapper(MENTION_SANITAIRE)}</p>
@@ -265,7 +265,7 @@ export function pastilleDeCategorie(cat: Brasserie['cat']): string {
 }
 
 /** D'où vient le numéro, comme sur la fiche (S560, revue adverse) : la page disait « Lu sur » le site de la note, pas le sien. */
-function luSur(b: Brasserie): string {
+export function luSur(b: Brasserie): string {
   const hote = origineDuNumero(b)
   return hote === undefined || b.contact === undefined ? '' : `. Numéro lu sur ${lienSortant(b.contact.source, hote)}.`
 }

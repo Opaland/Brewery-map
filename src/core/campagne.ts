@@ -156,7 +156,7 @@ export function compteRenduDuLot(e: {
     `Ce lot ajoute **${String(n)} fiche${s} nouvelle${s}**, par la règle de Cédric du 21/10 (\`docs/DECISIONS.md\`).`,
     '',
     `**Décompte** : ${String(e.candidats.length)} candidats = ${String(n)} proposés + ${String(non.length)} non proposés (tableau ci-dessous).`,
-    `Catégories proposées : ${LIBELLES.map(([cat, libelle]) => `${String(compte[cat])} ${libelle}`).join(', ')}.`,
+    `Catégories proposées : ${LIBELLES.map(([cat, libelle]) => `${libelle} : ${String(compte[cat])}`).join(', ')}.`,
     '',
     '**Comment le lot a été fait** (`.claude/skills/campagne-departement/SKILL.md`) : candidats du registre SIRENE et de la couche OpenStreetMap ; lecture par les agents (site officiel, puis Untappd et office de tourisme, au moins deux recherches par candidat ; un annuaire, un article ou un réseau social seuls ne suffisent pas) ; chaque extrait contrôlé sur sa page par `controler` ; positions par le géocodeur de l’IGN.',
     '',

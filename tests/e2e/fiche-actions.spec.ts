@@ -178,7 +178,8 @@ test.describe('S646 : deux rangées', () => {
             const r = e.getBoundingClientRect()
             // Depuis la rangée : le clic, lui, fait défiler la page.
             const haut = e.parentElement?.getBoundingClientRect().top ?? 0
-            return { bord: getComputedStyle(e).borderTopWidth, boite: [r.left, r.top - haut, r.width, r.height].map(Math.round) }
+            // Au pixel : à sa densité, WebKit dessine le bord de 1 px à 1,33 px (S720, #250).
+            return { bord: `${String(Math.round(parseFloat(getComputedStyle(e).borderTopWidth)))}px`, boite: [r.left, r.top - haut, r.width, r.height].map(Math.round) }
           }),
         )
       const avant = await lu()

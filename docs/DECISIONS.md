@@ -486,3 +486,14 @@ Lu ainsi : jusqu'au 27/12 à 18 h, les décisions de produit, de texte et de des
 | #537 | un point OpenStreetMap du même nom qu'une fiche reste retiré, même loin | le garder au-delà de 20 km : l'ancienne adresse des brasseries déménagées (Sagesse, Hoodo…) reviendrait sur la carte | S617 |
 | #465, P5 | « Ouvert », « Boire sur place », « Acheter » sortent du repli | trier d'office les lieux ouverts en tête (la distance ne dirait plus l'ordre) ; un curseur de distance replié | S618 |
 | #383, accès en fauteuil | la fiche décrit (« Entrée de plain-pied », « 3 marches à l'entrée »), nomme acceslibre et dit qu'on ne sait pas qui l'a relevé ; sans source, « à confirmer » | écrire « accessible » ; reprendre la largeur de porte et les places « à proximité », identiques presque partout ; un filtre, qui cacherait les trois quarts des fiches faute de donnée ; écarter deux lieux où l'on ne sait pas si la fiche décrit la brasserie (Grillen, Hoppy Road) : ils le sont | S701 |
+
+## Quota quotidien du backlog autonome (27/12)
+
+Mot pour mot : « Tu peux reprendre aujourd'hui les routines quotidiennes de
+développement des choux. Par contre on va changer quelque chose aujourd'hui
+par jour. Tu ne feras qu'une seule issue L. 2 M et 4S et 8XS. Dans un premier
+temps il faudra classer les issue par taille. Choisis toi-même pour
+aujourd'hui tu définis la taille d'une issue. »
+
+Appliqué ainsi : chaque jour, au plus 1 L, 2 M, 4 S et 8 XS ; les tailles sont
+définies dans `docs/BACKLOG-AUTONOME.md`.

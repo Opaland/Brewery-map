@@ -5,13 +5,14 @@ import type { Plugin } from 'vite'
 import { nouveautesDuDepot } from './nouveautes.ts'
 import { enActivite } from '../src/core/activite.ts'
 import { CATEGORIES, ORDRE_CATEGORIES } from '../src/core/categories.ts'
-import { libelleVerification, phraseConfiance } from '../src/core/fiche.ts'
+import { libelleVerification, lienTelephone, phraseConfiance } from '../src/core/fiche.ts'
 import { DOSSIER_DE_LA_COUVERTURE } from '../src/core/couverture.ts'
 import { dateDesDonnees, DOSSIER_DES_DONNEES } from '../src/core/donnees-ouvertes.ts'
 import { formaterCreneaux, grillesAMontrer, JOURS, libellePeriode, phraseFermeture, type Bloc } from '../src/core/horaires.ts'
-import { ADRESSE_PUBLIQUE, cheminDeBrasserie, gabaritDePage, identifiantDAdresse, pastilleDeCategorie } from '../src/core/pages.ts'
+import { ADRESSE_PUBLIQUE, cheminDeBrasserie, gabaritDePage, identifiantDAdresse, luSur, pastilleDeCategorie } from '../src/core/pages.ts'
 import { lienDeFiche } from '../src/core/partage.ts'
 import { regionConnue } from '../src/core/regions.ts'
+import type { FichierOsm } from '../src/core/osm-france.ts'
 import type { Brasserie } from '../src/core/schema.ts'
 
 /**
@@ -113,6 +114,8 @@ function article(b: Brasserie): string {
     // La confiance dans les mots de la fiche (S320) : la catégorie seule affirmait plus qu'elle (revue adverse S432).
     `<p>${pastilleDeCategorie(b.cat)}<strong>${echapper(CATEGORIES[b.cat])}</strong>${b.cat === 0 ? '' : ` · ${echapper(phraseConfiance(b, 'fr'))}`}</p>`,
     `<p>${echapper(b.addr)}</p>`,
+    // Appeler d'un toucher (S720, #466), comme sur la page de la brasserie, source comprise.
+    b.contact?.tel === undefined ? '' : `<p><a class="appeler" href="${echapper(lienTelephone(b.contact.tel))}">Appeler ${echapper(b.contact.tel)}</a>${luSur(b)}</p>`,
     b.horaires === undefined ? '' : horaires(grillesAMontrer(b.horaires, new Date())),
     `<p><strong>${titreNote} :</strong> ${echapper(b.note)}</p>`,
     `<p class="douce">${b.verifieLe === undefined ? 'Date de vérification non renseignée' : `Vérifiée le ${echapper(libelleVerification(b.verifieLe))}`}${
@@ -197,7 +200,7 @@ function ailleursEnRegion(code: string, groupes: ReadonlyMap<string, readonly Br
   return region === undefined || autres.length === 0 ? '' : `<h2>Ailleurs en région ${echapper(region)}</h2>\n${listeDesDepartements(autres, '../')}`
 }
 
-function pageDuDepartement(code: string, fiches: readonly Brasserie[], groupes: ReadonlyMap<string, readonly Brasserie[]>): Page {
+function pageDuDepartement(code: string, fiches: readonly Brasserie[], groupes: ReadonlyMap<string, readonly Brasserie[]>, avecOsm: boolean): Page {
   const nom = nomDuDepartement(code)
   const communes = new Map<string, Brasserie[]>()
   for (const b of fiches) communes.set(b.c, [...(communes.get(b.c) ?? []), b])
@@ -205,6 +208,9 @@ function pageDuDepartement(code: string, fiches: readonly Brasserie[], groupes: 
   const corps = [
     `<h1>Brasseries artisanales : ${echapper(nom)}</h1>`,
     `<p>${echapper(resume(fiches))} Pour chacune : ce qu’on peut y faire, son adresse, ses horaires quand une source les dit, et ce que dit la source quand il y en a une.</p>`,
+    // L'application en compte davantage (46 contre 39 dans le Rhône) : la page dit pourquoi (S720, #549).
+    // Sept départements n'en ont aucun : la phrase y laissait croire à d'autres brasseries (revue adverse S720).
+    avecOsm ? '<p class="douce">Les points OpenStreetMap non vérifiés, que l’application ajoute à sa liste, ne sont pas comptés ici.</p>' : '',
     // `?dep=` : l'application s'ouvre sur ce département, pas sur son départ par défaut (S466, #466).
     // « Ce département », pas « ces brasseries » : l'application y ajoute les points
     // OpenStreetMap non vérifiés, 32 pour 25 dans le Morbihan (Marie, S466).
@@ -287,9 +293,9 @@ function derniereVerification(fiches: readonly Brasserie[]): string | undefined 
 }
 
 /** Les pages et le plan du site, d'après les fiches : une fonction pure, que les tests lisent sans build. */
-export function pagesDepartements(fiches: readonly Brasserie[], nouveautes: readonly { loc: string }[] = []): Page[] {
+export function pagesDepartements(fiches: readonly Brasserie[], nouveautes: readonly { loc: string }[] = [], departementsOsm: ReadonlySet<string> = new Set()): Page[] {
   const groupes = parDepartement(fiches)
-  const pages = [pageIndex(groupes), ...[...groupes.entries()].map(([code, g]) => pageDuDepartement(code, g, groupes))]
+  const pages = [pageIndex(groupes), ...[...groupes.entries()].map(([code, g]) => pageDuDepartement(code, g, groupes, departementsOsm.has(code)))]
   const adresses = [
     { loc: ORIGINE_PUBLIEE, date: derniereVerification(fiches) },
     { loc: `${ORIGINE_PUBLIEE}${DOSSIER}/`, date: derniereVerification(fiches) },
@@ -319,7 +325,9 @@ export function pagesParDepartement(): Plugin {
       // Le même fichier que l'application, que `validerDonnees` a déjà fait
       // échouer s'il était invalide (§6quater).
       const fiches = JSON.parse(await readFile(path.resolve('data/breweries.json'), 'utf8')) as Brasserie[]
-      for (const page of pagesDepartements(fiches, nouveautesDuDepot(fiches))) this.emitFile({ type: 'asset', fileName: page.chemin, source: page.contenu })
+      const osm = JSON.parse(await readFile(path.resolve('src/donnees-osm/brasseries-osm.json'), 'utf8')) as FichierOsm
+      const departementsOsm = new Set(osm.brasseries.map((point) => point[3]))
+      for (const page of pagesDepartements(fiches, nouveautesDuDepot(fiches), departementsOsm)) this.emitFile({ type: 'asset', fileName: page.chemin, source: page.contenu })
     },
   }
 }

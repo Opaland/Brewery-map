@@ -1,14 +1,12 @@
-# Backlog autonome, un jour sur deux
+# Backlog autonome, tous les jours
 
 Demande de Cédric du 23/11, mot pour mot : « met en place un backlog autonome
-complete tout les 2 jours (comme Sentier) ». Le modèle est la routine de
-Sentiers (`Opaland/Rando-generator`, « Sentiers — backlog autonome (1 jour
-sur 2) », `docs/PLAN_AGENTIQUE_16_10.md`) : à chaque déclenchement, un seul
-item codable du backlog, traité de bout en bout.
+complete tout les 2 jours (comme Sentier) ». Depuis le 27/12, sa demande la
+rend **quotidienne**, avec un quota par taille (ci-dessous).
 
-Une tâche planifiée, « Backlog autonome (1 jour sur 2) », s'en charge. Elle
-fire dans la même session que « Département du jour », un jour sur deux à
-13 h 23 (heure de Paris), à l'écart de la routine du matin (7 h 47).
+La tâche planifiée « Backlog autonome (tous les jours) » s'en charge : elle
+fire dans la même session que « Département du jour », à 13 h 23 (heure de
+Paris), à l'écart de la routine du matin (7 h 47).
 
 **À lire en premier, comme la routine** : `docs/APPRENTISSAGES.md`, puis ce
 fichier, puis les notifications.
@@ -66,6 +64,24 @@ fichier, puis les notifications.
 courte, avec la liste de ce qui attend Cédric. Ne pas relancer d'audit, de
 veille ni de revue globale de soi-même : ils répondent à des demandes
 ponctuelles (comme sur Sentiers).
+
+## Tailles et quota du jour (demande de Cédric du 27/12)
+
+La routine passe **tous les jours**. Par jour : au plus **1 L, 2 M, 4 S et
+8 XS** (« Tu ne feras qu'une seule issue L. 2 M et 4S et 8XS »). Les tailles
+sont définies par Claude, à sa demande (« tu définis la taille d'une issue ») :
+
+| Taille | Définition | Ordre de grandeur |
+|---|---|---|
+| XS | un texte ou une règle dans un fichier, un test | ≤ 50 lignes |
+| S | un comportement à l'écran ou dans un outil, quelques fichiers | ≤ 200 lignes |
+| M | une fonction nouvelle : logique, écran et deux langues | 200 à 600 lignes |
+| L | un parcours, un écran ou un ensemble de pages refait | plus de 600 lignes |
+
+Les issues portent l'étiquette `taille:…`, et `attend-Cédric` quand elles ne
+sont pas codables. Une case d'une issue « restes » compte comme un item, à sa
+propre taille. Aucun item n'est inventé pour remplir un quota. L'ordre d'un
+jour : XS, S, M puis L ; une PR par lot.
 
 ## Ce qui ne bouge pas
 
@@ -163,7 +179,7 @@ Ordre : après #322, un item par déclenchement. D'abord les défauts réparable
 | 16 | #345 (D6) | aide en un seul endroit |
 | 17 | #346 (D7) | ordinateur en trois zones |
 
-Au rythme d'un item tous les deux jours, il faut environ un mois. Les plus gros (D3, D5, D6) peuvent demander deux déclenchements : la story le dit, et le premier livre une partie utile seule.
+Estimation du 02/12, au rythme d'alors (un item sur deux jours) : un mois. Les plus gros (D3, D5, D6) peuvent demander deux déclenchements : la story le dit, et le premier livre une partie utile seule.
 
  (à revérifier à chaque déclenchement)
 
