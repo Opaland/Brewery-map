@@ -35,7 +35,7 @@ Aucune / laquelle, et ce qui est livré en attendant (propositions,
 - [ ] La revue adverse est faite et ses trouvailles sont traitées ou au BACKLOG (§11).
 - [ ] La persona a relu, si la story change ce qu'elle voit.
 - [ ] La PR est mergée verte, et la page publiée sondée (§7).
-- [ ] SPRINTS.md, BACKLOG.md et l'état de reprise de CLAUDE.md sont à jour.
+- [ ] SPRINTS.md, CHANGELOG.md et BACKLOG.md sont à jour ; l'état de reprise de CLAUDE.md l'est s'il était devenu faux (rien ne s'y empile).
 
 ## Porte qualité
 

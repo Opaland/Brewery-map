@@ -19,6 +19,11 @@ où reprendre.
 **File** : les relances « à relancer », un département par jour, puis
 compléter les fiches existantes (téléphones, horaires, bières).
 
+**Pas de story** pour une relance qui ne livre que des données (`AGENTS.md`
+§10bis, choix de Cédric du 26/12) : le lot, la PR qui liste ses lignes et le
+paragraphe de `docs/SPRINTS.md` suffisent. L'état se tient **ici**, pas dans
+`CLAUDE.md`.
+
 ## Le déroulé d'un jour
 
 1. **Lire `docs/APPRENTISSAGES.md`**, puis cet état. Lire les notifications.

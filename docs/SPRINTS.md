@@ -3498,3 +3498,11 @@ Choix de Cédric du 26/12. La première visite ne montre plus 45 brasseries comp
 ## S492 — Un identifiant figé dans chaque fiche *(26/12, #192)*
 
 Réponse de Cédric du 26/12, « Oui, `id` figé ». Chaque fiche de `data/` porte un `id` (département, commune, nom : « 69-brignais-ninkasi-brignais »), donné aux 978 fiches par le lot `curation/s490-identifiants.json` et son accord, que la garde rejoue ; une fiche nouvelle reçoit le sien en entrant (`appliquerLot`, suffixe si l'`id` est pris) ; une proposition qui change un `id` existant est refusée, et un lot d'identifiants ne compte pas ses fiches comme revues. Le schéma le laisse facultatif (le fichier du 15/10 n'en a pas), le build l'exige. La page d'une brasserie passe de `brasseries/<nom>/` à `brasseries/<id>/` : les adresses publiées le 26/12 changent une fois. Les données ouvertes (S408) le publient (`id`), et leur page dit qu'il ne change pas. L'application ne le lit pas encore : le découpage ne le lui envoie pas, le premier écran ne grossit pas. Suite : le carnet et le lien d'une fiche par l'`id` (S491), puis le renommage par lot. Story : `docs/stories/S492.md`.
+
+## S510 — La porte avant commit juge l'arbre du commit *(27/12)*
+
+Claude Code lance les crochets du dossier du projet, même quand la session travaille dans un worktree : la porte jugeait l'arbre d'origine, et le premier commit de S488 est passé sur la foi d'un autre code (deux tests rouges, vus ensuite par la CI). `.claude/hooks/crochet.mjs` lit le dossier de la commande et, si c'est un worktree du même dépôt, y lance ses outils. Story : `docs/stories/S510.md`.
+
+## S489 — La méthode allégée *(27/12)*
+
+Choix de Cédric du 26/12, « Les deux ». L'état de reprise de `CLAUDE.md` était un journal de 42 Ko, relu à chaque session : il ne garde que l'état courant (ce qui attend Cédric, les suites, les pièges, où lire quoi), et un test borne sa longueur et refuse les entrées datées. Le passé reste ici, dans `CHANGELOG.md` et dans git. Une relance de département qui ne livre que des données n'a plus de story (`AGENTS.md` §10bis, `docs/ROUTINE.md`). Story : `docs/stories/S489.md`.

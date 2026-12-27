@@ -215,6 +215,13 @@ demande de Cédric (« appliquer la méthode BMAD de façon permanente ») :
 **aucun code d'un sprint avant son fichier `docs/stories/Sxx.md` (modèle : `docs/stories/MODELE.md`)**, critères
 et preuves compris (`/preparer-story`, `docs/METHODE.md`).
 
+**Une exception** *(choix de Cédric du 26/12, « Les deux », S489)* : une
+relance de département qui ne livre que des données (`data/`, ses lots dans
+`curation/`, les chiffres et les phrases qui en découlent) n'a pas de story.
+Son lot, sa PR qui liste chaque ligne et son paragraphe de
+`docs/SPRINTS.md` en tiennent lieu. Dès qu'une ligne de code ou un texte de
+l'écran change pour une autre raison, la story revient.
+
 ## 11. La revue adverse se calibre (repris d'ÉtapeForge §11)
 
 Un agent `relecteur-adverse` coûte 50 k à 200 k tokens par passage
