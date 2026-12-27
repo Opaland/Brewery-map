@@ -6,6 +6,7 @@ import { lienAjout, SANS_COMPTE, SUITE_SIGNALEMENT } from './core/signalement'
 import { t } from './i18n'
 import { LienExterne } from './LienExterne'
 import { Picto } from './Picto'
+import { VersionPubliee } from './VersionPubliee'
 
 /** Le sens de chaque code, d'après la table de `docs/DONNEES.md`. */
 const SENS_CATEGORIE: Readonly<Record<(typeof ORDRE_CATEGORIES)[number], () => string>> = {
@@ -77,6 +78,7 @@ const CORPS: Readonly<Record<SujetAide, () => ReactNode>> = {
       <p>{t('Le serveur de cette page (GitHub Pages) voit aussi votre adresse IP, comme tout site ouvert. Le point de départ fait demander à ce site, dès l’ouverture, la liste des communes de sa région — ou, avec « Autour de moi », tant qu’aucun départ n’est choisi ou quand une recherche ne trouve rien, celle de toute la France, la même pour tous.')}</p>
       <h4>{t('Ce que cet appareil garde')}</h4>
       <p>{t('Vos favoris, vos visites (le nom et le jour, rien d’autre), vos notes et vos réglages (distance, départ, filtres, apparence) sont gardés sur cet appareil seulement, quand le navigateur le permet. L’application ne les envoie à personne. Pour « Autour de moi », seul ce choix est gardé, jamais la position : elle se redemande au retour, sans fenêtre si le navigateur l’a déjà permise. Le fond de carte déjà vu est gardé aussi, pour servir sans connexion. « Mon carnet » permet de tout effacer.')}</p>
+      <VersionPubliee />
     </div>
   ),
   corriger: () => (

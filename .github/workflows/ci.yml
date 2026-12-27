@@ -78,6 +78,10 @@ jobs:
           name: playwright-report
           path: playwright-report/
           retention-days: 7
+      # S722 (#277) : de quoi vérifier de l'extérieur ce que la page sert.
+      - name: Empreintes de la page publiée
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        run: npx tsx outils/empreintes.ts dist
       - name: Publier dist/ pour Pages
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
