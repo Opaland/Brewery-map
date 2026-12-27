@@ -27,7 +27,7 @@ describe('phraseConfiance (S320, Cédric le 20/10 : des phrases)', () => {
       'La source décrit précisément ce qu’on peut faire sur place.',
       'La source cite la vente ou l’accueil, avec des réserves ou des manques.',
       'Ce qu’on peut y faire est probable, pas établi par la source : lisez-la avant d’y aller.',
-      'Rien n’établit encore ce qu’on peut y faire.',
+      'Ce qu’on peut y faire reste à confirmer.',
     ])
     for (const p of phrases) expect(p.toLowerCase()).not.toContain('confiance')
   })

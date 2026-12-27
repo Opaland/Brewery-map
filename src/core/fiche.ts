@@ -153,7 +153,9 @@ export function phraseConfiance(
         ? t('Ce qu’on peut y faire est probable, pas établi par la source : appelez ou lisez-la avant d’y aller.')
         : t('Ce qu’on peut y faire est probable, pas établi par la source : lisez-la avant d’y aller.')
     case '':
-      return t('Rien n’établit encore ce qu’on peut y faire.')
+      // « Rien n’établit encore… » niait une note qui décrit parfois un
+      // taproom (#292, S600) : la phrase dit l’état, la note dit pourquoi.
+      return t('Ce qu’on peut y faire reste à confirmer.')
   }
 }
 

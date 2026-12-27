@@ -125,6 +125,9 @@ function joursNommes(partie: string): Set<number> {
   return jours
 }
 
+/** « fermé », « fermeture le lundi » ; ni « à la ferme », ni « fermeture à 19 h » (S603, #410). Lu sans accents. */
+const DIT_FERME = /(?<!\b(?:la|une|notre|cette) )\bferme(?:e|s|es)?\b|\bfermeture\b(?!\s*(?:a\s*)?\d)/
+
 /**
  * Les parties de l'extrait (coupées aux virgules, points, points-virgules et
  * parenthèses), chacune avec les jours qu'elle nomme et si elle les dit
@@ -141,7 +144,7 @@ function partiesDeLExtrait(extrait: string): { texte: string; jours: Set<number>
       const nommes = joursNommes(texte)
       const jours = nommes.size > 0 ? nommes : precedents
       precedents = jours
-      return { texte, jours, fermee: /\bferme/.test(texte) }
+      return { texte, jours, fermee: DIT_FERME.test(texte) }
     })
 }
 

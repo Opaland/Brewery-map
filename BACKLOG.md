@@ -591,9 +591,7 @@ Le détail et les preuves sont dans `docs/REVUE-ENSEMBLE.md`.
 
 ## Restes de S467 (26/12)
 
-- Le marqueur d'une brasserie fermée s'annonce « nom — À confirmer », sans « fermée » (`src/Carte.tsx`, nom accessible du bouton ; relecture adverse).
-- **Question à Cédric** (Bernard) : une fiche fermée montre encore « À confirmer » et « Rien n'établit encore ce qu'on peut y faire », qui laissent croire que la fermeture n'est pas sûre : (a) les masquer sur une fiche fermée, (b) retirer seulement la phrase, (c) ne rien changer.
-- La partie « Y aller » d'une fiche fermée ne rappelle pas la fermeture (Bernard).
+- Faits en S600 : le marqueur, la ligne et l'aperçu disent « Fermée », sans « À confirmer » ; « Y aller » rappelle la fermeture.
 - Texte à 130 % sur 320 px : la ligne « Fermée » fait défiler l'aperçu de la carte de l'intérieur (234 px pour 224), mesuré dans un Chromium émulé (Bernard).
 
 ## Restes de S488 (sans départ choisi)
@@ -644,3 +642,6 @@ Le détail et les preuves sont dans `docs/REVUE-ENSEMBLE.md`.
 
 - **Données, à Cédric** : La Beer Fabrique (Lyon 1er) est en « Pas de vente » alors que sa note dit « aucune vente de bière citée » : `docs/DONNEES.md` définit cette catégorie par « une source dit que rien n'est vendu sur place ». La Sun Microbrasserie (Montauban) : « fermé au public » et « ouvert sur réservation » dans la même note. À relire par un lot.
 
+## Restes de S601 (27/12)
+
+- Une remarque d'horaires peut contredire la date annoncée : « fermé en janvier » (Brasserie de Rhuys), « seulement le premier samedi de chaque mois » (Blüeme), « pendant les vacances, tous les jours » (La Banne). La ligne dit « à vérifier dans la fiche » ou « sous réserve » ; les lire demanderait un champ du schéma (Hugo).

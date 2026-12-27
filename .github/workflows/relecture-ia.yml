@@ -98,6 +98,7 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: |
           DATE="$(date -u +%Y-%m-%d)"
+          export DATE_DU_LOT="$DATE"
           echo "date=$DATE" >> "$GITHUB_OUTPUT"
           # Une panne de l'un ne perd pas le fichier déjà payé de l'autre (revue adverse S428).
           npx tsx outils/relecture-ia.ts || echo "::error::La relecture des catégories a échoué : voir le journal."

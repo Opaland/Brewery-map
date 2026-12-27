@@ -20,6 +20,11 @@ export function YAller({ brasserie }: { brasserie: Brasserie }) {
   const muets = liens.filter((l) => l.sansTrajet === true).map((l) => l.appli)
   return (
     <div className="fiche-y-aller" data-testid="fiche-y-aller">
+      {brasserie.fermee !== undefined && (
+        <p className="fiche-aide" data-testid="y-aller-fermee">
+          <strong>{t('Rappel : cette brasserie est fermée.')}</strong>
+        </p>
+      )}
       {position !== '' && (
         <p className="fiche-aide" data-testid="fiche-precision">
           {position}

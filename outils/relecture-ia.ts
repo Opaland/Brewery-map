@@ -14,6 +14,7 @@
  * Le lot (`curation/ia-relecture-AAAA-MM-JJ.json`) se relit ensuite par
  * `outils/curation.ts controler`, sur la page source de chaque proposition.
  */
+import { dateDuLot } from './date-du-lot'
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { fichesARelire, hotesPartages, refusRetenus, nomDuLotDeRelecture, type FichierDeRelecture } from '../src/core/relecture-ia'
 import { validerBrasseries } from '../src/core/schema'
@@ -82,7 +83,7 @@ if (fiches.length === 0) {
   process.exit(0)
 }
 
-const date = new Date().toISOString().slice(0, 10)
+const date = dateDuLot()
 if (existsSync(`curation/ia/relecture-a-confirmer-${date}.json`)) {
   console.error(`curation/ia/relecture-a-confirmer-${date}.json existe déjà : rien n’est demandé ni écrasé.`)
   process.exit(1)

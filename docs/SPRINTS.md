@@ -3542,3 +3542,15 @@ Dans un département, choisir un départ, commune ou « Autour de moi », en fai
 ## S508 — L'itinéraire dit ce qu'il ne sait pas *(27/12, #298 point 2, #491)*
 
 Quand l'adresse est écrite mais que le point n'y est pas, « Y aller » prévient : l'itinéraire cherche une adresse qui n'est pas placée sur la carte. La tournée nomme les étapes concernées avant son lien Google Maps. La barre du navigateur prend la couleur de l'en-tête, uni depuis S454.
+
+## S600 — Une fiche fermée ne dit plus « À confirmer » *(27/12, #292, #288, restes de S467)*
+
+« Fermée » remplace la catégorie sur la ligne, l'aperçu et le nom du marqueur ; la réserve sur « ce qu'on peut y faire » disparaît, « Y aller » rappelle la fermeture. « Rien n'établit encore… » devient « Ce qu'on peut y faire reste à confirmer. ». Une fiche venue d'un site de tourisme invite à le prévenir aussi ; « Acheter seulement » n'exclut plus une visite.
+
+## S601 — La prochaine ouverture connue *(27/12, #286)*
+
+Beaucoup de sources ne citent que leurs jours d'ouverture : les autres jours, la fiche disait seulement qu'elle ne savait pas, et la ligne rien. Mesuré : 1 042 couples fiche-jour sur 2 380. Les deux donnent maintenant la prochaine ouverture connue, sans jamais dire « fermé ». La vente ouverte passe devant un accueil inconnu.
+
+## S603 — Petits restes des relectures, côté outils *(27/12, #404, #410, #427)*
+
+Le formulaire « Age Gate » se lit attribut par attribut, comme dans un navigateur. « Vente à la ferme » et « fermeture à 19 h » ne ferment plus un jour. Le jour d'un lot de Claude se compte une fois, dans le workflow.

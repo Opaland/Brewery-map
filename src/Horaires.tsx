@@ -11,8 +11,8 @@ import {
   natureEnTete,
   ouvertMaintenant,
   phraseProchaine,
-  phraseInconnu,
   phraseJusquau,
+  phraseEtatInconnu,
   phraseFerme,
   phraseSousReserve,
   type Bloc,
@@ -48,7 +48,7 @@ function Maintenant({ blocs, bloc, maintenant, departement }: { blocs: Blocs; bl
     ouvert: t('ouvert{jusqua}, d’après les horaires publiés.', { jusqua }),
     'sous-reserve': phraseSousReserve(m),
     ferme: `${phraseFerme(m)} ${phraseProchaine(blocs, bloc.nature, maintenant, departement)}`,
-    inconnu: phraseInconnu(m),
+    inconnu: phraseEtatInconnu(m, blocs, bloc.nature, maintenant, departement),
   }[m.etat]
   return (
     <p className="horaires-maintenant" data-testid="horaires-maintenant">
@@ -120,7 +120,7 @@ export function Horaires({
   // Sans horaires, la partie ne s'affiche pas : la fiche le dit une fois,
   // en tête (S308). Fermée : plus d'horaires à suivre (S424, #413).
   if (blocs === undefined || !enActivite(brasserie)) return null
-  const enTete = natureEnTete(blocs, instant)
+  const enTete = natureEnTete(blocs, instant, brasserie.d)
   return (
     <div className="fiche-horaires" data-testid="fiche-horaires">
       <Titre partie className="fiche-titre">{t('Horaires')}</Titre>

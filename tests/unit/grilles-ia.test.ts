@@ -154,6 +154,17 @@ describe('CA2 : defautsDeGrille', () => {
     expect(defautsDeGrille(vente(jours), EXT_SC, SC).join(' ; ')).toMatch(motif)
   })
 
+  it.each([
+    ['Vente à la ferme le samedi 10h-12h.', { sam: [['10:00', '12:00']] }],
+    ['Le samedi 10h-12h et 14h-19h fermeture à 19h.', { sam: [['10:00', '12:00']] }],
+  ])('S603 (#410) : « %s » ne dit pas fermé', (note, jours) => {
+    expect(defautsDeGrille(vente(jours), note, fiche('Ici', { cat: 2, note }))).toEqual([])
+  })
+
+  it.each(['Samedi 10h-12h, fermeture le lundi.', 'Samedi 10h-12h, fermée lundi.', 'Samedi 10h-12h, fermés le lundi.'])('S603 (#410) : « %s » dit le lundi fermé', (note) => {
+    expect(defautsDeGrille(vente({ sam: [['10:00', '12:00']], lun: [] }), note, fiche('Ici', { cat: 2, note }))).toEqual([])
+  })
+
   it('refuse des heures attribuées au mauvais jour', () => {
     const f = fiche('BIM', { cat: 2, note: 'Mar et jeu 8h-17h, ven 17h-20h.' })
     expect(defautsDeGrille(vente({ mar: [['17:00', '20:00']], ven: [['08:00', '17:00']] }), 'Mar et jeu 8h-17h, ven 17h-20h.', f).join(' ; ')).toMatch(

@@ -20,10 +20,20 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 
 #### Nouveauté feature
 
+- S601 : quand la source ne dit rien du jour, la liste et la fiche donnent la prochaine ouverture connue ; « En bref » parle de la vente quand elle seule est ouverte.
+- S600 : une fiche dont la source est un site de tourisme invite à le prévenir aussi ; « Acheter seulement » précise qu'une visite ou une dégustation peut exister.
 - S507 : dans un département, choisir un départ en fait sortir ; un bouton dit « Quitter le département … ».
 - S488 : à la première visite, l'écran demande « Par où commencer ? » (autour de moi, une commune, un département, un nom) au lieu de compter les distances depuis Brignais ; sans départ choisi, la liste d'une recherche se range par nom, sans distance.
 
+#### Nouveauté bug
+
+- S600 : une brasserie fermée ne se dit plus « À confirmer », ni dans la liste, ni sur la carte ; sa fiche le rappelle avant l'itinéraire.
+
 ### Moteur
+
+#### Nouveauté bug
+
+- S603 : `controler` répond mieux au formulaire « Age Gate » ; « à la ferme » n'est plus lu comme « fermé » ; un lancement de l'IA à minuit garde son fichier.
 
 #### Nouveauté technical enabler
 

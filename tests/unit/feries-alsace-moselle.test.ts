@@ -79,13 +79,13 @@ describe('S429 (#448) : le 26 décembre en Alsace-Moselle', () => {
   })
 
   it('CA6 : le tableau des horaires, pour la nature qui n’est pas en tête (revue adverse S429)', () => {
-    // Accueil en tête, dit par « En bref » ; la vente l'est par le tableau (S312).
+    // Accueil en tête (dit fermé le samedi : non dit, il laisserait la tête à la vente, S601), dit par « En bref » ; la vente l'est par le tableau (S312).
     const deux = (d: string): Brasserie => {
       const b = fiche(d)
       const vente = b.horaires?.[0]
       return {
         ...b,
-        horaires: [{ nature: 'accueil', ven: [['17:00', '22:00']], source: 'https://www.visit.alsace/x', verifieLe: '2026-12-25' }, ...(vente ? [vente] : [])],
+        horaires: [{ nature: 'accueil', ven: [['17:00', '22:00']], sam: [], source: 'https://www.visit.alsace/x', verifieLe: '2026-12-25' }, ...(vente ? [vente] : [])],
       }
     }
     const tableau = (b: Brasserie, maintenant: Date) =>

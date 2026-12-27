@@ -180,7 +180,8 @@ describe('S424 (#413) : une fiche fermée ne dit plus qu’elle est ouverte', ()
     expect(html).not.toContain('href="tel:')
     expect(html).not.toContain('data-testid="fiche-avertissement"')
     for (const id of ['en-bref-maintenant', 'fiche-horaires', 'horaires-maintenant']) expect(html).not.toContain(`data-testid="${id}"`)
-    expect(texteVu(html)).not.toMatch(/ouvert|Appeler|horaires ne sont pas garantis/i)
+    // Le recours « Elle est ouverte ? Dites-le » (S600) n'affirme rien.
+    expect(texteVu(html).replace('Elle est ouverte ? Dites-le', '')).not.toMatch(/ouvert|Appeler|horaires ne sont pas garantis/i)
     // L'adresse reste dans « En bref ».
     expect(html).toContain('data-testid="en-bref-ou"')
   })

@@ -119,6 +119,8 @@ a { color: inherit; }
 .cat-2 .pastille { background: var(--cat-2); }
 .cat-3 .pastille { background: var(--cat-3); }
 .cat-4 .pastille { background: var(--cat-4); }
+/* Fermée : ni l'orange ni les rayures d'« À confirmer » (S600). */
+.cat-fermee .pastille { background: var(--encre-douce); }
 
 .vues { display: grid; gap: var(--espace-7); }
 
@@ -233,6 +235,7 @@ a { color: inherit; }
 .marqueur.cat-2 { background: var(--cat-2); }
 .marqueur.cat-3 { background: var(--cat-3); }
 .marqueur.cat-4 { background: var(--cat-4); }
+.marqueur.cat-fermee { background: var(--carte-encre); }
 .marqueur[aria-pressed='true'] { outline: 3px solid var(--carte-encre); outline-offset: 2px; }
 /* Le focus d'un marqueur, lisible sur les tuiles ; choisi et focalisé, les
    deux se voient : le choix (0,2,0) battait `:focus-visible` (0,1,0), et
@@ -927,6 +930,7 @@ input[type='search']::-webkit-search-cancel-button {
 }
 .ligne.cat-1 { --bande: var(--cat-1); border-left-color: var(--gris-vert-clair); }
 .ligne.cat-2 { --bande: var(--cat-2); border-left-color: var(--gris-vert-clair); }
+.ligne.cat-fermee { --bande: var(--encre-douce); border-left-color: var(--gris-vert-clair); }
 .ligne.cat-3 { --bande: var(--cat-3); border-left-color: var(--gris-vert-clair); }
 .ligne.cat-4 { --bande: var(--cat-4); border-left-color: var(--gris-vert-clair); }
 /* La ligne ouverte : bord à l'encre (S454 : la sélection n'est plus au

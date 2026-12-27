@@ -14,6 +14,9 @@ import { Fiche } from './Fiche'
 import { mouvementReduit } from './mouvement'
 import { NIVEAU_DE_FICHE } from './niveau'
 
+/** La couleur d'une ligne : sa catégorie, ou « fermée » (S600), qui n'est pas « À confirmer ». */
+const classeDeCategorie = (b: Brasserie): string => (b.fermee === undefined ? `cat-${String(b.cat)}` : 'cat-fermee')
+
 /** Un identifiant par groupe (S487), écrit en toutes lettres : l'audit des e2e le retrouve. */
 const TESTID_GROUPE: Readonly<Record<Groupe, string>> = {
   ouvertes: 'groupe-ouvertes',
@@ -146,7 +149,7 @@ export function Liste({
       <li key={brasserie.n} className={ouverte ? 'ouverte' : undefined}>
         <button
           type="button"
-          className={`ligne cat-${String(brasserie.cat)}`}
+          className={`ligne ${classeDeCategorie(brasserie)}`}
           aria-expanded={ouverte}
           aria-controls={ouverte ? idFiche(brasserie.n) : undefined}
           data-nom={brasserie.n}
@@ -216,9 +219,18 @@ export function Liste({
               </>
             )}
           <span className="lecteur-seul">, </span>
-          <span className={`badge cat-${String(brasserie.cat)}`}>
+          <span className={`badge ${classeDeCategorie(brasserie)}`}>
             <span className="pastille" aria-hidden="true" />
-            {t(CATEGORIES[brasserie.cat])}
+            {/* Décision #35 : une fiche fermée ne paraît que cherchée par son
+                nom. « Fermée » y remplace la catégorie : « À confirmer »
+                laissait croire que la fermeture ne l'était pas (S600). */}
+            {brasserie.fermee === undefined ? (
+              t(CATEGORIES[brasserie.cat])
+            ) : (
+              <span className="badge-fermee" data-testid="badge-fermee">
+                {t('Fermée')}
+              </span>
+            )}
             {/* Distincte du vérifié sans ouvrir la fiche (revue persona S25). */}
             {estDeOsm(brasserie) && (
               <span className="badge-osm" data-testid="badge-osm">
@@ -233,13 +245,6 @@ export function Liste({
                 {t('Vérifiez avant d’y aller.')}
               </span>
             )}
-            {/* Décision #35 : une fiche fermée ne paraît que cherchée par son nom. */}
-            {brasserie.fermee !== undefined && (
-              <span className="badge-fermee" data-testid="badge-fermee">
-                {' '}
-                · {t('fermée')}
-              </span>
-            )}
           </span>
           {/*
             S486 (#472, choix de Cédric du 26/12 : « Raison courte seule ») :
@@ -247,9 +252,11 @@ export function Liste({
             la fiche la dit. La raison d'un « À confirmer » y reste
             (AGENTS.md §0 : « avec sa raison »), entière dans le DOM,
             donc dans le nom lu ; le CSS n'en peint qu'une ligne tant que
-            la ligne est fermée.
+            la ligne est fermée. Pas sur une brasserie fermée : la raison
+            d'un « À confirmer » n'y a plus de sens (S600), et la fiche
+            donne la source de la fermeture.
           */}
-          {brasserie.cat === 0 && (
+          {brasserie.cat === 0 && brasserie.fermee === undefined && (
             <>
               <span className="lecteur-seul">, </span>
               <span className="ligne-note">

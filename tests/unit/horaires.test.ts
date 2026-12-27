@@ -343,7 +343,7 @@ describe('etatPourLaListe (S295, Hugo)', () => {
   it('dit l’état de l’accueil, ou de la vente, et rien quand la source se tait', () => {
     expect(etatPourLaListe([accueil] as unknown as Horaires, a('2026-10-17T16:00:00Z'))).toBe('Ouvert au public maintenant, jusqu’à 22 h')
     expect(etatPourLaListe([accueil] as unknown as Horaires, a('2026-10-18T12:00:00Z'))).toBe('Fermé au public maintenant · ouverture connue : jeudi à 18 h')
-    expect(etatPourLaListe([accueil] as unknown as Horaires, a('2026-10-19T12:00:00Z'))).toBeUndefined()
+    expect(etatPourLaListe([accueil] as unknown as Horaires, a('2026-10-19T12:00:00Z'))).toBe('Aujourd’hui non précisé · ouverture connue : jeudi à 18 h') // S601 : le lundi n'est pas dit
     expect(etatPourLaListe(undefined, a('2026-10-17T16:00:00Z'))).toBeUndefined()
     const vente = [{ ...accueil, nature: 'vente', remarque: 'sur rendez-vous' }] as unknown as Horaires
     expect(etatPourLaListe(vente, a('2026-10-17T16:00:00Z'))).toBe('Vente ouverte maintenant, jusqu’à 22 h, sous réserve')
@@ -587,7 +587,8 @@ describe('S427 (#432) : la fin de la grille dite le dernier soir, la vente quand
 
   it('CA2 : l’accueil périmé laisse la tête à la vente qui vaut encore', () => {
     const h = [jusqu, vente] as unknown as Horaires
-    expect(natureEnTete(h, a('2026-12-16T10:00:00Z'))).toBe('accueil')
+    // Mercredi, l'accueil dit fermé répond : il garde la tête (non dit, il la laisse : S601).
+    expect(natureEnTete([{ ...jusqu, mer: [] }, vente] as unknown as Horaires, a('2026-12-16T10:00:00Z'))).toBe('accueil')
     // Samedi 02/01/2027, 11 h à Paris : la vente est ouverte.
     expect(natureEnTete(h, a('2027-01-02T10:00:00Z'))).toBe('vente')
     expect(etatPourLaListe(h, a('2027-01-02T10:00:00Z'))).toBe('Vente ouverte maintenant, jusqu’à 12 h')

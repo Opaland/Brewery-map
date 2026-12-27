@@ -8,6 +8,7 @@ import { fichiersAvecFuite, fuitesDeCle } from '../../build/sans-cle'
 import { versAnthropic } from '../setup-ia'
 import { avecPlafond, coutUsd, LIEN_CLE, messageSansCle, PLAFOND_USD, type Creer } from '../../outils/claude'
 import { ARCHIVES_AVANT_GRILLE, ARCHIVES_FERMEES_COMPRISES, empreinteDuTexte, VALIDATEURS_IA, validerMotDuMois } from '../../outils/validateurs-ia'
+import { dateDuLot } from '../../outils/date-du-lot'
 import { MENTION_SANITAIRE } from '../../src/core/registre-evin'
 import { faitsDuMois, type FicheDuMois } from '../../src/core/mot-du-mois'
 import { NOUVEAUTES } from '../../src/core/nouveautes'
@@ -370,5 +371,21 @@ describe('CA8 : le lien de la clé (#323)', () => {
   it('aucune surface vivante ne renvoie à console.anthropic.com', () => {
     const vivants = suivis('*').filter((f) => /\.(ts|tsx|md|yml)$/.test(f) && !f.startsWith('docs/stories/') && f !== 'docs/SPRINTS.md' && f !== 'tests/unit/harnais-ia.test.ts')
     expect(vivants.filter((f) => readFileSync(f, 'utf8').includes('console.anthropic.com'))).toEqual([])
+  })
+})
+
+describe('S603 (#427) : le jour du lot, compté une fois', () => {
+  it.each([
+    ['.github/workflows/relecture-ia.yml', ['outils/relecture-ia.ts', 'outils/bieres-ia.ts']],
+    ['.github/workflows/grilles-horaires.yml', ['outils/grilles-ia.ts']],
+  ])('%s le passe à ses scripts, qui le lisent', (workflow, scripts) => {
+    expect(readFileSync(workflow, 'utf8')).toContain('export DATE_DU_LOT="$DATE"')
+    for (const s of scripts) expect(readFileSync(s, 'utf8'), s).toContain('const date = dateDuLot()')
+  })
+
+  it('sans lui, ou mal écrit : le jour UTC', () => {
+    expect(dateDuLot({ DATE_DU_LOT: '2026-12-31' }, new Date('2027-01-01T00:00:01Z'))).toBe('2026-12-31')
+    expect(dateDuLot({}, new Date('2027-01-01T00:00:01Z'))).toBe('2027-01-01')
+    expect(dateDuLot({ DATE_DU_LOT: '../x' }, new Date('2027-01-01T00:00:01Z'))).toBe('2027-01-01')
   })
 })

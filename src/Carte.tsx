@@ -122,7 +122,7 @@ function versGeoJSON(resultats: readonly Resultat[]): FeatureCollection {
     features: resultats.map(({ brasserie }) => ({
       type: 'Feature',
       geometry: { type: 'Point', coordinates: [brasserie.lon, brasserie.lat] },
-      properties: { nom: brasserie.n, cat: brasserie.cat },
+      properties: { nom: brasserie.n, cat: brasserie.cat, fermee: brasserie.fermee !== undefined },
     })),
   }
 }
@@ -330,7 +330,7 @@ export default function Carte({
         } else {
           const nom = String(p['nom'])
           const cat = Number(p['cat']) as Categorie
-          el = bouton(`marqueur cat-${String(cat)}`, `${nom} — ${t(CATEGORIES[cat])}`)
+          el = bouton(`marqueur ${p['fermee'] === true ? 'cat-fermee' : `cat-${String(cat)}`}`, `${nom} — ${p['fermee'] === true ? t('Fermée') : t(CATEGORIES[cat])}`)
           el.dataset['nom'] = nom
           el.setAttribute('aria-pressed', String(choisie.current === nom))
           el.addEventListener('click', () => {
@@ -555,11 +555,14 @@ export default function Carte({
                 {t('Fermée')}
               </p>
             )}
-            <p className={`badge cat-${String(vue.brasserie.cat)}`}>
-              <span className="pastille" aria-hidden="true" />
-              {t(CATEGORIES[vue.brasserie.cat])}
-              {estDeOsm(vue.brasserie) ? ' · OpenStreetMap' : ''}
-            </p>
+            {/* Fermée, « À confirmer » ferait douter de la fermeture (S600). */}
+            {vue.brasserie.fermee === undefined && (
+              <p className={`badge cat-${String(vue.brasserie.cat)}`}>
+                <span className="pastille" aria-hidden="true" />
+                {t(CATEGORIES[vue.brasserie.cat])}
+                {estDeOsm(vue.brasserie) ? ' · OpenStreetMap' : ''}
+              </p>
+            )}
             <div className="depart-actions">
               <button
                 type="button"

@@ -154,7 +154,7 @@ test.describe('la fiche détaillée (Cédric)', () => {
       'Source : aucune pour l’instant. Si c’est votre brasserie, envoyez le lien de votre site par « Signaler une erreur », plus bas.',
     )
     await expect(fiche.getByTestId('fiche-source').getByRole('link')).toHaveCount(0)
-    await expect(fiche.getByTestId('fiche-confiance')).toHaveText('Rien n’établit encore ce qu’on peut y faire.')
+    await expect(fiche.getByTestId('fiche-confiance')).toHaveText('Ce qu’on peut y faire reste à confirmer.')
   })
 
   test('choisie sur la carte, sa fiche s’ouvre et vient à l’écran', async ({ page }) => {

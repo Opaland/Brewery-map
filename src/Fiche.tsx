@@ -24,6 +24,7 @@ import { estDeOsm, noteCitee, noteDeFiche, siteOsm } from './core/osm-france'
 import { lienDeFiche } from './core/partage'
 import { NOTE_MAX } from './core/preferences'
 import type { Brasserie } from './core/schema'
+import { estSiteDeTourisme } from './core/site-de-tourisme'
 import { lienSignalement, SANS_COMPTE, SUITE_SIGNALEMENT } from './core/signalement'
 import { rechercheUntappd } from './core/untappd'
 import { Bieres } from './Bieres'
@@ -132,6 +133,32 @@ export function InvitationBrasserie({ brasserie }: { brasserie: Brasserie }) {
         </LienExterne>
       </p>
     </div>
+  )
+}
+
+/**
+ * « Acheter seulement » (le mot de Cédric) laissait croire qu'aucune
+ * dégustation n'existe, quand la note en décrit une pendant la visite (S600,
+ * #288). La fiche nuance sans rien affirmer de plus que la note.
+ */
+export function AideAchatSeulement({ brasserie }: { brasserie: Brasserie }) {
+  if (brasserie.cat !== 2 || !enActivite(brasserie)) return null
+  return (
+    <p className="fiche-aide" data-testid="fiche-achat-seulement">
+      {t('Cette catégorie n’exclut ni une visite, ni une dégustation, ni un bar ouvert de temps en temps : voyez ce que dit la source.')}
+    </p>
+  )
+}
+
+/** L'erreur corrigée chez nous restait chez l'office, qui la republie (S600, #292). */
+export function PrevenirLOffice({ brasserie }: { brasserie: Brasserie }) {
+  const hote = hoteDeSource(brasserie.src)
+  if (hote === null || !estSiteDeTourisme(hote)) return null
+  return (
+    <p className="fiche-aide" data-testid="fiche-office">
+      {t('Cette fiche reprend la page d’un site de tourisme : si elle se trompe, prévenez-le aussi, sur')}{' '}
+      <LienExterne href={brasserie.src}>{hote}</LienExterne>.
+    </p>
   )
 }
 
@@ -277,7 +304,11 @@ export function Fiche({
           <LienExterne href={brasserie.fermee.source}>
             {hoteDeSource(brasserie.fermee.source) ?? t('la source')}
           </LienExterne>
-          {t(', lue le {date}.', { date: libelleVerification(brasserie.fermee.verifieLe) })}
+          {t(', lue le {date}.', { date: libelleVerification(brasserie.fermee.verifieLe) })}{' '}
+          {/* Fermée à tort : le recours, là où on le lit (S600, une brasserie). */}
+          <LienExterne href={lienSignalement(brasserie)} testid="fiche-rouverte">
+            {t('Elle est ouverte ? Dites-le')}
+          </LienExterne>
         </p>
       )}
       {/* Les actions d'abord (S399, #343, audit du 02/12 : « J'y suis
@@ -388,9 +419,12 @@ export function Fiche({
       {/* Ce que vaut la fiche, en une phrase (S320) : à la vue, hors du repli
           final où est la provenance (revue adverse S399 : une confiance
           moyenne n'avait plus aucune réserve visible). */}
-      <p className="fiche-aide" data-testid="fiche-confiance">
-        {phraseConfiance(brasserie)}
-      </p>
+      {brasserie.fermee === undefined && (
+        <p className="fiche-aide" data-testid="fiche-confiance">
+          {phraseConfiance(brasserie)}
+        </p>
+      )}
+      <AideAchatSeulement brasserie={brasserie} />
       <InvitationBrasserie brasserie={brasserie} />
       {brasserie.horaires !== undefined && enActivite(brasserie) && (
         <p className="fiche-aide" data-testid="fiche-avertissement">
@@ -444,13 +478,17 @@ export function Fiche({
             {t('(compte OpenStreetMap gratuit).')}
           </p>
         )}
-        {/* L'affichette de comptoir (S38) : pour la brasserie elle-même. */}
+        <PrevenirLOffice brasserie={brasserie} />
+        {/* L'affichette de comptoir (S38) : pour la brasserie elle-même.
+            Pas sur une fermée : elle imprimait « À confirmer » (S600). */}
+        {brasserie.fermee === undefined && (
         <p className="fiche-aide">
           <button type="button" className="bouton-lien" onClick={onImprimer} data-testid="imprimer-affichette">
             {t('Imprimer une affichette avec QR code')}
           </button>{' '}
           {t('Pour le comptoir de la brasserie : ce que dit cette fiche, et un QR code qui l’ouvre.')}
         </p>
+        )}
       </details>
       {/* La fiche dépasse un écran : refermer sans remonter jusqu'à sa ligne
           (revue UI/UX du 16/10, 1 073 px pour 839). */}

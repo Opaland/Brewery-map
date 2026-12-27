@@ -32,6 +32,10 @@ test('l’aperçu de la carte dit « Fermée », comme la liste', async ({ page 
       }),
     )
     .toBe(true)
+  // Fermée, elle n'est plus « À confirmer » (S600), sur le point non plus.
+  await expect(apercu).not.toContainText('À confirmer')
+  await expect(point).toHaveClass(/cat-fermee/)
+  await expect(point).toHaveAttribute('aria-label', `${NOM} — Fermée`)
   // Aucun état d'ouverture ni itinéraire depuis l'aperçu (S424, S461).
   await expect(page.getByTestId('apercu-etat')).toHaveCount(0)
   await expect(page.getByTestId('apercu-y-aller')).toHaveCount(0)
@@ -40,6 +44,16 @@ test('l’aperçu de la carte dit « Fermée », comme la liste', async ({ page 
 test('sur une fiche fermée, « Y aller » reste mais n’est plus le bouton principal', async ({ page }) => {
   await page.locator(`button.ligne[data-nom="${NOM}"]`).click()
   await expect(page.getByTestId('fiche-fermee')).toBeVisible()
+  // S600 : ni « À confirmer » ni réserve sur ce qu'on peut y faire ; « Y aller » rappelle la fermeture.
+  const ligne = page.locator(`button.ligne[data-nom="${NOM}"]`)
+  await expect(ligne.locator('.badge')).toHaveText(/Fermée/)
+  await expect(ligne).toHaveClass(/cat-fermee/)
+  await expect(ligne.locator('.badge')).not.toContainText('À confirmer')
+  await expect(ligne).not.toContainText('Pourquoi')
+  await expect(page.getByTestId('fiche-confiance')).toHaveCount(0)
+  await expect(page.getByTestId('fiche-rouverte')).toHaveAttribute('href', /issues\/new/)
+  await expect(page.getByTestId('imprimer-affichette')).toHaveCount(0)
+  await expect(page.getByTestId('y-aller-fermee')).toHaveText('Rappel : cette brasserie est fermée.')
   const yAller = page.getByTestId('fiche-actions').getByRole('link', { name: /Y aller/ })
   await expect(yAller).toBeVisible()
   await expect(yAller).not.toHaveClass(/bouton-principal/)

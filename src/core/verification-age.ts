@@ -4,15 +4,24 @@
  *
  * Seul le formulaire de l'extension WordPress « Age Gate » est reconnu :
  * `form.age-gate-form`, bouton `age_gate[confirm]` qui vaut 1 pour « oui ».
- * La réponse porte tous les champs nommés du formulaire (S423).
+ * La réponse porte tous les champs `input` nommés du formulaire (S423) ; pas
+ * les `select` ni les `textarea`, qu'aucun site lu n'emploie (#404).
  * Une autre forme reste « à relancer » jusqu'à ce qu'une brasserie en ait
  * besoin (hors périmètre de S386). Rien d'autre ne se contourne.
  */
 
-// Le nom seul, pas `data-name` (S423, revue adverse) ; la valeur décodée de ses entités.
-const attribut = (balise: string, nom: string): string | undefined => {
-  const brut = new RegExp(`(?<![\\w-])${nom}\\s*=\\s*(["'])(.*?)\\1`, 'is').exec(balise)?.[2]
-  return brut === undefined ? undefined : decoderEntites(brut)
+/**
+ * Les attributs d'une balise, lus dans l'ordre comme un navigateur (S603,
+ * #404) : avec ou sans guillemets, et sans confondre un nom avec ce qui est
+ * écrit dans la valeur d'un autre. Le premier d'un même nom compte.
+ */
+function attributs(balise: string): Map<string, string> {
+  const lus = new Map<string, string>()
+  for (const [, nom = '', , double, simple, nu] of balise.replace(/^<[a-z]+/i, '').matchAll(/([^\s=>"'/]+)(\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>"']+)))?/g)) {
+    const cle = nom.toLowerCase()
+    if (!lus.has(cle)) lus.set(cle, decoderEntites(double ?? simple ?? nu ?? ''))
+  }
+  return lus
 }
 
 const ENTITES: Record<string, string> = { amp: '&', quot: '"', apos: "'", lt: '<', gt: '>' }
@@ -33,19 +42,20 @@ export function reponseVerificationAge(html: string): URLSearchParams | null {
   const formulaire = /<form\b[^>]*\bclass\s*=\s*(["'])[^"']*\bage-gate-form\b[^"']*\1[^>]*>([\s\S]*?)<\/form>/i.exec(html)?.[2]
   if (formulaire === undefined) return null
   const boutons = [...formulaire.matchAll(/<button\b[^>]*>/gi)].map((m) => m[0])
-  const oui = boutons.find((b) => attribut(b, 'name') === 'age_gate[confirm]' && attribut(b, 'value') === '1')
+  const oui = boutons.find((b) => attributs(b).get('name') === 'age_gate[confirm]' && attributs(b).get('value') === '1')
   if (oui === undefined) return null
   const champs = new URLSearchParams()
   for (const [balise] of formulaire.matchAll(/<input\b[^>]*>/gi)) {
-    const nom = attribut(balise, 'name')
+    const lus = attributs(balise)
+    const nom = lus.get('name')
     // Tous les champs nommés, comme un navigateur : brasserie-respekt.fr refuse
     // la réponse sans `action=age_gate_submit` (S423, 09/12).
     if (nom === undefined || nom === '') continue
-    const type = (attribut(balise, 'type') ?? 'text').toLowerCase()
-    if (TYPES_NON_ENVOYES.has(type) || /(?<![\w-])disabled\b/i.test(balise.replace(/(["']).*?\1/gs, ''))) continue
+    const type = (lus.get('type') ?? 'text').toLowerCase()
+    if (TYPES_NON_ENVOYES.has(type) || lus.has('disabled')) continue
     // Une case non cochée ne part pas, comme dans un navigateur.
-    if ((type === 'checkbox' || type === 'radio') && !/\bchecked\b/i.test(balise)) continue
-    champs.append(nom, attribut(balise, 'value') ?? '')
+    if ((type === 'checkbox' || type === 'radio') && !lus.has('checked')) continue
+    champs.append(nom, lus.get('value') ?? '')
   }
   champs.set('age_gate[confirm]', '1')
   return champs
