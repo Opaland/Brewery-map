@@ -42,6 +42,24 @@ describe('un test instable rougit la CI', () => {
   })
 })
 
+/**
+ * S555 : une PR lançait deux fois la même suite (`push` et `pull_request`).
+ * Le bloc `on:` est comparé en entier : un filtre de chemin sur
+ * `pull_request` laisserait une ligne exigée en attente pour toujours.
+ */
+describe('les déclencheurs de ci.yml', () => {
+  it('un run par PR, un par commit de main, et le lancement à la main', () => {
+    // Jusqu'à la clé suivante en colonne 0 : un commentaire au milieu n'arrête pas la lecture.
+    const bloc = /^on:\n([\s\S]*?)^\w/m.exec(ci)?.[1] ?? ''
+    const lignes = bloc.split('\n').map((l) => l.trimEnd()).filter((l) => l.trim() !== '' && !l.trim().startsWith('#'))
+    expect(lignes).toEqual(['  push:', '    branches: [main]', '  pull_request:', '  workflow_dispatch:'])
+    // Un lancement sur une branche ou une PR ne publie rien.
+    const deploiement = ci.split(/^ {2}deploiement:\n/m)[1]?.split('steps:')[0] ?? ''
+    expect(deploiement).toContain("if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'")
+    expect(deploiement).toContain('needs: porte')
+  })
+})
+
 describe('npm audit dans la CI', () => {
   it('la porte refuse une faille haute dans ce que la page embarque, avant le build', () => {
     const bloc = etape(ci, 'npm audit --omit=dev --audit-level=high')

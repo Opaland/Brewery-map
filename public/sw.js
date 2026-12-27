@@ -148,6 +148,17 @@ async function reseauPuisCache(event, request, secours) {
   }
 }
 
+/*
+  Un fichier haché déjà gardé est rendu sans réseau (S559) : même nom, même
+  contenu, donc rien à attendre. Avant, chacun passait par le réseau, jusqu'à
+  `DELAI_RESEAU` sur une 4G muette ; le dictionnaire anglais, que la page
+  n'attend que 3 s, n'arrivait alors jamais.
+*/
+async function hacheOuReseau(event, request) {
+  const garde = await (await caches.open(CACHE_APP)).match(request, OPTIONS_MATCH)
+  return garde ?? reseauPuisCache(event, request)
+}
+
 async function limiterTuiles(cache) {
   const entrees = await cache.keys()
   if (entrees.length <= MAX_TUILES) return
@@ -194,7 +205,7 @@ self.addEventListener('fetch', (event) => {
     return
   }
   if (url.origin === self.location.origin) {
-    event.respondWith(reseauPuisCache(event, request))
+    event.respondWith(HACHE.test(url.pathname) ? hacheOuReseau(event, request) : reseauPuisCache(event, request))
     return
   }
   if (estTuile(url)) event.respondWith(cachePuisReseau(event, request))

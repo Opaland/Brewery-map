@@ -456,8 +456,7 @@ chacun demande une décision ou une vérification de source.
   - Les actions officielles sont fixées par tag (`@v4`), pas par SHA ;
     `deploy-pages` tourne avec `id-token: write`. Fixer par SHA et laisser
     Dependabot (`github-actions`) les tenir à jour.
-  - `push` sur toutes les branches plus `pull_request` : une PR d'une
-    branche du dépôt passe deux fois la porte (un coût, pas un risque).
+  - ~~`push` sur toutes les branches plus `pull_request`~~ : fait en S555.
   - `mutation.yml` installe Stryker par `npm install --no-save` : ses
     dépendances ne sont pas verrouillées (job en lecture seule, sans secret).
   - Un commit poussé par `visuel-references` (jeton du dépôt) ne relance pas
@@ -657,3 +656,4 @@ Le détail et les preuves sont dans `docs/REVUE-ENSEMBLE.md`.
 
 - 22 fiches sans adresse trouvée ont un point dans une autre commune (Ragnar, Barnei, Rull, La Travée…). Pour la Guernouillette, son site dit Saint-Brieuc et la fiche Plérin ; pour la brasserie des Marais, le point est à Renac et la fiche dit Bains-sur-Oust : déménagement, ou commune mal dite ; à lire une par une. Les autres écartées ont une rue qui ne correspond pas, deux points, un point « approximatif » ou un objet introuvable. Liste : sortie de `outils/positions-osm.ts`.
 - Dix fiches à l'adresse vérifiée ont leur point à plus de 1 km (Rabourdin, Waale, La Riff…) : l'adresse l'emporte ; si la brasserie a déménagé, c'est OpenStreetMap qui date.
+- Restes de S559 : première visite sur iPhone en anglais, dictionnaire coupé par le réseau : WebKit garde peut-être l'échec du module d'un rechargement à l'autre (`src/recharger.ts`) ; non vérifié. Le service worker installé, la copie gardée répond.

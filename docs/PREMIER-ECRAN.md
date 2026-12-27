@@ -149,5 +149,5 @@ Brignais (69) », le dernier choix du bloc.
 ## S559 (27/12) : le dictionnaire anglais à part
 
 Poids seulement (gzip 9, fichiers cités par `dist/index.html`) : 208 196
-octets avant, 186 481 après. Le temps d'affichage n'a pas été remesuré. Un
+octets avant, 186 527 après. Le temps d'affichage n'a pas été remesuré. Un
 navigateur en anglais télécharge autant qu'avant, avec une requête de plus.

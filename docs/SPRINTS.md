@@ -3545,7 +3545,7 @@ Un bloc de saison dont les sept jours sont fermés est une fermeture datée : la
 
 ## S559 — Le dictionnaire anglais hors du premier écran *(27/12 ; `docs/stories/S559.md`)*
 
-La fusion de #526 portait le premier écran à 208 196 octets pour un budget de 208 000. Le dictionnaire anglais (22 Ko gzip) a son propre fichier, demandé par les seuls navigateurs en anglais ; s'il ne vient pas en 3 s, la page part en français. Premier écran : 186 481 octets, budget 205 000.
+La fusion de #526 portait le premier écran à 208 196 octets pour un budget de 208 000. Le dictionnaire anglais (22 Ko gzip) a son propre fichier, demandé par les seuls navigateurs en anglais ; s'il ne vient pas en 3 s, la page part en français. Premier écran : 186 527 octets, budget 205 000.
 
 ## S501 — Fermé un jour férié, quand la source le dit *(27/12, #298, #450)*
 
@@ -3566,3 +3566,7 @@ WebKit garde l'échec d'un module d'un rechargement à l'autre : la carte coupé
 ## S405 — « Y aller » à pied, à vélo, en transports *(27/12, #374)*
 
 Un menu « Trajet » dans la partie « Y aller » : Google Maps et Plans reçoivent le mode documenté, Waze ne se propose qu'en voiture, et l'écran nomme l'application qui ne reçoit pas le choix. Sans choix, les liens d'avant. Aucun lien ne porte autre chose que la destination et le mode. Le choix n'est pas gardé.
+
+## S555 — Un seul run de CI par PR *(27/12, délégation du 26/12 ; `docs/stories/S555.md`)*
+
+Une PR lançait deux fois la même suite (`push` et `pull_request`), huit jobs au lieu de quatre. Sur 33 commits mesurés, aucun verdict contraire entre les deux. `push` ne vaut plus que pour `main` ; la règle de merge (§7bis) ne change pas.
