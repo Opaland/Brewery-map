@@ -3590,3 +3590,7 @@ Dans un département, choisir un départ, commune ou « Autour de moi », en fai
 ## S508 — L'itinéraire dit ce qu'il ne sait pas *(27/12, #298 point 2, #491)*
 
 Quand l'adresse est écrite mais que le point n'y est pas, « Y aller » prévient : l'itinéraire cherche une adresse qui n'est pas placée sur la carte. La tournée nomme les étapes concernées avant son lien Google Maps. La barre du navigateur prend la couleur de l'en-tête, uni depuis S454.
+
+## S561 — Le téléphone que la brasserie publie sur son site *(27/12, règle de Cédric du 21/10 ; `docs/stories/S561.md`)*
+
+`outils/contacts-du-site.ts` lit le site déjà noté de chaque fiche sans téléphone, et ne propose que s'il n'y trouve qu'un numéro. Étalon : 275 fois sur 280, celui de la fiche. Lot `curation/s561-telephones.json` : 112 lignes. `controler` lit maintenant douze sites à la fois.

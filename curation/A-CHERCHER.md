@@ -14,99 +14,99 @@ d’accueil. La définition revient à Cédric (`docs/DECISIONS.md`).
 
 | | Fiches | Complètes | Sans source | À confirmer | Sans site | Sans adresse vérifiée | Sans téléphone | Sans horaires | Sans bières |
 |---|---|---|---|---|---|---|---|---|---|
-| **Total** | 978 | 26 (3 %) | 42 | 345 | 297 | 365 | 508 | 636 | 778 |
+| **Total** | 978 | 38 (4 %) | 42 | 345 | 297 | 365 | 396 | 636 | 778 |
 | 01 · Ain | 14 | 0 (0 %) | 5 | 8 | 9 | 14 | 10 | 13 | 11 |
 | 02 · Aisne | 3 | 0 (0 %) | 0 | 0 | 0 | 1 | 0 | 2 | 3 |
 | 03 · Allier | 4 | 0 (0 %) | 0 | 0 | 0 | 0 | 0 | 2 | 4 |
 | 04 · Alpes-de-Haute-Provence | 8 | 0 (0 %) | 0 | 3 | 3 | 3 | 3 | 6 | 8 |
 | 05 · Hautes-Alpes | 12 | 0 (0 %) | 0 | 3 | 7 | 3 | 5 | 10 | 12 |
 | 06 · Alpes-Maritimes | 10 | 0 (0 %) | 0 | 2 | 1 | 2 | 2 | 6 | 10 |
-| 07 · Ardèche | 9 | 0 (0 %) | 3 | 4 | 4 | 9 | 7 | 5 | 5 |
-| 08 · Ardennes | 8 | 0 (0 %) | 0 | 3 | 3 | 2 | 5 | 5 | 8 |
+| 07 · Ardèche | 9 | 0 (0 %) | 3 | 4 | 4 | 9 | 5 | 5 | 5 |
+| 08 · Ardennes | 8 | 0 (0 %) | 0 | 3 | 3 | 2 | 4 | 5 | 8 |
 | 09 · Ariège | 14 | 0 (0 %) | 0 | 4 | 6 | 7 | 8 | 4 | 10 |
 | 10 · Aube | 6 | 0 (0 %) | 0 | 3 | 2 | 1 | 3 | 3 | 6 |
-| 11 · Aude | 7 | 0 (0 %) | 0 | 1 | 2 | 0 | 7 | 2 | 5 |
-| 12 · Aveyron | 11 | 0 (0 %) | 0 | 3 | 5 | 4 | 8 | 8 | 10 |
-| 13 · Bouches-du-Rhône | 18 | 0 (0 %) | 0 | 7 | 4 | 6 | 9 | 10 | 18 |
-| 14 · Calvados | 10 | 1 (10 %) | 0 | 5 | 3 | 4 | 5 | 8 | 2 |
+| 11 · Aude | 7 | 1 (14 %) | 0 | 1 | 2 | 0 | 4 | 2 | 5 |
+| 12 · Aveyron | 11 | 0 (0 %) | 0 | 3 | 5 | 4 | 7 | 8 | 10 |
+| 13 · Bouches-du-Rhône | 18 | 0 (0 %) | 0 | 7 | 4 | 6 | 8 | 10 | 18 |
+| 14 · Calvados | 10 | 1 (10 %) | 0 | 5 | 3 | 4 | 4 | 8 | 2 |
 | 15 · Cantal | 2 | 0 (0 %) | 0 | 0 | 1 | 0 | 1 | 2 | 2 |
-| 16 · Charente | 6 | 0 (0 %) | 0 | 4 | 1 | 1 | 3 | 4 | 6 |
+| 16 · Charente | 6 | 0 (0 %) | 0 | 4 | 1 | 1 | 1 | 4 | 6 |
 | 17 · Charente-Maritime | 7 | 0 (0 %) | 0 | 3 | 3 | 3 | 4 | 7 | 7 |
 | 18 · Cher | 4 | 0 (0 %) | 0 | 1 | 0 | 0 | 2 | 1 | 4 |
 | 19 · Corrèze | 5 | 0 (0 %) | 0 | 2 | 2 | 2 | 1 | 5 | 5 |
-| 21 · Côte-d'Or | 14 | 0 (0 %) | 0 | 5 | 3 | 3 | 6 | 8 | 14 |
-| 22 · Côtes-d'Armor | 22 | 2 (9 %) | 0 | 10 | 6 | 16 | 17 | 14 | 6 |
+| 21 · Côte-d'Or | 14 | 0 (0 %) | 0 | 5 | 3 | 3 | 4 | 8 | 14 |
+| 22 · Côtes-d'Armor | 22 | 2 (9 %) | 0 | 10 | 6 | 16 | 9 | 14 | 6 |
 | 23 · Creuse | 4 | 0 (0 %) | 0 | 1 | 0 | 0 | 1 | 3 | 4 |
 | 24 · Dordogne | 10 | 0 (0 %) | 0 | 2 | 0 | 2 | 2 | 7 | 10 |
-| 25 · Doubs | 19 | 0 (0 %) | 0 | 7 | 5 | 2 | 7 | 11 | 19 |
+| 25 · Doubs | 19 | 0 (0 %) | 0 | 7 | 5 | 2 | 6 | 11 | 19 |
 | 26 · Drôme | 7 | 0 (0 %) | 3 | 3 | 6 | 7 | 6 | 7 | 7 |
-| 27 · Eure | 4 | 1 (25 %) | 0 | 1 | 1 | 1 | 2 | 1 | 1 |
+| 27 · Eure | 4 | 1 (25 %) | 0 | 1 | 1 | 1 | 1 | 1 | 1 |
 | 28 · Eure-et-Loir | 4 | 0 (0 %) | 0 | 3 | 2 | 0 | 0 | 2 | 4 |
-| 29 · Finistère | 19 | 1 (5 %) | 0 | 8 | 4 | 8 | 14 | 11 | 4 |
+| 29 · Finistère | 19 | 4 (21 %) | 0 | 8 | 4 | 8 | 7 | 11 | 4 |
 | 2A · Corse-du-Sud | 1 | 0 (0 %) | 0 | 1 | 0 | 1 | 0 | 1 | 1 |
 | 2B · Haute-Corse | 4 | 0 (0 %) | 0 | 0 | 4 | 4 | 4 | 3 | 4 |
-| 30 · Gard | 14 | 1 (7 %) | 0 | 3 | 1 | 5 | 5 | 7 | 13 |
-| 31 · Haute-Garonne | 14 | 0 (0 %) | 0 | 5 | 3 | 7 | 9 | 10 | 12 |
+| 30 · Gard | 14 | 1 (7 %) | 0 | 3 | 1 | 5 | 1 | 7 | 13 |
+| 31 · Haute-Garonne | 14 | 0 (0 %) | 0 | 5 | 3 | 7 | 7 | 10 | 12 |
 | 32 · Gers | 3 | 0 (0 %) | 0 | 0 | 1 | 1 | 1 | 3 | 3 |
-| 33 · Gironde | 16 | 0 (0 %) | 0 | 7 | 0 | 2 | 2 | 11 | 16 |
-| 34 · Hérault | 24 | 0 (0 %) | 0 | 6 | 6 | 5 | 11 | 19 | 24 |
-| 35 · Ille-et-Vilaine | 17 | 2 (12 %) | 0 | 10 | 5 | 8 | 13 | 11 | 6 |
+| 33 · Gironde | 16 | 0 (0 %) | 0 | 7 | 0 | 2 | 1 | 11 | 16 |
+| 34 · Hérault | 24 | 0 (0 %) | 0 | 6 | 6 | 5 | 9 | 19 | 24 |
+| 35 · Ille-et-Vilaine | 17 | 3 (18 %) | 0 | 10 | 5 | 8 | 7 | 11 | 6 |
 | 36 · Indre | 2 | 0 (0 %) | 0 | 0 | 0 | 1 | 1 | 1 | 2 |
-| 37 · Indre-et-Loire | 5 | 0 (0 %) | 0 | 3 | 2 | 0 | 3 | 5 | 2 |
-| 38 · Isère | 32 | 1 (3 %) | 7 | 22 | 17 | 30 | 26 | 28 | 24 |
+| 37 · Indre-et-Loire | 5 | 0 (0 %) | 0 | 3 | 2 | 0 | 2 | 5 | 2 |
+| 38 · Isère | 32 | 1 (3 %) | 7 | 22 | 17 | 30 | 23 | 28 | 24 |
 | 39 · Jura | 15 | 0 (0 %) | 0 | 9 | 10 | 2 | 9 | 12 | 14 |
 | 40 · Landes | 9 | 0 (0 %) | 0 | 5 | 2 | 2 | 3 | 8 | 9 |
 | 41 · Loir-et-Cher | 1 | 0 (0 %) | 0 | 0 | 0 | 0 | 1 | 0 | 1 |
 | 42 · Loire | 21 | 1 (5 %) | 4 | 9 | 10 | 16 | 14 | 17 | 15 |
-| 43 · Haute-Loire | 7 | 0 (0 %) | 3 | 3 | 5 | 6 | 6 | 7 | 5 |
-| 44 · Loire-Atlantique | 32 | 3 (9 %) | 0 | 12 | 10 | 9 | 20 | 21 | 11 |
-| 45 · Loiret | 8 | 0 (0 %) | 0 | 2 | 0 | 1 | 7 | 6 | 8 |
+| 43 · Haute-Loire | 7 | 0 (0 %) | 3 | 3 | 5 | 6 | 5 | 7 | 5 |
+| 44 · Loire-Atlantique | 32 | 5 (16 %) | 0 | 12 | 10 | 9 | 15 | 21 | 11 |
+| 45 · Loiret | 8 | 0 (0 %) | 0 | 2 | 0 | 1 | 3 | 6 | 8 |
 | 46 · Lot | 7 | 0 (0 %) | 0 | 2 | 1 | 3 | 3 | 4 | 7 |
 | 48 · Lozère | 7 | 2 (29 %) | 0 | 4 | 2 | 4 | 4 | 4 | 3 |
-| 49 · Maine-et-Loire | 11 | 0 (0 %) | 0 | 3 | 4 | 8 | 7 | 7 | 5 |
-| 50 · Manche | 9 | 0 (0 %) | 0 | 4 | 4 | 4 | 9 | 6 | 5 |
-| 51 · Marne | 4 | 0 (0 %) | 0 | 1 | 0 | 1 | 2 | 1 | 4 |
+| 49 · Maine-et-Loire | 11 | 0 (0 %) | 0 | 3 | 4 | 8 | 4 | 7 | 5 |
+| 50 · Manche | 9 | 1 (11 %) | 0 | 4 | 4 | 4 | 6 | 6 | 5 |
+| 51 · Marne | 4 | 0 (0 %) | 0 | 1 | 0 | 1 | 0 | 1 | 4 |
 | 52 · Haute-Marne | 2 | 0 (0 %) | 0 | 0 | 0 | 1 | 0 | 0 | 2 |
 | 53 · Mayenne | 4 | 0 (0 %) | 0 | 3 | 3 | 3 | 4 | 3 | 2 |
-| 54 · Meurthe-et-Moselle | 17 | 0 (0 %) | 0 | 6 | 6 | 2 | 7 | 8 | 17 |
+| 54 · Meurthe-et-Moselle | 17 | 0 (0 %) | 0 | 6 | 6 | 2 | 6 | 8 | 17 |
 | 55 · Meuse | 3 | 0 (0 %) | 0 | 1 | 0 | 1 | 0 | 2 | 1 |
-| 56 · Morbihan | 25 | 1 (4 %) | 0 | 12 | 9 | 11 | 22 | 18 | 14 |
+| 56 · Morbihan | 25 | 2 (8 %) | 0 | 12 | 9 | 11 | 11 | 18 | 14 |
 | 57 · Moselle | 11 | 0 (0 %) | 0 | 3 | 3 | 2 | 4 | 7 | 9 |
 | 58 · Nièvre | 1 | 0 (0 %) | 0 | 0 | 0 | 1 | 1 | 1 | 0 |
-| 59 · Nord | 35 | 2 (6 %) | 0 | 5 | 3 | 7 | 9 | 15 | 32 |
+| 59 · Nord | 35 | 2 (6 %) | 0 | 5 | 3 | 7 | 5 | 15 | 32 |
 | 60 · Oise | 3 | 0 (0 %) | 0 | 1 | 0 | 0 | 0 | 1 | 3 |
 | 61 · Orne | 3 | 0 (0 %) | 0 | 2 | 2 | 2 | 2 | 3 | 3 |
 | 62 · Pas-de-Calais | 15 | 0 (0 %) | 0 | 5 | 4 | 4 | 6 | 11 | 15 |
 | 63 · Puy-de-Dôme | 9 | 0 (0 %) | 0 | 1 | 1 | 4 | 1 | 5 | 9 |
-| 64 · Pyrénées-Atlantiques | 13 | 0 (0 %) | 0 | 3 | 4 | 4 | 4 | 8 | 13 |
-| 65 · Hautes-Pyrénées | 7 | 0 (0 %) | 0 | 2 | 2 | 1 | 3 | 3 | 4 |
+| 64 · Pyrénées-Atlantiques | 13 | 0 (0 %) | 0 | 3 | 4 | 4 | 3 | 8 | 13 |
+| 65 · Hautes-Pyrénées | 7 | 0 (0 %) | 0 | 2 | 2 | 1 | 2 | 3 | 4 |
 | 66 · Pyrénées-Orientales | 5 | 0 (0 %) | 0 | 2 | 2 | 2 | 2 | 4 | 5 |
 | 67 · Bas-Rhin | 26 | 0 (0 %) | 0 | 7 | 5 | 2 | 10 | 19 | 24 |
-| 68 · Haut-Rhin | 22 | 2 (9 %) | 0 | 6 | 6 | 3 | 9 | 11 | 19 |
-| 69 · Rhône | 43 | 1 (2 %) | 10 | 16 | 24 | 30 | 32 | 33 | 31 |
+| 68 · Haut-Rhin | 22 | 2 (9 %) | 0 | 6 | 6 | 3 | 7 | 11 | 19 |
+| 69 · Rhône | 43 | 2 (5 %) | 10 | 16 | 24 | 30 | 26 | 33 | 31 |
 | 70 · Haute-Saône | 4 | 0 (0 %) | 0 | 3 | 2 | 1 | 2 | 2 | 4 |
-| 71 · Saône-et-Loire | 8 | 0 (0 %) | 4 | 6 | 6 | 7 | 7 | 8 | 6 |
-| 72 · Sarthe | 7 | 1 (14 %) | 0 | 1 | 0 | 3 | 5 | 3 | 3 |
-| 73 · Savoie | 15 | 0 (0 %) | 3 | 6 | 6 | 14 | 10 | 8 | 7 |
-| 74 · Haute-Savoie | 23 | 0 (0 %) | 0 | 4 | 1 | 1 | 9 | 15 | 23 |
+| 71 · Saône-et-Loire | 8 | 0 (0 %) | 4 | 6 | 6 | 7 | 6 | 8 | 6 |
+| 72 · Sarthe | 7 | 2 (29 %) | 0 | 1 | 0 | 3 | 2 | 3 | 3 |
+| 73 · Savoie | 15 | 0 (0 %) | 3 | 6 | 6 | 14 | 6 | 8 | 7 |
+| 74 · Haute-Savoie | 23 | 0 (0 %) | 0 | 4 | 1 | 1 | 7 | 15 | 23 |
 | 75 · Paris | 3 | 0 (0 %) | 0 | 2 | 0 | 0 | 0 | 1 | 3 |
-| 76 · Seine-Maritime | 10 | 0 (0 %) | 0 | 5 | 4 | 6 | 9 | 8 | 8 |
+| 76 · Seine-Maritime | 10 | 0 (0 %) | 0 | 5 | 4 | 6 | 7 | 8 | 8 |
 | 77 · Seine-et-Marne | 11 | 0 (0 %) | 0 | 1 | 2 | 0 | 5 | 4 | 11 |
 | 78 · Yvelines | 9 | 0 (0 %) | 0 | 1 | 0 | 0 | 0 | 2 | 9 |
 | 79 · Deux-Sèvres | 3 | 0 (0 %) | 0 | 1 | 0 | 2 | 0 | 1 | 3 |
 | 80 · Somme | 2 | 0 (0 %) | 0 | 0 | 0 | 1 | 1 | 0 | 2 |
-| 81 · Tarn | 11 | 0 (0 %) | 0 | 4 | 3 | 1 | 6 | 9 | 8 |
-| 82 · Tarn-et-Garonne | 9 | 0 (0 %) | 0 | 1 | 4 | 3 | 5 | 6 | 7 |
+| 81 · Tarn | 11 | 0 (0 %) | 0 | 4 | 3 | 1 | 5 | 9 | 8 |
+| 82 · Tarn-et-Garonne | 9 | 0 (0 %) | 0 | 1 | 4 | 3 | 3 | 6 | 7 |
 | 83 · Var | 15 | 0 (0 %) | 0 | 2 | 3 | 4 | 3 | 7 | 15 |
-| 84 · Vaucluse | 21 | 0 (0 %) | 0 | 10 | 9 | 8 | 13 | 15 | 21 |
-| 85 · Vendée | 17 | 4 (24 %) | 0 | 2 | 6 | 5 | 6 | 10 | 7 |
-| 86 · Vienne | 4 | 0 (0 %) | 0 | 1 | 1 | 1 | 2 | 4 | 3 |
+| 84 · Vaucluse | 21 | 0 (0 %) | 0 | 10 | 9 | 8 | 12 | 15 | 21 |
+| 85 · Vendée | 17 | 5 (29 %) | 0 | 2 | 6 | 5 | 5 | 10 | 7 |
+| 86 · Vienne | 4 | 0 (0 %) | 0 | 1 | 1 | 1 | 1 | 4 | 3 |
 | 87 · Haute-Vienne | 5 | 0 (0 %) | 0 | 1 | 4 | 2 | 3 | 5 | 5 |
 | 88 · Vosges | 7 | 0 (0 %) | 0 | 2 | 0 | 0 | 0 | 4 | 7 |
 | 89 · Yonne | 9 | 0 (0 %) | 0 | 4 | 1 | 2 | 1 | 6 | 7 |
 | 91 · Essonne | 4 | 0 (0 %) | 0 | 2 | 0 | 1 | 1 | 2 | 4 |
 | 92 · Hauts-de-Seine | 3 | 0 (0 %) | 0 | 1 | 1 | 2 | 2 | 1 | 3 |
-| 93 · Seine-Saint-Denis | 4 | 0 (0 %) | 0 | 2 | 0 | 0 | 3 | 3 | 4 |
+| 93 · Seine-Saint-Denis | 4 | 0 (0 %) | 0 | 2 | 0 | 0 | 2 | 3 | 4 |
 | 94 · Val-de-Marne | 3 | 0 (0 %) | 0 | 1 | 0 | 0 | 1 | 1 | 3 |
 | 95 · Val-d'Oise | 3 | 0 (0 %) | 0 | 0 | 0 | 0 | 0 | 0 | 3 |
 
@@ -147,7 +147,7 @@ d’accueil. La définition revient à Cédric (`docs/DECISIONS.md`).
 - Brasserie Graine 2 Bulles (Davézieux) : sans source, sans site, sans adresse vérifiée, sans téléphone, sans horaires, sans bières
 - Brasserie Haarddrëch (Alboussière) : sans source, sans site, sans adresse vérifiée, sans téléphone, sans horaires, sans bières
 - Brasserie Kan Mêm (Colombier-le-Jeune) : sans source, sans site, sans adresse vérifiée, sans téléphone, sans bières
-- Brasserie Longue Vie (Saint-Victor) : sans adresse vérifiée, sans téléphone, sans horaires
+- Brasserie Longue Vie (Saint-Victor) : sans adresse vérifiée, sans horaires
 
 ### 08 · Ardennes
 
@@ -170,7 +170,7 @@ d’accueil. La définition revient à Cédric (`docs/DECISIONS.md`).
 
 ### 11 · Aude
 
-- BDQ Beer Co. (Chalabre) : sans téléphone, sans horaires, sans bières
+- BDQ Beer Co. (Chalabre) : sans horaires, sans bières
 
 ### 12 · Aveyron
 
@@ -200,8 +200,8 @@ d’accueil. La définition revient à Cédric (`docs/DECISIONS.md`).
 
 - La Goule (Foussignac) : sans site, sans téléphone, sans horaires, sans bières
 - La Nouge (Salles-Lavalette) : sans adresse vérifiée, sans horaires, sans bières
-- CharentAles (Paizay-Naudouin-Embourie) : sans téléphone, sans horaires, sans bières
 - Brasserie des Gabariers (Rouillac) : sans horaires, sans bières
+- CharentAles (Paizay-Naudouin-Embourie) : sans horaires, sans bières
 
 ### 17 · Charente-Maritime
 
@@ -223,7 +223,7 @@ d’accueil. La définition revient à Cédric (`docs/DECISIONS.md`).
 - Brasserie de Flavigny (Flavigny-sur-Ozerain) : sans site, sans adresse vérifiée, sans horaires, sans bières
 - Les Brassages du Meix (Saint-Julien) : sans site, sans téléphone, sans horaires, sans bières
 - Belenium (Beaune) : sans téléphone, sans horaires, sans bières
-- Brasserie Bouillant (Fleurey-sur-Ouche) : sans téléphone, sans horaires, sans bières
+- Brasserie Bouillant (Fleurey-sur-Ouche) : sans horaires, sans bières
 - Brasserie de France (Beaune) : sans horaires, sans bières
 
 ### 22 · Côtes-d'Armor
@@ -233,11 +233,11 @@ d’accueil. La définition revient à Cédric (`docs/DECISIONS.md`).
 - Les Brassins du Lion d'Or (Trémeur) : sans site, sans adresse vérifiée, sans téléphone, sans horaires
 - Tiens bon la Barre (Plouasne) : sans site, sans adresse vérifiée, sans téléphone, sans horaires
 - Brasserie de La Ville Porte Amour (Plouvara) : sans adresse vérifiée, sans téléphone, sans horaires, sans bières
-- Brasserie des 7 Îles (Trégastel) : sans adresse vérifiée, sans téléphone, sans horaires
-- Brasserie Les Alchimistes Ivres (Broons) : sans adresse vérifiée, sans téléphone, sans horaires
-- Brasstillerie KanArFoll (Perros-Guirec) : sans adresse vérifiée, sans téléphone, sans horaires, sans bières
-- Brasserie Nautica (Plouasne) : sans téléphone, sans horaires
-- L'Armateur (La Roche-Jaudy) : sans téléphone, sans horaires
+- Brasserie des 7 Îles (Trégastel) : sans adresse vérifiée, sans horaires
+- Brasserie Les Alchimistes Ivres (Broons) : sans adresse vérifiée, sans horaires
+- Brasstillerie KanArFoll (Perros-Guirec) : sans adresse vérifiée, sans horaires, sans bières
+- Brasserie Nautica (Plouasne) : sans horaires
+- L'Armateur (La Roche-Jaudy) : sans horaires
 
 ### 23 · Creuse
 
@@ -279,8 +279,8 @@ d’accueil. La définition revient à Cédric (`docs/DECISIONS.md`).
 - Brasserie An Alarc'h (La Feuillée) : sans site, sans adresse vérifiée, sans téléphone, sans horaires
 - La Brasserie du Bout du Monde (Rosnoën) : sans site, sans téléphone, sans horaires, sans bières
 - La Brasserie Graphique (Carantec) : sans site, sans téléphone, sans horaires
-- Brasserie D'Istribilh (Plouider) : sans adresse vérifiée, sans téléphone, sans horaires, sans bières
-- En Bières Inconnues (Brest) : sans adresse vérifiée, sans téléphone, sans horaires
+- Brasserie D'Istribilh (Plouider) : sans adresse vérifiée, sans horaires, sans bières
+- En Bières Inconnues (Brest) : sans adresse vérifiée, sans horaires
 - Microbrasserie PAB (Île-de-Batz) : sans adresse vérifiée, sans téléphone, sans horaires, sans bières
 - Le Grain du Ponant (Riec-sur-Bélon) : sans téléphone, sans horaires
 - Brasserie Kerav'ale (Roscoff) : sans horaires
@@ -292,8 +292,8 @@ d’accueil. La définition revient à Cédric (`docs/DECISIONS.md`).
 ### 30 · Gard
 
 - Brasserie Triple A (Ribaute-les-Tavernes) : sans adresse vérifiée, sans horaires, sans bières
-- La Casa'Bières (Bessèges) : sans téléphone, sans horaires, sans bières
 - Brasserie Basty (Sabran) : sans horaires, sans bières
+- La Casa'Bières (Bessèges) : sans horaires, sans bières
 
 ### 31 · Haute-Garonne
 
@@ -306,9 +306,9 @@ d’accueil. La définition revient à Cédric (`docs/DECISIONS.md`).
 ### 33 · Gironde
 
 - Brasserie Garona (Saint-Médard-en-Jalles) : sans adresse vérifiée, sans horaires, sans bières
-- Brasserie Mascaret (Le Bouscat) : sans téléphone, sans horaires, sans bières
 - La Plagiste (Vensac) : sans téléphone, sans horaires, sans bières
 - Brasserie Lalune (Bordeaux) : sans horaires, sans bières
+- Brasserie Mascaret (Le Bouscat) : sans horaires, sans bières
 - Ici On Brasse (Auriolles) : sans horaires, sans bières
 - KM5 Bière (Génissac) : sans horaires, sans bières
 - Laca Boiates (La Teste-de-Buch) : sans horaires, sans bières
@@ -318,8 +318,8 @@ d’accueil. La définition revient à Cédric (`docs/DECISIONS.md`).
 - Brasserie de la Séranne (Brissac) : sans adresse vérifiée, sans horaires, sans bières
 - La Bière du Docteur (Vendémian) : sans adresse vérifiée, sans horaires, sans bières
 - La Brasserie du Lez (Saint-Clément-de-Rivière) : sans adresse vérifiée, sans horaires, sans bières
-- Brasserie Le Détour (Montpellier) : sans téléphone, sans horaires, sans bières
 - La MatCé (Montpellier) : sans téléphone, sans horaires, sans bières
+- Brasserie Le Détour (Montpellier) : sans horaires, sans bières
 - ZooBrew (Castelnau-le-Lez) : sans horaires, sans bières
 
 ### 35 · Ille-et-Vilaine
@@ -329,17 +329,17 @@ d’accueil. La définition revient à Cédric (`docs/DECISIONS.md`).
 - Brasserie Fusion (Bourgbarré) : sans site, sans téléphone, sans horaires, sans bières
 - Brasserie Plouc (Plerguer) : sans site, sans adresse vérifiée, sans téléphone, sans horaires, sans bières
 - La Dinardaise Brasserie (Dinard) : sans site, sans téléphone, sans horaires
-- La brasserie des Marais (Bains-sur-Oust) : sans adresse vérifiée, sans téléphone, sans horaires, sans bières
+- La brasserie des Marais (Bains-sur-Oust) : sans adresse vérifiée, sans horaires, sans bières
 - Brasserie l'Embardée (Fougères) : sans téléphone, sans horaires
-- Brasserie Minimum (Montreuil-sur-Ille) : sans téléphone, sans horaires
-- Le Brasseur Bavarois (Pleugueneuc) : sans téléphone, sans horaires
+- Brasserie Minimum (Montreuil-sur-Ille) : sans horaires
 - Brasserie Smash (Rennes) : sans horaires
+- Le Brasseur Bavarois (Pleugueneuc) : sans horaires
 
 ### 37 · Indre-et-Loire
 
 - Brasserie Kapsyl (Chambray-lès-Tours) : sans site, sans téléphone, sans horaires, sans bières
-- Brasserie des Canailles (Rochecorbon) : sans téléphone, sans horaires
 - Brasserie de la Pigeonnelle (Céré-la-Ronde) : sans horaires
+- Brasserie des Canailles (Rochecorbon) : sans horaires
 
 ### 38 · Isère
 
@@ -360,10 +360,10 @@ d’accueil. La définition revient à Cédric (`docs/DECISIONS.md`).
 - Une Petite Mousse (Échirolles) : sans site, sans adresse vérifiée, sans téléphone, sans horaires, sans bières
 - Brasserie de l'Ours Barbu (Voiron) : sans adresse vérifiée, sans horaires
 - Brasserie des Roches (Chonas-l'Amballan) : sans adresse vérifiée, sans téléphone, sans horaires
-- Brasserie Grésiv'ale (Barraux) : sans adresse vérifiée, sans téléphone, sans horaires, sans bières
+- Brasserie Grésiv'ale (Barraux) : sans adresse vérifiée, sans horaires, sans bières
 - Brasserie La Dourbie (Fontaine) : sans adresse vérifiée, sans téléphone, sans horaires
 - Brasserie Maltobar (Grenoble) : sans adresse vérifiée, sans téléphone, sans horaires, sans bières
-- La Dame de Malt (Villette-d'Anthon) : sans adresse vérifiée, sans téléphone, sans horaires
+- La Dame de Malt (Villette-d'Anthon) : sans adresse vérifiée, sans horaires
 - La Marmotte Masquée (Saint-Pierre-de-Chartreuse) : sans adresse vérifiée, sans téléphone, sans horaires, sans bières
 
 ### 39 · Jura
@@ -412,16 +412,16 @@ d’accueil. La définition revient à Cédric (`docs/DECISIONS.md`).
 - Microbrasserie Brewen (Saint-Brevin-les-Pins) : sans site, sans adresse vérifiée, sans téléphone, sans horaires, sans bières
 - Brasserie La Maison Blanche (Machecoul-Saint-Même) : sans adresse vérifiée, sans téléphone, sans horaires
 - Brasserie Tête Haute (Le Cellier) : sans adresse vérifiée, sans horaires, sans bières
-- Brasserie La Déviation (Riaillé) : sans téléphone, sans horaires
-- Brasserie La Hulotte (Sautron) : sans téléphone, sans horaires, sans bières
 - Brasserie Vestibule (Mesquer) : sans téléphone, sans horaires
+- Brasserie La Déviation (Riaillé) : sans horaires
+- Brasserie La Hulotte (Sautron) : sans horaires, sans bières
 - Brasserie Nautile (Rezé) : sans horaires, sans bières
 - Brasserie Plormel (Vieillevigne) : sans horaires
 - Brasserie San Roce (Jans) : sans horaires
 
 ### 45 · Loiret
 
-- La Riole (La Ferté-Saint-Aubin) : sans adresse vérifiée, sans téléphone, sans horaires, sans bières
+- La Riole (La Ferté-Saint-Aubin) : sans adresse vérifiée, sans horaires, sans bières
 - La Brasserie des Écluses (Saint-Hilaire-Saint-Mesmin) : sans horaires, sans bières
 
 ### 46 · Lot
@@ -439,7 +439,7 @@ d’accueil. La définition revient à Cédric (`docs/DECISIONS.md`).
 ### 49 · Maine-et-Loire
 
 - Nuage Craft Beer (Brissac Loire Aubance) : sans site, sans adresse vérifiée, sans téléphone, sans horaires, sans bières
-- Brasserie Penrose (Angers) : sans adresse vérifiée, sans téléphone, sans horaires
+- Brasserie Penrose (Angers) : sans adresse vérifiée, sans horaires
 - La Rombière (Beaupréau-en-Mauges) : sans adresse vérifiée, sans horaires
 
 ### 50 · Manche
@@ -451,7 +451,7 @@ d’accueil. La définition revient à Cédric (`docs/DECISIONS.md`).
 
 ### 51 · Marne
 
-- Senses Brewing (Reims) : sans adresse vérifiée, sans téléphone, sans horaires, sans bières
+- Senses Brewing (Reims) : sans adresse vérifiée, sans horaires, sans bières
 
 ### 53 · Mayenne
 
@@ -481,10 +481,10 @@ d’accueil. La définition revient à Cédric (`docs/DECISIONS.md`).
 - Brasserie de l'Hermine (Belz) : sans site, sans adresse vérifiée, sans téléphone, sans horaires, sans bières
 - Horla (Grand-Champ) : sans site, sans adresse vérifiée, sans téléphone, sans horaires
 - La Bière de Groix (Groix) : sans site, sans adresse vérifiée, sans téléphone, sans horaires, sans bières
-- Brasserie Gwennili (Locoal-Mendon) : sans adresse vérifiée, sans téléphone, sans horaires
-- Brasserie La Bambelle (Saint-Gravé) : sans adresse vérifiée, sans téléphone, sans horaires, sans bières
+- Brasserie Gwennili (Locoal-Mendon) : sans adresse vérifiée, sans horaires
+- Brasserie La Bambelle (Saint-Gravé) : sans adresse vérifiée, sans horaires, sans bières
 - L'âne Brasseur (Saint-Aignan) : sans adresse vérifiée, sans horaires, sans bières
-- Microbrasserie VOL 56 (Sarzeau) : sans adresse vérifiée, sans téléphone, sans horaires, sans bières
+- Microbrasserie VOL 56 (Sarzeau) : sans adresse vérifiée, sans horaires, sans bières
 - Microbrasserie Barque (Malestroit) : sans horaires, sans bières
 
 ### 57 · Moselle
@@ -495,11 +495,11 @@ d’accueil. La définition revient à Cédric (`docs/DECISIONS.md`).
 
 ### 59 · Nord
 
-- Brasserie Motte Cordonnier (Armentières) : sans téléphone, sans horaires, sans bières
-- Waale (Wasquehal) : sans téléphone, sans horaires, sans bières
 - Brasserie Breweppes (Herlies) : sans horaires, sans bières
 - Brasserie des Dunes de Flandre (Bray-Dunes) : sans horaires, sans bières
 - Brasserie Lilloise (Roncq) : sans horaires, sans bières
+- Brasserie Motte Cordonnier (Armentières) : sans horaires, sans bières
+- Waale (Wasquehal) : sans horaires, sans bières
 
 ### 60 · Oise
 
@@ -574,7 +574,7 @@ d’accueil. La définition revient à Cédric (`docs/DECISIONS.md`).
 - Platypus Brewpub (Lyon 2e) : sans site, sans adresse vérifiée, sans téléphone, sans horaires, sans bières
 - La Cadole (Villié-Morgon) : sans adresse vérifiée, sans téléphone, sans horaires
 - La Canute Lyonnaise (Pierre-Bénite) : sans adresse vérifiée, sans téléphone, sans horaires
-- Brasserie Animus (Grigny-sur-Rhône) : sans téléphone, sans horaires
+- Brasserie Animus (Grigny-sur-Rhône) : sans horaires
 
 ### 70 · Haute-Saône
 
@@ -593,7 +593,7 @@ d’accueil. La définition revient à Cédric (`docs/DECISIONS.md`).
 
 ### 72 · Sarthe
 
-- La Feuille Rouge (Vancé) : sans adresse vérifiée, sans téléphone, sans horaires
+- La Feuille Rouge (Vancé) : sans adresse vérifiée, sans horaires
 
 ### 73 · Savoie
 
@@ -602,7 +602,7 @@ d’accueil. La définition revient à Cédric (`docs/DECISIONS.md`).
 - Les Croqueurs de Lune (Serrières-en-Chautagne) : sans source, sans site, sans téléphone, sans horaires, sans bières
 - Brasserie Caquot (Entrelacs) : sans adresse vérifiée, sans horaires
 - Brasserie Quardin (Chignin) : sans adresse vérifiée, sans horaires
-- La Barbue (La Ravoire) : sans adresse vérifiée, sans téléphone, sans horaires
+- La Barbue (La Ravoire) : sans adresse vérifiée, sans horaires
 
 ### 74 · Haute-Savoie
 
@@ -622,7 +622,7 @@ d’accueil. La définition revient à Cédric (`docs/DECISIONS.md`).
 - Brasserie Saint Joseph (Le Havre) : sans site, sans téléphone, sans horaires, sans bières
 - Brasserie Yata (Lillebonne) : sans site, sans adresse vérifiée, sans téléphone, sans horaires, sans bières
 - Brasserie Ragnar (Oissel-sur-Seine) : sans adresse vérifiée, sans téléphone, sans horaires, sans bières
-- Brasserie Bakbuk (Les Authieux-sur-le-Port-Saint-Ouen) : sans téléphone, sans horaires, sans bières
+- Brasserie Bakbuk (Les Authieux-sur-le-Port-Saint-Ouen) : sans horaires, sans bières
 
 ### 77 · Seine-et-Marne
 

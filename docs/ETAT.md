@@ -9,7 +9,7 @@ chaque déploiement, `tests/e2e/page-deployee.spec.ts`).
 ## Ce qui est fait
 
 - L'application : liste, carte, fiche, filtres, favoris, carnet, notes,
-  hors connexion, anglais, accessibilité mesurée, carnet (S1 → S560).
+  hors connexion, anglais, accessibilité mesurée, carnet (S1 → S561).
 - 978 fiches dans `data/` (Auvergne-Rhône-Alpes, Bourgogne-Franche-Comté, Normandie,
   Bretagne, Pays de la Loire, Centre-Val de Loire, Provence-Alpes-Côte d'Azur,
   Corse, Hauts-de-France, Île-de-France, Grand Est, Nouvelle-Aquitaine et une partie de l'Occitanie), et 523 points OpenStreetMap « À confirmer ».
@@ -19,8 +19,9 @@ chaque déploiement, `tests/e2e/page-deployee.spec.ts`).
 ## Où en sont les fiches
 
 `curation/A-CHERCHER.md`, écrit par `outils/completude.ts` et tenu à jour
-par un test. Au 15/12 :
-**26 fiches complètes sur 978** ; 345 « À confirmer » ; 778 sans bières, 508 sans téléphone, 636 sans horaires.
+par un test. Au 27/12 :
+**38 fiches complètes sur 978** ; 345 « À confirmer » ; 778 sans bières, 396 sans téléphone, 636 sans horaires.
+`outils/contacts-du-site.ts` (S561) lit le téléphone manquant sur le site déjà noté ; à relancer après une campagne.
 `curation/RECONTROLE.md`, écrit par `outils/recontrole.ts` (S550), dit quelles sources ne répondent plus.
 Le 19/10, 10 fiches sans aucune trace ont été retirées (S298, méthode de Cédric).
 Le 19/10, les 348 fiches ont été cherchées au registre des entreprises :

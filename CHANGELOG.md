@@ -20,6 +20,7 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 
 #### Nouveauté feature
 
+- S561 : 112 brasseries de plus ont leur téléphone, lu sur leur propre site.
 - S558 : une fermeture datée se dit (« fermeture jusqu'au 31 janvier ») dans la liste et la fiche : Rhuys, Papas Brasseurs, Cheval, Pays Welche, L'Atelier Gabriel, Auros, Kerpiton, Pietra ; Auros et Pietra ont leur première grille, et Papyllon son samedi.
 - S557 : 90 brasseries quittent le centre de leur village pour le point qu'OpenStreetMap leur donne ; « Y aller » y mène. Elles en étaient à 1,3 km en médiane.
 - S554 : les heures du bar, et plus seulement de la vente, pour sept brasseries : Tête de Chou (Épernay), Vauclair, L'Etincelle, Brasserie de Bretagne (Le Bek), Cheval, The Baboon et Les Brasseurs de la Jonte. Elles paraissent enfin dans « Ouvertes maintenant » avec « Boire sur place ». La boutique de Toussaint retrouve son samedi.
@@ -42,6 +43,7 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 
 #### Nouveauté technical enabler
 
+- S561 : `outils/contacts-du-site.ts` lit les téléphones sans agent ; `controler` lit douze sites à la fois (119 lignes en 20 secondes, plus de deux minutes avant).
 - S559 : les textes anglais (22 Ko compressés) ne se téléchargent plus que pour un navigateur en anglais ; le premier écran passe de 208 à 186 Ko, budget abaissé à 205 000 octets. Un fichier de l'application déjà gardé par l'appareil s'ouvre sans attendre le réseau.
 - S555 : la CI ne lance plus qu'un run par PR, au lieu de deux identiques.
 - S488 : les tests de bout en bout partent d'un départ explicite, posé par la fixture commune.

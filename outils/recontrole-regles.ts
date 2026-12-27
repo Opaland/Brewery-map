@@ -45,7 +45,7 @@ export function motsPropres(nom: string): string[] {
 }
 
 /** Le texte lisible d'une page : sans scripts ni styles, les textes de remplacement gardés, les entités décodées. */
-function texteLisible(html: string): string {
+export function texteLisible(html: string): string {
   return html
     .replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi, ' ')
     .replace(/<[^>]*\b(?:alt|title|content)\s*=\s*"([^"]*)"[^>]*>/gi, ' $1 ')

@@ -87,9 +87,10 @@
   "beers": [],
   "verifieLe": "2026-10-31",
   "contact": {
+   "tel": "06 20 44 98 52",
    "site": "https://microbrasseriecaribrew.fr",
    "source": "https://microbrasseriecaribrew.fr",
-   "verifieLe": "2026-10-18"
+   "verifieLe": "2026-12-27"
   },
   "horaires": [
    {
@@ -166,9 +167,10 @@
   ],
   "verifieLe": "2026-12-25",
   "contact": {
+   "tel": "06 24 66 28 37",
    "site": "https://www.autourdelabiere.fr/",
    "source": "https://www.autourdelabiere.fr/",
-   "verifieLe": "2026-10-18"
+   "verifieLe": "2026-12-27"
   }
  },
  {
@@ -490,9 +492,10 @@
   ],
   "verifieLe": "2026-10-21",
   "contact": {
+   "tel": "06 95 10 82 98",
    "site": "https://www.brasserieanimus.com/",
    "source": "https://www.brasserieanimus.com/contact",
-   "verifieLe": "2026-10-21"
+   "verifieLe": "2026-12-27"
   }
  },
  {
@@ -671,9 +674,10 @@
   ],
   "verifieLe": "2026-10-18",
   "contact": {
+   "tel": "06 35 13 86 50",
    "site": "http://www.fermedelaquintilliere.com/bieres-busard/",
    "source": "http://www.fermedelaquintilliere.com/bieres-busard/",
-   "verifieLe": "2026-10-18"
+   "verifieLe": "2026-12-27"
   },
   "horaires": [
    {
@@ -1113,9 +1117,10 @@
   ],
   "verifieLe": "2026-12-25",
   "contact": {
+   "tel": "06 21 90 20 63",
    "site": "https://www.bieresbio.fr/",
    "source": "https://www.bieresbio.fr/",
-   "verifieLe": "2026-10-18"
+   "verifieLe": "2026-12-27"
   }
  },
  {
@@ -1226,9 +1231,10 @@
   ],
   "verifieLe": "2026-10-19",
   "contact": {
+   "tel": "06 08 68 62 65",
    "site": "http://www.labiere-artisanale.com/",
    "source": "http://www.labiere-artisanale.com/contact.php",
-   "verifieLe": "2026-10-19"
+   "verifieLe": "2026-12-27"
   }
  },
  {
@@ -2014,10 +2020,11 @@
   ],
   "verifieLe": "2026-10-31",
   "contact": {
+   "tel": "07 88 73 45 00",
    "site": "https://brasserieamalthee.fr",
    "untappd": "https://untappd.com/BrasserieAmalthee",
    "source": "https://brasserieamalthee.fr",
-   "verifieLe": "2026-10-19"
+   "verifieLe": "2026-12-27"
   }
  },
  {
@@ -2273,9 +2280,10 @@
   ],
   "verifieLe": "2026-10-19",
   "contact": {
+   "tel": "06 40 47 57 68",
    "site": "https://longue-vie.fr/",
    "source": "https://longue-vie.fr/",
-   "verifieLe": "2026-10-19"
+   "verifieLe": "2026-12-27"
   }
  },
  {
@@ -2670,9 +2678,10 @@
   ],
   "verifieLe": "2026-10-19",
   "contact": {
+   "tel": "06 88 18 49 16",
    "site": "https://brasserie-du-guiers.jimdoweb.com/",
-   "source": "https://brasserie-du-guiers.jimdoweb.com/contact/",
-   "verifieLe": "2026-10-19"
+   "source": "https://brasserie-du-guiers.jimdoweb.com/",
+   "verifieLe": "2026-12-27"
   },
   "horaires": [
    {
@@ -3706,9 +3715,10 @@
   ],
   "verifieLe": "2026-10-19",
   "contact": {
+   "tel": "06 63 40 68 35",
    "site": "https://www.kokine-bieres.com/",
    "source": "https://www.kokine-bieres.com/",
-   "verifieLe": "2026-10-19"
+   "verifieLe": "2026-12-27"
   },
   "horaires": [
    {
@@ -4456,9 +4466,10 @@
   "coordPrecision": "centre",
   "beers": [],
   "contact": {
+   "tel": "09 85 10 43 85",
    "site": "https://www.kuradebourgogne.com/",
-   "source": "https://www.kuradebourgogne.com/",
-   "verifieLe": "2026-10-18"
+   "source": "https://www.kuradebourgogne.com/pages/nous-contacter",
+   "verifieLe": "2026-12-27"
   }
  },
  {
@@ -4723,10 +4734,11 @@
   "coordPrecision": "centre",
   "beers": [],
   "contact": {
+   "tel": "04 79 88 16 80",
    "site": "https://www.brasserie-des-cimes.com",
    "untappd": "https://untappd.com/BrasserieDesCimes",
-   "source": "https://www.brasserie-des-cimes.com",
-   "verifieLe": "2026-10-17"
+   "source": "https://brasserie-des-cimes.com/visite-de-la-brasserie/",
+   "verifieLe": "2026-12-27"
   },
   "horaires": [
    {
@@ -4997,9 +5009,10 @@
   "coordPrecision": "centre",
   "beers": [],
   "contact": {
+   "tel": "06 51 54 42 61",
    "site": "http://www.brasserie-irvoy.fr/",
-   "source": "http://www.brasserie-irvoy.fr/",
-   "verifieLe": "2026-10-19"
+   "source": "http://www.brasserie-irvoy.fr/nous-contacter",
+   "verifieLe": "2026-12-27"
   }
  },
  {
@@ -5137,10 +5150,11 @@
   ],
   "verifieLe": "2026-12-25",
   "contact": {
+   "tel": "04 79 65 91 90",
    "site": "https://www.archimalt.fr",
    "untappd": "https://untappd.com/Archimalt",
-   "source": "https://www.archimalt.fr/nos-bi%C3%A8res/notre-gamme/",
-   "verifieLe": "2026-10-17"
+   "source": "https://www.archimalt.fr",
+   "verifieLe": "2026-12-27"
   },
   "horaires": [
    {
@@ -5457,9 +5471,10 @@
   "coordPrecision": "centre",
   "beers": [],
   "contact": {
+   "tel": "07 68 86 84 62",
    "site": "https://brasseriemotueka.fr/",
    "source": "https://brasseriemotueka.fr/",
-   "verifieLe": "2026-10-19"
+   "verifieLe": "2026-12-27"
   }
  },
  {
@@ -5505,9 +5520,10 @@
   ],
   "verifieLe": "2026-10-19",
   "contact": {
+   "tel": "07 86 21 71 23",
    "site": "https://brasserielabarbue.fr/",
    "source": "https://brasserielabarbue.fr/",
-   "verifieLe": "2026-10-19"
+   "verifieLe": "2026-12-27"
   }
  },
  {
@@ -5623,9 +5639,10 @@
   "coordPrecision": "centre",
   "beers": [],
   "contact": {
+   "tel": "06 40 16 86 05",
    "site": "https://gresivale.fr/",
    "source": "https://gresivale.fr/contact/",
-   "verifieLe": "2026-10-21"
+   "verifieLe": "2026-12-27"
   }
  },
  {
@@ -5735,9 +5752,10 @@
   ],
   "verifieLe": "2026-10-19",
   "contact": {
+   "tel": "06 30 56 65 89",
    "site": "https://www.brasserie-sagesse.shop/",
    "source": "https://www.brasserie-sagesse.shop/",
-   "verifieLe": "2026-10-19"
+   "verifieLe": "2026-12-27"
   }
  },
  {
@@ -6307,9 +6325,10 @@
   ],
   "verifieLe": "2026-10-19",
   "contact": {
+   "tel": "06 27 53 55 25",
    "site": "https://brasserie-insulaire.com/",
    "source": "https://brasserie-insulaire.com/",
-   "verifieLe": "2026-10-19"
+   "verifieLe": "2026-12-27"
   },
   "horaires": [
    {
@@ -6451,9 +6470,10 @@
   "beers": [],
   "verifieLe": "2026-10-18",
   "contact": {
+   "tel": "06 62 76 53 70",
    "site": "https://brasseriepintedesaire.fr",
    "source": "https://brasseriepintedesaire.fr",
-   "verifieLe": "2026-10-18"
+   "verifieLe": "2026-12-27"
   },
   "horaires": [
    {
@@ -6691,9 +6711,10 @@
   ],
   "verifieLe": "2026-10-17",
   "contact": {
+   "tel": "06 17 24 94 73",
    "site": "https://captain-james.fr",
-   "source": "https://captain-james.fr",
-   "verifieLe": "2026-10-19"
+   "source": "https://www.captain-james.fr/contact",
+   "verifieLe": "2026-12-27"
   },
   "horaires": [
    {
@@ -6777,9 +6798,10 @@
   ],
   "verifieLe": "2026-10-18",
   "contact": {
+   "tel": "07 70 55 70 80",
    "site": "https://brasserie-leopard.fr",
    "source": "https://brasserie-leopard.fr",
-   "verifieLe": "2026-10-18"
+   "verifieLe": "2026-12-27"
   }
  },
  {
@@ -6984,9 +7006,10 @@
   "beers": [],
   "verifieLe": "2026-10-18",
   "contact": {
+   "tel": "06 72 11 39 63",
    "site": "https://brasserie-sainte-beuve.eproshopping.fr/",
    "source": "https://brasserie-sainte-beuve.eproshopping.fr/",
-   "verifieLe": "2026-10-18"
+   "verifieLe": "2026-12-27"
   }
  },
  {
@@ -7121,9 +7144,10 @@
   "beers": [],
   "verifieLe": "2026-10-17",
   "contact": {
+   "tel": "02 35 07 60 58",
    "site": "https://www.brasserie-bakbuk.com/",
-   "source": "https://www.brasserie-bakbuk.com/contact",
-   "verifieLe": "2026-10-18"
+   "source": "https://www.brasserie-bakbuk.com/",
+   "verifieLe": "2026-12-27"
   }
  },
  {
@@ -7267,9 +7291,10 @@
   ],
   "verifieLe": "2026-10-17",
   "contact": {
+   "tel": "06 46 42 08 62",
    "site": "https://www.brasserielarmateur.fr/",
    "source": "https://www.brasserielarmateur.fr/",
-   "verifieLe": "2026-10-17"
+   "verifieLe": "2026-12-27"
   }
  },
  {
@@ -7289,9 +7314,10 @@
   "beers": [],
   "verifieLe": "2026-10-17",
   "contact": {
+   "tel": "06 12 38 33 33",
    "site": "https://www.kanarfoll.com/",
    "source": "https://www.kanarfoll.com/",
-   "verifieLe": "2026-10-17"
+   "verifieLe": "2026-12-27"
   }
  },
  {
@@ -7604,9 +7630,10 @@
   ],
   "verifieLe": "2026-10-19",
   "contact": {
+   "tel": "06 79 26 63 48",
    "site": "https://kerampont.com/",
    "source": "https://kerampont.com/",
-   "verifieLe": "2026-10-17"
+   "verifieLe": "2026-12-27"
   },
   "horaires": [
    {
@@ -7692,9 +7719,10 @@
   ],
   "verifieLe": "2026-12-26",
   "contact": {
+   "tel": "06 83 03 17 77",
    "site": "https://www.brasserie-uncle.com/",
-   "source": "https://www.brasserie-uncle.com",
-   "verifieLe": "2026-10-17"
+   "source": "https://www.brasserie-uncle.com/",
+   "verifieLe": "2026-12-27"
   }
  },
  {
@@ -7839,9 +7867,10 @@
   ],
   "verifieLe": "2026-10-19",
   "contact": {
+   "tel": "02 96 68 23 97",
    "site": "https://www.brasserie-dimezell.bzh/",
    "source": "https://www.brasserie-dimezell.bzh/",
-   "verifieLe": "2026-10-17"
+   "verifieLe": "2026-12-27"
   },
   "horaires": [
    {
@@ -7955,9 +7984,10 @@
   ],
   "verifieLe": "2026-10-18",
   "contact": {
+   "tel": "07 55 63 99 73",
    "site": "https://www.brasseriedes7iles.com/",
-   "source": "https://www.brasseriedes7iles.com",
-   "verifieLe": "2026-10-17"
+   "source": "https://www.brasseriedes7iles.com/",
+   "verifieLe": "2026-12-27"
   }
  },
  {
@@ -8033,9 +8063,10 @@
   ],
   "verifieLe": "2026-10-17",
   "contact": {
+   "tel": "06 21 30 72 03",
    "site": "https://brasserienautica.fr/",
    "source": "https://brasserienautica.fr/contact/",
-   "verifieLe": "2026-10-17"
+   "verifieLe": "2026-12-27"
   }
  },
  {
@@ -8213,9 +8244,10 @@
   ],
   "verifieLe": "2026-10-17",
   "contact": {
+   "tel": "07 68 35 72 21",
    "site": "https://www.alchimistes-ivres.com/",
-   "source": "https://www.alchimistes-ivres.com",
-   "verifieLe": "2026-10-17"
+   "source": "https://www.alchimistes-ivres.com/",
+   "verifieLe": "2026-12-27"
   }
  },
  {
@@ -8580,9 +8612,10 @@
   "beers": [],
   "verifieLe": "2026-10-17",
   "contact": {
+   "tel": "06 52 56 23 98",
    "site": "https://www.distribilh.bzh/",
    "source": "https://www.distribilh.bzh/",
-   "verifieLe": "2026-10-17"
+   "verifieLe": "2026-12-27"
   }
  },
  {
@@ -8683,9 +8716,10 @@
   ],
   "verifieLe": "2026-10-18",
   "contact": {
+   "tel": "06 95 87 78 08",
    "site": "https://enbieresinconnues.fr/",
    "source": "https://enbieresinconnues.fr/",
-   "verifieLe": "2026-10-17"
+   "verifieLe": "2026-12-27"
   }
  },
  {
@@ -8902,9 +8936,10 @@
   ],
   "verifieLe": "2026-10-17",
   "contact": {
+   "tel": "06 49 54 43 62",
    "site": "https://sklent.bzh/",
-   "source": "https://sklent.bzh/contact/",
-   "verifieLe": "2026-10-17"
+   "source": "https://sklent.bzh/",
+   "verifieLe": "2026-12-27"
   },
   "horaires": [
    {
@@ -8973,9 +9008,10 @@
   ],
   "verifieLe": "2026-10-19",
   "contact": {
+   "tel": "06 87 26 09 06",
    "site": "https://brasseriediaoul.com/",
    "source": "https://brasseriediaoul.com/",
-   "verifieLe": "2026-10-17"
+   "verifieLe": "2026-12-27"
   },
   "horaires": [
    {
@@ -9110,9 +9146,10 @@
   ],
   "verifieLe": "2026-10-19",
   "contact": {
+   "tel": "06 24 43 24 08",
    "site": "https://fr.kauribrewery.com/",
-   "source": "https://fr.kauribrewery.com",
-   "verifieLe": "2026-10-17"
+   "source": "https://fr.kauribrewery.com/",
+   "verifieLe": "2026-12-27"
   }
  },
  {
@@ -9292,9 +9329,10 @@
   ],
   "verifieLe": "2026-10-19",
   "contact": {
+   "tel": "07 64 08 81 93",
    "site": "https://sibin.beer/",
-   "source": "https://sibin.beer/contact",
-   "verifieLe": "2026-10-17"
+   "source": "https://sibin.beer/contact/",
+   "verifieLe": "2026-12-27"
   },
   "horaires": [
    {
@@ -9401,9 +9439,10 @@
   ],
   "verifieLe": "2026-10-19",
   "contact": {
+   "tel": "06 01 88 69 53",
    "site": "https://soavenn.bzh/",
-   "source": "https://soavenn.bzh/qui-sommes-nous/",
-   "verifieLe": "2026-10-19"
+   "source": "https://soavenn.bzh/",
+   "verifieLe": "2026-12-27"
   },
   "horaires": [
    {
@@ -9477,9 +9516,10 @@
   ],
   "verifieLe": "2026-10-17",
   "contact": {
+   "tel": "07 78 13 39 62",
    "site": "https://lebrasseurbavarois.fr/",
    "source": "https://lebrasseurbavarois.fr/",
-   "verifieLe": "2026-10-17"
+   "verifieLe": "2026-12-27"
   }
  },
  {
@@ -9730,9 +9770,10 @@
   ],
   "verifieLe": "2026-10-17",
   "contact": {
+   "tel": "06 74 78 54 89",
    "site": "https://www.vieuxsinge.com/",
-   "source": "https://www.vieuxsinge.com",
-   "verifieLe": "2026-10-17"
+   "source": "https://www.vieuxsinge.com/",
+   "verifieLe": "2026-12-27"
   },
   "horaires": [
    {
@@ -9882,9 +9923,10 @@
   ],
   "verifieLe": "2026-10-17",
   "contact": {
+   "tel": "07 80 02 96 83",
    "site": "https://brasserieminimum.fr/",
    "source": "https://brasserieminimum.fr/",
-   "verifieLe": "2026-10-17"
+   "verifieLe": "2026-12-27"
   }
  },
  {
@@ -9966,9 +10008,10 @@
   ],
   "verifieLe": "2026-10-19",
   "contact": {
+   "tel": "06 65 68 48 56",
    "site": "https://louarn.bzh/",
-   "source": "https://louarn.bzh",
-   "verifieLe": "2026-10-17"
+   "source": "https://louarn.bzh/",
+   "verifieLe": "2026-12-27"
   }
  },
  {
@@ -10147,9 +10190,10 @@
   ],
   "verifieLe": "2026-10-19",
   "contact": {
+   "tel": "06 75 55 29 78",
    "site": "https://brasseriedrao.com/",
    "source": "https://brasseriedrao.com/",
-   "verifieLe": "2026-10-17"
+   "verifieLe": "2026-12-27"
   },
   "horaires": [
    {
@@ -10182,9 +10226,10 @@
   "beers": [],
   "verifieLe": "2026-10-17",
   "contact": {
+   "tel": "06 15 74 52 33",
    "site": "https://labrasseriedesmarais.wordpress.com/",
-   "source": "https://labrasseriedesmarais.wordpress.com/",
-   "verifieLe": "2026-10-17"
+   "source": "https://labrasseriedesmarais.wordpress.com/contact/",
+   "verifieLe": "2026-12-27"
   }
  },
  {
@@ -10218,9 +10263,10 @@
   ],
   "verifieLe": "2026-10-18",
   "contact": {
+   "tel": "06 32 70 93 17",
    "site": "https://beer.grandcoeff.bzh/",
    "source": "https://beer.grandcoeff.bzh/",
-   "verifieLe": "2026-10-17"
+   "verifieLe": "2026-12-27"
   },
   "horaires": [
    {
@@ -10307,9 +10353,10 @@
   "beers": [],
   "verifieLe": "2026-10-17",
   "contact": {
+   "tel": "07 61 74 80 45",
    "site": "https://www.microbrasserie-vol56.fr/",
-   "source": "https://www.microbrasserie-vol56.fr",
-   "verifieLe": "2026-10-17"
+   "source": "https://www.microbrasserie-vol56.fr/o%C3%B9-nous-trouver",
+   "verifieLe": "2026-12-27"
   }
  },
  {
@@ -10329,9 +10376,10 @@
   "beers": [],
   "verifieLe": "2026-10-17",
   "contact": {
+   "tel": "06 86 55 30 27",
    "site": "http://www.labambelle.com/",
-   "source": "http://www.labambelle.com",
-   "verifieLe": "2026-10-17"
+   "source": "http://www.labambelle.com/",
+   "verifieLe": "2026-12-27"
   }
  },
  {
@@ -10445,9 +10493,10 @@
   ],
   "verifieLe": "2026-10-19",
   "contact": {
+   "tel": "06 08 84 53 06",
    "site": "https://ptitemamm.beer/",
    "source": "https://ptitemamm.beer/",
-   "verifieLe": "2026-10-19"
+   "verifieLe": "2026-12-27"
   },
   "horaires": [
    {
@@ -10538,9 +10587,10 @@
   ],
   "verifieLe": "2026-10-18",
   "contact": {
+   "tel": "06 31 17 99 58",
    "site": "https://brasserie-gwennili.fr/",
    "source": "https://brasserie-gwennili.fr/",
-   "verifieLe": "2026-10-17"
+   "verifieLe": "2026-12-27"
   }
  },
  {
@@ -10590,9 +10640,10 @@
   ],
   "verifieLe": "2026-10-17",
   "contact": {
+   "tel": "07 69 02 97 49",
    "site": "https://yermatbier.fr/",
    "source": "https://yermatbier.fr/",
-   "verifieLe": "2026-10-19"
+   "verifieLe": "2026-12-27"
   }
  },
  {
@@ -10719,9 +10770,10 @@
   ],
   "verifieLe": "2026-10-19",
   "contact": {
+   "tel": "06 28 36 05 69",
    "site": "https://www.brasseriekerpiton.com/",
-   "source": "https://www.brasseriekerpiton.com/",
-   "verifieLe": "2026-10-19"
+   "source": "https://www.brasseriekerpiton.com/contact/",
+   "verifieLe": "2026-12-27"
   },
   "horaires": [
    {
@@ -10841,9 +10893,10 @@
   ],
   "verifieLe": "2026-10-17",
   "contact": {
+   "tel": "06 80 01 71 95",
    "site": "https://www.brasserie-domani.fr/",
-   "source": "https://www.brasserie-domani.fr/",
-   "verifieLe": "2026-10-17"
+   "source": "https://www.brasserie-domani.fr/contact",
+   "verifieLe": "2026-12-27"
   },
   "horaires": [
    {
@@ -10877,9 +10930,10 @@
   "beers": [],
   "verifieLe": "2026-10-19",
   "contact": {
+   "tel": "06 42 30 37 33",
    "site": "https://brasserie-brume.fr/",
    "source": "https://brasserie-brume.fr/",
-   "verifieLe": "2026-10-19"
+   "verifieLe": "2026-12-27"
   },
   "horaires": [
    {
@@ -10987,9 +11041,10 @@
   ],
   "verifieLe": "2026-10-19",
   "contact": {
+   "tel": "06 38 04 38 66",
    "site": "https://www.brasserieleskale.fr/",
    "source": "https://www.brasserieleskale.fr/",
-   "verifieLe": "2026-10-19"
+   "verifieLe": "2026-12-27"
   }
  },
  {
@@ -11248,9 +11303,10 @@
   "beers": [],
   "verifieLe": "2026-10-17",
   "contact": {
+   "tel": "06 19 44 63 21",
    "site": "https://www.brasserie-lahulotte.fr/",
-   "source": "https://www.brasserie-lahulotte.fr",
-   "verifieLe": "2026-10-17"
+   "source": "https://www.brasserie-lahulotte.fr/",
+   "verifieLe": "2026-12-27"
   }
  },
  {
@@ -12170,9 +12226,10 @@
   ],
   "verifieLe": "2026-10-19",
   "contact": {
+   "tel": "06 12 89 17 30",
    "site": "https://www.ouestcoastbrewery.com/",
-   "source": "https://www.ouestcoastbrewery.com/",
-   "verifieLe": "2026-10-19"
+   "source": "https://www.ouestcoastbrewery.com/contact/",
+   "verifieLe": "2026-12-27"
   },
   "horaires": [
    {
@@ -12364,9 +12421,10 @@
   ],
   "verifieLe": "2026-10-19",
   "contact": {
+   "tel": "06 67 29 66 02",
    "site": "https://www.xpression.fr/",
    "source": "https://www.xpression.fr/",
-   "verifieLe": "2026-10-19"
+   "verifieLe": "2026-12-27"
   }
  },
  {
@@ -12399,9 +12457,10 @@
   ],
   "verifieLe": "2026-10-17",
   "contact": {
+   "tel": "06 15 16 14 59",
    "site": "https://deuxbeliers.fr/",
-   "source": "https://deuxbeliers.fr/",
-   "verifieLe": "2026-10-17"
+   "source": "https://deuxbeliers.fr/contact/",
+   "verifieLe": "2026-12-27"
   },
   "horaires": [
    {
@@ -12487,9 +12546,10 @@
   ],
   "verifieLe": "2026-10-17",
   "contact": {
+   "tel": "07 81 96 82 39",
    "site": "https://brasserie-ladeviation.fr/",
-   "source": "https://brasserie-ladeviation.fr",
-   "verifieLe": "2026-10-17"
+   "source": "https://brasserie-ladeviation.fr/",
+   "verifieLe": "2026-12-27"
   }
  },
  {
@@ -12739,9 +12799,10 @@
   ],
   "verifieLe": "2026-10-19",
   "contact": {
+   "tel": "06 60 02 62 55",
    "site": "https://www.belledemaine.fr/",
    "source": "https://www.belledemaine.fr/",
-   "verifieLe": "2026-10-17"
+   "verifieLe": "2026-12-27"
   }
  },
  {
@@ -12891,9 +12952,10 @@
   ],
   "verifieLe": "2026-10-17",
   "contact": {
+   "tel": "06 71 89 29 31",
    "site": "https://sterneetmousse.fr/",
-   "source": "https://sterneetmousse.fr/points-de-vente-biere-bio/",
-   "verifieLe": "2026-10-17"
+   "source": "https://sterneetmousse.fr/contact-brasserie-artisanale/",
+   "verifieLe": "2026-12-27"
   },
   "horaires": [
    {
@@ -13004,9 +13066,10 @@
   ],
   "verifieLe": "2026-10-17",
   "contact": {
+   "tel": "07 65 29 45 33",
    "site": "https://www.penrose-angers.fr/",
    "source": "https://www.penrose-angers.fr/",
-   "verifieLe": "2026-10-17"
+   "verifieLe": "2026-12-27"
   }
  },
  {
@@ -13463,9 +13526,10 @@
   ],
   "verifieLe": "2026-10-18",
   "contact": {
+   "tel": "06 95 32 53 91",
    "site": "https://lafeuillerouge.com/",
    "source": "https://lafeuillerouge.com/",
-   "verifieLe": "2026-10-17"
+   "verifieLe": "2026-12-27"
   }
  },
  {
@@ -13511,9 +13575,10 @@
   ],
   "verifieLe": "2026-10-17",
   "contact": {
+   "tel": "06 76 69 41 75",
    "site": "https://www.la-chaloupe-brasserie.fr/",
-   "source": "https://www.la-chaloupe-brasserie.fr/notre-gamme-de-biere/",
-   "verifieLe": "2026-10-17"
+   "source": "https://www.la-chaloupe-brasserie.fr/",
+   "verifieLe": "2026-12-27"
   },
   "horaires": [
    {
@@ -13553,9 +13618,10 @@
   "beers": [],
   "verifieLe": "2026-10-17",
   "contact": {
+   "tel": "07 85 06 06 00",
    "site": "https://www.bierejolicoeur.com/",
-   "source": "https://www.bierejolicoeur.com/",
-   "verifieLe": "2026-10-17"
+   "source": "https://www.bierejolicoeur.com/contact/",
+   "verifieLe": "2026-12-27"
   },
   "horaires": [
    {
@@ -14219,9 +14285,10 @@
   ],
   "verifieLe": "2026-10-18",
   "contact": {
+   "tel": "06 06 40 83 68",
    "site": "https://brasseriedumarsouin.fr/",
    "source": "https://brasseriedumarsouin.fr/",
-   "verifieLe": "2026-10-18"
+   "verifieLe": "2026-12-27"
   },
   "horaires": [
    {
@@ -14645,10 +14712,11 @@
   ],
   "verifieLe": "2026-10-17",
   "contact": {
+   "tel": "06 70 00 16 67",
    "site": "https://www.brasseriedescanailles.fr/",
    "untappd": "https://untappd.com/w/brasserie-des-canailles/461563",
-   "source": "https://untappd.com/w/brasserie-des-canailles/461563",
-   "verifieLe": "2026-10-17"
+   "source": "https://www.brasseriedescanailles.fr/contact",
+   "verifieLe": "2026-12-27"
   }
  },
  {
@@ -14668,9 +14736,10 @@
   "beers": [],
   "verifieLe": "2026-10-21",
   "contact": {
+   "tel": "07 83 76 08 49",
    "site": "https://www.brasserieduvauret.fr/",
-   "source": "https://www.brasserieduvauret.fr/contact",
-   "verifieLe": "2026-10-21"
+   "source": "https://www.brasserieduvauret.fr/",
+   "verifieLe": "2026-12-27"
   }
  },
  {
@@ -14713,9 +14782,10 @@
   "beers": [],
   "verifieLe": "2026-10-21",
   "contact": {
+   "tel": "06 50 53 57 95",
    "site": "https://www.moussbat.com/",
    "source": "https://www.moussbat.com/",
-   "verifieLe": "2026-10-21"
+   "verifieLe": "2026-12-27"
   },
   "horaires": [
    {
@@ -14823,9 +14893,10 @@
   "beers": [],
   "verifieLe": "2026-10-21",
   "contact": {
+   "tel": "06 60 73 40 00",
    "site": "https://lariole.com",
-   "source": "https://lariole.com",
-   "verifieLe": "2026-10-21"
+   "source": "https://lariole.com/page-de-contact/",
+   "verifieLe": "2026-12-27"
   }
  },
  {
@@ -14845,9 +14916,10 @@
   "beers": [],
   "verifieLe": "2026-10-21",
   "contact": {
+   "tel": "07 87 25 37 50",
    "site": "https://labrasseriedufourabriques.com/",
-   "source": "https://labrasseriedufourabriques.com/nos-services/",
-   "verifieLe": "2026-10-21"
+   "source": "https://labrasseriedufourabriques.com/",
+   "verifieLe": "2026-12-27"
   }
  },
  {
@@ -15413,9 +15485,10 @@
   "beers": [],
   "verifieLe": "2026-10-21",
   "contact": {
+   "tel": "06 99 25 13 54",
    "site": "https://loch-ale.fr/",
    "source": "https://loch-ale.fr/",
-   "verifieLe": "2026-10-21"
+   "verifieLe": "2026-12-27"
   }
  },
  {
@@ -16343,9 +16416,10 @@
   "beers": [],
   "verifieLe": "2026-10-21",
   "contact": {
+   "tel": "07 69 40 46 19",
    "site": "https://www.brasserie-veyrat.com",
-   "source": "https://www.brasserie-veyrat.com",
-   "verifieLe": "2026-10-21"
+   "source": "https://www.brasserie-veyrat.com/contact/",
+   "verifieLe": "2026-12-27"
   }
  },
  {
@@ -16679,9 +16753,10 @@
   "beers": [],
   "verifieLe": "2026-10-21",
   "contact": {
+   "tel": "04 50 21 44 65",
    "site": "https://outerrangealps.com/",
-   "source": "https://outerrangealps.com/",
-   "verifieLe": "2026-10-21"
+   "source": "https://outerrangealps.com/policies/contact-information",
+   "verifieLe": "2026-12-27"
   },
   "horaires": [
    {
@@ -16773,9 +16848,10 @@
   "beers": [],
   "verifieLe": "2026-10-22",
   "contact": {
+   "tel": "07 52 08 04 25",
    "site": "https://brasseriebouillant.fr",
    "source": "https://brasseriebouillant.fr",
-   "verifieLe": "2026-10-22"
+   "verifieLe": "2026-12-27"
   }
  },
  {
@@ -17062,10 +17138,11 @@
   "beers": [],
   "verifieLe": "2026-10-22",
   "contact": {
+   "tel": "09 70 70 75 30",
    "site": "https://www.90bpm.beer/",
    "untappd": "https://untappd.com/90BPMBrewingCo",
-   "source": "https://www.90bpm.beer/",
-   "verifieLe": "2026-10-22"
+   "source": "https://www.90bpm.beer/pages/nous-contacter",
+   "verifieLe": "2026-12-27"
   },
   "horaires": [
    {
@@ -17284,9 +17361,10 @@
   "beers": [],
   "verifieLe": "2026-10-22",
   "contact": {
+   "tel": "06 61 98 60 23",
    "site": "http://www.brasserie-cuc.com/",
    "source": "http://www.brasserie-cuc.com/",
-   "verifieLe": "2026-10-22"
+   "verifieLe": "2026-12-27"
   }
  },
  {
@@ -20496,9 +20574,10 @@
   "beers": [],
   "verifieLe": "2026-10-27",
   "contact": {
+   "tel": "06 12 64 32 67",
    "site": "https://microbrasserietransitions.fr",
    "source": "https://microbrasserietransitions.fr",
-   "verifieLe": "2026-10-27"
+   "verifieLe": "2026-12-27"
   }
  },
  {
@@ -21248,9 +21327,10 @@
   "beers": [],
   "verifieLe": "2026-10-27",
   "contact": {
+   "tel": "09 80 74 10 97",
    "site": "https://brasserie-luberon.com",
-   "source": "https://brasserie-luberon.com/nous-rencontrer",
-   "verifieLe": "2026-10-27"
+   "source": "https://brasserie-luberon.com",
+   "verifieLe": "2026-12-27"
   },
   "horaires": [
    {
@@ -23699,9 +23779,10 @@
   "beers": [],
   "verifieLe": "2026-10-29",
   "contact": {
+   "tel": "09 70 71 80 88",
    "site": "https://www.waale.fr/",
    "source": "https://www.waale.fr/",
-   "verifieLe": "2026-10-29"
+   "verifieLe": "2026-12-27"
   }
  },
  {
@@ -23764,9 +23845,10 @@
   "beers": [],
   "verifieLe": "2026-10-29",
   "contact": {
+   "tel": "03 68 38 60 06",
    "site": "https://bieresmottecordonnier.fr",
    "source": "https://bieresmottecordonnier.fr",
-   "verifieLe": "2026-10-29"
+   "verifieLe": "2026-12-27"
   }
  },
  {
@@ -24239,9 +24321,10 @@
   "beers": [],
   "verifieLe": "2026-10-29",
   "contact": {
+   "tel": "03 61 41 80 64",
    "site": "https://www.brasseriedevaucelles.fr",
-   "source": "https://www.brasseriedevaucelles.fr/taproom",
-   "verifieLe": "2026-10-29"
+   "source": "https://www.brasseriedevaucelles.fr",
+   "verifieLe": "2026-12-27"
   }
  },
  {
@@ -24424,9 +24507,10 @@
   "beers": [],
   "verifieLe": "2026-10-29",
   "contact": {
+   "tel": "03 20 11 01 04",
    "site": "https://auxenfantsterribles.fr",
    "source": "https://auxenfantsterribles.fr",
-   "verifieLe": "2026-10-29"
+   "verifieLe": "2026-12-27"
   }
  },
  {
@@ -24730,10 +24814,11 @@
   "beers": [],
   "verifieLe": "2026-10-29",
   "contact": {
+   "tel": "06 33 06 54 28",
    "site": "https://galliaparis.com",
    "untappd": "https://untappd.com/Gallia1890",
-   "source": "http://www.galliaparis.com/",
-   "verifieLe": "2026-10-29"
+   "source": "https://galliaparis.com/pages/visiter-la-brasserie",
+   "verifieLe": "2026-12-27"
   },
   "horaires": [
    {
@@ -26095,9 +26180,10 @@
   "beers": [],
   "verifieLe": "2026-10-31",
   "contact": {
+   "tel": "07 69 84 85 77",
    "site": "https://www.microbrasserieforge.fr",
    "source": "https://www.microbrasserieforge.fr",
-   "verifieLe": "2026-10-31"
+   "verifieLe": "2026-12-27"
   },
   "horaires": [
    {
@@ -26385,9 +26471,10 @@
   "beers": [],
   "verifieLe": "2026-10-31",
   "contact": {
+   "tel": "07 82 88 42 44",
    "site": "https://www.sensesbrewing.com",
    "source": "https://www.sensesbrewing.com",
-   "verifieLe": "2026-10-31"
+   "verifieLe": "2026-12-27"
   }
  },
  {
@@ -26872,9 +26959,10 @@
   "beers": [],
   "verifieLe": "2026-10-31",
   "contact": {
+   "tel": "06 31 95 70 45",
    "site": "https://www.brasseriebarnei.com/",
    "source": "https://www.brasseriebarnei.com/",
-   "verifieLe": "2026-10-31"
+   "verifieLe": "2026-12-27"
   },
   "horaires": [
    {
@@ -28676,9 +28764,10 @@
   "beers": [],
   "verifieLe": "2026-11-03",
   "contact": {
+   "tel": "07 66 42 22 18",
    "site": "https://www.brasserie-timothys.com",
    "source": "https://www.brasserie-timothys.com",
-   "verifieLe": "2026-11-03"
+   "verifieLe": "2026-12-27"
   },
   "horaires": [
    {
@@ -29350,9 +29439,10 @@
   "beers": [],
   "verifieLe": "2026-11-03",
   "contact": {
+   "tel": "06 18 49 43 50",
    "site": "https://labicephale.fr",
-   "source": "https://labicephale.fr",
-   "verifieLe": "2026-11-03"
+   "source": "https://labicephale.fr/contact/",
+   "verifieLe": "2026-12-27"
   },
   "horaires": [
    {
@@ -29734,9 +29824,10 @@
   "beers": [],
   "verifieLe": "2026-11-06",
   "contact": {
+   "tel": "05 86 07 70 65",
    "site": "https://www.brasserie-ladebauche.com/",
-   "source": "https://www.brasserie-ladebauche.com/",
-   "verifieLe": "2026-11-06"
+   "source": "https://www.brasserie-ladebauche.com/contact",
+   "verifieLe": "2026-12-27"
   },
   "horaires": [
    {
@@ -29794,9 +29885,10 @@
   "beers": [],
   "verifieLe": "2026-11-06",
   "contact": {
+   "tel": "05 45 71 16 31",
    "site": "https://www.charentales.fr",
-   "source": "https://www.charentales.fr/fr/contactez-nous",
-   "verifieLe": "2026-11-06"
+   "source": "https://www.charentales.fr",
+   "verifieLe": "2026-12-27"
   }
  },
  {
@@ -30846,9 +30938,10 @@
   "beers": [],
   "verifieLe": "2026-11-06",
   "contact": {
+   "tel": "09 81 11 12 26",
    "site": "https://www.bieremascaret.com/",
-   "source": "https://www.bieremascaret.com/contact",
-   "verifieLe": "2026-11-06"
+   "source": "https://www.bieremascaret.com/contact-2/",
+   "verifieLe": "2026-12-27"
   }
  },
  {
@@ -31909,9 +32002,10 @@
   "beers": [],
   "verifieLe": "2026-11-09",
   "contact": {
+   "tel": "06 67 14 43 07",
    "site": "https://www.pontacus.com/",
-   "source": "https://www.tourisme64.com/activites/pontacq/DEGAQU064V5BB8JA-brasserie-pontacus/",
-   "verifieLe": "2026-11-09"
+   "source": "https://www.pontacus.com/accueil/contact/",
+   "verifieLe": "2026-12-27"
   },
   "horaires": [
    {
@@ -32282,10 +32376,11 @@
   "beers": [],
   "verifieLe": "2026-11-11",
   "contact": {
+   "tel": "09 83 34 75 94",
    "site": "http://www.lamanufacturedebieres.fr/",
    "untappd": "https://untappd.com/laManufPoitiers",
-   "source": "http://www.lamanufacturedebieres.fr/bar-et-boutique-dusine",
-   "verifieLe": "2026-11-11"
+   "source": "http://www.lamanufacturedebieres.fr/contact-2/",
+   "verifieLe": "2026-12-27"
   }
  },
  {
@@ -33197,9 +33292,10 @@
   ],
   "verifieLe": "2026-11-12",
   "contact": {
+   "tel": "06 63 09 88 12",
    "site": "https://brasserielameraboire.com/",
    "source": "https://brasserielameraboire.com/",
-   "verifieLe": "2026-11-12"
+   "verifieLe": "2026-12-27"
   },
   "horaires": [
    {
@@ -33334,9 +33430,10 @@
   "beers": [],
   "verifieLe": "2026-11-12",
   "contact": {
+   "tel": "06 77 92 56 89",
    "site": "https://www.bdq.fr",
-   "source": "https://www.bdq.fr/infos-pratiques",
-   "verifieLe": "2026-11-12"
+   "source": "https://www.bdq.fr",
+   "verifieLe": "2026-12-27"
   },
   "horaires": [
    {
@@ -33395,9 +33492,10 @@
   "beers": [],
   "verifieLe": "2026-11-12",
   "contact": {
+   "tel": "06 77 92 56 89",
    "site": "https://www.bdq.fr",
-   "source": "https://www.bdq.fr/infos-pratiques",
-   "verifieLe": "2026-11-12"
+   "source": "https://www.bdq.fr",
+   "verifieLe": "2026-12-27"
   }
  },
  {
@@ -33700,9 +33798,10 @@
   "beers": [],
   "verifieLe": "2026-11-13",
   "contact": {
+   "tel": "09 75 56 47 01",
    "site": "http://microbrasseriebibemus.fr",
    "source": "http://microbrasseriebibemus.fr",
-   "verifieLe": "2026-11-13"
+   "verifieLe": "2026-12-27"
   }
  },
  {
@@ -34077,9 +34176,10 @@
   "beers": [],
   "verifieLe": "2026-11-16",
   "contact": {
+   "tel": "06 62 88 03 71",
    "site": "https://www.brasserieetienne.com/",
    "source": "https://www.brasserieetienne.com/",
-   "verifieLe": "2026-11-16"
+   "verifieLe": "2026-12-27"
   }
  },
  {
@@ -34099,9 +34199,10 @@
   "beers": [],
   "verifieLe": "2026-11-16",
   "contact": {
+   "tel": "06 73 09 87 94",
    "site": "https://lacasabieres.fr/",
-   "source": "https://lacasabieres.fr/",
-   "verifieLe": "2026-11-16"
+   "source": "https://lacasabieres.fr/nous-contacter",
+   "verifieLe": "2026-12-27"
   }
  },
  {
@@ -34163,9 +34264,10 @@
   "beers": [],
   "verifieLe": "2026-11-16",
   "contact": {
+   "tel": "06 32 57 71 74",
    "site": "https://brasserienovaceleste.fr/",
-   "source": "https://brasserienovaceleste.fr/",
-   "verifieLe": "2026-11-16"
+   "source": "https://brasserienovaceleste.fr/contact/",
+   "verifieLe": "2026-12-27"
   },
   "horaires": [
    {
@@ -34198,9 +34300,10 @@
   "beers": [],
   "verifieLe": "2026-11-16",
   "contact": {
+   "tel": "06 20 38 86 85",
    "site": "https://www.brasserie-chimanta.com/",
-   "source": "https://www.brasserie-chimanta.com/",
-   "verifieLe": "2026-11-16"
+   "source": "https://www.brasserie-chimanta.com/contact",
+   "verifieLe": "2026-12-27"
   },
   "horaires": [
    {
@@ -34488,9 +34591,10 @@
   "beers": [],
   "verifieLe": "2026-11-18",
   "contact": {
+   "tel": "05 34 64 14 31",
    "site": "https://brasserie-caporal.com/",
    "source": "https://brasserie-caporal.com/",
-   "verifieLe": "2026-11-18"
+   "verifieLe": "2026-12-27"
   },
   "horaires": [
    {
@@ -34708,9 +34812,10 @@
   "beers": [],
   "verifieLe": "2026-11-18",
   "contact": {
+   "tel": "09 81 23 46 61",
    "site": "https://www.labrasseriedulevant.fr/",
    "source": "https://www.labrasseriedulevant.fr/",
-   "verifieLe": "2026-11-18"
+   "verifieLe": "2026-12-27"
   },
   "horaires": [
    {
@@ -34999,9 +35104,10 @@
   "beers": [],
   "verifieLe": "2026-11-20",
   "contact": {
+   "tel": "09 52 67 73 75",
    "site": "https://ledetour.beer",
    "source": "https://ledetour.beer",
-   "verifieLe": "2026-11-20"
+   "verifieLe": "2026-12-27"
   }
  },
  {
@@ -35090,9 +35196,10 @@
   "beers": [],
   "verifieLe": "2026-12-26",
   "contact": {
+   "tel": "09 86 54 00 60",
    "site": "https://site.lasinguliere7.fr/",
    "source": "https://site.lasinguliere7.fr/",
-   "verifieLe": "2026-11-20"
+   "verifieLe": "2026-12-27"
   },
   "horaires": [
    {
@@ -36806,9 +36913,10 @@
   ],
   "verifieLe": "2026-11-23",
   "contact": {
+   "tel": "06 25 69 08 95",
    "site": "https://lameridienneibos.fr",
    "source": "https://lameridienneibos.fr",
-   "verifieLe": "2026-11-23"
+   "verifieLe": "2026-12-27"
   }
  },
  {
@@ -37223,9 +37331,10 @@
   "beers": [],
   "verifieLe": "2026-11-25",
   "contact": {
+   "tel": "05 63 40 81 01",
    "site": "https://www.oxit.fr/",
-   "source": "https://www.oxit.fr/notre-boutique/",
-   "verifieLe": "2026-11-25"
+   "source": "https://www.oxit.fr/",
+   "verifieLe": "2026-12-27"
   }
  },
  {
@@ -37642,9 +37751,10 @@
   "beers": [],
   "verifieLe": "2026-11-27",
   "contact": {
+   "tel": "06 45 15 84 10",
    "site": "https://brasserie-iron.com/",
    "source": "https://brasserie-iron.com/",
-   "verifieLe": "2026-11-27"
+   "verifieLe": "2026-12-27"
   },
   "horaires": [
    {
@@ -37751,9 +37861,10 @@
   "beers": [],
   "verifieLe": "2026-11-27",
   "contact": {
+   "tel": "06 78 17 42 22",
    "site": "https://www.brasseriebaltringue.fr/",
-   "source": "https://www.brasseriebaltringue.fr/",
-   "verifieLe": "2026-11-27"
+   "source": "https://www.brasseriebaltringue.fr/contact/",
+   "verifieLe": "2026-12-27"
   }
  },
  {
@@ -38650,9 +38761,10 @@
   "beers": [],
   "verifieLe": "2026-12-16",
   "contact": {
+   "tel": "09 53 79 04 19",
    "site": "https://www.brasserie-bouquine.com",
-   "source": "https://tourisme-en-champagne.com/activite/la-bouquine/",
-   "verifieLe": "2026-12-16"
+   "source": "https://www.brasserie-bouquine.com",
+   "verifieLe": "2026-12-27"
   },
   "horaires": [
    {

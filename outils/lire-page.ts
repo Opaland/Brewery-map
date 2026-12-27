@@ -54,3 +54,45 @@ export async function lirePageAvec(
 export function lirePage(url: string, entetes?: Record<string, string>): Promise<PageLue> {
   return lirePageAvec(fetchCompte, url, entetes)
 }
+
+/** Sites lus en même temps par `lirePagesDe` ; un seul fil par site. */
+const SITES_EN_PARALLELE = 12
+
+/**
+ * Lit d'avance les pages d'un lot (S561) : une fois chacune, l'une après
+ * l'autre sur un même site, plusieurs sites à la fois. Un lot de 119 lignes
+ * dépassait deux minutes, page par page. Rend de quoi redemander chaque
+ * page ; un échec se redit là où la page est demandée.
+ */
+export function lirePagesDe(
+  urls: readonly string[],
+  lire: (url: string) => Promise<PageLue>,
+): (url: string) => Promise<PageLue> {
+  const parSite = new Map<string, string[]>()
+  for (const url of new Set(urls)) {
+    const site = new URL(url).hostname.replace(/^www\./, '')
+    parSite.set(site, [...(parSite.get(site) ?? []), url])
+  }
+  const attentes = new Map(
+    [...new Set(urls)].map((url) => {
+      let resolve: (p: PageLue) => void = () => undefined
+      let reject: (e: unknown) => void = () => undefined
+      const promise = new Promise<PageLue>((ok, ko) => {
+        resolve = ok
+        reject = ko
+      })
+      return [url, { promise, resolve, reject }] as const
+    }),
+  )
+  // Un échec que personne n'a encore demandé n'arrête pas l'outil.
+  for (const a of attentes.values()) a.promise.catch(() => undefined)
+  const file = [...parSite.values()]
+  for (let k = 0; k < SITES_EN_PARALLELE; k++) {
+    void (async () => {
+      for (let site = file.shift(); site !== undefined; site = file.shift()) {
+        for (const url of site) await lire(url).then(attentes.get(url)?.resolve, attentes.get(url)?.reject)
+      }
+    })()
+  }
+  return (url) => attentes.get(url)?.promise ?? lire(url)
+}

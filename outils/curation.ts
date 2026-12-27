@@ -68,7 +68,7 @@ import { sansLesAppliquees, trierParRegle, type LotNomme } from '../src/core/reg
 import { execFileSync } from 'node:child_process'
 import { TSX_CLI } from './tsx'
 import { accordSchema, nomDAccord } from '../src/core/garde-donnees'
-import { lirePage } from './lire-page'
+import { lirePage, lirePagesDe } from './lire-page'
 import { defautsBieresSurLaPage } from '../src/core/bieres-ia'
 import { defautsSurLaPage } from '../src/core/relecture-ia'
 import { supprimerSync } from './supprimer'
@@ -132,12 +132,13 @@ function centreRelu(
 async function controler(chemin: string | undefined) {
   const { lot: l } = lot(chemin)
   let echecs = 0
+  const page = lirePagesDe(l.propositions.flatMap((p) => p.sources), (url) => lirePage(url, {}))
   for (const [i, p] of l.propositions.entries()) {
     const pages = new Map<string, string>()
     for (const url of p.sources) {
       try {
         // S386 : une vérification de l'âge reçoit « +18 » (décision de Cédric du 02/12).
-        const r = await lirePage(url, {})
+        const r = await page(url)
         pages.set(url, r.ok ? r.texte.replace(/<[^>]*>/g, ' ') : '')
         console.log(`${String(i + 1)}. ${p.n} — ${url} : ${String(r.status)}${r.raison === undefined ? '' : ` (${r.raison})`}`)
         if (!r.ok) echecs++
