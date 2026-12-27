@@ -16,7 +16,7 @@ const proposees = (page: Page) => page.locator('[role="status"].proposition-depa
 /** Le geste mène à une liste non vide, autour de la ville choisie (Marie : elle restait vide). */
 async function partir(page: Page, ville: string) {
   await proposees(page).getByRole('button', { name: `Partir de ${ville}`, exact: true }).click()
-  await expect(page.getByTestId('depart').locator('legend')).toContainText(`Point de départ : ${ville}`)
+  await expect(page.getByTestId('depart').locator('.groupe-titre')).toContainText(`Point de départ : ${ville}`)
   await expect(page.getByTestId('recherche')).toHaveValue('')
   await expect(page.locator('button.ligne').first()).toBeVisible()
   await expect(proposees(page)).toHaveCount(0)

@@ -456,7 +456,8 @@ test('S391 (#338) : la première tabulation mène à la liste, en deux touches',
       premiere.evaluate((e) => {
         const r = e.getBoundingClientRect()
         const peinte = document.elementFromPoint(r.left + r.width / 2, r.top + 4)
-        return r.top >= 0 && peinte !== null && e.contains(peinte)
+        // Une fraction de pixel : Safari s'arrête entre deux (S628).
+        return r.top >= -1 && peinte !== null && e.contains(peinte)
       }),
     )
     .toBe(true)
@@ -542,7 +543,7 @@ for (const largeur of [390, 1280]) {
     await page.setViewportSize({ width: largeur, height: 800 })
     await sansTuiles(page)
     await page.goto('/')
-    if (largeur < 900) await versLaCarte(page)
+    await versLaCarte(page)
     await expect(page.getByTestId('carte').locator('.marqueur-groupe').first()).toBeVisible()
     // Le plus grand : ouvert, il laisse assez de marqueurs pour que « le plus proche » se distingue.
     const id = await page.evaluate(() => {
@@ -577,7 +578,9 @@ test('S647, CA3 : de nouveaux résultats redessinent la carte sans perdre le foc
     await attente
     await r.continue()
   })
-  await page.goto('/')
+  // Pas « load » : Safari l'attend derrière la requête retenue.
+  await page.goto('/', { waitUntil: 'domcontentloaded' })
+  await versLaCarte(page)
   const premier = page.locator('.marqueur').first()
   await expect(premier).toBeVisible()
   await premier.evaluate((e: HTMLElement) => {
@@ -613,7 +616,9 @@ test('S647, CA3 : pendant que la carte se redessine, le focus est sur elle, et u
     await attente
     await r.continue()
   })
-  await page.goto('/')
+  // Pas « load » : Safari l'attend derrière la requête retenue.
+  await page.goto('/', { waitUntil: 'domcontentloaded' })
+  await versLaCarte(page)
   const premier = page.locator('.marqueur').first()
   await expect(premier).toBeVisible()
   // La carte prend le focus dès le retrait : la personne passe alors à la recherche.
@@ -639,6 +644,7 @@ test('S647, CA2 : un marqueur sans focus qui disparaît ne prend le focus à per
   await sansTuiles(page)
   await page.setViewportSize({ width: 1280, height: 800 })
   await page.goto('/')
+  await versLaCarte(page)
   await expect(page.getByTestId('carte').locator('.marqueur').first()).toBeVisible()
   const avant = await page.locator('.marqueur-groupe').first().getAttribute('data-groupe')
   const zoom = page.locator('.maplibregl-ctrl-zoom-in')
@@ -736,4 +742,21 @@ test('thème forcé à l’inverse du système : axe sans violation (S47)', asyn
   await page.getByTestId('theme-sombre').check()
   await ligne(page, /Caribrew/).click()
   expect(await violations(page)).toEqual([])
+})
+
+test('S628 : les cinq groupes de réglages s’annoncent par leur titre', async ({ page }) => {
+  await ouvrir(page)
+  const groupe = (name: string | RegExp) => page.getByRole('group', { name })
+  await expect(groupe(/^Point de départ :/)).toBeVisible()
+  await ouvrirFiltres(page)
+  await expect(groupe('Quand ?')).toBeVisible()
+  await expect(groupe('Ce qu’on peut y faire')).toBeVisible()
+  // Le titre a sa ligne : « Quand ? » est en `flex`, il y passait à côté du premier choix.
+  for (const nom of ['Quand ?', 'Ce qu’on peut y faire']) {
+    const { bas, haut } = await groupe(nom).evaluate((g) => ({ bas: g.querySelector('.groupe-titre')?.getBoundingClientRect().bottom ?? NaN, haut: g.querySelector('.case')?.getBoundingClientRect().top ?? NaN }))
+    expect(haut, nom).toBeGreaterThanOrEqual(bas)
+  }
+  await expect(groupe('Mes favoris')).toBeVisible()
+  await page.getByTestId('theme').scrollIntoViewIfNeeded()
+  await expect(groupe('Apparence')).toBeVisible()
 })

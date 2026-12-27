@@ -22,7 +22,7 @@ test('une commune tapée dans la recherche se propose comme point de départ', a
   await expect(champ).toHaveValue('lyon')
   await expect(page.getByRole('option').first()).toBeVisible()
   await champ.press('Enter')
-  await expect(page.getByTestId('depart').locator('legend')).toContainText('Point de départ : Lyon')
+  await expect(page.getByTestId('depart').locator('.groupe-titre')).toContainText('Point de départ : Lyon')
   // Le départ choisi, la proposition se retire.
   await expect(aide).toHaveCount(0)
   // Le champ, remonté pour le nouveau départ, ne reprend pas le focus : la
@@ -63,7 +63,7 @@ test('une ville sans aucune brasserie se propose comme départ, et mène à la c
   await expect(champ).toHaveValue('Vannes')
   await expect(page.getByRole('option').first()).toContainText('Vannes (56)')
   await champ.press('Enter')
-  await expect(page.getByTestId('depart').locator('legend')).toContainText('Point de départ : Vannes')
+  await expect(page.getByTestId('depart').locator('.groupe-titre')).toContainText('Point de départ : Vannes')
   await expect(aide).toHaveCount(0)
   // La ville prise pour départ quitte la recherche : la liste est celle
   // d'autour de Vannes, pas une liste vide (revue adverse S437).
@@ -131,7 +131,7 @@ test('un départ déjà choisi : une ville sans brasserie ne propose rien', asyn
   await champ.fill('Lyon')
   await expect(page.getByRole('option').first()).toBeVisible()
   await champ.press('Enter')
-  await expect(page.getByTestId('depart').locator('legend')).toContainText('Point de départ : Lyon')
+  await expect(page.getByTestId('depart').locator('.groupe-titre')).toContainText('Point de départ : Lyon')
   await page.getByTestId('recherche').fill('Mulhouse')
   await expect(page.getByTestId('compte')).toContainText('Aucune brasserie ne correspond')
   await expect(page.getByTestId('compter-depuis')).toHaveCount(0)

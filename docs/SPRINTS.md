@@ -3831,3 +3831,11 @@ La page d'un département finit par les autres de sa région, avec leur nombre d
 ## S702 — Des horaires qui s'arrêtent bientôt *(27/12, #432)*
 
 « En bref » dit la date de fin d'une grille quand elle tombe dans les sept jours et que rien ne prend la suite. Les grilles de fêtes de S578, elles, laissent la place aux heures ordinaires : rien à dire.
+
+## S628 — Sur iPhone, les titres des cadres restent dans leur cadre *(27/12, #250)*
+
+Safari pose la légende d'un `fieldset` en grille ou en `flex` sur le bord du cadre : depuis S642, le départ choisi n'y tenait plus sur une ligne. Vu dans une capture du job WebKit. Les cinq cadres de réglages deviennent des groupes nommés (`src/Groupe.tsx`), et un test interdit le retour du `fieldset`. Les autres échecs de Safari et Firefox venus de S642 tenaient aux tests.
+
+## S629 — La largeur de l'écran ne se perd plus *(27/12, #250)*
+
+Une fenêtre élargie ou une tablette tournée au mauvais moment gardait l'écran du téléphone pour toute la visite. La largeur se lit en un seul endroit, se relit à l'abonnement et suit aussi `resize`. Cherché à partir des instables de Safari.

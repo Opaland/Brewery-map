@@ -156,7 +156,8 @@ test('S648 : la page 404 est écrite par le build, tient sur un téléphone, et 
 
 test.describe('S648, CA5 : l’application déjà ouverte', () => {
   test.use({ serviceWorkers: 'allow' })
-  test('une adresse inconnue rend la 404 du serveur, pas l’application blanche', async ({ page, context }) => {
+  test('une adresse inconnue rend la 404 du serveur, pas l’application blanche', async ({ page, context, browserName }) => {
+    test.skip(browserName !== 'chromium', 'Playwright n’intercepte les requêtes du service worker que sous Chromium (S629)')
     await page.goto('/')
     await page.evaluate(async () => {
       await navigator.serviceWorker.ready

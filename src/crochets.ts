@@ -1,10 +1,39 @@
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type RefObject, type SyntheticEvent } from 'react'
+import { ECRAN_LARGE } from './core/ecran'
 import { lirePreferences, type Note, type Visite } from './core/preferences'
 
 /*
   Les crochets sortis d'`App.tsx` (S237, revue d'architecture) : ce qui ne
   dépend pas du reste de l'écran, testé à l'étage « composants ».
 */
+
+export const ecranLarge = () => window.matchMedia(ECRAN_LARGE).matches
+/**
+ * L'écran a-t-il la largeur d'un ordinateur ? Relu à l'abonnement : un
+ * changement survenu depuis le premier rendu n'est pas perdu (S629, #250). Et
+ * relu à chaque `resize`, au cas où la requête n'annoncerait pas le sien.
+ * `ouvrir` : appelé à chaque passage de l'étroit au large, et au départ s'il l'est.
+ */
+export function useEcranLarge(ouvrir?: (oui: true) => void): boolean {
+  const [large, setLarge] = useState(ecranLarge)
+  useEffect(() => {
+    const suivre = () => {
+      setLarge(ecranLarge())
+    }
+    const requete = window.matchMedia(ECRAN_LARGE)
+    requete.addEventListener('change', suivre)
+    window.addEventListener('resize', suivre)
+    suivre()
+    return () => {
+      requete.removeEventListener('change', suivre)
+      window.removeEventListener('resize', suivre)
+    }
+  }, [])
+  useEffect(() => {
+    if (large) ouvrir?.(true)
+  }, [large, ouvrir])
+  return large
+}
 
 /** En ligne, et prête hors ligne (un service worker actif : précache complet, public/sw.js). */
 export function useConnexion(): { enLigne: boolean; pretHorsLigne: boolean } {

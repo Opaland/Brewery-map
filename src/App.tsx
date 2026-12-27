@@ -4,14 +4,13 @@ import { compterApercu } from './core/apercu'
 import { AideDifferee } from './AideDifferee'
 import { flushSync } from 'react-dom'
 import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
-import { useCarnetEntreOnglets, useConnexion, useHauteurBarre, useHauteurEcrans, useListeApresFiltre, useMinute } from './crochets'
+import { ecranLarge, useCarnetEntreOnglets, useConnexion, useEcranLarge, useHauteurBarre, useHauteurEcrans, useListeApresFiltre, useMinute } from './crochets'
 import { compterTypes, type TypeCherche } from './core/bieres'
 import { CATEGORIES, ORDRE_CATEGORIES, RACCOURCIS, RACCOURCIS_CATEGORIES, raccourciActif, seulementSurPlace, type Raccourci } from './core/categories'
 import { chargerSuite, FICHES_PREMIER_ECRAN } from './core/donnees'
 import type { LieuTape } from './core/tournures'
 import { communeExacte, communesConnues, DEPART_BRIGNAIS, libelleOrigine, origineDeCommune, origineDeCommuneFrance, libellePartirDe, pointDeDepart, sansDepart, type Origine } from './core/origine'
 import { communeDuDepartement } from './communesFrance'
-import { ECRAN_LARGE } from './core/ecran'
 import { aDesDonneesPersonnelles } from './core/persistance'
 import {
   basculerFavori,
@@ -57,6 +56,7 @@ import motDuMois from 'virtual:mot-du-mois'
 import { MotDuMois } from './MotDuMois'
 import { lireRaccourci } from './core/raccourcis'
 import { t } from './i18n'
+import { Groupe } from './Groupe'
 import { LienExterne } from './LienExterne'
 import { favorisSuivis, notesSuivies, visitesSuivies, type NomsDevenus } from './core/noms-devenus'
 import { ficheDuLien } from './core/partage'
@@ -439,7 +439,7 @@ export function App({
   // réglé ne se cache pas dès l'arrivée.
   const [filtresOuverts, setFiltresOuverts] = useState(
     () =>
-      window.matchMedia(ECRAN_LARGE).matches ||
+      ecranLarge() ||
       ini.favorisSeulement ||
       raccourci === 'favoris' ||
       ini.pasVisitees ||
@@ -450,31 +450,13 @@ export function App({
       (couche !== null && !ini.avecOsm),
   )
   // Passé à 900 px de large (tablette tournée), le repli s'ouvre : les
-  // filtres y tiennent à côté du départ (revue adverse S29).
-  useEffect(() => {
-    const large = window.matchMedia(ECRAN_LARGE)
-    const suivre = () => {
-      if (large.matches) setFiltresOuverts(true)
-    }
-    large.addEventListener('change', suivre)
-    return () => {
-      large.removeEventListener('change', suivre)
-    }
-  }, [])
+  // filtres y tiennent à côté du départ (revue adverse S29). À chaque
+  // passage, pas une fois (S629).
+  const large = useEcranLarge(setFiltresOuverts)
   // Les écrans du téléphone (S495, #342) : la liste, la carte ou le carnet,
   // un à la fois sous 900 px ; au-delà, tout est montré et la barre n'existe
   // pas. L'écran n'est pas gardé d'une visite à l'autre.
-  const [telephone, setTelephone] = useState(() => !window.matchMedia(ECRAN_LARGE).matches)
-  useEffect(() => {
-    const large = window.matchMedia(ECRAN_LARGE)
-    const suivre = () => {
-      setTelephone(!large.matches)
-    }
-    large.addEventListener('change', suivre)
-    return () => {
-      large.removeEventListener('change', suivre)
-    }
-  }, [])
+  const telephone = !large
   // Page rechargée sur la carte ou le carnet : l'entrée d'historique le dit,
   // l'écran revient, et « retour » ramène toujours à la liste.
   const [ecran, setEcran] = useState<Ecran>(() => ecranDeLEtat(window.history.state) ?? 'liste')
@@ -1906,8 +1888,7 @@ export function App({
                 Avant « Ce qu'on peut y faire » (Hugo, relecture S487 : c'est
                 la première question de qui sort), et après le département,
                 dont le « Ou » répond à la distance juste au-dessus. */}
-            <fieldset className="categories moment" data-testid="moment">
-              <legend>{t('Quand ?')}</legend>
+            <Groupe className="categories moment" testid="moment" titre={t('Quand ?')}>
               {QUANDS.map((q) => (
                 <label key={q} className="case">
                   <input
@@ -1923,10 +1904,9 @@ export function App({
                   {LIBELLE_MOMENT[q]()}
                 </label>
               ))}
-            </fieldset>
+            </Groupe>
 
-            <fieldset className="categories">
-              <legend>{t('Ce qu’on peut y faire')}</legend>
+            <Groupe className="categories" titre={t('Ce qu’on peut y faire')}>
               <button
                 type="button"
                 className="lien-bouton"
@@ -1964,7 +1944,7 @@ export function App({
                   {t('Inclure les {n} brasseries repérées sur OpenStreetMap (non vérifiées)', { n: osm.brasseries.length })}
                 </label>
               )}
-            </fieldset>
+            </Groupe>
 
             <FiltreType
               nbParType={nbParType}
@@ -2265,8 +2245,7 @@ export function App({
       <AideDifferee />
       <footer className="pied">
         {/* Le thème au choix (S45) : gardé avec les réglages. */}
-        <fieldset className="theme-choix" data-testid="theme">
-          <legend>{t('Apparence')}</legend>
+        <Groupe className="theme-choix" testid="theme" titre={t('Apparence')}>
           {(
             [
               ['auto', t('Comme l’appareil')],
@@ -2287,7 +2266,7 @@ export function App({
               {libelle}
             </label>
           ))}
-        </fieldset>
+        </Groupe>
         {/* « Quoi de neuf ? » (S44) : l'application, et les fiches. */}
         <details className="quoi-de-neuf" data-testid="quoi-de-neuf">
           <summary>{t('Quoi de neuf ?')}</summary>

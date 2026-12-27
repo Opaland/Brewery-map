@@ -23,7 +23,7 @@ test('« Lille » tapé dans la recherche : un geste pour en partir (CA2, CA5)',
   await expect(bouton).toHaveText('Partir de Lille (59)')
   const avant = demandes.length
   await bouton.click()
-  await expect(page.getByTestId('depart').locator('legend')).toContainText('Point de départ : Lille (59)')
+  await expect(page.getByTestId('depart').locator('.groupe-titre')).toContainText('Point de départ : Lille (59)')
   await expect(page.getByTestId('recherche')).toHaveValue('')
   await expect(page.getByTestId('compte')).toContainText('km de Lille (59)')
   await expect(page.getByTestId('compte')).not.toContainText('départ par défaut')
@@ -74,7 +74,7 @@ test('le fichier des communes en échec : le départ se prend au milieu des fich
   await page.goto('/')
   await page.getByTestId('recherche').fill('Lille')
   await page.getByTestId('partir-de').click()
-  await expect(page.getByTestId('depart').locator('legend')).toContainText('Point de départ : Lille (59)')
+  await expect(page.getByTestId('depart').locator('.groupe-titre')).toContainText('Point de départ : Lille (59)')
   await expect(page.locator('button.ligne').first()).toContainText('(59)')
 })
 
@@ -95,15 +95,15 @@ test('la réponse tardive du fichier des communes n’écrase pas un geste fait 
   await page.getByTestId('recherche').fill('Lille')
   await page.getByTestId('partir-de').click()
   // Le départ change au geste, sans attendre le fichier.
-  await expect(page.getByTestId('depart').locator('legend')).toContainText('Point de départ : Lille (59)')
+  await expect(page.getByTestId('depart').locator('.groupe-titre')).toContainText('Point de départ : Lille (59)')
   await toucherDepart(page, 'autre-depart')
-  await expect(page.getByTestId('depart').locator('legend')).toHaveText('Par où commencer ?')
+  await expect(page.getByTestId('depart').locator('.groupe-titre')).toHaveText('Par où commencer ?')
   const reponse = page.waitForResponse('**/communes/59.json')
   lacher()
   await reponse
   // Laisser à la réponse le temps d'être lue, puis regarder ce qui est gardé et affiché.
   await expect.poll(() => lireGarde(page)).toMatchObject({ depart: { type: 'brignais' } })
-  await expect(page.getByTestId('depart').locator('legend')).toHaveText('Par où commencer ?')
+  await expect(page.getByTestId('depart').locator('.groupe-titre')).toHaveText('Par où commencer ?')
 })
 
 test.describe('position refusée', () => {
@@ -115,7 +115,7 @@ test.describe('position refusée', () => {
     await expect(page.getByTestId('localisation-erreur')).toBeVisible()
     await page.getByTestId('recherche').fill('Lille')
     await page.getByTestId('partir-de').click()
-    await expect(page.getByTestId('depart').locator('legend')).toContainText('Point de départ : Lille (59)')
+    await expect(page.getByTestId('depart').locator('.groupe-titre')).toContainText('Point de départ : Lille (59)')
     await expect(page.getByTestId('localisation-erreur')).toHaveCount(0)
   })
 })

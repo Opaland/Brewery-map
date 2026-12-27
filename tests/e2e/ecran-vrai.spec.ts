@@ -54,7 +54,7 @@ test('le stockage effacé mais pas le fond de carte : la phrase dit ce qui l’a
     'Favoris, visites, notes et réglages effacés de cet appareil ; le fond de carte gardé n’a pas pu l’être : recommencez l’effacement.',
   )
   // Le départ est effacé aussi (S488).
-  await expect(page.getByTestId('depart').locator('legend')).toHaveText('Par où commencer ?')
+  await expect(page.getByTestId('depart').locator('.groupe-titre')).toHaveText('Par où commencer ?')
 })
 
 test('ouvert par le raccourci « Mes favoris », « Tout effacer » ne regarde plus les seuls favoris', async ({ page }) => {
@@ -71,7 +71,7 @@ test('ouvert par le raccourci « Mes favoris », « Tout effacer » ne regarde p
   await page.getByTestId('tout-effacer').click()
   await page.getByTestId('confirmer-effacer').click()
   await expect(page.getByTestId('annonce')).toHaveText(/effacés de cet appareil/)
-  await expect(page.getByTestId('depart').locator('legend')).toHaveText('Par où commencer ?')
+  await expect(page.getByTestId('depart').locator('.groupe-titre')).toHaveText('Par où commencer ?')
   // Effacé veut dire absent : rien n'est réécrit par-dessus.
   await expect.poll(() => lireGarde(page)).toBeUndefined()
   await page.getByTestId('partir-de-brignais').click()

@@ -49,6 +49,12 @@ sauts disaient le contraire, retirés).
   taille d'écran (S625) ;
 - focus posé par le code après un toucher : Safari ne le montre pas comme un
   focus au clavier ; le test passe par Tab (S625).
+- **départ sur une ligne : un vrai défaut**, corrigé en S628. La légende d'un
+  `fieldset` en `flex` se pose sur le bord du cadre ; un groupe nommé par son
+  titre, sans `fieldset`, ne l'a pas. À ne pas refaire ailleurs ;
+- première tabulation, pictogrammes de la carte, molette derrière l'aide :
+  une fraction de pixel, un écran plus court, une molette que Playwright ne
+  simule pas (S628). Aucun défaut.
 
 **Firefox (Android)**
 - sans écran en CI, Firefox n'a pas WebGL : la carte dit qu'elle ne peut
@@ -57,12 +63,21 @@ sauts disaient le contraire, retirés).
   vraiment pas WebGL** ; avec WebGL, une carte absente échoue sur tout
   moteur. `carte-moteurs.spec.ts` exige la carte là où WebGL existe, le
   message ailleurs.
+- localisation refusée : sans autorisation posée, Firefox attend une réponse
+  que personne ne donne ; le test pose lui-même le refus (S628) ;
+- aide à 320 px, texte à 200 % : un vrai défaut avec une police large, un mot
+  de titre dépassait de 17 px ; il se coupe maintenant (S628).
 
 ## Pas encore trié (CI du 27/12, commit 750429e)
 
 `trois-zones.spec.ts` (#539) attendait une carte que Firefox, sans WebGL en CI,
-ne peut pas dessiner : sauté avec sa raison (S627). WebKit reste informatif
-tant que ces instables n'ont pas de cause : `barre-du-bas.spec.ts` CA4 et CA8,
-tous au passage à un écran d'ordinateur (900 ou 1 280 px) ; ils
-passent à la relance. La liste du 17/10 ne s'y retrouve plus : ces tests
-passent ou ont été réécrits depuis.
+ne peut pas dessiner : sauté avec sa raison (S627).
+
+`barre-du-bas.spec.ts` CA4 et CA8 sous WebKit : **un vrai défaut**, corrigé en
+S629. L'application ne suivait pas toujours sa largeur ; de dix instables à un,
+qui tenait au test. Les tests de S643, S647 et S648 : `load` attendu derrière
+une requête retenue exprès (attendre `domcontentloaded`), carte sans WebGL,
+service worker que Playwright n'intercepte que sous Chromium.
+
+Les deux jobs restent informatifs tant qu'ils n'ont pas été verts plusieurs
+fois de suite.

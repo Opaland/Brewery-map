@@ -445,7 +445,7 @@ test('la case longue (couche OSM) prend toute la largeur', async ({ page }) => {
   await expect
     .poll(() =>
       cas.evaluate((c) => {
-        const grille = c.closest('fieldset')
+        const grille = c.closest('[role="group"]')
         if (grille === null) return null
         const g = getComputedStyle(grille)
         const interieur =

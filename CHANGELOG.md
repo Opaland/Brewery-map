@@ -67,6 +67,8 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 
 #### Nouveauté bug
 
+- S629 : une tablette tournée pendant que la page s'ouvre ne garde plus l'écran du téléphone.
+- S628 : sur iPhone, le point de départ choisi et « Changer » tiennent sur une ligne, et le titre des cadres de réglages reste dans son cadre au lieu d'être posé sur le bord ; dans l'aide, un mot long d'un titre se coupe au lieu de dépasser, texte agrandi à 200 %.
 - S648 : une adresse inconnue ne montre plus une page blanche à qui a déjà ouvert l'application.
 - S647 : au clavier, ouvrir un groupe de la carte garde le focus sur la carte ; il repartait en haut de la page.
 - S624 : un jour que la source dit ouvert, sans donner d'heures, n'est plus annoncé « pas précisé » : la fiche le dit ouvert, puis donne la prochaine heure connue.

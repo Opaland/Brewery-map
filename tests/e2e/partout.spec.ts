@@ -137,7 +137,7 @@ test.describe('chercher une commune de départ, partout en France', () => {
     await expect(options.nth(0)).toHaveAttribute('aria-selected', 'true')
     const nom = (await options.nth(0).textContent()) ?? ''
     await champ.press('Enter')
-    await expect(page.getByTestId('depart').locator('legend')).toHaveText(`Point de départ : ${nom}`)
+    await expect(page.getByTestId('depart').locator('.groupe-titre')).toHaveText(`Point de départ : ${nom}`)
   })
 })
 
@@ -201,7 +201,7 @@ test.describe('« Autour de moi » ne demande rien qui dépende de la position (
     const apres: string[] = []
     page.on('request', (r) => apres.push(new URL(r.url()).pathname))
     await toucherDepart(page, 'autour-de-moi')
-    await expect(page.getByTestId('depart').locator('legend')).toHaveText(
+    await expect(page.getByTestId('depart').locator('.groupe-titre')).toHaveText(
       'Point de départ : votre position (près de Brest)',
     )
     await ouvrirDepart(page)
@@ -232,7 +232,7 @@ test.describe('une localisation tardive n’écrase pas une commune choisie (rev
     // Attente voulue : le GPS simulé répond en 3 s ; sa réponse, arrivée après
     // le choix de Tarare, ne doit pas l'écraser.
     await page.waitForTimeout(4500)
-    await expect(page.getByTestId('depart').locator('legend')).toHaveText(
+    await expect(page.getByTestId('depart').locator('.groupe-titre')).toHaveText(
       'Point de départ : Tarare (69)',
     )
   })
@@ -320,10 +320,10 @@ test('S390 (#334) : « paris » puis Entrée ne part pas de Paris-l’Hôpital, 
   await champ.fill('paris')
   await expect(page.getByTestId('commune-statut')).toContainText('Entrée cherche')
   await champ.press('Enter')
-  await expect(page.getByTestId('depart').locator('legend')).not.toContainText('Paris-l’Hôpital')
+  await expect(page.getByTestId('depart').locator('.groupe-titre')).not.toContainText('Paris-l’Hôpital')
   // Entrée a lancé la recherche dans toute la France : Paris (75) en tête, présélectionnée.
   await expect(options.first()).toHaveText('Paris (75)')
   await expect(options.first()).toHaveAttribute('aria-selected', 'true')
   await champ.press('Enter')
-  await expect(page.getByTestId('depart').locator('legend')).toHaveText('Point de départ : Paris (75)')
+  await expect(page.getByTestId('depart').locator('.groupe-titre')).toHaveText('Point de départ : Paris (75)')
 })
