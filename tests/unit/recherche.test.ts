@@ -16,13 +16,15 @@ import {
   libelleRaison,
   favorisASignaler,
   fichesEnActivite,
-  jugeablesCeWeekEnd,
-  jugeablesMaintenant,
+  jugeAuMoment,
+  ouvertesAuMoment,
+  titreDuGroupe,
   type Criteres,
+  type Moment,
 } from '../../src/core/recherche'
 import { TYPES_BIERE } from '../../src/core/bieres'
 import { readFileSync } from 'node:fs'
-import { etatDeLaLigne, prochainWeekEnd } from '../../src/core/horaires'
+import { ceSoir, etatDeLaLigne, prochainJour } from '../../src/core/horaires'
 import type { Brasserie } from '../../src/core/schema'
 import { LIGNES_REELLES } from './lignes-reelles'
 
@@ -155,144 +157,258 @@ describe('favoris cachés par les autres filtres', () => {
   })
 })
 
-describe('S70 CA3 : ouvertes ce week-end, par la garde unique', () => {
-  const tom = TOUTES.find((b) => b.n === 'Tom & Co')
-  if (tom === undefined) throw new Error('Tom & Co attendue dans lignes-reelles')
-  const src = { source: 'https://exemple.fr/h', verifieLe: '2026-10-16' }
-  const weekEnd = [
-    { cle: 'sam', mmjj: '10-24', annee: 2026 },
-    { cle: 'dim', mmjj: '10-25', annee: 2026 },
-  ] as const
-  const avec = (horaires: Brasserie['horaires']) => ({ ...tom, horaires })
-  const raisons = (b: Brasserie) => raisonsDEcart(b, { ...base, weekEnd }).map((r) => r.type)
-
-  it('garde une brasserie ouverte samedi ou dimanche, par l’accueil ou la vente', () => {
-    expect(raisons(avec([{ nature: 'accueil', sam: [['15:00', '22:00']], ...src }]))).toEqual([])
-    expect(raisons(avec([{ nature: 'vente', dim: 'heures-non-precisees', ...src }]))).toEqual([])
-    expect(raisons(avec([{ nature: 'accueil', sam: [['15:00', '22:00']], remarque: 'sur rendez-vous', ...src }]))).toEqual([])
-  })
-
-  it('écarte une brasserie fermée ce week-end, ou qui ne publie pas ses horaires, et le dit', () => {
-    const fermee = raisonsDEcart(avec([{ nature: 'accueil', sam: [], dim: [], ...src }]), { ...base, weekEnd })
-    expect(fermee).toEqual([{ type: 'week-end', motif: 'fermee' }])
-    const sans = raisonsDEcart(avec(undefined), { ...base, weekEnd })
-    expect(sans).toEqual([{ type: 'week-end', motif: 'sans-horaires' }])
-    expect(libelleRaison(fermee[0] ?? { type: 'texte' })).toBe('fermée ce week-end d’après ses horaires')
-    expect(libelleRaison(sans[0] ?? { type: 'texte' })).toBe('pas d’horaires publiés')
-  })
-
-  it('revue adverse : des horaires de semaine seuls ne disent pas « fermée » le week-end', () => {
-    const semaine = raisonsDEcart(avec([{ nature: 'accueil', lun: [['10:00', '18:00']], ...src }]), { ...base, weekEnd })
-    expect(semaine).toEqual([{ type: 'week-end', motif: 'muette' }])
-    expect(libelleRaison(semaine[0] ?? { type: 'texte' })).toBe('ses horaires ne disent rien du week-end')
-    // Fermée le samedi, dimanche non dit : le week-end n'est pas « fermé ».
-    const samediSeul = raisonsDEcart(avec([{ nature: 'accueil', sam: [], ...src }]), { ...base, weekEnd })
-    expect(samediSeul).toEqual([{ type: 'week-end', motif: 'muette' }])
-  })
-
-  it('revue adverse : le filtre compte les fiches qu’il peut juger', () => {
-    const ouverte = avec([{ nature: 'accueil', sam: [['15:00', '22:00']], ...src }])
-    const fermee = avec([{ nature: 'vente', sam: [], dim: [], ...src }])
-    const semaine = avec([{ nature: 'accueil', lun: [['10:00', '18:00']], ...src }])
-    expect(jugeablesCeWeekEnd([ouverte, fermee, semaine, avec(undefined)], weekEnd)).toBe(2)
-  })
-
-  it('S424 (#413) : une brasserie fermée n’est pas jugeable, ni comptée parmi les fiches en activité', () => {
-    const ouverte = avec([{ nature: 'accueil', sam: [['15:00', '22:00']], ...src }])
-    const semaine = avec([{ nature: 'accueil', lun: [['10:00', '18:00']], ...src }])
-    const close = { ...ouverte, fermee: { source: 'https://exemple.test/', verifieLe: '2026-11-01' } }
-    expect(jugeablesCeWeekEnd([ouverte, close], weekEnd)).toBe(1)
-    expect(fichesEnActivite([ouverte, close, semaine])).toEqual([ouverte, semaine])
-  })
-
-  it('une saison qui ne couvre pas ce week-end ne compte pas', () => {
-    expect(raisons(avec([{ nature: 'accueil', sam: [['15:00', '19:00']], periode: { du: '07-01', au: '08-31' }, ...src }]))).toEqual(['week-end'])
-  })
-
-  it('rechercher et le compte des départements suivent le filtre', () => {
-    const ouverte = avec([{ nature: 'accueil', sam: [['15:00', '22:00']], ...src }])
-    const autre = { ...TOUTES[0], n: 'Sans Horaires', horaires: undefined } as Brasserie
-    expect(rechercher([ouverte, autre], { ...base, rayonKm: 1000, weekEnd }).map((r) => r.brasserie.n)).toEqual(['Tom & Co'])
-    expect(compterParDepartement([ouverte, autre], { categories: base.categories, weekEnd }).get(ouverte.d)).toBe(1)
-  })
-})
-
-describe('S436 : ouvertes maintenant, par la garde unique', () => {
+// S487 : un seul juge pour « maintenant » (S436), « ce soir », « samedi » et
+// « dimanche » (S70, jugé désormais jour par jour). Les cas des blocs S70 et
+// S436 sont gardés ici ; ce qui a changé : un moment n'écarte plus que les
+// brasseries dites fermées, les autres se rangent en groupes.
+describe('S487 CA2 : jugeAuMoment, le seul juge', () => {
   const tom = TOUTES.find((b) => b.n === 'Tom & Co')
   if (tom === undefined) throw new Error('Tom & Co attendue dans lignes-reelles')
   const src = { source: 'https://exemple.fr/h', verifieLe: '2026-10-16' }
   // Samedi 24/10/2026, 16 h à Paris.
-  const maintenant = new Date('2026-10-24T14:00:00Z')
-  const avec = (horaires: Brasserie['horaires']) => ({ ...tom, horaires })
-  const ecart = (b: Brasserie) => raisonsDEcart(b, { ...base, maintenant })
+  const instant = new Date('2026-10-24T14:00:00Z')
+  const maintenant: Moment = { quand: 'maintenant', instant }
+  const sam: Moment = { quand: 'sam', jour: { cle: 'sam', mmjj: '10-24', annee: 2026 } }
+  const dim: Moment = { quand: 'dim', jour: { cle: 'dim', mmjj: '10-25', annee: 2026 } }
+  const soir: Moment = { quand: 'soir', soir: ceSoir(instant) }
+  const avec = (horaires: Brasserie['horaires']): Brasserie => ({ ...tom, horaires })
   const ouverte = avec([{ nature: 'accueil', sam: [['15:00', '22:00']], ...src }])
-  const fermee = avec([{ nature: 'accueil', sam: [['18:00', '22:00']], ...src }])
-  const muette = avec([{ nature: 'accueil', lun: [['10:00', '18:00']], ...src }])
+  const fermeeA16h = avec([{ nature: 'accueil', sam: [['18:00', '22:00']], ...src }])
+  const semaine = avec([{ nature: 'accueil', lun: [['10:00', '18:00']], ...src }])
 
-  it('CA1 : garde une brasserie ouverte à cette minute, par l’accueil ou la vente, sous réserve comprise', () => {
-    expect(ecart(ouverte)).toEqual([])
-    expect(ecart(avec([{ nature: 'vente', sam: [['10:00', '18:00']], ...src }]))).toEqual([])
-    expect(ecart(avec([{ nature: 'accueil', sam: [['15:00', '22:00']], remarque: 'sur rendez-vous', ...src }]))).toEqual([])
-    // L'accueil fermé, la vente ouverte : elle reste.
+  it('samedi, dimanche : ouverte par l’accueil ou la vente, sous réserve comprise (S70)', () => {
+    expect(jugeAuMoment(ouverte, sam)).toBe('ouverte')
+    expect(jugeAuMoment(avec([{ nature: 'vente', dim: 'heures-non-precisees', ...src }]), dim)).toBe('ouverte')
+    expect(jugeAuMoment(avec([{ nature: 'accueil', sam: [['15:00', '22:00']], remarque: 'sur rendez-vous', ...src }]), sam)).toBe('ouverte')
+  })
+
+  it('samedi, dimanche : fermée si le jour est dit fermé ; sans horaires (S70)', () => {
+    const closLeWeekEnd = avec([{ nature: 'accueil', sam: [], dim: [], ...src }])
+    expect(jugeAuMoment(closLeWeekEnd, sam)).toBe('fermee')
+    expect(jugeAuMoment(closLeWeekEnd, dim)).toBe('fermee')
+    expect(jugeAuMoment(avec(undefined), sam)).toBe('sans-horaires')
+    expect(jugeAuMoment(avec([]), sam)).toBe('sans-horaires')
+  })
+
+  it('revue adverse S70 : des horaires de semaine seuls ne disent pas « fermée » le samedi', () => {
+    expect(jugeAuMoment(semaine, sam)).toBe('muette')
+    // Fermée le samedi, dimanche non dit : chaque jour se juge à part.
+    const samediSeul = avec([{ nature: 'accueil', sam: [], ...src }])
+    expect(jugeAuMoment(samediSeul, sam)).toBe('fermee')
+    expect(jugeAuMoment(samediSeul, dim)).toBe('muette')
+  })
+
+  it('une saison qui ne couvre pas ce samedi ne compte pas (S70)', () => {
+    expect(jugeAuMoment(avec([{ nature: 'accueil', sam: [['15:00', '19:00']], periode: { du: '07-01', au: '08-31' }, ...src }]), sam)).toBe('muette')
+  })
+
+  it('maintenant : ouverte à cette minute, par l’accueil ou la vente, sous réserve comprise (S436 CA1)', () => {
+    expect(jugeAuMoment(ouverte, maintenant)).toBe('ouverte')
+    expect(jugeAuMoment(avec([{ nature: 'vente', sam: [['10:00', '18:00']], ...src }]), maintenant)).toBe('ouverte')
+    expect(jugeAuMoment(avec([{ nature: 'accueil', sam: [['15:00', '22:00']], remarque: 'sur rendez-vous', ...src }]), maintenant)).toBe('ouverte')
+    // L'accueil fermé, la vente ouverte : ouverte.
     expect(
-      ecart(
+      jugeAuMoment(
         avec([
           { nature: 'accueil', sam: [['18:00', '22:00']], ...src },
           { nature: 'vente', sam: [['10:00', '18:00']], ...src },
         ]),
+        maintenant,
       ),
-    ).toEqual([])
+    ).toBe('ouverte')
   })
 
-  it('CA2 : écarte une brasserie fermée à cette heure, muette, ou sans horaires, et le dit', () => {
-    expect(ecart(fermee)).toEqual([{ type: 'maintenant', motif: 'fermee' }])
-    expect(ecart(muette)).toEqual([{ type: 'maintenant', motif: 'muette' }])
-    expect(ecart(avec(undefined))).toEqual([{ type: 'maintenant', motif: 'sans-horaires' }])
+  it('maintenant : fermée à cette heure, muette, sans horaires (S436 CA2)', () => {
+    expect(jugeAuMoment(fermeeA16h, maintenant)).toBe('fermee')
+    expect(jugeAuMoment(semaine, maintenant)).toBe('muette')
+    expect(jugeAuMoment(avec(undefined), maintenant)).toBe('sans-horaires')
     // Un jour ouvert sans heures ne dit pas si c'est ouvert à 16 h.
-    expect(ecart(avec([{ nature: 'accueil', sam: 'heures-non-precisees', ...src }]))).toEqual([{ type: 'maintenant', motif: 'muette' }])
-    expect(libelleRaison({ type: 'maintenant', motif: 'fermee' })).toBe('fermée à cette heure d’après ses horaires')
-    expect(libelleRaison({ type: 'maintenant', motif: 'muette' })).toBe('ses horaires ne disent rien de cette heure')
-    expect(libelleRaison({ type: 'maintenant', motif: 'sans-horaires' })).toBe('pas d’horaires publiés')
-  })
-
-  it('CA2 : une nature fermée et l’autre muette : fermée d’après ce qui est publié', () => {
+    expect(jugeAuMoment(avec([{ nature: 'accueil', sam: 'heures-non-precisees', ...src }]), maintenant)).toBe('muette')
+    // Une nature fermée et l'autre muette : fermée d'après ce qui est publié.
     expect(
-      ecart(
+      jugeAuMoment(
         avec([
           { nature: 'accueil', sam: [['18:00', '22:00']], ...src },
           { nature: 'vente', lun: [['10:00', '18:00']], ...src },
         ]),
+        maintenant,
       ),
-    ).toEqual([{ type: 'maintenant', motif: 'fermee' }])
+    ).toBe('fermee')
   })
 
-  it('CA3 : le filtre compte les fiches qu’il peut juger, sans les fermées définitivement', () => {
+  it('ce soir : un créneau qui touche la soirée ; fermée s’ils finissent avant ; muette sans heures', () => {
+    expect(jugeAuMoment(ouverte, soir)).toBe('ouverte')
+    expect(jugeAuMoment(avec([{ nature: 'accueil', sam: [['10:00', '18:00']], ...src }]), soir)).toBe('fermee')
+    expect(jugeAuMoment(avec([{ nature: 'accueil', sam: 'heures-non-precisees', ...src }]), soir)).toBe('muette')
+    expect(jugeAuMoment(semaine, soir)).toBe('muette')
+    // La vente du soir suffit, sauf à ne chercher qu'à boire sur place.
+    const venteDuSoir = avec([{ nature: 'vente', sam: [['10:00', '19:30']], ...src }])
+    expect(jugeAuMoment(venteDuSoir, soir)).toBe('ouverte')
+    expect(jugeAuMoment(venteDuSoir, soir, [1, 4])).toBe('muette')
+  })
+
+  it('une brasserie fermée définitivement est « fermee » à tout moment, même avec d’anciens horaires (S424, S436)', () => {
     const close = { ...ouverte, fermee: { source: 'https://exemple.test/', verifieLe: '2026-11-01' } }
-    expect(jugeablesMaintenant([ouverte, fermee, muette, avec(undefined), close], maintenant)).toBe(2)
+    for (const moment of [maintenant, soir, sam, dim]) expect(jugeAuMoment(close, moment)).toBe('fermee')
+    expect(fichesEnActivite([ouverte, close, semaine])).toEqual([ouverte, semaine])
   })
 
-  it('revue adverse : une brasserie fermée définitivement ne passe pas, même avec d’anciens horaires', () => {
-    const close = { ...ouverte, fermee: { source: 'https://exemple.test/', verifieLe: '2026-11-01' } }
-    // Cherchée par son nom, elle n'a plus la raison « fermée » de la liste : le filtre l'écarte lui-même.
-    expect(raisonsDEcart(close, { ...base, texte: 'Tom', maintenant })).toEqual([{ type: 'maintenant', motif: 'fermee' }])
+  it('relecture adverse S487 : cherchée par son nom, un moment ne l’écarte pas (décision #35) ; elle va dans son groupe, le dernier', () => {
+    const close = { ...ouverte, n: 'Close', fermee: { source: 'https://exemple.test/', verifieLe: '2026-11-01' } }
+    const sansHoraires = { ...close, n: 'Close sans horaires', horaires: undefined }
+    for (const moment of [maintenant, soir, sam, dim]) {
+      expect(raisonsDEcart(close, { ...base, texte: 'Close', moment })).toEqual([])
+      expect(raisonsDEcart(sansHoraires, { ...base, texte: 'Close', moment })).toEqual([])
+    }
+    // Sans son nom ni le carnet, elle reste hors de la liste, moment ou pas (décision #35).
+    expect(raisonsDEcart(close, { ...base, moment: sam })).toEqual([{ type: 'fermee' }])
+    // Ses anciens horaires disent « samedi 15 h » : jamais parmi les ouvertes, toujours après les autres groupes.
+    const aConfirmer = { ...tom, n: 'Close ou pas', cat: 0 as const, horaires: undefined }
+    const rendus = rechercher([close, sansHoraires, aConfirmer, { ...ouverte, n: 'Close à côté' }], { ...base, rayonKm: 1000, texte: 'close', moment: sam })
+    expect(rendus.map((r) => [r.groupe, r.brasserie.n])).toEqual([
+      ['ouvertes', 'Close à côté'],
+      ['a-confirmer', 'Close ou pas'],
+      ['fermees', 'Close'],
+      ['fermees', 'Close sans horaires'],
+    ])
+    expect(titreDuGroupe('fermees', sam)).toBe('Fermées définitivement')
+    // Une catégorie 0 fermée définitivement est d'abord fermée.
+    expect(rechercher([{ ...close, cat: 0 }], { ...base, rayonKm: 1000, texte: 'close', moment: sam })[0]?.groupe).toBe('fermees')
+  })
+})
+
+describe('S487 CA3 : un moment n’écarte que les brasseries dites fermées, et le dit', () => {
+  const tom = TOUTES.find((b) => b.n === 'Tom & Co')
+  if (tom === undefined) throw new Error('Tom & Co attendue dans lignes-reelles')
+  const src = { source: 'https://exemple.fr/h', verifieLe: '2026-10-16' }
+  const instant = new Date('2026-10-24T14:00:00Z')
+  const maintenant: Moment = { quand: 'maintenant', instant }
+  const sam: Moment = { quand: 'sam', jour: prochainJour(instant, 'sam') }
+  const dim: Moment = { quand: 'dim', jour: prochainJour(instant, 'dim') }
+  const soir: Moment = { quand: 'soir', soir: ceSoir(instant) }
+  const avec = (horaires: Brasserie['horaires']): Brasserie => ({ ...tom, horaires })
+  const ouverte = avec([{ nature: 'accueil', sam: [['15:00', '22:00']], ...src }])
+  const fermee = avec([{ nature: 'accueil', sam: [], dim: [], ...src }])
+  const fermeeA16h = avec([{ nature: 'accueil', sam: [['18:00', '22:00']], ...src }])
+  const semaine = avec([{ nature: 'accueil', lun: [['10:00', '18:00']], ...src }])
+  const ecart = (b: Brasserie, moment: Moment) => raisonsDEcart(b, { ...base, moment })
+
+  it('la fermée est écartée, avec le nom du moment', () => {
+    expect(ecart(fermee, sam)).toEqual([{ type: 'moment', quand: 'sam', motif: 'fermee' }])
+    expect(ecart(fermee, dim)).toEqual([{ type: 'moment', quand: 'dim', motif: 'fermee' }])
+    expect(ecart(fermee, soir)).toEqual([{ type: 'moment', quand: 'soir', motif: 'fermee' }])
+    expect(ecart(fermeeA16h, maintenant)).toEqual([{ type: 'moment', quand: 'maintenant', motif: 'fermee' }])
   })
 
-  it('CA5 : le filtre qui vide la liste à lui seul n’est pas « vide aussi sans lui »', () => {
-    const criteres = { ...base, rayonKm: 1000, maintenant }
-    expect(rechercher([fermee], criteres)).toHaveLength(0)
-    expect(videAussiSans([fermee], criteres, 'maintenant')).toBe(false)
-    expect(videAussiSans([fermee], { ...criteres, texte: 'zzzzqx' }, 'maintenant')).toBe(true)
+  it('ni l’ouverte, ni la muette, ni la fiche sans horaires ne sont écartées', () => {
+    for (const moment of [maintenant, soir, sam, dim]) {
+      expect(ecart(ouverte, moment)).toEqual([])
+      expect(ecart(semaine, moment)).toEqual([])
+      expect(ecart(avec(undefined), moment)).toEqual([])
+    }
+    expect(ecart(avec([{ nature: 'accueil', sam: 'heures-non-precisees', ...src }]), maintenant)).toEqual([])
   })
 
-  it('CA6 : un favori que seul ce filtre écarte n’est pas signalé hors du mode « seulement »', () => {
-    const cache = { nom: 'A', raisons: [{ type: 'maintenant' as const, motif: 'fermee' as const }] }
+  it('l’écart se dit avec le nom du moment', () => {
+    const dit = (quand: Moment['quand'], accueil?: true) => libelleRaison({ type: 'moment', quand, motif: 'fermee', ...(accueil ? { accueil } : {}) })
+    expect(dit('sam')).toBe('fermée samedi d’après ses horaires')
+    expect(dit('dim')).toBe('fermée dimanche d’après ses horaires')
+    expect(dit('soir')).toBe('fermée ce soir d’après ses horaires')
+    expect(dit('maintenant')).toBe('fermée à cette heure d’après ses horaires')
+    // Jugé sur l'accueil seul (S468) : l'écart nomme l'accueil, car la boutique publie peut-être des heures ce jour-là.
+    expect(dit('sam', true)).toBe('accueil fermé samedi d’après ses horaires')
+    expect(dit('dim', true)).toBe('accueil fermé dimanche d’après ses horaires')
+    expect(dit('soir', true)).toBe('accueil fermé ce soir d’après ses horaires')
+    expect(dit('maintenant', true)).toBe('accueil fermé à cette heure d’après ses horaires')
+  })
+
+  it('le moment qui vide la liste à lui seul n’est pas « vide aussi sans lui » (S436 CA5)', () => {
+    const criteres = { ...base, rayonKm: 1000, moment: maintenant }
+    expect(rechercher([fermeeA16h], criteres)).toHaveLength(0)
+    expect(videAussiSans([fermeeA16h], criteres, 'moment')).toBe(false)
+    expect(videAussiSans([fermeeA16h], { ...criteres, texte: 'zzzzqx' }, 'moment')).toBe(true)
+  })
+
+  it('un favori que seul le moment écarte n’est pas signalé hors du mode « seulement » (S436 CA6)', () => {
+    const cache = { nom: 'A', raisons: [{ type: 'moment' as const, quand: 'sam' as const, motif: 'fermee' as const }] }
     expect(favorisASignaler([cache], false)).toEqual([])
     expect(favorisASignaler([cache], true)).toEqual([cache])
   })
 
-  it('CA7 : rechercher et le compte des départements suivent le filtre', () => {
-    expect(rechercher([ouverte, { ...fermee, n: 'Autre' }], { ...base, rayonKm: 1000, maintenant }).map((r) => r.brasserie.n)).toEqual(['Tom & Co'])
-    expect(compterParDepartement([ouverte, { ...fermee, n: 'Autre' }], { categories: base.categories, maintenant }).get(ouverte.d)).toBe(1)
+  it('rechercher et le compte des départements suivent le moment (S70, S436 CA7)', () => {
+    const autre = { ...fermee, n: 'Autre' }
+    const sans = { ...tom, n: 'Sans Horaires', horaires: undefined }
+    expect(rechercher([ouverte, autre, sans], { ...base, rayonKm: 1000, moment: sam }).map((r) => r.brasserie.n)).toEqual(['Tom & Co', 'Sans Horaires'])
+    expect(compterParDepartement([ouverte, autre, sans], { categories: base.categories, moment: sam }).get(ouverte.d)).toBe(2)
+    expect(rechercher([ouverte, { ...fermeeA16h, n: 'Autre' }], { ...base, rayonKm: 1000, moment: maintenant }).map((r) => r.brasserie.n)).toEqual(['Tom & Co'])
+  })
+})
+
+describe('S487 CA4 : les autres, en trois groupes, puis par distance', () => {
+  const src = { source: 'https://exemple.fr/h', verifieLe: '2026-10-16' }
+  const instant = new Date('2026-10-24T14:00:00Z')
+  const sam: Moment = { quand: 'sam', jour: prochainJour(instant, 'sam') }
+  const modele = TOUTES.find((b) => b.n === 'Tom & Co')
+  if (modele === undefined) throw new Error('Tom & Co attendue dans lignes-reelles')
+  const samedi: Brasserie['horaires'] = [{ nature: 'accueil', sam: [['15:00', '22:00']], ...src }]
+  // À `pas` centièmes de degré au nord de Brignais : de la plus proche à la plus lointaine.
+  const a = (n: string, pas: number, plus: Partial<Brasserie>): Brasserie => ({ ...modele, n, cat: 1, lat: BRIGNAIS.lat + pas / 100, lon: BRIGNAIS.lon, horaires: undefined, ...plus })
+  const fiches = [
+    a('Inconnue proche', 1, {}),
+    a('À confirmer proche', 2, { cat: 0, horaires: samedi }),
+    a('Ouverte loin', 9, { horaires: samedi }),
+    a('Muette', 4, { horaires: [{ nature: 'accueil', lun: [['10:00', '18:00']], ...src }] }),
+    a('Ouverte proche', 3, { horaires: samedi }),
+    a('À confirmer loin', 8, { cat: 0 }),
+    a('Fermée samedi', 1, { horaires: [{ nature: 'accueil', sam: [], ...src }] }),
+    a('À confirmer fermée', 1, { cat: 0, horaires: [{ nature: 'accueil', sam: [], ...src }] }),
+  ]
+
+  it('ouvertes, puis horaires inconnus, puis à confirmer ; dans chacun, de la plus proche à la plus lointaine', () => {
+    const rendus = rechercher(fiches, { ...base, moment: sam })
+    expect(rendus.map((r) => [r.groupe, r.brasserie.n])).toEqual([
+      ['ouvertes', 'Ouverte proche'],
+      ['ouvertes', 'Ouverte loin'],
+      ['inconnus', 'Inconnue proche'],
+      ['inconnus', 'Muette'],
+      // Un « À confirmer » va dans son groupe, même si ses horaires disent ouvert.
+      ['a-confirmer', 'À confirmer proche'],
+      ['a-confirmer', 'À confirmer loin'],
+    ])
+  })
+
+  it('sans moment : l’ordre d’avant, par la distance seule, et aucun groupe', () => {
+    const rendus = rechercher(fiches, base)
+    expect(rendus.map((r) => r.brasserie.n).slice(0, 3)).toEqual(expect.arrayContaining(['Inconnue proche', 'Fermée samedi', 'À confirmer fermée']))
+    expect(rendus.map((r) => r.distanceKm)).toEqual([...rendus.map((r) => r.distanceKm)].sort((x, y) => x - y))
+    expect(rendus).toHaveLength(fiches.length)
+    expect(rendus.every((r) => !('groupe' in r))).toBe(true)
+  })
+
+  it('relectures S487 : le compte sait combien d’« À confirmer » annoncent ouvrir, sans les dire ouvertes', () => {
+    const criteres = { ...base, moment: sam }
+    expect(ouvertesAuMoment(rechercher(fiches, criteres), criteres)).toEqual({ ouvertes: 2, aConfirmer: 1 })
+    // Jugé par le même juge : la vente d'un « À confirmer » compte, un « À confirmer » muet ou sans horaires non.
+    const vente = a('À confirmer, vente', 5, { cat: 0, horaires: [{ nature: 'vente', sam: [['10:00', '18:00']], ...src }] })
+    const muet = a('À confirmer, muet', 6, { cat: 0, horaires: [{ nature: 'accueil', lun: [['10:00', '18:00']], ...src }] })
+    expect(ouvertesAuMoment(rechercher([vente, muet], criteres), criteres)).toEqual({ ouvertes: 0, aConfirmer: 1 })
+    // « Boire sur place » décoche « À confirmer » : il n'y en a alors aucun à compter.
+    const surPlace = { ...criteres, categories: [1, 4] as const }
+    expect(ouvertesAuMoment(rechercher([vente, ...fiches], surPlace), surPlace)).toEqual({ ouvertes: 2, aConfirmer: 0 })
+    // Sans moment : rien à compter.
+    expect(ouvertesAuMoment(rechercher(fiches, base), base)).toEqual({ ouvertes: 0, aConfirmer: 0 })
+  })
+
+  it('les titres des groupes nomment le moment, et le jour en mots', () => {
+    const soir: Moment = { quand: 'soir', soir: ceSoir(instant) }
+    expect(titreDuGroupe('ouvertes', sam)).toBe('Ouvertes samedi 24 octobre')
+    expect(titreDuGroupe('ouvertes', { quand: 'dim', jour: { cle: 'dim', mmjj: '11-01', annee: 2026 } })).toBe('Ouvertes dimanche 1er novembre')
+    // « Ce soir » porte sa date : après minuit, il désigne le soir qui vient (Hugo).
+    expect(titreDuGroupe('ouvertes', soir)).toBe('Ouvertes ce soir, samedi 24 octobre')
+    expect(titreDuGroupe('ouvertes', { quand: 'soir', soir: ceSoir(new Date('2026-10-31T23:30:00Z')) })).toBe('Ouvertes ce soir, dimanche 1er novembre')
+    expect(titreDuGroupe('ouvertes', { quand: 'maintenant', instant })).toBe('Ouvertes maintenant')
+    expect(titreDuGroupe('inconnus', sam)).toBe('Horaires inconnus pour ce moment')
+    expect(titreDuGroupe('a-confirmer', sam)).toBe('À confirmer')
   })
 })
 
@@ -300,7 +416,7 @@ describe('S436 : le filtre et la ligne de liste disent la même chose (AGENTS.md
   const fiches = JSON.parse(readFileSync('data/breweries.json', 'utf8')) as Brasserie[]
   const avecHoraires = fiches.filter((b) => (b.horaires ?? []).length > 0)
 
-  it('sur les fiches réelles, une semaine entière : gardée par le filtre ⇔ la ligne dit « ouvert »', () => {
+  it('sur les fiches réelles, une semaine entière : jugée ouverte ⇔ la ligne dit « ouvert »', () => {
     expect(avecHoraires.length).toBeGreaterThan(100)
     const desaccords: string[] = []
     // Du lundi 18/01/2027, toutes les 45 minutes, sept jours : tous les
@@ -308,7 +424,7 @@ describe('S436 : le filtre et la ligne de liste disent la même chose (AGENTS.md
     for (let pas = 0; pas < 7 * 32; pas++) {
       const instant = new Date(Date.UTC(2027, 0, 18, 0, 0) + pas * 45 * 60_000)
       for (const b of avecHoraires) {
-        const gardee = !raisonsDEcart(b, { ...base, rayonKm: 2000, maintenant: instant }).some((r) => r.type === 'maintenant')
+        const gardee = jugeAuMoment(b, { quand: 'maintenant', instant }) === 'ouverte'
         const ligne = etatDeLaLigne(b, instant) ?? ''
         const ditOuvert = /^(Ouvert au public|Vente ouverte) maintenant/.test(ligne)
         if (b.fermee === undefined && gardee !== ditOuvert) desaccords.push(`${b.n} ${instant.toISOString()} : « ${ligne} »`)
@@ -337,8 +453,8 @@ describe('S301, revue adverse', () => {
     const texte = { nom: 'A', raisons: [{ type: 'texte' as const }] }
     const dep = { nom: 'B', raisons: [{ type: 'departement' as const }] }
     const loin = { nom: 'C', raisons: [{ type: 'texte' as const }, { type: 'categorie' as const }] }
-    const weekEnd = { nom: 'D', raisons: [{ type: 'week-end' as const, motif: 'sans-horaires' as const }] }
-    expect(favorisASignaler([texte, dep, loin, weekEnd], false).map((c) => c.nom)).toEqual(['C'])
+    const samedi = { nom: 'D', raisons: [{ type: 'moment' as const, quand: 'sam' as const, motif: 'fermee' as const }] }
+    expect(favorisASignaler([texte, dep, loin, samedi], false).map((c) => c.nom)).toEqual(['C'])
     expect(favorisASignaler([texte, dep, loin], true).map((c) => c.nom)).toEqual(['A', 'B', 'C'])
   })
 })
@@ -558,15 +674,18 @@ describe('videAussiSans', () => {
     expect(rechercher(TOUTES, toutVisite)).toHaveLength(0)
     expect(videAussiSans(TOUTES, toutVisite, 'exclure')).toBe(false)
   })
-  it('le week-end qui vide la liste à lui seul : ce n’est pas « vide aussi sans lui » (A11, revue adverse S315)', () => {
-    const ceWeekEnd = { ...base, weekEnd: prochainWeekEnd(new Date('2026-10-14T10:00:00Z')) }
-    expect(rechercher(TOUTES, ceWeekEnd)).toHaveLength(0)
-    expect(rechercher(TOUTES, base).length).toBeGreaterThan(0)
-    expect(videAussiSans(TOUTES, ceWeekEnd, 'weekEnd')).toBe(false)
+  it('le moment qui vide la liste à lui seul : ce n’est pas « vide aussi sans lui » (A11, revue adverse S315)', () => {
+    // Toutes dites fermées le samedi : le moment les écarte toutes.
+    const src = { source: 'https://exemple.fr/h', verifieLe: '2026-10-16' }
+    const closes = TOUTES.map((b): Brasserie => ({ ...b, horaires: [{ nature: 'accueil', sam: [], ...src }] }))
+    const samedi = { ...base, moment: { quand: 'sam', jour: prochainJour(new Date('2026-10-14T10:00:00Z'), 'sam') } as const }
+    expect(rechercher(closes, samedi)).toHaveLength(0)
+    expect(rechercher(closes, base).length).toBeGreaterThan(0)
+    expect(videAussiSans(closes, samedi, 'moment')).toBe(false)
   })
 
   it('un critère absent ne change rien : la réponse est celle de la liste elle-même', () => {
-    expect(videAussiSans(TOUTES, base, 'weekEnd')).toBe(rechercher(TOUTES, base).length === 0)
+    expect(videAussiSans(TOUTES, base, 'moment')).toBe(rechercher(TOUTES, base).length === 0)
   })
 })
 
@@ -574,12 +693,11 @@ describe('S468 (#467) : avec « Boire sur place », l’ouverture se juge sur l�
   const tom = TOUTES.find((b) => b.n === 'Tom & Co')
   if (tom === undefined) throw new Error('Tom & Co attendue dans lignes-reelles')
   const src = { source: 'https://exemple.fr/h', verifieLe: '2026-10-16' }
-  const weekEnd = [
-    { cle: 'sam', mmjj: '10-24', annee: 2026 },
-    { cle: 'dim', mmjj: '10-25', annee: 2026 },
-  ] as const
   // Samedi 24/10/2026, 16 h à Paris.
-  const maintenant = new Date('2026-10-24T14:00:00Z')
+  const instant = new Date('2026-10-24T14:00:00Z')
+  const maintenant: Moment = { quand: 'maintenant', instant }
+  const sam: Moment = { quand: 'sam', jour: { cle: 'sam', mmjj: '10-24', annee: 2026 } }
+  const dim: Moment = { quand: 'dim', jour: { cle: 'dim', mmjj: '10-25', annee: 2026 } }
   const avec = (horaires: Brasserie['horaires']): Brasserie => ({ ...tom, cat: 1, horaires })
   const boutiqueSeule = avec([
     { nature: 'accueil', ven: [['17:00', '23:00']], ...src },
@@ -587,28 +705,37 @@ describe('S468 (#467) : avec « Boire sur place », l’ouverture se juge sur l�
   ])
   const accueilFerme = avec([
     { nature: 'accueil', sam: [['18:00', '22:00']], dim: [], ...src },
-    { nature: 'vente', sam: [['10:00', '18:00']], ...src },
+    { nature: 'vente', sam: [['10:00', '18:00']], dim: [['10:00', '13:00']], ...src },
   ])
   const bar = avec([{ nature: 'accueil', sam: [['15:00', '22:00']], ...src }])
   const surPlace = [1, 4] as const
+  const groupe = (b: Brasserie, moment: Moment, categories: readonly (0 | 1 | 2 | 3 | 4)[]) => rechercher([b], { ...base, rayonKm: 1000, categories, moment })[0]?.groupe
 
-  it('CA2 : le week-end, la boutique ouverte ne suffit plus', () => {
-    expect(raisonsDEcart(boutiqueSeule, { ...base, categories: surPlace, weekEnd })).toEqual([{ type: 'week-end', motif: 'muette', accueil: true }])
-    expect(raisonsDEcart(bar, { ...base, categories: surPlace, weekEnd })).toEqual([])
+  it('CA2 : samedi, la boutique ouverte ne suffit plus', () => {
+    expect(jugeAuMoment(boutiqueSeule, sam, surPlace)).toBe('muette')
+    expect(jugeAuMoment(bar, sam, surPlace)).toBe('ouverte')
     // Une seule des deux cases où l'on boit : même règle.
-    expect(raisonsDEcart(boutiqueSeule, { ...base, categories: [1], weekEnd })).toEqual([{ type: 'week-end', motif: 'muette', accueil: true }])
+    expect(jugeAuMoment(boutiqueSeule, sam, [1])).toBe('muette')
+    // Dans la liste : gardée, mais pas parmi les ouvertes (S487).
+    expect(groupe(boutiqueSeule, sam, surPlace)).toBe('inconnus')
+    expect(groupe(bar, sam, surPlace)).toBe('ouvertes')
   })
 
   it('CA3 : maintenant, la boutique ouverte ne suffit plus', () => {
-    expect(raisonsDEcart(accueilFerme, { ...base, categories: surPlace, maintenant })).toEqual([{ type: 'maintenant', motif: 'fermee', accueil: true }])
-    expect(raisonsDEcart(boutiqueSeule, { ...base, categories: surPlace, maintenant })).toEqual([{ type: 'maintenant', motif: 'muette', accueil: true }])
-    expect(raisonsDEcart(bar, { ...base, categories: surPlace, maintenant })).toEqual([])
+    expect(raisonsDEcart(accueilFerme, { ...base, categories: surPlace, moment: maintenant })).toEqual([{ type: 'moment', quand: 'maintenant', motif: 'fermee', accueil: true }])
+    expect(jugeAuMoment(boutiqueSeule, maintenant, surPlace)).toBe('muette')
+    expect(raisonsDEcart(boutiqueSeule, { ...base, categories: surPlace, moment: maintenant })).toEqual([])
+    expect(raisonsDEcart(bar, { ...base, categories: surPlace, moment: maintenant })).toEqual([])
+    // Dimanche, l'accueil est dit fermé : la boutique ouverte ne la garde pas.
+    expect(raisonsDEcart(accueilFerme, { ...base, categories: surPlace, moment: dim })).toEqual([{ type: 'moment', quand: 'dim', motif: 'fermee', accueil: true }])
   })
 
   it('CA4 : avec une case d’achat cochée, l’accueil ou la vente, comme avant', () => {
     for (const categories of [[1, 4, 2], [0, 1, 2, 3, 4], [1, 2]] as const) {
-      expect(raisonsDEcart(boutiqueSeule, { ...base, categories, weekEnd })).toEqual([])
-      expect(raisonsDEcart(accueilFerme, { ...base, categories, maintenant })).toEqual([])
+      expect(jugeAuMoment(boutiqueSeule, sam, categories)).toBe('ouverte')
+      expect(jugeAuMoment(accueilFerme, maintenant, categories)).toBe('ouverte')
+      expect(jugeAuMoment(accueilFerme, dim, categories)).toBe('ouverte')
+      expect(raisonsDEcart(accueilFerme, { ...base, categories, moment: dim })).toEqual([])
     }
   })
 
@@ -617,25 +744,27 @@ describe('S468 (#467) : avec « Boire sur place », l’ouverture se juge sur l�
     const rochoise = fichier.find((b) => b.n === 'Brasserie La Rochoise')
     if (rochoise === undefined) throw new Error('La Rochoise attendue dans data/')
     const ici = { ...base, origine: { lat: rochoise.lat, lon: rochoise.lon } }
-    expect(raisonsDEcart(rochoise, { ...ici, categories: surPlace, weekEnd })).toEqual([{ type: 'week-end', motif: 'muette', accueil: true }])
-    expect(raisonsDEcart(rochoise, { ...ici, categories: [0, 1, 2, 3, 4], weekEnd })).toEqual([])
+    expect(jugeAuMoment(rochoise, sam, surPlace)).toBe('muette')
+    expect(jugeAuMoment(rochoise, sam, [0, 1, 2, 3, 4])).toBe('ouverte')
+    // S487 : elle reste dans la liste, sous « Horaires inconnus », pas parmi les ouvertes.
+    expect(rechercher([rochoise], { ...ici, categories: surPlace, moment: sam }).map((r) => r.groupe)).toEqual(['inconnus'])
+    expect(rechercher([rochoise], { ...ici, categories: [0, 1, 2, 3, 4], moment: sam }).map((r) => r.groupe)).toEqual(['ouvertes'])
   })
 
-  it('CA6 : le compte des fiches jugeables suit la même règle', () => {
+  it('CA6 : la vente seule ne dit rien de l’accueil', () => {
     const venteSeule = avec([{ nature: 'vente', sam: [['10:00', '18:00']], dim: [], ...src }])
-    expect(jugeablesCeWeekEnd([venteSeule], weekEnd)).toBe(1)
-    expect(jugeablesCeWeekEnd([venteSeule], weekEnd, surPlace)).toBe(0)
-    expect(jugeablesMaintenant([venteSeule], maintenant)).toBe(1)
-    expect(jugeablesMaintenant([venteSeule], maintenant, surPlace)).toBe(0)
+    expect(jugeAuMoment(venteSeule, sam)).toBe('ouverte')
+    expect(jugeAuMoment(venteSeule, sam, surPlace)).toBe('muette')
+    expect(jugeAuMoment(venteSeule, dim)).toBe('fermee')
+    expect(jugeAuMoment(venteSeule, dim, surPlace)).toBe('muette')
+    expect(jugeAuMoment(venteSeule, maintenant)).toBe('ouverte')
+    expect(jugeAuMoment(venteSeule, maintenant, surPlace)).toBe('muette')
   })
 
-  it('CA7 : l’écart nomme l’accueil, car la boutique publie peut-être des heures ce jour-là', () => {
-    expect(libelleRaison({ type: 'week-end', motif: 'muette', accueil: true })).toBe('ses horaires d’accueil ne disent rien du week-end')
-    expect(libelleRaison({ type: 'week-end', motif: 'fermee', accueil: true })).toBe('accueil fermé ce week-end d’après ses horaires')
-    expect(libelleRaison({ type: 'maintenant', motif: 'muette', accueil: true })).toBe('ses horaires d’accueil ne disent rien de cette heure')
-    expect(libelleRaison({ type: 'maintenant', motif: 'fermee', accueil: true })).toBe('accueil fermé à cette heure d’après ses horaires')
-    // Sans horaires du tout : la phrase d'avant reste vraie, sans « accueil ».
-    expect(raisonsDEcart(avec(undefined), { ...base, categories: surPlace, weekEnd })).toEqual([{ type: 'week-end', motif: 'sans-horaires' }])
+  it('CA7 : l’écart nomme l’accueil ; une fiche sans horaires n’est pas écartée', () => {
+    expect(libelleRaison({ type: 'moment', quand: 'sam', motif: 'fermee', accueil: true })).toBe('accueil fermé samedi d’après ses horaires')
+    expect(libelleRaison({ type: 'moment', quand: 'maintenant', motif: 'fermee', accueil: true })).toBe('accueil fermé à cette heure d’après ses horaires')
+    expect(raisonsDEcart(avec(undefined), { ...base, categories: surPlace, moment: sam })).toEqual([])
   })
 })
 

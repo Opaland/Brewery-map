@@ -35,12 +35,14 @@ import {
   libelleRaison,
   favorisASignaler,
   fichesEnActivite,
-  jugeablesCeWeekEnd,
-  jugeablesMaintenant,
+  momentDemande,
+  ouvertesAuMoment,
+  QUANDS,
   type Criteres,
+  type Quand,
 } from './core/recherche'
 import { departementTape, libelleDepartement, departementDuLien } from './core/departements'
-import { filtresActifs, phraseCarnetCacheParOsm, resumeDesFiltres, type EtatFiltres } from './core/filtres'
+import { filtresActifs, phraseCarnetCacheParOsm, phraseOuvertesAuMoment, phraseToutesFermeesAuMoment, resumeDesFiltres, type EtatFiltres } from './core/filtres'
 import { libelleVerification } from './core/fiche'
 import { DONNEES, NOUVEAUTES } from './core/nouveautes'
 import motDuMois from 'virtual:mot-du-mois'
@@ -63,7 +65,6 @@ import { MiseAJour } from './MiseAJour'
 import { LimiteDeChargement } from './LimiteDeChargement'
 import { Liste } from './Liste'
 import { MesFavoris } from './MesFavoris'
-import { prochainWeekEnd, type JourDate } from './core/horaires'
 import { PointDeDepart } from './PointDeDepart'
 import { Sauvegarde } from './Sauvegarde'
 import { appliquerTheme } from './theme'
@@ -100,17 +101,16 @@ function texteDuCompte(
   partout: boolean,
   departement?: string,
   pasVisitees = false,
-  ceWeekEnd = false,
+  /** Le moment choisi sous « Quand ? » (S487) ; « tout » : peu importe. */
+  quand: Quand = 'tout',
   aucuneCategorie = false,
-  videSansWeekEnd = false,
+  videSansMoment = false,
   videSansCarnet = false,
   carnetSeulement = false,
   nbCarnet = 0,
   videSansCarnetSeul = false,
   nbCarnetSansOsm = 0,
   nbOsm = 0,
-  ouvertesMaintenant = false,
-  videSansMaintenant = false,
   departementLieEnAttente = false,
   videParTexte = false,
   accueilSeul = false,
@@ -148,7 +148,7 @@ function texteDuCompte(
   }
   // Tout ce qui reste est dans le carnet : le dire, et comment en sortir
   // (revue adverse S35 ; « aucune brasserie à moins de 30 km » trompait).
-  // Seulement si c'est lui qui vide la liste (S315 : carnet vide, ou week-end
+  // Seulement si c'est lui qui vide la liste (S315 : carnet vide, ou moment
   // qui vide déjà, le compte l'accusait à tort).
   if (n === 0 && pasVisitees && !videSansCarnet) {
     return t('Toutes celles qui correspondent sont dans votre carnet. Décochez « Seulement les brasseries pas encore visitées » pour les revoir.')
@@ -161,20 +161,14 @@ function texteDuCompte(
       : partout
         ? t('toutes distances, comptées depuis {origine}', { origine })
         : t('à moins de {km} km de {origine}', { km: rayonKm, origine })
-  // « Ouvertes ce week-end » qui ne garde rien : le dire, et comment en
-  // sortir ; « aucune brasserie à moins de 30 km » en taisait la cause
-  // (revue adverse S70). Seulement si c'est lui qui vide la liste, et sans
-  // dire « n'ouvre » : une fiche muette n'est pas fermée (A11).
-  if (n === 0 && ceWeekEnd && !videSansWeekEnd && !(favorisSeulement && nbFavoris === 0)) {
-    // Jugé sur l'accueil seul (S468) : des boutiques peuvent ouvrir, le dire juste.
-    if (accueilSeul) return t('Aucune de ces brasseries n’annonce d’accueil ouvert ce week-end dans ses horaires publiés. Décochez « Ouvertes ce week-end » pour revoir les autres.')
-    return t('Aucune de ces brasseries n’annonce d’ouverture ce week-end dans ses horaires publiés. Décochez « Ouvertes ce week-end » pour revoir les autres.')
-  }
-  // « Ouvertes maintenant » qui ne garde rien (S436) : même règle, et sans
-  // dire « fermées » : une fiche muette sur cette heure ne l'est pas.
-  if (n === 0 && ouvertesMaintenant && !videSansMaintenant && !(favorisSeulement && nbFavoris === 0)) {
-    if (accueilSeul) return t('Aucune de ces brasseries n’annonce d’accueil ouvert à cette heure dans ses horaires publiés. Décochez « Ouvertes maintenant » pour revoir les autres.')
-    return t('Aucune de ces brasseries n’est annoncée ouverte à cette heure dans ses horaires publiés. Décochez « Ouvertes maintenant » pour revoir les autres.')
+  // Le moment qui ne garde rien (S487 ; S70 et S436 avant lui) : le dire,
+  // et comment en sortir ; « aucune brasserie à moins de 30 km » en taisait
+  // la cause (revue adverse S70). Seulement si c'est lui qui vide la liste
+  // (A11). Il n'écarte que les brasseries en activité que leurs horaires
+  // disent fermées à ce moment ; une fiche fermée définitivement n'est pas
+  // écartée (elle a son groupe) : la phrase est donc vraie de toutes.
+  if (n === 0 && quand !== 'tout' && !videSansMoment && !(favorisSeulement && nbFavoris === 0)) {
+    return phraseToutesFermeesAuMoment(quand, accueilSeul)
   }
   if (!favorisSeulement) {
     // À zéro, dire d'où et jusqu'où : depuis Lille, « ne correspond » ne
@@ -207,6 +201,26 @@ function texteDuCompte(
     return t('Aucun de vos favoris ne correspond. Décochez « Afficher seulement mes favoris » pour revoir toutes les brasseries.')
   }
   return t('Seulement vos favoris : {n} {ou}', { n, ou })
+}
+
+/**
+ * Les choix de « Quand ? » (S487). Des appels littéraux : le test des
+ * traductions les retrouve, et l'audit des e2e retrouve chaque `data-testid`
+ * (§4ter).
+ */
+const LIBELLE_MOMENT: Readonly<Record<Quand, () => string>> = {
+  tout: () => t('Peu importe'),
+  maintenant: () => t('Maintenant'),
+  soir: () => t('Ce soir'),
+  sam: () => t('Samedi'),
+  dim: () => t('Dimanche'),
+}
+const TESTID_MOMENT: Readonly<Record<Quand, string>> = {
+  tout: 'moment-tout',
+  maintenant: 'moment-maintenant',
+  soir: 'moment-soir',
+  sam: 'moment-sam',
+  dim: 'moment-dim',
 }
 
 /** Les visites reçues d'un autre onglet, relues par les mêmes règles que le stockage. */
@@ -343,23 +357,21 @@ export function App({
   const [pasVisitees, setPasVisitees] = useState(ini.pasVisitees)
   // « Seulement mon carnet » (S350, A26) : les visitées et les notées.
   const [carnetSeulement, setCarnetSeulement] = useState(ini.carnetSeulement)
-  // « Ouvertes ce week-end » (S70) : pas gardé d'une visite à l'autre, le
-  // week-end change. Les jours se recalculent à la minute, mais ne changent
-  // la recherche qu'en changeant de date.
-  const [ceWeekEnd, setCeWeekEnd] = useState(false)
+  // « Quand ? » (S487, à la place des cases « ce week-end », S70, et
+  // « maintenant », S436) : pas gardé d'une visite à l'autre, le moment
+  // change. L'instant est celui de la minute en cours : la liste suit
+  // l'horloge. Tant qu'une fiche est ouverte, l'instant jugé ne bouge pas :
+  // au tic de la minute, la brasserie qui ferme sortait de la liste, et sa
+  // fiche avec, sous les yeux de la personne (revue adverse S436).
+  const [quand, setQuand] = useState<Quand>('tout')
   const minute = useMinute()
-  const clefWeekEnd = JSON.stringify(prochainWeekEnd(minute))
-  const joursWeekEnd = useMemo(() => JSON.parse(clefWeekEnd) as JourDate[], [clefWeekEnd])
-  const weekEnd = ceWeekEnd ? joursWeekEnd : undefined
-  // « Ouvertes maintenant » (S436) : pas gardé non plus, l'heure change.
-  // L'instant est celui de la minute en cours : la liste suit l'horloge.
-  // Tant qu'une fiche est ouverte, l'instant jugé ne bouge pas : au tic de la
-  // minute, la brasserie qui ferme sortait de la liste, et sa fiche avec,
-  // sous les yeux de la personne (revue adverse S436).
-  const [ouvertesMaintenant, setOuvertesMaintenant] = useState(false)
   const [instantJuge, setInstantJuge] = useState(minute)
   if (selection === null && instantJuge !== minute) setInstantJuge(minute)
-  const maintenant = ouvertesMaintenant ? instantJuge : undefined
+  // Le moment ne change d'identité que s'il change de valeur : « samedi »
+  // reste le même d'une minute à l'autre, et la liste n'est pas recalculée.
+  const momentALInstant = momentDemande(quand, instantJuge)
+  const [moment, setMoment] = useState(momentALInstant)
+  if (JSON.stringify(moment) !== JSON.stringify(momentALInstant)) setMoment(momentALInstant)
   // L'affichette à imprimer (S38) : montée le temps de l'impression, avec
   // un numéro pour qu'un second clic sur la même brasserie réimprime.
   const [affichette, setAffichette] = useState<{ brasserie: Brasserie; n: number } | null>(null)
@@ -574,17 +586,9 @@ export function App({
   const lienVersOsm =
     lienPartage && ficheOuverte !== undefined && texte === ficheOuverte && !fiches.some((b) => b.n === ficheOuverte)
   const cherchees = avecOsm || lienVersOsm ? toutes : fiches
-  // Les deux nombres et leurs phrases suivent la règle des filtres (S468) :
-  // l'accueil seul quand on ne cherche qu'à boire sur place.
+  // La phrase du compte suit la règle du juge (S468) : l'accueil seul quand
+  // on ne cherche qu'à boire sur place.
   const accueilSeul = seulementSurPlace(categories)
-  const jugeables = useMemo(() => jugeablesCeWeekEnd(cherchees, joursWeekEnd, categories), [cherchees, joursWeekEnd, categories])
-  // Lu seulement filtres dépliés : replié, ce nombre ne se voit pas, et il
-  // se recalculerait chaque minute pour rien (revue adverse S436).
-  const jugeablesALHeure = useMemo(
-    () => (filtresOuverts ? jugeablesMaintenant(cherchees, minute, categories) : 0),
-    [filtresOuverts, cherchees, minute, categories],
-  )
-  const chercheesEnActivite = useMemo(() => fichesEnActivite(cherchees).length, [cherchees])
 
   const parDepartement = useMemo(() => compterParDepartement(cherchees), [cherchees])
   // Les nombres du menu suivent les filtres en cours (revue S27, fait en
@@ -598,10 +602,9 @@ export function App({
         ...(favorisSeulement ? { seulement: new Set(favoris) } : {}),
         ...(exclure === undefined ? {} : { exclure }),
         ...(carnet === undefined ? {} : { carnet }),
-        ...(weekEnd === undefined ? {} : { weekEnd }),
-        ...(maintenant === undefined ? {} : { maintenant }),
+        ...(moment === undefined ? {} : { moment }),
       }),
-    [cherchees, categories, type, favorisSeulement, favoris, exclure, carnet, weekEnd, maintenant],
+    [cherchees, categories, type, favorisSeulement, favoris, exclure, carnet, moment],
   )
   // Un département qui n'a plus de brasserie (couche OSM décochée) tombe :
   // gardé, il filtrait la liste sans plus paraître dans le menu (revue S27).
@@ -652,10 +655,9 @@ export function App({
       ...(exclure === undefined ? {} : { exclure }),
       ...(carnet === undefined ? {} : { carnet }),
       ...(departement === undefined ? {} : { departement }),
-      ...(weekEnd === undefined ? {} : { weekEnd }),
-      ...(maintenant === undefined ? {} : { maintenant }),
+      ...(moment === undefined ? {} : { moment }),
     }),
-    [origine, rayonKm, texte, categories, type, favorisSeulement, ensembleFavoris, exclure, carnet, departement, weekEnd, maintenant],
+    [origine, rayonKm, texte, categories, type, favorisSeulement, ensembleFavoris, exclure, carnet, departement, moment],
   )
   const resultats = useMemo(() => rechercher(cherchees, criteres), [cherchees, criteres])
   const listeApresFiltre = useListeApresFiltre(
@@ -712,26 +714,18 @@ export function App({
   const communeTapee = communeDUneBrasserie || communeDeFrance
   // Pas `criteres` en entier : marquer une visite change `exclure`, mettre
   // en favori change `seulement`, et l'annonce de ce geste s'effaçait aussitôt.
-  const signatureCriteres = JSON.stringify([origine, rayonKm, texte, categories, type, favorisSeulement, pasVisitees, carnetSeulement, departement, weekEnd, ouvertesMaintenant, avecOsm])
+  const signatureCriteres = JSON.stringify([origine, rayonKm, texte, categories, type, favorisSeulement, pasVisitees, carnetSeulement, departement, quand, avecOsm])
   const annonceVisible = annonce.criteres === undefined || annonce.criteres === signatureCriteres
-  // La liste serait-elle vide aussi sans « ouvertes ce week-end », ou sans
-  // le carnet ? Alors ce n'est pas lui qu'il faut accuser (A11, S315).
-  // Calculé seulement quand la liste est vide.
-  const videSansWeekEnd = useMemo(
-    () => resultats.length === 0 && criteres.weekEnd !== undefined && videAussiSans(cherchees, criteres, 'weekEnd'),
+  // La liste serait-elle vide aussi sans le moment, ou sans le carnet ? Alors
+  // ce n'est pas lui qu'il faut accuser (A11, S315). Calculé seulement quand
+  // la liste est vide.
+  const videSansMoment = useMemo(
+    () => resultats.length === 0 && criteres.moment !== undefined && videAussiSans(cherchees, criteres, 'moment'),
     [resultats, cherchees, criteres],
   )
-  const videSansMaintenant = useMemo(
-    // Sans le week-end non plus : les deux cochés, chacun suffisant à vider
-    // la liste, aucun n'était nommé (revue adverse S436).
-    () => {
-      if (resultats.length > 0 || criteres.maintenant === undefined) return false
-      const sansWeekEnd: Criteres = { ...criteres }
-      delete sansWeekEnd.weekEnd
-      return videAussiSans(cherchees, sansWeekEnd, 'maintenant')
-    },
-    [resultats, cherchees, criteres],
-  )
+  // Combien le moment en annonce d'ouvertes, et combien d'« À confirmer »
+  // annoncent ouvrir : le compte le dit (S487, CA8).
+  const auMoment = useMemo(() => ouvertesAuMoment(resultats, criteres), [resultats, criteres])
   // Dans un département, les mots tapés qui vident la liste à eux seuls (S481).
   const videParTexte = useMemo(
     () => resultats.length === 0 && criteres.departement !== undefined && videParLeTexte(cherchees, criteres),
@@ -820,8 +814,7 @@ export function App({
     sansOsm: osm.etat === 'pret' && !avecOsm,
     pasVisitees,
     carnetSeulement,
-    ceWeekEnd,
-    ouvertesMaintenant,
+    ...(quand === 'tout' ? {} : { quand }),
     ...(departement === undefined ? {} : { departement }),
     ...(type === undefined ? {} : { type }),
   }
@@ -834,9 +827,12 @@ export function App({
     // Retirée en mode « seulement mes favoris », la ligne disparaît avec le
     // focus dedans : sa voisine sert de repli, la suivante d'abord.
     if (retrait && favorisSeulement) {
-      const ouverte = document.querySelector('[data-testid="liste"] li.ouverte')
-      const voisine = (ouverte?.nextElementSibling ?? ouverte?.previousElementSibling)?.querySelector<HTMLButtonElement>(':scope > .ligne')
-      focusApresGeste(voisine)
+      // Dans l'ordre de toutes les lignes, groupes confondus : avec un moment
+      // (S487), une ligne seule dans son groupe n'a pas de sœur, et le focus
+      // tombait sur le compte (relecture adverse).
+      const lignes = [...document.querySelectorAll<HTMLButtonElement>('[data-testid="liste"] li > .ligne')]
+      const i = lignes.findIndex((l) => l.parentElement?.classList.contains('ouverte') === true)
+      focusApresGeste(i < 0 ? undefined : (lignes[i + 1] ?? lignes[i - 1]))
     }
   }
 
@@ -1185,6 +1181,35 @@ export function App({
               </select>
             </label>
 
+            {/* S487 (#468, choix de Cédric du 26/12) : un seul choix de
+                moment, à la place des cases « Ouvertes maintenant » et
+                « Ouvertes ce week-end ». De vrais boutons radio : un seul
+                arrêt de tabulation, les flèches changent le choix. « Peu
+                importe » : libellé tranché à la présentation (§2 ; pistes
+                écartées : « Tout », qui ne répond pas à « Quand ? », et
+                « N'importe quand », trop long pour une puce à 320 px).
+                Avant « Ce qu'on peut y faire » (Hugo, relecture S487 : c'est
+                la première question de qui sort), et après le département,
+                dont le « Ou » répond à la distance juste au-dessus. */}
+            <fieldset className="categories moment" data-testid="moment">
+              <legend>{t('Quand ?')}</legend>
+              {QUANDS.map((q) => (
+                <label key={q} className="case">
+                  <input
+                    type="radio"
+                    name="moment"
+                    checked={quand === q}
+                    onChange={() => {
+                      setInstantJuge(minute)
+                      setQuand(q)
+                    }}
+                    data-testid={TESTID_MOMENT[q]}
+                  />
+                  {LIBELLE_MOMENT[q]()}
+                </label>
+              ))}
+            </fieldset>
+
             <fieldset className="categories">
               <legend>{t('Ce qu’on peut y faire')}</legend>
               {/* Deux raccourcis (S400, #347) : un geste au lieu de décocher
@@ -1245,64 +1270,6 @@ export function App({
                   {t('Inclure les {n} brasseries repérées sur OpenStreetMap (non vérifiées)', { n: osm.brasseries.length })}
                 </label>
               )}
-              {/* S70 : dans la grille des cases, sur une ligne entière comme
-                  la couche OSM (son aide est longue) : un bloc à part
-                  repoussait la liste sous le premier écran d'ordinateur
-                  (porte, 827 px pour 800). */}
-              {/* S436 : le jumeau du jour, avant celui du week-end. */}
-              <label className="case case-large" data-testid="filtre-maintenant">
-                <input
-                  type="checkbox"
-                  checked={ouvertesMaintenant}
-                  onChange={(e) => {
-                    setInstantJuge(minute)
-                    setOuvertesMaintenant(e.target.checked)
-                  }}
-                  data-testid="maintenant"
-                />
-                <span>
-                  {t('Ouvertes maintenant')}
-                  {/* Combien ce filtre peut juger : une fiche muette sur
-                      cette heure ne doit pas passer pour fermée. */}
-                  <span className="fiche-aide" data-testid="maintenant-aide">
-                    {accueilSeul
-                      ? t('Seules {n} brasseries sur {total} disent si leur accueil est ouvert à cette heure.', {
-                          n: jugeablesALHeure,
-                          total: chercheesEnActivite,
-                        })
-                      : t('Seules {n} brasseries sur {total} disent si elles sont ouvertes à cette heure.', {
-                          n: jugeablesALHeure,
-                          total: chercheesEnActivite,
-                        })}
-                  </span>
-                </span>
-              </label>
-              <label className="case case-large" data-testid="filtre-week-end">
-                <input
-                  type="checkbox"
-                  checked={ceWeekEnd}
-                  onChange={(e) => {
-                    setCeWeekEnd(e.target.checked)
-                  }}
-                  data-testid="week-end"
-                />
-                <span>
-                  {t('Ouvertes ce week-end')}
-                  {/* Combien ce filtre peut juger : une fiche muette sur le
-                      week-end ne doit pas passer pour fermée (S70). */}
-                  <span className="fiche-aide" data-testid="week-end-aide">
-                    {accueilSeul
-                      ? t('Seules {n} brasseries sur {total} disent leurs horaires d’accueil du week-end.', {
-                          n: jugeables,
-                          total: chercheesEnActivite,
-                        })
-                      : t('Seules {n} brasseries sur {total} disent leurs horaires du week-end.', {
-                          n: jugeables,
-                          total: chercheesEnActivite,
-                        })}
-                  </span>
-                </span>
-              </label>
             </fieldset>
 
             <FiltreType
@@ -1368,8 +1335,7 @@ export function App({
               setAvecOsm(d.avecOsm)
               setPasVisitees(d.pasVisitees)
               setCarnetSeulement(d.carnetSeulement)
-              setCeWeekEnd(false)
-              setOuvertesMaintenant(false)
+              setQuand('tout')
               // Le bouton disparaît sous le focus : il va au compte, qui dit le
               // nouveau nombre (revue adverse S393, WCAG 2.4.3 ; comme S319).
               focusApresGeste(null)
@@ -1515,6 +1481,7 @@ export function App({
           </a>
           <Liste
             resultats={resultats}
+            moment={moment}
             selection={selection}
             focaliser={focaliser}
             versYAller={versYAller}
@@ -1570,21 +1537,21 @@ export function App({
             partout,
             departement,
             pasVisitees,
-            ceWeekEnd,
+            quand,
             categories.length === 0,
-            videSansWeekEnd,
+            videSansMoment,
             videSansCarnet,
             carnetSeulement,
             nbCarnet,
             videSansCarnetSeul,
             nbCarnetSansOsm,
             osm.brasseries.length,
-            ouvertesMaintenant,
-            videSansMaintenant,
             suite.etat === 'attente' && departementLie !== undefined && departementChoisi === departementLie,
             videParTexte,
             accueilSeul,
           )}
+          {/* Le moment choisi (S487) : combien s'annoncent ouvertes, parmi celles qui restent. */}
+          {quand !== 'tout' && resultats.length > 0 && <span data-testid="compte-moment">, {phraseOuvertesAuMoment(auMoment.ouvertes, quand, { aConfirmer: auMoment.aConfirmer, accueilSeul })}</span>}
           {carnetSeulement && resultats.length > 0 ? ` ${phraseCarnetCacheParOsm(nbCarnetCacheParOsm)}` : ''}
           {pasVisitees && resultats.length > 0 ? ` ${t('(pas encore visitées)')}` : ''}
         </p>

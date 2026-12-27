@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { CATEGORIES, ORDRE_CATEGORIES } from '../../src/core/categories'
-import { filtresActifs, phraseCarnetCacheParOsm, resumeDesFiltres } from '../../src/core/filtres'
+import { filtresActifs, phraseCarnetCacheParOsm, phraseOuvertesAuMoment, phraseToutesFermeesAuMoment, resumeDesFiltres } from '../../src/core/filtres'
 import { choisirLangue } from '../../src/i18n'
 
 describe('« Consommer sur place seulement » (S368, demande de Cédric du 28/10)', () => {
@@ -42,12 +42,50 @@ describe('filtres repliés (S29)', () => {
     ])
   })
 
-  it('S70 : « ouvertes ce week-end » se nomme', () => {
-    expect(filtresActifs({ ...aucun, ceWeekEnd: true })).toEqual(['ouvertes ce week-end'])
+  it('S487 CA8 : le moment choisi se nomme (à la place d’« ouvertes ce week-end », S70, et d’« ouvertes maintenant », S436)', () => {
+    expect(filtresActifs({ ...aucun, quand: 'sam' })).toEqual(['quand : samedi'])
+    expect(filtresActifs({ ...aucun, quand: 'dim' })).toEqual(['quand : dimanche'])
+    expect(filtresActifs({ ...aucun, quand: 'soir' })).toEqual(['quand : ce soir'])
+    expect(filtresActifs({ ...aucun, quand: 'maintenant' })).toEqual(['quand : maintenant'])
+    // « Peu importe » n'est pas un filtre.
+    expect(filtresActifs(aucun)).toEqual([])
+    expect(resumeDesFiltres({ ...aucun, quand: 'sam' }, 0)).toBe('Plus de filtres et mes favoris · 1 filtre actif : quand : samedi')
   })
 
-  it('S436 : « ouvertes maintenant » se nomme', () => {
-    expect(filtresActifs({ ...aucun, ouvertesMaintenant: true })).toEqual(['ouvertes maintenant'])
+  it('S487 CA8 : le compte dit le moment', () => {
+    const dit = (n: number, quand: 'maintenant' | 'soir' | 'sam' | 'dim', aConfirmer = 0, accueilSeul = false) => phraseOuvertesAuMoment(n, quand, { aConfirmer, accueilSeul })
+    expect(dit(4, 'sam')).toBe('dont 4 ouvertes samedi')
+    expect(dit(1, 'soir')).toBe('dont 1 ouverte ce soir')
+    expect(dit(12, 'maintenant')).toBe('dont 12 ouvertes maintenant')
+    // À zéro : celles qui restent ne disent rien du moment, elles ne sont pas dites fermées.
+    expect(dit(0, 'dim')).toBe('aucune annoncée ouverte dimanche')
+  })
+
+  it('relectures S487 : le compte ne contredit pas la ligne d’un « À confirmer » qui annonce ouvrir', () => {
+    const dit = (n: number, aConfirmer: number, accueilSeul = false) => phraseOuvertesAuMoment(n, 'sam', { aConfirmer, accueilSeul })
+    expect(dit(0, 1)).toBe('dont 1 à confirmer qui annonce ouvrir samedi')
+    expect(dit(0, 3)).toBe('dont 3 à confirmer qui annoncent ouvrir samedi')
+    expect(dit(4, 1)).toBe('dont 4 ouvertes samedi, et 1 à confirmer qui annonce ouvrir')
+    expect(dit(1, 2)).toBe('dont 1 ouverte samedi, et 2 à confirmer qui annoncent ouvrir')
+  })
+
+  it('relectures S487 : jugé sur l’accueil seul (S468), le compte parle d’accueil, pas de la brasserie', () => {
+    const dit = (n: number, aConfirmer = 0) => phraseOuvertesAuMoment(n, 'sam', { aConfirmer, accueilSeul: true })
+    // La Rochoise : la vente du samedi se lit sur sa ligne, le compte ne dit pas « aucune ouverte ».
+    expect(dit(0)).toBe('aucun accueil annoncé ouvert samedi')
+    expect(dit(1)).toBe('dont 1 accueil ouvert samedi')
+    expect(dit(4)).toBe('dont 4 accueils ouverts samedi')
+    expect(dit(4, 2)).toBe('dont 4 accueils ouverts samedi, et 2 à confirmer qui annoncent ouvrir')
+    expect(dit(0, 1)).toBe('dont 1 à confirmer qui annonce ouvrir samedi')
+  })
+
+  it('S487 CA8 : quand le moment écarte tout, le compte dit pourquoi et comment en sortir, sans « Décochez »', () => {
+    const phrase = phraseToutesFermeesAuMoment('sam', false)
+    expect(phrase).toBe('Toutes ces brasseries sont dites fermées samedi par leurs horaires publiés. Choisissez « Peu importe » sous « Quand ? » pour les revoir.')
+    // Jugé sur l'accueil seul (S468) : la phrase ne dit pas la brasserie fermée.
+    expect(phraseToutesFermeesAuMoment('soir', true)).toBe('L’accueil de toutes ces brasseries est dit fermé ce soir par leurs horaires publiés. Choisissez « Peu importe » sous « Quand ? » pour les revoir.')
+    for (const quand of ['maintenant', 'soir', 'sam', 'dim'] as const)
+      for (const seul of [true, false]) expect(phraseToutesFermeesAuMoment(quand, seul)).not.toMatch(/Décochez|week-end/)
   })
 
   it('le résumé compte les filtres actifs et les favoris', () => {
