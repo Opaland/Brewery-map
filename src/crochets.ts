@@ -281,6 +281,9 @@ export function useHauteurEcrans(presente: boolean): RefObject<HTMLElement> {
   return nav
 }
 
+/** L'espace au-dessus de la liste ramenée à son début : celui des zones collées (`--espace-7`). */
+const MARGE_HAUT_LISTE_PX = 16
+
 /**
  * S486 (#472, choix de Cédric du 26/12 : « la liste remonte à l'écran après
  * un filtre ») : « Plus de filtres » déplié, la liste commence sous l'écran,
@@ -335,6 +338,13 @@ export function useListeApresFiltre(cle: string, barre: RefObject<HTMLElement>):
     const ligne = document.querySelector('[data-testid="liste"] .ligne')?.closest('li') ?? null
     if (ligne === null) return
     const cadre = ligne.getBoundingClientRect()
+    // Filtres collés à côté de la liste (S565) : le geste se fait au milieu
+    // d'une longue liste, qui repart de son début.
+    const haut = document.querySelector('[data-testid="liste"]')?.getBoundingClientRect().top ?? 0
+    if (haut < 0) {
+      window.scrollBy({ top: haut - MARGE_HAUT_LISTE_PX, behavior: 'instant' })
+      return
+    }
     const b = barre.current
     const limite = b === null || b.hasAttribute('data-decollee') ? window.innerHeight : b.getBoundingClientRect().top
     // Déjà à l'écran : rien à faire. « À l'écran » = son nom se lit au-dessus

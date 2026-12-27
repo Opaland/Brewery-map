@@ -636,6 +636,7 @@ export const EN: Readonly<Record<string, string>> = {
   "Filtres : {noms}": "Filters: {noms}",
   "« Mon carnet » dit l’ouverture du moment quand les horaires sont connus et, avec un point de départ, la distance : la plus proche en premier.": "“My logbook” tells what is open now when opening hours are known and, with a starting point, how far each brewery is: nearest first.",
   "fermée définitivement": "permanently closed",
+  "Sur ordinateur, les filtres, la liste et la carte se voient ensemble : un filtre se règle en regardant ce qui reste.": "On a computer, the filters, the list and the map are all in view: change a filter while watching what is left.",
   "Sur la carte, chaque point montre par un dessin ce qu’on peut y faire : une chope, un verre, un sac, un tiret, ou « ? » quand c’est à confirmer.": "On the map, each point shows with a drawing what you can do there: a mug, a glass, a bag, a dash, or “?” when it is to be confirmed.",
   "Attention : ce point est le centre {deCommune}, pas la brasserie.": "Warning: this point is the centre of {deCommune}, not the brewery.",
   "Attention : ce point est approximatif, parfois à plusieurs kilomètres de la brasserie.": "Warning: this point is approximate, sometimes several kilometres from the brewery.",

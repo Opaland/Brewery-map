@@ -220,6 +220,55 @@ a { color: inherit; }
   .carte { height: 70vh; }
 }
 
+/* Sur téléphone, `.contenu` ne fait pas de boîte : le compte, dedans, colle
+   en bas pendant toute la lecture, filtres compris (S29). */
+.contenu { display: contents; }
+
+/* Trois zones sur ordinateur (S565, #346) : filtres, liste, carte. Un seuil de
+   la page, pas de l'écran : le point de rupture reste unique (S274). En em :
+   à 200 % de texte, 1280 px n'en font que 39, et la disposition d'avant
+   reste. La liste défile avec la page, les deux autres zones restent. */
+@media (min-width: 900px) {
+  /* Nommé : la carte est elle-même un conteneur (S563), et répondait à sa place. */
+  .page { max-width: 96rem; container: page / inline-size; }
+}
+@container page (min-width: 60em) {
+  .zones {
+    /* L'en-tête (5rem) et une marge en haut et en bas : à l'ouverture, les
+       deux zones collées finissent dans la fenêtre. */
+    --hauteur-zone: max(20rem, calc(100vh - 5rem - 2 * var(--espace-7)));
+    display: grid;
+    grid-template-columns: minmax(18rem, 20rem) minmax(0, 1fr);
+    column-gap: var(--espace-7);
+    align-items: start;
+  }
+  .zones > .contenu { display: block; min-width: 0; margin-top: var(--espace-7); }
+  .page .zones > .filtres {
+    columns: auto;
+    display: grid;
+    align-content: start;
+    gap: var(--espace-6);
+    position: sticky;
+    top: var(--espace-7);
+    height: var(--hauteur-zone);
+    margin: var(--espace-7) calc(-1 * var(--espace-2)) 0;
+    /* Le défilement coupe ce qui dépasse : la place de l'anneau de focus. */
+    padding: 0 var(--espace-2);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+  }
+  .page .zones > .filtres > * { margin: 0; }
+  .zones .depart { padding: var(--espace-6); }
+  .zones .categories { grid-template-columns: minmax(0, 1fr); }
+  /* La carte et sa légende dans la hauteur de la zone. */
+  .zones .carte-cadre { display: flex; flex-direction: column; height: var(--hauteur-zone); }
+  .zones .carte-zone { flex: 1; min-height: 0; display: flex; }
+  .zones .carte-zone > .carte { flex: 1; min-width: 0; min-height: 0; height: auto; }
+  /* Le compte sous la liste seule : en pleine largeur, il coupait la carte. */
+  .zones .barre-compte { width: calc(50% - var(--espace-7) / 2); }
+}
+
 /* Marqueurs de la carte : des boutons HTML (voir `Carte.tsx`, en-tête). */
 .marqueur {
   /* Au-dessus du repère de départ (0), sous les contrôles (2). */

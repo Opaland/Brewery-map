@@ -155,6 +155,10 @@ Six pas : marges, retraits et écarts n'écrivent pas de longueur en dur, sauf
   (1,11:1), il faut donc un second indice que la couleur (WCAG 1.4.1).
 - **Fiche** : continue la ligne ouverte, bord à l'encre, apparition de 180 ms,
   sans animation si l'on demande moins de mouvement.
+- **Trois zones** (S565) : dès que la page fait 60 em, filtres à gauche
+  (20 rem, leur propre défilement), liste au milieu, carte et légende à
+  droite, collées ; le compte sous la liste seule. En dessous, et à 200 % de
+  texte, les filtres en colonnes au-dessus de la liste et de la carte.
 - **Catégories** : des puces en grille de deux colonnes ; ce sont toujours de
   vraies cases à cocher.
 - **Barre des écrans** (S495, téléphone seulement) : Liste · Carte · Mon
