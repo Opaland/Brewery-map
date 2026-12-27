@@ -252,6 +252,15 @@ export function App({
   // (S435, #462) : la règle est dans `core/retour.ts`.
   const auMontage = useRef(true)
   useEffect(() => {
+    // Sur l'entrée d'un écran (S495), la fiche se range dans cette entrée :
+    // ni pousser ni reculer, qui feraient changer d'écran (Échap sur la
+    // carte refermait la fiche cachée, et « retour » la rouvrait).
+    const ecranDeLEntree = ecranDeLEtat(window.history.state)
+    if (ecranDeLEntree !== undefined && ficheDuLien(window.location.hash) === undefined) {
+      auMontage.current = false
+      if ((ficheDeLEtat(window.history.state) ?? null) !== selection) window.history.replaceState(etatDEcran(ecranDeLEntree, selection), '')
+      return
+    }
     const geste = gesteHistorique({
       selection,
       ficheDeLEntree: ficheDeLEtat(window.history.state),
@@ -442,20 +451,27 @@ export function App({
   const montrer = useCallback((vers: Ecran) => {
     defilements.current[ecranPeint.current] = window.scrollY
     focusApresEcran.current = true
-    const geste = gesteDEcran(vers, ecranDeLEtat(window.history.state))
-    if (geste === 'reculer') {
+    const etat: unknown = window.history.state
+    const fiche = ficheDeLEtat(etat)
+    const geste = gesteDEcran(vers, ecranDeLEtat(etat))
+    if (geste === 'reculer' && fiche !== undefined) {
+      // La fiche restée ouverte reprend son entrée : un « retour » la refermera.
+      window.history.replaceState(etatDeFiche(fiche), '')
+    } else if (geste === 'reculer') {
       // `popstate`, plus bas, pose l'écran.
       window.history.back()
       return
-    }
-    if (vers !== 'liste') {
-      if (geste === 'pousser') window.history.pushState(etatDEcran(vers), '')
-      else window.history.replaceState(etatDEcran(vers), '')
+    } else if (vers !== 'liste') {
+      // Une fiche ouverte : son entrée devient celle de l'écran, qui la porte.
+      if (geste === 'pousser' && fiche === undefined) window.history.pushState(etatDEcran(vers), '')
+      else window.history.replaceState(etatDEcran(vers, fiche), '')
     }
     setEcran(vers)
   }, [])
   useEffect(() => {
     const suivre = () => {
+      // Le geste « retour » porte aussi le focus sur le titre de l'écran : il restait sur `body` (Inès, revue S495).
+      focusApresEcran.current = true
       setEcran(ecranDeLEtat(window.history.state) ?? 'liste')
     }
     window.addEventListener('popstate', suivre)
@@ -1053,7 +1069,7 @@ export function App({
   const allerA = (id: string) => {
     // Sur téléphone, la cible est peut-être sur un autre écran (S495) ; déjà
     // sur le bon, le geste reste celui d'avant : défiler et focaliser.
-    const vers: Ecran = id === 'titre-carte' ? 'carte' : 'liste'
+    const vers: Ecran = id === 'titre-carte' ? 'carte' : id === 'titre-carnet' ? 'carnet' : 'liste'
     if (telephone && ecran !== vers) {
       montrer(vers)
       return
@@ -1477,6 +1493,7 @@ export function App({
               nbCarnet={nbCarnet}
               carnetSeulement={carnetSeulement}
               onCarnetSeulement={setCarnetSeulement}
+              onCarnet={telephone ? undefined : () => { allerA('titre-carnet') }}
             />
           </div>
         </details>
@@ -1677,8 +1694,10 @@ export function App({
       <div hidden={cache('carnet')}>
         <MonCarnet
           entrees={entreesCarnet}
-          pret={suite.etat === 'pret' && osm.etat === 'pret'}
+          // Un chargement en échec n'attend plus rien : sinon « Votre carnet arrive… » restait pour toujours.
+          pret={suite.etat !== 'attente' && osm.etat !== 'attente'}
           titre={titreCarnet}
+          onListe={telephone ? () => { montrer('liste') } : undefined}
           onVoir={voirDepuisLeCarnet}
         >
           <CarnetGarde
@@ -1711,9 +1730,11 @@ export function App({
           la carte ou en revient. En fin de zone principale, elle colle
           pendant toute la lecture, filtres, liste et carte : placée avant la
           liste, elle partait avec le défilement (revue adverse S29). */}
-      <div className="barre-compte" ref={barre}>
+      <div className="barre-compte" ref={barre} data-annonce={annonce.texte !== '' && annonceVisible ? '' : undefined}>
         <p className="compte" role="status" data-testid="compte" ref={compte} tabIndex={-1}>
           {annonce.texte !== '' && annonceVisible && <span key={annonce.n} data-testid="annonce">{annonce.texte} </span>}
+          {/* Le compte de la liste, à part de l'annonce : sur « Mon carnet », seule l'annonce se montre (S495). */}
+          <span className="compte-nombre">
           {texteDuCompte(
             suite.etat === 'attente',
             resultats.length,
@@ -1742,6 +1763,7 @@ export function App({
           )}
           {carnetSeulement && resultats.length > 0 ? ` ${phraseCarnetCacheParOsm(nbCarnetCacheParOsm)}` : ''}
           {pasVisitees && resultats.length > 0 ? ` ${t('(pas encore visitées)')}` : ''}
+          </span>
         </p>
       </div>
       </main>

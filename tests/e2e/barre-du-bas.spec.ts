@@ -319,6 +319,176 @@ test('CA9 : à 320 px et 200 % de texte, le compte se décolle et la carte se vo
     if (c === undefined || b === undefined) return 0
     return Math.round(Math.min(c.bottom, b.top) - Math.max(c.top, 0))
   })
-  // Au moins la hauteur minimale de la carte, au-dessus de la barre des écrans.
-  expect(libre).toBeGreaterThanOrEqual(260)
+  // Au moins la hauteur minimale de la carte sur cet écran (200 px), au-dessus de la barre des écrans.
+  expect(libre).toBeGreaterThanOrEqual(200)
+})
+
+// ── Revue adverse et revue de design de S495 ─────────────────────────────
+
+test('CA6 : une fiche déjà ouverte, rouverte depuis la carte, se referme au premier « retour »', async ({ page }) => {
+  await page.getByTestId('recherche').fill('oullins')
+  const ligne = page.locator('button.ligne[data-nom="Bulles d\'Orge"]')
+  await ligne.click()
+  await expect(page.getByTestId('fiche')).toBeVisible()
+  await versLaCarte(page)
+  await page.getByTestId('carte').locator('.marqueur:not(.marqueur-groupe)').click()
+  await page.getByTestId('apercu-voir-fiche').click()
+  await expect(ligne).toHaveAttribute('aria-expanded', 'true')
+  await page.goBack()
+  await expect(page.getByTestId('fiche')).toHaveCount(0)
+  expect(await ecran(page)).toBe('liste')
+  expect(page.url().startsWith('http://localhost')).toBe(true)
+  // Et il ne reste pas d'entrée derrière : le suivant quitte.
+  await page.goBack()
+  await expect.poll(() => page.url()).toBe('about:blank')
+})
+
+test('CA7 : fiche ouverte, la carte puis « Liste » la retrouvent ouverte, et un seul « retour » la referme', async ({ page }) => {
+  const ligne = page.locator('button.ligne').first()
+  await ligne.click()
+  await expect(page.getByTestId('fiche')).toBeVisible()
+  await versLaCarte(page)
+  await page.getByTestId('ecran-liste').click()
+  await expect(ligne).toHaveAttribute('aria-expanded', 'true')
+  await page.goBack()
+  await expect(page.getByTestId('fiche')).toHaveCount(0)
+  expect(await ecran(page)).toBe('liste')
+  expect(page.url().startsWith('http://localhost')).toBe(true)
+})
+
+test('CA7 : Échap sur la carte referme la fiche restée dans la liste, sans quitter la carte ni la rouvrir au retour', async ({ page }) => {
+  await page.locator('button.ligne').first().click()
+  await expect(page.getByTestId('fiche')).toBeVisible()
+  await versLaCarte(page)
+  await expect.poll(() => page.evaluate(() => JSON.stringify(window.history.state))).toContain('"fiche"')
+  // Le focus hors de tout champ, comme après un toucher dans le vide.
+  await page.evaluate(() => {
+    if (document.activeElement instanceof HTMLElement) document.activeElement.blur()
+  })
+  await page.keyboard.press('Escape')
+  await expect.poll(() => page.evaluate(() => JSON.stringify(window.history.state))).toBe('{"ecran":"carte"}')
+  expect(await ecran(page)).toBe('carte')
+  await page.goBack()
+  await expect(page.getByTestId('ecran-liste')).toHaveAttribute('aria-current', 'page')
+  await expect(page.getByTestId('fiche')).toHaveCount(0)
+})
+
+test('CA2 : d’un écran à l’autre par la barre, chacun retrouve son défilement', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 480 })
+  await attendreSuite(page)
+  for (const i of [0, 1, 2]) {
+    await page.locator('button.ligne').nth(i).click()
+    await page.getByTestId('bouton-favori').click()
+  }
+  await versLeCarnet(page)
+  await page.evaluate(() => {
+    window.scrollTo(0, 240)
+  })
+  await expect.poll(() => page.evaluate(() => Math.round(window.scrollY))).toBe(240)
+  // Du carnet à la carte, l'entrée d'historique est remplacée : le
+  // navigateur ne rend rien de lui-même, c'est l'application qui le fait.
+  await page.getByTestId('ecran-carte').click()
+  await expect(page.getByTestId('ecran-carte')).toHaveAttribute('aria-current', 'page')
+  await page.getByTestId('ecran-carnet').click()
+  await expect.poll(() => page.evaluate(() => Math.round(window.scrollY))).toBe(240)
+})
+
+test('CA5 : sur le carnet, l’effacement est dit à l’écran et la région d’annonce reste dans l’arbre', async ({ page }) => {
+  await page.locator('button.ligne').first().click()
+  await page.getByTestId('bouton-favori').click()
+  await versLeCarnet(page)
+  // Sans annonce, le compte de la liste ne se montre pas, mais sa région existe pour les lecteurs d'écran.
+  const region = page.getByTestId('compte')
+  await expect.poll(() => region.evaluate((c) => getComputedStyle(c.parentElement ?? c).display)).not.toBe('none')
+  await page.evaluate(() => {
+    window.scrollTo(0, 0)
+  })
+  await page.getByTestId('stockage-details').locator('summary').click()
+  await page.getByTestId('tout-effacer').click()
+  await page.getByTestId('confirmer-effacer').click()
+  const annonce = page.getByTestId('annonce')
+  await expect(annonce).toContainText('effacés de cet appareil')
+  await expect.poll(() => peint(annonce)).toBe(true)
+  // Le compte de la liste, lui, ne s'affiche pas sur cet écran.
+  await expect.poll(() => page.locator('.compte-nombre').evaluate((c) => c.getBoundingClientRect().height)).toBe(0)
+})
+
+for (const largeur of [390, 320]) {
+  test(`CA2 : à ${String(largeur)} px, la légende de la carte se lit en entier au-dessus du compte`, async ({ page }) => {
+    await page.setViewportSize({ width: largeur, height: largeur === 390 ? 844 : 568 })
+    await versLaCarte(page)
+    await expect(page.getByTestId('legende-carte')).toBeVisible()
+    await expect
+      .poll(() =>
+        page.evaluate(() => {
+          const l = document.querySelector('[data-testid="legende-carte"]')?.getBoundingClientRect()
+          const c = document.querySelector('.barre-compte')?.getBoundingClientRect()
+          const carte = document.querySelector('[data-testid="carte"]')?.getBoundingClientRect()
+          if (l === undefined || c === undefined || carte === undefined) return 'absent'
+          if (carte.height < 200) return `carte de ${String(Math.round(carte.height))} px`
+          return l.top >= 0 && Math.round(l.bottom) <= Math.round(c.top) ? 'lue' : `légende ${String(Math.round(l.bottom))} sous le compte ${String(Math.round(c.top))}`
+        }),
+      )
+      .toBe('lue')
+  })
+}
+
+test('CA8 : sur ordinateur, « Voir mon carnet » des filtres mène au carnet, focus sur son titre', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 })
+  await page.getByTestId('vers-carnet').click()
+  await expect(page.locator('#titre-carnet')).toBeFocused()
+  await expect.poll(() => peint(page.locator('#titre-carnet'))).toBe(true)
+  // Sur téléphone, la barre y mène : pas de second chemin.
+  await page.setViewportSize({ width: 412, height: 839 })
+  await expect(page.getByTestId('vers-carnet')).toHaveCount(0)
+})
+
+test('CA3 : le carnet vide mène à la liste par un bouton', async ({ page }) => {
+  await attendreSuite(page)
+  await versLeCarnet(page)
+  await page.getByTestId('carnet-vers-liste').click()
+  await expect(page.getByTestId('ecran-liste')).toHaveAttribute('aria-current', 'page')
+  await expect(page.locator('#titre-liste')).toBeFocused()
+})
+
+test('CA4 : la fiche ouverte depuis le carnet puis refermée laisse sa ligne à l’écran, pas le pied de page', async ({ page }) => {
+  await attendreSuite(page)
+  const ligne = page.locator('button.ligne').nth(9)
+  const nom = (await ligne.getAttribute('data-nom')) ?? ''
+  await ligne.click()
+  await page.getByTestId('bouton-favori').click()
+  await ligne.click()
+  // La liste laissée loin en bas.
+  await page.evaluate(() => {
+    window.scrollTo(0, document.documentElement.scrollHeight)
+  })
+  await versLeCarnet(page)
+  await page.getByTestId('carnet-voir').click()
+  await expect(page.getByTestId('fiche')).toBeVisible()
+  await page.goBack()
+  await expect(page.getByTestId('fiche')).toHaveCount(0)
+  // Le navigateur rend un défilement après `popstate`, pas tout de suite :
+  // lue trop tôt, la ligne serait encore là. Vu rouge sur le build d'avant les
+  // corrections de revue (ligne à y = −315, l'écran sur le pied de page).
+  await page.waitForTimeout(600)
+  await expect.poll(() => peint(page.locator(`button.ligne[data-nom="${nom}"]`))).toBe(true)
+})
+
+test('CA7 : le geste « retour » porte le focus sur le titre de la liste', async ({ page }) => {
+  await page.getByTestId('ecran-carnet').click()
+  await expect(page.locator('#titre-carnet')).toBeFocused()
+  await page.goBack()
+  await expect(page.locator('#titre-liste')).toBeFocused()
+})
+
+test('CA3 : chaque entrée du carnet dit ce que la fiche établit de l’accueil', async ({ page }) => {
+  await attendreSuite(page)
+  const ligne = page.locator('button.ligne').first()
+  const accueil = (await ligne.locator('.badge').first().innerText()).trim()
+  await ligne.click()
+  await page.getByTestId('bouton-favori').click()
+  await versLeCarnet(page)
+  expect(accueil).toMatch(/\S/)
+  await expect(page.getByTestId('carnet-accueil')).toContainText(accueil.split('\n')[0] ?? '')
+  await expect.poll(() => peint(page.getByTestId('carnet-accueil'))).toBe(true)
 })

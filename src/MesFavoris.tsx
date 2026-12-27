@@ -20,6 +20,8 @@ interface PropsFiltres {
   nbCarnet: number
   carnetSeulement: boolean
   onCarnetSeulement: (v: boolean) => void
+  /** Sur ordinateur, où il n'y a pas de barre des écrans : mène au carnet, plus bas dans la page. */
+  onCarnet?: (() => void) | undefined
 }
 
 interface PropsGarde {
@@ -52,7 +54,8 @@ function FavorisEnTexte({ fiches }: { fiches: readonly Brasserie[] }) {
     remettre({ text }, text)
   }
   return (
-    <div className="depart-actions">
+    <div className="depart-actions carnet-bloc">
+      <h3>{t('Partager mes favoris')}</h3>
       {/* Dit avant le geste ce qui part, et ce qui ne part pas (Léa, S482). */}
       <p className="fiche-aide" data-testid="favoris-texte-aide">
         {t('Noms, communes, adresses et liens de vos favoris ; ni votre départ, ni votre carnet, ni vos notes.')}
@@ -90,6 +93,7 @@ export function MesFavoris({
   nbCarnet,
   carnetSeulement,
   onCarnetSeulement,
+  onCarnet,
 }: PropsFiltres) {
   return (
     <fieldset className="depart" data-testid="mes-favoris">
@@ -133,6 +137,13 @@ export function MesFavoris({
           {t('Touchez une brasserie de la liste, puis « Ajouter à mes favoris ».')}
         </p>
       )}
+      {onCarnet !== undefined && (
+        <div className="depart-actions">
+          <button type="button" onClick={onCarnet} data-testid="vers-carnet">
+            {t('Voir mon carnet')}
+          </button>
+        </div>
+      )}
     </fieldset>
   )
 }
@@ -166,7 +177,8 @@ export function CarnetGarde({
       {/* Ma tournée (S27 ; idée vue sur les circuits des distilleries
           écossaises et la route du cidre). */}
       {tournee !== undefined && tournee.etapes.length >= 2 && (
-        <div className="tournee" data-testid="tournee">
+        <div className="tournee carnet-bloc" data-testid="tournee">
+          <h3>{t('Ma tournée')}</h3>
           <p className="champ-aide">
             {t('Ma tournée :')}{' '}
             {tournee.etapes.join(' → ')}
@@ -240,7 +252,8 @@ export function CarnetGarde({
           <p className="champ-aide" data-testid="stockage-texte">
             {t('Vos favoris, votre carnet de visites (le nom et le jour, rien d’autre), vos notes et vos réglages (distance, départ, filtres) sont gardés sur cet appareil seulement. L’application ne les envoie à personne. Pour « Autour de moi », seul ce choix est gardé, jamais la position : elle se redemande au retour, sans fenêtre si le navigateur l’a déjà permise. Le fond de carte déjà vu est gardé ici aussi, pour servir sans connexion ; « Effacer » le retire avec le reste.')}
           </p>
-          <div className="depart-actions">
+          {children}
+          <div className="depart-actions carnet-effacer">
             {confirmer ? (
               <>
                 <button
@@ -274,7 +287,6 @@ export function CarnetGarde({
               </button>
             )}
           </div>
-          {children}
         </details>
       ) : versionFuture ? (
         <div className="confidentialite">

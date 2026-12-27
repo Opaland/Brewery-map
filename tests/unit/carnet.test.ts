@@ -2,8 +2,8 @@ import { describe, expect, it } from 'vitest'
 import { entreesDuCarnet } from '../../src/core/carnet'
 import type { Brasserie } from '../../src/core/schema'
 
-const fiche = (n: string, c: string, d: string) => ({ n, c, d }) as Brasserie
-const fiches = [fiche('Élixir', 'Lyon', '69'), fiche('abbaye', 'Nantes', '44'), fiche('Zythum', 'Lille', '59')]
+const fiche = (n: string, c: string, d: string, cat: Brasserie['cat'], fermee?: string) => ({ n, c, d, cat, ...(fermee === undefined ? {} : { fermee }) }) as Brasserie
+const fiches = [fiche('Élixir', 'Lyon', '69', 1), fiche('abbaye', 'Nantes', '44', 0, '2026-11-02'), fiche('Zythum', 'Lille', '59', 4)]
 
 describe('entreesDuCarnet (S495)', () => {
   it('réunit favoris, visites et notes, chaque brasserie une fois, avec ce qu’elle porte', () => {
@@ -17,9 +17,9 @@ describe('entreesDuCarnet (S495)', () => {
       fiches,
     )
     expect(entrees).toEqual([
-      { nom: 'abbaye', commune: 'Nantes', departement: '44', favori: false, note: 'Fermé le lundi.' },
-      { nom: 'Élixir', commune: 'Lyon', departement: '69', favori: true, visite: '2026-12-20', note: 'La blonde, en terrasse.' },
-      { nom: 'Zythum', commune: 'Lille', departement: '59', favori: true },
+      { nom: 'abbaye', commune: 'Nantes', departement: '44', categorie: 0, fermee: true, favori: false, note: 'Fermé le lundi.' },
+      { nom: 'Élixir', commune: 'Lyon', departement: '69', categorie: 1, fermee: false, favori: true, visite: '2026-12-20', note: 'La blonde, en terrasse.' },
+      { nom: 'Zythum', commune: 'Lille', departement: '59', categorie: 4, fermee: false, favori: true },
     ])
   })
 

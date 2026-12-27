@@ -1,11 +1,15 @@
 import type { Note, Visite } from './preferences'
-import type { Brasserie } from './schema'
+import type { Brasserie, Categorie } from './schema'
 
 /** Une ligne de l'écran « Mon carnet » (S495, #342). */
 export interface EntreeDuCarnet {
   nom: string
   commune: string
   departement: string
+  /** Ce que la fiche établit de l'accueil : le critère pour choisir où retourner (persona Cédric, revue S495). */
+  categorie: Categorie
+  /** La fiche dit la brasserie fermée. */
+  fermee: boolean
   favori: boolean
   /** Le jour de la visite (AAAA-MM-JJ). */
   visite?: string
@@ -42,6 +46,8 @@ export function entreesDuCarnet(
           nom,
           commune: fiche.c,
           departement: fiche.d,
+          categorie: fiche.cat,
+          fermee: fiche.fermee !== undefined,
           favori: favoris.includes(nom),
           ...(visite === undefined ? {} : { visite }),
           ...(note === undefined ? {} : { note }),

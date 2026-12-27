@@ -962,7 +962,7 @@ input[type='search']::-webkit-search-cancel-button {
   align-items: center;
   justify-content: center;
   gap: var(--espace-1);
-  min-height: 3.25rem;
+  min-height: 3.5rem;
   padding: var(--espace-2) var(--espace-1);
   border: 0;
   border-top: 3px solid transparent;
@@ -982,21 +982,51 @@ input[type='search']::-webkit-search-cancel-button {
   font-weight: 650;
 }
 .barre-ecrans button:focus-visible { outline-offset: -3px; }
+/* 22 px : à 15 px, les icônes se lisaient comme des puces (revue de design S495). */
+.barre-ecrans button svg { width: 1.375rem; height: 1.375rem; }
 /* La page laisse la place de la barre : son pied ne passe pas dessous. */
 .page[data-ecran] { padding-bottom: var(--hauteur-ecrans); }
 /* Un écran à la fois : sur la carte et le carnet, le compte de la liste se
    tait à l'œil (il reste annoncé), et la carte prend la hauteur libre. */
-.page[data-ecran='carnet'] .barre-compte { display: none; }
-.page[data-ecran='carte'] .pied { display: none; }
-.page[data-ecran='carte'] .carte { height: calc(100dvh - var(--hauteur-ecrans, 0px) - var(--hauteur-compte, 0px) - 6.5rem); min-height: 260px; }
+/* Sur « Mon carnet », le compte de la liste ne se montre pas, mais sa
+   région reste dans l'arbre d'accessibilité : en `display: none`, « effacés
+   de cet appareil » et « L'effacement a échoué » n'étaient ni peints ni lus
+   (revue adverse S495). Une annonce la fait reparaître, sans le compte. */
+.page[data-ecran='carnet'] .barre-compte:not([data-annonce]) { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.page[data-ecran='carnet'] .compte-nombre { display: none; }
+/* Le pied clôt la liste ; ailleurs il pesait plus que l'écran (revue de design S495). */
+.page[data-ecran='carte'] .pied,
+.page[data-ecran='carnet'] .pied { display: none; }
+/* La carte et sa légende tiennent ensemble dans la hauteur libre : la
+   légende passait sous le compte (revue de design S495). 6.5rem : l'en-tête,
+   au jugé (§2) ; trop court, la page défile un peu, rien ne se perd. */
+.page[data-ecran='carte'] .carte-conteneur:not([hidden]) {
+  display: flex;
+  flex-direction: column;
+  height: calc(100dvh - var(--hauteur-ecrans, 0px) - var(--hauteur-compte, 0px) - 6.5rem);
+  min-height: 20rem;
+}
+/* 200 px au moins de carte, au jugé (§2) : à 320 × 568, 260 px poussaient la légende sous le compte. */
+.page[data-ecran='carte'] .carte-cadre { flex: 1 1 auto; display: flex; flex-direction: column; }
+.page[data-ecran='carte'] .carte-zone { flex: 1 1 auto; min-height: 200px; display: flex; flex-direction: column; }
+.page[data-ecran='carte'] .carte { flex: 1 1 auto; height: auto; min-height: 200px; }
+/* Sur la carte, le compte en une ligne plus fine : il prenait 97 px. */
+.page[data-ecran='carte'] .compte { font-family: inherit; font-size: var(--taille-1); font-weight: 600; padding: var(--espace-2); line-height: 1.25; }
 
 /* Mon carnet (S495) : une entrée par brasserie gardée, séparées d'un filet. */
-.carnet { margin: var(--espace-7) 0; }
+.carnet { margin: var(--espace-7) 0; max-width: 42rem; }
+.carnet-bloc { margin-top: var(--espace-7); }
+.carnet-bloc h3 { flex-basis: 100%; margin: 0 0 var(--espace-2); font-family: var(--font-titre); font-weight: 650; font-size: var(--taille-3); }
+.carnet .tournee .bouton-lien { width: fit-content; }
+/* L'effacement vient en dernier, à l'écart des sauvegardes. */
+.carnet-effacer { margin-top: var(--espace-7); padding-top: var(--espace-4); border-top: 1px solid var(--gris-vert-clair); }
+.carnet-vide .depart-actions { display: flex; margin-top: var(--espace-4); }
 .carnet > h2 { margin: 0 0 var(--espace-4); font-family: var(--font-titre); font-weight: 650; font-size: var(--taille-4); }
 .carnet-liste { list-style: none; margin: 0 0 var(--espace-6); padding: 0; }
 .carnet-entree { padding: var(--espace-4) 0; border-top: 1px solid var(--gris-vert-clair); }
 .carnet-entree h3 { margin: 0; font-family: var(--font-titre); font-weight: 650; font-size: var(--taille-3); }
 .carnet-entree p { margin: var(--espace-1) 0 0; }
+.carnet-accueil { display: flex; flex-wrap: wrap; align-items: center; gap: var(--espace-1) var(--espace-4); }
 .carnet-marques { display: flex; flex-wrap: wrap; gap: var(--espace-1) var(--espace-4); color: var(--encre-douce); }
 .carnet-note { white-space: pre-wrap; overflow-wrap: anywhere; }
 .carnet-entree .depart-actions { margin-top: var(--espace-2); }

@@ -55,8 +55,13 @@ export function ecranDeLEtat(etat: unknown): Exclude<Ecran, 'liste'> | undefined
   return ecran === 'carte' || ecran === 'carnet' ? ecran : undefined
 }
 
-export function etatDEcran(ecran: Exclude<Ecran, 'liste'>): { ecran: Exclude<Ecran, 'liste'> } {
-  return { ecran }
+/**
+ * L'entrée d'un écran. Elle porte aussi la fiche restée ouverte dans la
+ * liste : deux entrées, l'une sous l'autre, demandaient deux « retours »
+ * pour refermer une fiche rouverte depuis la carte (revue adverse S495).
+ */
+export function etatDEcran(ecran: Exclude<Ecran, 'liste'>, fiche?: string | null): { ecran: Exclude<Ecran, 'liste'>; fiche?: string } {
+  return fiche === undefined || fiche === null ? { ecran } : { ecran, fiche }
 }
 
 /**
