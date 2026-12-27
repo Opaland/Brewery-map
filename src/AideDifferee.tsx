@@ -59,18 +59,20 @@ export function AideDifferee() {
 
   if (ouverte === null) return null
   return (
-    <LimiteDeChargement
-      secours={
-        <PanneauAide onFermer={fermer}>
+    // Le panneau tout de suite, son contenu quand il arrive (S644, #538) : ouvert
+    // au bout de plusieurs secondes, il prenait le focus d'un champ entamé.
+    <PanneauAide onFermer={fermer}>
+      <LimiteDeChargement
+        secours={
           <p role="alert" data-testid="aide-absente">
             {t('L’aide n’a pas pu se charger (connexion, ou nouvelle version publiée) : rechargez la page.')}
           </p>
-        </PanneauAide>
-      }
-    >
-      <Suspense fallback={null}>
-        <Aide {...(ouverte.sujet === undefined ? {} : { sujet: ouverte.sujet })} onFermer={fermer} />
-      </Suspense>
-    </LimiteDeChargement>
+        }
+      >
+        <Suspense fallback={<p role="status">{t('Ouverture de l’aide…')}</p>}>
+          <Aide {...(ouverte.sujet === undefined ? {} : { sujet: ouverte.sujet })} />
+        </Suspense>
+      </LimiteDeChargement>
+    </PanneauAide>
   )
 }

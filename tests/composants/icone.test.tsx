@@ -13,9 +13,9 @@ afterEach(() => {
  * libellé sans jamais le remplacer.
  */
 describe('Icone', () => {
-  it('dessine les dix icônes de la story, et les trois de la barre des écrans (S495)', () => {
+  it('dessine chaque icône connue, et pas une de plus', () => {
     expect([...NOMS_ICONES].sort()).toEqual(
-      ['appeler', 'bieres', 'carnet', 'carte', 'favori', 'favori-vide', 'itineraire', 'liste', 'note', 'partager', 'refermer', 'site', 'visite'].sort(),
+      ['appeler', 'bieres', 'carnet', 'carte', 'favori', 'favori-vide', 'itineraire', 'lieu', 'liste', 'note', 'partager', 'refermer', 'site', 'visite'].sort(),
     )
   })
 

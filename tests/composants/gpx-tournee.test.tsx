@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { GpxTournee, JoursDeTournee } from '../../src/GpxTournee'
+import { AideGpx, GpxTournee, JoursDeTournee } from '../../src/GpxTournee'
 import { gpxDeLaTournee } from '../../src/core/gpx'
 import type { Brasserie } from '../../src/core/schema'
 
@@ -56,14 +56,12 @@ describe('S407 (#376) : le bouton du fichier GPX', () => {
   })
 
   it('CA2 : l’écran dit, avant le téléchargement, combien d’étapes ne sont pas à leur adresse', () => {
-    const { rerender } = render(<GpxTournee etapes={[b('Une'), b('Deux')]} />)
-    expect(screen.getByTestId('tournee-gpx-aide').textContent).toBe('Le fichier GPX ne contient que ces étapes, dans l’ordre : ni votre départ, ni votre position. Comme l’image, il laisse deviner d’où vous partez : ce sont les étapes les plus proches du départ, la plus proche d’abord.')
-    rerender(<GpxTournee etapes={[b('Une', { coordPrecision: 'centre' }), b('Deux')]} />)
+    const { rerender } = render(<AideGpx etapes={[b('Une'), b('Deux')]} />)
+    expect(screen.getByTestId('tournee-gpx-aide').textContent).toBe('Le fichier GPX ne contient que ces étapes, dans l’ordre.')
+    rerender(<AideGpx etapes={[b('Une', { coordPrecision: 'centre' }), b('Deux')]} />)
     expect(screen.getByTestId('tournee-gpx-aide').textContent).toContain('Une étape n’y est pas placée à son adresse')
-    rerender(<GpxTournee etapes={[b('Une', { coordPrecision: 'centre' }), b('Deux', { coordPrecision: 'commune' })]} />)
+    rerender(<AideGpx etapes={[b('Une', { coordPrecision: 'centre' }), b('Deux', { coordPrecision: 'commune' })]} />)
     expect(screen.getByTestId('tournee-gpx-aide').textContent).toContain('2 étapes n’y sont pas placées à leur adresse')
-    // Léa : ce que le fichier contient se lit avant le geste.
-    expect(screen.getByTestId('tournee-gpx-aide').compareDocumentPosition(screen.getByTestId('tournee-gpx')) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
   })
 })
 

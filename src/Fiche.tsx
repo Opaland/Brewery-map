@@ -1,3 +1,4 @@
+import { useRef } from 'react'
 import { ouvrirAide } from './ouvrirAide'
 import { usePartage } from './partager'
 import { Titre } from './Titre'
@@ -43,6 +44,21 @@ const aideSignalement = () =>
   `${t('Ouvre GitHub dans un nouvel onglet, avec la fiche déjà recopiée. Il faut un compte GitHub (gratuit).')} ${t(SANS_COMPTE)} ${t('Votre signalement sera public, sous votre nom de compte. Seule la fiche est transmise : ni votre position, ni vos favoris.')} ${t(SUITE_SIGNALEMENT)}`
 
 /**
+ * Un bouton au libellé court pour l'œil, au nom complet pour qui écoute
+ * (S646) : à quatre par rangée, « Visitée le 27 décembre 2026 — retirer cette
+ * visite » coupait ses mots. Le nom contient le mot affiché, pour qui commande
+ * à la voix (WCAG 2.5.3) : `tests/e2e/fiche-actions.spec.ts` le vérifie.
+ */
+function Court({ nom, children }: { nom: string; children: string }) {
+  return (
+    <>
+      <span className="lecteur-seul">{nom}</span>
+      <span aria-hidden="true">{children}</span>
+    </>
+  )
+}
+
+/**
  * Partager une fiche (S27) : le menu de partage du téléphone, ou le lien
  * copié. Le lien ne porte que le nom (`core/partage.ts`).
  */
@@ -54,7 +70,7 @@ function BoutonPartager({ nom }: { nom: string }) {
   }
   return (
     <>
-      <button type="button" onClick={partager} data-testid="bouton-partager">
+      <button type="button" className="fiche-tuile" onClick={partager} data-testid="bouton-partager">
         <Icone nom="partager" />
         {t('Partager')}
         <span className="lecteur-seul"> {nom}</span>
@@ -260,6 +276,7 @@ export function Fiche({
   favori,
   onBasculerFavori,
   visite,
+  retiree,
   onBasculerVisite,
   note,
   onEcrireNote,
@@ -270,7 +287,10 @@ export function Fiche({
   favori: boolean
   onBasculerFavori: () => void
   visite: string | undefined
-  onBasculerVisite: () => void
+  /** Le jour d'une visite qu'on vient de retirer : la noter de nouveau écrirait aujourd'hui. */
+  retiree: string | undefined
+  /** `date` : celle d'une visite retirée par erreur, qu'on remet. */
+  onBasculerVisite: (date?: string) => void
   note: string
   onEcrireNote: (texte: string) => void
   onImprimer: () => void
@@ -281,6 +301,7 @@ export function Fiche({
   const titre = `${idFiche(brasserie.n)}-titre`
   const origine = enActivite(brasserie) ? origineDuNumero(brasserie) : undefined
   const idYAller = `${idFiche(brasserie.n)}-y-aller`
+  const boutonVisite = useRef<HTMLButtonElement>(null)
   return (
     <section className="fiche" id={idFiche(brasserie.n)} aria-labelledby={titre} data-testid="fiche">
       <Titre className="lecteur-seul" id={titre}>
@@ -310,6 +331,9 @@ export function Fiche({
         aria-label={t('Actions pour {nom}', { nom: brasserie.n })}
         data-testid="fiche-actions"
       >
+        {/* Deux rangées sur téléphone (S646, #473) : partir et appeler, puis
+            les tuiles. Le retour à la ligne est dans la feuille de style :
+            l'ordre du document reste celui de la lecture. */}
         {/* Fermée, « Y aller » reste (choix de Cédric) mais à l'allure
             secondaire : la fiche n'y invite plus (S467, #418). */}
         <a
@@ -333,11 +357,11 @@ export function Fiche({
         {brasserie.contact?.tel !== undefined && enActivite(brasserie) && (
           <a className="bouton-action" href={lienTelephone(brasserie.contact.tel)}>
             <Icone nom="appeler" />
-            {t('Appeler le {tel}', { tel: brasserie.contact.tel })}
+            <Court nom={t('Appeler le {tel}', { tel: brasserie.contact.tel })}>{brasserie.contact.tel}</Court>
           </a>
         )}
         {brasserie.contact?.site !== undefined && (
-          <LienExterne className="bouton-action" href={brasserie.contact.site}>
+          <LienExterne className="bouton-action fiche-tuile" href={brasserie.contact.site}>
             <Icone nom="site" />
             {t('Site')}
             <span className="lecteur-seul">
@@ -351,20 +375,54 @@ export function Fiche({
           Le libellé dit l'action, sans `aria-pressed` : les deux ensemble
           s'annonçaient « Retirer…, activé », contradictoire (revue code S9).
         */}
-        <button type="button" onClick={onBasculerFavori} data-testid="bouton-favori">
+        <button type="button" className="fiche-tuile" onClick={onBasculerFavori} data-testid="bouton-favori">
           <Icone nom={favori ? 'favori' : 'favori-vide'} />
-          {favori ? t('Retirer de mes favoris') : t('Ajouter à mes favoris')}
-          {pour}
+          <Court nom={`${favori ? t('Retirer de mes favoris') : t('Ajouter à mes favoris')} ${brasserie.n}`}>{t('Favori')}</Court>
         </button>
         {/* Mon carnet (S35) : le jour seulement, gardé sur l'appareil. */}
-        <button type="button" onClick={onBasculerVisite} data-testid="bouton-visite">
-          {visite !== undefined && <Icone nom="visite" />}
-          {visite === undefined
-            ? t('J’y suis allé·e')
-            : t('Visitée le {date} — retirer cette visite', { date: libelleVerification(visite) })}
-          {pour}
+        <button type="button" className="fiche-tuile"
+          ref={boutonVisite}
+          onClick={() => {
+            onBasculerVisite()
+          }}
+          data-testid="bouton-visite"
+        >
+          <Icone nom={visite === undefined ? 'lieu' : 'visite'} />
+          {visite === undefined ? (
+            <>
+              {t('J’y suis allé·e')}
+              {pour}
+            </>
+          ) : (
+            <Court nom={`${t('Visitée le {date} — retirer cette visite', { date: libelleVerification(visite) })} ${brasserie.n}`}>{t('Visitée')}</Court>
+          )}
         </button>
         <BoutonPartager nom={brasserie.n} />
+        {/* « Visitée » est un mot d'état : le toucher retire la visite. Son
+            jour se lit ici, et se remet (revue Marie, S646). */}
+        {visite !== undefined ? (
+          <p className="fiche-aide" data-testid="visite-jour">
+            {t('Visitée le {date}', { date: libelleVerification(visite) })}
+          </p>
+        ) : (
+          retiree !== undefined && (
+            <p className="fiche-aide" data-testid="visite-retiree">
+              {t('Visite du {date} retirée.', { date: libelleVerification(retiree) })}{' '}
+              <button
+                type="button"
+                className="lien-bouton"
+                onClick={() => {
+                  onBasculerVisite(retiree)
+                  boutonVisite.current?.focus()
+                }}
+                data-testid="visite-remettre"
+              >
+                {t('La remettre')}
+                {pour}
+              </button>
+            </p>
+          )
+        )}
       </div>
       {/* Un office de tourisme n'est pas la brasserie : le nom du site le dit
           sans liste d'offices à tenir (S560, #257, Bernard). */}

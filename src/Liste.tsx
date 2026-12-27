@@ -8,6 +8,7 @@ import { etatDeLaLigne } from './core/horaires'
 import { horairesALireEnFiche, idFiche, libelleVerification } from './core/fiche'
 import { noteCitee, noteDeLigne } from './core/osm-france'
 import { GROUPES, titreDuGroupe, type Groupe, type Moment, type Resultat } from './core/recherche'
+import type { Visite } from './core/preferences'
 import type { Brasserie } from './core/schema'
 import { useMinute } from './crochets'
 import { Fiche } from './Fiche'
@@ -41,7 +42,8 @@ interface Props {
   onBasculerFavori: (nom: string) => void
   /** Mon carnet (S35) : nom → date de la visite (AAAA-MM-JJ). */
   visites?: ReadonlyMap<string, string>
-  onBasculerVisite?: (nom: string) => void
+  onBasculerVisite?: (nom: string, date?: string) => void
+  visiteRetiree?: Visite | undefined
   /** Mes notes (S36) : nom → texte. */
   notes?: ReadonlyMap<string, string>
   onEcrireNote?: (nom: string, texte: string) => void
@@ -61,6 +63,7 @@ export function Liste({
   onBasculerFavori,
   visites = new Map<string, string>(),
   onBasculerVisite = () => undefined,
+  visiteRetiree,
   notes = new Map<string, string>(),
   onEcrireNote = () => undefined,
   onImprimer = () => undefined,
@@ -243,8 +246,9 @@ export function Liste({
               onBasculerFavori(brasserie.n)
             }}
             visite={visite}
-            onBasculerVisite={() => {
-              onBasculerVisite(brasserie.n)
+            retiree={visiteRetiree?.nom === brasserie.n ? visiteRetiree.date : undefined}
+            onBasculerVisite={(date) => {
+              onBasculerVisite(brasserie.n, date)
             }}
             note={notes.get(brasserie.n) ?? ''}
             onEcrireNote={(texte) => {

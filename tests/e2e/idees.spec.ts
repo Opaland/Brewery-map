@@ -59,6 +59,19 @@ test('ma tournée : deux favoris, un lien Google Maps sans le départ', async ({
   const aVerifier = page.getByTestId('tournee-a-verifier')
   await expect(aVerifier).toHaveText(`À vérifier dans Google Maps avant de partir, car cette carte n’en situe pas l’adresse : ${nonVerifiees.join(', ')}.`)
   expect((await aVerifier.boundingBox())?.y ?? Infinity).toBeLessThan((await lien.boundingBox())?.y ?? -Infinity)
+  // S649 : les deux gestes ensemble, après la réserve de vie privée, à la vue.
+  await page.setViewportSize({ width: 360, height: 800 })
+  const [image, gpxB, reserve] = await Promise.all(['tournee-image', 'tournee-gpx', 'tournee-vie-privee'].map((id) => page.getByTestId(id).boundingBox()))
+  expect(image?.y).toBe(gpxB?.y)
+  expect((reserve?.y ?? Infinity) + (reserve?.height ?? 0)).toBeLessThan(image?.y ?? 0)
+  await expect(page.getByTestId('tournee-vie-privee')).toContainText('il se devine : ce sont les étapes les plus proches, la plus proche d’abord. Google Maps, lui, part de votre position s’il y a accès.')
+  // Le détail est replié, avant les boutons ; ouvert, il dit les étapes approchées.
+  const detail = page.getByTestId('tournee-detail')
+  await expect(page.getByTestId('tournee-gpx-aide')).toBeHidden()
+  await detail.locator('summary').click()
+  await expect(page.getByTestId('tournee-gpx-aide')).toContainText('à un point approché')
+  expect((await detail.boundingBox())?.y ?? Infinity).toBeLessThan((await page.getByTestId('tournee-gpx').boundingBox())?.y ?? 0)
+  await detail.locator('summary').click()
   const requetes: string[] = []
   page.on('request', (r) => requetes.push(r.url()))
   const [fichier] = await Promise.all([page.waitForEvent('download'), page.getByTestId('tournee-gpx').click()])
@@ -70,6 +83,8 @@ test('ma tournée : deux favoris, un lien Google Maps sans le départ', async ({
   expect([...gpx.matchAll(/ lat="/g)]).toHaveLength(4)
   expect(gpx).not.toContain('<time>')
   await expect(page.getByTestId('tournee-gpx-etat')).toContainText('enregistrée dans vos téléchargements')
+  // L'état se dit sous les boutons, sans les séparer.
+  expect((await page.getByTestId('tournee-image').boundingBox())?.y).toBe((await page.getByTestId('tournee-gpx').boundingBox())?.y)
   expect(requetes.filter((u) => !u.startsWith('blob:'))).toEqual([])
 })
 
@@ -273,6 +288,10 @@ test.describe('ma tournée en image (S34)', () => {
     expect(readFileSync(chemin).subarray(1, 4).toString()).toBe('PNG')
     expect(statSync(chemin).size).toBeGreaterThan(20_000)
     await expect(page.getByTestId('tournee-image-etat')).toHaveText('Image enregistrée dans vos téléchargements.')
+    // S649 : ce qui est dit de l'image vient sous les deux boutons, pas entre eux.
+    await page.setViewportSize({ width: 390, height: 844 })
+    await expect.poll(async () => (await page.getByTestId('tournee-image').boundingBox())?.y).toBe((await page.getByTestId('tournee-gpx').boundingBox())?.y)
+    expect((await page.getByTestId('tournee-image-etat').boundingBox())?.y).toBeGreaterThan((await page.getByTestId('tournee-gpx').boundingBox())?.y ?? Infinity)
     const dessines = await page.evaluate(() => (window as unknown as { dessines: string[] }).dessines)
     expect(dessines.at(-1)).toBe('L’abus d’alcool est dangereux pour la santé, à consommer avec modération.')
     expect(requetes).toEqual([])

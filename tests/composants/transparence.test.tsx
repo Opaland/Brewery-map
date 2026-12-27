@@ -47,7 +47,7 @@ describe('la politique publiée', () => {
 
   it.each(['fr', 'en'] as const)('chaque service est nommé dans le texte de confidentialité (%s)', (langue) => {
     choisirLangue(langue)
-    render(<Aide sujet="vie-privee" onFermer={() => undefined} />)
+    render(<Aide sujet="vie-privee" />)
     const texte = screen.getByTestId('confidentialite').textContent
     // Le texte est bien dans la langue voulue : le nom du service étant le
     // même dans les deux, le cas anglais passerait sinon sur le français.

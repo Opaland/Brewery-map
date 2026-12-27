@@ -53,7 +53,7 @@ export function CarteDifferee(props: PropsCarte) {
   if (!proche) {
     return (
       <div ref={repere} className="carte carte-attente" data-testid="carte-en-attente">
-        {t('Carte : elle se charge quand vous faites défiler jusqu’ici.')}
+        {t('Carte : elle se charge quand elle arrive à l’écran.')}
       </div>
     )
   }

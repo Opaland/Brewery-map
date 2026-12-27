@@ -174,10 +174,12 @@ export interface Gabarit {
   description: string
   corps: string
   donnees?: unknown
+  /** La page 404 : servie à toute adresse inconnue, elle n'en a pas à elle (S648). */
+  sansAdresse?: true
 }
 
 /** Le gabarit de toute page statique : brasserie ici, département et sommaire dans `build/pages-departements.ts` (S442). */
-export function gabaritDePage({ chemin, racine, titre, description, corps, donnees }: Gabarit): string {
+export function gabaritDePage({ chemin, racine, titre, description, corps, donnees, sansAdresse }: Gabarit): string {
   const adresse = `${ADRESSE_PUBLIQUE}${chemin}`
   return `<!doctype html>
 <html lang="fr">
@@ -187,15 +189,14 @@ export function gabaritDePage({ chemin, racine, titre, description, corps, donne
 <meta http-equiv="Content-Security-Policy" content="${POLITIQUE_DES_PAGES}">
 <title>${echapper(titre)}</title>
 <meta name="description" content="${echapper(description)}">
-<link rel="canonical" href="${echapper(adresse)}">
+${sansAdresse === true ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${echapper(adresse)}">`}
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#9c4a17">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Mousse de Poche">
 <meta property="og:title" content="${echapper(titre)}">
 <meta property="og:description" content="${echapper(description)}">
-<meta property="og:url" content="${echapper(adresse)}">
-<meta property="og:locale" content="fr_FR">
+${sansAdresse === true ? '' : `<meta property="og:url" content="${echapper(adresse)}">\n`}<meta property="og:locale" content="fr_FR">
 <meta property="og:image" content="${ADRESSE_PUBLIQUE}og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="${racine}icon.svg" type="image/svg+xml">
@@ -216,6 +217,29 @@ ${corps}
 </body>
 </html>
 `
+}
+
+/**
+ * GitHub Pages sert ce fichier pour toute adresse inconnue, avec le statut
+ * 404 (S648). À quelle profondeur, il ne le sait pas : ses liens et sa
+ * feuille sont absolus.
+ */
+export function pageIntrouvable(): PageEcrite {
+  return {
+    chemin: '404.html',
+    contenu: gabaritDePage({
+      chemin: '404.html',
+      racine: ADRESSE_PUBLIQUE,
+      titre: 'Page introuvable — Mousse de Poche',
+      description: 'Cette adresse ne mène à aucune page de Mousse de Poche.',
+      sansAdresse: true,
+      corps: `<h1>Cette page n’existe pas</h1>
+<p>L’adresse est peut-être incomplète, ou la fiche a été retirée. Une brasserie se cherche par son nom ou sa commune dans l’application.</p>
+<p><a class="bouton" href="${ADRESSE_PUBLIQUE}">Ouvrir l’application</a></p>
+<p>${lien(`${ADRESSE_PUBLIQUE}departements/`, 'Voir les brasseries, par département')}</p>
+<p class="aide" lang="en">This page does not exist. ${lien(ADRESSE_PUBLIQUE, 'Open the app')}, it also speaks English.</p>`,
+    }),
+  }
 }
 
 /** « Acheter et consommer sur place », en minuscule dans une phrase. */

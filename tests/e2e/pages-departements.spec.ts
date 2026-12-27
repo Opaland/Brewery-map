@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs'
 import AxeBuilder from '@axe-core/playwright'
+import { type Page } from '@playwright/test'
 import { POLITIQUE_DES_PAGES } from '../../src/core/adresse-de-page'
 import { expect, test } from './position'
 import { promessePrecache } from './precache'
@@ -28,6 +29,7 @@ test.describe('JavaScript coupé', () => {
 
   test('l’index mène à chaque département', async ({ page }) => {
     await page.goto('/departements/')
+    await page.locator('details.sommaire', { hasText: 'Bretagne' }).locator('summary').click()
     await page.getByRole('link', { name: 'Finistère (29)' }).click()
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Brasseries artisanales : Finistère (29)')
   })
@@ -47,6 +49,36 @@ test('la page porte la politique stricte des pages statiques, sans violation ni 
   const r = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze()
   expect(r.violations.map((v) => `${v.id} : ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`)).toEqual([])
   expect(erreurs).toEqual([])
+})
+
+/** Ce qui est replié est ce qu'une sonde oublie (§6quinquies). */
+const deplier = (page: Page) =>
+  page.locator('details.sommaire').evaluateAll((l) => {
+    for (const d of l) (d as HTMLDetailsElement).open = true
+  })
+
+test('S645 : imprimé, le sommaire garde ses départements, replis fermés', async ({ page }) => {
+  await page.goto('/departements/')
+  const lien = page.getByRole('link', { name: 'Finistère (29)' })
+  await expect(lien).toBeHidden()
+  await page.emulateMedia({ media: 'print' })
+  await expect(lien).toBeVisible()
+  expect((await lien.boundingBox())?.height).toBeGreaterThan(10)
+})
+
+test.describe('S645 : le sommaire par région, JavaScript coupé', () => {
+  test.use({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } })
+  test('CA2, CA3 : page courte, un repli s’ouvre et mène au département', async ({ page }) => {
+    await page.goto('/departements/')
+    expect((await page.locator('body').boundingBox())?.height).toBeLessThan(2000)
+    const bretagne = page.locator('details.sommaire', { hasText: 'Bretagne' })
+    await expect(bretagne.getByRole('link', { name: 'Finistère (29)' })).toBeHidden()
+    const titre = bretagne.locator('summary')
+    expect((await titre.boundingBox())?.height).toBeGreaterThanOrEqual(44)
+    await titre.click()
+    await bretagne.getByRole('link', { name: 'Finistère (29)' }).click()
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Brasseries artisanales : Finistère (29)')
+  })
 })
 
 test.describe('S484 : le sommaire des communes, JavaScript coupé', () => {
@@ -161,6 +193,7 @@ test('les pages ne sont pas précachées ; le plan du site est servi', async ({ 
 // S442 : un seul habillage, et les cibles que l'application s'impose.
 test('S442 : dans le sommaire, chaque lien de département fait au moins 44 px de haut', async ({ page }) => {
   await page.goto('/departements/')
+  await deplier(page)
   const hauteurs = await page.locator('ul.colonnes a').evaluateAll((liens) => liens.map((a) => Math.round(a.getBoundingClientRect().height)))
   expect(hauteurs.length).toBeGreaterThan(90)
   expect(hauteurs.filter((h) => h < 44)).toEqual([])
@@ -171,6 +204,7 @@ for (const schema of ['light', 'dark'] as const) {
     await page.emulateMedia({ colorScheme: schema })
     for (const chemin of ['/departements/', '/departements/69/']) {
       await page.goto(chemin)
+      await deplier(page)
       // La feuille est appliquée : le bouton a son fond.
       const fond = await page.locator('a.bouton').first().evaluate((e) => getComputedStyle(e).backgroundColor)
       expect(fond, chemin).not.toBe('rgba(0, 0, 0, 0)')
@@ -184,6 +218,7 @@ test('S442 : le sommaire et la page d’un département tiennent dans 320 px, le
   await page.setViewportSize({ width: 320, height: 640 })
   for (const chemin of ['/departements/', '/departements/69/']) {
     await page.goto(chemin)
+    await deplier(page)
     await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth), { message: chemin }).toBeLessThanOrEqual(320)
     const boite = await page.locator('header a', { hasText: 'Par département' }).boundingBox()
     expect(boite?.height, chemin).toBeGreaterThanOrEqual(44)

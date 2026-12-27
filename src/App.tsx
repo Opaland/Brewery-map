@@ -1,4 +1,6 @@
 import { ouvrirAide } from './ouvrirAide'
+import { AccueilApercu } from './AccueilApercu'
+import { compterApercu } from './core/apercu'
 import { AideDifferee } from './AideDifferee'
 import { flushSync } from 'react-dom'
 import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
@@ -22,6 +24,7 @@ import {
   rayonPourInclure,
   versStockage,
   type Preferences,
+  type Visite,
   VERSION_PREFERENCES,
 } from './core/preferences'
 import {
@@ -719,6 +722,7 @@ export function App({
   const accueilSeul = seulementSurPlace(categories)
 
   const parDepartement = useMemo(() => compterParDepartement(cherchees), [cherchees])
+  const apercu = useMemo(() => compterApercu(fiches, avecOsm ? osm.brasseries : []), [fiches, osm.brasseries, avecOsm])
   // Les nombres du menu suivent les filtres en cours (revue S27, fait en
   // S31). Un département à 0 reste dans le menu : le retirer aurait fait
   // tomber le choix au premier filtre décoché.
@@ -797,6 +801,7 @@ export function App({
   const resultatsDesFiltres = useMemo(() => rechercher(cherchees, criteres), [cherchees, criteres])
   const ficheDuCarnet = vueDuCarnet === null ? undefined : toutes.find((b) => b.n === vueDuCarnet.nom)
   const enVue = ficheDuCarnet !== undefined
+  const nomEnVue = ficheDuCarnet?.n
   const resultats = useMemo(
     () => (ficheDuCarnet === undefined ? resultatsDesFiltres : [{ brasserie: ficheDuCarnet, ...(depart === undefined ? {} : { distanceKm: distanceKm(depart, ficheDuCarnet) }) }]),
     [ficheDuCarnet, resultatsDesFiltres, depart],
@@ -1081,8 +1086,10 @@ export function App({
   useEffect(() => {
     const base = t('Mousse de Poche — brasseries artisanales')
     const nom = !telephone || accueil || ecran === 'liste' ? undefined : ecran === 'carte' ? t('Carte') : t('Mon carnet')
-    document.title = nom === undefined ? base : `${nom} · Mousse de Poche`
-  }, [telephone, accueil, ecran])
+    // Une fiche vue depuis le carnet est seule à l'écran : c'est elle que l'on lit (#525).
+    const montre = nomEnVue ?? nom
+    document.title = montre === undefined ? base : `${montre} · Mousse de Poche`
+  }, [telephone, accueil, ecran, nomEnVue])
   const etatFiltres: EtatFiltres = {
     categories,
     favorisSeulement,
@@ -1117,7 +1124,11 @@ export function App({
    * l'autre onglet réécrivait ses réglages et défaisait l'effacement (revue
    * adverse S24).
    */
+  // La visite qu'on vient de retirer, à remettre à son jour. Ici et non dans la
+  // fiche : « Tout effacer » l'efface aussi (Léa, S646).
+  const [visiteRetiree, setVisiteRetiree] = useState<Visite>()
   const remettreAZero = useCallback(() => {
+    setVisiteRetiree(undefined)
     const d = PREFERENCES_DEFAUT
     dejaGarde.current = JSON.stringify(versStockage(d))
     tenirPourPartage(d)
@@ -1167,9 +1178,10 @@ export function App({
       })
   }
 
-  const basculerUneVisite = (nom: string) => {
+  const basculerUneVisite = (nom: string, date = dateDuJour(new Date())) => {
+    setVisiteRetiree(visites.find((v) => v.nom === nom))
     const retrait = visites.some((v) => v.nom === nom)
-    setVisites((avant) => basculerVisite(avant, nom, dateDuJour(new Date())))
+    setVisites((avant) => basculerVisite(avant, nom, date))
     if (!retrait) stockage.proteger()
     setAnnonce(retrait ? t('« {nom} » retirée de vos visites.', { nom }) : t('« {nom} » marquée comme visitée.', { nom }), signatureCriteres)
   }
@@ -1478,7 +1490,7 @@ export function App({
       )}
       {/* Sur ordinateur, trois zones côte à côte (S565, #346). La vue d'une
           fiche du carnet n'a pas de filtres : deux suffisent. */}
-      <main className={accueil || enVue ? undefined : 'zones'}>
+      <main className={accueil ? 'accueil' : enVue ? undefined : 'zones'}>
       {enVue && !cache('liste') && (
         <div className="retour-carnet depart-actions">
           <button type="button" onClick={() => { quitterLaVue('carnet') }} data-testid="revenir-carnet">
@@ -2035,6 +2047,7 @@ export function App({
             onBasculerFavori={basculerUnFavori}
             visites={datesDeVisite}
             onBasculerVisite={basculerUneVisite}
+            visiteRetiree={visiteRetiree}
             notes={textesDeNote}
             onEcrireNote={(nom, texte) => {
               setNotes((avant) => ecrireNote(avant, nom, texte))
@@ -2130,6 +2143,8 @@ export function App({
       </div>
       </div>
       )}
+      {/* Une fois tout arrivé : un nombre qui grimpe sous les yeux ne dit rien (S643). */}
+      {accueil && suite.etat === 'pret' && osm.etat === 'pret' && <AccueilApercu apercu={apercu} />}
       </main>
 
       {affichette !== null && (
