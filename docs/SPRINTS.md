@@ -3503,6 +3503,6 @@ Réponse de Cédric du 26/12, « Oui, `id` figé ». Chaque fiche de `data/` por
 
 Sur téléphone (moins de 900 px), trois écrans, un à la fois, par une barre fixée en bas : la liste et ses filtres, la carte seule, le carnet. La carte s'atteint en un geste au lieu de faire défiler toute la liste. « Mon carnet » liste chaque brasserie favorite, visitée ou notée (`src/core/carnet.ts`), avec la note en entier et « Voir la fiche » ; la tournée, le partage en texte, la sauvegarde et l'effacement y vivent, et « Plus de filtres » ne garde que des filtres. Le geste « retour » ramène à la liste (`src/core/retour.ts`). Sur ordinateur, pas de barre : le carnet est une partie de la page. Le bouton « Carte » de la barre du compte et le crochet `useCarteEnVue` disparaissent. Story : `docs/stories/S495.md`.
 
-## S501 — « Carnet » n'a plus qu'un sens *(27/12, #524)*
+## S561 — « Carnet » n'a plus qu'un sens *(27/12, #524)*
 
 L'écran « Mon carnet » (S495) réunit favoris, visites et notes ; ailleurs, « carnet » voulait encore dire visites et notes seulement : avec un favori et aucune visite, l'écran montrait une brasserie et la case disait « Votre carnet est vide ». Les textes disent maintenant « visitées ou notées » ou « visites », en français et en anglais, tenus par `tests/unit/un-seul-carnet.test.ts`. Les noms internes et les clés du stockage ne changent pas.

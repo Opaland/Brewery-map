@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { EN } from '../../src/textes/en'
 
 /**
- * S501 (#524) : « carnet » nomme l'écran qui réunit favoris, visites et
+ * S561 (#524) : « carnet » nomme l'écran qui réunit favoris, visites et
  * notes ; plus jamais les visites seules. `EN` porte chaque texte de
  * l'interface (`i18n.test.ts` le garantit) : ses clés suffisent.
  */
@@ -11,7 +11,7 @@ const textes = Object.entries(EN)
 /**
  * Tout ce qui dit « carnet », en toutes lettres. Un texte de plus se relit
  * ici : nomme-t-il bien l'écran, ou ce qu'il réunit ? Une liste de formules
- * interdites laissait passer les autres (revue adverse S501).
+ * interdites laissait passer les autres (revue adverse S561).
  */
 const RELUS = [
   'Mon carnet, une sauvegarde',
@@ -26,7 +26,7 @@ const RELUS = [
   'Une seule fiche, ouverte depuis votre carnet.',
 ]
 
-describe('« carnet » n’a qu’un sens (S501)', () => {
+describe('« carnet » n’a qu’un sens (S561)', () => {
   it('chaque texte qui dit « carnet » a été relu : il nomme l’écran, ou ce qu’il réunit', () => {
     const trouves = textes.map(([fr]) => fr).filter((fr) => /carnet/i.test(fr))
     expect(trouves.sort()).toEqual([...RELUS].sort())
