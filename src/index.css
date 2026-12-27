@@ -292,6 +292,17 @@ a { color: inherit; }
   /* Rien à montrer : la phrase qui le dit en tête, pas sous un grand vide. */
   .zones .contenu-vide .barre-compte { align-self: start; position: static; margin: 0; border-top: 0; }
 }
+/* 70 em : en dessous, les choix et l'encart se serrent. */
+@container page (min-width: 70em) {
+  .accueil { display: grid; grid-template-columns: minmax(0, 42rem) minmax(0, 1fr); column-gap: var(--espace-8); align-items: start; }
+  .accueil > * { grid-column: 1; }
+  .accueil > .accueil-apercu { display: grid; justify-items: start; gap: var(--espace-6); grid-column: 2; grid-row: 1 / span 3; margin-top: var(--espace-7); padding: var(--espace-7); border-left: 1px solid var(--gris-vert-clair); }
+  .accueil-apercu > * { margin: 0; }
+  .accueil-apercu h2 { font-family: var(--font-titre); font-size: var(--taille-5); text-wrap: balance; }
+  .accueil-apercu ul { display: grid; gap: var(--espace-4); width: min(100%, 24rem); padding: 0; list-style: none; }
+  .accueil-apercu li { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: var(--espace-4); }
+  .accueil-apercu strong { font-variant-numeric: tabular-nums; }
+}
 /* À l'impression, la disposition d'avant : les filtres collés étaient coupés. */
 @media print {
   .page { container: none; }
@@ -503,6 +514,18 @@ summary { display: list-item; min-height: 44px; padding: var(--espace-6) 0; line
    Appeler, Site) ont l'allure des boutons voisins. */
 .fiche-actions { margin-bottom: var(--espace-6); }
 .depart-actions .bouton-action { text-decoration: none; gap: 0; }
+/* Deux rangées (S646, #473 : il y en avait quatre à 390 px, 200 px de haut).
+   La première, « Y aller » et « Appeler » ; la seconde, des tuiles, l'icône
+   au-dessus du mot. L'élément vide fait le retour à la ligne : `order` ne
+   change pas l'ordre peint, qui reste celui du document. */
+.fiche-actions::before { content: ''; order: 1; flex-basis: 100%; }
+.fiche-actions > .bouton-action:not(.fiche-tuile) { flex: 1 1 auto; justify-content: center; padding: 0 var(--espace-4); }
+.fiche-actions > .fiche-aide { order: 3; flex-basis: 100%; }
+/* Vide, l'état du partage prenait un espace de plus. Pas `display: none` : une
+   région absente n'annonce pas sa première phrase. */
+.fiche-actions > .fiche-aide:empty { position: absolute; }
+/* Copier la fiche ne doit pas rendre deux fois « Favori » (S646). */
+.fiche-actions > .bouton-action > .lecteur-seul, .fiche-tuile > .lecteur-seul { user-select: none; }
 .fiche-repli-final { margin-top: var(--espace-6); }
 
 /* Nouvelle version prête (revue globale S22). */
@@ -518,6 +541,9 @@ summary { display: list-item; min-height: 44px; padding: var(--espace-6) 0; line
 }
 
 .tournee { display: grid; gap: var(--espace-2); }
+/* L'état d'un geste vient sous les deux boutons ; vide, il ne prend pas de place (S649). */
+.tournee .depart-actions > [role='status'] { order: 1; flex-basis: 100%; }
+.tournee .depart-actions > [role='status']:empty { position: absolute; }
 
 /* Légende de la carte (S27). */
 .legende-carte {
@@ -736,6 +762,8 @@ summary { display: list-item; min-height: 44px; padding: var(--espace-6) 0; line
 .depart-a-choisir { border: 1px solid var(--encre); }
 /* « Par où commencer ? » seul (S488) : une colonne, pas les trois des filtres. */
 .page .filtres-accueil { columns: auto; max-width: 42rem; }
+/* Ce qu'on va trouver, à côté (S643) : seulement quand la place y est. */
+.accueil-apercu { display: none; }
 .annonce-accueil { margin: 0; }
 /* Ce qui vient d'être fait (« tout effacer ») se lit sans défiler (S495). */
 .annonce-accueil:not(:empty) { position: sticky; bottom: 0; z-index: 2; padding: var(--espace-4) 0; font-weight: 600; background: var(--papier); border-top: 1px solid var(--gris-vert-clair); }
@@ -753,7 +781,8 @@ summary { display: list-item; min-height: 44px; padding: var(--espace-6) 0; line
    - principal : la même, pleine au cuivre (« Autour de moi », la tournée,
      l'affichette, « Appeler ») ;
    - lien : souligné, sans boîte (`.lien-bouton`).
-   Deux cas à part : les boutons de l'en-tête, en voile sur le cuivre, et un
+   Trois cas à part : la tuile de la fiche (S646), le secondaire en colonne ;
+   les boutons de l'en-tête, en voile sur le cuivre, et un
    raccourci actif, plein à l'encre (un état, pas une allure).
    L'audit du 26/12 en comptait neuf ; `tests/unit/boutons-css.test.ts`
    tient la liste des règles qui peignent un bouton, et
@@ -785,6 +814,24 @@ button:disabled { opacity: 0.75; border-style: dashed; cursor: not-allowed; }
   border-color: var(--cuivre);
   color: var(--texte-sur-cuivre);
 }
+/* La tuile (S646) : le secondaire en colonne, l'icône au-dessus du mot, pour
+   quatre actions côte à côte sur un téléphone. */
+.fiche-actions > .fiche-tuile {
+  order: 2;
+  flex: 1 1 3.75rem;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--espace-1);
+  padding: var(--espace-4) var(--espace-2);
+  border-radius: var(--rayon-md);
+  font-size: var(--taille-1);
+  line-height: 1.2;
+  text-align: center;
+  /* Un mot ne se coupe pas : la tuile s'élargit, ou passe à la rangée suivante. */
+  overflow-wrap: normal;
+}
+.fiche-actions > .fiche-tuile .icone { width: 1.5em; height: 1.5em; margin-inline-end: 0; }
 /* Un lien qui a l'allure d'un bouton : Ma tournée (S27), l'affichette. */
 .bouton-lien {
   display: inline-flex;
@@ -1307,6 +1354,8 @@ html:has(.retour-carnet) { scroll-padding-top: 4rem; }
 .aide {
   width: min(40rem, calc(100vw - 2 * var(--espace-4)));
   max-height: calc(100dvh - 2 * var(--espace-4));
+  /* Calé en haut : centré, il se déplaçait quand son contenu arrive ou se déplie, « Fermer » sous le doigt. */
+  margin-top: var(--espace-4);
   padding: 0;
   border: 1px solid var(--gris-vert-clair);
   border-radius: var(--rayon-lg);

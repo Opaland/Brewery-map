@@ -179,27 +179,47 @@ for (const theme of ['light', 'dark'] as const) {
   })
 }
 
-test('S616 (#538) : l’aide arrivée trop tard ne prend pas le clavier à qui tape', async ({ page }) => {
-  let livrer = () => {}
-  const attente = new Promise<void>((r) => (livrer = r))
-  let demandee = false
-  await page.route(/\/assets\/Aide-.*\.js$/, async (route) => {
-    demandee = true
-    await attente
-    await route.continue()
+test.describe('S644 (#538) : l’aide lente à arriver', () => {
+  // Le service worker répondrait à la place du réseau.
+  test.use({ serviceWorkers: 'block' })
+  test('CA1, CA2 : le panneau s’ouvre tout de suite, et ne prend plus le focus d’un champ', async ({ page }) => {
+    let livrer: () => void = () => undefined
+    const attente = new Promise<void>((r) => { livrer = r })
+    await page.route(/\/assets\/Aide-[^/]+\.js$/, async (route) => {
+      await attente
+      await route.continue()
+    })
+    const bouton = page.getByTestId('ouvrir-aide')
+    await bouton.click()
+    await expect(page.getByTestId('aide')).toContainText('Ouverture de l’aide…')
+    await page.getByTestId('fermer-aide').click()
+    await expect(bouton).toBeFocused()
+    // Rouverte sur une entrée précise, le contenu arrive panneau ouvert.
+    await ouvrirDepart(page)
+    await page.getByTestId('voir-vie-privee').click()
+    await expect(page.getByTestId('aide')).toContainText('Ouverture de l’aide…')
+    livrer()
+    await expect.poll(() => entree(page)).toBe('vie-privee')
+    await page.keyboard.press('Escape')
+    await expect(page.getByTestId('voir-vie-privee')).toBeFocused()
   })
-  const avant = await page.evaluate(() => JSON.stringify(window.history.state))
-  await page.getByTestId('ouvrir-aide').click()
-  await expect.poll(() => demandee).toBe(true)
-  const champ = page.getByTestId('recherche')
-  await champ.fill('Nin')
-  livrer()
-  // L'aide renonce : son entrée d'historique s'en va avec elle.
-  await expect.poll(() => page.evaluate(() => JSON.stringify(window.history.state))).toBe(avant)
-  await page.keyboard.type('kasi')
-  await expect(champ).toHaveValue('Ninkasi')
-  await expect(page.getByTestId('aide')).toHaveCount(0)
-  // Le geste suivant l'ouvre : le fichier est là.
-  await page.getByTestId('ouvrir-aide').click()
-  await expect(page.getByTestId('aide')).toBeVisible()
+  test('CA1 : refermée avant l’arrivée du contenu, elle ne se rouvre pas et laisse la frappe', async ({ page }) => {
+    let livrer: () => void = () => undefined
+    const attente = new Promise<void>((r) => { livrer = r })
+    await page.route(/\/assets\/Aide-[^/]+\.js$/, async (route) => {
+      await attente
+      await route.continue()
+    })
+    await page.getByTestId('ouvrir-aide').click()
+    await page.getByTestId('fermer-aide').click()
+    const recherche = page.getByTestId('recherche')
+    await recherche.pressSequentially('nin')
+    const arrive = page.waitForResponse(/\/assets\/Aide-/)
+    livrer()
+    await (await arrive).finished()
+    await recherche.pressSequentially('kasi')
+    await expect(recherche).toHaveValue('ninkasi')
+    await expect(recherche).toBeFocused()
+    await expect(page.getByTestId('aide')).toHaveCount(0)
+  })
 })

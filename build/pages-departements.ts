@@ -11,7 +11,7 @@ import { dateDesDonnees, DOSSIER_DES_DONNEES } from '../src/core/donnees-ouverte
 import { formaterCreneaux, JOURS, libellePeriode, phraseFermeture, type Bloc } from '../src/core/horaires.ts'
 import { ADRESSE_PUBLIQUE, cheminDeBrasserie, gabaritDePage, identifiantDAdresse, pastilleDeCategorie } from '../src/core/pages.ts'
 import { lienDeFiche } from '../src/core/partage.ts'
-import { regionDe } from '../src/core/regions.ts'
+import { regionConnue } from '../src/core/regions.ts'
 import type { Brasserie } from '../src/core/schema.ts'
 
 /**
@@ -37,6 +37,20 @@ export const ORIGINE_PUBLIEE = ADRESSE_PUBLIQUE
 export const DOSSIER = 'departements'
 
 const NOMS: ReadonlyMap<string, string> = new Map((liste as readonly { code: string; nom: string }[]).map((d) => [d.code, d.nom]))
+
+/** Un code que le Code officiel géographique ne connaît pas reste au sommaire, en dernier. */
+const SANS_REGION = 'Autres'
+
+/** Les départements d'une page, par région (S645), dans l'ordre alphabétique des régions. */
+export function parRegion(codes: readonly string[]): Map<string, string[]> {
+  const groupes = new Map<string, string[]>()
+  for (const code of codes) {
+    const region = regionConnue(code) ?? SANS_REGION
+    groupes.set(region, [...(groupes.get(region) ?? []), code])
+  }
+  const rang = (region: string) => (region === SANS_REGION ? 1 : 0)
+  return new Map([...groupes.entries()].sort(([a], [b]) => rang(a) - rang(b) || a.localeCompare(b, 'fr')))
+}
 
 /** « Rhône (69) » ; le code seul si le Code officiel géographique ne le connaît pas. */
 export function nomDuDepartement(code: string): string {
@@ -178,8 +192,9 @@ function listeDesDepartements(groupes: readonly (readonly [string, readonly Bras
 
 /** Les autres départements de la région (S660) ; rien quand il n'y en a pas. */
 function ailleursEnRegion(code: string, groupes: ReadonlyMap<string, readonly Brasserie[]>): string {
-  const autres = [...groupes].filter(([c]) => c !== code && regionDe(c) === regionDe(code))
-  return autres.length === 0 ? '' : `<h2>Ailleurs en région ${echapper(regionDe(code))}</h2>\n${listeDesDepartements(autres, '../')}`
+  const region = regionConnue(code)
+  const autres = [...groupes].filter(([c]) => c !== code && region !== undefined && regionConnue(c) === region)
+  return region === undefined || autres.length === 0 ? '' : `<h2>Ailleurs en région ${echapper(region)}</h2>\n${listeDesDepartements(autres, '../')}`
 }
 
 function pageDuDepartement(code: string, fiches: readonly Brasserie[], groupes: ReadonlyMap<string, readonly Brasserie[]>): Page {
@@ -236,17 +251,22 @@ function pageDuDepartement(code: string, fiches: readonly Brasserie[], groupes: 
 
 function pageIndex(groupes: ReadonlyMap<string, readonly Brasserie[]>): Page {
   const total = [...groupes.values()].reduce((s, g) => s + g.length, 0)
-  // Par région (S660, #466) : 94 lignes d'affilée ne se parcouraient pas.
-  const regions = new Map<string, [string, readonly Brasserie[]][]>()
-  for (const [code, fiches] of groupes) regions.set(regionDe(code), [...(regions.get(regionDe(code)) ?? []), [code, fiches]])
-  const parRegion = [...regions]
-    .sort(([a], [b]) => a.localeCompare(b, 'fr'))
-    .map(([nom, liste]) => `<h2>${echapper(nom)} <span class="douce">· ${String(liste.reduce((n, [, g]) => n + g.length, 0))}</span></h2>\n${listeDesDepartements(liste, '')}`)
+  const nombre = (code: string) => groupes.get(code)?.length ?? 0
+  // Un repli par région (S645, #466) : la liste nue faisait six écrans de
+  // téléphone. Écartés : des titres, qui l'allongeaient encore ; un seul repli.
+  const blocs = [...parRegion([...groupes.keys()]).entries()].map(([region, codes]) => {
+    const brasseries = codes.reduce((s, c) => s + nombre(c), 0)
+    // Espace insécable : le nombre ne quitte pas son mot en fin de ligne.
+    const compte = `${String(brasseries)}\u00a0${brasseries === 1 ? 'brasserie' : 'brasseries'}`
+    const lignes = codes.map((code) => `<li><a href="${code}/">${echapper(nomDuDepartement(code))}</a> <span class="douce">· ${String(nombre(code))}</span></li>`)
+    return `<details class="sommaire">\n<summary>${echapper(region)} <span class="douce">· ${compte}</span></summary>\n<ul class="colonnes">\n${lignes.join('\n')}\n</ul>\n</details>`
+  })
   const corps = [
     '<h1>Les brasseries artisanales, département par département</h1>',
     `<p>${String(total)} brasseries dans ${String(groupes.size)} départements. Pour chacune, Mousse de Poche dit si l’on peut y acheter, y boire sur place, ou si ce n’est pas encore établi.</p>`,
     '<p><a class="bouton" href="../">Voir la carte et ce qui est ouvert maintenant</a></p>',
-    ...parRegion,
+    '<h2>Choisir sa région</h2>',
+    ...blocs,
     `<p class="douce"><a href="../${DOSSIER_DE_LA_COUVERTURE}/">Ce que la carte sait, département par département</a> : pour combien de brasseries les horaires, le téléphone et les bières sont connus.</p>`,
   ].join('\n')
   return {

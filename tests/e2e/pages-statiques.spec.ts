@@ -144,3 +144,33 @@ test.describe('une page statique', () => {
     await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320)
   })
 })
+
+test('S648 : la page 404 est écrite par le build, tient sur un téléphone, et n’est pas précachée', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 })
+  // `vite preview` rend l'application à une adresse inconnue : le fichier est lu par son nom.
+  await page.goto('/404.html')
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Cette page n’existe pas')
+  await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320)
+  expect(readFileSync('dist/sw.js', 'utf8')).not.toContain('404.html')
+})
+
+test.describe('S648, CA5 : l’application déjà ouverte', () => {
+  test.use({ serviceWorkers: 'allow' })
+  test('une adresse inconnue rend la 404 du serveur, pas l’application blanche', async ({ page, context }) => {
+    await page.goto('/')
+    await page.evaluate(async () => {
+      await navigator.serviceWorker.ready
+      if (navigator.serviceWorker.controller === null) await new Promise((ok) => { navigator.serviceWorker.addEventListener('controllerchange', ok, { once: true }) })
+    })
+    // Ce que Pages répond, et que `vite preview` ne sait pas faire. La requête vient du service worker.
+    let vue = false
+    await context.route(/\/nexistepas\/$/, async (r) => {
+      if (r.request().serviceWorker() !== null) vue = true
+      await r.fulfill({ status: 404, contentType: 'text/html', body: readFileSync('dist/404.html', 'utf8') })
+    })
+    const r = await page.goto('/nexistepas/')
+    expect(r?.status()).toBe(404)
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Cette page n’existe pas')
+    expect(vue).toBe(true)
+  })
+})

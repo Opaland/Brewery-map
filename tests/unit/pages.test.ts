@@ -1,15 +1,15 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { DOSSIER, pagesDepartements } from '../../build/pages-departements'
+import { pagesDepartements } from '../../build/pages-departements'
 import { propositionSchema } from '../../src/core/curation'
 import {
   ADRESSE_PUBLIQUE,
-  DOSSIER_DES_BRASSERIES,
   donneesStructurees,
   echapper,
   identifiantDAdresse,
   jsonPourScript,
   pageDeBrasserie,
+  pageIntrouvable,
   pastilleDeCategorie,
   cheminDeBrasserie,
   pagesDeBrasseries,
@@ -250,10 +250,31 @@ describe('l’ensemble des pages (CA7)', () => {
   it('l’adresse publique est celle qu’index.html annonce', () => {
     expect(readFileSync('index.html', 'utf8')).toContain(`<meta property="og:url" content="${ADRESSE_PUBLIQUE}" />`)
   })
+})
 
-  // §4ter : le service worker écrit ces deux dossiers à la main (il ne peut rien importer).
-  it('le service worker nomme les dossiers des pages statiques', () => {
-    // Données ouvertes comprises (S408) : la liste entière est tenue par `tests/unit/donnees-ouvertes.test.ts`.
-    expect(readFileSync('public/sw.js', 'utf8')).toContain(`/^(${DOSSIER}|${DOSSIER_DES_BRASSERIES}|`)
+describe('S648 : la page 404', () => {
+  const { chemin, contenu } = pageIntrouvable()
+
+  it('CA1 : servie par Pages sous ce nom, elle ramène à l’application et aux départements, en deux langues', () => {
+    expect(chemin).toBe('404.html')
+    expect(contenu).toContain('<h1>Cette page n’existe pas</h1>')
+    expect(contenu).toContain(`<a class="bouton" href="${ADRESSE_PUBLIQUE}">Ouvrir l’application</a>`)
+    expect(contenu).toContain('lang="en">This page does not exist.')
+    expect(contenu).toContain(MENTION_SANITAIRE)
+  })
+
+  it('CA2 : aucun lien relatif, elle est servie à toute profondeur', () => {
+    const liens = [...contenu.matchAll(/(?:href|src)="([^"]*)"/g)].map((m) => m[1])
+    expect(liens.length).toBeGreaterThan(6)
+    expect(liens.filter((l) => !l.startsWith('https://'))).toEqual([])
+  })
+
+  it('CA3 : ni indexée, ni d’adresse à elle, ni au plan du site', () => {
+    expect(contenu).toContain('<meta name="robots" content="noindex">')
+    expect(contenu).not.toMatch(/rel="canonical"|og:url/)
+    expect(pagesDepartements([fiche({ id: '29-quimper-essai' })]).find((p) => p.chemin === 'sitemap.xml')?.contenu).not.toContain('404')
+    // Les autres pages gardent la leur.
+    expect(pageDeBrasserie(fiche(), 'x')).toMatch(/rel="canonical"[\s\S]*og:url/)
+    expect(pageDeBrasserie(fiche(), 'x')).not.toContain('noindex')
   })
 })

@@ -49,7 +49,7 @@ export function MonCarnet({ entrees, pret, depart, onVoir, titre, onListe, child
       {entrees.length === 0 ? (
         <p className="champ-aide carnet-vide" data-testid="carnet-vide">
           {pret
-            ? t('Votre carnet est vide. Ouvrez une brasserie de la liste, puis « Ajouter à mes favoris », « J’y suis allé·e » ou écrivez une note : elle apparaîtra ici.')
+            ? t('Votre carnet est vide. Ouvrez une brasserie de la liste, puis « Favori », « J’y suis allé·e » ou écrivez une note : elle apparaîtra ici.')
             : t('Votre carnet arrive avec les fiches…')}
           {pret && onListe !== undefined && (
             <span className="depart-actions">
