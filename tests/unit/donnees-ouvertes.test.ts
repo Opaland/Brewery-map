@@ -85,7 +85,11 @@ describe('S408 (#377) : les données ouvertes', () => {
     expect(ficheOuverte(sans).source).toBeNull()
     expect(ficheOuverte(base).source).toBe(base.src)
     expect(ficheOuverte(base).categorie_libelle).toBe(CATEGORIES[base.cat])
-    expect(ficheOuverte(base).page).toBe('https://opaland.github.io/Brewery-map/brasseries/ninkasi-brignais/')
+    expect(ficheOuverte(base).page).toBe('https://opaland.github.io/Brewery-map/brasseries/69-brignais-ninkasi-brignais/')
+    // S492 : l'`id` figé, dans les trois fichiers.
+    expect(ficheOuverte(base).id).toBe('69-brignais-ninkasi-brignais')
+    expect(new Set((JSON.parse(json) as { fiches: { id: string }[] }).fiches.map((f) => f.id)).size).toBe(FICHES.length)
+    expect(lireCsv(csv)[0][0]).toBe('id')
     const g = JSON.parse(geo) as { licence: unknown; attribution: string }
     expect(g.licence).toEqual(LICENCE)
     expect(g.attribution).toBe(ATTRIBUTION)
@@ -111,8 +115,8 @@ describe('S408 (#377) : les données ouvertes', () => {
     const lignes = lireCsv(exportCsv([piege]))
     const entete = lignes[0] ?? []
     const ligne = lignes[1] ?? []
-    expect(entete[0]).toBe('nom')
-    expect(ligne[0]).toBe('La "Mousse", dite')
+    expect(entete.slice(0, 2)).toEqual(['id', 'nom'])
+    expect(ligne[1]).toBe('La "Mousse", dite')
     expect(ligne[entete.indexOf('note')]).toBe('Ligne une\nligne deux, « ok »')
     expect(new Set(lireCsv(csv).map((l) => l.length)).size).toBe(1)
     expect(csv.charCodeAt(0)).toBe(0xfeff)

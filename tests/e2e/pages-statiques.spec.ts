@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright'
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
-import { POLITIQUE_DES_PAGES, identifiantDAdresse } from '../../src/core/adresse-de-page'
+import { POLITIQUE_DES_PAGES } from '../../src/core/adresse-de-page'
 import { expect, test } from './position'
 
 /**
@@ -9,6 +9,7 @@ import { expect, test } from './position'
  * montre qu'après son script.
  */
 interface Ligne {
+  id: string
   n: string
   d: string
   cat: number
@@ -16,14 +17,16 @@ interface Ligne {
 }
 const DONNEES = JSON.parse(readFileSync('data/breweries.json', 'utf8')) as Ligne[]
 const NOM = 'Ninkasi Brignais'
-const PAGE = `/brasseries/${identifiantDAdresse(NOM)}/`
+// S492 : l'adresse d'une page est l'`id` figé de sa fiche.
+const pageDe = (nom: string): string => `/brasseries/${DONNEES.find((b) => b.n === nom)?.id ?? ''}/`
+const PAGE = pageDe(NOM)
 
 test('le build écrit une page par fiche, et le plan du site les nomme avec les départements (CA7)', () => {
   const brasseries = readdirSync('dist/brasseries')
   expect(brasseries).toHaveLength(DONNEES.length)
   for (const id of brasseries) expect(existsSync(`dist/brasseries/${id}/index.html`), id).toBe(true)
   // La couche OpenStreetMap, non vérifiée, n'a pas de page : rien d'autre sous brasseries/.
-  expect(new Set(brasseries)).toEqual(new Set(DONNEES.map((b) => identifiantDAdresse(b.n))))
+  expect(new Set(brasseries)).toEqual(new Set(DONNEES.map((b) => b.id)))
   const plan = readFileSync('dist/sitemap.xml', 'utf8')
   const departements = new Set(DONNEES.filter((b) => b.fermee === undefined).map((b) => b.d))
   expect(plan.match(/<url>/g)).toHaveLength(DONNEES.length + departements.size + 4) // accueil, index des départements, couverture (S406), données ouvertes (S408)
@@ -113,7 +116,7 @@ test.describe('une page statique', () => {
   for (const schema of ['light', 'dark'] as const) {
     test(`n’a aucune violation d’accessibilité mesurable (thème ${schema === 'light' ? 'clair' : 'sombre'})`, async ({ page }) => {
       await page.emulateMedia({ colorScheme: schema })
-      for (const chemin of [PAGE, '/brasseries/brasserie-st-rieul/']) {
+      for (const chemin of [PAGE, pageDe('Brasserie St Rieul')]) {
         await page.goto(chemin)
         const { violations } = await new AxeBuilder({ page }).analyze()
         expect(violations.map((v) => `${chemin} ${v.id}`)).toEqual([])
