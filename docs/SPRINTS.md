@@ -2509,7 +2509,6 @@ le refusait, et la position venait d'un script jetable, hors du dépôt.
    « dès le 1er juillet » sans année) passent en « À confirmer », avec
    leur raison. Les empreintes des lots changent.
 
-
 ## S249 — Bretagne : 81 fiches proposées en 4 lots *(17/10)*
 
 Les quatre départements bretons suivent le circuit de la Normandie
@@ -2754,7 +2753,6 @@ Toutes les pages ont été relues par curl, et les décomptes recomptés. Deux t
 - Revue adverse : deux raisons d'écart fausses (Stéphanoise, Nomade), dont une venue d'un faux négatif de `horairesSurLaPage` (« 19h 388 rue… »), corrigé test d'abord ; Pleine Lune écartée (nature déduite, pas écrite) ; `lireOpeningHours` refuse maintenant ce que le schéma refuse, et sert au rapport S60.
 - `controler` relit maintenant les horaires des propositions, pas seulement ceux des fiches nouvelles (vu rouge sur un lot faussé).
 
-
 ## S264–S266 — La règle de Cédric, puis les premières lignes de `data/` *(18/10)*
 
 `docs/stories/S264.md` à `S266.md`. Cédric, le 18/10 : « site officiel + contrôlé », sa règle vaut accord, chaque PR liste ses lignes (`docs/DECISIONS.md`).
@@ -2838,7 +2836,6 @@ Toutes les pages ont été relues par curl, et les décomptes recomptés. Deux t
 - En attendant la suite, le compte dit « Chargement des fiches des autres régions… » ; sans elle, un message et « Recharger la page ».
 - `carnet.spec.ts` stabilisé (5 échecs sur 15 sous Windows, sur `main` aussi).
 
-
 ## S308 — La fiche parle comme quelqu'un *(20/10)*
 
 `docs/stories/S308.md`. Demande de Cédric du 20/10 (« personne ne parle comme cela », « trop brouillon »).
@@ -2910,7 +2907,6 @@ Toutes les pages ont été relues par curl, et les décomptes recomptés. Deux t
 
 `docs/stories/S326.md`, `S327.md`. Deux lots de propositions, en attente de Cédric. `curation/s326-relues-du-poste` : 19 fiches que le conteneur n'avait pas pu lire (registre sans réponse, pages en 403, issue #45), 6 propositions, dont le déménagement d'Animus à Grigny-sur-Rhône. `curation/s327-a-relancer` : 19 candidats « À relancer », 3 fiches nouvelles (Kapsyl, Kerblei, Loch'Ale) ; les 16 autres sont introuvables une deuxième fois. Le serveur Overpass principal et les recherches web : voir S324.
 
-
 ## S328 — Le Centre-Val de Loire hors Indre-et-Loire *(21/10, epic E30)*
 
 `docs/stories/S328.md`. Cinq lots de fiches nouvelles, en attente de Cédric : `curation/dep-45` (8), `dep-41` (1), `dep-18` (4), `dep-36` (2), `dep-28` (4), soit 19 fiches pour 84 candidats, chaque non-proposé avec sa raison. `controler` sans écart. La persona a fait redescendre Bos (moyenne) et L'Arnon (à confirmer). Fin de l'epic E30.
@@ -2958,7 +2954,6 @@ Toutes les pages ont été relues par curl, et les décomptes recomptés. Deux t
 ## S340 — L'outil de campagne départementale *(21/10, epic E36)*
 
 `docs/stories/S340.md`. `src/core/campagne.ts` (paquets sans nom de personne, compte rendu qui refuse un oubli), `outils/campagne.ts` (`preparer`, `rendre`, `appliquer`, qui enchaînent les outils existants) et le skill `campagne-departement`. Essayé sur les quatre départements de S341.
-
 
 ## S341 — La fin de l'Auvergne-Rhône-Alpes *(21/10, epic E36)*
 
@@ -3204,7 +3199,6 @@ Quota de recherches encore ouvert : quatre vagues de lecture (37 agents) sur les
 
 Absorbe #321 et #323. La revue adverse et Léa ont relevé six défauts, corrigés.
 
-
 ## S388 — Quand GitHub refuse la PR du mot du mois, le run dit quoi faire *(03/12, backlog autonome, #322)*
 
 `docs/stories/S388.md`. Cinquième passage du backlog autonome, en tête de la priorité de Cédric du 02/12. Si `gh pr create` échoue, le résumé du run recopie l'erreur et donne le lien qui ouvre la PR depuis la branche poussée. Il ne cite le réglage « Allow GitHub Actions to create and approve pull requests » que si GitHub a dit ce refus. L'étape reste rouge. Le test exécute le script de l'étape avec de faux `git` et `gh` (`tests/unit/workflows.test.ts`). La revue adverse a vu qu'un autre échec faisait cocher le réglage à tort, et le relecteur de workflows que « Re-run » repousserait la même branche : les deux sont corrigés.
@@ -3301,7 +3295,6 @@ Le reste à faire et les défauts de faible gravité sont dans #367.
 ## S409 — Une grille « Loi Évin » dans le validateur de l'IA *(09/12, backlog autonome, #378, V6)*
 
 `src/core/registre-evin.ts` tient la liste large choisie par Cédric le 04/12 : incitation à boire, excès, registre festif ou convivial, promotion, chacune avec sa raison ; « boire sur place », « dégustation » et « festival » restent permis (information objective). Le validateur partagé refuse un mot du mois qui en contient une, ou qui ne finit pas par la mention sanitaire de S404 ; la rédaction demande une réécriture qui les cite ; la consigne passe d'un ton « chaleureux » à un ton sobre. Le mot de décembre, déjà relu, n'est pas rejugé (le mot de décembre dit « levez un verre » et « Belles fêtes » : question à Cédric). Revue adverse : les noms des faits ne sont pas jugés, les écritures détournées (accent combinant, espace invisible, pleine chasse, ligature) sont ramenées au texte simple, trois tournures ajoutées, trois mots objectifs retirés (« cuite », « soirée », « célèbre »), et un registre encore refusé n'est pas écrit. Code review du 09/12, corrigée à part : un nom court des faits ne masque plus les mots qui le contiennent ; seul le texte de décembre relu échappe à la grille, par son empreinte et non par sa date ; « À la vôtre », « Fêtez », « célébrée », « on se régale » refusés ; la mention doit finir le texte. Story : `docs/stories/S409.md`.
-
 
 ## S402 — Les grilles d'horaires tirées des notes, proposées par Claude *(11/12, backlog autonome, #327, A2)*
 
@@ -3498,3 +3491,6 @@ Décision de Cédric du 04/12 : ODbL partout, avec l'attribution OpenStreetMap. 
 
 Une page statique `couverture/`, écrite au build (`src/core/couverture.ts`) : par département, les brasseries en activité, celles dont la catégorie est établie, celles qui ont une grille d'horaires, un téléphone, des bières, et les jours de la plus ancienne et de la plus récente lecture. Mêmes définitions que les outils (`CHAMPS_COMPLETUDE`). Des nombres, pas de pourcentages par département ; pas de « date moyenne ». Liée depuis le sommaire des départements, le pied des pages statiques et la page des données.
 
+## S492 — Un identifiant figé dans chaque fiche *(26/12, #192)*
+
+Réponse de Cédric du 26/12, « Oui, `id` figé ». Chaque fiche de `data/` porte un `id` (département, commune, nom : « 69-brignais-ninkasi-brignais »), donné aux 978 fiches par le lot `curation/s490-identifiants.json` et son accord, que la garde rejoue ; une fiche nouvelle reçoit le sien en entrant (`appliquerLot`, suffixe si l'`id` est pris) ; une proposition qui change un `id` existant est refusée, et un lot d'identifiants ne compte pas ses fiches comme revues. Le schéma le laisse facultatif (le fichier du 15/10 n'en a pas), le build l'exige. La page d'une brasserie passe de `brasseries/<nom>/` à `brasseries/<id>/` : les adresses publiées le 26/12 changent une fois. Les données ouvertes (S408) le publient (`id`), et leur page dit qu'il ne change pas. L'application ne le lit pas encore : le découpage ne le lui envoie pas, le premier écran ne grossit pas. Suite : le carnet et le lien d'une fiche par l'`id` (S491), puis le renommage par lot. Story : `docs/stories/S492.md`.

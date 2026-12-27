@@ -122,7 +122,7 @@ describe('S432 : les pages par département', () => {
       `${ORIGINE_PUBLIEE}couverture/`,
       // Les données ouvertes (S408).
       `${ORIGINE_PUBLIEE}donnees/`,
-      ...FICHES.map((b) => `${ORIGINE_PUBLIEE}${cheminDeBrasserie(b.n)}`),
+      ...FICHES.map((b) => `${ORIGINE_PUBLIEE}${cheminDeBrasserie(b)}`),
     ])
     expect(plan).toMatch(/<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/)
     // §4ter : l'origine est celle qu'`index.html` écrit dans `og:url`.
