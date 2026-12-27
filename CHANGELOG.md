@@ -48,6 +48,8 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 - S434 : la ligne de la liste dit jusqu'à quand c'est ouvert, ou quand ça rouvre.
 - S436 : la case « Ouvertes maintenant ».
 - S454 : une nouvelle peinture, « L'étiquette » : un filtre coché se voit à son bord à l'encre, un filet remplace les ombres, l'en-tête est d'un cuivre uni, « À confirmer » est un anneau creux.
+- S567 : l'image d'un lien partagé et les captures du README montrent l'application d'aujourd'hui.
+- S566 : le bord d'un avertissement se voit en thème clair (3:1 au moins, 2:1 avant).
 - S565 : sur ordinateur, les filtres, la liste et la carte sont côte à côte : cinq brasseries et la carte entière à l'ouverture, au lieu d'une ; un filtre se règle en regardant la liste.
 - S564 : sur la carte, chaque marqueur porte un pictogramme (chope, verre, sac, tiret, « ? ») en plus de sa couleur, et un groupe est un carré arrondi.
 - S563 : un double toucher sur « Effacer favoris… » n'efface plus rien ; un message ne suit plus d'un écran à l'autre ; la carte nomme ses filtres ; les trois boutons de l'aperçu tiennent sur une ligne à 320 px ; le titre de l'onglet nomme l'écran.

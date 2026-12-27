@@ -459,7 +459,7 @@ summary { display: list-item; min-height: 44px; padding: var(--espace-6) 0; line
 }
 .depart-actions { display: flex; flex-wrap: wrap; gap: var(--espace-4); }
 
-/* Couleur du texte : l'or de --attention-bord mesurait 2,27:1 sur blanc, sous les 3:1 de WCAG 1.4.11 (revue S9). */
+/* Couleur du texte : l'or d'alors (--attention-bord) mesurait 2,27:1 sur blanc, sous les 3:1 de WCAG 1.4.11 (revue S9). */
 .ligne-favori { color: var(--encre); }
 
 .fiche-signaler { margin: var(--espace-6) 0 0; }
@@ -536,7 +536,8 @@ summary { display: list-item; min-height: 44px; padding: var(--espace-6) 0; line
   /* Une seule couche de jetons (S396, #339) : celle de Sentiers (S1) et
      les corrections de la revue S28 sont fondues ici. */
   --attention-fond: #fdf6e3;
-  --attention-bord: #d9a400;
+  /* Le bord d'un avertissement, 3:1 au moins sur chaque fond (S566, #471). */
+  --attention-bord: #a67c00;
   /* Bord des champs, 3:1 au moins (WCAG 1.4.11, revue S28). */
   --bord-champ: #8c7d6b;
   /* Catégories de vente, nommées par l'usage. Les marqueurs de la carte sont
@@ -596,6 +597,7 @@ summary { display: list-item; min-height: 44px; padding: var(--espace-6) 0; line
     --ombre: 0 1px 2px rgba(0, 0, 0, 0.4), 0 6px 18px rgba(0, 0, 0, 0.35);
     --ombre-forte: 0 2px 4px rgba(0, 0, 0, 0.5), 0 12px 32px rgba(0, 0, 0, 0.45);
     --attention-fond: #332c16;
+    --attention-bord: #d9a400;
     --bord-champ: #8a7d6d;
     --cat-1: #7bc67e;
     --cat-2: #7fb6e8;

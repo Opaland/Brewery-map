@@ -59,3 +59,13 @@ describe('S505 (#276) : « plus de contraste »', () => {
     expect(sous(SOMBRE, TRAITS, 3)).not.toEqual([])
   })
 })
+
+describe('S566 (#471) : le bord d’un avertissement, sans rien demander au système', () => {
+  it.each([
+    ['clair', CLAIR],
+    ['sombre', SOMBRE],
+  ])('en %s, 3:1 au moins sur la page, une carte et son propre fond', (_, jetons) => {
+    expect(jetons['--attention-bord']).toBeDefined()
+    expect(sous(jetons, ['--papier', '--blanc-carte', '--attention-fond'].map((f): [string, string] => ['--attention-bord', f]), 3)).toEqual([])
+  })
+})
