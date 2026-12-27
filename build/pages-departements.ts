@@ -7,7 +7,7 @@ import { CATEGORIES, ORDRE_CATEGORIES } from '../src/core/categories.ts'
 import { libelleVerification, phraseConfiance } from '../src/core/fiche.ts'
 import { DOSSIER_DE_LA_COUVERTURE } from '../src/core/couverture.ts'
 import { dateDesDonnees, DOSSIER_DES_DONNEES } from '../src/core/donnees-ouvertes.ts'
-import { formaterCreneaux, JOURS, libellePeriode, type Bloc } from '../src/core/horaires.ts'
+import { formaterCreneaux, JOURS, libellePeriode, phraseFermeture, type Bloc } from '../src/core/horaires.ts'
 import { ADRESSE_PUBLIQUE, cheminDeBrasserie, gabaritDePage, identifiantDAdresse, pastilleDeCategorie } from '../src/core/pages.ts'
 import { lienDeFiche } from '../src/core/partage.ts'
 import type { Brasserie } from '../src/core/schema.ts'
@@ -73,6 +73,7 @@ interface Page {
 function horaires(blocs: readonly Bloc[]): string {
   return blocs
     .map((bloc) => {
+      const fermeture = phraseFermeture(bloc)
       const nature = bloc.nature === 'accueil' ? 'Accueil du public' : 'Vente'
       const periode = bloc.periode === undefined ? '' : ` (${libellePeriode(bloc.periode)})`
       const jours = JOURS.filter((j) => bloc[j.cle] !== undefined)
@@ -82,6 +83,7 @@ function horaires(blocs: readonly Bloc[]): string {
       const jusquau = bloc.jusquau === undefined ? '' : ` D’après la source, jusqu’au ${libelleVerification(bloc.jusquau)}.`
       // La source et la date du bloc, pas celles de la fiche : elles diffèrent souvent (revue adverse S432).
       const lu = ` <span class="douce">Horaires lus le ${echapper(libelleVerification(bloc.verifieLe))} · <a href="${echapper(bloc.source)}" rel="noopener nofollow">leur source</a></span>`
+      if (fermeture !== undefined) return `<p>${echapper(fermeture)}${echapper(remarque)}${echapper(jusquau)}${lu}</p>`
       return `<p><strong>${echapper(nature + periode)} :</strong> ${echapper(jours === '' ? 'jours non précisés' : jours)}.${echapper(remarque)}${echapper(jusquau)}${lu}</p>`
     })
     .join('\n')

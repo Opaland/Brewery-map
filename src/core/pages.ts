@@ -4,7 +4,7 @@ import { CATEGORIES } from './categories'
 import { NOMS_DEPARTEMENTS } from './departements'
 import { POLITIQUE_DES_PAGES, identifiantDAdresse } from './adresse-de-page'
 import { adresseDeRue, hoteDeSource, lienTelephone } from './fiche'
-import { JOURS, type Bloc, type CleJour } from './horaires'
+import { JOURS, phraseFermeture, type Bloc, type CleJour } from './horaires'
 import { MENTION_SANITAIRE } from './registre-evin'
 import { estLienWeb } from './lien'
 import type { Brasserie } from './schema'
@@ -82,11 +82,14 @@ function blocEnHtml(bloc: Bloc): string {
   const periode = bloc.periode === undefined ? '' : `, du ${jourDuMois(bloc.periode.du)} au ${jourDuMois(bloc.periode.au)}`
   const lignes = JOURS.map((j) => `<tr><th scope="row">${j.nom}</th><td>${echapper(creneaux(bloc[j.cle]))}</td></tr>`).join('')
   const remarque = bloc.remarque === undefined ? '' : `<p><strong>À savoir :</strong> ${echapper(bloc.remarque)}</p>`
+  const fermeture = phraseFermeture(bloc)
   const validite =
     bloc.jusquau === undefined
       ? 'Ils peuvent avoir changé depuis : la source ne dit pas jusqu’à quand ils valent.'
       : `La source les donne jusqu’au ${dateEnMots(bloc.jusquau)}.`
-  return `${remarque}<table><caption>${titre}${echapper(periode)}</caption><tbody>${lignes}</tbody></table><p class="aide">Lus sur ${lienSortant(bloc.source, hoteDeSource(bloc.source) ?? bloc.source)} le ${dateEnMots(bloc.verifieLe)}. ${validite}</p>`
+  const lus = `Lus sur ${lienSortant(bloc.source, hoteDeSource(bloc.source) ?? bloc.source)} le ${dateEnMots(bloc.verifieLe)}.`
+  if (fermeture !== undefined) return `${remarque}<p>${echapper(fermeture)}</p><p class="aide">${lus}</p>`
+  return `${remarque}<table><caption>${titre}${echapper(periode)}</caption><tbody>${lignes}</tbody></table><p class="aide">${lus} ${validite}</p>`
 }
 
 function biereEnHtml(b: Brasserie['beers'][number]): string {

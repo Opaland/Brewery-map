@@ -14,7 +14,7 @@ d’accueil. La définition revient à Cédric (`docs/DECISIONS.md`).
 
 | | Fiches | Complètes | Sans source | À confirmer | Sans site | Sans adresse vérifiée | Sans téléphone | Sans horaires | Sans bières |
 |---|---|---|---|---|---|---|---|---|---|
-| **Total** | 978 | 26 (3 %) | 42 | 345 | 297 | 365 | 508 | 638 | 778 |
+| **Total** | 978 | 26 (3 %) | 42 | 345 | 297 | 365 | 508 | 636 | 778 |
 | 01 · Ain | 14 | 0 (0 %) | 5 | 8 | 9 | 14 | 10 | 13 | 11 |
 | 02 · Aisne | 3 | 0 (0 %) | 0 | 0 | 0 | 1 | 0 | 2 | 3 |
 | 03 · Allier | 4 | 0 (0 %) | 0 | 0 | 0 | 0 | 0 | 2 | 4 |
@@ -44,7 +44,7 @@ d’accueil. La définition revient à Cédric (`docs/DECISIONS.md`).
 | 28 · Eure-et-Loir | 4 | 0 (0 %) | 0 | 3 | 2 | 0 | 0 | 2 | 4 |
 | 29 · Finistère | 19 | 1 (5 %) | 0 | 8 | 4 | 8 | 14 | 11 | 4 |
 | 2A · Corse-du-Sud | 1 | 0 (0 %) | 0 | 1 | 0 | 1 | 0 | 1 | 1 |
-| 2B · Haute-Corse | 4 | 0 (0 %) | 0 | 0 | 4 | 4 | 4 | 4 | 4 |
+| 2B · Haute-Corse | 4 | 0 (0 %) | 0 | 0 | 4 | 4 | 4 | 3 | 4 |
 | 30 · Gard | 14 | 1 (7 %) | 0 | 3 | 1 | 5 | 5 | 7 | 13 |
 | 31 · Haute-Garonne | 14 | 0 (0 %) | 0 | 5 | 3 | 7 | 9 | 10 | 12 |
 | 32 · Gers | 3 | 0 (0 %) | 0 | 0 | 1 | 1 | 1 | 3 | 3 |
@@ -95,7 +95,7 @@ d’accueil. La définition revient à Cédric (`docs/DECISIONS.md`).
 | 78 · Yvelines | 9 | 0 (0 %) | 0 | 1 | 0 | 0 | 0 | 2 | 9 |
 | 79 · Deux-Sèvres | 3 | 0 (0 %) | 0 | 1 | 0 | 2 | 0 | 1 | 3 |
 | 80 · Somme | 2 | 0 (0 %) | 0 | 0 | 0 | 1 | 1 | 0 | 2 |
-| 81 · Tarn | 11 | 0 (0 %) | 0 | 4 | 3 | 1 | 6 | 10 | 8 |
+| 81 · Tarn | 11 | 0 (0 %) | 0 | 4 | 3 | 1 | 6 | 9 | 8 |
 | 82 · Tarn-et-Garonne | 9 | 0 (0 %) | 0 | 1 | 4 | 3 | 5 | 6 | 7 |
 | 83 · Var | 15 | 0 (0 %) | 0 | 2 | 3 | 4 | 3 | 7 | 15 |
 | 84 · Vaucluse | 21 | 0 (0 %) | 0 | 10 | 9 | 8 | 13 | 15 | 21 |

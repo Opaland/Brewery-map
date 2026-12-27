@@ -189,6 +189,12 @@ export function rangDuJour(mmjj: string): number {
   return JOURS_DU_MOIS.slice(0, m - 1).reduce((a, b) => a + b, 0) + j
 }
 
+/** Le second jour suit-il le premier dans l'année ? Le 28 et le 29 février précèdent tous deux le 1er mars. */
+export function seSuivent(veille: string, lendemain: string): boolean {
+  const ecart = (rangDuJour(lendemain) - rangDuJour(veille) + 366) % 366
+  return ecart === 1 || (veille === '02-28' && lendemain === '03-01')
+}
+
 /** La période couvre-t-elle ce jour « MM-JJ » ? */
 export function dansLaPeriode(periode: { du: string; au: string }, mmjj: string): boolean {
   // Une saison écrite « jusqu'au 28 février » couvre aussi le 29 des années

@@ -20,6 +20,7 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 
 #### Nouveauté feature
 
+- S558 : une fermeture datée se dit (« fermeture jusqu'au 31 janvier ») dans la liste et la fiche : Rhuys, Papas Brasseurs, Cheval, Pays Welche, L'Atelier Gabriel, Auros, Kerpiton, Pietra ; Auros et Pietra ont leur première grille, et Papyllon son samedi.
 - S557 : 90 brasseries quittent le centre de leur village pour le point qu'OpenStreetMap leur donne ; « Y aller » y mène. Elles en étaient à 1,3 km en médiane.
 - S554 : les heures du bar, et plus seulement de la vente, pour sept brasseries : Tête de Chou (Épernay), Vauclair, L'Etincelle, Brasserie de Bretagne (Le Bek), Cheval, The Baboon et Les Brasseurs de la Jonte. Elles paraissent enfin dans « Ouvertes maintenant » avec « Boire sur place ». La boutique de Toussaint retrouve son samedi.
 - S493 : onze brasseries quittent « À confirmer » : neuf où l'on boit sur place (Déferle, Entre 2 Mondes, Brass.Art, Aurignac Ale, La Singulière, Toria, La Vacqueroise, Baudille, Les Brasseurs de l'Adour) et deux où l'on boit et achète (Uncle, Jumie).

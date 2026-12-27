@@ -1,3 +1,4 @@
+import { fermetureDatee } from './fermetures'
 import { TYPES_BIERE } from './bieres'
 import { CATEGORIES } from './categories'
 import { ADRESSE_PUBLIQUE, cheminDeBrasserie, echapper, gabaritDePage, identifiantPublie, type PageEcrite } from './pages'
@@ -77,7 +78,7 @@ export interface FicheOuverte {
   contact_source: string | null
   contact_verifie_le: string | null
   bieres: { type: string; libelle: string | null; url: string | null }[]
-  horaires: unknown[] | null
+  horaires: (Omit<NonNullable<Brasserie['horaires']>[number], 'verifieLe'> & { verifie_le: string })[] | null
   fermee: { source: string; verifie_le: string } | null
   page: string
 }
@@ -184,7 +185,7 @@ const COLONNES: readonly { nom: string; de: (f: FicheOuverte) => string | number
   { nom: 'contact_source', de: (f) => f.contact_source },
   { nom: 'contact_verifie_le', de: (f) => f.contact_verifie_le },
   { nom: 'bieres', de: (f) => [...new Set(f.bieres.map((x) => x.type))].join(';') },
-  { nom: 'horaires_connus', de: (f) => (f.horaires === null ? 'non' : 'oui') },
+  { nom: 'horaires_connus', de: (f) => (f.horaires?.some((bloc) => fermetureDatee(bloc) === undefined) === true ? 'oui' : 'non') },
   { nom: 'fermee_source', de: (f) => f.fermee?.source ?? null },
   { nom: 'fermee_verifie_le', de: (f) => f.fermee?.verifie_le ?? null },
   { nom: 'page', de: (f) => f.page },

@@ -10468,9 +10468,28 @@
       "19:00"
      ]
     ],
-    "remarque": "Brasserie et cave ; fermé en janvier.",
+    "periode": {
+     "du": "02-01",
+     "au": "12-31"
+    },
     "source": "https://ptitemamm.beer/",
-    "verifieLe": "2026-10-19"
+    "verifieLe": "2026-12-27"
+   },
+   {
+    "nature": "vente",
+    "lun": [],
+    "mar": [],
+    "mer": [],
+    "jeu": [],
+    "ven": [],
+    "sam": [],
+    "dim": [],
+    "periode": {
+     "du": "01-01",
+     "au": "01-31"
+    },
+    "source": "https://ptitemamm.beer/",
+    "verifieLe": "2026-12-27"
    }
   ]
  },
@@ -10703,7 +10722,26 @@
    "site": "https://www.brasseriekerpiton.com/",
    "source": "https://www.brasseriekerpiton.com/",
    "verifieLe": "2026-10-19"
-  }
+  },
+  "horaires": [
+   {
+    "nature": "vente",
+    "lun": [],
+    "mar": [],
+    "mer": [],
+    "jeu": [],
+    "ven": [],
+    "sam": [],
+    "dim": [],
+    "remarque": "Fermée aussi la semaine de Noël. Le reste de l’année, sur rendez-vous.",
+    "periode": {
+     "du": "08-15",
+     "au": "09-15"
+    },
+    "source": "https://morbihan.com/decouvrir/gastronomie-bretonne/degustation-et-vente/brasserie-kerpiton-loyat-fr-4434079/",
+    "verifieLe": "2026-12-27"
+   }
+  ]
  },
  {
   "id": "56-languidic-brasserie-artisanale-l-ane-dore",
@@ -12044,9 +12082,28 @@
      ]
     ],
     "dim": [],
-    "remarque": "Bar et cave ; fermeture estivale du 1er au 27 août.",
+    "periode": {
+     "du": "08-28",
+     "au": "07-31"
+    },
     "source": "https://www.lespapasbrasseurs.fr/",
-    "verifieLe": "2026-10-17"
+    "verifieLe": "2026-12-27"
+   },
+   {
+    "nature": "accueil",
+    "lun": [],
+    "mar": [],
+    "mer": [],
+    "jeu": [],
+    "ven": [],
+    "sam": [],
+    "dim": [],
+    "periode": {
+     "du": "08-01",
+     "au": "08-27"
+    },
+    "source": "https://www.lespapasbrasseurs.fr/",
+    "verifieLe": "2026-12-27"
    }
   ]
  },
@@ -19403,7 +19460,87 @@
   "src": "https://www.visit-corsica.com/en/Mon-sejour/Producteurs-et-degustation/Toutes-les-productions/BRASSERIE-PIETRA",
   "coordPrecision": "centre",
   "beers": [],
-  "verifieLe": "2026-10-27"
+  "verifieLe": "2026-10-27",
+  "horaires": [
+   {
+    "nature": "vente",
+    "lun": [
+     [
+      "09:00",
+      "12:00"
+     ],
+     [
+      "14:00",
+      "17:30"
+     ]
+    ],
+    "mar": [
+     [
+      "09:00",
+      "12:00"
+     ],
+     [
+      "14:00",
+      "17:30"
+     ]
+    ],
+    "mer": [
+     [
+      "09:00",
+      "12:00"
+     ],
+     [
+      "14:00",
+      "17:30"
+     ]
+    ],
+    "jeu": [
+     [
+      "09:00",
+      "12:00"
+     ],
+     [
+      "14:00",
+      "17:30"
+     ]
+    ],
+    "ven": [
+     [
+      "09:00",
+      "12:00"
+     ],
+     [
+      "14:00",
+      "17:30"
+     ]
+    ],
+    "sam": [],
+    "dim": [],
+    "periode": {
+     "du": "07-01",
+     "au": "08-31"
+    },
+    "source": "https://www.visit-corsica.com/fr/Mon-sejour/Producteurs-et-degustation/Toutes-les-productions/BRASSERIE-PIETRA",
+    "verifieLe": "2026-12-27"
+   },
+   {
+    "nature": "vente",
+    "lun": [],
+    "mar": [],
+    "mer": [],
+    "jeu": [],
+    "ven": [],
+    "sam": [],
+    "dim": [],
+    "remarque": "Sauf pendant les visites de groupe ; vente en ligne toute l’année.",
+    "periode": {
+     "du": "09-01",
+     "au": "06-30"
+    },
+    "source": "https://www.visit-corsica.com/fr/Mon-sejour/Producteurs-et-degustation/Toutes-les-productions/BRASSERIE-PIETRA",
+    "verifieLe": "2026-12-27"
+   }
+  ]
  },
  {
   "id": "2b-calvi-brasserie-gloria",
@@ -26834,7 +26971,7 @@
       "22:00"
      ]
     ],
-    "remarque": "Bar, les mêmes soirs que la vente ; fermé en janvier et en août.",
+    "remarque": "Bar, les mêmes soirs que la vente.",
     "periode": {
      "du": "02-01",
      "au": "07-31"
@@ -26856,12 +26993,44 @@
       "22:00"
      ]
     ],
-    "remarque": "Bar, les mêmes soirs que la vente ; fermé en janvier et en août.",
+    "remarque": "Bar, les mêmes soirs que la vente.",
     "periode": {
      "du": "09-01",
      "au": "12-31"
     },
     "source": "https://www.brasseriecheval.fr/nos-points-de-vente/",
+    "verifieLe": "2026-12-27"
+   },
+   {
+    "nature": "accueil",
+    "lun": [],
+    "mar": [],
+    "mer": [],
+    "jeu": [],
+    "ven": [],
+    "sam": [],
+    "dim": [],
+    "periode": {
+     "du": "01-01",
+     "au": "01-31"
+    },
+    "source": "https://www.brasseriecheval.fr/contact/",
+    "verifieLe": "2026-12-27"
+   },
+   {
+    "nature": "accueil",
+    "lun": [],
+    "mar": [],
+    "mer": [],
+    "jeu": [],
+    "ven": [],
+    "sam": [],
+    "dim": [],
+    "periode": {
+     "du": "08-01",
+     "au": "08-31"
+    },
+    "source": "https://www.brasseriecheval.fr/contact/",
     "verifieLe": "2026-12-27"
    }
   ]
@@ -27706,9 +27875,14 @@
       "18:30"
      ]
     ],
-    "remarque": "Et le samedi de 9h à 12h.",
+    "sam": [
+     [
+      "09:00",
+      "12:00"
+     ]
+    ],
     "source": "https://brasseriepapyllon.com/clickcollect/",
-    "verifieLe": "2026-10-31"
+    "verifieLe": "2026-12-27"
    }
   ]
  },
@@ -28639,9 +28813,28 @@
       "18:00"
      ]
     ],
-    "remarque": "Fermé le 25 décembre.",
+    "periode": {
+     "du": "12-26",
+     "au": "12-24"
+    },
     "source": "http://www.brasseriedupayswelche.fr",
-    "verifieLe": "2026-11-03"
+    "verifieLe": "2026-12-27"
+   },
+   {
+    "nature": "vente",
+    "lun": [],
+    "mar": [],
+    "mer": [],
+    "jeu": [],
+    "ven": [],
+    "sam": [],
+    "dim": [],
+    "periode": {
+     "du": "12-25",
+     "au": "12-25"
+    },
+    "source": "http://www.brasseriedupayswelche.fr",
+    "verifieLe": "2026-12-27"
    }
   ]
  },
@@ -36873,7 +37066,26 @@
   "src": "https://www.tourisme-pyrenees-mediterranee.com/fr/vin-produits-locaux/latelier-gabriel/",
   "coordPrecision": "address",
   "beers": [],
-  "verifieLe": "2026-11-24"
+  "verifieLe": "2026-11-24",
+  "horaires": [
+   {
+    "nature": "accueil",
+    "lun": [],
+    "mar": [],
+    "mer": [],
+    "jeu": [],
+    "ven": [],
+    "sam": [],
+    "dim": [],
+    "remarque": "Téléphoner avant de se déplacer.",
+    "periode": {
+     "du": "10-01",
+     "au": "06-30"
+    },
+    "source": "https://www.tourisme-pyrenees-mediterranee.com/fr/vin-produits-locaux/latelier-gabriel/",
+    "verifieLe": "2026-12-27"
+   }
+  ]
  },
  {
   "id": "66-le-soler-brasserie-rull-la-biere-du-canigou",
@@ -37143,7 +37355,158 @@
    "site": "https://brasserieauros.com/",
    "source": "https://brasserieauros.com/",
    "verifieLe": "2026-11-25"
-  }
+  },
+  "horaires": [
+   {
+    "nature": "accueil",
+    "lun": [],
+    "mar": [],
+    "mer": [
+     [
+      "12:00",
+      "23:00"
+     ]
+    ],
+    "jeu": [
+     [
+      "12:00",
+      "23:00"
+     ]
+    ],
+    "ven": [
+     [
+      "12:00",
+      "23:00"
+     ]
+    ],
+    "sam": [
+     [
+      "12:00",
+      "23:00"
+     ]
+    ],
+    "dim": [
+     [
+      "12:00",
+      "23:00"
+     ]
+    ],
+    "periode": {
+     "du": "04-02",
+     "au": "06-30"
+    },
+    "source": "https://www.tourisme-occitanie.com/fr/fiche/degustation/brasserie-de-l-auros-fabrique-de-biere-livers-cazelles_TFOSITRA2_DEG_5885248/",
+    "verifieLe": "2026-12-27"
+   },
+   {
+    "nature": "accueil",
+    "lun": [
+     [
+      "12:00",
+      "23:00"
+     ]
+    ],
+    "mar": [
+     [
+      "12:00",
+      "23:00"
+     ]
+    ],
+    "mer": [
+     [
+      "12:00",
+      "23:00"
+     ]
+    ],
+    "jeu": [
+     [
+      "12:00",
+      "23:00"
+     ]
+    ],
+    "ven": [
+     [
+      "12:00",
+      "23:00"
+     ]
+    ],
+    "sam": [
+     [
+      "12:00",
+      "23:00"
+     ]
+    ],
+    "dim": [
+     [
+      "12:00",
+      "23:00"
+     ]
+    ],
+    "periode": {
+     "du": "07-01",
+     "au": "08-31"
+    },
+    "source": "https://www.tourisme-occitanie.com/fr/fiche/degustation/brasserie-de-l-auros-fabrique-de-biere-livers-cazelles_TFOSITRA2_DEG_5885248/",
+    "verifieLe": "2026-12-27"
+   },
+   {
+    "nature": "accueil",
+    "lun": [],
+    "mar": [],
+    "mer": [
+     [
+      "12:00",
+      "23:00"
+     ]
+    ],
+    "jeu": [
+     [
+      "12:00",
+      "23:00"
+     ]
+    ],
+    "ven": [
+     [
+      "12:00",
+      "23:00"
+     ]
+    ],
+    "sam": [
+     [
+      "12:00",
+      "23:00"
+     ]
+    ],
+    "dim": [
+     [
+      "12:00",
+      "23:00"
+     ]
+    ],
+    "periode": {
+     "du": "09-01",
+     "au": "10-30"
+    },
+    "source": "https://www.tourisme-occitanie.com/fr/fiche/degustation/brasserie-de-l-auros-fabrique-de-biere-livers-cazelles_TFOSITRA2_DEG_5885248/",
+    "verifieLe": "2026-12-27"
+   },
+   {
+    "nature": "accueil",
+    "lun": [],
+    "mar": [],
+    "mer": [],
+    "jeu": [],
+    "ven": [],
+    "sam": [],
+    "dim": [],
+    "periode": {
+     "du": "11-01",
+     "au": "03-31"
+    },
+    "source": "https://www.tourisme-occitanie.com/fr/fiche/degustation/brasserie-de-l-auros-fabrique-de-biere-livers-cazelles_TFOSITRA2_DEG_5885248/",
+    "verifieLe": "2026-12-27"
+   }
+  ]
  },
  {
   "id": "81-gaillac-la-berlue",

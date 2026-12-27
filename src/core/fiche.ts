@@ -1,3 +1,4 @@
+import { aDesHoraires } from './fermetures'
 import { langueCourante, t } from '../i18n'
 
 const traduire = t
@@ -90,7 +91,7 @@ export function ceQuiManque(b: Pick<Brasserie, 'addr' | 'c' | 'contact' | 'note'
   if (b.contact?.tel === undefined && !citeUnNumero(b.note)) manque.push('telephone')
   // Des horaires cités par la note ne sont pas « absents » : il leur manque
   // le tableau (S383, #281).
-  if (b.horaires === undefined) manque.push(citeDesHoraires(b.note) ? 'horairesEnNote' : 'horaires')
+  if (!aDesHoraires(b)) manque.push(citeDesHoraires(b.note) ? 'horairesEnNote' : 'horaires')
   if (b.beers.length === 0) manque.push('bieres')
   return manque
 }

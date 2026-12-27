@@ -3531,3 +3531,7 @@ Un nom contenu dans celui d'une fiche ne la désigne plus qu'à moins de 5 km (2
 ## S557 — Le point OpenStreetMap plutôt que le centre du village *(27/12, #274 ; `docs/stories/S557.md`)*
 
 90 fiches dont l'IGN n'avait pas trouvé l'adresse passent du centre de leur commune au point OpenStreetMap de la même brasserie ; elles en étaient à une médiane de 1,3 km. Étalonné sur 272 fiches à l'adresse vérifiée : 94 % des points à 0,3 km ou moins. `outils/positions-osm.ts` fait le lot, `controler` relit chaque objet.
+
+## S558 — Une fermeture datée se dit « fermé jusqu'au 30 juin » *(27/12, #302, une part de #450 ; `docs/stories/S558.md`)*
+
+Un bloc de saison dont les sept jours sont fermés est une fermeture datée : la ligne et la fiche disent sa fin, `controler` en déduit les bornes des saisons voisines. Neuf fiches par la règle du 21/10 (`curation/s558-fermetures.json`).

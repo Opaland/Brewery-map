@@ -121,6 +121,13 @@ fiche (`appliquerLot`, `src/core/curation.ts`).
 Présente dans le fichier, **jamais lue** : l'application calcule la sienne
 (décision de Cédric, 15/10 ; BACKLOG D6).
 
+## Fermeture datée (S558)
+
+« Fermé en janvier », « d'octobre à fin juin » : un bloc d'`horaires` de saison
+(`periode`) dont les **sept jours** sont `[]`. La liste et la fiche disent sa
+fin. Une fermeture sans dates (« l'hiver ») reste dans la note. Une fiche qui
+n'a que ce bloc compte toujours comme sans horaires.
+
 ## Contact (`contact`, facultatif — S4)
 
 ```json

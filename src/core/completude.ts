@@ -1,3 +1,4 @@
+import { aDesHoraires } from './fermetures'
 import { libelleDepartement } from './departements'
 import type { Brasserie } from './schema'
 
@@ -18,7 +19,7 @@ export const CHAMPS_COMPLETUDE = [
   { champ: 'site', manque: 'sans site', present: (b: Brasserie) => b.contact?.site !== undefined },
   { champ: 'adresse', manque: 'sans adresse vérifiée', present: (b: Brasserie) => b.coordPrecision === 'address' },
   { champ: 'telephone', manque: 'sans téléphone', present: (b: Brasserie) => b.contact?.tel !== undefined },
-  { champ: 'horaires', manque: 'sans horaires', present: (b: Brasserie) => b.horaires !== undefined },
+  { champ: 'horaires', manque: 'sans horaires', present: aDesHoraires },
   { champ: 'bieres', manque: 'sans bières', present: (b: Brasserie) => b.beers.length > 0 },
 ] as const
 

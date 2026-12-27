@@ -220,7 +220,7 @@ async function controler(chemin: string | undefined) {
     // S63 : les horaires proposés pour une fiche existante se relisent aussi
     // sur la page de leur bloc ; seuls ceux des fiches nouvelles l'étaient (S262).
     for (const bloc of p.changements.horaires ?? []) {
-      const absentes = horairesSurLaPage(bloc, pages.get(bloc.source) ?? '')
+      const absentes = horairesSurLaPage(bloc, pages.get(bloc.source) ?? '', p.changements.horaires)
       console.log(`${String(i + 1)}. ${p.n} — horaires (${bloc.nature}) sur ${bloc.source} : ${absentes.length === 0 ? 'trouvés' : `ABSENTS (${absentes.join(', ')})`}`)
       echecs += absentes.length
     }
@@ -254,7 +254,7 @@ async function controler(chemin: string | undefined) {
           }
           // S262 : chaque heure d'un bloc d'horaires se relit sur la page du bloc.
           for (const bloc of (a.fiche.horaires ?? []).filter((b) => b.source === url)) {
-            const absentes = horairesSurLaPage(bloc, page)
+            const absentes = horairesSurLaPage(bloc, page, a.fiche.horaires)
             console.log(`${n} — horaires (${bloc.nature}) sur ${url} : ${absentes.length === 0 ? 'trouvés' : `ABSENTS (${absentes.join(', ')})`}`)
             echecs += absentes.length
           }

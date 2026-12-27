@@ -1,3 +1,4 @@
+import { fermetureDatee } from './fermetures'
 import { estUnObjetOsm } from './position-osm'
 import { normaliser } from './recherche'
 import { z } from './zod'
@@ -9,6 +10,7 @@ import { departementDuCodePostal } from './code-postal'
 import { identifiantDAdresse } from './adresse-de-page'
 import { identifiantDeFiche } from './identifiant'
 import {
+  seSuivent,
   brasserieObjetSchema,
   brasserieSchema,
   brasseriesSchema,
@@ -709,7 +711,7 @@ function heureSurLaPage(heure: string, texte: string): boolean {
  * heure inventée ou mal recopiée, pas un jour interverti. Un jour fermé ou
  * « heures non précisées » ne demande rien.
  */
-export function horairesSurLaPage(bloc: Readonly<Record<string, unknown>>, page: string): string[] {
+export function horairesSurLaPage(bloc: Readonly<Record<string, unknown>>, page: string, autres: readonly Readonly<Record<string, unknown>>[] = []): string[] {
   // « 17-22 h », « de 17 à 22h » : la première heure de la plage prend le
   // « h » de la seconde. Seulement à partir de 6 h : en dessous, c'est une
   // durée (« visite 2-3 h »), pas une heure d'ouverture (revue adverse S262).
@@ -731,7 +733,14 @@ export function horairesSurLaPage(bloc: Readonly<Record<string, unknown>>, page:
   // « jj/mm », sont sur la page. Une période inventée décidait « ouvert » ou
   // « inconnu » sans contrôle (revue adverse S299).
   const periode = bloc.periode as { du: string; au: string } | undefined
-  if (periode !== undefined && !(moisSurLaPage(periode.du, texte) && moisSurLaPage(periode.au, texte))) {
+  // « Fermé en janvier » ne dit pas « du 1er février au 31 décembre » : la
+  // borne d'une saison se déduit de la fermeture contiguë, si la page dit
+  // cette fermeture (S558).
+  const fermetures = autres.filter((x) => x.nature === bloc.nature).flatMap((x) => fermetureDatee(x as Parameters<typeof fermetureDatee>[0]) ?? [])
+  const lues = fermetures.filter((f) => moisSurLaPage(f.du, texte) && moisSurLaPage(f.au, texte))
+  const duDit = (du: string) => moisSurLaPage(du, texte) || lues.some((f) => seSuivent(f.au, du))
+  const auDit = (au: string) => moisSurLaPage(au, texte) || lues.some((f) => seSuivent(au, f.du))
+  if (periode !== undefined && !(duDit(periode.du) && auDit(periode.au))) {
     absentes.push(`période ${periode.du} → ${periode.au}`)
   }
   // La date de fin d'une grille (S426, #429) se lit en entier sur la page :
@@ -762,7 +771,7 @@ const MOIS_EN_MOTS = ['janvier', 'fevrier', 'mars', 'avril', 'mai', 'juin', 'jui
 function moisSurLaPage(mmjj: string, texte: string): boolean {
   const [mm = '', jj = ''] = mmjj.split('-')
   const nom = MOIS_EN_MOTS[Number(mm) - 1] ?? ''
-  const mots = normaliser(texte)
+  const mots = texteComparable(texte)
   return new RegExp(`(?<![a-z])${nom}(?![a-z])`).test(mots) || new RegExp(`(?<!\\d)0?${String(Number(jj))}\\s*[/.]\\s*0?${String(Number(mm))}(?!\\d)`).test(texte)
 }
 
