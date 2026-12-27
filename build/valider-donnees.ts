@@ -2,7 +2,7 @@ import { readFile } from 'node:fs/promises'
 import path from 'node:path'
 import type { Plugin } from 'vite'
 import { validerFichierOsm } from '../src/core/osm-france.ts'
-import { validerBrasseries } from '../src/core/schema.ts'
+import { fichesSansIdentifiant, validerBrasseries } from '../src/core/schema.ts'
 
 /**
  * Fait échouer `vite build` si un fichier de brasseries importé ne respecte
@@ -36,6 +36,12 @@ export function validerDonnees(motif: RegExp = MOTIF_DONNEES): Plugin {
         const extrait = verdict.erreurs.slice(0, 20).join('\n  ')
         const reste = verdict.erreurs.length > 20 ? `\n  … et ${String(verdict.erreurs.length - 20)} autres` : ''
         this.error(`${id} : ${String(verdict.erreurs.length)} erreur(s) de schéma\n  ${extrait}${reste}`)
+      }
+      // S492 : une fiche publiée a son `id` ; le schéma seul le laisse
+      // facultatif, pour que la garde rejoue le fichier du 15/10.
+      const sans = fichesSansIdentifiant(verdict.brasseries)
+      if (sans.length > 0) {
+        this.error(`${id} : ${String(sans.length)} fiche(s) sans identifiant (« ${sans.slice(0, 5).join(' », « ')} »${sans.length > 5 ? '…' : ''})`)
       }
       return null
     },

@@ -68,6 +68,7 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 
 #### Nouveauté enabler
 
+- S492 : chaque fiche porte un identifiant figé (#192) ; la page d'une brasserie y tient son adresse, `brasseries/<id>/`, qui ne suivra ni un changement de nom ni un déménagement.
 - S451 : une fiche refusée par Claude ne revient pas avant les autres, pour ne pas la payer deux fois.
 
 #### Nouveauté technical enabler

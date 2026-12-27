@@ -5,10 +5,10 @@
  */
 
 /**
- * L'identifiant d'adresse d'une fiche, tiré de son nom : minuscules sans
- * accent, chiffres et tirets. Le nom est stable — un lot ne peut pas le
- * changer (`changementsSchema`, `curation.ts`), et un test d'ici le
- * vérifie : l'adresse publiée l'est donc aussi.
+ * Un texte en mots d'adresse : minuscules sans accent, chiffres et tirets.
+ * Sert à l'`id` d'une fiche qui entre (`identifiant.ts`, S492) et aux ancres
+ * des communes ; l'adresse d'une page de brasserie est son `id`, écrit dans
+ * `data/`, jamais recalculé d'ici.
  */
 export function identifiantDAdresse(nom: string): string {
   return nom
@@ -21,25 +21,6 @@ export function identifiantDAdresse(nom: string): string {
     .replace(/&/g, ' et ')
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-+|-+$/g, '')
-}
-
-/**
- * L'identifiant de chaque fiche, par son nom. Échoue en nommant les fiches
- * si deux noms donnent la même adresse, ou si un nom n'en donne aucune : le
- * build s'arrête plutôt que d'écraser une page par une autre (§6quater).
- */
-export function identifiants(brasseries: readonly { n: string }[]): Map<string, string> {
-  const parId = new Map<string, string>()
-  const parNom = new Map<string, string>()
-  for (const { n } of brasseries) {
-    const id = identifiantDAdresse(n)
-    if (id === '') throw new Error(`pages : « ${n} » ne donne aucune adresse de page`)
-    const autre = parId.get(id)
-    if (autre !== undefined) throw new Error(`pages : « ${autre} » et « ${n} » donnent la même adresse (${id})`)
-    parId.set(id, n)
-    parNom.set(n, id)
-  }
-  return parNom
 }
 
 /** La politique d'une page statique : aucun script, rien hors de l'origine. */
