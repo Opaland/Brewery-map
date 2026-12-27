@@ -23,7 +23,7 @@ test('au chargement, la carte n’est pas téléchargée ; elle l’est quand on
   await page.waitForLoadState('networkidle')
   expect(chunkCarte()).toEqual([])
   await expect(page.getByTestId('carte-en-attente')).toHaveText(
-    'Carte : elle se charge quand vous faites défiler jusqu’ici.',
+    'Carte : elle se charge quand elle arrive à l’écran.',
   )
 
   await versLaCarte(page)

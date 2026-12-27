@@ -5,7 +5,6 @@ import { phraseConfiance } from './core/fiche'
 import { lienAjout, SANS_COMPTE, SUITE_SIGNALEMENT } from './core/signalement'
 import { t } from './i18n'
 import { LienExterne } from './LienExterne'
-import { PanneauAide } from './PanneauAide'
 import { Picto } from './Picto'
 
 /** Le sens de chaque code, d'après la table de `docs/DONNEES.md`. */
@@ -14,7 +13,7 @@ const SENS_CATEGORIE: Readonly<Record<(typeof ORDRE_CATEGORIES)[number], () => s
   4: () => t('On y boit ; la source dit qu’on n’y vend pas à emporter.'),
   2: () => t('La source cite la vente, sans bar ni dégustation ouverte.'),
   3: () => t('La source dit que rien n’est vendu sur place.'),
-  0: () => t('Rien n’est établi. La raison est dans la fiche : vérifiez avant d’y aller.'),
+  0: () => t('Pas établi en entier. La raison est dans la fiche : vérifiez avant d’y aller.'),
 }
 
 const TITRES: Readonly<Record<SujetAide, () => string>> = {
@@ -93,13 +92,13 @@ const CORPS: Readonly<Record<SujetAide, () => ReactNode>> = {
 }
 
 /**
- * L'aide (S640, #345) : six entrées repliées. Demandée depuis un endroit
+ * Le contenu de l'aide (S640, #345) : six entrées repliées. Demandée depuis un endroit
  * précis, elle s'ouvre sur son entrée. Seul endroit où la confidentialité
  * s'explique en entier.
  */
-export default function Aide({ sujet, onFermer }: { sujet?: SujetAide; onFermer: () => void }) {
+export default function Aide({ sujet }: { sujet?: SujetAide }) {
   const entrees = useRef<HTMLDivElement>(null)
-  // Les effets des enfants passent d'abord : le panneau est déjà ouvert ici.
+  // Le panneau est déjà ouvert : il l'est par un effet de mise en page, qui passe avant celui-ci.
   useEffect(() => {
     if (sujet === undefined) return
     const resume = entrees.current?.querySelector<HTMLElement>(`[data-sujet="${sujet}"] > summary`)
@@ -107,17 +106,15 @@ export default function Aide({ sujet, onFermer }: { sujet?: SujetAide; onFermer:
     resume?.scrollIntoView({ block: 'start' })
   }, [sujet])
   return (
-    <PanneauAide onFermer={onFermer}>
-      <div ref={entrees}>
-        {SUJETS_AIDE.map((s) => (
-          <details key={s} data-sujet={s} data-testid={`aide-${s}`} open={s === sujet}>
-            <summary>
-              <h3 className="aide-titre">{TITRES[s]()}</h3>
-            </summary>
-            <div className="aide-texte">{CORPS[s]()}</div>
-          </details>
-        ))}
-      </div>
-    </PanneauAide>
+    <div ref={entrees}>
+      {SUJETS_AIDE.map((s) => (
+        <details key={s} data-sujet={s} data-testid={`aide-${s}`} open={s === sujet}>
+          <summary>
+            <h3 className="aide-titre">{TITRES[s]()}</h3>
+          </summary>
+          <div className="aide-texte">{CORPS[s]()}</div>
+        </details>
+      ))}
+    </div>
   )
 }

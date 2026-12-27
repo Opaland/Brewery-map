@@ -145,6 +145,17 @@ test('CA6 : le titre de l’onglet nomme l’écran', async ({ page }) => {
   await expect(page).toHaveTitle('Mon carnet · Mousse de Poche')
   await versLaListe(page)
   await expect(page).toHaveTitle('Mousse de Poche — brasseries artisanales')
+  // Une fiche ouverte depuis le carnet : son nom (S644, #525).
+  const ligne = page.locator('button.ligne').first()
+  const nom = (await ligne.getAttribute('data-nom')) ?? ''
+  await ligne.click()
+  await page.getByTestId('bouton-favori').click()
+  await versLeCarnet(page)
+  await page.getByRole('button', { name: `Voir la fiche de ${nom}` }).click()
+  await expect(page).toHaveTitle(`${nom} · Mousse de Poche`)
+  await page.getByTestId('revenir-carnet').click()
+  await expect(page).toHaveTitle('Mon carnet · Mousse de Poche')
+  await versLaListe(page)
   await page.setViewportSize({ width: 1280, height: 800 })
   await expect(page).toHaveTitle('Mousse de Poche — brasseries artisanales')
 })

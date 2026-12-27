@@ -6,6 +6,23 @@ import { JOURS_DE_TOURNEE, joursDeLaTournee } from './core/tournee'
 import { useMinute } from './crochets'
 import { langueCourante, t } from './i18n'
 
+/** Ce que le fichier contient (Léa) ; `MesFavoris.tsx` le montre avant les boutons. */
+export function AideGpx({ etapes }: { etapes: readonly Brasserie[] }) {
+  const horsAdresse = etapesHorsAdresse(etapes)
+  return (
+    <p className="champ-aide" data-testid="tournee-gpx-aide">
+      {t('Le fichier GPX ne contient que ces étapes, dans l’ordre.')}
+      {horsAdresse === 0
+        ? ''
+        : ` ${
+            horsAdresse === 1
+              ? t('Une étape n’y est pas placée à son adresse, mais à un point approché, parfois à plusieurs kilomètres : le fichier le dit.')
+              : t('{n} étapes n’y sont pas placées à leur adresse, mais à un point approché, parfois à plusieurs kilomètres : le fichier le dit.', { n: horsAdresse })
+          }`}
+    </p>
+  )
+}
+
 /**
  * La tournée en fichier GPX (S407, #376) : fabriqué ici, remis au
  * navigateur, sans requête. Ce qu'il dit est fixé par `core/gpx.ts`.
@@ -15,7 +32,6 @@ export function GpxTournee({ etapes }: { etapes: readonly Brasserie[] }) {
   // ne vaut plus ; un second geste se redit (nœud neuf, S317).
   const [remis, setRemis] = useState<{ gpx: string; n: number }>({ gpx: '', n: 0 })
   const gpx = gpxDeLaTournee(etapes)
-  const horsAdresse = etapesHorsAdresse(etapes)
   const enregistrer = () => {
     const url = URL.createObjectURL(new Blob([gpx], { type: 'application/gpx+xml' }))
     const a = document.createElement('a')
@@ -31,19 +47,8 @@ export function GpxTournee({ etapes }: { etapes: readonly Brasserie[] }) {
   }
   return (
     <>
-      {/* Ce que le fichier contient, dit avant le geste (Léa). */}
-      <span className="champ-aide" data-testid="tournee-gpx-aide">
-        {t('Le fichier GPX ne contient que ces étapes, dans l’ordre : ni votre départ, ni votre position. Comme l’image, il laisse deviner d’où vous partez : ce sont les étapes les plus proches du départ, la plus proche d’abord.')}
-        {horsAdresse === 0
-          ? ''
-          : ` ${
-              horsAdresse === 1
-                ? t('Une étape n’y est pas placée à son adresse, mais à un point approché, parfois à plusieurs kilomètres : le fichier le dit.')
-                : t('{n} étapes n’y sont pas placées à leur adresse, mais à un point approché, parfois à plusieurs kilomètres : le fichier le dit.', { n: horsAdresse })
-            }`}
-      </span>
       <button type="button" onClick={enregistrer} data-testid="tournee-gpx">
-        {t('Télécharger en GPX')}
+        {t('Fichier GPX')}
       </button>
       <span className="champ-aide" role="status" data-testid="tournee-gpx-etat">
         {remis.gpx === gpx && (

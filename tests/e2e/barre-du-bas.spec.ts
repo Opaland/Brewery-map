@@ -537,11 +537,12 @@ async function listeInchangee(page: Page, lignes: number): Promise<void> {
 }
 
 /**
- * Défile loin dans la liste et rend la position **réellement quittée** : le
- * navigateur peut la recaler de quelques pixels juste après (682 au lieu de
- * 700, un run de CI du 27/12), et c'est elle que l'application doit rendre.
+ * Défile loin dans la liste, puis va au carnet, et rend la position
+ * **réellement quittée** : lue au moment du geste, celle que l'application
+ * doit rendre. Lue avant, le navigateur la recalait encore de quelques pixels
+ * (682, puis 691 au lieu de 700, deux runs de CI du 27/12).
  */
-async function defilerLoin(page: Page): Promise<number> {
+async function quitterLoin(page: Page): Promise<number> {
   await page.evaluate(() => {
     window.scrollTo(0, 700)
   })
@@ -553,13 +554,18 @@ async function defilerLoin(page: Page): Promise<number> {
       return y > 600 && y === avant
     })
     .toBe(true)
-  return y
+  await page.evaluate(() => {
+    document.addEventListener('click', () => { document.documentElement.dataset['quittee'] = String(Math.round(window.scrollY)) }, { capture: true, once: true })
+  })
+  await versLeCarnet(page)
+  const quittee = Number(await page.evaluate(() => document.documentElement.dataset['quittee']))
+  expect(quittee).toBeGreaterThan(600)
+  return quittee
 }
 
 test('CA4 : « Revenir au carnet » ramène au carnet, et la liste est restée telle quelle', async ({ page }) => {
   const lignes = await listeFiltree(page)
-  const quittee = await defilerLoin(page)
-  await versLeCarnet(page)
+  const quittee = await quitterLoin(page)
   await page.getByTestId('carnet-voir').click()
   await expect(page.getByTestId('fiche')).toBeVisible()
   await expect(page.locator('button.ligne')).toHaveCount(1)
@@ -581,8 +587,7 @@ for (const [geste, id] of [
 ] as const) {
   test(`CA4 : ${geste} rend la liste, ses filtres et son défilement`, async ({ page }) => {
     const lignes = await listeFiltree(page)
-    const quittee = await defilerLoin(page)
-    await versLeCarnet(page)
+    const quittee = await quitterLoin(page)
     await page.getByTestId('carnet-voir').click()
     await expect(page.getByTestId('fiche')).toBeVisible()
     await page.getByTestId(id).click()

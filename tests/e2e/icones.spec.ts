@@ -60,7 +60,7 @@ test('S398 : aucune icône sans libellé, sur des fiches réelles', async ({ pag
   await relever(page, vues)
   // Le test ne vaut que s'il a vu ces icônes. `bieres` (Untappd) dépend des
   // fiches lues : le test de composant la tient dans tous les cas.
-  for (const nom of ['favori-vide', 'favori', 'visite', 'note', 'partager', 'refermer', 'itineraire', 'appeler', 'site', 'liste', 'carte', 'carnet']) {
+  for (const nom of ['favori-vide', 'favori', 'lieu', 'visite', 'note', 'partager', 'refermer', 'itineraire', 'appeler', 'site', 'liste', 'carte', 'carnet']) {
     expect([...vues], nom).toContain(nom)
   }
 })

@@ -3710,6 +3710,24 @@ Lot `curation/s577-fetes.json`, trois lignes : Vézère, VOL 56, Kamris. Une fer
 
 Raté du 27/12 : la barre du bas (#520) a déplacé la carte dans son écran ; la sonde la cherchait encore dans la liste. Elle ne tournait qu'après publication, donc la porte était verte et `main` a rougi. Elle tourne maintenant aussi contre le `dist/` local. Deux tests au doigt, faits par un outil propre à Chromium, ne rougissent plus Firefox et WebKit.
 
+Après #520, `main` est devenu rouge sur une page saine : la sonde faisait défiler jusqu'à la carte, passée derrière la barre du bas. Elle ne tournait qu'après le déploiement, donc rien ne pouvait le dire avant. Elle passe par le geste partagé des tests (`versLaCarte`) et tourne aussi dans la porte, contre `dist/`, en trois secondes ; seule l'empreinte publiée ne se lit que sur Pages.
+
+## S642 — Un départ choisi tient sur une ligne *(27/12, #341)*
+
+Le bloc du départ passe de 234 à 76 px au plus une fois le choix fait. « Autour de moi » demande alors deux touchers au lieu d'un ; la première visite et le retour d'une position ne changent pas.
+
+## S643 — Sur ordinateur, l'accueil dit ce qu'on va trouver *(27/12, #536)*
+
+La moitié droite de l'écran de première visite était vide : elle porte le nombre de brasseries, de départements, et le compte par catégorie, calculés sur les fiches chargées. Rien ne change sur téléphone.
+
+## S644 — Restes de l'aide et du carnet *(27/12, #538, #525)*
+
+Le panneau de l'aide s'ouvre avant son contenu : en retard de quelques secondes, il prenait le focus d'un champ entamé. L'onglet nomme la fiche ouverte depuis le carnet.
+
+## S645 — Le sommaire des départements, par région *(27/12, #466)*
+
+Les 94 liens de `departements/` tenaient en une seule liste, 5 041 px au téléphone. Un repli natif par région, sans JavaScript, avec ses comptes ; la région vient du Code officiel géographique.
+
 ## S624 — Un jour ouvert sans heures se dit ouvert *(27/12, #484)*
 
 Quand la source dit un jour ouvert sans donner d'heures, puis un créneau plus tard, la fiche annonçait « les jours d'avant ne sont pas précisés ». Elle dit maintenant le jour ouvert, puis la prochaine heure connue. Une fiche concernée aujourd'hui, 1989 Brewing ; les grilles d'horaires en apporteront d'autres.
@@ -3721,8 +3739,6 @@ Les quatre échecs fixes de Safari sont expliqués, sans défaut de l'applicatio
 ## S626 — L'alerte de démarrage ne crie plus après la réparation *(27/12)*
 
 Le crochet criait « EN ÉCHEC » dès qu'un des trois derniers runs de `main` était rouge ou annulé, même réparé depuis. Le dernier run terminé fait foi.
-
-Après #520, `main` est devenu rouge sur une page saine : la sonde faisait défiler jusqu'à la carte, passée derrière la barre du bas. Elle ne tournait qu'après le déploiement, donc rien ne pouvait le dire avant. Elle passe par le geste partagé des tests (`versLaCarte`) et tourne aussi dans la porte, contre `dist/`, en trois secondes ; seule l'empreinte publiée ne se lit que sur Pages.
 
 ## S610 — Une aide en un seul endroit *(27/12, #345)*
 
@@ -3752,10 +3768,6 @@ Playwright réutilise un serveur déjà lancé sur 4317 : celui d'un autre workt
 
 Les sites des 283 fiches « Acheter seulement » et des 13 « Pas de vente » relus, à la recherche d'un bar ou d'une vente. Quatre ont un bar (Burdigala, Amalthée, La Mer à Boire, Captain James) et Irvoy vend sur place. Un bar de saison compte comme un bar, la note le dit. Lots `curation/s615-irvoy-vend-sur-place.json` et `curation/s616-des-bars-oublies.json`.
 
-## S642 — Un départ choisi tient sur une ligne *(27/12, #341)*
-
-Le bloc du départ passe de 234 à 76 px au plus une fois le choix fait. « Autour de moi » demande alors deux touchers au lieu d'un ; la première visite et le retour d'une position ne changent pas.
-
 ## S616 — Vendredi saint, premier samedi du mois *(27/12, #448, #450, #538)*
 
 « Ouvert maintenant » suit deux cas que les sources écrivent et qu'il ignorait. L'aide de S640 renonce à s'ouvrir si la personne écrit déjà dans un champ. S'y ajoutent les restes de la relecture adverse de S610 à S615 : trois notes de fiches (Irvoy, Sagesse, Captain James, lot `curation/s617-relecture-de-s615.json`) et une garde du serveur de tests qui compare aussi les pages écrites au build. Reste : le bar de La Mer à Boire suit les heures de la boutique d'avril à octobre, mais `controler` ne les retrouve pas comme heures de bar ; la note seule le dit.
@@ -3767,6 +3779,22 @@ Le bloc du départ passe de 234 à 76 px au plus une fois le choix fait. « Auto
 ## S619 — Une porte trop longue refuse le commit *(27/12)*
 
 La porte dépasse dix minutes, le délai du crochet : Claude Code laissait alors passer le commit, sans verdict. S617 est parti ainsi avec cinq tests rouges (un lien haut de 36 px au lieu de 44), corrigés ici. Le crochet se coupe maintenant de lui-même avant ce délai, et refuse.
+
+## S646 — Les actions de la fiche sur deux rangées *(27/12, #473)*
+
+À 390 px, cinq actions prenaient quatre rangées, 200 px avant la première information. « Y aller » et « Appeler » restent des boutons larges ; site, favori, visite et partage deviennent des tuiles, l'icône au-dessus du mot : 133 px, deux rangées dès 360 px. Les libellés affichés raccourcissent (« Favori », « Visitée », le numéro seul) ; le nom lu à l'écoute reste complet. Dernier reste de l'audit design sur les boutons.
+
+## S647 — Au clavier, ouvrir un groupe de la carte garde le focus *(27/12, #474)*
+
+Entrée sur un groupe zoomait, le marqueur disparaissait et le focus retombait en haut de la page. Il passe maintenant au marqueur le plus proche.
+
+## S648 — Une adresse inconnue ramène à l'application *(27/12)*
+
+Un lien mort menait à la page 404 de GitHub, en anglais, sans chemin de retour. Le build écrit `404.html` au gabarit des autres pages, aux liens absolus, non indexé. La sonde vérifie après publication qu'une adresse inconnue la rend.
+
+## S649 — « Ma tournée » : les gestes avant les explications *(27/12)*
+
+Trois boutons étaient séparés par cinq paragraphes. L'image et le fichier GPX tiennent sur une rangée ; le détail passe dans un repli. Ce qui touche à la vie privée reste visible : le départ n'est pas écrit, mais se devine.
 
 ## S622 — « Près de Lyon » trouve Lyon *(27/12, #478)*
 

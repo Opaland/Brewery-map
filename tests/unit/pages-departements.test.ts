@@ -1,6 +1,8 @@
 import { readFileSync } from 'node:fs'
+import liste from '@etalab/decoupage-administratif/data/departements.json'
+import regions from '@etalab/decoupage-administratif/data/regions.json'
 import { describe, expect, it } from 'vitest'
-import { DOSSIER, echapper, jsonPourBalise, nomDuDepartement, ORIGINE_PUBLIEE, pagesDepartements, parDepartement, resume, SEUIL_DU_SOMMAIRE } from '../../build/pages-departements'
+import { DOSSIER, echapper, jsonPourBalise, nomDuDepartement, ORIGINE_PUBLIEE, pagesDepartements, parRegion, parDepartement, resume, SEUIL_DU_SOMMAIRE } from '../../build/pages-departements'
 import { CATEGORIES } from '../../src/core/categories'
 import { libelleVerification, phraseConfiance } from '../../src/core/fiche'
 import { departementDuLien } from '../../src/core/departements'
@@ -170,6 +172,34 @@ describe('S466 : d’une page de département à la carte de ce département', (
   })
 })
 
+
+describe('S645 : le sommaire des départements, par région', () => {
+  const html = page(`${DOSSIER}/index.html`)
+  const blocs = [...html.matchAll(/<details class="sommaire">[\s\S]*?<summary>(.*?) <span class="douce">· (\d+)\u00a0brasseries?<\/span>[\s\S]*?<\/details>/g)]
+  const codes = (bloc: string) => [...bloc.matchAll(/<a href="([^"/]+)\/">/g)].map((m) => m[1])
+
+  it('CA1 : chaque département une seule fois, dans sa région ; les comptes tombent juste', () => {
+    expect(blocs.flatMap((b) => codes(b[0])).sort()).toEqual([...parDepartement(FICHES).keys()].sort())
+    for (const b of blocs) {
+      expect(EN_ACTIVITE.filter((f) => codes(b[0]).includes(f.d)), b[1]).toHaveLength(Number(b[2]))
+    }
+    const noms = blocs.map((b) => b[1])
+    expect(noms).toEqual([...noms].sort((a, b) => a.localeCompare(b, 'fr')))
+    // Relu dans le Code officiel, sans passer par `parRegion`.
+    for (const b of blocs) {
+      const region = regions.find((x) => echapper(x.nom) === b[1])?.code
+      for (const code of codes(b[0])) expect(liste.find((d) => d.code === code)?.region, `${code} en ${b[1]}`).toBe(region)
+    }
+  })
+
+  it('une seule brasserie s’accorde au singulier', () => {
+    expect(pagesDepartements([fiche({ n: 'Seule' })]).find((p) => p.chemin === `${DOSSIER}/index.html`)?.contenu).toContain('· 1\u00a0brasserie<')
+  })
+
+  it('CA4 : un code inconnu reste au sommaire, en dernier', () => {
+    expect([...parRegion(['ZZ', '69', '29']).entries()]).toEqual([['Auvergne-Rhône-Alpes', ['69']], ['Bretagne', ['29']], ['Autres', ['ZZ']]])
+  })
+})
 
 describe('S484 : le sommaire des communes d’un département', () => {
   const sommaire = (html: string) => /<details class="sommaire"[^>]*>[\s\S]*?<\/details>/.exec(html)?.[0] ?? ''
