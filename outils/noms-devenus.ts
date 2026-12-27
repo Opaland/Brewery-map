@@ -1,0 +1,83 @@
+/**
+ * S553 (#192) — écrit `src/donnees-osm/noms-devenus.json` : les noms sortis
+ * de la couche OpenStreetMap, et la fiche ou le point qu'ils désignent
+ * aujourd'hui, pour que le carnet et les liens les suivent.
+ *
+ *   npx tsx outils/noms-devenus.ts
+ *
+ * Les couches d'avant se lisent dans l'historique git (aucune requête) : un
+ * clone complet est nécessaire. Appelé par `osm-retirer.ts` et
+ * `osm-france.ts`, qui font sortir des noms.
+ */
+import { execFileSync } from 'node:child_process'
+import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { pathToFileURL } from 'node:url'
+import { estFichierDeLotDepartemental } from '../src/core/campagne'
+import { relever } from '../src/core/noms-devenus'
+import { equivalencesDesLots, fichierOsmSchema, memeBrasserieSurement, retirerCeQuiADesFiches, type FichierOsm } from '../src/core/osm-france'
+import { validerBrasseries, type Brasserie } from '../src/core/schema'
+
+export const COUCHE_OSM = 'src/donnees-osm/brasseries-osm.json'
+export const NOMS_DEVENUS = 'src/donnees-osm/noms-devenus.json'
+
+/**
+ * Les objets OSM qu'un lot a dits être une fiche, sous un nom que la règle
+ * ne rapproche pas. Chacun cite la ligne qui l'établit.
+ */
+const MEMES = new Map([
+  // curation/dep-29-candidats.md : SIRENE « PENN AR BATZ - LA PAB (ILE-DE-BATZ) » ; même île, 0,2 km (revue adverse S270).
+  ['node/9954771298', 'Microbrasserie PAB'],
+])
+
+/** Les équivalences écrites ici, puis celles que les lots disent eux-mêmes (revue adverse S271). */
+export function memesBrasseries(fiches: readonly Brasserie[]): Map<string, string> {
+  return new Map([
+    ...MEMES,
+    ...equivalencesDesLots(
+      readdirSync('curation')
+        .filter(estFichierDeLotDepartemental)
+        .map((f) => JSON.parse(readFileSync(`curation/${f}`, 'utf8')) as Parameters<typeof equivalencesDesLots>[0][number]),
+      new Set(fiches.map((b) => b.n)),
+    ),
+  ])
+}
+
+const git = (...args: string[]) => execFileSync('git', args, { encoding: 'utf8', maxBuffer: 1 << 26 })
+
+export function ecrireNomsDevenus(): number {
+  if (git('rev-parse', '--is-shallow-repository').trim() === 'true') throw new Error('clone partiel : lancer « git fetch --unshallow » d’abord')
+  const lues = validerBrasseries(JSON.parse(readFileSync('data/breweries.json', 'utf8')))
+  if (!lues.ok) throw new Error('data/breweries.json invalide')
+  const fiches = lues.brasseries
+  const ficheDe = new Map(fiches.map((b) => [b.n, b]))
+  const memes = memesBrasseries(fiches)
+  const actuelle = fichierOsmSchema.parse(JSON.parse(readFileSync(COUCHE_OSM, 'utf8')))
+  const encore = new Set(actuelle.brasseries.map(([, osm]) => osm))
+  const noms = new Set([...fiches.map((b) => b.n), ...actuelle.brasseries.map(([n]) => n)])
+  // Chaque ligne disparue une seule fois : comparer les 49 couches entières
+  // aux fiches prenait une minute.
+  const lignes = new Map<string, FichierOsm['brasseries'][number]>()
+  for (const h of git('log', '--format=%H', '--', COUCHE_OSM).split('\n').filter((x) => x !== '')) {
+    const lue = fichierOsmSchema.safeParse(JSON.parse(git('show', `${h}:${COUCHE_OSM}`)))
+    if (!lue.success) continue
+    for (const l of lue.data.brasseries) if (!noms.has(l[0])) lignes.set(JSON.stringify(l), l)
+  }
+  const disparues = [...lignes.values()].map((l) => {
+    const r = retirerCeQuiADesFiches({ ...actuelle, brasseries: [l] }, fiches, memes).retirees.at(0)
+    const fiche = r === undefined ? undefined : ficheDe.get(r.fiche)
+    const [nom, osm, commune, , lat, lon] = l
+    const sure = fiche !== undefined && (memes.has(osm) || memeBrasserieSurement({ nom, commune, lat, lon }, fiche))
+    if (fiche !== undefined && !sure) console.log(`« ${nom} » (${commune}) : pas suivi, trop loin de « ${fiche.n} » pour en être sûr`)
+    return { nom, osm, cible: encore.has(osm) ? osm : sure ? fiche.id : undefined }
+  })
+  const table = relever(disparues)
+  const avant = existsSync(NOMS_DEVENUS) ? (JSON.parse(readFileSync(NOMS_DEVENUS, 'utf8')) as Record<string, string>) : {}
+  // Les cibles se recalculent sur les fiches du jour (un déménagement peut en éloigner une) : dit, jamais muet.
+  for (const nom of Object.keys(avant)) if (!(nom in table)) console.log(`« ${nom} » n’est plus suivi (était ${avant[nom] ?? ''})`)
+  writeFileSync(NOMS_DEVENUS, `${JSON.stringify(table, null, 1)}\n`)
+  return Object.keys(table).length
+}
+
+if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
+  console.log(`${NOMS_DEVENUS} : ${String(ecrireNomsDevenus())} nom(s) suivi(s)`)
+}

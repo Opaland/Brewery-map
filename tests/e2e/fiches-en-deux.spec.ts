@@ -144,7 +144,7 @@ test('un départ gardé à l’ancien format hors de la région est relu à l’
           const magasin = req.result.transaction('reglages', 'readwrite').objectStore('reglages')
           const lu = magasin.get('preferences')
           lu.onsuccess = () => {
-            const garde = { ...(lu.result as Record<string, unknown>), depart: { type: 'commune', cle: 'Tournus|71' } }
+            const garde = { ...(lu.result as Record<string, unknown>), depart: { type: 'commune', cle: 'Vergisson|71' } }
             const ecrit = magasin.put(garde, 'preferences')
             ecrit.onsuccess = () => {
               ok()
@@ -153,13 +153,13 @@ test('un départ gardé à l’ancien format hors de la région est relu à l’
         }
       }),
   )
-  await attendreGarde(page, { depart: { type: 'commune', cle: 'Tournus|71' } })
+  await attendreGarde(page, { depart: { type: 'commune', cle: 'Vergisson|71' } })
   const liberer = await retenirLaSuite(page)
   await page.reload()
-  // Tournus n'est pas encore lisible : aucun départ, plutôt que Brignais (S488).
+  // Vergisson n'est pas encore lisible : aucun départ, plutôt que Brignais (S488).
   await expect(page.getByTestId('depart').locator('legend')).toHaveText('Par où commencer ?')
   liberer()
-  await expect(page.getByText(/Distance maximale depuis Tournus/)).toBeVisible()
+  await expect(page.getByText(/Distance maximale depuis Vergisson/)).toBeVisible()
 })
 
 /**

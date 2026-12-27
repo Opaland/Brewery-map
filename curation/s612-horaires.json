@@ -1,0 +1,662 @@
+{
+  "lot": "s612-horaires",
+  "propositions": [
+    {
+      "n": "Brasserie Dulion",
+      "changements": {
+        "horaires": [
+          {
+            "nature": "accueil",
+            "mer": [
+              [
+                "16:30",
+                "22:00"
+              ]
+            ],
+            "jeu": [
+              [
+                "16:30",
+                "22:00"
+              ]
+            ],
+            "ven": [
+              [
+                "16:30",
+                "22:00"
+              ]
+            ],
+            "sam": [
+              [
+                "16:00",
+                "22:00"
+              ]
+            ],
+            "remarque": "La page « contact » du site dit ces horaires d'été, sans en donner d'hiver.",
+            "source": "https://brasseriedulion.com/pages/le-bar-dulion",
+            "verifieLe": "2026-12-27"
+          },
+          {
+            "nature": "vente",
+            "mer": [
+              [
+                "16:30",
+                "22:00"
+              ]
+            ],
+            "jeu": [
+              [
+                "16:30",
+                "22:00"
+              ]
+            ],
+            "ven": [
+              [
+                "16:30",
+                "22:00"
+              ]
+            ],
+            "sam": [
+              [
+                "16:00",
+                "22:00"
+              ]
+            ],
+            "remarque": "La page « contact » du site dit ces horaires d'été, sans en donner d'hiver.",
+            "source": "https://brasseriedulion.com/pages/le-bar-dulion",
+            "verifieLe": "2026-12-27"
+          }
+        ]
+      },
+      "verifieLe": "2026-12-27",
+      "sources": [
+        "https://brasseriedulion.com/pages/le-bar-dulion"
+      ],
+      "extrait": "Horaires du bar & vente en direct Mercredi - Jeudi - Vendredi: 16:30 - 22:00 Samedi: 16:00 - 22:00",
+      "choix": "La page du bar nomme les deux ; sa page contact dit « BAR (ETE) » pour les mêmes heures."
+    },
+    {
+      "n": "La Germanoise",
+      "changements": {
+        "horaires": [
+          {
+            "nature": "vente",
+            "mer": [
+              [
+                "09:00",
+                "12:00"
+              ]
+            ],
+            "jeu": [
+              [
+                "15:30",
+                "18:00"
+              ]
+            ],
+            "ven": [
+              [
+                "15:30",
+                "18:00"
+              ]
+            ],
+            "sam": [
+              [
+                "09:00",
+                "12:00"
+              ]
+            ],
+            "source": "https://www.brasserie-lagermanoise.fr/la-brasserie/notre-boutique/",
+            "verifieLe": "2026-12-27"
+          }
+        ],
+        "note": "Boutique citée ; pas de bar ni dégustation citée."
+      },
+      "verifieLe": "2026-12-27",
+      "sources": [
+        "https://www.brasserie-lagermanoise.fr/la-brasserie/notre-boutique/"
+      ],
+      "extrait": "Horaires d'ouverture Mercredi: de 9h à 12h Jeudi: de 15h30 à 18h Vendredi: de 15h30 à 18h Samedi: de 9h à 12h",
+      "choix": "La page est celle de la boutique. Le lundi est réservé au retour des tireuses. La note disait les heures absentes ou incomplètes : corrigée."
+    },
+    {
+      "n": "Brasserie Motueka",
+      "changements": {
+        "horaires": [
+          {
+            "nature": "accueil",
+            "jeu": [
+              [
+                "12:00",
+                "22:00"
+              ]
+            ],
+            "ven": [
+              [
+                "16:30",
+                "22:00"
+              ]
+            ],
+            "source": "https://brasseriemotueka.fr/index.php/bar-evenements-brives-charensac/",
+            "verifieLe": "2026-12-27"
+          }
+        ],
+        "note": "Le site annonce un « bar/magasin au sein même de la brasserie » avec une page dédiée à la dégustation."
+      },
+      "verifieLe": "2026-12-27",
+      "sources": [
+        "https://brasseriemotueka.fr/index.php/bar-evenements-brives-charensac/"
+      ],
+      "extrait": "Jeudi : 12h – 22h Vendredi : 16h30 – 22h",
+      "choix": "Page du bar. Les heures du magasin, sur une autre page, datent de la crise sanitaire : pas reprises. La note disait les heures absentes ou incomplètes : corrigée."
+    },
+    {
+      "n": "Brasserie Sagesse",
+      "changements": {
+        "horaires": [
+          {
+            "nature": "vente",
+            "jeu": [
+              [
+                "16:00",
+                "18:00"
+              ]
+            ],
+            "ven": [
+              [
+                "16:00",
+                "18:00"
+              ]
+            ],
+            "source": "https://www.brasserie-sagesse.shop/",
+            "verifieLe": "2026-12-27"
+          }
+        ],
+        "note": "Vente directe aux particuliers à la brasserie, d'après la fiche de Normandie Tourisme ; son site donne les heures de la boutique."
+      },
+      "verifieLe": "2026-12-27",
+      "sources": [
+        "https://www.brasserie-sagesse.shop/"
+      ],
+      "extrait": "Horaires Boutique : Jeudi & Vendredi de 16h à 18h",
+      "choix": "Site copyright 2022, sans autre date. La note disait les heures absentes ou incomplètes : corrigée."
+    },
+    {
+      "n": "Art Malté",
+      "changements": {
+        "horaires": [
+          {
+            "nature": "accueil",
+            "mar": [
+              [
+                "17:00",
+                "23:00"
+              ]
+            ],
+            "mer": [
+              [
+                "17:00",
+                "23:00"
+              ]
+            ],
+            "jeu": [
+              [
+                "17:00",
+                "23:00"
+              ]
+            ],
+            "ven": [
+              [
+                "17:00",
+                "23:00"
+              ]
+            ],
+            "source": "https://www.artmalte.com/cave-bar-%C3%A0-bi%C3%A8res",
+            "verifieLe": "2026-12-27"
+          }
+        ]
+      },
+      "verifieLe": "2026-12-27",
+      "sources": [
+        "https://www.artmalte.com/cave-bar-%C3%A0-bi%C3%A8res"
+      ],
+      "extrait": "Du Mardi au vendredi > 17:00 - 23:00",
+      "choix": "Cave et bar à bières."
+    },
+    {
+      "n": "Brasserie du Criou",
+      "changements": {
+        "horaires": [
+          {
+            "nature": "accueil",
+            "jeu": [
+              [
+                "17:30",
+                "21:30"
+              ]
+            ],
+            "ven": [
+              [
+                "17:30",
+                "22:00"
+              ]
+            ],
+            "sam": [],
+            "remarque": "En été, davantage de jours et d'heures ; le samedi, lors des événements. Fermé pendant les vacances scolaires de la Toussaint et de Pâques (zone A).",
+            "source": "https://brasserieducriou.com",
+            "verifieLe": "2026-12-27"
+          },
+          {
+            "nature": "vente",
+            "jeu": [
+              [
+                "17:30",
+                "21:30"
+              ]
+            ],
+            "ven": [
+              [
+                "17:30",
+                "22:00"
+              ]
+            ],
+            "sam": [],
+            "remarque": "En été, davantage de jours et d'heures ; le samedi, lors des événements. Fermé pendant les vacances scolaires de la Toussaint et de Pâques (zone A).",
+            "source": "https://brasserieducriou.com",
+            "verifieLe": "2026-12-27"
+          }
+        ]
+      },
+      "verifieLe": "2026-12-27",
+      "sources": [
+        "https://brasserieducriou.com"
+      ],
+      "extrait": "447, Rue de l'épure 74440 VERCHAIX Horaires : Jeudi : 17h30-21h30 Vendredi : 17h30-22h00 (ou plus) Samedi : lors des événements",
+      "choix": "Bar-boutique de Verchaix. Les vacances d'été n'ont pas de dates dans la source : dites en remarque."
+    },
+    {
+      "n": "Brasserie Larché",
+      "changements": {
+        "horaires": [
+          {
+            "nature": "vente",
+            "lun": [
+              [
+                "09:00",
+                "17:00"
+              ]
+            ],
+            "mar": [
+              [
+                "09:00",
+                "17:00"
+              ]
+            ],
+            "mer": [
+              [
+                "09:00",
+                "17:00"
+              ]
+            ],
+            "jeu": [
+              [
+                "09:00",
+                "17:00"
+              ]
+            ],
+            "ven": [
+              [
+                "09:00",
+                "17:00"
+              ]
+            ],
+            "source": "https://www.brasserie-larche.fr/la-brasserie-2/",
+            "verifieLe": "2026-12-27"
+          }
+        ]
+      },
+      "verifieLe": "2026-12-27",
+      "sources": [
+        "https://www.brasserie-larche.fr/la-brasserie-2/"
+      ],
+      "extrait": "Notre boutique vous accueille : Du lundi au vendredi 9h — 17h",
+      "choix": "La boutique."
+    },
+    {
+      "n": "Brass.Art",
+      "changements": {
+        "horaires": [
+          {
+            "nature": "accueil",
+            "jeu": [
+              [
+                "17:00",
+                "22:00"
+              ]
+            ],
+            "ven": [
+              [
+                "17:00",
+                "22:00"
+              ]
+            ],
+            "source": "https://brass-art.fr/",
+            "verifieLe": "2026-12-27"
+          }
+        ]
+      },
+      "verifieLe": "2026-12-27",
+      "sources": [
+        "https://brass-art.fr/"
+      ],
+      "extrait": "Ouvert : Jeudi et Vendredi de 17h à 22h",
+      "choix": "Catégorie 4 : le brew pub."
+    },
+    {
+      "n": "Brasserie Parisis",
+      "changements": {
+        "horaires": [
+          {
+            "nature": "accueil",
+            "mar": [
+              [
+                "14:30",
+                "16:30"
+              ],
+              [
+                "17:00",
+                "22:00"
+              ]
+            ],
+            "mer": [
+              [
+                "14:30",
+                "16:30"
+              ],
+              [
+                "17:00",
+                "22:00"
+              ]
+            ],
+            "jeu": [
+              [
+                "14:30",
+                "16:30"
+              ],
+              [
+                "17:00",
+                "22:00"
+              ]
+            ],
+            "ven": [
+              [
+                "14:30",
+                "16:30"
+              ],
+              [
+                "17:00",
+                "22:00"
+              ]
+            ],
+            "sam": [
+              [
+                "14:30",
+                "16:30"
+              ],
+              [
+                "17:00",
+                "22:00"
+              ]
+            ],
+            "source": "https://brasserie-parisis.com/parisis/le-bar/",
+            "verifieLe": "2026-12-27"
+          },
+          {
+            "nature": "vente",
+            "mar": [
+              [
+                "14:30",
+                "16:30"
+              ],
+              [
+                "17:00",
+                "22:00"
+              ]
+            ],
+            "mer": [
+              [
+                "14:30",
+                "16:30"
+              ],
+              [
+                "17:00",
+                "22:00"
+              ]
+            ],
+            "jeu": [
+              [
+                "14:30",
+                "16:30"
+              ],
+              [
+                "17:00",
+                "22:00"
+              ]
+            ],
+            "ven": [
+              [
+                "14:30",
+                "16:30"
+              ],
+              [
+                "17:00",
+                "22:00"
+              ]
+            ],
+            "sam": [
+              [
+                "14:30",
+                "16:30"
+              ],
+              [
+                "17:00",
+                "22:00"
+              ]
+            ],
+            "source": "https://brasserie-parisis.com/la-boutique/",
+            "verifieLe": "2026-12-27"
+          }
+        ],
+        "note": "Une boutique et une taproom sont ouvertes dans la brasserie depuis l'été 2023."
+      },
+      "verifieLe": "2026-12-27",
+      "sources": [
+        "https://brasserie-parisis.com/la-boutique/",
+        "https://brasserie-parisis.com/parisis/le-bar/"
+      ],
+      "extrait": "Horaires Bar / Taproom Lundi : Fermé Mardi : 14h30 à 16h30 / 17h00 à 22h00 Mercredi : 14h30 à 16h30 / 17h00 à 22h00",
+      "choix": "Mêmes heures sur la page du bar et sur celle de la boutique. La note disait les heures absentes ou incomplètes : corrigée."
+    },
+    {
+      "n": "Microbrasserie Guth",
+      "changements": {
+        "horaires": [
+          {
+            "nature": "accueil",
+            "ven": [
+              [
+                "17:00",
+                "23:00"
+              ]
+            ],
+            "sam": [
+              [
+                "17:00",
+                "23:00"
+              ]
+            ],
+            "source": "https://www.brasserie-distillerie-guth-ggc.com/contact",
+            "verifieLe": "2026-12-27"
+          },
+          {
+            "nature": "vente",
+            "ven": [
+              [
+                "10:00",
+                "12:00"
+              ],
+              [
+                "17:00",
+                "19:00"
+              ]
+            ],
+            "sam": [
+              [
+                "10:00",
+                "12:00"
+              ],
+              [
+                "17:00",
+                "19:00"
+              ]
+            ],
+            "source": "https://www.brasserie-distillerie-guth-ggc.com/contact",
+            "verifieLe": "2026-12-27"
+          }
+        ]
+      },
+      "verifieLe": "2026-12-27",
+      "sources": [
+        "https://www.brasserie-distillerie-guth-ggc.com/contact"
+      ],
+      "extrait": "Horaires d'ouverture du bar/restaurant Le vendredi 17h à 23h Le samedi de 17h à 23h",
+      "choix": "La boutique et le bar ont chacun leurs heures ; le site cite « Deux Lieux, Deux Adresses », celui-ci est « Le site historique »."
+    },
+    {
+      "n": "Brasserie Artisanale de Beaucaire",
+      "changements": {
+        "horaires": [
+          {
+            "nature": "vente",
+            "lun": [
+              [
+                "10:00",
+                "18:00"
+              ]
+            ],
+            "mar": [
+              [
+                "10:00",
+                "18:00"
+              ]
+            ],
+            "mer": [
+              [
+                "10:00",
+                "18:00"
+              ]
+            ],
+            "ven": [
+              [
+                "10:00",
+                "18:00"
+              ]
+            ],
+            "periode": {
+              "du": "10-01",
+              "au": "05-31"
+            },
+            "source": "https://www.brasserieartisanaledebeaucaire.fr/ou-nous-trouver-",
+            "verifieLe": "2026-12-27",
+            "remarque": "Fermée le jeudi d'après son site ; l'office de tourisme la dit ouverte ce jour-là."
+          },
+          {
+            "nature": "vente",
+            "lun": [
+              [
+                "10:00",
+                "19:00"
+              ]
+            ],
+            "mar": [
+              [
+                "10:00",
+                "19:00"
+              ]
+            ],
+            "mer": [
+              [
+                "10:00",
+                "19:00"
+              ]
+            ],
+            "ven": [
+              [
+                "10:00",
+                "19:00"
+              ]
+            ],
+            "sam": [
+              [
+                "10:00",
+                "19:00"
+              ]
+            ],
+            "dim": [
+              [
+                "10:00",
+                "19:00"
+              ]
+            ],
+            "periode": {
+              "du": "06-01",
+              "au": "09-30"
+            },
+            "source": "https://www.brasserieartisanaledebeaucaire.fr/ou-nous-trouver-",
+            "verifieLe": "2026-12-27",
+            "remarque": "Fermée le jeudi d'après son site ; l'office de tourisme la dit ouverte ce jour-là."
+          }
+        ]
+      },
+      "verifieLe": "2026-12-27",
+      "sources": [
+        "https://www.brasserieartisanaledebeaucaire.fr/ou-nous-trouver-"
+      ],
+      "extrait": "Hiver (01/10 au 31/05): 10h00 - 18h00 du Lundi au Vendredi (sauf le jeudi) Eté (01/06 au 30/09): 10h00 - 19h00 Tous les jours (sauf le jeudi)",
+      "choix": "« Vous pouvez venir directement à la brasserie » : bloc « vente », catégorie 2."
+    },
+    {
+      "n": "Brasserie des Pics",
+      "changements": {
+        "horaires": [
+          {
+            "nature": "accueil",
+            "ven": [
+              [
+                "17:00",
+                "19:00"
+              ]
+            ],
+            "source": "https://www.brasserie-des-pics.fr/localisation-contact/",
+            "verifieLe": "2026-12-27"
+          },
+          {
+            "nature": "vente",
+            "ven": [
+              [
+                "17:00",
+                "19:00"
+              ]
+            ],
+            "source": "https://www.brasserie-des-pics.fr/localisation-contact/",
+            "verifieLe": "2026-12-27"
+          }
+        ]
+      },
+      "verifieLe": "2026-12-27",
+      "sources": [
+        "https://www.brasserie-des-pics.fr/localisation-contact/"
+      ],
+      "extrait": "Le bar et le magasin pour la vente directe sont ouverts le vendredi de 17h à 19h",
+      "choix": "L'accueil et cette page s'accordent ; d'autres heures traînent plus bas sur l'accueil."
+    }
+  ]
+}

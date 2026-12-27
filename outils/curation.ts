@@ -32,12 +32,15 @@
  *     a lu : si le lot a changé depuis, l'écriture est refusée (revue code
  *     S11).
  */
+import { defautDuPointOsm } from '../src/core/position-osm'
+import { defautDeCommune } from './commune-du-point'
 import { closeSync, existsSync, mkdirSync, mkdtempSync, openSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import {
   appliquerLot,
   diffLisible,
+  ecartDExtrait,
   extraitSurLaPage,
   ficheDuSignalement,
   formaterDonnees,
@@ -54,6 +57,7 @@ import {
   GEOCODEUR,
 } from '../src/core/curation'
 import { normaliser } from '../src/core/recherche'
+import { adresseSurLaPage, arrondi5, positionALAdresse } from '../src/core/positions'
 import { apercuDuNumero } from '../src/apercu'
 import * as React from 'react'
 import { centreConfirme } from '../src/core/candidats'
@@ -65,7 +69,7 @@ import { sansLesAppliquees, trierParRegle, type LotNomme } from '../src/core/reg
 import { execFileSync } from 'node:child_process'
 import { TSX_CLI } from './tsx'
 import { accordSchema, nomDAccord } from '../src/core/garde-donnees'
-import { lirePage } from './lire-page'
+import { lirePage, lirePagesDe } from './lire-page'
 import { defautsBieresSurLaPage } from '../src/core/bieres-ia'
 import { defautsSurLaPage } from '../src/core/relecture-ia'
 import { supprimerSync } from './supprimer'
@@ -126,15 +130,27 @@ function centreRelu(
   }
 }
 
+function jsonOuNull(texte: string | undefined): unknown {
+  try {
+    return JSON.parse(texte ?? 'null')
+  } catch {
+    return null
+  }
+}
+
 async function controler(chemin: string | undefined) {
   const { lot: l } = lot(chemin)
   let echecs = 0
+  const page = lirePagesDe(l.propositions.flatMap((p) => p.sources), (url) => lirePage(url, {}))
   for (const [i, p] of l.propositions.entries()) {
     const pages = new Map<string, string>()
+    // Avec ses balises : `adresseSurLaPage` écarte ce qui n'est écrit que dans un script (S509).
+    const brutes = new Map<string, string>()
     for (const url of p.sources) {
       try {
         // S386 : une vérification de l'âge reçoit « +18 » (décision de Cédric du 02/12).
-        const r = await lirePage(url, {})
+        const r = await page(url)
+        brutes.set(url, r.ok ? r.texte : '')
         pages.set(url, r.ok ? r.texte.replace(/<[^>]*>/g, ' ') : '')
         console.log(`${String(i + 1)}. ${p.n} — ${url} : ${String(r.status)}${r.raison === undefined ? '' : ` (${r.raison})`}`)
         if (!r.ok) echecs++
@@ -142,6 +158,12 @@ async function controler(chemin: string | undefined) {
         console.log(`${String(i + 1)}. ${p.n} — ${url} : injoignable (${String(e)})`)
         echecs++
       }
+    }
+    // S552 : l'extrait se relit sur les pages de la proposition, comme celui d'une fiche nouvelle.
+    const ecart = ecartDExtrait(l.lot, p, pages.values())
+    if (ecart !== undefined) {
+      console.log(`${String(i + 1)}. ${p.n} — ${ecart}`)
+      echecs++
     }
     // S268 : le centre IGN se relit au géocodeur, pour la commune de la fiche ;
     // celle où elle va, si elle déménage (S322).
@@ -153,6 +175,25 @@ async function controler(chemin: string | undefined) {
       const ok = c !== undefined && d !== undefined && lat !== undefined && lon !== undefined && centreRelu(p.sources, (u) => pages.get(u), { d, c, lat, lon })
       console.log(`${String(i + 1)}. ${p.n} — centre IGN de ${c ?? '?'} : ${ok ? 'confirmé' : 'ABSENT'}`)
       if (!ok) echecs++
+    }
+    // S557 : le point OpenStreetMap se relit sur l'objet cité.
+    if (p.changements.coordPrecision === 'osm') {
+      const fiche = donnees().find((b) => b.n === p.n)
+      const { lat, lon } = p.changements
+      const url = p.sources[0] ?? ''
+      const osm = /\/((?:node|way|relation)\/\d+)/.exec(url)?.[1] ?? ''
+      let reponse: unknown = null
+      try {
+        reponse = JSON.parse(pages.get(url) ?? 'null')
+      } catch {
+        // Une page illisible : l'objet est dit introuvable ci-dessous.
+      }
+      const defaut =
+        fiche === undefined || lat === undefined || lon === undefined
+          ? 'fiche ou position absente'
+          : (defautDuPointOsm(fiche, { lat, lon }, reponse, osm) ?? (await defautDeCommune({ lat, lon }, fiche.c)))
+      console.log(`${String(i + 1)}. ${p.n} — point OpenStreetMap : ${defaut ?? 'confirmé'}`)
+      if (defaut !== undefined) echecs++
     }
     // S322 : une fiche qui déménage à une adresse : le géocodeur cité la place
     // bien dans sa nouvelle commune (revue adverse S322 : un point à Paris
@@ -169,6 +210,17 @@ async function controler(chemin: string | undefined) {
       })()
       const ok = villes.includes(normaliser(p.changements.c))
       console.log(`${String(i + 1)}. ${p.n} — adresse dans ${p.changements.c} : ${ok ? 'confirmée' : 'ABSENTE'}`)
+      if (!ok) echecs++
+    }
+    // S509 : une position à l'adresse que la fiche a déjà : l'adresse se relit
+    // sur une page citée, et le géocodeur cité rend le même point.
+    if (p.changements.addr === undefined && p.changements.coordPrecision === 'address') {
+      const fiche = donnees().find((b) => b.n === p.n)
+      const requete = p.sources.find((u) => u.startsWith(GEOCODEUR)) ?? ''
+      const relue = fiche !== undefined && p.sources.some((u) => !u.startsWith(GEOCODEUR) && adresseSurLaPage(brutes.get(u) ?? '', fiche))
+      const point = fiche === undefined ? undefined : positionALAdresse(jsonOuNull(pages.get(requete)), fiche)
+      const ok = relue && point?.ok === true && point.lat === arrondi5(p.changements.lat) && point.lon === arrondi5(p.changements.lon)
+      console.log(`${String(i + 1)}. ${p.n} — ${fiche?.addr ?? '?'} : ${ok ? 'relue, et placée par l’IGN' : relue ? 'POINT NON CONFIRMÉ' : 'ADRESSE ABSENTE'}`)
       if (!ok) echecs++
     }
     const tel = p.changements.contact?.tel
@@ -192,7 +244,7 @@ async function controler(chemin: string | undefined) {
     // S63 : les horaires proposés pour une fiche existante se relisent aussi
     // sur la page de leur bloc ; seuls ceux des fiches nouvelles l'étaient (S262).
     for (const bloc of p.changements.horaires ?? []) {
-      const absentes = horairesSurLaPage(bloc, pages.get(bloc.source) ?? '')
+      const absentes = horairesSurLaPage(bloc, pages.get(bloc.source) ?? '', p.changements.horaires)
       console.log(`${String(i + 1)}. ${p.n} — horaires (${bloc.nature}) sur ${bloc.source} : ${absentes.length === 0 ? 'trouvés' : `ABSENTS (${absentes.join(', ')})`}`)
       echecs += absentes.length
     }
@@ -226,7 +278,7 @@ async function controler(chemin: string | undefined) {
           }
           // S262 : chaque heure d'un bloc d'horaires se relit sur la page du bloc.
           for (const bloc of (a.fiche.horaires ?? []).filter((b) => b.source === url)) {
-            const absentes = horairesSurLaPage(bloc, page)
+            const absentes = horairesSurLaPage(bloc, page, a.fiche.horaires)
             console.log(`${n} — horaires (${bloc.nature}) sur ${url} : ${absentes.length === 0 ? 'trouvés' : `ABSENTS (${absentes.join(', ')})`}`)
             echecs += absentes.length
           }
@@ -335,7 +387,7 @@ function trier(): void {
     const enEcart = new Set(
       sortie
         .split('\n')
-        .filter((ligne) => /ABSENT|injoignable|: [45]\d\d$/.test(ligne))
+        .filter((ligne) => /ABSENT|NON CONFIRMÉ|injoignable|: [45]\d\d$/.test(ligne))
         .map((ligne) => Number(/^(\d+)\./.exec(ligne)?.[1])),
     )
     acceptees[l.nom] = nums.filter((k) => {

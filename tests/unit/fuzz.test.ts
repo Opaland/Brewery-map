@@ -3,7 +3,7 @@ import { ORDRE_CATEGORIES } from '../../src/core/categories'
 import { ficheDuLien, lienDeFiche } from '../../src/core/partage'
 import { lirePreferences, NOTE_MAX, PREFERENCES_DEFAUT, RAYON, VERSION_PREFERENCES, type Preferences } from '../../src/core/preferences'
 import { ELEMENTS_MAX, lireSauvegarde } from '../../src/core/sauvegarde'
-import { typeDeBiereSchema, type Brasserie } from '../../src/core/schema'
+import { typeChercheSchema, type Brasserie } from '../../src/core/schema'
 import { lienSignalement, LONGUEUR_MAX_URL } from '../../src/core/signalement'
 
 /**
@@ -91,7 +91,7 @@ const bienForme = (s: string) => !new RegExp(DEMI_PAIRE.source).test(s)
 const CLES_PERMISES = new Set(Object.keys(PREFERENCES_DEFAUT).concat('type'))
 /** Une date du calendrier, lue indépendamment du schéma relu (revue adverse S282). */
 const vraieDate = (d: string) => /^\d{4}-\d{2}-\d{2}$/.test(d) && new Date(`${d}T00:00:00Z`).toISOString().slice(0, 10) === d
-const TYPES = new Set<string>(typeDeBiereSchema.options)
+const TYPES = new Set<string>(typeChercheSchema.options)
 
 /** Ce que des préférences relues doivent tenir, quoi qu'on leur ait donné. */
 function enDefaut(p: Preferences): string[] {

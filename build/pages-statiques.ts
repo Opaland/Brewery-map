@@ -1,6 +1,7 @@
 import { readFile } from 'node:fs/promises'
 import path from 'node:path'
 import type { Plugin } from 'vite'
+import { nouveautesDuDepot } from './nouveautes.ts'
 import { DOSSIER_DE_LA_COUVERTURE, pageDeCouverture } from '../src/core/couverture.ts'
 import { fichiersDesDonnees } from '../src/core/donnees-ouvertes.ts'
 import { pagesDeBrasseries } from '../src/core/pages.ts'
@@ -30,6 +31,8 @@ export function pagesStatiques(): Plugin {
       for (const f of fichiersDesDonnees(fiches)) this.emitFile({ type: 'asset', fileName: f.chemin, source: f.contenu })
       // La couverture par département (S406, #375).
       this.emitFile({ type: 'asset', fileName: `${DOSSIER_DE_LA_COUVERTURE}/index.html`, source: pageDeCouverture(fiches) })
+      // Les nouveautés du mois, par région (S617, #49).
+      for (const page of nouveautesDuDepot(fiches)) this.emitFile({ type: 'asset', fileName: page.chemin, source: page.contenu })
     },
   }
 }

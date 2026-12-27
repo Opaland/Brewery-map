@@ -43,8 +43,10 @@ pourquoi.
   « ouvert » ou « fermé maintenant », une promesse que la source ne fait pas.
   Parade : les heures vont dans la note, avec « sur rendez-vous » en tête.
 - **Un prix à la bouteille dans un restaurant n'est pas une vente à emporter**
-  (20/11, La Vacqueroise) ; un bar sans vente dite reste en catégorie 0, faute
-  de « pas de vente à emporter » écrit (catégorie 4). Parade : chercher une
+  (20/11, La Vacqueroise) ; un bar de brasserie dont la source dit qu'on y
+  boit, sans citer de vente à emporter, passe en catégorie 4 (règle de Cédric du
+  26/12 ; avant, il restait en 0). Une page « Boutique » du site suffit à en
+  douter (KM5, 27/12). Parade : chercher une
   phrase qui dit « à emporter », « boutique » ou « vente » avant la catégorie 1.
 - **Un agent peut inventer un lieu à partir d'un jeu de mots** (20/11, « Canal
   du demi » devenu « au bord du canal du Midi »). Parade : chaque mot de lieu de

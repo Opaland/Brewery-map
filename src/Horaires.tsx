@@ -11,8 +11,9 @@ import {
   natureEnTete,
   ouvertMaintenant,
   phraseProchaine,
-  phraseInconnu,
   phraseJusquau,
+  phraseEtatInconnu,
+  phraseFermeture,
   phraseFerme,
   phraseSousReserve,
   type Bloc,
@@ -48,7 +49,7 @@ function Maintenant({ blocs, bloc, maintenant, departement }: { blocs: Blocs; bl
     ouvert: t('ouvert{jusqua}, d’après les horaires publiés.', { jusqua }),
     'sous-reserve': phraseSousReserve(m),
     ferme: `${phraseFerme(m)} ${phraseProchaine(blocs, bloc.nature, maintenant, departement)}`,
-    inconnu: phraseInconnu(m),
+    inconnu: phraseEtatInconnu(m, blocs, bloc.nature, maintenant, departement),
   }[m.etat]
   return (
     <p className="horaires-maintenant" data-testid="horaires-maintenant">
@@ -71,6 +72,7 @@ function Tableau({
   departement: string
   avecMaintenant: boolean
 }) {
+  const fermeture = phraseFermeture(bloc)
   return (
     <div className="horaires-bloc">
       {avecMaintenant && <Maintenant blocs={blocs} bloc={bloc} maintenant={maintenant} departement={departement} />}
@@ -79,23 +81,30 @@ function Tableau({
           <strong>{t('À savoir :')}</strong> <EnFrancais>{bloc.remarque}</EnFrancais>
         </p>
       )}
-      <table>
-        <caption>{titre(bloc)}</caption>
-        <tbody>
-          {JOURS.map((j) => (
-            <tr key={j.cle}>
-              <th scope="row">{t(j.nom)}</th>
-              <td>{formaterCreneaux(bloc[j.cle])}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+      {fermeture === undefined ? (
+        <table>
+          <caption>{titre(bloc)}</caption>
+          <tbody>
+            {JOURS.map((j) => (
+              <tr key={j.cle}>
+                <th scope="row">{t(j.nom)}</th>
+                <td>{formaterCreneaux(bloc[j.cle])}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      ) : (
+        <p data-testid="horaires-fermeture">{fermeture}</p>
+      )}
       {/* D'où et quand : dans la provenance, une fois par site (S312). La
           période de validité, quand la source la donne (S426, #429) ; sinon,
-          on ne la sait pas (S295, la fiche face à la concurrence). */}
-      <p className="fiche-aide" data-testid="horaires-validite">
-        {phraseJusquau(bloc, maintenant) ?? t('Ils peuvent avoir changé depuis : la source ne dit pas jusqu’à quand ils valent.')}
-      </p>
+          on ne la sait pas (S295, la fiche face à la concurrence). Une
+          fermeture datée dit déjà sa période (S558). */}
+      {(fermeture === undefined || bloc.jusquau !== undefined) && (
+        <p className="fiche-aide" data-testid="horaires-validite">
+          {phraseJusquau(bloc, maintenant) ?? t('Ils peuvent avoir changé depuis : la source ne dit pas jusqu’à quand ils valent.')}
+        </p>
+      )}
     </div>
   )
 }
@@ -120,7 +129,7 @@ export function Horaires({
   // Sans horaires, la partie ne s'affiche pas : la fiche le dit une fois,
   // en tête (S308). Fermée : plus d'horaires à suivre (S424, #413).
   if (blocs === undefined || !enActivite(brasserie)) return null
-  const enTete = natureEnTete(blocs, instant)
+  const enTete = natureEnTete(blocs, instant, brasserie.d)
   return (
     <div className="fiche-horaires" data-testid="fiche-horaires">
       <Titre partie className="fiche-titre">{t('Horaires')}</Titre>

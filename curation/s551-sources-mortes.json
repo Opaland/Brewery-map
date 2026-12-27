@@ -1,0 +1,141 @@
+{
+ "lot": "s551-sources-mortes",
+ "propositions": [
+  {
+   "n": "Brasserie Co-Hop",
+   "changements": {
+    "src": "https://www.tourisme-occitanie.com/fr/fiche/degustation/brasserie-co-hop-pailhes_TFOSITRA2_DEG_6249698/"
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://www.tourisme-occitanie.com/fr/fiche/degustation/brasserie-co-hop-pailhes_TFOSITRA2_DEG_6249698/"
+   ],
+   "extrait": "Située à Pailhès, dans la vallée de la Lèze, cette brasserie artisanale est née de la passion de quatre amis"
+  },
+  {
+   "n": "Brasserie Kamris",
+   "changements": {
+    "src": "https://www.brasseriekamris.fr/"
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://www.brasseriekamris.fr/"
+   ],
+   "extrait": "En semaine on brasse et on vend nos bières sur place."
+  },
+  {
+   "n": "Brasserie La Boussole",
+   "changements": {
+    "src": "https://www.brasserie-laboussole.fr/fr/"
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://www.brasserie-laboussole.fr/fr/"
+   ],
+   "extrait": "Le magasin de la brasserie est ouvert les vendredi de 10h à 19h"
+  },
+  {
+   "n": "Brasserie Les Trois Clochers",
+   "changements": {
+    "src": "https://www.ariegepyrenees.com/commerces-et-services/brasserie-les-trois-clochers/"
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://www.ariegepyrenees.com/commerces-et-services/brasserie-les-trois-clochers/"
+   ],
+   "extrait": "La brasserie propose, en bouteilles de 33 cl et 75 cl, 6 styles de bières très différents."
+  },
+  {
+   "n": "L'Orge Folle",
+   "changements": {
+    "src": "https://www.ariegepyrenees.com/commerces-et-services/brasserie-lorge-folle/"
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://www.ariegepyrenees.com/commerces-et-services/brasserie-lorge-folle/"
+   ],
+   "extrait": "Boutique ouverte du mardi au samedi de 15h à 19h"
+  },
+  {
+   "n": "Baya",
+   "changements": {
+    "src": "https://www.normandie-tourisme.fr/patrimoine-culturel/baya-brasserie-artisanale-de-bayeux/"
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://www.normandie-tourisme.fr/patrimoine-culturel/baya-brasserie-artisanale-de-bayeux/"
+   ],
+   "extrait": "Située aux portes de Bayeux, la brasserie artisanale BAYA vous ouvre les portes de son atelier pour acheter vos bières en vente directe."
+  },
+  {
+   "n": "L'Escource",
+   "changements": {
+    "src": "https://www.tourismelandes.com/degustation/brasserie-lescource-degaqu000v505smu/"
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://www.tourismelandes.com/degustation/brasserie-lescource-degaqu000v505smu/"
+   ],
+   "extrait": "Ouverte au public le Jeudi de 10h à 12h et de 14h à 19h30."
+  },
+  {
+   "n": "Brasserie du Pilat",
+   "changements": {
+    "src": "https://www.brasseriedupilat.com/"
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://www.brasseriedupilat.com/"
+   ],
+   "extrait": "À la frontière entre l’Ardèche et la Loire, venez visiter notre bar et déguster l’une de nos 13 bières artisanales"
+  },
+  {
+   "n": "AERoFAB",
+   "changements": {
+    "src": "https://aerofab.fr/bar-sautron"
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://aerofab.fr/bar-sautron"
+   ],
+   "extrait": "Le bar & la boutique vous propose une large sélection de bières brassées sur place."
+  },
+  {
+   "n": "Domaine du Manchot",
+   "changements": {
+    "src": "https://www.domainedumanchot.com/la-brasserie/",
+    "note": "Boutique à la brasserie, dégustation à l'occasion et visites sur demande, d'après son site. Les horaires qu'il publie diffèrent d'une page à l'autre : appeler avant de venir."
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://www.domainedumanchot.com/la-brasserie/"
+   ],
+   "extrait": "La brasserie est ouverte pour vos emplettes houblonnées"
+  },
+  {
+   "n": "Brasserie La Stour",
+   "changements": {
+    "src": "https://www.brasserie-la-stour.fr/la-brasserie/",
+    "note": "Microbrasserie familiale ; vente sur place en convenant par téléphone, d'après le site de la brasserie. Horaires non publiés."
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://www.brasserie-la-stour.fr/la-brasserie/"
+   ],
+   "extrait": "La brasserie La Stour est une fabrique de bière familiale située dans le limousin."
+  }
+ ],
+ "revues": [
+  "Brasserie Co-Hop",
+  "Brasserie Kamris",
+  "Brasserie La Boussole",
+  "Brasserie Les Trois Clochers",
+  "L'Orge Folle",
+  "Baya",
+  "L'Escource",
+  "Brasserie du Pilat",
+  "AERoFAB",
+  "Domaine du Manchot",
+  "Brasserie La Stour"
+ ]
+}

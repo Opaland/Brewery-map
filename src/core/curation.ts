@@ -1,3 +1,5 @@
+import { fermetureDatee } from './fermetures'
+import { estUnObjetOsm } from './position-osm'
 import { normaliser } from './recherche'
 import { z } from './zod'
 import { CATEGORIES, ORDRE_CATEGORIES } from './categories'
@@ -8,6 +10,7 @@ import { departementDuCodePostal } from './code-postal'
 import { identifiantDAdresse } from './adresse-de-page'
 import { identifiantDeFiche } from './identifiant'
 import {
+  seSuivent,
   brasserieObjetSchema,
   brasserieSchema,
   brasseriesSchema,
@@ -44,7 +47,7 @@ function demenagementCoherent(c: { c?: string | undefined; d?: string | undefine
  *   entière dans la nouvelle commune (à l'adresse, ou à son centre IGN) ;
  * - `km` : recalculé depuis Brignais quand la position change (S52) ;
  * - une coordonnée seule : la position (`lat`, `lon`, `coordPrecision`) se
- *   propose entière, jamais vers un point communal (S52, Cédric le
+ *   propose entière, jamais vers un point communal d'origine (S52, Cédric le
  *   17/10 : « la localisation ne correspond pas à l'adresse sur la carte ») ;
  * - `verifieLe` : c'est la date de la proposition qui s'écrit ; un champ à
  *   part affichait une date dans le diff et en écrivait une autre.
@@ -64,9 +67,9 @@ const changementsSchema = brasserieObjetSchema
       (demenagementCoherent(c) && (c.coordPrecision === 'address' || c.coordPrecision === 'centre')),
     { error: 'un déménagement change ensemble la commune, le département, l’adresse de rue (code postal du département) et la position (address ou centre)' },
   )
-  // « osm » est la précision des fiches venues d'OpenStreetMap (S14, S25), pas
-  // une position qu'un vérificateur affirme (revue adverse S54).
-  .refine((c) => c.coordPrecision !== 'osm', { error: '« osm » est réservé aux fiches venues d’OpenStreetMap' })
+  // Un point d'OpenStreetMap (S557, décision #36) : la position seule. Ni une
+  // catégorie ni une note n'ont l'objet OSM pour preuve.
+  .refine((c) => c.coordPrecision !== 'osm' || Object.keys(c).length === 3, { error: 'un point « osm » se propose seul : lat, lon et coordPrecision' })
   // L'`id` (S492) se donne seul : glissé dans une autre proposition, il
   // passerait sous les sources et l'extrait d'une autre affirmation.
   .refine((c) => c.id === undefined || Object.keys(c).length === 1, { error: 'un identifiant se propose seul' })
@@ -152,6 +155,10 @@ function preuvesCoherentes(p: Proposition): string[] {
   // Le centre IGN d'une commune (S268) : une requête de commune au géocodeur.
   if (p.changements.coordPrecision === 'centre' && !p.sources.some(estUneRequeteDeCommune)) {
     erreurs.push('une position « centre » cite une requête de commune au géocodeur (type=municipality)')
+  }
+  // Le point d'OpenStreetMap (S557) : l'objet, lu sur l'API, que `controler` relit.
+  if (p.changements.coordPrecision === 'osm' && !(p.sources.length === 1 && p.sources.every(estUnObjetOsm))) {
+    erreurs.push('une position « osm » a pour seule source son objet sur l’API d’OpenStreetMap (urlObjetOsm)')
   }
   erreurs.push(...blocsMalPrisDesSources(blocsDates(contact, horaires), p.sources, p.verifieLe))
   return erreurs
@@ -704,7 +711,7 @@ function heureSurLaPage(heure: string, texte: string): boolean {
  * heure inventée ou mal recopiée, pas un jour interverti. Un jour fermé ou
  * « heures non précisées » ne demande rien.
  */
-export function horairesSurLaPage(bloc: Readonly<Record<string, unknown>>, page: string): string[] {
+export function horairesSurLaPage(bloc: Readonly<Record<string, unknown>>, page: string, autres: readonly Readonly<Record<string, unknown>>[] = []): string[] {
   // « 17-22 h », « de 17 à 22h » : la première heure de la plage prend le
   // « h » de la seconde. Seulement à partir de 6 h : en dessous, c'est une
   // durée (« visite 2-3 h »), pas une heure d'ouverture (revue adverse S262).
@@ -726,7 +733,14 @@ export function horairesSurLaPage(bloc: Readonly<Record<string, unknown>>, page:
   // « jj/mm », sont sur la page. Une période inventée décidait « ouvert » ou
   // « inconnu » sans contrôle (revue adverse S299).
   const periode = bloc.periode as { du: string; au: string } | undefined
-  if (periode !== undefined && !(moisSurLaPage(periode.du, texte) && moisSurLaPage(periode.au, texte))) {
+  // « Fermé en janvier » ne dit pas « du 1er février au 31 décembre » : la
+  // borne d'une saison se déduit de la fermeture contiguë, si la page dit
+  // cette fermeture (S558).
+  const fermetures = autres.filter((x) => x.nature === bloc.nature).flatMap((x) => fermetureDatee(x as Parameters<typeof fermetureDatee>[0]) ?? [])
+  const lues = fermetures.filter((f) => moisSurLaPage(f.du, texte) && moisSurLaPage(f.au, texte))
+  const duDit = (du: string) => moisSurLaPage(du, texte) || lues.some((f) => seSuivent(f.au, du))
+  const auDit = (au: string) => moisSurLaPage(au, texte) || lues.some((f) => seSuivent(au, f.du))
+  if (periode !== undefined && !(duDit(periode.du) && auDit(periode.au))) {
     absentes.push(`période ${periode.du} → ${periode.au}`)
   }
   // La date de fin d'une grille (S426, #429) se lit en entier sur la page :
@@ -757,7 +771,7 @@ const MOIS_EN_MOTS = ['janvier', 'fevrier', 'mars', 'avril', 'mai', 'juin', 'jui
 function moisSurLaPage(mmjj: string, texte: string): boolean {
   const [mm = '', jj = ''] = mmjj.split('-')
   const nom = MOIS_EN_MOTS[Number(mm) - 1] ?? ''
-  const mots = normaliser(texte)
+  const mots = texteComparable(texte)
   return new RegExp(`(?<![a-z])${nom}(?![a-z])`).test(mots) || new RegExp(`(?<!\\d)0?${String(Number(jj))}\\s*[/.]\\s*0?${String(Number(mm))}(?!\\d)`).test(texte)
 }
 
@@ -829,6 +843,41 @@ export function texteComparable(t: string): string {
 export function extraitSurLaPage(extrait: string, page: string): boolean {
   const e = texteComparable(extrait)
   return e !== '' && texteComparable(page).includes(e)
+}
+
+/** Ce que rend une API (géocodeur de l'IGN, SIRENE, Overpass) : aucun extrait ne s'y cite. */
+const estDuJson = (page: string): boolean => /^\s*[[{]/.test(page)
+
+/**
+ * L'extrait d'une proposition est-il sur une des pages lues de ses sources
+ * (S552) ? Avant, `controler` ne relisait que le statut de la page : un
+ * extrait reformulé par l'outil de lecture passait « sans écart » (Brass.Art,
+ * 27/12). Un extrait composé de citations (« a » ; « b ») vaut si chacune est
+ * sur une page. Ne se jugent pas : une proposition qui ne donne qu'un `id`,
+ * une source rendue en JSON (l'extrait la résume), et les grilles de Claude,
+ * dont l'extrait est un passage de la note et les heures se relisent à part
+ * (`horairesSurLaPage`).
+ */
+export function extraitSurUneDesPages(
+  lot: string,
+  p: { changements: { id?: string | undefined }; extrait: string },
+  pages: Iterable<string>,
+): boolean {
+  if (donneUnIdentifiant(p) || lot.startsWith('ia-grilles-')) return true
+  const lues = [...pages]
+  if (lues.some(estDuJson)) return true
+  const surUnePage = (e: string) => lues.some((page) => extraitSurLaPage(e, page))
+  const citations = [...p.extrait.matchAll(/«([^»]+)»/g)].map((m) => m[1] ?? '')
+  return surUnePage(p.extrait) || (citations.length > 0 && citations.every(surUnePage))
+}
+
+/**
+ * L'écart que `controler` compte, ou `undefined`. Une page qui n'a pas
+ * répondu est déjà un écart : l'extrait ne s'y ajoute pas.
+ */
+export function ecartDExtrait(...args: Parameters<typeof extraitSurUneDesPages>): string | undefined {
+  const lues = [...args[2]].filter((page) => page !== '')
+  return lues.length === 0 || extraitSurUneDesPages(args[0], args[1], lues) ? undefined : 'extrait : ABSENT des pages lues'
 }
 
 /**

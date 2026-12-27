@@ -1,6 +1,7 @@
 import { t } from '../i18n'
 import { distanceKm, formaterDistance, type Point } from './distance'
-import type { TypeDeBiere } from './bieres'
+import type { TypeCherche } from './bieres'
+import { typeCherche } from './styles-de-biere'
 import { enActivite } from './activite'
 import { seulementSurPlace } from './categories'
 import { ceSoir, dateEnMots, nomDuJour, ouvertLe, ouvertLeSoir, ouvertMaintenant, prochainJour, type MomentDuJour, type Ouverture } from './horaires'
@@ -18,7 +19,7 @@ export interface Criteres {
   texte: string
   categories: readonly Categorie[]
   /** Un type de bière proposé ; absent = tous. */
-  type?: TypeDeBiere
+  type?: TypeCherche
   /** Ne garder que ces noms (« mes favoris seulement », S9) ; absent = tous. */
   seulement?: ReadonlySet<string>
   /** Écarter ces noms (« pas encore visitées », S35) ; absent = aucun. */
@@ -112,20 +113,26 @@ export const APOSTROPHES = /['’]/gu
 export const ABREVIATIONS: Readonly<Record<string, string>> = { st: 'saint', ste: 'sainte' }
 
 /**
- * Le texte où chercher : la forme normale, plus la forme où les apostrophes
- * sont collées (« Le Brass'in » se trouve par « brassin » comme par
- * « brass in »). Revue adverse du 15/10.
+ * La forme normale, plus celle où les apostrophes sont collées (« Le
+ * Brass'in » se trouve par « brassin » comme par « brass in » ; revue
+ * adverse du 15/10). Une espace en tête : « commence un mot » s'y lit.
  */
-function cible(brasserie: Brasserie): string {
-  const brut = `${brasserie.n} ${brasserie.c}`
-  return `${normaliser(brut)} ${normaliser(brut.replace(APOSTROPHES, ''))}`
-}
+const formes = (brut: string): string => ` ${normaliser(brut)} ${normaliser(brut.replace(APOSTROPHES, ''))}`
 
-/** Un mot tapé est trouvé tel quel, ou par sa forme développée (« st » → « saint »). */
-function trouve(texte: string, mot: string): boolean {
-  if (texte.includes(mot)) return true
-  const developpe = ABREVIATIONS[mot]
-  return developpe !== undefined && texte.includes(developpe)
+/**
+ * La brasserie répond-elle à tous les mots tapés ? Dans son nom, un morceau de
+ * mot suffit (« malt » trouve Archimalt). Dans sa commune, le texte commence
+ * un mot (S608, #294) : « nice » trouvait Denicé, et « rennes » Varennes. Un
+ * mot vaut tel quel, ou par sa forme développée (« st » → « saint »).
+ */
+export function repondAuxMots(brasserie: Pick<Brasserie, 'n' | 'c'>, mots: readonly string[]): boolean {
+  const nom = formes(brasserie.n)
+  const commune = formes(brasserie.c)
+  const trouve = (mot: string) => nom.includes(mot) || commune.includes(` ${mot}`)
+  return mots.every((mot) => {
+    const developpe = ABREVIATIONS[mot]
+    return trouve(mot) || (developpe !== undefined && trouve(developpe))
+  })
 }
 
 /**
@@ -151,9 +158,9 @@ export function rechercherPartout(criteres: Pick<Criteres, 'texte' | 'departemen
  * Les mots tapés, sous forme comparable. Une ponctuation seule n'en donne
  * aucun : elle ne cherche rien et ne lève pas le rayon (revue globale S22).
  * L'apostrophe tapée est collée : « brass'in » cherche « brassin », que
- * `cible` contient. La séparer en ferait un mot « in » trouvé partout.
+ * `repondAuxMots` lit. La séparer en ferait un mot « in » trouvé partout.
  */
-function motsCherches(texte: string): string[] {
+export function motsCherches(texte: string): string[] {
   return normaliser(texte.replace(APOSTROPHES, ''))
     .split(' ')
     .filter((m) => m !== '')
@@ -209,7 +216,7 @@ function raisonsDesFiltres(brasserie: Brasserie, f: Filtres): Raison[] {
   if (f.seulement !== undefined && !f.seulement.has(brasserie.n)) raisons.push({ type: 'pas-favori' })
   if (f.exclure?.has(brasserie.n) === true) raisons.push({ type: 'visitee' })
   if (f.carnet !== undefined && !f.carnet.has(brasserie.n)) raisons.push({ type: 'hors-carnet' })
-  if (f.type !== undefined && !brasserie.beers.some((b) => b.type === f.type)) raisons.push({ type: 'type' })
+  if (f.type !== undefined && !brasserie.beers.some((b) => typeCherche(b) === f.type)) raisons.push({ type: 'type' })
   // Une fiche fermée définitivement n'est pas écartée par le moment : la
   // décision #35 la montre à qui la cherche par son nom, et le compte disait
   // d'elle « dite fermée samedi par ses horaires publiés », ce qui est faux
@@ -356,10 +363,7 @@ function raisonsAvecMots(brasserie: Brasserie, criteres: Criteres, mots: readonl
   // Fermée (décision #35) : hors de la liste, sauf cherchée par son nom, ou
   // dans le carnet (S350), avec son étiquette.
   if (!enActivite(brasserie) && mots.length === 0 && criteres.carnet === undefined) raisons.push({ type: 'fermee' })
-  if (mots.length > 0) {
-    const texte = cible(brasserie)
-    if (!mots.every((mot) => trouve(texte, mot))) raisons.push({ type: 'texte' })
-  }
+  if (!repondAuxMots(brasserie, mots)) raisons.push({ type: 'texte' })
   // Sans départ (S488), aucun rayon : il n'y a rien d'où le compter.
   if (criteres.origine !== undefined && !rechercherPartout(criteres)) {
     const d = distanceKm(criteres.origine, brasserie)

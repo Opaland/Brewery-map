@@ -1,0 +1,711 @@
+{
+ "lot": "s558-fermetures",
+ "propositions": [
+  {
+   "n": "Brasserie de Rhuys (P'tite Mamm)",
+   "changements": {
+    "horaires": [
+     {
+      "nature": "vente",
+      "jeu": [
+       [
+        "16:30",
+        "18:30"
+       ]
+      ],
+      "ven": [
+       [
+        "10:00",
+        "12:30"
+       ],
+       [
+        "16:30",
+        "19:00"
+       ]
+      ],
+      "source": "https://ptitemamm.beer/",
+      "verifieLe": "2026-12-27",
+      "periode": {
+       "du": "02-01",
+       "au": "12-31"
+      }
+     },
+     {
+      "nature": "vente",
+      "lun": [],
+      "mar": [],
+      "mer": [],
+      "jeu": [],
+      "ven": [],
+      "sam": [],
+      "dim": [],
+      "periode": {
+       "du": "01-01",
+       "au": "01-31"
+      },
+      "source": "https://ptitemamm.beer/",
+      "verifieLe": "2026-12-27"
+     }
+    ]
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://ptitemamm.beer/"
+   ],
+   "extrait": "Fermé en janvier",
+   "choix": "Mêmes heures. La remarque « fermé en janvier » devient une fermeture datée."
+  },
+  {
+   "n": "Les Papas Brasseurs",
+   "changements": {
+    "horaires": [
+     {
+      "nature": "accueil",
+      "lun": [],
+      "mar": [
+       [
+        "11:30",
+        "14:00"
+       ],
+       [
+        "16:30",
+        "19:00"
+       ]
+      ],
+      "mer": [
+       [
+        "11:30",
+        "14:00"
+       ],
+       [
+        "16:30",
+        "21:00"
+       ]
+      ],
+      "jeu": [
+       [
+        "11:30",
+        "14:00"
+       ],
+       [
+        "16:30",
+        "22:00"
+       ]
+      ],
+      "ven": [
+       [
+        "11:30",
+        "00:00"
+       ]
+      ],
+      "sam": [
+       [
+        "16:00",
+        "23:00"
+       ]
+      ],
+      "dim": [],
+      "source": "https://www.lespapasbrasseurs.fr/",
+      "verifieLe": "2026-12-27",
+      "periode": {
+       "du": "08-28",
+       "au": "07-31"
+      }
+     },
+     {
+      "nature": "accueil",
+      "lun": [],
+      "mar": [],
+      "mer": [],
+      "jeu": [],
+      "ven": [],
+      "sam": [],
+      "dim": [],
+      "periode": {
+       "du": "08-01",
+       "au": "08-27"
+      },
+      "source": "https://www.lespapasbrasseurs.fr/",
+      "verifieLe": "2026-12-27"
+     }
+    ]
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://www.lespapasbrasseurs.fr/"
+   ],
+   "extrait": "Fermeture estivale du 01 au 27 août",
+   "choix": "Mêmes heures. La remarque devient une fermeture datée."
+  },
+  {
+   "n": "Brasserie Cheval",
+   "changements": {
+    "horaires": [
+     {
+      "nature": "vente",
+      "mar": [
+       [
+        "17:00",
+        "20:00"
+       ]
+      ],
+      "ven": [
+       [
+        "16:00",
+        "22:00"
+       ]
+      ],
+      "source": "https://www.brasseriecheval.fr/nos-points-de-vente/",
+      "verifieLe": "2026-12-27"
+     },
+     {
+      "nature": "accueil",
+      "mar": [
+       [
+        "17:00",
+        "20:00"
+       ]
+      ],
+      "ven": [
+       [
+        "16:00",
+        "22:00"
+       ]
+      ],
+      "source": "https://www.brasseriecheval.fr/nos-points-de-vente/",
+      "verifieLe": "2026-12-27",
+      "remarque": "Bar, les mêmes soirs que la vente.",
+      "periode": {
+       "du": "02-01",
+       "au": "07-31"
+      }
+     },
+     {
+      "nature": "accueil",
+      "mar": [
+       [
+        "17:00",
+        "20:00"
+       ]
+      ],
+      "ven": [
+       [
+        "16:00",
+        "22:00"
+       ]
+      ],
+      "source": "https://www.brasseriecheval.fr/nos-points-de-vente/",
+      "verifieLe": "2026-12-27",
+      "remarque": "Bar, les mêmes soirs que la vente.",
+      "periode": {
+       "du": "09-01",
+       "au": "12-31"
+      }
+     },
+     {
+      "nature": "accueil",
+      "lun": [],
+      "mar": [],
+      "mer": [],
+      "jeu": [],
+      "ven": [],
+      "sam": [],
+      "dim": [],
+      "periode": {
+       "du": "01-01",
+       "au": "01-31"
+      },
+      "source": "https://www.brasseriecheval.fr/contact/",
+      "verifieLe": "2026-12-27"
+     },
+     {
+      "nature": "accueil",
+      "lun": [],
+      "mar": [],
+      "mer": [],
+      "jeu": [],
+      "ven": [],
+      "sam": [],
+      "dim": [],
+      "periode": {
+       "du": "08-01",
+       "au": "08-31"
+      },
+      "source": "https://www.brasseriecheval.fr/contact/",
+      "verifieLe": "2026-12-27"
+     }
+    ]
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://www.brasseriecheval.fr/contact/",
+    "https://www.brasseriecheval.fr/nos-points-de-vente/"
+   ],
+   "extrait": "le bar est fermé en janvier et août (mais pas la brasserie)",
+   "choix": "Mêmes heures (S554). Les deux mois de fermeture du bar sont dits, au lieu d’un trou entre deux saisons. Les bornes des saisons s’en déduisent, sur une autre page : `controler` les dit absentes."
+  },
+  {
+   "n": "Brasserie du Pays Welche",
+   "changements": {
+    "horaires": [
+     {
+      "nature": "vente",
+      "lun": [
+       [
+        "09:00",
+        "12:00"
+       ],
+       [
+        "14:00",
+        "18:00"
+       ]
+      ],
+      "mar": [
+       [
+        "09:00",
+        "12:00"
+       ],
+       [
+        "14:00",
+        "18:00"
+       ]
+      ],
+      "mer": [
+       [
+        "09:00",
+        "12:00"
+       ],
+       [
+        "14:00",
+        "18:00"
+       ]
+      ],
+      "jeu": [
+       [
+        "09:00",
+        "12:00"
+       ],
+       [
+        "14:00",
+        "18:00"
+       ]
+      ],
+      "ven": [
+       [
+        "09:00",
+        "12:00"
+       ],
+       [
+        "14:00",
+        "18:00"
+       ]
+      ],
+      "sam": [
+       [
+        "09:00",
+        "12:00"
+       ],
+       [
+        "14:00",
+        "18:00"
+       ]
+      ],
+      "dim": [
+       [
+        "09:00",
+        "12:00"
+       ],
+       [
+        "14:00",
+        "18:00"
+       ]
+      ],
+      "source": "http://www.brasseriedupayswelche.fr",
+      "verifieLe": "2026-12-27",
+      "periode": {
+       "du": "12-26",
+       "au": "12-24"
+      }
+     },
+     {
+      "nature": "vente",
+      "lun": [],
+      "mar": [],
+      "mer": [],
+      "jeu": [],
+      "ven": [],
+      "sam": [],
+      "dim": [],
+      "periode": {
+       "du": "12-25",
+       "au": "12-25"
+      },
+      "source": "http://www.brasseriedupayswelche.fr",
+      "verifieLe": "2026-12-27"
+     }
+    ]
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "http://www.brasseriedupayswelche.fr"
+   ],
+   "extrait": "Magasin ouvert 7j / 7 (sauf le 25 décembre)",
+   "choix": "#450 : la fiche disait « ouverte, sous réserve » le 25 décembre."
+  },
+  {
+   "n": "L'Atelier Gabriel",
+   "changements": {
+    "horaires": [
+     {
+      "nature": "accueil",
+      "lun": [],
+      "mar": [],
+      "mer": [],
+      "jeu": [],
+      "ven": [],
+      "sam": [],
+      "dim": [],
+      "remarque": "Téléphoner avant de se déplacer.",
+      "periode": {
+       "du": "10-01",
+       "au": "06-30"
+      },
+      "source": "https://www.tourisme-pyrenees-mediterranee.com/fr/vin-produits-locaux/latelier-gabriel/",
+      "verifieLe": "2026-12-27"
+     }
+    ]
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://www.tourisme-pyrenees-mediterranee.com/fr/vin-produits-locaux/latelier-gabriel/"
+   ],
+   "extrait": "Fermeture hors saison d’octobre jusqu’à fin juin. Téléphoner avant de se déplacer.",
+   "choix": "#302. La source ne donne pas d’heures pour juillet, août et septembre : la fiche dit encore qu’elles manquent."
+  },
+  {
+   "n": "Brasserie Auros",
+   "changements": {
+    "horaires": [
+     {
+      "nature": "accueil",
+      "lun": [],
+      "mar": [],
+      "mer": [
+       [
+        "12:00",
+        "23:00"
+       ]
+      ],
+      "jeu": [
+       [
+        "12:00",
+        "23:00"
+       ]
+      ],
+      "ven": [
+       [
+        "12:00",
+        "23:00"
+       ]
+      ],
+      "sam": [
+       [
+        "12:00",
+        "23:00"
+       ]
+      ],
+      "dim": [
+       [
+        "12:00",
+        "23:00"
+       ]
+      ],
+      "periode": {
+       "du": "04-02",
+       "au": "06-30"
+      },
+      "source": "https://www.tourisme-occitanie.com/fr/fiche/degustation/brasserie-de-l-auros-fabrique-de-biere-livers-cazelles_TFOSITRA2_DEG_5885248/",
+      "verifieLe": "2026-12-27"
+     },
+     {
+      "nature": "accueil",
+      "lun": [
+       [
+        "12:00",
+        "23:00"
+       ]
+      ],
+      "mar": [
+       [
+        "12:00",
+        "23:00"
+       ]
+      ],
+      "mer": [
+       [
+        "12:00",
+        "23:00"
+       ]
+      ],
+      "jeu": [
+       [
+        "12:00",
+        "23:00"
+       ]
+      ],
+      "ven": [
+       [
+        "12:00",
+        "23:00"
+       ]
+      ],
+      "sam": [
+       [
+        "12:00",
+        "23:00"
+       ]
+      ],
+      "dim": [
+       [
+        "12:00",
+        "23:00"
+       ]
+      ],
+      "periode": {
+       "du": "07-01",
+       "au": "08-31"
+      },
+      "source": "https://www.tourisme-occitanie.com/fr/fiche/degustation/brasserie-de-l-auros-fabrique-de-biere-livers-cazelles_TFOSITRA2_DEG_5885248/",
+      "verifieLe": "2026-12-27"
+     },
+     {
+      "nature": "accueil",
+      "lun": [],
+      "mar": [],
+      "mer": [
+       [
+        "12:00",
+        "23:00"
+       ]
+      ],
+      "jeu": [
+       [
+        "12:00",
+        "23:00"
+       ]
+      ],
+      "ven": [
+       [
+        "12:00",
+        "23:00"
+       ]
+      ],
+      "sam": [
+       [
+        "12:00",
+        "23:00"
+       ]
+      ],
+      "dim": [
+       [
+        "12:00",
+        "23:00"
+       ]
+      ],
+      "periode": {
+       "du": "09-01",
+       "au": "10-30"
+      },
+      "source": "https://www.tourisme-occitanie.com/fr/fiche/degustation/brasserie-de-l-auros-fabrique-de-biere-livers-cazelles_TFOSITRA2_DEG_5885248/",
+      "verifieLe": "2026-12-27"
+     },
+     {
+      "nature": "accueil",
+      "lun": [],
+      "mar": [],
+      "mer": [],
+      "jeu": [],
+      "ven": [],
+      "sam": [],
+      "dim": [],
+      "periode": {
+       "du": "11-01",
+       "au": "03-31"
+      },
+      "source": "https://www.tourisme-occitanie.com/fr/fiche/degustation/brasserie-de-l-auros-fabrique-de-biere-livers-cazelles_TFOSITRA2_DEG_5885248/",
+      "verifieLe": "2026-12-27"
+     }
+    ]
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://www.tourisme-occitanie.com/fr/fiche/degustation/brasserie-de-l-auros-fabrique-de-biere-livers-cazelles_TFOSITRA2_DEG_5885248/"
+   ],
+   "extrait": "« Fermeture hivernale de novembre à mars. » ; « Le bar est ouvert du mercredi au dimanche de 12h à 23h hors juillet/aout. Ouvert 7/7 de 12h à 23h en juillet/aout. »",
+   "choix": "Première grille de cette fiche. Bornes de la saison 2027, selon la même page : du 2 avril au 30 octobre ; le 31 octobre et le 1er avril restent non dits."
+  },
+  {
+   "n": "Brasserie Kerpiton",
+   "changements": {
+    "horaires": [
+     {
+      "nature": "vente",
+      "lun": [],
+      "mar": [],
+      "mer": [],
+      "jeu": [],
+      "ven": [],
+      "sam": [],
+      "dim": [],
+      "remarque": "Fermée aussi la semaine de Noël. Le reste de l’année, sur rendez-vous.",
+      "periode": {
+       "du": "08-15",
+       "au": "09-15"
+      },
+      "source": "https://morbihan.com/decouvrir/gastronomie-bretonne/degustation-et-vente/brasserie-kerpiton-loyat-fr-4434079/",
+      "verifieLe": "2026-12-27"
+     }
+    ]
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://morbihan.com/decouvrir/gastronomie-bretonne/degustation-et-vente/brasserie-kerpiton-loyat-fr-4434079/"
+   ],
+   "extrait": "Fermeture annuelle entre le 15 août et le 15 septembre ainsi que la semaine de Noël.",
+   "choix": "Pas d’heures : tout se fait sur rendez-vous."
+  },
+  {
+   "n": "Brasserie Papyllon",
+   "changements": {
+    "horaires": [
+     {
+      "nature": "vente",
+      "mer": [
+       [
+        "15:00",
+        "18:30"
+       ]
+      ],
+      "jeu": [
+       [
+        "15:00",
+        "18:30"
+       ]
+      ],
+      "ven": [
+       [
+        "15:00",
+        "18:30"
+       ]
+      ],
+      "source": "https://brasseriepapyllon.com/clickcollect/",
+      "verifieLe": "2026-12-27",
+      "sam": [
+       [
+        "09:00",
+        "12:00"
+       ]
+      ]
+     }
+    ]
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://brasseriepapyllon.com/clickcollect/"
+   ],
+   "extrait": "« MERCREDI / JEUDI / VENDREDI 15h00 > 18h30 » ; « SAMEDI 9h00 > 12h00 »",
+   "choix": "#450 : le samedi était dans une remarque, il entre dans la grille. `controler` dit 12 h absent : la page colle « 12h00 » au numéro de la rue."
+  },
+  {
+   "n": "Brasserie Pietra",
+   "changements": {
+    "horaires": [
+     {
+      "nature": "vente",
+      "lun": [
+       [
+        "09:00",
+        "12:00"
+       ],
+       [
+        "14:00",
+        "17:30"
+       ]
+      ],
+      "mar": [
+       [
+        "09:00",
+        "12:00"
+       ],
+       [
+        "14:00",
+        "17:30"
+       ]
+      ],
+      "mer": [
+       [
+        "09:00",
+        "12:00"
+       ],
+       [
+        "14:00",
+        "17:30"
+       ]
+      ],
+      "jeu": [
+       [
+        "09:00",
+        "12:00"
+       ],
+       [
+        "14:00",
+        "17:30"
+       ]
+      ],
+      "ven": [
+       [
+        "09:00",
+        "12:00"
+       ],
+       [
+        "14:00",
+        "17:30"
+       ]
+      ],
+      "sam": [],
+      "dim": [],
+      "periode": {
+       "du": "07-01",
+       "au": "08-31"
+      },
+      "source": "https://www.visit-corsica.com/fr/Mon-sejour/Producteurs-et-degustation/Toutes-les-productions/BRASSERIE-PIETRA",
+      "verifieLe": "2026-12-27"
+     },
+     {
+      "nature": "vente",
+      "lun": [],
+      "mar": [],
+      "mer": [],
+      "jeu": [],
+      "ven": [],
+      "sam": [],
+      "dim": [],
+      "remarque": "Sauf pendant les visites de groupe ; vente en ligne toute l’année.",
+      "periode": {
+       "du": "09-01",
+       "au": "06-30"
+      },
+      "source": "https://www.visit-corsica.com/fr/Mon-sejour/Producteurs-et-degustation/Toutes-les-productions/BRASSERIE-PIETRA",
+      "verifieLe": "2026-12-27"
+     }
+    ]
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://www.visit-corsica.com/fr/Mon-sejour/Producteurs-et-degustation/Toutes-les-productions/BRASSERIE-PIETRA"
+   ],
+   "extrait": "Boutique : juillet-août : lun-ven, 9h-12h et 14h-17h30. Hors saison : fermée (sauf pendant les visites de groupe)",
+   "choix": "Première grille de cette fiche. « Hors saison » : le reste de l’année ; `controler` dit absents « septembre » et « juin », qui s’en déduisent."
+  }
+ ]
+}

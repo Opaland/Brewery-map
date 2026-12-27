@@ -1,6 +1,7 @@
 import { langueCourante, t } from '../i18n'
 import { enActivite } from './activite'
-import { jourFerie } from './feries'
+import { ferieCertain, jourFerie, nommerFerie, VENDREDI_SAINT } from './feries'
+import { fermetureDatee } from './fermetures'
 import { dansLaPeriode, type Brasserie } from './schema'
 
 export type Horaires = NonNullable<Brasserie['horaires']>
@@ -46,7 +47,23 @@ function ferieFerme(bloc: Bloc, jour: Pick<JourDate, 'annee' | 'mmjj'>, departem
   const dit = bloc.remarque
     ?.split(/[.;]/)
     .some((phrase) => !/vacances/i.test(phrase) && (FERME_LES_FERIES.test(phrase) || (jour.mmjj === '12-25' && FERME_A_NOEL.test(phrase))))
-  return dit === true ? jourFerie(jour.annee, jour.mmjj, departement) : undefined
+  return dit === true ? ferieCertain(jour.annee, jour.mmjj, departement) : undefined
+}
+
+/**
+ * « Seulement le premier samedi de chaque mois » (S616, #450) : après le 7,
+ * ce jour est fermé, quoi que dise la grille. Cette forme seule, celle des
+ * données ; « ouvert aussi le 1er samedi » ajoute un jour et n'en ferme aucun.
+ */
+const PREMIER_DU_MOIS = /^seulement le premier (lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche) de chaque mois/i
+
+function pasLePremier(bloc: Bloc, jour: Pick<JourDate, 'mmjj'>): boolean {
+  return bloc.remarque !== undefined && PREMIER_DU_MOIS.test(bloc.remarque) && Number(jour.mmjj.slice(3)) > 7
+}
+
+/** La source dit la brasserie fermée ce jour-là, malgré la grille : un jour férié (S501), ou pas le premier du mois (S616). */
+function fermeMalgreLaGrille(bloc: Bloc, jour: Pick<JourDate, 'annee' | 'mmjj'>, departement: string | undefined): boolean {
+  return pasLePremier(bloc, jour) || ferieFerme(bloc, jour, departement) !== undefined
 }
 
 /**
@@ -79,7 +96,7 @@ export function ouvertLe(
 ): Ouverture {
   const { bloc } = blocDuJour(horaires, nature, `${String(jour.annee)}-${jour.mmjj}`)
   const valeur = bloc?.[jour.cle]
-  if (bloc !== undefined && ferieFerme(bloc, jour, departement) !== undefined) return 'non'
+  if (bloc !== undefined && fermeMalgreLaGrille(bloc, jour, departement)) return 'non'
   if (bloc === undefined || valeur === undefined) return 'inconnu'
   if (Array.isArray(valeur) && valeur.length === 0) return 'non'
   // Un jour férié, les horaires d'un jour ordinaire ne disent pas tout (S91).
@@ -118,6 +135,8 @@ export interface Maintenant {
   perimeLe?: string
   /** S91 : le créneau tombe un jour férié, nommé ; la source ne dit pas s'il vaut ce jour-là. */
   ferie?: string
+  /** S601 : la source dit ce jour ouvert, sans ses heures ; « sous-reserve » avec une remarque ou un jour férié. */
+  sansHeure?: 'oui' | 'sous-reserve'
   /** Le bloc qui a décidé porte une remarque : celui du jour, ou de la veille pour un créneau passé minuit (revue adverse S91). */
   remarque?: true
 }
@@ -182,7 +201,21 @@ export function phraseJusquau(bloc: Bloc, instant: Date): string | undefined {
 
 /** « du 1er juillet au 31 août » — la période d'un bloc de saison (S299). */
 export function libellePeriode(periode: { du: string; au: string }): string {
+  // Un seul jour (S558 : « sauf le 25 décembre »).
+  if (periode.du === periode.au) return t('le {date}', { date: dateEnMots(periode.du) })
   return t('du {du} au {au}', { du: dateEnMots(periode.du), au: dateEnMots(periode.au) })
+}
+
+/**
+ * « Vente fermée du 1er janvier au 31 janvier » : une fermeture datée en une
+ * phrase, à la place de sept lignes « fermé » (S558) ; `undefined` pour un
+ * bloc qui a des jours ouverts.
+ */
+export function phraseFermeture(bloc: Bloc): string | undefined {
+  const fermeture = fermetureDatee(bloc)
+  if (fermeture === undefined) return undefined
+  const periode = libellePeriode(fermeture)
+  return bloc.nature === 'accueil' ? t('Fermé au public {periode}, d’après la source.', { periode }) : t('Vente fermée {periode}, d’après la source.', { periode })
 }
 
 const ORDRE: readonly CleJour[] = ['lun', 'mar', 'mer', 'jeu', 'ven', 'sam', 'dim']
@@ -308,7 +341,7 @@ export function ouvertLeSoir(
   const { jour, des } = soir
   const { bloc } = blocDuJour(horaires, nature, `${String(jour.annee)}-${jour.mmjj}`)
   const valeur = bloc?.[jour.cle]
-  if (bloc !== undefined && ferieFerme(bloc, jour, departement) !== undefined) return 'non'
+  if (bloc !== undefined && fermeMalgreLaGrille(bloc, jour, departement)) return 'non'
   if (bloc === undefined || valeur === undefined || valeur === 'heures-non-precisees') return 'inconnu'
   if (!valeur.some(toucheLaSoiree(des))) return 'non'
   return !remarqueNuance(bloc) && jourFerie(jour.annee, jour.mmjj, departement) === undefined ? 'oui' : 'sous-reserve'
@@ -358,7 +391,7 @@ export function ouvertMaintenant(
   // veille (S299 : la veille peut être dans une autre saison).
   const hier = blocDuJour(horaires, nature, dateDecalee(instant, -1)).bloc
   const veille = hier?.[ORDRE[(ORDRE.indexOf(jour) + 6) % 7] ?? 'dim']
-  if (hier !== undefined && Array.isArray(veille) && ferieFerme(hier, jourDecale(instant, -1), departement) === undefined) {
+  if (hier !== undefined && Array.isArray(veille) && !fermeMalgreLaGrille(hier, jourDecale(instant, -1), departement)) {
     for (const [d, f] of veille) {
       if (f <= d && f !== '00:00' && hhmm < f) return ouvert(hier, f, ferieDecale(instant, -1, departement))
     }
@@ -373,7 +406,9 @@ export function ouvertMaintenant(
   // Fermé ce jour férié, dit la source (S501) ; un jour déjà fermé dans la grille n'a pas besoin de cette raison.
   const fermeFerie = Array.isArray(aujourdhui) && aujourdhui.length === 0 ? undefined : ferieFerme(bloc, jourDecale(instant, 0), departement)
   if (fermeFerie !== undefined) return { etat: 'ferme', ferie: fermeFerie }
-  if (aujourdhui === undefined || aujourdhui === 'heures-non-precisees') return { etat: 'inconnu' }
+  if (aujourdhui === undefined) return { etat: 'inconnu' }
+  if (pasLePremier(bloc, jourDecale(instant, 0))) return { etat: 'ferme' }
+  if (aujourdhui === 'heures-non-precisees') return { etat: 'inconnu', sansHeure: remarqueNuance(bloc) || ferieDecale(instant, 0, departement) !== undefined ? 'sous-reserve' : 'oui' }
   for (const [d, f] of aujourdhui) {
     const finDuJour = f <= d
     if (hhmm >= d && (finDuJour || hhmm < f)) return ouvert(bloc, f, ferieDecale(instant, 0, departement))
@@ -390,7 +425,7 @@ export function ouvertMaintenant(
 export function phraseSousReserve(m: Maintenant): string {
   const jusqua = m.jusqua === undefined ? '' : t(' jusqu’à {heure}', { heure: formaterHeure(m.jusqua) })
   if (m.ferie === undefined) return t('ouvert{jusqua} selon les créneaux, sous réserve de la remarque ci-dessous.', { jusqua })
-  const ferie = t('ouvert{jusqua} selon les créneaux, mais c’est un jour férié ({ferie}) : la source ne dit pas si ses horaires valent ce jour-là.', {
+  const ferie = m.ferie === VENDREDI_SAINT() ? t('ouvert{jusqua} selon les créneaux, mais c’est le {ferie} : la source ne dit pas si ses horaires valent ce jour-là.', { jusqua, ferie: m.ferie }) : t('ouvert{jusqua} selon les créneaux, mais c’est un jour férié ({ferie}) : la source ne dit pas si ses horaires valent ce jour-là.', {
     jusqua,
     ferie: m.ferie,
   })
@@ -399,9 +434,32 @@ export function phraseSousReserve(m: Maintenant): string {
 
 /** La phrase d'un état « fermé », la même dans la fiche et dans « En bref » : un jour férié où la source dit fermer se nomme (S501). */
 export function phraseFerme(m: Maintenant): string {
-  return m.ferie === undefined
-    ? t('fermé, d’après les horaires publiés.')
-    : t('fermé aujourd’hui, jour férié ({ferie}), d’après la source.', { ferie: m.ferie })
+  if (m.ferie !== undefined) return t('fermé aujourd’hui, jour férié ({ferie}), d’après la source.', { ferie: m.ferie })
+  return t('fermé, d’après les horaires publiés.')
+}
+
+/**
+ * La phrase d'un état « inconnu », la même dans la fiche et dans « En bref » :
+ * pourquoi on ne sait pas, puis ce qu'on sait, la prochaine ouverture (S601,
+ * #286). La plupart des sources ne citent que leurs jours d'ouverture : les
+ * autres restent « non précisés », jamais « fermés » (AGENTS.md §0).
+ */
+export function phraseEtatInconnu(m: Maintenant, horaires: Horaires, nature: Bloc['nature'], instant: Date, departement?: string): string {
+  // Ouvert ce jour, sans heures : une ouverture plus tard ferait croire qu'elle est la première.
+  if (m.sansHeure !== undefined) return t('ouvert aujourd’hui, d’après la source, qui ne dit pas à quelles heures.')
+  const pourquoi = phraseInconnu(m)
+  const p = prochaineOuverture(horaires, instant, nature, departement)
+  if (p.etat === 'inconnue') return pourquoi
+  if (p.etat === 'jour-sans-heure') return `${pourquoi} ${phraseProchaine(horaires, nature, instant, departement)}`
+  // « Les jours d'avant ne sont pas précisés » (S384) redirait `pourquoi`.
+  const quand = quandProchaine(p)
+  const connue =
+    p.ferie !== undefined
+      ? t('Prochaine ouverture connue : {quand}, sous réserve ({ferie}).', { quand, ferie: nommerFerie(p.ferie) })
+      : p.sousReserve
+        ? t('Prochaine ouverture connue : {quand}, sous réserve.', { quand })
+        : t('Prochaine ouverture connue : {quand}.', { quand })
+  return `${pourquoi} ${connue}`
 }
 
 /** S431 (#456) : un jour dit ouvert, sans heures. */
@@ -410,7 +468,8 @@ type JourSansHeure = { etat: 'jour-sans-heure'; jour: CleJour; date?: string; da
 export type Prochaine =
   /** `date`, « MM-JJ », au-delà d'une semaine seulement : « vendredi » seul se lirait le plus proche (S501). */
   | { etat: 'connue'; jour: CleJour; date?: string; heure: string; dansJours: number; sousReserve: boolean; ferie?: string; joursNonPrecises?: true; dAbord?: JourSansHeure }
-  | { etat: 'inconnue'; perimeLe?: string }
+  /** `fermeture` : la source annonce une fermeture datée dans la semaine (S558, #302). */
+  | { etat: 'inconnue'; perimeLe?: string; fermeture?: { du: string; au: string } }
   /** Aucun créneau dans la semaine, mais un jour ouvert sans heures. */
   | JourSansHeure
 
@@ -438,7 +497,9 @@ export function prochaineOuverture(
   // s'annonce (S299).
   let nonPrecis = false
   let tu = false
+  let fermeture: { du: string; au: string } | undefined
   let sansHeure: JourSansHeure | undefined
+  const inconnue = (): Prochaine => (fermeture === undefined ? { etat: 'inconnue' } : { etat: 'inconnue', fermeture })
   // Un jour férié sauté (S501) : le même jour, une semaine plus tard, est
   // hors de cette fenêtre ; elle s'allonge d'autant.
   let dernier = 7
@@ -447,10 +508,13 @@ export function prochaineOuverture(
     const cle = ORDRE[(depart + n) % 7] ?? 'lun'
     const { bloc, perimeLe } = blocDuJour(horaires, nature, dateDecalee(instant, n))
     // Une grille datée qui s'arrête avant le prochain créneau le dit (S427, Hugo).
-    if (bloc === undefined) return sansHeure ?? (perimeLe === undefined ? { etat: 'inconnue' } : { etat: 'inconnue', perimeLe })
+    if (bloc === undefined) return sansHeure ?? (perimeLe === undefined ? inconnue() : { etat: 'inconnue', perimeLe })
+    fermeture ??= fermetureDatee(bloc)
     // Fermé ce jour férié, dit la source : on le passe, sans dire « non précisé » (S501).
-    if (ferieFerme(bloc, jourDecale(instant, n), departement) !== undefined) {
-      dernier = n + 7
+    // De même un samedi qui n'est pas le premier du mois (S616) : seul un jour
+    // de la grille allonge la recherche, sinon elle ne finirait pas.
+    if (fermeMalgreLaGrille(bloc, jourDecale(instant, n), departement)) {
+      if (bloc[cle] !== undefined || !pasLePremier(bloc, jourDecale(instant, n))) dernier = n + 7
       continue
     }
     const valeur = bloc[cle]
@@ -489,7 +553,7 @@ export function prochaineOuverture(
       }
     }
   }
-  return sansHeure ?? { etat: 'inconnue' }
+  return sansHeure ?? inconnue()
 }
 
 /** « vendredi », ou « vendredi 8 janvier » au-delà d'une semaine (S501). */
@@ -518,12 +582,12 @@ function phraseJourSansHeure(p: JourSansHeure): string {
   const jour = p.dansJours === 7 ? t('{jour} prochain', { jour: nomDuJour(p.jour) }) : jourEtDate(p)
   if (p.joursNonPrecises === true) {
     if (p.ferie !== undefined)
-      return t('Prochain jour ouvert connu : {jour}, heures non précisées par la source, sous réserve ({ferie}, jour férié) ; les jours d’avant ne sont pas précisés.', { jour, ferie: p.ferie })
+      return t('Prochain jour ouvert connu : {jour}, heures non précisées par la source, sous réserve ({ferie}) ; les jours d’avant ne sont pas précisés.', { jour, ferie: nommerFerie(p.ferie) })
     return p.sousReserve
       ? t('Prochain jour ouvert connu : {jour}, heures non précisées par la source, sous réserve ; les jours d’avant ne sont pas précisés.', { jour })
       : t('Prochain jour ouvert connu : {jour}, heures non précisées par la source ; les jours d’avant ne sont pas précisés.', { jour })
   }
-  if (p.ferie !== undefined) return t('Prochain jour ouvert : {jour}, heures non précisées par la source, sous réserve ({ferie}, jour férié).', { jour, ferie: p.ferie })
+  if (p.ferie !== undefined) return t('Prochain jour ouvert : {jour}, heures non précisées par la source, sous réserve ({ferie}).', { jour, ferie: nommerFerie(p.ferie) })
   return p.sousReserve
     ? t('Prochain jour ouvert : {jour}, heures non précisées par la source, sous réserve.', { jour })
     : t('Prochain jour ouvert : {jour}, heures non précisées par la source.', { jour })
@@ -536,6 +600,7 @@ function phraseJourSansHeure(p: JourSansHeure): string {
  */
 export function phraseProchaine(horaires: Horaires, nature: Bloc['nature'], instant: Date, departement?: string): string {
   const p = prochaineOuverture(horaires, instant, nature, departement)
+  if (p.etat === 'inconnue' && p.fermeture !== undefined) return t('La source annonce une fermeture {periode}.', { periode: libellePeriode(p.fermeture) })
   if (p.etat === 'inconnue')
     return p.perimeLe === undefined
       ? t('La source ne dit pas quand elle rouvre.')
@@ -546,7 +611,7 @@ export function phraseProchaine(horaires: Horaires, nature: Bloc['nature'], inst
     // S624 (#484) : « les jours d'avant ne sont pas précisés » était faux d'un jour dit ouvert.
     const heure =
       p.ferie !== undefined
-        ? t('Prochaine heure connue : {quand}, sous réserve ({ferie}, jour férié).', { quand, ferie: p.ferie })
+        ? t('Prochaine heure connue : {quand}, sous réserve ({ferie}).', { quand, ferie: nommerFerie(p.ferie) })
         : p.sousReserve
           ? t('Prochaine heure connue : {quand}, sous réserve.', { quand })
           : t('Prochaine heure connue : {quand}.', { quand })
@@ -555,24 +620,41 @@ export function phraseProchaine(horaires: Horaires, nature: Bloc['nature'], inst
   if (p.joursNonPrecises === true) {
     // S384 : le créneau est publié, les jours d'avant ne le sont pas.
     if (p.ferie !== undefined)
-      return t('Prochaine ouverture connue : {quand}, sous réserve ({ferie}, jour férié) ; les jours d’avant ne sont pas précisés par la source.', { quand, ferie: p.ferie })
+      return t('Prochaine ouverture connue : {quand}, sous réserve ({ferie}) ; les jours d’avant ne sont pas précisés par la source.', { quand, ferie: nommerFerie(p.ferie) })
     return p.sousReserve
       ? t('Prochaine ouverture connue : {quand}, sous réserve ; les jours d’avant ne sont pas précisés par la source.', { quand })
       : t('Prochaine ouverture connue : {quand} ; les jours d’avant ne sont pas précisés par la source.', { quand })
   }
-  if (p.ferie !== undefined) return t('Prochaine ouverture : {quand}, sous réserve ({ferie}, jour férié).', { quand, ferie: p.ferie })
+  if (p.ferie !== undefined) return t('Prochaine ouverture : {quand}, sous réserve ({ferie}).', { quand, ferie: nommerFerie(p.ferie) })
   return p.sousReserve ? t('Prochaine ouverture : {quand}, sous réserve.', { quand }) : t('Prochaine ouverture : {quand}.', { quand })
 }
 
 
 /**
+ * L'autre nature passe-t-elle devant celle de tête, sur la ligne (S601, Hugo) ?
+ * Quand celle de tête ne dit rien du jour, et que le prochain créneau de
+ * l'autre vient plus tôt : « mercredi à 17 h » cachait une vente ouverte
+ * l'après-midi même.
+ */
+function passeAvant(horaires: Horaires | undefined, instant: Date, autre: Bloc['nature'], enTete: Bloc['nature'], departement?: string): boolean {
+  const m = ouvertMaintenant(horaires, instant, enTete, departement)
+  if (m.etat !== 'inconnu' || m.sansHeure !== undefined) return false
+  const deLAutre = prochaineOuverture(horaires, instant, autre, departement)
+  if (deLAutre.etat !== 'connue') return false
+  const deLaTete = prochaineOuverture(horaires, instant, enTete, departement)
+  if (deLaTete.etat !== 'connue') return true
+  return deLAutre.dansJours !== deLaTete.dansJours ? deLAutre.dansJours < deLaTete.dansJours : deLAutre.heure < deLaTete.heure
+}
+
+/**
  * L'état court de la ligne de liste (S295, Hugo : il fallait ouvrir chaque
  * fiche pour savoir). L'accueil du public d'abord, sinon la vente, sauf
- * quand seule la vente est ouverte ; rien quand la source ne dit rien de
- * l'instant : la ligne ne devine pas.
+ * quand seule la vente est ouverte ; quand la source ne dit rien de
+ * l'instant, la prochaine ouverture connue (S601), sinon rien : la ligne ne
+ * devine pas.
  */
 export function etatPourLaListe(horaires: Horaires | undefined, instant: Date, departement?: string): string | undefined {
-  const enTete = natureEnTete(horaires, instant)
+  const enTete = natureEnTete(horaires, instant, departement)
   if (enTete === undefined) return undefined
   // Quand la nature en tête n'est pas ouverte et que l'autre l'est, la ligne
   // dit celle qui est ouverte (S436, Hugo : le filtre « maintenant » gardait
@@ -583,9 +665,27 @@ export function etatPourLaListe(horaires: Horaires | undefined, instant: Date, d
     return etat === 'ouvert' || etat === 'sous-reserve'
   }
   const autre = horaires?.find((b) => b.nature !== enTete)?.nature
-  const nature = !estOuvert(enTete) && autre !== undefined && estOuvert(autre) ? autre : enTete
+  const nature = autre !== undefined && !estOuvert(enTete) && (estOuvert(autre) || passeAvant(horaires, instant, autre, enTete, departement)) ? autre : enTete
   const m = ouvertMaintenant(horaires, instant, nature, departement)
-  if (m.etat === 'inconnu') return undefined
+  if (m.etat === 'inconnu') {
+    // « Ouvert, heures non précisées » : une réponse, pas un renvoi à plus
+    // tard (S601, Hugo : 1989 Brewing, ouvert ce soir, se rayait).
+    if (m.sansHeure !== undefined) {
+      const dit = nature === 'accueil' ? t('Ouvert aujourd’hui, heures non précisées') : t('Vente ouverte aujourd’hui, heures non précisées')
+      return m.sansHeure === 'oui' ? dit : t('{etat}, à vérifier dans la fiche', { etat: dit })
+    }
+    // Le jour n'est pas dit, le prochain créneau l'est (S601, #286) : la
+    // ligne le donne, sans laisser croire « fermé jusque-là ».
+    const p = prochaineOuverture(horaires, instant, nature, departement)
+    if (p.etat !== 'connue') return undefined
+    const quand = quandProchaine(p)
+    const connue =
+      nature === 'accueil'
+        ? t('Aujourd’hui non précisé · ouverture connue : {quand}', { quand })
+        : t('Aujourd’hui non précisé · vente connue : {quand}', { quand })
+    // Une remarque peut contredire la date (« fermé en janvier ») : la ligne y envoie.
+    return p.sousReserve ? t('{etat}, à vérifier dans la fiche', { etat: connue }) : connue
+  }
   const ouvert = m.etat !== 'ferme'
   const texte =
     nature === 'accueil'
@@ -604,6 +704,7 @@ export function etatPourLaListe(horaires: Horaires | undefined, instant: Date, d
   // trouvé (S384, le cas le plus courant : une source qui ne cite que ses
   // jours d'ouverture) : « ouverture connue », la fiche dit le reste.
   const p = prochaineOuverture(horaires, instant, nature, departement)
+  if (p.etat === 'inconnue' && p.fermeture !== undefined) return t('{etat} · fermeture jusqu’au {date}', { etat: texte, date: dateEnMots(p.fermeture.au) })
   if (p.etat !== 'connue') return texte
   const quand = quandProchaine(p)
   const rouvre =
@@ -623,12 +724,18 @@ export function etatPourLaListe(horaires: Horaires | undefined, instant: Date, d
  * une vente hors saison ou un créneau d'accueil commencé la veille gardent
  * l'accueil en tête (revue adverse de S427). Sans vente utile, l'accueil
  * reste en tête pour dire sa date de fin.
+ *
+ * De même quand l'accueil est inconnu à cet instant et que la vente est
+ * ouverte (S601, #286) : « la source ne dit pas » cachait la seule réponse
+ * utile. Un accueil dit fermé, lui, répond : il garde sa place.
  */
-export function natureEnTete(horaires: Horaires | undefined, instant: Date): Bloc['nature'] | undefined {
+export function natureEnTete(horaires: Horaires | undefined, instant: Date, departement?: string): Bloc['nature'] | undefined {
   if (horaires?.some((b) => b.nature === 'accueil') !== true) return horaires?.[0]?.nature
-  if (ouvertMaintenant(horaires, instant, 'accueil').perimeLe === undefined) return 'accueil'
+  const accueil = ouvertMaintenant(horaires, instant, 'accueil', departement)
   const autre = horaires.find((b) => b.nature !== 'accueil')?.nature
-  return autre !== undefined && ouvertMaintenant(horaires, instant, autre).etat !== 'inconnu' ? autre : 'accueil'
+  if (accueil.etat !== 'inconnu' || autre === undefined) return 'accueil'
+  const { etat } = ouvertMaintenant(horaires, instant, autre, departement)
+  return etat === 'ouvert' || etat === 'sous-reserve' || (accueil.perimeLe !== undefined && etat !== 'inconnu') ? autre : 'accueil'
 }
 
 /** « samedi » en français, « Saturday » en anglais : les jours anglais prennent une majuscule. */

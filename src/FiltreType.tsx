@@ -1,14 +1,14 @@
-import { TYPES_BIERE, type TypeDeBiere } from './core/bieres'
+import { TYPES_BIERE, type TypeCherche } from './core/bieres'
 import { t } from './i18n'
 
 interface Props {
   /** Nombre de brasseries par type, sur tout le fichier. */
-  nbParType: ReadonlyMap<TypeDeBiere, number>
+  nbParType: ReadonlyMap<TypeCherche, number>
   /** Fiches dont les bières sont renseignées, et fiches en tout. */
   nbRenseignees: number
   nbFiches: number
-  valeur: TypeDeBiere | undefined
-  onChange: (type: TypeDeBiere | undefined) => void
+  valeur: TypeCherche | undefined
+  onChange: (type: TypeCherche | undefined) => void
 }
 
 /**

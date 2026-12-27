@@ -107,7 +107,6 @@ describe('les couleurs vivent dans les jetons (S395)', () => {
   })
 
   it('S425 (P4) : les couleurs de l’en-tête recopiées hors du CSS valent les jetons', () => {
-    const [debut] = valeursDe('--entete-debut')
     const [fin] = valeursDe('--entete-fin')
     const [papier] = valeursDe('--papier')
     expect(readFileSync('index.html', 'utf8')).toContain(`<meta name="theme-color" content="${fin}" />`)
@@ -117,9 +116,12 @@ describe('les couleurs vivent dans les jetons (S395)', () => {
     expect(manifeste['theme_color']).toBe(fin)
     expect(manifeste['background_color']).toBe(papier)
     const tournee = readFileSync('src/ImageTournee.tsx', 'utf8')
-    expect([...tournee.matchAll(/addColorStop\(\d, '(#[0-9a-f]+)'\)/g)].map((m) => m[1])).toEqual([debut, fin])
+    // Le premier aplat posé est le fond ; plus de dégradé (S611).
+    expect(/ctx\.fillStyle = '(#[0-9a-f]+)'/.exec(tournee)?.[1]).toBe(fin)
+    expect(tournee).not.toContain('Gradient')
     const apercu = readFileSync('outils/image-partage.ts', 'utf8')
-    expect(apercu).toMatch(new RegExp(`linear-gradient\\(135deg, ${debut} 0%, ${fin} 60%`))
+    expect(apercu).toContain(`background: ${fin};`)
+    expect(apercu).not.toContain('gradient')
   })
 })
 

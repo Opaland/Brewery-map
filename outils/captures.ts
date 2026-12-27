@@ -58,7 +58,12 @@ async function telephone(navigateur: Browser, sombre: boolean): Promise<void> {
   await page.getByTestId('liste').getByRole('listitem').first().getByRole('button').first().click()
   const fiche = page.getByTestId('fiche').first()
   await fiche.waitFor()
-  await fiche.scrollIntoViewIfNeeded()
+  // Depuis la ligne : le nom et la catégorie sont dessus, pas dans la fiche.
+  await page.locator('li.ouverte').evaluate((e) => {
+    e.scrollIntoView({ block: 'start', behavior: 'instant' })
+  })
+  // La fiche apparaît en fondu : la capture attend qu'elle soit pleine.
+  await page.waitForFunction(() => document.getAnimations().every((x) => x.playState !== 'running'))
   await page.screenshot({ path: join(SORTIE, `telephone-fiche${suffixe}.png`) })
 
   await versLaCarte(page)
@@ -90,9 +95,13 @@ async function parcours(navigateur: Browser): Promise<void> {
     recordVideo: { dir: VIDEO, size: { width: 412, height: 839 } },
   })
   const page = await contexte.newPage()
+  // La vidéo commence avant que la page s'affiche : ce temps est coupé.
+  const ouverture = Date.now()
   // La première visite, telle quelle : « Par où commencer ? » seul (S488).
   await page.goto(URL_APP)
   await page.getByTestId('partir-de-brignais').waitFor()
+  await page.evaluate(() => document.fonts.ready)
+  const vide = ((Date.now() - ouverture) / 1000 + 0.2).toFixed(2)
   await page.waitForTimeout(800)
   const champ = page.getByTestId('commune-depart')
   await champ.scrollIntoViewIfNeeded()
@@ -117,11 +126,13 @@ async function parcours(navigateur: Browser): Promise<void> {
   supprimerSync(VIDEO)
   const palette = join(SORTIE, 'palette.png')
   const filtre = 'fps=6,scale=300:-1:flags=lanczos'
-  execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', webm, '-vf', `${filtre},palettegen`, palette])
+  execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-ss', vide, '-i', webm, '-vf', `${filtre},palettegen`, palette])
   execFileSync('ffmpeg', [
     '-y',
     '-loglevel',
     'error',
+    '-ss',
+    vide,
     '-i',
     webm,
     '-i',

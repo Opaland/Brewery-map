@@ -18,6 +18,7 @@
  * - les fiches nouvelles des lots départementaux sont toutes acceptées ;
  *   celles d'autres lots ne sont pas dans la règle.
  */
+import { estSiteDeTourisme } from './site-de-tourisme'
 import { estFichierDeLotDepartemental } from './campagne'
 import { estUneRequeteDeCommune, PLATEFORMES, type Lot } from './curation'
 import { estUnMobile } from './osm-etiquettes'
@@ -37,12 +38,12 @@ export interface AMontrer {
 
 /**
  * Ce qui ne peut pas être le site d'une brasserie, même proposé comme tel :
- * offices de tourisme, annuaires, guides et agrégateurs (DECISIONS #37 ; revue
+ * sites de tourisme (`estSiteDeTourisme`), annuaires, guides et agrégateurs (DECISIONS #37 ; revue
  * adverse S265). Le motif est volontairement étroit : les 59 sites proposés
  * au 18/10 sont tous des sites de brasserie, et aucun ne le croise.
  */
 const NON_OFFICIELS =
-  /touris|annuaire|pagesjaunes|petitfute|wanderlog|tripadvisor|privateaser|lefooding|sluurpy|xerfi|atlantic-loire-valley|guide-de-la-vendee|destination-mayenne|tourainevaldeloire/
+  /annuaire|pagesjaunes|petitfute|wanderlog|tripadvisor|privateaser|lefooding|sluurpy|xerfi|guide-de-la-vendee/
 /** Ni une source ni une preuve contraire : le lien OSM d'origine et la requête du géocodeur de l'IGN. */
 const NEUTRES = new Set(['openstreetmap.org', 'data.geopf.fr'])
 
@@ -66,7 +67,7 @@ export function trierParRegle(
   const officiels = new Map<string, Set<string>>()
   const ajouter = (n: string, site: string | undefined) => {
     const h = site === undefined ? null : hote(site)
-    if (h === null || PLATEFORMES.has(h) || NON_OFFICIELS.test(h)) return
+    if (h === null || PLATEFORMES.has(h) || estSiteDeTourisme(h) || NON_OFFICIELS.test(h)) return
     officiels.set(n, (officiels.get(n) ?? new Set()).add(h))
   }
   for (const b of fichier) ajouter(b.n, b.contact?.site)

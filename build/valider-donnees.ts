@@ -1,7 +1,8 @@
 import { readFile } from 'node:fs/promises'
 import path from 'node:path'
 import type { Plugin } from 'vite'
-import { validerFichierOsm } from '../src/core/osm-france.ts'
+import { erreursDesNomsDevenus, nomsActuels, type NomsDevenus } from '../src/core/noms-devenus.ts'
+import { validerFichierOsm, type FichierOsm } from '../src/core/osm-france.ts'
 import { fichesSansIdentifiant, validerBrasseries } from '../src/core/schema.ts'
 
 /**
@@ -48,12 +49,18 @@ export function validerDonnees(motif: RegExp = MOTIF_DONNEES): Plugin {
   }
 }
 
+const NOMS_DEVENUS = 'src/donnees-osm/noms-devenus.json'
 export const MOTIF_OSM = /[\\/]src[\\/]donnees-osm[\\/]brasseries-osm\.json$/
 
 /**
  * Le même garde pour la couche OpenStreetMap (S25) : son schéma, des noms
  * uniques, aucun nom repris du fichier de Cédric, aucune ligne qui désigne
  * une de ses fiches sous un nom voisin (S295).
+ *
+ * Y joint les noms sortis de la couche (S553), en « ancien nom → nom
+ * d'aujourd'hui » : la page ne porte pas les `id`, et un morceau à part
+ * retardait la couche d'un aller-retour (revue adverse). Un ancien nom qui ne
+ * mène nulle part arrête le build, avec la commande qui répare.
  */
 export function validerDonneesOsm(motif: RegExp = MOTIF_OSM): Plugin {
   return {
@@ -67,12 +74,16 @@ export function validerDonneesOsm(motif: RegExp = MOTIF_OSM): Plugin {
       } catch (e) {
         this.error(`${id} : JSON illisible — ${String(e)}`)
       }
-      const fichier = JSON.parse(await readFile(path.resolve('data/breweries.json'), 'utf-8')) as { n: string; lat: number; lon: number }[]
+      const fichier = JSON.parse(await readFile(path.resolve('data/breweries.json'), 'utf-8')) as { n: string; id?: string; lat: number; lon: number }[]
       const verdict = validerFichierOsm(contenu, new Set(fichier.map((b) => b.n)), fichier)
       if (!verdict.ok) {
         this.error(`${id} : ${String(verdict.erreurs.length)} erreur(s)\n  ${verdict.erreurs.slice(0, 20).join('\n  ')}`)
       }
-      return null
+      const table = JSON.parse(await readFile(path.resolve(NOMS_DEVENUS), 'utf-8')) as NomsDevenus
+      const points = (contenu as FichierOsm).brasseries.map(([nom, osm]) => [nom, osm] as const)
+      const erreurs = erreursDesNomsDevenus(table, fichier, points)
+      if (erreurs.length > 0) this.error(`${NOMS_DEVENUS} : lancer « npx tsx outils/noms-devenus.ts »\n  ${erreurs.slice(0, 20).join('\n  ')}`)
+      return { code: JSON.stringify({ ...(contenu as FichierOsm), devenus: nomsActuels(table, fichier, points) }), map: null }
     },
   }
 }

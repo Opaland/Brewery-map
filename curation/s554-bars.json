@@ -1,0 +1,1090 @@
+{
+ "lot": "s554-bars",
+ "propositions": [
+  {
+   "n": "Brasserie Tête de Chou",
+   "changements": {
+    "cat": 1,
+    "note": "Une boutique et une taproom (bar de la brasserie) où l'on déguste sur place toutes ses bières à la pression, d'après son site : chacune a ses horaires.",
+    "conf": "solide",
+    "src": "https://tetedechou.fr/contact",
+    "contact": {
+     "tel": "09 51 04 58 29",
+     "site": "https://tetedechou.fr/",
+     "source": "https://tetedechou.fr/contact",
+     "verifieLe": "2026-12-27"
+    },
+    "horaires": [
+     {
+      "nature": "vente",
+      "jeu": [
+       [
+        "17:00",
+        "19:00"
+       ]
+      ],
+      "ven": [
+       [
+        "17:00",
+        "19:00"
+       ]
+      ],
+      "sam": [
+       [
+        "10:30",
+        "12:30"
+       ]
+      ],
+      "remarque": "Boutique, vente à emporter.",
+      "source": "https://tetedechou.fr/contact",
+      "verifieLe": "2026-12-27"
+     },
+     {
+      "nature": "accueil",
+      "lun": [
+       [
+        "17:30",
+        "22:30"
+       ]
+      ],
+      "mar": [
+       [
+        "17:30",
+        "22:30"
+       ]
+      ],
+      "mer": [
+       [
+        "17:30",
+        "22:30"
+       ]
+      ],
+      "jeu": [
+       [
+        "17:30",
+        "00:00"
+       ]
+      ],
+      "ven": [
+       [
+        "17:30",
+        "00:30"
+       ]
+      ],
+      "sam": [
+       [
+        "17:30",
+        "00:00"
+       ]
+      ],
+      "remarque": "Taproom, au 1 bis avenue Foch.",
+      "source": "https://tetedechou.fr/contact",
+      "verifieLe": "2026-12-27"
+     }
+    ]
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://tetedechou.fr/contact"
+   ],
+   "extrait": "« Du jeudi au vendredi : 17h00-19h00 Samedi : 10h30-12h30 » ; « Du lundi au mercredi : 17h30-22h30 Jeudi et samedi : 17h30-00h00 Vendredi : 17h30-00h30 »",
+   "choix": "Site de la brasserie : boutique et taproom ont chacune leurs heures ; le samedi, la boutique ouvre à 10 h 30, pas à 10 h. Numéro de la taproom, un fixe ; les deux portables de la page ne sont pas repris."
+  },
+  {
+   "n": "Brasserie Distillerie de Vauclair",
+   "changements": {
+    "horaires": [
+     {
+      "nature": "vente",
+      "lun": [
+       [
+        "09:00",
+        "12:00"
+       ],
+       [
+        "13:00",
+        "15:00"
+       ]
+      ],
+      "mar": [
+       [
+        "09:00",
+        "12:00"
+       ],
+       [
+        "13:00",
+        "15:00"
+       ]
+      ],
+      "mer": [
+       [
+        "09:00",
+        "12:00"
+       ],
+       [
+        "13:00",
+        "15:00"
+       ]
+      ],
+      "jeu": [
+       [
+        "09:00",
+        "12:00"
+       ],
+       [
+        "13:00",
+        "15:00"
+       ]
+      ],
+      "ven": [
+       [
+        "09:00",
+        "12:00"
+       ],
+       [
+        "13:00",
+        "15:00"
+       ]
+      ],
+      "remarque": "Fermé le week-end et les jours fériés.",
+      "periode": {
+       "du": "09-01",
+       "au": "04-30"
+      },
+      "source": "https://bd-vauclair.fr/contact/",
+      "verifieLe": "2026-12-27"
+     },
+     {
+      "nature": "vente",
+      "lun": [
+       [
+        "09:00",
+        "12:00"
+       ],
+       [
+        "13:00",
+        "16:00"
+       ]
+      ],
+      "mar": [
+       [
+        "09:00",
+        "12:00"
+       ],
+       [
+        "13:00",
+        "16:00"
+       ]
+      ],
+      "mer": [
+       [
+        "09:00",
+        "12:00"
+       ],
+       [
+        "13:00",
+        "16:00"
+       ]
+      ],
+      "jeu": [
+       [
+        "09:00",
+        "12:00"
+       ],
+       [
+        "13:00",
+        "16:00"
+       ]
+      ],
+      "ven": [
+       [
+        "09:00",
+        "12:00"
+       ],
+       [
+        "13:00",
+        "16:00"
+       ]
+      ],
+      "sam": [
+       [
+        "10:00",
+        "20:00"
+       ]
+      ],
+      "dim": [
+       [
+        "17:00",
+        "20:00"
+       ]
+      ],
+      "remarque": "Fermé les jours fériés.",
+      "periode": {
+       "du": "05-01",
+       "au": "08-31"
+      },
+      "source": "https://bd-vauclair.fr/contact/",
+      "verifieLe": "2026-12-27"
+     },
+     {
+      "nature": "accueil",
+      "lun": [
+       [
+        "09:00",
+        "12:00"
+       ],
+       [
+        "13:00",
+        "15:00"
+       ]
+      ],
+      "mar": [
+       [
+        "09:00",
+        "12:00"
+       ],
+       [
+        "13:00",
+        "15:00"
+       ]
+      ],
+      "mer": [
+       [
+        "09:00",
+        "12:00"
+       ],
+       [
+        "13:00",
+        "15:00"
+       ]
+      ],
+      "jeu": [
+       [
+        "09:00",
+        "12:00"
+       ],
+       [
+        "13:00",
+        "15:00"
+       ]
+      ],
+      "ven": [
+       [
+        "09:00",
+        "12:00"
+       ],
+       [
+        "13:00",
+        "15:00"
+       ]
+      ],
+      "remarque": "Caveau bar, aux heures de la vente. Fermé le week-end et les jours fériés.",
+      "periode": {
+       "du": "09-01",
+       "au": "04-30"
+      },
+      "source": "https://bd-vauclair.fr/contact/",
+      "verifieLe": "2026-12-27"
+     },
+     {
+      "nature": "accueil",
+      "lun": [
+       [
+        "09:00",
+        "12:00"
+       ],
+       [
+        "13:00",
+        "16:00"
+       ]
+      ],
+      "mar": [
+       [
+        "09:00",
+        "12:00"
+       ],
+       [
+        "13:00",
+        "16:00"
+       ]
+      ],
+      "mer": [
+       [
+        "09:00",
+        "12:00"
+       ],
+       [
+        "13:00",
+        "16:00"
+       ]
+      ],
+      "jeu": [
+       [
+        "09:00",
+        "12:00"
+       ],
+       [
+        "13:00",
+        "16:00"
+       ]
+      ],
+      "ven": [
+       [
+        "09:00",
+        "12:00"
+       ],
+       [
+        "13:00",
+        "16:00"
+       ]
+      ],
+      "sam": [
+       [
+        "10:00",
+        "20:00"
+       ]
+      ],
+      "dim": [
+       [
+        "17:00",
+        "20:00"
+       ]
+      ],
+      "remarque": "Caveau bar, aux heures de la vente. Fermé les jours fériés.",
+      "periode": {
+       "du": "05-01",
+       "au": "08-31"
+      },
+      "source": "https://bd-vauclair.fr/contact/",
+      "verifieLe": "2026-12-27"
+     }
+    ]
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://bd-vauclair.fr/contact/"
+   ],
+   "extrait": "« Vente à emporter et Caveau Bar » ; « Samedi 10h – 20h »",
+   "choix": "La source donne une seule grille pour « Vente à emporter et Caveau Bar » : le bloc accueil la reprend, saison par saison."
+  },
+  {
+   "n": "L'Etincelle",
+   "changements": {
+    "horaires": [
+     {
+      "nature": "vente",
+      "mer": [
+       [
+        "16:00",
+        "19:00"
+       ]
+      ],
+      "ven": [
+       [
+        "16:00",
+        "19:00"
+       ]
+      ],
+      "remarque": "« Vente en direct & brewpub », brewpub en terrasse uniquement.",
+      "source": "https://www.brasserie-letincelle.fr/",
+      "verifieLe": "2026-12-27"
+     },
+     {
+      "nature": "accueil",
+      "mer": [
+       [
+        "16:00",
+        "19:00"
+       ]
+      ],
+      "ven": [
+       [
+        "16:00",
+        "19:00"
+       ]
+      ],
+      "remarque": "Brewpub, en terrasse uniquement.",
+      "source": "https://www.brasserie-letincelle.fr/",
+      "verifieLe": "2026-12-27"
+     }
+    ]
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://www.brasserie-letincelle.fr/"
+   ],
+   "extrait": "« Mercredi · 16h-19h Vendredi : 16h-19h *terrasse uniquement »",
+   "choix": "Le site donne ces heures pour « vente en direct & brewpub* »."
+  },
+  {
+   "n": "Brasserie de Bretagne",
+   "changements": {
+    "horaires": [
+     {
+      "nature": "vente",
+      "lun": [
+       [
+        "14:30",
+        "20:00"
+       ]
+      ],
+      "mar": [
+       [
+        "10:00",
+        "13:00"
+       ],
+       [
+        "14:30",
+        "20:00"
+       ]
+      ],
+      "mer": [
+       [
+        "10:00",
+        "13:00"
+       ],
+       [
+        "14:30",
+        "20:00"
+       ]
+      ],
+      "jeu": [
+       [
+        "10:00",
+        "13:00"
+       ],
+       [
+        "14:30",
+        "20:00"
+       ]
+      ],
+      "ven": [
+       [
+        "10:00",
+        "13:00"
+       ],
+       [
+        "14:30",
+        "20:00"
+       ]
+      ],
+      "sam": [],
+      "dim": [],
+      "remarque": "Le Bek, bar-boutique de la brasserie, zone de Colguen à Concarneau ; « sur place ou à emporter ».",
+      "source": "https://www.brasserie-bretagne.fr/boutik/",
+      "verifieLe": "2026-12-27"
+     },
+     {
+      "nature": "accueil",
+      "lun": [
+       [
+        "14:30",
+        "20:00"
+       ]
+      ],
+      "mar": [
+       [
+        "10:00",
+        "13:00"
+       ],
+       [
+        "14:30",
+        "20:00"
+       ]
+      ],
+      "mer": [
+       [
+        "10:00",
+        "13:00"
+       ],
+       [
+        "14:30",
+        "20:00"
+       ]
+      ],
+      "jeu": [
+       [
+        "10:00",
+        "13:00"
+       ],
+       [
+        "14:30",
+        "20:00"
+       ]
+      ],
+      "ven": [
+       [
+        "10:00",
+        "13:00"
+       ],
+       [
+        "14:30",
+        "20:00"
+       ]
+      ],
+      "sam": [],
+      "dim": [],
+      "remarque": "Le Bek, bar-boutique de la brasserie, zone de Colguen à Concarneau.",
+      "source": "https://www.brasserie-bretagne.fr/boutik/",
+      "verifieLe": "2026-12-27"
+     }
+    ]
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://www.brasserie-bretagne.fr/boutik/"
+   ],
+   "extrait": "« Sur place ou à emporter, voire les deux. » ; « Lundi : 14h30-20h Mardi : 10h-13h//14h30-20h »",
+   "choix": "« Le Bar Boutique pour les particuliers » : une grille pour les deux usages."
+  },
+  {
+   "n": "Brasserie Cheval",
+   "changements": {
+    "horaires": [
+     {
+      "nature": "vente",
+      "mar": [
+       [
+        "17:00",
+        "20:00"
+       ]
+      ],
+      "ven": [
+       [
+        "16:00",
+        "22:00"
+       ]
+      ],
+      "source": "https://www.brasseriecheval.fr/nos-points-de-vente/",
+      "verifieLe": "2026-12-27"
+     },
+     {
+      "nature": "accueil",
+      "mar": [
+       [
+        "17:00",
+        "20:00"
+       ]
+      ],
+      "ven": [
+       [
+        "16:00",
+        "22:00"
+       ]
+      ],
+      "remarque": "Bar, les mêmes soirs que la vente ; fermé en janvier et en août.",
+      "periode": {
+       "du": "02-01",
+       "au": "07-31"
+      },
+      "source": "https://www.brasseriecheval.fr/nos-points-de-vente/",
+      "verifieLe": "2026-12-27"
+     },
+     {
+      "nature": "accueil",
+      "mar": [
+       [
+        "17:00",
+        "20:00"
+       ]
+      ],
+      "ven": [
+       [
+        "16:00",
+        "22:00"
+       ]
+      ],
+      "remarque": "Bar, les mêmes soirs que la vente ; fermé en janvier et en août.",
+      "periode": {
+       "du": "09-01",
+       "au": "12-31"
+      },
+      "source": "https://www.brasseriecheval.fr/nos-points-de-vente/",
+      "verifieLe": "2026-12-27"
+     }
+    ]
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://www.brasseriecheval.fr/",
+    "https://www.brasseriecheval.fr/nos-points-de-vente/",
+    "https://www.brasseriecheval.fr/contact/"
+   ],
+   "extrait": "« Tous les mardis & vendredis soir vous avez la possibilité de consommer au bar ou prendre à emporter. » ; « les mardis de 17h à 20h et les vendredis de 16h à 22h » ; « le bar est fermé en janvier et août (mais pas la brasserie) »",
+   "choix": "Le bar sert les soirs de vente. Deux saisons, dont les bornes ne sont pas écrites telles quelles (`controler` les dit absentes) : elles rendent « fermé en janvier et août »."
+  },
+  {
+   "n": "The Baboon (Brasserie des Babouins Jurassiens)",
+   "changements": {
+    "horaires": [
+     {
+      "nature": "vente",
+      "jeu": [
+       [
+        "16:00",
+        "22:00"
+       ]
+      ],
+      "ven": [
+       [
+        "16:00",
+        "22:00"
+       ]
+      ],
+      "remarque": "Aussi le mercredi dès 11 h, sans heure de fin publiée ; bar aux mêmes jours.",
+      "source": "https://www.thebaboon.fr",
+      "verifieLe": "2026-12-27"
+     },
+     {
+      "nature": "accueil",
+      "mer": "heures-non-precisees",
+      "jeu": "heures-non-precisees",
+      "ven": "heures-non-precisees",
+      "remarque": "Bar : mercredi dès 11 h, jeudi et vendredi à partir de 16 h ; l'heure de fin n'est pas publiée.",
+      "source": "https://www.thebaboon.fr",
+      "verifieLe": "2026-12-27"
+     }
+    ]
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://www.thebaboon.fr"
+   ],
+   "extrait": "« Bar : Mercredi dès 11h, Jeudi et Vendredi à partir de 16h »",
+   "choix": "L'heure de fin manque : les jours sont dits, pas les créneaux (S431)."
+  },
+  {
+   "n": "Les Brasseurs de la Jonte",
+   "changements": {
+    "horaires": [
+     {
+      "nature": "vente",
+      "lun": [
+       [
+        "10:00",
+        "12:00"
+       ],
+       [
+        "14:00",
+        "17:00"
+       ]
+      ],
+      "mar": [
+       [
+        "10:00",
+        "12:00"
+       ],
+       [
+        "14:00",
+        "17:00"
+       ]
+      ],
+      "mer": [
+       [
+        "10:00",
+        "12:00"
+       ],
+       [
+        "14:00",
+        "17:00"
+       ]
+      ],
+      "jeu": [
+       [
+        "10:00",
+        "12:00"
+       ],
+       [
+        "14:00",
+        "17:00"
+       ]
+      ],
+      "ven": [
+       [
+        "10:00",
+        "12:00"
+       ],
+       [
+        "14:00",
+        "17:00"
+       ]
+      ],
+      "sam": [],
+      "dim": [],
+      "remarque": "Fermé pendant les vacances de Noël.",
+      "periode": {
+       "du": "10-01",
+       "au": "04-30"
+      },
+      "source": "http://lesbrasseursdelajonte.fr/",
+      "verifieLe": "2026-12-27"
+     },
+     {
+      "nature": "vente",
+      "lun": [
+       [
+        "10:00",
+        "19:00"
+       ]
+      ],
+      "mar": [
+       [
+        "10:00",
+        "19:00"
+       ]
+      ],
+      "mer": [
+       [
+        "10:00",
+        "19:00"
+       ]
+      ],
+      "jeu": [
+       [
+        "10:00",
+        "19:00"
+       ]
+      ],
+      "ven": [
+       [
+        "10:00",
+        "19:00"
+       ]
+      ],
+      "sam": [
+       [
+        "10:00",
+        "19:00"
+       ]
+      ],
+      "dim": [
+       [
+        "10:00",
+        "19:00"
+       ]
+      ],
+      "periode": {
+       "du": "05-01",
+       "au": "06-30"
+      },
+      "source": "http://lesbrasseursdelajonte.fr/",
+      "verifieLe": "2026-12-27"
+     },
+     {
+      "nature": "vente",
+      "lun": [
+       [
+        "10:00",
+        "21:00"
+       ]
+      ],
+      "mar": [
+       [
+        "10:00",
+        "21:00"
+       ]
+      ],
+      "mer": [
+       [
+        "10:00",
+        "21:00"
+       ]
+      ],
+      "jeu": [
+       [
+        "10:00",
+        "21:00"
+       ]
+      ],
+      "ven": [
+       [
+        "10:00",
+        "21:00"
+       ]
+      ],
+      "sam": [
+       [
+        "10:00",
+        "21:00"
+       ]
+      ],
+      "dim": [
+       [
+        "10:00",
+        "21:00"
+       ]
+      ],
+      "periode": {
+       "du": "07-01",
+       "au": "08-31"
+      },
+      "source": "http://lesbrasseursdelajonte.fr/",
+      "verifieLe": "2026-12-27"
+     },
+     {
+      "nature": "vente",
+      "lun": [
+       [
+        "10:00",
+        "19:00"
+       ]
+      ],
+      "mar": [
+       [
+        "10:00",
+        "19:00"
+       ]
+      ],
+      "mer": [
+       [
+        "10:00",
+        "19:00"
+       ]
+      ],
+      "jeu": [
+       [
+        "10:00",
+        "19:00"
+       ]
+      ],
+      "ven": [
+       [
+        "10:00",
+        "19:00"
+       ]
+      ],
+      "sam": [
+       [
+        "10:00",
+        "19:00"
+       ]
+      ],
+      "dim": [
+       [
+        "10:00",
+        "19:00"
+       ]
+      ],
+      "periode": {
+       "du": "09-01",
+       "au": "09-30"
+      },
+      "source": "http://lesbrasseursdelajonte.fr/",
+      "verifieLe": "2026-12-27"
+     },
+     {
+      "nature": "accueil",
+      "lun": [
+       [
+        "10:00",
+        "19:00"
+       ]
+      ],
+      "mar": [
+       [
+        "10:00",
+        "19:00"
+       ]
+      ],
+      "mer": [
+       [
+        "10:00",
+        "19:00"
+       ]
+      ],
+      "jeu": [
+       [
+        "10:00",
+        "19:00"
+       ]
+      ],
+      "ven": [
+       [
+        "10:00",
+        "19:00"
+       ]
+      ],
+      "sam": [
+       [
+        "10:00",
+        "19:00"
+       ]
+      ],
+      "dim": [
+       [
+        "10:00",
+        "19:00"
+       ]
+      ],
+      "remarque": "Tap room et petite restauration.",
+      "periode": {
+       "du": "05-01",
+       "au": "06-30"
+      },
+      "source": "http://lesbrasseursdelajonte.fr/",
+      "verifieLe": "2026-12-27"
+     },
+     {
+      "nature": "accueil",
+      "lun": [
+       [
+        "10:00",
+        "21:00"
+       ]
+      ],
+      "mar": [
+       [
+        "10:00",
+        "21:00"
+       ]
+      ],
+      "mer": [
+       [
+        "10:00",
+        "21:00"
+       ]
+      ],
+      "jeu": [
+       [
+        "10:00",
+        "21:00"
+       ]
+      ],
+      "ven": [
+       [
+        "10:00",
+        "21:00"
+       ]
+      ],
+      "sam": [
+       [
+        "10:00",
+        "21:00"
+       ]
+      ],
+      "dim": [
+       [
+        "10:00",
+        "21:00"
+       ]
+      ],
+      "remarque": "Tap room et petite restauration.",
+      "periode": {
+       "du": "07-01",
+       "au": "08-31"
+      },
+      "source": "http://lesbrasseursdelajonte.fr/",
+      "verifieLe": "2026-12-27"
+     },
+     {
+      "nature": "accueil",
+      "lun": [
+       [
+        "10:00",
+        "19:00"
+       ]
+      ],
+      "mar": [
+       [
+        "10:00",
+        "19:00"
+       ]
+      ],
+      "mer": [
+       [
+        "10:00",
+        "19:00"
+       ]
+      ],
+      "jeu": [
+       [
+        "10:00",
+        "19:00"
+       ]
+      ],
+      "ven": [
+       [
+        "10:00",
+        "19:00"
+       ]
+      ],
+      "sam": [
+       [
+        "10:00",
+        "19:00"
+       ]
+      ],
+      "dim": [
+       [
+        "10:00",
+        "19:00"
+       ]
+      ],
+      "remarque": "Tap room et petite restauration.",
+      "periode": {
+       "du": "09-01",
+       "au": "09-30"
+      },
+      "source": "http://lesbrasseursdelajonte.fr/",
+      "verifieLe": "2026-12-27"
+     }
+    ]
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "http://lesbrasseursdelajonte.fr/"
+   ],
+   "extrait": "« Ouvert 7/7 en continu de 10h à 19h » ; « Ouvert 7/7 en continu de 10h à 21h »",
+   "choix": "Mai, juin et septembre manquaient au tableau ; la borne du 30 juin n'est pas écrite (`controler` la dit absente), elle rend « du 1er mai au 30 septembre 10 h-19 h » coupé par juillet-août. L'hiver, la page ne donne que les heures du point de vente : pas de bloc accueil."
+  },
+  {
+   "n": "Brasserie Toussaint",
+   "changements": {
+    "note": "Boutique au pied des cuves, et un brewpub où l'on déguste sur place, selon le site. Fin décembre 2026, le site le dit fermé jusqu'au 7 janvier.",
+    "horaires": [
+     {
+      "nature": "vente",
+      "mar": [
+       [
+        "14:00",
+        "17:00"
+       ]
+      ],
+      "mer": [
+       [
+        "14:00",
+        "17:00"
+       ]
+      ],
+      "jeu": [
+       [
+        "14:00",
+        "17:00"
+       ]
+      ],
+      "ven": [
+       [
+        "14:00",
+        "18:00"
+       ]
+      ],
+      "sam": [
+       [
+        "14:00",
+        "19:00"
+       ]
+      ],
+      "source": "https://www.brasserietoussaint.com/restaurant-3/",
+      "verifieLe": "2026-12-27"
+     }
+    ]
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://www.brasserietoussaint.com/restaurant-3/"
+   ],
+   "extrait": "« Mardi 14h – 17h Mercredi 14h – 17h Jeudi 14h – 17h Vendredi 14h – 18h Samedi 14h – 19h »",
+   "choix": "Le samedi est publié de nouveau. Le brewpub a ses heures, mais le site le dit fermé jusqu'au 7 janvier : son bloc accueil attendra cette date (BACKLOG)."
+  }
+ ]
+}

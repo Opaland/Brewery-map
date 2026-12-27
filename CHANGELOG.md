@@ -20,6 +20,30 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 
 #### Nouveauté feature
 
+- S617 : une page dit, mois par mois et par région, les brasseries arrivées, fermées ou déménagées ; « Quoi de neuf ? » y mène.
+- S616 : le Vendredi saint se dit « sous réserve » en Moselle et en Alsace, où il est férié selon la commune ; « seulement le premier samedi du mois » n'ouvre plus les autres samedis ; l'aide lente à charger ne prend plus le clavier à qui tape.
+- S615 : cinq brasseries étaient mal classées : on boit sur place chez Burdigala, Amalthée, La Mer à Boire et Captain James, et Irvoy vend à la brasserie.
+- S613 : Brasserie Sagesse suit son déménagement à Dives-sur-Mer.
+- S612 : douze brasseries de plus ont leurs horaires, lus sur leur site.
+- S509 : trente-trois brasseries passent du centre de leur commune à leur adresse, dont Ninkasi Brignais.
+- S610 : une première version de l'aide, remplacée par celle de S640 avant d'être publiée.
+- S611 : l'aperçu d'un lien partagé et les images du README montrent l'application d'aujourd'hui.
+- S609 : le filtre « Type de bière » connaît les triples, les pale ales et les saisons, et retrouve les porters et les rousses que la source nomme.
+- S607 : les pages publiques des brasseries et des départements ont la lettre de l'application dans leurs titres.
+- S605 : après une faute de frappe, l'écran propose le nom le plus proche (« ninkazi » → « Chercher « ninkasi » »).
+- S601 : quand la source ne dit rien du jour, la liste et la fiche donnent la prochaine ouverture connue ; « En bref » parle de la vente quand elle seule est ouverte.
+- S600 : « Acheter seulement » précise qu'une visite ou une dégustation peut exister.
+- S577 : la Brasserie de la Vézère et VOL 56 disent leurs heures ordinaires, celles des fêtes et leur fermeture jusqu’en janvier ; Kamris a les heures de son magasin et de son bar, et son téléphone.
+- S575 : 33 fiches de plus mènent au site de la brasserie, et en reprennent 17 téléphones, les horaires de 10 d’entre elles et les bières de 25 ; huit quittent « À confirmer ». Trois brasseries ont déménagé et leur fiche avec : Hoodo à Tarare, Longue Vie à Saint-Félicien, Two Dudes à Crêches-sur-Saône ; la commune de Cabule est corrigée (Albon).
+- S573 : 27 brasseries quittent « À confirmer », d'après une phrase de leur propre site : on y achète (15), on y boit (6), ou les deux (6). Cinq gagnent leurs horaires, et St Rieul dit sa fermeture jusqu'au 3 janvier. Kanaha Beer (Biscarrosse) est fermée définitivement après un incendie.
+- S572 : 305 brasseries de plus ont leurs bières, lues sur leur propre site ; 508 fiches sur 981 en ont, contre 203.
+- S571 : 40 brasseries de plus ont leurs horaires, lus sur leur propre site.
+- S570 : 112 brasseries de plus ont leur téléphone, lu sur leur propre site.
+- S558 : une fermeture datée se dit (« fermeture jusqu'au 31 janvier ») dans la liste et la fiche : Rhuys, Papas Brasseurs, Cheval, Pays Welche, L'Atelier Gabriel, Auros, Kerpiton, Pietra ; Auros et Pietra ont leur première grille, et Papyllon son samedi.
+- S557 : 90 brasseries quittent le centre de leur village pour le point qu'OpenStreetMap leur donne ; « Y aller » y mène. Elles en étaient à 1,3 km en médiane.
+- S554 : les heures du bar, et plus seulement de la vente, pour sept brasseries : Tête de Chou (Épernay), Vauclair, L'Etincelle, Brasserie de Bretagne (Le Bek), Cheval, The Baboon et Les Brasseurs de la Jonte. Elles paraissent enfin dans « Ouvertes maintenant » avec « Boire sur place ». La boutique de Toussaint retrouve son samedi.
+- S493 : onze brasseries quittent « À confirmer » : neuf où l'on boit sur place (Déferle, Entre 2 Mondes, Brass.Art, Aurignac Ale, La Singulière, Toria, La Vacqueroise, Baudille, Les Brasseurs de l'Adour) et deux où l'on boit et achète (Uncle, Jumie).
+- S560 : une fiche « À confirmer » ne dit plus que rien n'est établi quand sa note cite un bar ; un numéro lu sur un autre site que celui de la brasserie dit lequel ; « Signaler une erreur » invite à corriger aussi la page lue.
 - Trois brasseries de plus dans les Vosges : La Brass’Potes (Laveline-devant-Bruyères), La Bonlohi (Gérardmer), Pays des Lacs (Celles-sur-Plaine).
 - S507 : dans un département, choisir un départ en fait sortir ; un bouton dit « Quitter le département … ».
 - S488 : à la première visite, l'écran demande « Par où commencer ? » (autour de moi, une commune, un département, un nom) au lieu de compter les distances depuis Brignais ; sans départ choisi, la liste d'une recherche se range par nom, sans distance.
@@ -27,24 +51,40 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 #### Nouveauté bug
 
 - S624 : un jour que la source dit ouvert, sans donner d'heures, n'est plus annoncé « pas précisé » : la fiche le dit ouvert, puis donne la prochaine heure connue.
+
+- S608 : chercher « Nice », « Rennes » ou « Alès » ne ramène plus les brasseries de Denicé, de Varennes ou de Malestroit.
+- S602 : onze brasseries cessées d'après le registre SIRENE sont dites fermées.
+- S600 : une brasserie fermée ne se dit plus « À confirmer », ni dans la liste, ni sur la carte ; sa fiche le rappelle avant l'itinéraire.
+- S574 : treize liens de la carte menaient à un casino en ligne, à un domaine à vendre ou à une boutique de bottes (noms de domaine abandonnés par la brasserie, puis repris) ; ils sont retirés, les points restent.
+- S553 : un favori, une visite, une note ou un lien partagé posés sur un point OpenStreetMap devenu une fiche suivent la fiche (« Météor » est devenu « Brasserie Meteor ») ; 205 noms suivis.
+- S556 : « Beer Company » (Nice) revient sur la carte : elle avait été prise pour une autre brasserie, à 7 km.
+- S551 : onze fiches dont la source ne répondait plus en citent une qui répond : Co-Hop, Kamris, La Boussole, Les Trois Clochers, L'Orge Folle, Baya, L'Escource, Brasserie du Pilat, AERoFAB, Domaine du Manchot, La Stour.
 - Vosges : la Brasserie du Pays des Lacs était placée à environ 400 m de la Scierie de Lajus ; la note de La Bonlohi ne cite plus une date qui passe.
 
 ### Moteur
 
 #### Nouveauté bug
 
+- S619 : une porte qui n'a pas fini à temps refuse le commit ; elle le laissait passer sans verdict.
 - S626 : l'alerte « Déploiement de main EN ÉCHEC » au démarrage ne tombe plus quand `main` a été réparée depuis, ni sur un run annulé.
 - S625 : quatre tests qui échouaient sous Safari, sans défaut de l'application, sont corrigés ou sautés avec leur raison.
 
+- S552 : `controler` relit l'extrait d'une proposition sur les pages de ses sources ; il ne le faisait que pour les fiches nouvelles, et un extrait reformulé passait « sans écart ».
+
 #### Nouveauté technical enabler
 
+- S570 : `outils/contacts-du-site.ts` lit les téléphones sans agent ; `controler` lit douze sites à la fois (119 lignes en 20 secondes, plus de deux minutes avant).
+- S559 : les textes anglais (22 Ko compressés) ne se téléchargent plus que pour un navigateur en anglais ; le premier écran passe de 208 à 186 Ko, budget abaissé à 205 000 octets. Un fichier de l'application déjà gardé par l'appareil s'ouvre sans attendre le réseau.
 - S641 : la sonde de la page publiée tourne aussi dans la porte, contre le build local ; elle suit la barre du bas.
+
+- S614 : les tests d'écran refusent un serveur déjà lancé qui sert un autre `dist/`.
 - S623 : dans le choix d'une commune, l'aide ne dit plus « Entrée cherche dans toute la France » quand une commune est déjà active ; un avertissement de GitHub sur un run vert reste au journal.
-- S621 : un seul run de CI par envoi sur une PR, au lieu de deux ; Safari et Firefox, informatifs, seulement sur `main` ; au démarrage, un run en file n'est plus dit « en échec ».
+- S555, S621 : un seul run de CI par envoi sur une PR, au lieu de deux ; Safari et Firefox, informatifs, seulement sur `main` ; au démarrage, un run en file n'est plus dit « en échec ».
 - S620 : un lancement de l'IA garde une seule date et refuse, avant tout appel, un second lancement le même jour ; la vérification de l'âge est lue comme par un navigateur, redirection vers « www. » comprise ; « vente à la ferme » n'est plus lu « fermé ».
 - S510 : dans un worktree, la porte avant commit juge ce worktree ; elle jugeait le dossier d'origine.
 - S489 : l'état de reprise de `CLAUDE.md` ne garde que l'état courant ; pas de story pour une relance de département qui ne livre que des données.
 - S488 : les tests de bout en bout partent d'un départ explicite, posé par la fixture commune.
+- S550 : les sources déjà notées se relisent sans agent (`outils/recontrole.ts`) ; premier rapport, `curation/RECONTROLE.md` : sur 935 fiches, 16 sources introuvables, 3 sites muets, 8 pages qui ne nomment plus la brasserie.
 
 ## 2026-12-26
 
