@@ -32,6 +32,8 @@
  *     a lu : si le lot a changé depuis, l'écriture est refusée (revue code
  *     S11).
  */
+import { defautDuPointOsm } from '../src/core/position-osm'
+import { defautDeCommune } from './commune-du-point'
 import { closeSync, existsSync, mkdirSync, mkdtempSync, openSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -160,6 +162,25 @@ async function controler(chemin: string | undefined) {
       const ok = c !== undefined && d !== undefined && lat !== undefined && lon !== undefined && centreRelu(p.sources, (u) => pages.get(u), { d, c, lat, lon })
       console.log(`${String(i + 1)}. ${p.n} — centre IGN de ${c ?? '?'} : ${ok ? 'confirmé' : 'ABSENT'}`)
       if (!ok) echecs++
+    }
+    // S557 : le point OpenStreetMap se relit sur l'objet cité.
+    if (p.changements.coordPrecision === 'osm') {
+      const fiche = donnees().find((b) => b.n === p.n)
+      const { lat, lon } = p.changements
+      const url = p.sources[0] ?? ''
+      const osm = /\/((?:node|way|relation)\/\d+)/.exec(url)?.[1] ?? ''
+      let reponse: unknown = null
+      try {
+        reponse = JSON.parse(pages.get(url) ?? 'null')
+      } catch {
+        // Une page illisible : l'objet est dit introuvable ci-dessous.
+      }
+      const defaut =
+        fiche === undefined || lat === undefined || lon === undefined
+          ? 'fiche ou position absente'
+          : (defautDuPointOsm(fiche, { lat, lon }, reponse, osm) ?? (await defautDeCommune({ lat, lon }, fiche.c)))
+      console.log(`${String(i + 1)}. ${p.n} — point OpenStreetMap : ${defaut ?? 'confirmé'}`)
+      if (defaut !== undefined) echecs++
     }
     // S322 : une fiche qui déménage à une adresse : le géocodeur cité la place
     // bien dans sa nouvelle commune (revue adverse S322 : un point à Paris

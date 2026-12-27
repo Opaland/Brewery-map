@@ -93,6 +93,19 @@ Deux fiches d'une même commune n'ont pas le même point : ce ne peut pas être,
 - Valence (26)
 - Vénissieux (69)
 
+## Le point OpenStreetMap plutôt que le centre (S557, 27/12)
+
+Étalon : 272 rapprochements entre un point OpenStreetMap et une fiche à
+l'adresse vérifiée, dans la même commune. Écart médian sous 50 m, 256 à 0,3 km
+ou moins (94 %), 10 à plus de 1 km (4 % ; la cause n'a pas été cherchée).
+
+90 fiches sans adresse trouvée ont pris ce point : elles étaient à une médiane
+de 1,3 km, 63 à plus de 1 km, 4,0 km au plus. Une fiche sur vingt-cinq peut
+donc rester loin de la brasserie, et la fiche le dit : « non vérifié sur
+place ». Les données
+structurées de la page publique ne donnent pas ce point aux moteurs.
+Outil : `outils/positions-osm.ts`, à relancer après une campagne.
+
 ## Question pour Cédric
 
 D'où viennent les points du fichier du 15/10 ? Si ce sont des positions relevées (carte, souvenir de visite), elles valent peut-être mieux que « approximative », fiche par fiche. Seules les propositions de position (lots S54-S55) les changent, avec ton accord.

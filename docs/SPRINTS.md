@@ -3527,3 +3527,7 @@ Suite de S468 : 25 fiches où l'on boit sur place n'avaient que des heures de ve
 ## S556 — Un point OpenStreetMap n'est plus pris pour une autre brasserie *(27/12 ; `docs/stories/S556.md`)*
 
 Un nom contenu dans celui d'une fiche ne la désigne plus qu'à moins de 5 km (20 km avant) ; mesuré sur les 996 points portés par la couche. « Beer Company » (Nice) revient ; « La Fabrique » (Pompey), restaurant selon SIRENE, reste dehors. Couche à 523 points.
+
+## S557 — Le point OpenStreetMap plutôt que le centre du village *(27/12, #274 ; `docs/stories/S557.md`)*
+
+90 fiches dont l'IGN n'avait pas trouvé l'adresse passent du centre de leur commune au point OpenStreetMap de la même brasserie ; elles en étaient à une médiane de 1,3 km. Étalonné sur 272 fiches à l'adresse vérifiée : 94 % des points à 0,3 km ou moins. `outils/positions-osm.ts` fait le lot, `controler` relit chaque objet.

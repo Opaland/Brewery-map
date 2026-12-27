@@ -58,7 +58,8 @@ export const confianceSchema = z.enum(['solide', 'moyenne', 'faible', ''])
  * - `centre` : au centre de la commune selon l'IGN (S268, Cédric le 18/10) ;
  * - `commune` : le point d'origine du fichier, non vérifié (généré par une IA,
  *   Cédric le 18/10), ou celui d'une fiche nouvelle des lots départementaux ;
- * - `osm` : posé par un contributeur d'OpenStreetMap.
+ * - `osm` : posé par un contributeur d'OpenStreetMap ; un point de la couche, ou
+ *   celui d'une fiche dont l'adresse n'a pas été trouvée (S557, décision #36).
  */
 export const precisionSchema = z.enum(['address', 'centre', 'commune', 'osm'])
 

@@ -17,7 +17,7 @@ import {
   VERSION_DU_SCHEMA,
 } from '../../src/core/donnees-ouvertes'
 import { MOTIF_DU_NUMERO } from '../../src/core/fiche'
-import type { Brasserie } from '../../src/core/schema'
+import { precisionSchema, type Brasserie } from '../../src/core/schema'
 import { DOSSIER, pagesDepartements } from '../../build/pages-departements'
 import { DOSSIER_DES_BRASSERIES } from '../../src/core/pages'
 
@@ -212,4 +212,9 @@ describe('S408 (#377) : les données ouvertes', () => {
     // La liste entière : `tests/unit/couverture.test.ts`.
     expect(motif?.split('|')).toEqual(expect.arrayContaining([DOSSIER, DOSSIER_DES_BRASSERIES]))
   })
+})
+
+it('la page des données explique chaque valeur de « precision » (S557 : « osm » y manquait)', () => {
+  const page = pageDesDonnees(FICHES)
+  for (const p of precisionSchema.options) expect(page).toContain(`« ${p} »,`)
 })

@@ -189,9 +189,9 @@ describe('page d’une brasserie (CA3 à CA6)', () => {
 })
 
 describe('données structurées (CA5)', () => {
-  it('un Brewery, avec la position seulement quand elle est celle du lieu', () => {
+  it('un Brewery, avec la position seulement à l’adresse vérifiée', () => {
     expect(donneesStructurees(fiche(), 'u')).toMatchObject({ '@type': 'Brewery', name: 'Brasserie de l’Été', geo: { latitude: 47.99, longitude: -4.1 } })
-    expect(donneesStructurees(fiche({ coordPrecision: 'osm' }), 'u')).toHaveProperty('geo')
+    expect(donneesStructurees(fiche({ coordPrecision: 'osm' }), 'u')).not.toHaveProperty('geo')
     expect(donneesStructurees(fiche({ coordPrecision: 'centre' }), 'u')).not.toHaveProperty('geo')
     expect(donneesStructurees(fiche({ coordPrecision: 'commune' }), 'u')).not.toHaveProperty('geo')
   })

@@ -140,7 +140,8 @@ function heuresStructurees(b: Brasserie): object[] | undefined {
  */
 export function donneesStructurees(b: Brasserie, adresse: string): Record<string, unknown> | undefined {
   if (!enActivite(b)) return undefined
-  const precis = b.coordPrecision === 'address' || b.coordPrecision === 'osm'
+  // Un moteur ne lirait pas « non vérifié sur place » : le point d'OpenStreetMap n'y va pas (S557).
+  const precis = b.coordPrecision === 'address'
   const memes = [b.contact?.site, b.contact?.untappd].filter((x): x is string => x !== undefined && estLienWeb(x))
   const heures = heuresStructurees(b)
   return {

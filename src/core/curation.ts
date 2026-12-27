@@ -1,3 +1,4 @@
+import { estUnObjetOsm } from './position-osm'
 import { normaliser } from './recherche'
 import { z } from './zod'
 import { CATEGORIES, ORDRE_CATEGORIES } from './categories'
@@ -44,7 +45,7 @@ function demenagementCoherent(c: { c?: string | undefined; d?: string | undefine
  *   entière dans la nouvelle commune (à l'adresse, ou à son centre IGN) ;
  * - `km` : recalculé depuis Brignais quand la position change (S52) ;
  * - une coordonnée seule : la position (`lat`, `lon`, `coordPrecision`) se
- *   propose entière, jamais vers un point communal (S52, Cédric le
+ *   propose entière, jamais vers un point communal d'origine (S52, Cédric le
  *   17/10 : « la localisation ne correspond pas à l'adresse sur la carte ») ;
  * - `verifieLe` : c'est la date de la proposition qui s'écrit ; un champ à
  *   part affichait une date dans le diff et en écrivait une autre.
@@ -64,9 +65,9 @@ const changementsSchema = brasserieObjetSchema
       (demenagementCoherent(c) && (c.coordPrecision === 'address' || c.coordPrecision === 'centre')),
     { error: 'un déménagement change ensemble la commune, le département, l’adresse de rue (code postal du département) et la position (address ou centre)' },
   )
-  // « osm » est la précision des fiches venues d'OpenStreetMap (S14, S25), pas
-  // une position qu'un vérificateur affirme (revue adverse S54).
-  .refine((c) => c.coordPrecision !== 'osm', { error: '« osm » est réservé aux fiches venues d’OpenStreetMap' })
+  // Un point d'OpenStreetMap (S557, décision #36) : la position seule. Ni une
+  // catégorie ni une note n'ont l'objet OSM pour preuve.
+  .refine((c) => c.coordPrecision !== 'osm' || Object.keys(c).length === 3, { error: 'un point « osm » se propose seul : lat, lon et coordPrecision' })
   // L'`id` (S492) se donne seul : glissé dans une autre proposition, il
   // passerait sous les sources et l'extrait d'une autre affirmation.
   .refine((c) => c.id === undefined || Object.keys(c).length === 1, { error: 'un identifiant se propose seul' })
@@ -152,6 +153,10 @@ function preuvesCoherentes(p: Proposition): string[] {
   // Le centre IGN d'une commune (S268) : une requête de commune au géocodeur.
   if (p.changements.coordPrecision === 'centre' && !p.sources.some(estUneRequeteDeCommune)) {
     erreurs.push('une position « centre » cite une requête de commune au géocodeur (type=municipality)')
+  }
+  // Le point d'OpenStreetMap (S557) : l'objet, lu sur l'API, que `controler` relit.
+  if (p.changements.coordPrecision === 'osm' && !(p.sources.length === 1 && p.sources.every(estUnObjetOsm))) {
+    erreurs.push('une position « osm » a pour seule source son objet sur l’API d’OpenStreetMap (urlObjetOsm)')
   }
   erreurs.push(...blocsMalPrisDesSources(blocsDates(contact, horaires), p.sources, p.verifieLe))
   return erreurs

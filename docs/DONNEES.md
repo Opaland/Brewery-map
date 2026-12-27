@@ -73,7 +73,11 @@ Aucune note chiffrée n'est affichée tant qu'aucune n'a d'origine identifiable.
 | `commune` | approximative : ce point n’est pas l’adresse de la brasserie, et peut en être à plusieurs kilomètres. C'est le point d'origine du fichier, généré par une IA (Cédric, 18/10), et non un centre de commune (S59, `docs/PRECISION.md`) | 166 | 13 (sans centre IGN trouvé) |
 | `centre` | au centre de la commune selon l’IGN : ce n’est pas l’adresse de la brasserie (S268, décision de Cédric du 18/10) | 0 | 227 |
 | `address` | à l'adresse vérifiée : géocodée par la Géoplateforme de l'IGN, dont la requête est une des sources (S52) | 0 | 118 |
-| `osm` | point placé sur OpenStreetMap, non vérifié sur place | 0 | 0 (couche à part) |
+| `osm` | point placé sur OpenStreetMap, non vérifié sur place | 0 | 0 (couche à part) ; 90 fiches depuis S557 (27/12) |
+
+Une fiche dont l'IGN n'a pas trouvé l'adresse prend le point OpenStreetMap de
+la même brasserie, s'il n'y en a qu'un et qu'il est dans sa commune (S557,
+décision #36). « Y aller » mène alors au point, pas à l'adresse écrite.
 
 La carte s'arrête au zoom 14 pour ne pas faire croire à une adresse exacte.
 

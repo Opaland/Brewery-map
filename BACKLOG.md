@@ -653,3 +653,7 @@ Le détail et les preuves sont dans `docs/REVUE-ENSEMBLE.md`.
 
 ## Restes de S553 (27/12, noms suivis)
 
+## Restes de S557 (27/12, points OpenStreetMap)
+
+- 22 fiches sans adresse trouvée ont un point dans une autre commune (Ragnar, Barnei, Rull, La Travée…). Pour la Guernouillette, son site dit Saint-Brieuc et la fiche Plérin ; pour la brasserie des Marais, le point est à Renac et la fiche dit Bains-sur-Oust : déménagement, ou commune mal dite ; à lire une par une. Les autres écartées ont une rue qui ne correspond pas, deux points, un point « approximatif » ou un objet introuvable. Liste : sortie de `outils/positions-osm.ts`.
+- Dix fiches à l'adresse vérifiée ont leur point à plus de 1 km (Rabourdin, Waale, La Riff…) : l'adresse l'emporte ; si la brasserie a déménagé, c'est OpenStreetMap qui date.

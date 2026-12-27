@@ -202,7 +202,7 @@ const CHAMPS: readonly (readonly [string, string])[] = [
   ['version, date', 'en tête du JSON et du GeoJSON : la version de ces champs (elle change si un champ change de nom ou de sens), et le jour de la lecture la plus récente, toutes fiches confondues. Ce n’est pas le jour de publication'],
   ['id', 'l’identifiant de la fiche, donné une fois : il reste le même si la brasserie change de nom ou de commune'],
   ['nom, commune, departement, adresse', 'comme sur la fiche. Le département est un code, à lire comme un texte : « 01 », « 2A »'],
-  ['latitude, longitude, precision', 'le point de la carte, et ce qu’il vaut : « address », à l’adresse vérifiée ; « centre », au centre de la commune selon l’IGN, pas à l’adresse de la brasserie ; « commune », approximatif, parfois à plusieurs kilomètres du lieu'],
+  ['latitude, longitude, precision', 'le point de la carte, et ce qu’il vaut : « address », à l’adresse vérifiée ; « centre », au centre de la commune selon l’IGN, pas à l’adresse de la brasserie ; « osm », le point placé sur OpenStreetMap, non vérifié sur place ; « commune », approximatif, parfois à plusieurs kilomètres du lieu'],
   ['categorie, categorie_libelle', `0 : « ${CATEGORIES[0]} » ; 1 : « ${CATEGORIES[1]} » ; 2 : « ${CATEGORIES[2]} » ; 3 : « ${CATEGORIES[3]} » ; 4 : « ${CATEGORIES[4]} »`],
   ['confiance', 'la qualité de la preuve sur ce qu’on peut faire sur place : solide, moyenne, faible ; vide en catégorie 0. Elle ne dit rien des horaires'],
   ['note', 'ce que la source dit, en quelques phrases écrites pour la fiche'],
