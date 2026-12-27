@@ -32,6 +32,8 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 - S605 : après une faute de frappe, l'écran propose le nom le plus proche (« ninkazi » → « Chercher « ninkasi » »).
 - S601 : quand la source ne dit rien du jour, la liste et la fiche donnent la prochaine ouverture connue ; « En bref » parle de la vente quand elle seule est ouverte.
 - S600 : « Acheter seulement » précise qu'une visite ou une dégustation peut exister.
+- S577 : la Brasserie de la Vézère et VOL 56 disent leurs heures ordinaires, celles des fêtes et leur fermeture jusqu’en janvier ; Kamris a les heures de son magasin et de son bar, et son téléphone.
+- S575 : 33 fiches de plus mènent au site de la brasserie, et en reprennent 17 téléphones, les horaires de 10 d’entre elles et les bières de 25 ; huit quittent « À confirmer ». Quatre brasseries ont déménagé et leur fiche avec : Hoodo à Tarare, Longue Vie à Saint-Félicien, Cabule à Albon, Two Dudes à Crêches-sur-Saône.
 - S573 : 27 brasseries quittent « À confirmer », d'après une phrase de leur propre site : on y achète (15), on y boit (6), ou les deux (6). Cinq gagnent leurs horaires, et St Rieul dit sa fermeture jusqu'au 3 janvier. Kanaha Beer (Biscarrosse) est fermée définitivement après un incendie.
 - S572 : 305 brasseries de plus ont leurs bières, lues sur leur propre site ; 508 fiches sur 981 en ont, contre 203.
 - S571 : 40 brasseries de plus ont leurs horaires, lus sur leur propre site.

@@ -1,0 +1,2341 @@
+{
+  "lot": "s575-sites",
+  "propositions": [
+    {
+      "n": "Dona Carcas",
+      "changements": {
+        "contact": {
+          "site": "https://www.donacarcas.fr",
+          "source": "https://www.donacarcas.fr/contact-commande-horaires-ouverture/",
+          "verifieLe": "2026-12-27",
+          "tel": "06 70 61 51 32"
+        },
+        "horaires": [
+          {
+            "nature": "vente",
+            "mar": [
+              [
+                "09:00",
+                "12:00"
+              ],
+              [
+                "15:00",
+                "18:30"
+              ]
+            ],
+            "mer": [
+              [
+                "09:00",
+                "12:00"
+              ],
+              [
+                "15:00",
+                "18:30"
+              ]
+            ],
+            "jeu": [
+              [
+                "09:00",
+                "12:00"
+              ],
+              [
+                "15:00",
+                "19:00"
+              ]
+            ],
+            "ven": [
+              [
+                "10:00",
+                "12:00"
+              ],
+              [
+                "15:00",
+                "19:00"
+              ]
+            ],
+            "sam": [
+              [
+                "09:00",
+                "12:00"
+              ]
+            ],
+            "source": "https://www.donacarcas.fr/contact-commande-horaires-ouverture/",
+            "remarque": "Lundi sur rendez-vous. Congés annuels à partir du 1er janvier 2027, sans date de reprise.",
+            "jusquau": "2026-12-31",
+            "verifieLe": "2026-12-27"
+          }
+        ]
+      },
+      "verifieLe": "2026-12-27",
+      "sources": [
+        "https://www.donacarcas.fr",
+        "https://www.donacarcas.fr/contact-commande-horaires-ouverture/"
+      ],
+      "extrait": "06 70 61 51 32"
+    },
+    {
+      "n": "Les Brassages du Meix",
+      "changements": {
+        "contact": {
+          "site": "https://www.lesbrassagesdumeix.fr",
+          "source": "https://www.lesbrassagesdumeix.fr",
+          "verifieLe": "2026-12-27"
+        },
+        "beers": [
+          {
+            "type": "lager",
+            "libelle": "L'Or de Bourgogne",
+            "url": "https://www.lesbrassagesdumeix.fr/"
+          },
+          {
+            "type": "blonde",
+            "libelle": "La Blonde du Meix",
+            "url": "https://www.lesbrassagesdumeix.fr/bieres"
+          },
+          {
+            "type": "blanche",
+            "libelle": "La Blanche du Meix",
+            "url": "https://www.lesbrassagesdumeix.fr/bieres"
+          },
+          {
+            "type": "ambree",
+            "libelle": "L'Ambrée du Meix",
+            "url": "https://www.lesbrassagesdumeix.fr/bieres"
+          },
+          {
+            "type": "brune",
+            "libelle": "La Brune du Meix",
+            "url": "https://www.lesbrassagesdumeix.fr/bieres"
+          },
+          {
+            "type": "blonde",
+            "libelle": "Le Péché de la Reine",
+            "url": "https://www.lesbrassagesdumeix.fr/bieres"
+          }
+        ]
+      },
+      "verifieLe": "2026-12-27",
+      "sources": [
+        "https://www.lesbrassagesdumeix.fr",
+        "https://www.lesbrassagesdumeix.fr/",
+        "https://www.lesbrassagesdumeix.fr/bieres"
+      ],
+      "extrait": "L'Or de Bourgogne"
+    },
+    {
+      "n": "La Brasserie Graphique",
+      "changements": {
+        "contact": {
+          "site": "https://www.labrasseriegraphique.com",
+          "source": "https://www.labrasseriegraphique.com",
+          "verifieLe": "2026-12-27"
+        },
+        "cat": 4,
+        "conf": "solide",
+        "note": "Galerie et salon de bière sous le même toit : la brasserie y sert ses bières au comptoir, d'après son site. La vente à emporter n'y est pas écrite.",
+        "src": "https://www.labrasseriegraphique.com/notre-lieu",
+        "horaires": [
+          {
+            "nature": "accueil",
+            "jeu": [
+              [
+                "10:30",
+                "12:30"
+              ],
+              [
+                "16:00",
+                "20:00"
+              ]
+            ],
+            "ven": [
+              [
+                "16:00",
+                "20:00"
+              ]
+            ],
+            "sam": [
+              [
+                "10:30",
+                "12:30"
+              ],
+              [
+                "16:00",
+                "20:00"
+              ]
+            ],
+            "periode": {
+              "du": "10-01",
+              "au": "04-30"
+            },
+            "source": "https://www.labrasseriegraphique.com/notre-lieu",
+            "verifieLe": "2026-12-27"
+          },
+          {
+            "nature": "accueil",
+            "lun": [
+              [
+                "16:00",
+                "20:00"
+              ]
+            ],
+            "mar": [
+              [
+                "16:00",
+                "20:00"
+              ]
+            ],
+            "mer": [
+              [
+                "16:00",
+                "20:00"
+              ]
+            ],
+            "jeu": [
+              [
+                "10:30",
+                "12:30"
+              ],
+              [
+                "16:00",
+                "20:00"
+              ]
+            ],
+            "ven": [
+              [
+                "16:00",
+                "20:00"
+              ]
+            ],
+            "sam": [
+              [
+                "10:30",
+                "12:30"
+              ],
+              [
+                "16:00",
+                "20:00"
+              ]
+            ],
+            "dim": [
+              [
+                "10:30",
+                "12:30"
+              ]
+            ],
+            "periode": {
+              "du": "05-01",
+              "au": "05-31"
+            },
+            "source": "https://www.labrasseriegraphique.com/notre-lieu",
+            "verifieLe": "2026-12-27",
+            "remarque": "La page ne dit rien du mois de juin."
+          },
+          {
+            "nature": "accueil",
+            "lun": [
+              [
+                "16:00",
+                "20:00"
+              ]
+            ],
+            "mar": [
+              [
+                "16:00",
+                "20:00"
+              ]
+            ],
+            "mer": [
+              [
+                "16:00",
+                "20:00"
+              ]
+            ],
+            "jeu": [
+              [
+                "10:30",
+                "12:30"
+              ],
+              [
+                "16:00",
+                "20:00"
+              ]
+            ],
+            "ven": [
+              [
+                "16:00",
+                "20:00"
+              ]
+            ],
+            "sam": [
+              [
+                "10:30",
+                "12:30"
+              ],
+              [
+                "16:00",
+                "20:00"
+              ]
+            ],
+            "dim": [
+              [
+                "10:30",
+                "12:30"
+              ]
+            ],
+            "periode": {
+              "du": "07-01",
+              "au": "09-30"
+            },
+            "source": "https://www.labrasseriegraphique.com/notre-lieu",
+            "verifieLe": "2026-12-27",
+            "remarque": "La page ne dit rien du mois de juin."
+          }
+        ],
+        "beers": [
+          {
+            "type": "blonde",
+            "libelle": "La Carto-Graphique",
+            "url": "https://www.labrasseriegraphique.com/nos-bières"
+          },
+          {
+            "type": "blanche",
+            "libelle": "L'Hydro-Graphique",
+            "url": "https://www.labrasseriegraphique.com/nos-bières"
+          },
+          {
+            "type": "ipa",
+            "libelle": "La Duo-Graphique",
+            "url": "https://www.labrasseriegraphique.com/nos-bières"
+          },
+          {
+            "type": "ipa",
+            "libelle": "L'Utopo-Graphique",
+            "url": "https://www.labrasseriegraphique.com/nos-bières"
+          },
+          {
+            "type": "sour",
+            "libelle": "La Strati-Graphique",
+            "url": "https://www.labrasseriegraphique.com/nos-bières"
+          },
+          {
+            "type": "lager",
+            "libelle": "L'empreinte-Graphique",
+            "url": "https://www.labrasseriegraphique.com/nos-bières"
+          }
+        ]
+      },
+      "verifieLe": "2026-12-27",
+      "sources": [
+        "https://www.labrasseriegraphique.com",
+        "https://www.labrasseriegraphique.com/notre-lieu",
+        "https://www.labrasseriegraphique.com/nos-bières"
+      ],
+      "extrait": "une galerie et un salon de bière"
+    },
+    {
+      "n": "Une Gabare à Husseau",
+      "changements": {
+        "contact": {
+          "site": "https://www.unegabareahusseau.fr",
+          "source": "https://www.unegabareahusseau.fr/contact-1",
+          "verifieLe": "2026-12-27",
+          "tel": "06 66 29 43 52"
+        },
+        "cat": 2,
+        "conf": "moyenne",
+        "note": "Micro-brasserie qui vend aux particuliers et accueille ses clients sur place, d'après son site. Accès libre pour découvrir les bières à moins de cinq personnes ; visite guidée avec dégustation, payante et sur rendez-vous, à partir de cinq. Ni bar ni horaires écrits. L'office de tourisme dit la vente sur rendez-vous : appeler avant de venir.",
+        "src": "https://unegabareahusseau.fr",
+        "beers": [
+          {
+            "type": "blonde",
+            "libelle": "Une Gabare Blonde",
+            "url": "https://www.unegabareahusseau.fr/nos-produits/nos-bieres-1"
+          },
+          {
+            "type": "ambree",
+            "libelle": "Une Gabare Ambrée",
+            "url": "https://www.unegabareahusseau.fr/nos-produits/nos-bieres-1"
+          },
+          {
+            "type": "ipa",
+            "libelle": "Une Gabare IPA",
+            "url": "https://www.unegabareahusseau.fr/nos-produits/nos-bieres-1"
+          },
+          {
+            "type": "blanche",
+            "libelle": "Une Gabare Blanche citron",
+            "url": "https://www.unegabareahusseau.fr/nos-produits/nos-bieres-1"
+          },
+          {
+            "type": "stout",
+            "libelle": "Une Gabare SweetStout Fumée",
+            "url": "https://www.unegabareahusseau.fr/nos-produits/nos-bieres-1"
+          },
+          {
+            "type": "lager",
+            "libelle": "Une Gabare Tropic'Ale",
+            "url": "https://www.unegabareahusseau.fr/nos-produits/nos-bieres-1"
+          }
+        ]
+      },
+      "verifieLe": "2026-12-27",
+      "sources": [
+        "https://www.unegabareahusseau.fr",
+        "https://www.unegabareahusseau.fr/contact-1",
+        "https://unegabareahusseau.fr",
+        "https://www.unegabareahusseau.fr/nos-produits/nos-bieres-1"
+      ],
+      "extrait": "Valérie, présidente, est en charge de la gestion, de la comptabilité, des livraisons, des relations humaines et de la communication. Elle s'occupe également de la vente et de l'accueil des clients, qu'ils soient professionnels ou particuliers."
+    },
+    {
+      "n": "Brasserie du Val d'Ainan (La Dauphine)",
+      "changements": {
+        "contact": {
+          "site": "https://www.la-dauphine.fr/",
+          "source": "http://www.la-dauphine.fr",
+          "verifieLe": "2026-12-27",
+          "tel": "04 76 06 33 45"
+        },
+        "cat": 1,
+        "conf": "solide",
+        "note": "Brasserie avec boutique et bar : toutes ses bières sont en vente sur place et se dégustent au bar, d'après son site. Visite guidée gratuite le samedi à 15 h.",
+        "src": "https://www.la-dauphine.fr/la-brasserie/",
+        "horaires": [
+          {
+            "nature": "accueil",
+            "lun": [],
+            "mar": [
+              [
+                "11:00",
+                "18:00"
+              ]
+            ],
+            "mer": [
+              [
+                "11:00",
+                "18:00"
+              ]
+            ],
+            "jeu": [
+              [
+                "11:00",
+                "18:00"
+              ]
+            ],
+            "ven": [
+              [
+                "11:00",
+                "18:00"
+              ]
+            ],
+            "sam": [
+              [
+                "11:00",
+                "18:00"
+              ]
+            ],
+            "periode": {
+              "du": "10-01",
+              "au": "03-31"
+            },
+            "source": "http://www.la-dauphine.fr",
+            "verifieLe": "2026-12-27",
+            "remarque": "Le site ne sépare pas la boutique du bar."
+          },
+          {
+            "nature": "accueil",
+            "lun": [],
+            "mar": [
+              [
+                "11:00",
+                "19:00"
+              ]
+            ],
+            "mer": [
+              [
+                "11:00",
+                "19:00"
+              ]
+            ],
+            "jeu": [
+              [
+                "11:00",
+                "19:00"
+              ]
+            ],
+            "ven": [
+              [
+                "11:00",
+                "19:00"
+              ]
+            ],
+            "sam": [
+              [
+                "11:00",
+                "19:00"
+              ]
+            ],
+            "periode": {
+              "du": "04-01",
+              "au": "06-30"
+            },
+            "source": "http://www.la-dauphine.fr",
+            "verifieLe": "2026-12-27",
+            "remarque": "Le site ne sépare pas la boutique du bar."
+          },
+          {
+            "nature": "accueil",
+            "lun": [],
+            "mar": [
+              [
+                "11:00",
+                "19:00"
+              ]
+            ],
+            "mer": [
+              [
+                "11:00",
+                "19:00"
+              ]
+            ],
+            "jeu": [
+              [
+                "11:00",
+                "19:00"
+              ]
+            ],
+            "ven": [
+              [
+                "11:00",
+                "19:00"
+              ]
+            ],
+            "sam": [
+              [
+                "11:00",
+                "19:00"
+              ]
+            ],
+            "dim": [
+              [
+                "15:00",
+                "19:00"
+              ]
+            ],
+            "periode": {
+              "du": "07-01",
+              "au": "08-31"
+            },
+            "source": "http://www.la-dauphine.fr",
+            "verifieLe": "2026-12-27",
+            "remarque": "Le site ne sépare pas la boutique du bar."
+          },
+          {
+            "nature": "accueil",
+            "lun": [],
+            "mar": [
+              [
+                "11:00",
+                "19:00"
+              ]
+            ],
+            "mer": [
+              [
+                "11:00",
+                "19:00"
+              ]
+            ],
+            "jeu": [
+              [
+                "11:00",
+                "19:00"
+              ]
+            ],
+            "ven": [
+              [
+                "11:00",
+                "19:00"
+              ]
+            ],
+            "sam": [
+              [
+                "11:00",
+                "19:00"
+              ]
+            ],
+            "periode": {
+              "du": "09-01",
+              "au": "09-30"
+            },
+            "source": "http://www.la-dauphine.fr",
+            "verifieLe": "2026-12-27",
+            "remarque": "Le site ne sépare pas la boutique du bar."
+          }
+        ],
+        "beers": [
+          {
+            "type": "blanche",
+            "libelle": "Blanche",
+            "url": "https://www.la-dauphine.fr/nos-bieres/"
+          },
+          {
+            "type": "blonde",
+            "libelle": "Blonde",
+            "url": "https://www.la-dauphine.fr/nos-bieres/"
+          },
+          {
+            "type": "ambree",
+            "libelle": "Ambrée",
+            "url": "https://www.la-dauphine.fr/nos-bieres/"
+          },
+          {
+            "type": "brune",
+            "libelle": "Brune",
+            "url": "https://www.la-dauphine.fr/nos-bieres/"
+          },
+          {
+            "type": "ipa",
+            "libelle": "India Pale Ale",
+            "url": "https://www.la-dauphine.fr/nos-bieres/"
+          },
+          {
+            "type": "stout",
+            "libelle": "Stout",
+            "url": "https://www.la-dauphine.fr/nos-bieres/"
+          }
+        ]
+      },
+      "verifieLe": "2026-12-27",
+      "sources": [
+        "https://www.la-dauphine.fr/",
+        "http://www.la-dauphine.fr",
+        "https://www.la-dauphine.fr/la-brasserie/",
+        "https://www.la-dauphine.fr/nos-bieres/"
+      ],
+      "extrait": "La brasserie s’est installée dans une ancienne usine de tissage de Saint-Geoire-en-Valdaine, le long de la RD 82. Ce patrimoine industriel de la Valdaine abrite aujourd’hui la salle de brassage, les cuves de fermentation, la boutique et le bar."
+    },
+    {
+      "n": "BIM Brasserie Indépendante Montbrisonnaise",
+      "changements": {
+        "contact": {
+          "site": "https://www.brasseriebim.com",
+          "source": "https://www.brasseriebim.com/contact",
+          "verifieLe": "2026-12-27",
+          "tel": "06 75 14 42 80"
+        },
+        "cat": 2,
+        "conf": "solide",
+        "note": "Les bières commandées en ligne se récupèrent à la brasserie, d'après son site. L'office de tourisme Loire Forez cite la vente sur place (mardi et jeudi de 8h à 17h, vendredi de 17h à 20h) et des visites guidées. Ni bar ni dégustation cités.",
+        "src": "https://www.brasseriebim.com/biere-artisanale-montbrison",
+        "beers": [
+          {
+            "type": "lager",
+            "libelle": "4-2",
+            "url": "https://www.brasseriebim.com/biere-artisanale-montbrison"
+          },
+          {
+            "type": "blanche",
+            "libelle": "Cassiopée",
+            "url": "https://www.brasseriebim.com/biere-artisanale-montbrison"
+          },
+          {
+            "type": "ambree",
+            "libelle": "T-REX",
+            "url": "https://www.brasseriebim.com/biere-artisanale-montbrison"
+          },
+          {
+            "type": "blonde",
+            "libelle": "Lili",
+            "url": "https://www.brasseriebim.com/biere-artisanale-montbrison"
+          }
+        ]
+      },
+      "verifieLe": "2026-12-27",
+      "sources": [
+        "https://www.brasseriebim.com",
+        "https://www.brasseriebim.com/contact",
+        "https://www.brasseriebim.com/biere-artisanale-montbrison"
+      ],
+      "extrait": "Attention! Cette section contient tous les articles \" Click and collect \", pouvant être commandés en ligne et récupérés à la brasserie. Si vous souhaitez vous faire expédier votre commande, rendez-vous ici"
+    },
+    {
+      "n": "Monsieur Paon",
+      "changements": {
+        "contact": {
+          "site": "https://monsieurpaon.fr",
+          "source": "https://monsieurpaon.fr/",
+          "verifieLe": "2026-12-27",
+          "tel": "06 95 31 35 45"
+        },
+        "beers": [
+          {
+            "type": "autre",
+            "libelle": "Saison Pepper",
+            "url": "https://monsieurpaon.fr/"
+          },
+          {
+            "type": "ipa",
+            "libelle": "Hazy IPA",
+            "url": "https://monsieurpaon.fr/"
+          },
+          {
+            "type": "lager",
+            "libelle": "Hoppy Lager",
+            "url": "https://monsieurpaon.fr/"
+          },
+          {
+            "type": "blonde",
+            "libelle": "Blonde du Paon",
+            "url": "https://monsieurpaon.fr/"
+          },
+          {
+            "type": "sour",
+            "libelle": "Pastry Sour",
+            "url": "https://monsieurpaon.fr/"
+          }
+        ]
+      },
+      "verifieLe": "2026-12-27",
+      "sources": [
+        "https://monsieurpaon.fr",
+        "https://monsieurpaon.fr/"
+      ],
+      "extrait": "06 95 31 35 45"
+    },
+    {
+      "n": "Matten",
+      "changements": {
+        "contact": {
+          "site": "https://www.bieres-matten.fr",
+          "source": "https://www.bieres-matten.fr/nous-rencontrer/",
+          "verifieLe": "2026-12-27",
+          "tel": "03 88 58 71 97"
+        },
+        "beers": [
+          {
+            "type": "blonde",
+            "libelle": "Psaïkodéclic",
+            "url": "https://www.bieres-matten.fr/nos-bieres/"
+          },
+          {
+            "type": "blanche",
+            "libelle": "White Fox",
+            "url": "https://www.bieres-matten.fr/nos-bieres/"
+          },
+          {
+            "type": "ipa",
+            "libelle": "Red Fox",
+            "url": "https://www.bieres-matten.fr/nos-bieres/"
+          },
+          {
+            "type": "ipa",
+            "libelle": "Highway to Ale",
+            "url": "https://www.bieres-matten.fr/nos-bieres/"
+          },
+          {
+            "type": "stout",
+            "libelle": "Schwortz",
+            "url": "https://www.bieres-matten.fr/nos-bieres/"
+          },
+          {
+            "type": "brune",
+            "libelle": "Baltic Porter",
+            "url": "https://www.bieres-matten.fr/nos-bieres/"
+          }
+        ]
+      },
+      "verifieLe": "2026-12-27",
+      "sources": [
+        "https://www.bieres-matten.fr",
+        "https://www.bieres-matten.fr/nous-rencontrer/",
+        "https://www.bieres-matten.fr/nos-bieres/"
+      ],
+      "extrait": "67150 Matzenheim"
+    },
+    {
+      "n": "Single Track",
+      "changements": {
+        "contact": {
+          "site": "http://www.brasserie-singletrack.fr",
+          "source": "http://www.brasserie-singletrack.fr/",
+          "verifieLe": "2026-12-27",
+          "tel": "06 11 35 64 65"
+        }
+      },
+      "verifieLe": "2026-12-27",
+      "sources": [
+        "http://www.brasserie-singletrack.fr",
+        "http://www.brasserie-singletrack.fr/"
+      ],
+      "extrait": "06 11 35 64 65"
+    },
+    {
+      "n": "Brasserie de Chanaz",
+      "changements": {
+        "contact": {
+          "site": "https://www.brasserie-de-chanaz.fr",
+          "source": "https://www.brasserie-de-chanaz.fr",
+          "verifieLe": "2026-12-27",
+          "tel": "06 59 47 93 80"
+        },
+        "beers": [
+          {
+            "type": "blonde",
+            "libelle": "Bière Blonde",
+            "url": "https://www.brasserie-de-chanaz.fr/nos-produits-15"
+          },
+          {
+            "type": "blanche",
+            "libelle": "Bière Blanche",
+            "url": "https://www.brasserie-de-chanaz.fr"
+          },
+          {
+            "type": "ambree",
+            "libelle": "Bière Ambrée",
+            "url": "https://www.brasserie-de-chanaz.fr/nos-produits-15"
+          },
+          {
+            "type": "ipa",
+            "libelle": "Bière IPA",
+            "url": "https://www.brasserie-de-chanaz.fr"
+          },
+          {
+            "type": "sour",
+            "libelle": "Bière Sour Cassis",
+            "url": "https://www.brasserie-de-chanaz.fr/nos-produits-15"
+          },
+          {
+            "type": "ipa",
+            "libelle": "Bière NEIPA Maracuja",
+            "url": "https://www.brasserie-de-chanaz.fr/nos-produits-15"
+          }
+        ]
+      },
+      "verifieLe": "2026-12-27",
+      "sources": [
+        "https://www.brasserie-de-chanaz.fr",
+        "https://www.brasserie-de-chanaz.fr/nos-produits-15"
+      ],
+      "extrait": "06 59 47 93 80"
+    },
+    {
+      "n": "Brasserie Oc'Ale",
+      "changements": {
+        "contact": {
+          "site": "https://www.bieres-ocale.fr",
+          "source": "https://www.montauban-tourisme.com/en/offers/brasserie-ocale-bressols-en-3474815",
+          "verifieLe": "2026-12-27",
+          "tel": "09 50 33 54 90"
+        },
+        "beers": [
+          {
+            "type": "blonde",
+            "libelle": "OC’ALE Blonde",
+            "url": "https://www.bieres-ocale.fr/les-bieres-ocale/"
+          },
+          {
+            "type": "ambree",
+            "libelle": "OC’ALE Ambrée",
+            "url": "https://www.bieres-ocale.fr/les-bieres-ocale/"
+          },
+          {
+            "type": "blanche",
+            "libelle": "OC’ALE Blanche",
+            "url": "https://www.bieres-ocale.fr/les-bieres-ocale/"
+          },
+          {
+            "type": "ipa",
+            "libelle": "OC’ALE IPA",
+            "url": "https://www.bieres-ocale.fr/les-bieres-ocale/"
+          },
+          {
+            "type": "stout",
+            "libelle": "OC’ALE Noire",
+            "url": "https://www.bieres-ocale.fr/les-bieres-ocale/"
+          },
+          {
+            "type": "brune",
+            "libelle": "OC’ALE Brune OC’CACAO",
+            "url": "https://www.bieres-ocale.fr/les-bieres-ocale/"
+          }
+        ]
+      },
+      "verifieLe": "2026-12-27",
+      "sources": [
+        "https://www.bieres-ocale.fr",
+        "https://www.montauban-tourisme.com/en/offers/brasserie-ocale-bressols-en-3474815",
+        "https://www.bieres-ocale.fr/les-bieres-ocale/"
+      ],
+      "extrait": "OC’ALE Blonde"
+    },
+    {
+      "n": "Brasserie Cabule",
+      "changements": {
+        "contact": {
+          "site": "https://www.cabule.fr",
+          "source": "https://cabule.fr/ou-trouver-de-la-cabule/",
+          "verifieLe": "2026-12-27",
+          "tel": "06 69 42 58 17"
+        },
+        "d": "26",
+        "addr": "140 impasse des Freesias, 26140 Albon",
+        "c": "Albon",
+        "lat": 45.23967,
+        "lon": 4.823416,
+        "coordPrecision": "address",
+        "cat": 2,
+        "conf": "solide",
+        "note": "Le site de la brasserie annonce une boutique à Albon, au 140 impasse des Freesias, ouverte au public du jeudi au samedi. Il ne parle pas de consommation sur place.",
+        "src": "https://cabule.fr/ou-trouver-de-la-cabule/",
+        "horaires": [
+          {
+            "nature": "vente",
+            "jeu": [
+              [
+                "10:00",
+                "12:00"
+              ],
+              [
+                "14:00",
+                "18:00"
+              ]
+            ],
+            "ven": [
+              [
+                "10:00",
+                "12:00"
+              ],
+              [
+                "14:00",
+                "18:00"
+              ]
+            ],
+            "sam": [
+              [
+                "10:00",
+                "12:00"
+              ],
+              [
+                "14:00",
+                "18:00"
+              ]
+            ],
+            "source": "https://cabule.fr/ou-trouver-de-la-cabule/",
+            "remarque": "Heures de la boutique d'Albon. La page annonce aussi un marché un samedi matin par mois à Hauterives, sans dire si la boutique ouvre ce jour-là.",
+            "verifieLe": "2026-12-27"
+          }
+        ],
+        "beers": [
+          {
+            "type": "blanche",
+            "libelle": "BOUZZOU",
+            "url": "https://cabule.fr/nos-bieres-gamme/"
+          },
+          {
+            "type": "blonde",
+            "libelle": "TRISK'ALE",
+            "url": "https://cabule.fr/nos-bieres-gamme/"
+          },
+          {
+            "type": "ambree",
+            "libelle": "RED IS RAIDE",
+            "url": "https://cabule.fr/nos-bieres-gamme/"
+          },
+          {
+            "type": "ambree",
+            "libelle": "COUZ'",
+            "url": "https://cabule.fr/nos-bieres-gamme/"
+          },
+          {
+            "type": "ambree",
+            "libelle": "WILD ROVER",
+            "url": "https://cabule.fr/nos-bieres-gamme/"
+          },
+          {
+            "type": "brune",
+            "libelle": "PAVILLON NOIR",
+            "url": "https://cabule.fr/nos-bieres-gamme/"
+          }
+        ]
+      },
+      "verifieLe": "2026-12-27",
+      "sources": [
+        "https://www.cabule.fr",
+        "https://cabule.fr/ou-trouver-de-la-cabule/",
+        "https://cabule.fr/nos-bieres-gamme/",
+        "https://data.geopf.fr/geocodage/search?q=140+impasse+des+Freesias+26140+Albon&limit=2"
+      ],
+      "extrait": "Vous pouvez passer nous voir à notre boutique au 140 impasse des Freesias 26140 ALBON."
+    },
+    {
+      "n": "Brasserie L'Attract'Yves",
+      "changements": {
+        "contact": {
+          "site": "http://www.lattractyves.sitew.fr",
+          "source": "http://www.lattractyves.sitew.fr",
+          "verifieLe": "2026-12-27",
+          "tel": "06 32 06 13 68"
+        },
+        "cat": 1,
+        "conf": "moyenne",
+        "note": "Le site de la brasserie dit que la vente se fait sur place et qu'on peut aussi y consommer. Le brasseur s'efforce d'être là tous les jours à partir de 15h30 et conseille d'appeler avant ; l'office de tourisme dit lundi, mardi, mercredi, vendredi et samedi, de 15h30 à 19h.",
+        "src": "http://www.lattractyves.sitew.fr",
+        "beers": [
+          {
+            "type": "blonde",
+            "libelle": "Blonde",
+            "url": "https://lattractyves.sitew.fr/bieres_disponibles.H.htm"
+          },
+          {
+            "type": "ambree",
+            "libelle": "Ambrée",
+            "url": "https://lattractyves.sitew.fr/bieres_disponibles.H.htm"
+          },
+          {
+            "type": "brune",
+            "libelle": "Brune",
+            "url": "https://lattractyves.sitew.fr/bieres_disponibles.H.htm"
+          },
+          {
+            "type": "ambree",
+            "libelle": "Rousse fumée",
+            "url": "https://lattractyves.sitew.fr/bieres_disponibles.H.htm"
+          },
+          {
+            "type": "blanche",
+            "libelle": "Bière Blanche",
+            "url": "https://lattractyves.sitew.fr/bieres_disponibles.H.htm"
+          }
+        ]
+      },
+      "verifieLe": "2026-12-27",
+      "sources": [
+        "http://www.lattractyves.sitew.fr",
+        "https://lattractyves.sitew.fr/bieres_disponibles.H.htm"
+      ],
+      "extrait": "Vous pouvez maintenant aussi consommer sur place"
+    },
+    {
+      "n": "L'Ours qui brasse",
+      "changements": {
+        "contact": {
+          "site": "https://lours-qui-brasse-1.jimdosite.com/",
+          "source": "https://lours-qui-brasse-1.jimdosite.com/",
+          "verifieLe": "2026-12-27",
+          "tel": "07 66 27 98 79"
+        },
+        "note": "Bières brassées sur place, à consommer sur place (terrasse) ou à emporter en vrac. Le site donne des heures du mardi au vendredi ; l'annuaire local dit aussi le samedi, sans heures.",
+        "horaires": [
+          {
+            "nature": "accueil",
+            "mar": [
+              [
+                "17:30",
+                "23:30"
+              ]
+            ],
+            "mer": [
+              [
+                "17:30",
+                "23:30"
+              ]
+            ],
+            "jeu": [
+              [
+                "17:30",
+                "00:00"
+              ]
+            ],
+            "ven": [
+              [
+                "17:30",
+                "00:00"
+              ]
+            ],
+            "source": "https://lours-qui-brasse-1.jimdosite.com/",
+            "remarque": "La page ne dit rien du samedi, du dimanche ni du lundi.",
+            "verifieLe": "2026-12-27"
+          }
+        ],
+        "beers": [
+          {
+            "type": "blonde",
+            "libelle": "LA PLAISANTE #2",
+            "url": "https://lours-qui-brasse-1.jimdosite.com/"
+          },
+          {
+            "type": "ipa",
+            "libelle": "TROPICAL MADNESS",
+            "url": "https://lours-qui-brasse-1.jimdosite.com/"
+          },
+          {
+            "type": "ipa",
+            "libelle": "COCOTTE",
+            "url": "https://lours-qui-brasse-1.jimdosite.com/"
+          },
+          {
+            "type": "sour",
+            "libelle": "LA CACA",
+            "url": "https://lours-qui-brasse-1.jimdosite.com/"
+          },
+          {
+            "type": "sour",
+            "libelle": "LA TONGUINE",
+            "url": "https://lours-qui-brasse-1.jimdosite.com/"
+          },
+          {
+            "type": "sans-alcool",
+            "libelle": "HAPPY ZERO",
+            "url": "https://lours-qui-brasse-1.jimdosite.com/"
+          }
+        ]
+      },
+      "verifieLe": "2026-12-27",
+      "sources": [
+        "https://lours-qui-brasse-1.jimdosite.com/"
+      ],
+      "extrait": "07 66 27 98 79"
+    },
+    {
+      "n": "Zythomaniacs La Doncourt",
+      "changements": {
+        "contact": {
+          "site": "http://www.bieres-ladoncourt.fr",
+          "source": "https://www.tourisme-meurtheetmoselle.fr/accueil/lessentiel/gastronomie/et-pour-accompagner/1286000322-micro-brasserie-zythomaniac-la-doncourt",
+          "verifieLe": "2026-12-27",
+          "tel": "09 61 34 39 01"
+        },
+        "cat": 2,
+        "conf": "moyenne",
+        "note": "Le site de la brasserie dit qu'on trouve ses bières directement à la brasserie, ouverte le week-end uniquement. Il ne parle pas de consommation sur place. L'agence de tourisme parle de visites le dimanche, sur réservation, à partir de 5 personnes.",
+        "src": "http://www.bieres-ladoncourt.fr",
+        "horaires": [
+          {
+            "nature": "vente",
+            "lun": [],
+            "mar": [],
+            "mer": [],
+            "jeu": [],
+            "ven": [],
+            "sam": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ],
+            "dim": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ],
+            "source": "http://www.bieres-ladoncourt.fr",
+            "remarque": "La page dit « le WE uniquement » : les autres jours sont lus fermés. Elle ne précise pas si ces heures sont celles de la vente.",
+            "verifieLe": "2026-12-27"
+          }
+        ],
+        "beers": [
+          {
+            "type": "blanche",
+            "libelle": "La Doncourt Blanche",
+            "url": "http://www.bieres-ladoncourt.fr"
+          },
+          {
+            "type": "blonde",
+            "libelle": "La Doncourt Blondinette",
+            "url": "http://www.bieres-ladoncourt.fr"
+          },
+          {
+            "type": "ipa",
+            "libelle": "La Doncourt IPA",
+            "url": "http://www.bieres-ladoncourt.fr"
+          },
+          {
+            "type": "blonde",
+            "libelle": "La Doncourt Triple Blonde",
+            "url": "http://www.bieres-ladoncourt.fr"
+          },
+          {
+            "type": "brune",
+            "libelle": "La Doncourt Triple Dark",
+            "url": "http://www.bieres-ladoncourt.fr"
+          }
+        ]
+      },
+      "verifieLe": "2026-12-27",
+      "sources": [
+        "http://www.bieres-ladoncourt.fr",
+        "https://www.tourisme-meurtheetmoselle.fr/accueil/lessentiel/gastronomie/et-pour-accompagner/1286000322-micro-brasserie-zythomaniac-la-doncourt"
+      ],
+      "extrait": "Directement à la brasserie"
+    },
+    {
+      "n": "Brasserie Paysanne de l'Artois",
+      "changements": {
+        "contact": {
+          "site": "http://brasseriepaysanne.fr",
+          "source": "http://brasseriepaysanne.fr",
+          "verifieLe": "2026-12-27"
+        },
+        "beers": [
+          {
+            "type": "blonde",
+            "libelle": "L’ Épinette",
+            "url": "http://brasseriepaysanne.fr"
+          }
+        ]
+      },
+      "verifieLe": "2026-12-27",
+      "sources": [
+        "http://brasseriepaysanne.fr"
+      ],
+      "extrait": "L’ Épinette"
+    },
+    {
+      "n": "Brasserie Bisaiguë",
+      "changements": {
+        "contact": {
+          "site": "https://www.bisaigue.alsace/",
+          "source": "https://www.bisaigue.alsace/",
+          "verifieLe": "2026-12-27",
+          "tel": "06 03 11 62 98"
+        },
+        "cat": 1,
+        "conf": "solide",
+        "note": "Le site de la brasserie présente un bar où l'on boit ses bières à la pression et en bouteille, avec une terrasse aux beaux jours, et la vente à emporter à la brasserie.",
+        "src": "https://www.bisaigue.alsace/brewpub-taproom-bar-a-bieres-sportsbar-kaysersberg/",
+        "horaires": [
+          {
+            "nature": "accueil",
+            "lun": [],
+            "mar": [
+              [
+                "12:00",
+                "19:30"
+              ]
+            ],
+            "mer": [
+              [
+                "12:00",
+                "19:30"
+              ]
+            ],
+            "jeu": [
+              [
+                "16:00",
+                "19:30"
+              ]
+            ],
+            "ven": [
+              [
+                "12:00",
+                "22:00"
+              ]
+            ],
+            "sam": [
+              [
+                "12:00",
+                "20:00"
+              ]
+            ],
+            "dim": [
+              [
+                "16:00",
+                "19:00"
+              ]
+            ],
+            "periode": {
+              "du": "01-04",
+              "au": "12-27"
+            },
+            "source": "https://www.bisaigue.alsace/",
+            "verifieLe": "2026-12-27",
+            "remarque": "Horaires réguliers du bar ; le site prévient qu'ils changent parfois et renvoie à Facebook avant de venir."
+          },
+          {
+            "nature": "accueil",
+            "lun": [
+              [
+                "11:00",
+                "19:00"
+              ]
+            ],
+            "mar": [
+              [
+                "11:00",
+                "19:00"
+              ]
+            ],
+            "mer": [
+              [
+                "11:00",
+                "19:00"
+              ]
+            ],
+            "jeu": [
+              [
+                "10:00",
+                "12:00"
+              ]
+            ],
+            "ven": [
+              [
+                "17:00",
+                "22:00"
+              ]
+            ],
+            "sam": [],
+            "dim": [],
+            "periode": {
+              "du": "12-28",
+              "au": "01-03"
+            },
+            "source": "https://www.bisaigue.alsace/",
+            "verifieLe": "2026-12-27",
+            "jusquau": "2027-01-03",
+            "remarque": "Horaires des vacances de Noël."
+          }
+        ]
+      },
+      "verifieLe": "2026-12-27",
+      "sources": [
+        "https://www.bisaigue.alsace/",
+        "https://www.bisaigue.alsace/brewpub-taproom-bar-a-bieres-sportsbar-kaysersberg/"
+      ],
+      "extrait": "Nos bières se consomment sur place mais aussi à emporter ; elles sont toutes, selon la saison, vendues en direct à la brasserie."
+    },
+    {
+      "n": "La Loupiote",
+      "changements": {
+        "contact": {
+          "site": "https://brasserielaloupiote.fr/",
+          "source": "https://brasserielaloupiote.fr/contact/",
+          "verifieLe": "2026-12-27",
+          "tel": "04 72 30 60 39"
+        },
+        "cat": 2,
+        "conf": "solide",
+        "note": "Le site de la brasserie dit qu'elle distribue surtout en fûts et vend ses bouteilles presque uniquement à la brasserie. Il ne donne pas d'horaires et ne parle pas de consommation sur place. L'annuaire Maréchal Fraîcheur dit le retrait possible du lundi au vendredi, de 9h30 à 17h.",
+        "src": "https://brasserielaloupiote.fr/",
+        "beers": [
+          {
+            "type": "lager",
+            "libelle": "Loustic",
+            "url": "https://brasserielaloupiote.fr/bieres-lyon-artisanales/"
+          },
+          {
+            "type": "ipa",
+            "libelle": "L’Outrance",
+            "url": "https://brasserielaloupiote.fr/bieres-lyon-artisanales/"
+          }
+        ]
+      },
+      "verifieLe": "2026-12-27",
+      "sources": [
+        "https://brasserielaloupiote.fr/",
+        "https://brasserielaloupiote.fr/contact/",
+        "https://brasserielaloupiote.fr/bieres-lyon-artisanales/"
+      ],
+      "extrait": "qui produit et distribue de la bière essentiellement en fûts et vend ses bières bouteilles (presque) uniquement à la brasserie."
+    },
+    {
+      "n": "Brasserie Dieppoise",
+      "changements": {
+        "contact": {
+          "site": "https://www.brasseriedieppoise.fr",
+          "source": "https://www.brasseriedieppoise.fr/contact",
+          "verifieLe": "2026-12-27",
+          "tel": "06 76 14 18 69"
+        },
+        "cat": 2,
+        "conf": "moyenne",
+        "note": "Le site de la brasserie annonce une boutique sur place, ouverte sur rendez-vous, par téléphone. Il ne parle pas de consommation sur place.",
+        "src": "https://www.brasseriedieppoise.fr/nous-trouver",
+        "beers": [
+          {
+            "type": "blonde",
+            "libelle": "La Blonde du Château",
+            "url": "https://www.brasseriedieppoise.fr/nos-bieres"
+          },
+          {
+            "type": "brune",
+            "libelle": "La Brune du Pont Colbert",
+            "url": "https://www.brasseriedieppoise.fr/nos-bieres"
+          },
+          {
+            "type": "blanche",
+            "libelle": "La Blanche de la Plage",
+            "url": "https://www.brasseriedieppoise.fr/nos-bieres"
+          },
+          {
+            "type": "ipa",
+            "libelle": "IPA du Front de Mer",
+            "url": "https://www.brasseriedieppoise.fr/nos-bieres"
+          },
+          {
+            "type": "autre",
+            "libelle": "La Triple du Quai Henri IV",
+            "url": "https://www.brasseriedieppoise.fr/nos-bieres"
+          }
+        ]
+      },
+      "verifieLe": "2026-12-27",
+      "sources": [
+        "https://www.brasseriedieppoise.fr",
+        "https://www.brasseriedieppoise.fr/contact",
+        "https://www.brasseriedieppoise.fr/nous-trouver",
+        "https://www.brasseriedieppoise.fr/nos-bieres"
+      ],
+      "extrait": "Retrouvez nous également directement à la boutique de la Brasserie Dieppoise,"
+    },
+    {
+      "n": "La Sun Microbrasserie",
+      "changements": {
+        "contact": {
+          "site": "https://lasun-biere.fr/",
+          "source": "https://lasun-biere.fr/",
+          "verifieLe": "2026-12-27"
+        },
+        "beers": [
+          {
+            "type": "blonde",
+            "libelle": "La Sun",
+            "url": "https://lasun-biere.fr/"
+          },
+          {
+            "type": "ambree",
+            "libelle": "La Rustik",
+            "url": "https://lasun-biere.fr/"
+          },
+          {
+            "type": "ipa",
+            "libelle": "La Délice",
+            "url": "https://lasun-biere.fr/"
+          },
+          {
+            "type": "blanche",
+            "libelle": "LA BLAT",
+            "url": "https://lasun-biere.fr/"
+          },
+          {
+            "type": "sour",
+            "libelle": "Sunset Sour",
+            "url": "https://lasun-biere.fr/"
+          },
+          {
+            "type": "ipa",
+            "libelle": "L’Ondine",
+            "url": "https://lasun-biere.fr/"
+          }
+        ]
+      },
+      "verifieLe": "2026-12-27",
+      "sources": [
+        "https://lasun-biere.fr/"
+      ],
+      "extrait": "La Sun"
+    },
+    {
+      "n": "Brasserie de Bel Air (La Bergère)",
+      "changements": {
+        "contact": {
+          "site": "https://www.brasseriedebelair.fr/",
+          "source": "https://en.visitlimousin.com/discover-en/tasty-limousin-specialities/biere-bio-brasserie-de-bel-air-saint-bonnet-de-bellac-en-4130739/",
+          "verifieLe": "2026-12-27",
+          "tel": "05 55 68 26 93"
+        },
+        "note": "Bières bio non filtrées La Bergère ; vente à emporter d'après la fiche de l'office de tourisme (Visit Limousin), et retrait en magasin d'après le site de la brasserie.",
+        "beers": [
+          {
+            "type": "blonde",
+            "libelle": "Biere La Bergère Blonde",
+            "url": "https://www.brasseriedebelair.fr/"
+          },
+          {
+            "type": "ambree",
+            "libelle": "Biere La Bergère Ambrée",
+            "url": "https://www.brasseriedebelair.fr/"
+          },
+          {
+            "type": "blanche",
+            "libelle": "Biere La Bergère Blanche",
+            "url": "https://www.brasseriedebelair.fr/boutique"
+          },
+          {
+            "type": "brune",
+            "libelle": "Biere La Bergère Brune",
+            "url": "https://www.brasseriedebelair.fr/boutique"
+          },
+          {
+            "type": "stout",
+            "libelle": "Biere La Bergère Stout",
+            "url": "https://www.brasseriedebelair.fr/boutique"
+          },
+          {
+            "type": "autre",
+            "libelle": "Biere La Bergère Triple",
+            "url": "https://www.brasseriedebelair.fr/boutique"
+          }
+        ]
+      },
+      "verifieLe": "2026-12-27",
+      "sources": [
+        "https://www.brasseriedebelair.fr/",
+        "https://en.visitlimousin.com/discover-en/tasty-limousin-specialities/biere-bio-brasserie-de-bel-air-saint-bonnet-de-bellac-en-4130739/",
+        "https://www.brasseriedebelair.fr/boutique"
+      ],
+      "extrait": "Biere La Bergère Blonde"
+    },
+    {
+      "n": "Micro Brasserie Funk",
+      "changements": {
+        "contact": {
+          "site": "https://microbrasseriefunk.fr/",
+          "source": "https://microbrasseriefunk.fr/contact/",
+          "verifieLe": "2026-12-27",
+          "tel": "06 17 62 11 67"
+        },
+        "cat": 2,
+        "conf": "moyenne",
+        "note": "La vente se fait à la microbrasserie, d'après son site, qui la cite aussi en tête de ses points de vente. Elle est ouverte, sauf exceptions, le vendredi de 16 h à 20 h, avec visite et dégustation possibles sur place ; ni bar ni consommation sur place ne sont écrits.",
+        "src": "https://microbrasseriefunk.fr/la-microbrasserie-funk/",
+        "beers": [
+          {
+            "type": "autre",
+            "libelle": "La triple",
+            "url": "https://microbrasseriefunk.fr/notre-gamme-de-bieres/"
+          },
+          {
+            "type": "ambree",
+            "libelle": "L’ambrée",
+            "url": "https://microbrasseriefunk.fr/notre-gamme-de-bieres/"
+          },
+          {
+            "type": "ipa",
+            "libelle": "L’IPA",
+            "url": "https://microbrasseriefunk.fr/notre-gamme-de-bieres/"
+          }
+        ]
+      },
+      "verifieLe": "2026-12-27",
+      "sources": [
+        "https://microbrasseriefunk.fr/",
+        "https://microbrasseriefunk.fr/contact/",
+        "https://microbrasseriefunk.fr/la-microbrasserie-funk/",
+        "https://microbrasseriefunk.fr/notre-gamme-de-bieres/"
+      ],
+      "extrait": "De la conception des recettes jusqu’à la vente, tout est réalisé à la microbrasserie !"
+    },
+    {
+      "n": "Brasserie Baudille",
+      "changements": {
+        "contact": {
+          "site": "https://brasseriebaudille.com/",
+          "source": "https://brasseriebaudille.com/",
+          "verifieLe": "2026-12-27"
+        },
+        "horaires": [
+          {
+            "nature": "accueil",
+            "lun": [],
+            "mar": [],
+            "mer": [],
+            "jeu": [],
+            "ven": [],
+            "sam": [],
+            "dim": [],
+            "periode": {
+              "du": "12-19",
+              "au": "01-14"
+            },
+            "source": "https://brasseriebaudille.com/bar-scene-cantine/",
+            "verifieLe": "2026-12-27",
+            "jusquau": "2027-01-14"
+          }
+        ],
+        "beers": [
+          {
+            "type": "blonde",
+            "libelle": "Blonde",
+            "url": "https://brasseriebaudille.com/services-brasserie-baudille/location-de-tireuse-brasserie-baudille/"
+          },
+          {
+            "type": "autre",
+            "libelle": "Hazy Pale Ale",
+            "url": "https://brasseriebaudille.com/services-brasserie-baudille/location-de-tireuse-brasserie-baudille/"
+          },
+          {
+            "type": "ipa",
+            "libelle": "IPA",
+            "url": "https://brasseriebaudille.com/services-brasserie-baudille/location-de-tireuse-brasserie-baudille/"
+          },
+          {
+            "type": "ipa",
+            "libelle": "NEIPA",
+            "url": "https://brasseriebaudille.com/services-brasserie-baudille/location-de-tireuse-brasserie-baudille/"
+          },
+          {
+            "type": "brune",
+            "libelle": "Coffee Porter",
+            "url": "https://brasseriebaudille.com/services-brasserie-baudille/location-de-tireuse-brasserie-baudille/"
+          }
+        ]
+      },
+      "verifieLe": "2026-12-27",
+      "sources": [
+        "https://brasseriebaudille.com/",
+        "https://brasseriebaudille.com/bar-scene-cantine/",
+        "https://brasseriebaudille.com/services-brasserie-baudille/location-de-tireuse-brasserie-baudille/"
+      ],
+      "extrait": "Blonde"
+    },
+    {
+      "n": "La Bonne Fabrique",
+      "changements": {
+        "contact": {
+          "site": "https://labonnefabrique.fr/",
+          "source": "https://labonnefabrique.fr/",
+          "verifieLe": "2026-12-27"
+        },
+        "beers": [
+          {
+            "type": "ipa",
+            "libelle": "La Baroude",
+            "url": "https://labonnefabrique.fr/brasserie/catalogue-bieres/"
+          },
+          {
+            "type": "blanche",
+            "libelle": "La Pinéa",
+            "url": "https://labonnefabrique.fr/brasserie/catalogue-bieres/"
+          },
+          {
+            "type": "autre",
+            "libelle": "La Sappeyarde",
+            "url": "https://labonnefabrique.fr/brasserie/catalogue-bieres/"
+          }
+        ]
+      },
+      "verifieLe": "2026-12-27",
+      "sources": [
+        "https://labonnefabrique.fr/",
+        "https://labonnefabrique.fr/brasserie/catalogue-bieres/"
+      ],
+      "extrait": "La Baroude"
+    },
+    {
+      "n": "La Rouget de Lisle",
+      "changements": {
+        "contact": {
+          "site": "https://larouget.com/",
+          "source": "https://shop.larouget.com/",
+          "verifieLe": "2026-12-27",
+          "tel": "03 84 85 09 18"
+        },
+        "beers": [
+          {
+            "type": "blonde",
+            "libelle": "Blonde",
+            "url": "https://larouget.com/nos-produits-bieres-artisanales-jurassiennes/"
+          },
+          {
+            "type": "blanche",
+            "libelle": "Blanche",
+            "url": "https://larouget.com/nos-produits-bieres-artisanales-jurassiennes/"
+          },
+          {
+            "type": "ambree",
+            "libelle": "Ambrée",
+            "url": "https://www.larouget.com/"
+          },
+          {
+            "type": "ipa",
+            "libelle": "IPA",
+            "url": "https://larouget.com/nos-produits-bieres-artisanales-jurassiennes/"
+          },
+          {
+            "type": "ipa",
+            "libelle": "NEIPA",
+            "url": "https://larouget.com/nos-produits-bieres-artisanales-jurassiennes/"
+          },
+          {
+            "type": "blonde",
+            "libelle": "Montbéliarde",
+            "url": "https://larouget.com/nos-produits-bieres-artisanales-jurassiennes/"
+          }
+        ]
+      },
+      "verifieLe": "2026-12-27",
+      "sources": [
+        "https://larouget.com/",
+        "https://shop.larouget.com/",
+        "https://larouget.com/nos-produits-bieres-artisanales-jurassiennes/",
+        "https://www.larouget.com/"
+      ],
+      "extrait": "Blonde"
+    },
+    {
+      "n": "Brasserie Alpaca",
+      "changements": {
+        "contact": {
+          "site": "https://www.brasseriealpaca.com/",
+          "source": "https://www.brasseriealpaca.com/",
+          "verifieLe": "2026-12-27"
+        },
+        "cat": 2,
+        "conf": "solide",
+        "note": "Vente directe à la brasserie le samedi de 10 h à 12 h 30, et en semaine pour retirer une commande sur rendez-vous, d'après son site. Aucune consommation sur place n'est citée.",
+        "src": "https://www.brasseriealpaca.com/distributeurs",
+        "beers": [
+          {
+            "type": "blonde",
+            "libelle": "Blonde",
+            "url": "https://www.brasseriealpaca.com/les-bieres"
+          },
+          {
+            "type": "ambree",
+            "libelle": "Ambrée",
+            "url": "https://www.brasseriealpaca.com/les-bieres"
+          },
+          {
+            "type": "blanche",
+            "libelle": "Blanche",
+            "url": "https://www.brasseriealpaca.com/les-bieres"
+          },
+          {
+            "type": "brune",
+            "libelle": "Brune",
+            "url": "https://www.brasseriealpaca.com/les-bieres"
+          },
+          {
+            "type": "ipa",
+            "libelle": "IPA",
+            "url": "https://www.brasseriealpaca.com/les-bieres"
+          },
+          {
+            "type": "autre",
+            "libelle": "Triple au Miel",
+            "url": "https://www.brasseriealpaca.com/les-bieres"
+          }
+        ]
+      },
+      "verifieLe": "2026-12-27",
+      "sources": [
+        "https://www.brasseriealpaca.com/",
+        "https://www.brasseriealpaca.com/distributeurs",
+        "https://www.brasseriealpaca.com/les-bieres"
+      ],
+      "extrait": "- en direct à la brasserie le samedi de 10h à 12h30"
+    },
+    {
+      "n": "La Bière de Groix",
+      "changements": {
+        "contact": {
+          "site": "https://www.bieresdegroix.com/",
+          "source": "https://www.bieresdegroix.com/contact",
+          "verifieLe": "2026-12-27",
+          "tel": "09 51 12 41 23"
+        },
+        "cat": 2,
+        "conf": "solide",
+        "note": "Boutique à la brasserie, dans la zone artisanale du Gripp, ouverte en semaine toute l'année, sauf entre Noël et le jour de l'An, d'après son site. Ni bar ni dégustation sur place n'y sont cités.",
+        "src": "https://www.bieresdegroix.com/boutique",
+        "horaires": [
+          {
+            "nature": "vente",
+            "lun": [
+              [
+                "10:00",
+                "12:00"
+              ],
+              [
+                "15:00",
+                "18:00"
+              ]
+            ],
+            "mar": [
+              [
+                "10:00",
+                "12:00"
+              ],
+              [
+                "15:00",
+                "18:00"
+              ]
+            ],
+            "mer": [
+              [
+                "10:00",
+                "12:00"
+              ],
+              [
+                "15:00",
+                "18:00"
+              ]
+            ],
+            "jeu": [
+              [
+                "10:00",
+                "12:00"
+              ],
+              [
+                "15:00",
+                "18:00"
+              ]
+            ],
+            "ven": [
+              [
+                "10:00",
+                "12:00"
+              ],
+              [
+                "15:00",
+                "18:00"
+              ]
+            ],
+            "sam": [],
+            "dim": [],
+            "periode": {
+              "du": "01-02",
+              "au": "12-24"
+            },
+            "source": "https://www.bieresdegroix.com/boutique",
+            "verifieLe": "2026-12-27"
+          },
+          {
+            "nature": "vente",
+            "lun": [],
+            "mar": [],
+            "mer": [],
+            "jeu": [],
+            "ven": [],
+            "sam": [],
+            "dim": [],
+            "periode": {
+              "du": "12-25",
+              "au": "01-01"
+            },
+            "source": "https://www.bieresdegroix.com/boutique",
+            "verifieLe": "2026-12-27",
+            "jusquau": "2027-01-01"
+          }
+        ],
+        "beers": [
+          {
+            "type": "ambree",
+            "libelle": "La GX ambrée",
+            "url": "https://www.bieresdegroix.com/la-biere-de-groix-ambree"
+          },
+          {
+            "type": "blonde",
+            "libelle": "La GX blonde",
+            "url": "https://www.bieresdegroix.com/la-biere-de-groix-blonde"
+          },
+          {
+            "type": "blanche",
+            "libelle": "GX Blanche",
+            "url": "http://www.bieresdegroix.com"
+          },
+          {
+            "type": "ipa",
+            "libelle": "La GX brute IPA",
+            "url": "http://www.bieresdegroix.com"
+          },
+          {
+            "type": "ambree",
+            "libelle": "La GX poivre",
+            "url": "https://www.bieresdegroix.com/le-projet"
+          }
+        ]
+      },
+      "verifieLe": "2026-12-27",
+      "sources": [
+        "https://www.bieresdegroix.com/",
+        "https://www.bieresdegroix.com/contact",
+        "https://www.bieresdegroix.com/boutique",
+        "https://www.bieresdegroix.com/la-biere-de-groix-ambree",
+        "https://www.bieresdegroix.com/la-biere-de-groix-blonde",
+        "http://www.bieresdegroix.com",
+        "https://www.bieresdegroix.com/le-projet"
+      ],
+      "extrait": "à la boutique de la brasserie"
+    },
+    {
+      "n": "Brasserie La Canya",
+      "changements": {
+        "contact": {
+          "site": "https://brasserielacanya.fr/",
+          "source": "https://brasserielacanya.fr/",
+          "verifieLe": "2026-12-27"
+        },
+        "beers": [
+          {
+            "type": "blonde",
+            "libelle": "Blonde",
+            "url": "https://brasserielacanya.fr/"
+          },
+          {
+            "type": "ipa",
+            "libelle": "IPA",
+            "url": "https://brasserielacanya.fr/"
+          },
+          {
+            "type": "blanche",
+            "libelle": "Blanche",
+            "url": "https://brasserielacanya.fr/service/"
+          },
+          {
+            "type": "ambree",
+            "libelle": "Ambrée",
+            "url": "https://brasserielacanya.fr/service/"
+          }
+        ]
+      },
+      "verifieLe": "2026-12-27",
+      "sources": [
+        "https://brasserielacanya.fr/",
+        "https://brasserielacanya.fr/service/"
+      ],
+      "extrait": "Blonde"
+    },
+    {
+      "n": "Brasserie Kachmar",
+      "changements": {
+        "contact": {
+          "site": "https://www.brasserie-kachmar.fr/",
+          "source": "https://www.brasserie-kachmar.fr/",
+          "verifieLe": "2026-12-27",
+          "tel": "06 49 84 78 91"
+        },
+        "beers": [
+          {
+            "type": "ambree",
+            "libelle": "Maât",
+            "url": "https://sites.google.com/view/brasserie-kachmar/les-bieres/les-permanentes"
+          },
+          {
+            "type": "blonde",
+            "libelle": "La Bière Dorée",
+            "url": "https://sites.google.com/view/brasserie-kachmar/les-bieres/les-permanentes"
+          },
+          {
+            "type": "blanche",
+            "libelle": "AlKhayyam",
+            "url": "https://sites.google.com/view/brasserie-kachmar/les-bieres/les-permanentes"
+          },
+          {
+            "type": "ipa",
+            "libelle": "Draco",
+            "url": "https://sites.google.com/view/brasserie-kachmar/les-bieres/les-permanentes"
+          },
+          {
+            "type": "stout",
+            "libelle": "Kachmar Black",
+            "url": "https://sites.google.com/view/brasserie-kachmar/les-bieres/les-permanentes"
+          },
+          {
+            "type": "autre",
+            "libelle": "Citra Session Ale",
+            "url": "https://sites.google.com/view/brasserie-kachmar/les-bieres/les-permanentes"
+          }
+        ]
+      },
+      "verifieLe": "2026-12-27",
+      "sources": [
+        "https://www.brasserie-kachmar.fr/",
+        "https://sites.google.com/view/brasserie-kachmar/les-bieres/les-permanentes"
+      ],
+      "extrait": "06 49 84 78 91"
+    },
+    {
+      "n": "Brasserie Two Dudes",
+      "changements": {
+        "contact": {
+          "site": "https://www.twodudes-brasserie.com/",
+          "source": "https://www.twodudes-brasserie.com/contact",
+          "verifieLe": "2026-12-27",
+          "tel": "06 88 81 61 39"
+        },
+        "d": "71",
+        "c": "Crêches-sur-Saône",
+        "lat": 46.244706,
+        "lon": 4.776885,
+        "addr": "811 route des Vignobles, 71680 Crêches-sur-Saône",
+        "coordPrecision": "address",
+        "cat": 1,
+        "conf": "solide",
+        "note": "Bar dans la brasserie le jeudi et le vendredi soir, et boutique du mercredi au samedi, avec bières à emporter, d'après son site. Repas de groupe sur réservation.",
+        "src": "https://www.twodudes-brasserie.com/bar",
+        "horaires": [
+          {
+            "nature": "vente",
+            "mer": [
+              [
+                "10:00",
+                "18:00"
+              ]
+            ],
+            "jeu": [
+              [
+                "10:00",
+                "18:00"
+              ]
+            ],
+            "ven": [
+              [
+                "10:00",
+                "18:00"
+              ]
+            ],
+            "sam": [
+              [
+                "10:00",
+                "18:00"
+              ]
+            ],
+            "source": "https://www.twodudes-brasserie.com/contact",
+            "remarque": "La boutique. Jours fériés et fermetures ponctuelles : la brasserie invite à consulter ses annonces ou à appeler.",
+            "verifieLe": "2026-12-27"
+          },
+          {
+            "nature": "accueil",
+            "jeu": [
+              [
+                "17:00",
+                "22:00"
+              ]
+            ],
+            "ven": [
+              [
+                "17:00",
+                "22:00"
+              ]
+            ],
+            "source": "https://www.twodudes-brasserie.com/bar",
+            "remarque": "Le bar. Le samedi, pas d'ouverture habituelle : groupes sur réservation.",
+            "verifieLe": "2026-12-27"
+          }
+        ],
+        "beers": [
+          {
+            "type": "lager",
+            "libelle": "Fresh is Best",
+            "url": "https://www.twodudes-brasserie.com/bieres/fresh-is-best"
+          },
+          {
+            "type": "blonde",
+            "libelle": "Phase I",
+            "url": "https://www.twodudes-brasserie.com/bieres/phase-i"
+          },
+          {
+            "type": "ambree",
+            "libelle": "Not So Nonne",
+            "url": "https://www.twodudes-brasserie.com/bieres/not-so-nonne"
+          },
+          {
+            "type": "ipa",
+            "libelle": "Little Mumbaï",
+            "url": "http://www.twodudes-brasserie.com"
+          },
+          {
+            "type": "brune",
+            "libelle": "Black Bull",
+            "url": "https://www.twodudes-brasserie.com/bieres"
+          },
+          {
+            "type": "blanche",
+            "libelle": "Prosit",
+            "url": "https://www.twodudes-brasserie.com/bieres"
+          }
+        ]
+      },
+      "verifieLe": "2026-12-27",
+      "sources": [
+        "https://www.twodudes-brasserie.com/",
+        "https://www.twodudes-brasserie.com/contact",
+        "https://www.twodudes-brasserie.com/bar",
+        "https://www.twodudes-brasserie.com/bieres/fresh-is-best",
+        "https://www.twodudes-brasserie.com/bieres/phase-i",
+        "https://www.twodudes-brasserie.com/bieres/not-so-nonne",
+        "http://www.twodudes-brasserie.com",
+        "https://www.twodudes-brasserie.com/bieres",
+        "https://data.geopf.fr/geocodage/search?q=811+Route+des+Vignobles+71680+Crêches-sur-Saône&limit=2"
+      ],
+      "extrait": "Oui, la boutique accueille les visiteurs du mercredi au samedi, de 10 h à 18 h."
+    },
+    {
+      "n": "La Gâtine",
+      "changements": {
+        "contact": {
+          "site": "https://biere-la-gatine.fr/",
+          "source": "http://www.biere-la-gatine.fr/",
+          "verifieLe": "2026-12-27",
+          "tel": "06 81 07 77 99"
+        },
+        "beers": [
+          {
+            "type": "blanche",
+            "libelle": "La Blanche",
+            "url": "https://biere-la-gatine.fr/gamme-classique/"
+          },
+          {
+            "type": "blonde",
+            "libelle": "La Blonde",
+            "url": "https://biere-la-gatine.fr/gamme-classique/"
+          },
+          {
+            "type": "ambree",
+            "libelle": "L’Ambrée",
+            "url": "https://biere-la-gatine.fr/gamme-classique/"
+          },
+          {
+            "type": "brune",
+            "libelle": "La Brune",
+            "url": "https://biere-la-gatine.fr/gamme-classique/"
+          },
+          {
+            "type": "ipa",
+            "libelle": "L’IPA",
+            "url": "https://biere-la-gatine.fr/gamme-classique/"
+          },
+          {
+            "type": "brune",
+            "libelle": "La Noël",
+            "url": "https://biere-la-gatine.fr/gamme-event/"
+          }
+        ]
+      },
+      "verifieLe": "2026-12-27",
+      "sources": [
+        "https://biere-la-gatine.fr/",
+        "http://www.biere-la-gatine.fr/",
+        "https://biere-la-gatine.fr/gamme-classique/",
+        "https://biere-la-gatine.fr/gamme-event/"
+      ],
+      "extrait": "06 81 07 77 99"
+    },
+    {
+      "n": "Les Ouailles du Luberon",
+      "changements": {
+        "contact": {
+          "site": "http://www.ouailles-luberon.fr",
+          "source": "http://www.ouailles-luberon.fr",
+          "verifieLe": "2026-12-27"
+        },
+        "note": "Fiche d'office de tourisme : brasserie bio au pied du Luberon, bières en bouteilles de 33 cl et 75 cl et en fûts. Vente à la propriété, sur les marchés, en ligne, Click & Collect et retrait à la ferme. Aucune dégustation ni consommation sur place n'est citée."
+      },
+      "verifieLe": "2026-12-27",
+      "sources": [
+        "http://www.ouailles-luberon.fr"
+      ],
+      "extrait": "CHEVAL-BLANC"
+    },
+    {
+      "n": "Brasserie Longue Vie",
+      "changements": {
+        "d": "07",
+        "c": "Saint-Félicien",
+        "addr": "25 impasse du Couvent, 07410 Saint-Félicien",
+        "lat": 45.086939,
+        "lon": 4.628389,
+        "coordPrecision": "address",
+        "cat": 1,
+        "conf": "solide",
+        "src": "https://longue-vie.fr/le-bar/",
+        "note": "Bar et boutique dans la brasserie, ouverts toute l'année d'après son site : ses bières à la pression ou à emporter, boissons sans alcool et petite restauration maison.",
+        "contact": {
+          "tel": "06 40 47 57 68",
+          "site": "https://longue-vie.fr/",
+          "source": "https://longue-vie.fr/",
+          "verifieLe": "2026-12-27"
+        },
+        "horaires": [
+          {
+            "nature": "accueil",
+            "ven": [
+              [
+                "10:00",
+                "22:00"
+              ]
+            ],
+            "periode": {
+              "du": "04-01",
+              "au": "04-30"
+            },
+            "source": "https://longue-vie.fr/le-bar/",
+            "verifieLe": "2026-12-27",
+            "remarque": "Bar et boutique. Hors de ces heures, vente sur rendez-vous."
+          },
+          {
+            "nature": "accueil",
+            "jeu": [
+              [
+                "16:00",
+                "22:00"
+              ]
+            ],
+            "ven": [
+              [
+                "10:00",
+                "22:00"
+              ]
+            ],
+            "periode": {
+              "du": "05-01",
+              "au": "06-30"
+            },
+            "source": "https://longue-vie.fr/le-bar/",
+            "verifieLe": "2026-12-27",
+            "remarque": "Bar et boutique. Hors de ces heures, vente sur rendez-vous."
+          },
+          {
+            "nature": "accueil",
+            "jeu": [
+              [
+                "16:00",
+                "22:00"
+              ]
+            ],
+            "ven": [
+              [
+                "10:00",
+                "22:00"
+              ]
+            ],
+            "sam": [
+              [
+                "16:00",
+                "22:00"
+              ]
+            ],
+            "periode": {
+              "du": "07-01",
+              "au": "08-31"
+            },
+            "source": "https://longue-vie.fr/le-bar/",
+            "verifieLe": "2026-12-27",
+            "remarque": "Bar et boutique. Hors de ces heures, vente sur rendez-vous."
+          },
+          {
+            "nature": "accueil",
+            "ven": [
+              [
+                "09:00",
+                "12:00"
+              ]
+            ],
+            "periode": {
+              "du": "09-01",
+              "au": "03-31"
+            },
+            "source": "https://longue-vie.fr/le-bar/",
+            "verifieLe": "2026-12-27",
+            "remarque": "Bar et boutique. Hors de ces heures, vente sur rendez-vous."
+          }
+        ],
+        "beers": [
+          {
+            "type": "blonde",
+            "libelle": "Minouche",
+            "url": "https://longue-vie.fr/bieres/"
+          },
+          {
+            "type": "ipa",
+            "libelle": "Tombée du ciel",
+            "url": "https://longue-vie.fr/bieres/"
+          },
+          {
+            "type": "blanche",
+            "libelle": "Sun",
+            "url": "https://longue-vie.fr/bieres/"
+          },
+          {
+            "type": "blonde",
+            "libelle": "Praise the Lord",
+            "url": "https://longue-vie.fr/bieres/"
+          },
+          {
+            "type": "ambree",
+            "libelle": "Golden Brown",
+            "url": "https://longue-vie.fr/bieres/"
+          },
+          {
+            "type": "stout",
+            "libelle": "Blackbird",
+            "url": "https://longue-vie.fr/bieres/"
+          }
+        ]
+      },
+      "verifieLe": "2026-12-27",
+      "sources": [
+        "https://longue-vie.fr/le-bar/",
+        "https://longue-vie.fr/",
+        "https://longue-vie.fr/bieres/",
+        "https://data.geopf.fr/geocodage/search?q=25+Impasse+du+Couvent+07410+Saint-Félicien&limit=2",
+        "https://recherche-entreprises.api.gouv.fr/search?q=829186808"
+      ],
+      "extrait": "dans notre bar au coeur de la brasserie"
+    },
+    {
+      "n": "Hoodo",
+      "changements": {
+        "d": "69",
+        "c": "Tarare",
+        "addr": "1 avenue Édouard Herriot, 69170 Tarare",
+        "lat": 45.893248,
+        "lon": 4.439396,
+        "coordPrecision": "address",
+        "cat": 1,
+        "conf": "solide",
+        "src": "https://hoodo.fr/qui-sommes-nous/",
+        "note": "Brasserie et restaurant à Tarare depuis 2022, d'après son site : on y mange avec ses bières et on en achète à emporter. Visite de la brasserie et du chai à barriques sur rendez-vous. Aucun horaire publié.",
+        "contact": {
+          "tel": "04 22 91 71 65",
+          "site": "https://hoodo.fr/",
+          "source": "https://hoodo.fr/contact/",
+          "verifieLe": "2026-12-27"
+        },
+        "beers": [
+          {
+            "type": "blonde",
+            "libelle": "Loreleï",
+            "url": "https://hoodo.fr/bieres-artisanales-classiques/"
+          },
+          {
+            "type": "blanche",
+            "libelle": "Natural Mystic",
+            "url": "https://hoodo.fr/bieres-artisanales-classiques/"
+          },
+          {
+            "type": "ipa",
+            "libelle": "New Noise",
+            "url": "https://hoodo.fr/bieres-artisanales-classiques/"
+          },
+          {
+            "type": "ipa",
+            "libelle": "Lullaby",
+            "url": "https://hoodo.fr/bieres-artisanales-classiques/"
+          },
+          {
+            "type": "ipa",
+            "libelle": "La Bonne étoile",
+            "url": "https://hoodo.fr/bieres-artisanales-classiques/"
+          },
+          {
+            "type": "sour",
+            "libelle": "Acid Is Back",
+            "url": "https://hoodo.fr/bieres-artisanales-classiques/"
+          }
+        ]
+      },
+      "verifieLe": "2026-12-27",
+      "sources": [
+        "https://hoodo.fr/qui-sommes-nous/",
+        "https://hoodo.fr/",
+        "https://hoodo.fr/contact/",
+        "https://hoodo.fr/bieres-artisanales-classiques/",
+        "https://data.geopf.fr/geocodage/search?q=1+Avenue+Edouard+Herriot+69170+Tarare&limit=2"
+      ],
+      "extrait": "la brasserie pose ses valises à Tarare"
+    }
+  ]
+}
