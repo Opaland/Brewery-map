@@ -144,7 +144,11 @@ export function messageDeploiement(executions: Execution[] | null | 'indisponibl
   // crochet criait à l'échec pendant que la CI attendait (vu le 27/12, S621).
   const enCours = (e: Execution): boolean => e.conclusion === null || e.conclusion === ''
   const resume = executions.map((e) => `${e.name}: ${enCours(e) ? 'en cours' : String(e.conclusion)}`).join(' · ')
-  const rouge = executions.some((e) => !enCours(e) && e.conclusion !== 'success')
+  // Le plus récent d'abord : le dernier run terminé fait foi (S626). « Un des
+  // trois est rouge » criait encore après la réparation (27/12), et sur un run
+  // annulé parce qu'un plus récent l'avait remplacé.
+  const dernier = executions.find((e) => !enCours(e) && e.conclusion !== 'cancelled')
+  const rouge = dernier !== undefined && dernier.conclusion !== 'success'
   return auDemarrage(
     rouge
       ? `⚠ Déploiement de main EN ÉCHEC — ${resume}. Ne rien empiler dessus : corriger d’abord (voir AGENTS.md, §9 « Ce qui vaut arrêt »).`
