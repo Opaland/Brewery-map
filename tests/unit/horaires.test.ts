@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { grillesAMontrer, ceSoir, etatAuMoment, formaterCreneaux, JOURS, ouvertLe, ouvertLeSoir, prochainJour, ouvertMaintenant, etatPourLaListe, etatDeLaLigne, natureEnTete, phraseFerme, phraseInconnu, phraseProchaine, prochaineOuverture, type Horaires } from '../../src/core/horaires'
+import { grillesAMontrer, ceSoir, etatAuMoment, formaterCreneaux, JOURS, ouvertLe, ouvertLeSoir, prochainJour, ouvertMaintenant, etatPourLaListe, etatDeLaLigne, natureEnTete, phraseEtatInconnu, phraseFerme, phraseInconnu, phraseProchaine, prochaineOuverture, type Horaires } from '../../src/core/horaires'
 import { validerBrasseries, type Brasserie } from '../../src/core/schema'
 import { choisirLangue } from '../../src/i18n'
 import brutes from '../../data/breweries.json'
@@ -670,6 +670,9 @@ describe('S431 (#456) : un jour ouvert sans heures s’annonce', () => {
     expect(phraseProchaine(semaine({ dim: undefined, ven: [['17:00', '21:00']], remarque: 'Sur rendez-vous.' }), 'accueil', plusTot)).toBe(
       'Prochain jour ouvert connu : jeudi, heures non précisées par la source, sous réserve ; les jours d’avant ne sont pas précisés. Prochaine heure connue : vendredi à 17 h, sous réserve.',
     )
+    // Ce jour-là n'est pas dit non plus (S601) : le jeudi ouvert passe quand même avant le vendredi.
+    const samediTu = semaine({ sam: undefined, ven: [['17:00', '21:00']] })
+    expect(phraseEtatInconnu(ouvertMaintenant(samediTu, plusTot), samediTu, 'accueil', plusTot)).toContain('jeudi, heures non précisées par la source')
     // La ligne de liste ne dit pas « ouvre vendredi » : elle ouvre jeudi.
     expect(etatPourLaListe(h, plusTot)).toBe('Fermé au public maintenant · ouverture connue : vendredi à 17 h')
   })

@@ -29,6 +29,7 @@ fait échouer la porte (`tests/unit/livraison.test.ts`).
 | 14 | Passer le téléphone en thème sombre, puis en anglais | La page suit le thème ; l'interface passe en anglais, les fiches restent citées en français | Les tests posent ces réglages par l'émulation, pas par ceux du téléphone | `src/i18n.ts` |
 | 15 | Texte du téléphone au plus grand | Rien ne se chevauche ; la première brasserie reste atteignable | Les tests doublent la taille du texte de la page (`audit.spec.ts`) ; le réglage du système passe par d'autres chemins (Android : échelle des polices ; iPhone : Dynamic Type) | `tests/e2e/audit.spec.ts` |
 | 16 | Après une nouvelle publication, rouvrir l'application déjà ouverte au moins une fois | Le bandeau « Une nouvelle version de Mousse de Poche est prête. » propose « Recharger » ; jamais à la première visite | La mise à jour du service worker installé se joue entre deux ouvertures réelles | `src/MiseAJour.tsx` |
+| 17 | Taper « près de Lyon » dans la recherche, clavier ouvert | « Partir de Lyon (69) » se voit sans fermer le clavier ; le toucher mène à une liste autour de Lyon | Les navigateurs de test n'ouvrent pas de clavier : il pourrait cacher le bouton (S622) | `src/App.tsx` |
 
 ## Les essais
 

@@ -21,6 +21,7 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 #### Nouveauté feature
 
 - S578 : une fermeture de fêtes annoncée par la brasserie passe devant ses heures ordinaires, puis s'efface : 25 fiches ne disent plus « ouvert » à tort pendant les fêtes. L'Agrivoise a ses premières heures ; celles des 3 Loups sont corrigées.
+- S622 : « une brasserie près de Lyon », « Quimpr » ou « brasseries Ardèche » ne laissent plus une liste vide : l'écran propose de partir de Lyon, de Quimper, ou d'ouvrir l'Ardèche.
 - S649 : dans « Ma tournée », l'image et le fichier GPX sont côte à côte ; ce qu'ils contiennent est dans un repli, la réserve sur le départ reste à la vue.
 - S648 : une adresse inconnue du site rend une page en français qui ramène à l'application, au lieu de celle de GitHub, en anglais.
 - S646 : une visite retirée par erreur se remet, à son jour ; le jour se lit sous les actions.
@@ -82,6 +83,7 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 - S625 : quatre tests qui échouaient sous Safari, sans défaut de l'application, sont corrigés ou sautés avec leur raison.
 
 - S552 : `controler` relit l'extrait d'une proposition sur les pages de ses sources ; il ne le faisait que pour les fiches nouvelles, et un extrait reformulé passait « sans écart ».
+- S627 : les tests de l'écran à trois zones ne rougissent plus Firefox, sans défaut de l'application.
 
 #### Nouveauté technical enabler
 
