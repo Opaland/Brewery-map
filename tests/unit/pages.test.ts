@@ -1,10 +1,9 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { DOSSIER, pagesDepartements } from '../../build/pages-departements'
+import { pagesDepartements } from '../../build/pages-departements'
 import { propositionSchema } from '../../src/core/curation'
 import {
   ADRESSE_PUBLIQUE,
-  DOSSIER_DES_BRASSERIES,
   donneesStructurees,
   echapper,
   identifiantDAdresse,

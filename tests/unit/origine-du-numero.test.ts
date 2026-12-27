@@ -12,7 +12,7 @@ const base = { ...LIGNES_REELLES[0], fermee: undefined } as unknown as Brasserie
 const contact = (c: Partial<NonNullable<Brasserie['contact']>>) => ({ tel: '03 81 00 00 00', source: 'https://www.doubs.travel/x', verifieLe: '2026-12-01', ...c })
 const html = (b: Brasserie) =>
   renderToStaticMarkup(
-    createElement(Fiche, { brasserie: b, favori: false, onBasculerFavori: rien, visite: undefined, onBasculerVisite: rien, note: '', onEcrireNote: rien, onImprimer: rien, onRefermer: rien }),
+    createElement(Fiche, { brasserie: b, favori: false, onBasculerFavori: rien, visite: undefined, retiree: undefined, onBasculerVisite: rien, note: '', onEcrireNote: rien, onImprimer: rien, onRefermer: rien }),
   ).replace(/<[^>]*>/g, '')
 
 describe('d’où vient le numéro (S560, #257)', () => {
