@@ -34,6 +34,26 @@ it('S454 : la bande de l’en-tête des pages statiques a le cuivre de l’en-t�
   expect([...regle.matchAll(/#[0-9a-f]{3,8}/g)].every((m) => m[0] === fin)).toBe(true)
 })
 
+it('S505 : « plus de contraste » y change les mêmes jetons, aux mêmes valeurs, en-tête compris', () => {
+  const appli = readFileSync('src/index.css', 'utf8')
+  const pages = readFileSync('public/pages.css', 'utf8')
+  const lire = (css: string, tete: string) => {
+    const i = css.indexOf(tete)
+    expect(i, tete).toBeGreaterThan(-1)
+    return new Map([...css.slice(i, css.indexOf('}', i)).matchAll(/(--[a-z0-9-]+):\s*([^;]+);/g)].map((m) => [m[1], m[2]]))
+  }
+  for (const tete of ['@media (prefers-contrast: more) {\n  :root {', '@media (prefers-contrast: more) and (prefers-color-scheme: dark) {\n  :root {']) {
+    const [a, p] = [lire(appli, tete), lire(pages, tete)]
+    // Un jeton que les pages emploient et que l'application change y change aussi.
+    const attendus = [...a].filter(([nom]) => pages.includes(`${nom}: `))
+    expect(attendus.length).toBeGreaterThan(2)
+    expect([...p].sort()).toEqual(attendus.sort())
+  }
+  const bande = /@media \(prefers-contrast: more\) \{ header \{([^}]*)\}/.exec(pages)?.[1] ?? ''
+  const fin = lire(appli, '@media (prefers-contrast: more) {\n  :root {').get('--entete-fin')
+  expect([...bande.matchAll(/#[0-9a-f]{6}/g)].map((m) => m[0])).toEqual([fin, fin])
+})
+
 
 const luminance = (hex: string) => {
   const [r, g, b] = [1, 3, 5].map((i) => {

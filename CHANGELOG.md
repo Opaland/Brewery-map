@@ -20,6 +20,7 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 
 #### Nouveauté feature
 
+- S507 : dans un département, choisir un départ en fait sortir ; un bouton dit « Quitter le département … ».
 - S488 : à la première visite, l'écran demande « Par où commencer ? » (autour de moi, une commune, un département, un nom) au lieu de compter les distances depuis Brignais ; sans départ choisi, la liste d'une recherche se range par nom, sans distance.
 
 ### Moteur
@@ -34,6 +35,7 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 
 #### Nouveauté feature
 
+- S505 : qui demande plus de contraste à son appareil lit chaque texte à 7:1 ; en couleurs forcées, les catégories gardent leur couleur.
 - S405 : « Y aller » à pied, à vélo, en transports ou en voiture.
 - S500 : une fiche « À confirmer » invite la brasserie à dire ce qu'on peut faire chez elle ; le signalement recopie les bières de la fiche.
 - S407 : la tournée se télécharge en GPX pour une application de vélo ou de randonnée, et dit les jours où toutes ses étapes sont annoncées ouvertes.
@@ -70,6 +72,8 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 
 #### Nouveauté bug
 
+- S508 : « Y aller » et la tournée préviennent quand l'adresse n'est pas située sur la carte ; la barre du navigateur a la couleur de l'en-tête.
+- S506 : un build refusé donne la raison, et non « dist/assets introuvable » (développement).
 - S504 : sur iPhone, « Recharger la page » fait revenir la carte ou les brasseries d'OpenStreetMap coupées par le réseau.
 - S503 : sur iPhone, refermer une fiche ne ramène plus en haut de la page ; sous Safari sur ordinateur, les filtres ne sont plus coupés entre deux colonnes.
 - S502 : la description de la lecture du fichier des communes dit vrai (aucun changement à l'écran).

@@ -31,11 +31,25 @@ export function empreinteDuPrecache(
 }
 
 export function precacheServiceWorker(): Plugin {
+  let ecrit = false
+  let dist = path.resolve('dist')
   return {
     name: 'mousse-precache-sw',
     apply: 'build',
+    configResolved(config) {
+      dist = path.resolve(config.root, config.build.outDir)
+    },
+    buildStart() {
+      ecrit = false
+    },
+    writeBundle() {
+      ecrit = true
+    },
     async closeBundle() {
-      const dist = path.resolve('dist')
+      // `closeBundle` passe même après un échec. Sans cette garde, « dist/assets
+      // introuvable » remplaçait le message de la garde qui avait refusé, une
+      // fiche invalide par exemple (S506, #442).
+      if (!ecrit) return
       const assets = (await readdir(path.join(dist, 'assets'))).sort()
       const fichiers = [
         './',

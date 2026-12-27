@@ -59,7 +59,7 @@ test.describe('la fiche détaillée (Cédric)', () => {
     await expect(fiche.getByTestId('fiche-avertissement')).toHaveCount(0)
     // S268 : sans position à l'adresse, au centre IGN de sa commune ; dit en
     // une phrase, avec la commune (S308).
-    await expect(fiche.getByTestId('fiche-precision')).toHaveText('Sur la carte, le point est le centre de Chaussan, pas la brasserie.')
+    await expect(fiche.getByTestId('fiche-precision')).toHaveText('Sur la carte, le point est le centre de Chaussan, pas la brasserie. L’itinéraire cherche l’adresse écrite, que cette carte ne situe pas : vérifiez dans l’application choisie où il mène avant de partir.')
     await expect(fiche).toContainText("44 chemin de Chavagneux, 69440 Chaussan")
   })
 

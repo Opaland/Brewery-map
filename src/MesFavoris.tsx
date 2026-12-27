@@ -9,6 +9,7 @@ import { ImageTournee } from './ImageTournee'
 import { texteDesFavoris } from './core/favoris-texte'
 import { usePartage } from './partager'
 import type { Brasserie } from './core/schema'
+import { etapesAVerifier } from './core/tournee'
 
 /** Seuil de présentation (AGENTS.md §2) : plus long qu'un double toucher (300 ms au plus sur Android), trop court pour gêner. */
 const DELAI_AVANT_OUI_MS = 700
@@ -183,6 +184,7 @@ export function CarnetGarde({
   // Effacer se confirme : un toucher de travers ne doit pas coûter tous les
   // favoris (revue Marie S9).
   const [confirmer, setConfirmer] = useState(false)
+  const aVerifier = etapesAVerifier(tournee?.fiches ?? [])
   // « Oui, tout effacer » attend un instant (S563) : au doigt, le navigateur
   // recale le toucher sur le bouton voisin, et le second d'un double toucher
   // effaçait tout.
@@ -233,6 +235,12 @@ export function CarnetGarde({
           <p className="champ-aide" data-testid="tournee-retour">
             {t(PHRASE_DU_RETOUR)}
           </p>
+          {/* Le lien envoie des lieux que la carte n'a pas situés : le dire avant lui (S508, Hugo). */}
+          {aVerifier.length > 0 && (
+            <p className="champ-aide" data-testid="tournee-a-verifier">
+              {t('À vérifier dans Google Maps avant de partir, car cette carte n’en situe pas l’adresse : {liste}.', { liste: aVerifier.map((b) => b.n).join(', ') })}
+            </p>
+          )}
           <LienExterne className="bouton-lien" href={tournee.lien} testid="tournee-lien">
             {t('Ouvrir la tournée dans Google Maps')}
           </LienExterne>
