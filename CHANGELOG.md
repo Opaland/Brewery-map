@@ -49,6 +49,8 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 
 #### Nouveauté bug
 
+- S624 : un jour que la source dit ouvert, sans donner d'heures, n'est plus annoncé « pas précisé » : la fiche le dit ouvert, puis donne la prochaine heure connue.
+
 - S608 : chercher « Nice », « Rennes » ou « Alès » ne ramène plus les brasseries de Denicé, de Varennes ou de Malestroit.
 - S602 : onze brasseries cessées d'après le registre SIRENE sont dites fermées.
 - S600 : une brasserie fermée ne se dit plus « À confirmer », ni dans la liste, ni sur la carte ; sa fiche le rappelle avant l'itinéraire.
@@ -61,6 +63,9 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 ### Moteur
 
 #### Nouveauté bug
+
+- S626 : l'alerte « Déploiement de main EN ÉCHEC » au démarrage ne tombe plus quand `main` a été réparée depuis, ni sur un run annulé.
+- S625 : quatre tests qui échouaient sous Safari, sans défaut de l'application, sont corrigés ou sautés avec leur raison.
 
 - S552 : `controler` relit l'extrait d'une proposition sur les pages de ses sources ; il ne le faisait que pour les fiches nouvelles, et un extrait reformulé passait « sans écart ».
 
