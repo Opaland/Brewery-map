@@ -1,5 +1,5 @@
 /**
- * La garde de `data/` (S230), en CI à chaque push et chaque PR :
+ * La garde de `data/` (S230), en CI à chaque envoi sur une PR et sur `main` :
  *
  *   npx tsx outils/garde-donnees.ts
  *

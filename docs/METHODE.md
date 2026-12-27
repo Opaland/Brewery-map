@@ -86,6 +86,9 @@ Ce que BMAD n'a pas et qu'on garde :
    - SPRINTS.md et BACKLOG.md mis à jour.
 5. **Apprendre** : une rétrospective à la fin de chaque epic.
 
+**Sans story** : une relance de département qui ne livre que des données
+(`AGENTS.md` §10bis, choix de Cédric du 26/12).
+
 ## 4. Où BMAD et CLAUDE.md se heurtent, et qui gagne
 
 - **BMAD laisse l'agent livrer seul.** Ici, une story de données ne livre

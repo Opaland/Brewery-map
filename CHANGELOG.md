@@ -20,6 +20,7 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 
 #### Nouveauté feature
 
+- S573 : 27 brasseries quittent « À confirmer », d'après une phrase de leur propre site : on y achète (15), on y boit (6), ou les deux (6). Cinq gagnent leurs horaires, et St Rieul dit sa fermeture jusqu'au 3 janvier. Kanaha Beer (Biscarrosse) est fermée définitivement après un incendie.
 - S572 : 305 brasseries de plus ont leurs bières, lues sur leur propre site ; 508 fiches sur 981 en ont, contre 203.
 - S571 : 40 brasseries de plus ont leurs horaires, lus sur leur propre site.
 - S570 : 112 brasseries de plus ont leur téléphone, lu sur leur propre site.
@@ -50,6 +51,11 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 - S570 : `outils/contacts-du-site.ts` lit les téléphones sans agent ; `controler` lit douze sites à la fois (119 lignes en 20 secondes, plus de deux minutes avant).
 - S559 : les textes anglais (22 Ko compressés) ne se téléchargent plus que pour un navigateur en anglais ; le premier écran passe de 208 à 186 Ko, budget abaissé à 205 000 octets. Un fichier de l'application déjà gardé par l'appareil s'ouvre sans attendre le réseau.
 - S555 : la CI ne lance plus qu'un run par PR, au lieu de deux identiques.
+- S623 : dans le choix d'une commune, l'aide ne dit plus « Entrée cherche dans toute la France » quand une commune est déjà active ; un avertissement de GitHub sur un run vert reste au journal.
+- S621 : un seul run de CI par envoi sur une PR, au lieu de deux ; Safari et Firefox, informatifs, seulement sur `main` ; au démarrage, un run en file n'est plus dit « en échec ».
+- S620 : un lancement de l'IA garde une seule date et refuse, avant tout appel, un second lancement le même jour ; la vérification de l'âge est lue comme par un navigateur, redirection vers « www. » comprise ; « vente à la ferme » n'est plus lu « fermé ».
+- S510 : dans un worktree, la porte avant commit juge ce worktree ; elle jugeait le dossier d'origine.
+- S489 : l'état de reprise de `CLAUDE.md` ne garde que l'état courant ; pas de story pour une relance de département qui ne livre que des données.
 - S488 : les tests de bout en bout partent d'un départ explicite, posé par la fixture commune.
 - S550 : les sources déjà notées se relisent sans agent (`outils/recontrole.ts`) ; premier rapport, `curation/RECONTROLE.md` : sur 935 fiches, 16 sources introuvables, 3 sites muets, 8 pages qui ne nomment plus la brasserie.
 

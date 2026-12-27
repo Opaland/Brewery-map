@@ -10,12 +10,10 @@
 // plante pendant un commit, le commit est refusé, avec la raison.
 import { spawnSync } from 'node:child_process'
 import { existsSync, readFileSync } from 'node:fs'
+import { join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const nom = process.argv[2] ?? ''
-const racine = fileURLToPath(new URL('../..', import.meta.url))
-const tsx = fileURLToPath(new URL('../../node_modules/tsx/dist/cli.mjs', import.meta.url))
-const outil = fileURLToPath(new URL('../../outils/crochet.ts', import.meta.url))
 
 let entree = ''
 try {
@@ -23,6 +21,34 @@ try {
 } catch {
   // Pas d'entrée (SessionStart) : rien à lire.
 }
+
+// L'arbre où la commande va tourner. Claude Code lance le crochet du dossier
+// du projet, même quand la session travaille dans un worktree : la porte
+// jugeait alors l'arbre d'origine, et un commit du worktree passait sur la
+// foi d'un autre code (vu le 27/12, S510). Un worktree du même dépôt se
+// reconnaît à son dossier git commun ; tout autre dossier garde la racine.
+const ici = fileURLToPath(new URL('../..', import.meta.url))
+const git = (dossier, ...args) => {
+  // Sans GIT_DIR ni GIT_WORK_TREE : posés, ils répondraient pour un autre dossier.
+  const env = Object.fromEntries(Object.entries(process.env).filter(([cle]) => !/^GIT_(DIR|WORK_TREE|COMMON_DIR)$/.test(cle)))
+  const r = spawnSync('git', ['-C', dossier, 'rev-parse', '--path-format=absolute', ...args], { encoding: 'utf8', env })
+  return r.status === 0 ? r.stdout.trim() : undefined
+}
+const arbreDeLaCommande = () => {
+  let cwd
+  try {
+    cwd = JSON.parse(entree)?.cwd
+  } catch {
+    return ici
+  }
+  if (typeof cwd !== 'string' || !existsSync(cwd)) return ici
+  const commun = git(cwd, '--git-common-dir')
+  if (commun === undefined || commun !== git(ici, '--git-common-dir')) return ici
+  return git(cwd, '--show-toplevel') ?? ici
+}
+const racine = arbreDeLaCommande()
+const tsx = join(racine, 'node_modules', 'tsx', 'dist', 'cli.mjs')
+const outil = join(racine, 'outils', 'crochet.ts')
 
 // Porte en panne : toute commande qui mentionne un commit est refusée,
 // quelle que soit son écriture (`git -C . commit`, S306). Plus large que
@@ -48,8 +74,37 @@ const refuserLeCommit = (raison) => {
   process.exit(0)
 }
 
+// Un commit écrit `cd ailleurs && git commit` ou `git -C ailleurs commit`
+// vise un autre arbre du dépôt que celui qu'on juge : refusé, avec la raison
+// (revue adverse S510). Un chemin que le shell calcule (`$X`, `~`) n'est pas
+// lu ; un autre dépôt n'est pas l'affaire de cette porte.
+const autreArbreVise = () => {
+  let depart = ici
+  try {
+    depart = JSON.parse(entree)?.cwd ?? ici
+  } catch {
+    return undefined
+  }
+  const cibles = commandeLue().matchAll(/(?:(?:^|[\s;&|(])(?:cd|pushd|Set-Location)|\s-C)\s+(?:"([^"]+)"|'([^']+)'|([^\s;&|)]+))/g)
+  for (const [, a, b, c] of cibles) {
+    const dossier = resolve(String(depart), a ?? b ?? c)
+    if (!existsSync(dossier)) continue
+    const commun = git(dossier, '--git-common-dir')
+    if (commun === undefined || commun !== git(ici, '--git-common-dir')) continue
+    const arbre = git(dossier, '--show-toplevel')
+    if (arbre !== undefined && arbre !== git(racine, '--show-toplevel')) return arbre
+  }
+  return undefined
+}
+if (nom === 'porte-avant-commit' && /\bcommit\b/.test(commandeLue())) {
+  const vise = autreArbreVise()
+  if (vise !== undefined) {
+    refuserLeCommit(`Porte avant commit : la commande vise ${vise}, la porte jugerait ${racine}. Se placer d'abord dans cet arbre (un \`cd\` à part), puis committer.`)
+  }
+}
+
 if (!existsSync(tsx) || !existsSync(outil)) {
-  refuserLeCommit('Porte avant commit : impossible de la lancer, node_modules/tsx est absent. Lancer `npm ci`.')
+  refuserLeCommit(`Porte avant commit : impossible de la lancer, node_modules/tsx est absent de ${racine}. Y lancer \`npm ci\`.`)
 }
 
 const r = spawnSync(process.execPath, [tsx, outil, nom], {

@@ -3602,3 +3602,30 @@ Lot `curation/s571-horaires.json` : 40 grilles lues sur les sites déjà notés,
 ## S572 — Les bières que la brasserie présente sur son site *(27/12, règles de Cédric du 18/10 et du 21/10 ; `docs/stories/S572.md`)*
 
 Lot `curation/s572-bieres.json` : 305 fiches, de deux à six bières chacune, lues sur les pages « nos bières » de 510 sites. Chaque nom et chaque style est retrouvé dans un extrait de la page par le code (règles de S428). Quand seul le nom dit le style, il compte s'il ouvre ou ferme ce nom (« La Chambord Blonde », « Blonde des Alpilles »), pas au milieu (« La Blanche Neige »). `controler` relit aussi le nom des bières d'un lot de sprint. À l'écran, le style ne se répète plus après un nom qui le dit (« Blonde · Blonde »), et une page d'accueil n'est plus appelée « page des bières ».
+
+## S510 — La porte avant commit juge l'arbre du commit *(27/12)*
+
+Claude Code lance les crochets du dossier du projet, même quand la session travaille dans un worktree : la porte jugeait l'arbre d'origine, et le premier commit de S488 est passé sur la foi d'un autre code (deux tests rouges, vus ensuite par la CI). `.claude/hooks/crochet.mjs` lit le dossier de la commande et, si c'est un worktree du même dépôt, y lance ses outils. Story : `docs/stories/S510.md`.
+
+## S489 — La méthode allégée *(27/12)*
+
+Choix de Cédric du 26/12, « Les deux ». L'état de reprise de `CLAUDE.md` était un journal de 42 Ko, relu à chaque session : il ne garde que l'état courant (ce qui attend Cédric, les suites, les pièges, où lire quoi), et un test borne sa longueur et refuse les entrées datées. Le passé reste ici, dans `CHANGELOG.md` et dans git. Une relance de département qui ne livre que des données n'a plus de story (`AGENTS.md` §10bis, `docs/ROUTINE.md`). Story : `docs/stories/S489.md`.
+
+## S620 — Les outils de l'IA : restes des code reviews *(27/12, #404, #410, #427, #484)*
+
+Un lancement garde une seule date, même à minuit ; un second lancement le même jour s'arrête avant d'appeler Claude ; la vérification de l'âge est lue par `jsdom`, comme un navigateur, au lieu d'expressions régulières, et un site qui mène à son « www. » se relit (biere-leman.com) ; « vente à la ferme » n'est plus lu « fermé ». Le test exécute l'étape même des workflows. Story : `docs/stories/S620.md`.
+
+## S621 — Un seul run de CI par envoi *(27/12)*
+
+La file de CI bloquait toutes les sessions : chaque envoi sur une PR passait deux fois la même chaîne, avec Safari et Firefox informatifs à chaque fois (environ 41 minutes de machine, dont 6 utiles au merge). `ci.yml` ne part plus que sur une PR ou sur `main`, et les navigateurs informatifs seulement sur `main` ou à la main. Les lignes exigées ne changent pas. Story : `docs/stories/S621.md`.
+
+## S623 — Petits restes des code reviews *(27/12, #367)*
+
+Dans le choix d'une commune, « Entrée cherche dans toute la France » disparaît quand une commune est active aux flèches : Entrée la choisit. Un avertissement de `gh` sur un run vert des workflows de l'IA reste dans le journal. Un commentaire et un import remis à leur place.
+
+## S573 — « À confirmer » : ce que le site dit pourtant *(27/12, règles de Cédric du 18/10, du 21/10 et du 26/12 ; `docs/stories/S573.md`)*
+
+Lot `curation/s573-sur-place.json` : 27 fiches quittent « À confirmer » (344 →
+317), cinq gagnent leurs horaires, une brasserie est fermée (Kanaha Beer).
+Chaque catégorie tient à une phrase du site de la brasserie, relue par
+`controler` ; les visites sur réservation seulement restent « À confirmer ».

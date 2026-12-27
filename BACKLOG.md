@@ -456,7 +456,6 @@ chacun demande une décision ou une vérification de source.
   - Les actions officielles sont fixées par tag (`@v4`), pas par SHA ;
     `deploy-pages` tourne avec `id-token: write`. Fixer par SHA et laisser
     Dependabot (`github-actions`) les tenir à jour.
-  - ~~`push` sur toutes les branches plus `pull_request`~~ : fait en S555.
   - `mutation.yml` installe Stryker par `npm install --no-save` : ses
     dépendances ne sont pas verrouillées (job en lecture seule, sans secret).
   - Un commit poussé par `visuel-references` (jeton du dépôt) ne relance pas
@@ -659,3 +658,10 @@ Le détail et les preuves sont dans `docs/REVUE-ENSEMBLE.md`.
 - Restes de S559 : première visite sur iPhone en anglais, dictionnaire coupé par le réseau : WebKit garde peut-être l'échec du module d'un rechargement à l'autre (`src/recharger.ts`) ; non vérifié. Le service worker installé, la copie gardée répond.
 - Restes de S570 : `contact` n'a qu'un `verifieLe` et une `source` pour le téléphone, le site et Untappd ; en ajoutant un téléphone, on redate les deux autres sans les avoir relus. 26 sites donnent plusieurs numéros : à lire à la main.
 - Restes de S571 : après le 12 janvier 2027, relire les horaires de Brasserie de la Vézère, Microbrasserie VOL 56, Les Brasseurs du Ried, Brasserie Kura et Dark Lab Brewing (fermées aux fêtes, non reprises) ; Brasserie du Pilat (calendrier daté de l'année).
+
+## Restes de S510 (27/12)
+
+- [ ] Deux arbres, un seul port : hors CI, `playwright.config.ts` réutilise un
+      serveur déjà ouvert sur 4317. Un aperçu lancé d'un autre worktree ferait
+      tester son `dist/`. Piste : un port par arbre (revue adverse S510, lu,
+      non reproduit).

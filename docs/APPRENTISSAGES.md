@@ -258,10 +258,11 @@ pourquoi.
   l'étiquette « affiche aux visiteurs » a fait rougir `carnet.spec.ts:145`, qui
   refuse `/visit/i` pour qu'aucune date de visite ne parte). Parade : avant de
   changer un texte du signalement ou du partage, lancer ce test e2e.
-- **Une PR a un run depuis S555** (deux avant le 27/12) : attendre `porte` et
-  `visuel` avant de merger (§7bis). Une PR en conflit avec `main` n'a aucun
-  run : fusionner `main` d'abord. `navigateurs (firefox)` et
-  `navigateurs (webkit)` sont informatifs et rouges partout (#250).
+- **Une PR a un seul run depuis S621** : attendre `porte` et `visuel`, toutes
+  les lignes de ces noms (une branche d'avant S621 en a encore deux de
+  chaque, §7bis). `navigateurs (firefox)` et `navigateurs (webkit)` ne tournent
+  plus que sur `main`, informatifs (#250). Une PR en conflit n'a aucun run :
+  fusionner `main` d'abord (`docs/REPRISE-CLOUD.md`).
 - **Après un merge en squash**, repartir de `origin/main` (`git checkout -B`)
   avant le travail suivant.
 - **Les chiffres écrits** (README, ETAT, LINKEDIN, MARKETING, nouveautés FR

@@ -21,13 +21,19 @@ branche de travail est la seule où pousser.
 - **Ouvrir une PR** (corps écrit dans un fichier, finissant par l'attribution) :
   `gh api repos/Opaland/Brewery-map/pulls -f title=… -f head=<branche> -f base=main -F body=@corps.md --jq .number`,
   puis s'y abonner (`subscribe_pr_activity`).
-- **Attendre la CI** (en fond) : boucler jusqu'à ce que les deux lignes
-  `porte` et `visuel` (un run par PR depuis S555, §7bis) soient terminées :
-  `gh api repos/Opaland/Brewery-map/commits/<sha>/check-runs --jq '[.check_runs[]|select(.name|test("^(porte|visuel)"))|select(.status=="completed")]|length'`.
+- **Attendre la CI** (en fond) : boucler jusqu'à ce qu'il y ait des
+  lignes `porte` et `visuel`, et qu'aucune ne soit en attente (une de chaque
+  depuis S621, §7bis). La commande rend alors `true`, ce qui veut dire
+  « terminé », pas « vert » :
+  `gh api repos/Opaland/Brewery-map/commits/<sha>/check-runs --jq '[.check_runs[]|select(.name=="porte" or .name=="visuel")]|(map(.name)|unique|length) == 2 and all(.status=="completed")'`.
+  **Une PR en conflit avec `main` n'a aucun run**, et la boucle ne finirait
+  pas : si aucune ligne ne paraît, lire
+  `gh api repos/Opaland/Brewery-map/pulls/<n> --jq .mergeable_state` ; `dirty`
+  veut dire conflit, fusionner `main` dans la branche.
 - **Firefox et WebKit** : `navigateurs (firefox)` et `navigateurs (webkit)`
-  sont informatifs (#250) et rouges aussi sur `main`. Un seul commentaire par
-  PR le dit, sans plus.
-- **Merger** quand les deux lignes sont vertes et que la branche n'est pas
+  sont informatifs (#250) et ne tournent que sur `main` (S621), ou à la main
+  sur une branche.
+- **Merger** quand toutes ces lignes sont vertes et que la branche n'est pas
   en retard (`gh api repos/Opaland/Brewery-map/compare/main...<branche> --jq .behind_by`
   rend 0) :
   `gh api -X PUT repos/Opaland/Brewery-map/pulls/<n>/merge -f merge_method=squash -f sha=<sha>`.

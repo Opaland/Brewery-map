@@ -27,8 +27,8 @@ confirmer ».
 
 `data/breweries.json` doit être exactement le fichier fourni le 15/10 (relu
 dans git, empreinte fixée), auquel on rejoue les accords écrits de Cédric
-(`curation/accords/`). `outils/garde-donnees.ts` le vérifie en CI sur chaque
-PR et chaque commit de `main` ; `.github/CODEOWNERS` désigne Cédric pour `data/` et les
+(`curation/accords/`). `outils/garde-donnees.ts` le vérifie en CI à chaque
+envoi sur une PR et sur `main` ; `.github/CODEOWNERS` désigne Cédric pour `data/` et les
 accords, sans imposer sa revue (sa décision du 31/10, #209).
 
 ## 3. Le code
