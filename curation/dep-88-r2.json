@@ -1,0 +1,264 @@
+{
+ "lot": "dep-88-r2",
+ "propositions": [],
+ "ajouts": [
+  {
+   "fiche": {
+    "n": "Brasserie du Pays des Lacs",
+    "c": "Celles-sur-Plaine",
+    "d": "88",
+    "lat": 48.4383,
+    "lon": 6.92722,
+    "km": 348.6,
+    "cat": 2,
+    "conf": "moyenne",
+    "note": "Brasserie et distillerie qui fabrique et vend ses bières en bouteilles. L’office du Massif des Vosges indique un magasin de vente, sans horaires : se renseigner avant de venir.",
+    "addr": "1 lieu-dit Lajus, 88110 Celles-sur-Plaine",
+    "src": "https://www.massif-des-vosges.fr/sit/940004835-brasserie-distillerie-du-pays-des-lacs/",
+    "coordPrecision": "address",
+    "beers": [
+     {
+      "type": "blonde",
+      "libelle": "La Vohné",
+      "url": "https://untappd.com/b/brasserie-distillerie-du-pays-des-lacs-la-vohne/1506899"
+     },
+     {
+      "type": "blonde",
+      "libelle": "La Princesse De Salm",
+      "url": "https://untappd.com/b/brasserie-distillerie-du-pays-des-lacs-la-princesse-de-salm/2249205"
+     },
+     {
+      "type": "blonde",
+      "libelle": "L'Arche",
+      "url": "https://untappd.com/b/brasserie-distillerie-du-pays-des-lacs-l-arche/1506906"
+     },
+     {
+      "type": "ambree",
+      "libelle": "L'Alevin",
+      "url": "https://untappd.com/b/brasserie-distillerie-du-pays-des-lacs-l-alevin/1506901"
+     },
+     {
+      "type": "autre",
+      "libelle": "La Maix (Historical Beer - Gruit / Ancient Herbed Ale)",
+      "url": "https://untappd.com/b/brasserie-distillerie-du-pays-des-lacs-la-maix/3342446"
+     },
+     {
+      "type": "brune",
+      "libelle": "La Derzognier",
+      "url": "https://untappd.com/b/brasserie-distillerie-du-pays-des-lacs-la-derzognier/1506903"
+     },
+     {
+      "type": "brune",
+      "libelle": "La Noire De Salm",
+      "url": "https://untappd.com/b/brasserie-distillerie-du-pays-des-lacs-la-noire-de-salm/1506904"
+     },
+     {
+      "type": "blanche",
+      "libelle": "La Vieux Pré",
+      "url": "https://untappd.com/b/brasserie-distillerie-du-pays-des-lacs-la-vieux-pre/1830776"
+     },
+     {
+      "type": "ipa",
+      "libelle": "La Xaveure",
+      "url": "https://untappd.com/b/brasserie-distillerie-du-pays-des-lacs-la-xaveure/6307314"
+     },
+     {
+      "type": "autre",
+      "libelle": "La Pain De Sucre (Winter Ale)",
+      "url": "https://untappd.com/b/brasserie-distillerie-du-pays-des-lacs-la-pain-de-sucre-biere-de-noel/1868831"
+     },
+     {
+      "type": "brune",
+      "libelle": "Noces De Chêne",
+      "url": "https://untappd.com/b/brasserie-distillerie-du-pays-des-lacs-noces-de-chene/6390692"
+     }
+    ],
+    "contact": {
+     "untappd": "https://untappd.com/w/brasserie-distillerie-du-pays-des-lacs/263416",
+     "source": "https://untappd.com/w/brasserie-distillerie-du-pays-des-lacs/263416",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://www.massif-des-vosges.fr/sit/940004835-brasserie-distillerie-du-pays-des-lacs/",
+    "https://untappd.com/w/brasserie-distillerie-du-pays-des-lacs/263416",
+    "https://data.geopf.fr/geocodage/search?q=1+lieu-dit+Lajus%2C+88110+Celles-sur-Plaine&limit=5"
+   ],
+   "extrait": "Fabrication et vente de bières artisanales en bouteilles de 33 et 75cl.",
+   "choix": "Portable lu sur des pages d’office seulement : non repris. Catégorie 2 : aucun passage de l’office ne dit qu’on consomme sur place. Cidre écarté des bières."
+  },
+  {
+   "fiche": {
+    "n": "Brasserie La Bonlohi",
+    "c": "Gérardmer",
+    "d": "88",
+    "lat": 48.08114,
+    "lon": 6.77949,
+    "km": 308.7,
+    "cat": 1,
+    "conf": "moyenne",
+    "note": "Vente directe à la brasserie, avec visite et dégustation, d’après son site. Le 27/12 il annonçait des ouvertures de 14 h à 19 h à des dates précises, dont le samedi 2 janvier 2027 ; pas de semaine type : appeler avant de venir.",
+    "addr": "15 chemin du Beillard, 88400 Gérardmer",
+    "src": "https://www.labonlohi.fr/",
+    "coordPrecision": "address",
+    "beers": [
+     {
+      "type": "blonde",
+      "libelle": "American pale ale",
+      "url": "https://www.labonlohi.fr/nos-bi%C3%A8res"
+     },
+     {
+      "type": "blonde",
+      "libelle": "Belgian pale ale",
+      "url": "https://www.labonlohi.fr/nos-bi%C3%A8res"
+     },
+     {
+      "type": "ipa",
+      "libelle": "IPA",
+      "url": "https://www.labonlohi.fr/nos-bi%C3%A8res"
+     },
+     {
+      "type": "blanche",
+      "libelle": "Hefeweizen",
+      "url": "https://www.labonlohi.fr/nos-bi%C3%A8res"
+     },
+     {
+      "type": "stout",
+      "libelle": "Sweet Stout",
+      "url": "https://www.labonlohi.fr/nos-bi%C3%A8res"
+     }
+    ],
+    "contact": {
+     "tel": "06 82 37 83 57",
+     "site": "https://www.labonlohi.fr/",
+     "source": "https://www.labonlohi.fr/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://www.labonlohi.fr/",
+    "https://data.geopf.fr/geocodage/search?q=15+chemin+du+Beillard%2C+88400+G%C3%A9rardmer&limit=5"
+   ],
+   "extrait": "Visite / dégustation / vente directe",
+   "choix": "Portable publié sur le site de la brasserie. Aucun horaire repris : le site ne donne que des dates précises de fin 2026."
+  },
+  {
+   "fiche": {
+    "n": "La Brass'Potes",
+    "c": "Laveline-devant-Bruyères",
+    "d": "88",
+    "lat": 48.18208,
+    "lon": 6.7549,
+    "km": 317.5,
+    "cat": 1,
+    "conf": "solide",
+    "note": "Brasserie avec taproom : les bières sont proposées en bouteilles ou à la dégustation à la brasserie, les jeudi, vendredi et samedi de 17 h à 21 h 30 d’après son site.",
+    "addr": "8 rue de la Vologne, 88600 Laveline-devant-Bruyères",
+    "src": "https://www.labrasspotes.fr/",
+    "coordPrecision": "address",
+    "beers": [
+     {
+      "type": "blonde",
+      "libelle": "James Blonde",
+      "url": "https://untappd.com/b/la-brass-potes-james-blonde/5701384"
+     },
+     {
+      "type": "ipa",
+      "libelle": "Houbl'ipa",
+      "url": "https://untappd.com/b/la-brass-potes-houbl-ipa/5883662"
+     },
+     {
+      "type": "ambree",
+      "libelle": "Ambre Solaire",
+      "url": "https://untappd.com/b/la-brass-potes-ambre-solaire/5737594"
+     },
+     {
+      "type": "blanche",
+      "libelle": "Nuit Blanche",
+      "url": "https://untappd.com/b/la-brass-potes-nuit-blanche/5647254"
+     },
+     {
+      "type": "autre",
+      "libelle": "Calc’eus’Tete (Belgian Tripel)",
+      "url": "https://untappd.com/b/la-brass-potes-clac-eus-tete/5883731"
+     },
+     {
+      "type": "ipa",
+      "libelle": "été Phémère",
+      "url": "https://untappd.com/b/la-brass-potes-ete-phemere/5883599"
+     },
+     {
+      "type": "autre",
+      "libelle": "Framboisine (Fruit Beer)",
+      "url": "https://untappd.com/b/la-brass-potes-framboisine/6808614"
+     },
+     {
+      "type": "autre",
+      "libelle": "Hivernatus (Winter Ale)",
+      "url": "https://untappd.com/b/la-brass-potes-hivernatus/6109777"
+     },
+     {
+      "type": "ambree",
+      "libelle": "Automn'ambule",
+      "url": "https://untappd.com/b/la-brass-potes-automn-ambule/6238328"
+     },
+     {
+      "type": "autre",
+      "libelle": "Printanière (Märzen)",
+      "url": "https://untappd.com/b/la-brass-potes-printaniere/6371828"
+     },
+     {
+      "type": "blonde",
+      "libelle": "Brassin Des Pupilles",
+      "url": "https://untappd.com/b/la-brass-potes-brassin-des-pupilles/6355686"
+     }
+    ],
+    "contact": {
+     "tel": "06 76 58 68 11",
+     "site": "https://www.labrasspotes.fr/",
+     "source": "https://www.labrasspotes.fr/",
+     "verifieLe": "2026-12-27"
+    },
+    "horaires": [
+     {
+      "nature": "accueil",
+      "lun": [],
+      "mar": [],
+      "mer": [],
+      "jeu": [
+       [
+        "17:00",
+        "21:30"
+       ]
+      ],
+      "ven": [
+       [
+        "17:00",
+        "21:30"
+       ]
+      ],
+      "sam": [
+       [
+        "17:00",
+        "21:30"
+       ]
+      ],
+      "dim": [],
+      "source": "https://www.labrasspotes.fr/fr/taproom-3",
+      "verifieLe": "2026-12-27"
+     }
+    ]
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://www.labrasspotes.fr/",
+    "https://www.labrasspotes.fr/fr/taproom-3",
+    "https://data.geopf.fr/geocodage/search?q=8+rue+de+la+Vologne%2C+88600+Laveline-devant-Bruy%C3%A8res&limit=5"
+   ],
+   "extrait": "disponibles en bouteilles ou à la dégustation directement à la brasserie",
+   "choix": "Portable : seule ligne publiée par la brasserie. Horaires du site repris ; l’office de Bruyères donne autre chose : écarté au profit du site. Le point OSM « La Brass'Potes » à Bruyères (node/12309547371) n’est pas confirmé par les pages lues."
+  }
+ ]
+}
