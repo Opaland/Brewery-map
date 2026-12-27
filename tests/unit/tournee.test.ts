@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { Brasserie } from '../../src/core/schema'
-import { ETAPES_MAX, lienTournee, ordonnerTournee } from '../../src/core/tournee'
+import { ETAPES_MAX, joursDeLaTournee, lienTournee, ordonnerTournee } from '../../src/core/tournee'
 import { LIGNES_REELLES } from './lignes-reelles'
 
 const base = (LIGNES_REELLES as unknown as Brasserie[])[0]
@@ -35,5 +35,96 @@ describe('ma tournée (S27, idée de la veille : les circuits whisky, la route d
   it('une étape à adresse : l’adresse', () => {
     const avecAdresse = b('Adresse', 45.2, 4.1, '3 rue X, 69000 Lyon')
     expect(new URL(lienTournee([avecAdresse])).searchParams.get('destination')).toBe('3 rue X, 69000 Lyon')
+  })
+})
+
+describe('S407 (#376) : les jours où toute la tournée est annoncée ouverte', () => {
+  // Jeudi 15 octobre 2026, 10 h à Paris : les sept jours vont du jeudi 15 au mercredi 21.
+  const instant = new Date('2026-10-15T08:00:00Z')
+  const bloc = (nature: 'accueil' | 'vente', jours: Partial<Record<'lun' | 'mar' | 'mer' | 'jeu' | 'ven' | 'sam' | 'dim', [string, string][]>>, plus: object = {}) => ({
+    nature,
+    source: 'https://exemple.test/',
+    verifieLe: '2026-10-01',
+    ...jours,
+    ...plus,
+  })
+  const etape = (n: string, horaires: unknown, plus: Partial<Brasserie> = {}): Brasserie => ({ ...base, n, d: '69', fermee: undefined, horaires, ...plus }) as Brasserie
+  const ouvert: [string, string][] = [['10:00', '18:00']]
+
+  it('un jour compte quand chaque étape y est annoncée ouverte, par l’accueil ou par la vente', () => {
+    const a = etape('A', [bloc('accueil', { ven: ouvert, sam: ouvert, dim: [] })])
+    const v = etape('V', [bloc('vente', { sam: ouvert, dim: ouvert, lun: ouvert })])
+    const r = joursDeLaTournee([a, v], instant)
+    expect(r).toEqual({ etat: 'jours', jours: [{ cle: 'sam', mmjj: '10-17', annee: 2026, reserve: false }] })
+  })
+
+  it('les sept jours à venir, aujourd’hui compris, dans l’ordre du calendrier', () => {
+    const tous = { lun: ouvert, mar: ouvert, mer: ouvert, jeu: ouvert, ven: ouvert, sam: ouvert, dim: ouvert }
+    const r = joursDeLaTournee([etape('A', [bloc('accueil', tous)]), etape('B', [bloc('accueil', tous)])], instant)
+    expect(r.etat).toBe('jours')
+    if (r.etat !== 'jours') return
+    expect(r.jours.map((j) => `${j.cle} ${j.mmjj}`)).toEqual(['jeu 10-15', 'ven 10-16', 'sam 10-17', 'dim 10-18', 'lun 10-19', 'mar 10-20', 'mer 10-21'])
+  })
+
+  it('« sous réserve » est dit : une remarque, ou un jour férié', () => {
+    const tous = { lun: ouvert, mar: ouvert, mer: ouvert, jeu: ouvert, ven: ouvert, sam: ouvert, dim: ouvert }
+    const avecRemarque = joursDeLaTournee([etape('A', [bloc('accueil', { sam: ouvert }, { remarque: 'sur rendez-vous' })]), etape('B', [bloc('accueil', tous)])], instant)
+    expect(avecRemarque).toEqual({ etat: 'jours', jours: [{ cle: 'sam', mmjj: '10-17', annee: 2026, reserve: true }] })
+    // Le 11 novembre 2026 est un mercredi.
+    const ferie = joursDeLaTournee([etape('A', [bloc('accueil', { mer: ouvert })]), etape('B', [bloc('accueil', tous)])], new Date('2026-11-09T08:00:00Z'))
+    expect(ferie).toEqual({ etat: 'jours', jours: [{ cle: 'mer', mmjj: '11-11', annee: 2026, reserve: true }] })
+  })
+
+  it('revue adverse : une étape dont la fiche ne dit rien de ces jours-là (rendez-vous seul, saison, grille échue) est « non précisé », pas « aucun jour »', () => {
+    const a = etape('A', [bloc('accueil', { sam: ouvert })])
+    const rdv = etape('Sur rendez-vous', [bloc('accueil', {}, { remarque: 'Sur rendez-vous' })])
+    const saison = etape('D’été', [bloc('accueil', { sam: ouvert }, { periode: { du: '04-01', au: '06-30' } })])
+    const echue = etape('Échue', [bloc('accueil', { sam: ouvert }, { jusquau: '2026-10-01' })])
+    expect(joursDeLaTournee([a, rdv, saison, echue], instant)).toEqual({ etat: 'non-precise', sansHoraires: ['Sur rendez-vous', 'D’été', 'Échue'] })
+  })
+
+  it('revue adverse : aujourd’hui ne compte plus quand une étape a fini sa journée', () => {
+    const matin = etape('Matin', [bloc('accueil', { jeu: [['10:00', '12:00']], sam: ouvert })])
+    const jour = etape('Jour', [bloc('accueil', { jeu: ouvert, sam: ouvert })])
+    const cles = (quand: string) => {
+      const r = joursDeLaTournee([matin, jour], new Date(quand))
+      return r.etat === 'jours' ? r.jours.map((j) => j.cle) : r.etat
+    }
+    // Jeudi 15 octobre : 11 h à Paris, puis 12 h, puis 23 h.
+    expect(cles('2026-10-15T09:00:00Z')).toEqual(['jeu', 'sam'])
+    expect(cles('2026-10-15T10:00:00Z')).toEqual(['sam'])
+    expect(cles('2026-10-15T21:00:00Z')).toEqual(['sam'])
+    // Un créneau qui passe minuit vaut encore le soir.
+    const nuit = etape('Nuit', [bloc('accueil', { jeu: [['18:00', '01:00']], sam: ouvert })])
+    expect(joursDeLaTournee([nuit, nuit], new Date('2026-10-15T21:30:00Z'))).toMatchObject({ jours: [{ cle: 'jeu' }, { cle: 'sam' }] })
+  })
+
+  it('revue adverse : le férié est celui du département de l’étape (26 décembre en Alsace-Moselle, S429)', () => {
+    const tous = { lun: ouvert, mar: ouvert, mer: ouvert, jeu: ouvert, ven: ouvert, sam: ouvert, dim: ouvert }
+    // Samedi 26 décembre 2026, 9 h à Paris.
+    const quand = new Date('2026-12-26T08:00:00Z')
+    const premier = (d: string) => {
+      const r = joursDeLaTournee([etape('A', [bloc('accueil', tous)], { d }), etape('B', [bloc('accueil', tous)], { d })], quand)
+      return r.etat === 'jours' ? r.jours[0] : undefined
+    }
+    expect(premier('69')).toMatchObject({ mmjj: '12-26', reserve: false })
+    expect(premier('67')).toMatchObject({ mmjj: '12-26', reserve: true })
+  })
+
+  it('une étape sans horaires publiés : non précisé, et elle est nommée', () => {
+    const a = etape('A', [bloc('accueil', { sam: ouvert })])
+    expect(joursDeLaTournee([a, etape('Muette', undefined), etape('Vide', [])], instant)).toEqual({ etat: 'non-precise', sansHoraires: ['Muette', 'Vide'] })
+  })
+
+  it('aucun jour commun : la liste est vide, pas « non précisé »', () => {
+    const a = etape('A', [bloc('accueil', { sam: ouvert })])
+    const c = etape('C', [bloc('accueil', { mar: ouvert })])
+    expect(joursDeLaTournee([a, c], instant)).toEqual({ etat: 'jours', jours: [] })
+  })
+
+  it('une grille échue ne compte plus (S426) : son samedi n’est pas dit ouvert', () => {
+    const a = etape('A', [bloc('accueil', { jeu: ouvert, sam: ouvert }, { jusquau: '2026-10-16' })])
+    const c = etape('C', [bloc('accueil', { jeu: ouvert, sam: ouvert })])
+    expect(joursDeLaTournee([a, c], instant)).toMatchObject({ etat: 'jours', jours: [{ cle: 'jeu', mmjj: '10-15' }] })
   })
 })

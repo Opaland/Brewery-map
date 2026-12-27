@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest'
-import { ceSoir, etatAuMoment, formaterCreneaux, JOURS, ouvertLe, ouvertLeSoir, prochainJour, ouvertMaintenant, etatPourLaListe, etatDeLaLigne, natureEnTete, phraseInconnu, phraseProchaine, prochaineOuverture, type Horaires } from '../../src/core/horaires'
+import { ceSoir, etatAuMoment, formaterCreneaux, JOURS, ouvertLe, ouvertLeSoir, prochainJour, ouvertMaintenant, etatPourLaListe, etatDeLaLigne, natureEnTete, phraseFerme, phraseInconnu, phraseProchaine, prochaineOuverture, type Horaires } from '../../src/core/horaires'
 import { validerBrasseries, type Brasserie } from '../../src/core/schema'
 import { choisirLangue } from '../../src/i18n'
+import brutes from '../../data/breweries.json'
 import { LIGNES_REELLES } from './lignes-reelles'
 
 const valide = LIGNES_REELLES[0]
@@ -776,5 +777,109 @@ describe('S487 CA7 : la phrase de la ligne pour « ce soir », « samedi », « 
     } finally {
       choisirLangue('fr')
     }
+  })
+})
+
+describe('S501 (#298, #450) : fermé un jour férié, quand la remarque le dit', () => {
+  const avec = (remarque: string, plus: object = {}) => [{ ...accueil, mer: [], remarque, ...plus }] as unknown as H
+  // Jeudi de l'Ascension 2026, 19 h à Paris ; le jeudi suivant est ordinaire.
+  const ascension = new Date('2026-05-14T17:00:00Z')
+  const jeudi = new Date('2026-05-21T17:00:00Z')
+
+  it('CA1 : aux heures d’ouverture, « fermé », avec le nom du jour férié', () => {
+    const m = ouvertMaintenant(avec('Fermé les jours fériés.'), ascension)
+    expect(m).toEqual({ etat: 'ferme', ferie: 'Ascension' })
+    expect(phraseFerme(m)).toBe('fermé aujourd’hui, jour férié (Ascension), d’après la source.')
+    expect(phraseFerme({ etat: 'ferme' })).toBe('fermé, d’après les horaires publiés.')
+    expect(etatPourLaListe(avec('Fermé les jours fériés.'), ascension)).toBe('Fermé au public maintenant · ouvre demain à 18 h')
+  })
+
+  it('CA1 : un jour que la grille ne dit pas, ou sans heures, est fermé aussi ; un jour fermé le dit sans le férié', () => {
+    expect(ouvertMaintenant(avec('Fermé les jours fériés.', { jeu: undefined }), ascension)).toEqual({ etat: 'ferme', ferie: 'Ascension' })
+    expect(ouvertMaintenant(avec('Fermé les jours fériés.', { jeu: 'heures-non-precisees' }), ascension)).toEqual({ etat: 'ferme', ferie: 'Ascension' })
+    expect(ouvertMaintenant(avec('Fermé les jours fériés.', { jeu: [] }), ascension)).toEqual({ etat: 'ferme' })
+  })
+
+  it('CA2 : la prochaine ouverture saute le jour férié ; « samedi » et « ce soir » le disent fermé', () => {
+    const veille = new Date('2026-05-13T20:00:00Z')
+    expect(prochaineOuverture(avec('Fermé les jours fériés.'), veille)).toEqual({ etat: 'connue', jour: 'ven', heure: '18:00', dansJours: 2, sousReserve: false })
+    // Un jour férié que la grille ne dit pas est fermé, pas « non précisé ».
+    expect(prochaineOuverture(avec('Fermé les jours fériés.', { jeu: undefined }), veille)).toEqual({ etat: 'connue', jour: 'ven', heure: '18:00', dansJours: 2, sousReserve: false })
+    expect(ouvertLe(avec('Hors jours fériés.'), { cle: 'sam', mmjj: '08-15', annee: 2026 })).toBe('non')
+    expect(ouvertLeSoir(avec('Hors jours fériés.'), { jour: { cle: 'jeu', mmjj: '05-14', annee: 2026 }, des: '18:00' })).toBe('non')
+  })
+
+  it('CA2 : le seul jour ouvert de la semaine est férié : la prochaine ouverture dit sa date (Quentovic, revue adverse)', () => {
+    const seul = [{ nature: 'accueil', ven: [['15:00', '19:00']], sam: [], dim: [], lun: [], mar: [], mer: [], jeu: [], remarque: 'Fermée les jours fériés.', source: 'https://exemple.fr', verifieLe: '2026-12-01' }] as unknown as H
+    // Le jeudi 31 décembre : demain est férié, le vendredi 8 est dans 8 jours.
+    const veille = new Date('2026-12-31T11:00:00Z')
+    expect(phraseProchaine(seul, 'accueil', veille)).toBe('Prochaine ouverture : vendredi 8 janvier à 15 h.')
+    expect(etatPourLaListe(seul, veille)).toBe('Fermé au public maintenant · ouvre vendredi 8 janvier à 15 h')
+    // Vendredi 18 décembre au soir : le 25 et le 1er janvier sont deux vendredis fériés de suite.
+    expect(phraseProchaine(seul, 'accueil', new Date('2026-12-18T19:00:00Z'))).toBe('Prochaine ouverture : vendredi 8 janvier à 15 h.')
+    const sansHeures = [{ ...seul[0], ven: 'heures-non-precisees' }] as unknown as H
+    expect(phraseProchaine(sansHeures, 'accueil', veille)).toBe('Prochain jour ouvert : vendredi 8 janvier, heures non précisées par la source.')
+    // Sans jour férié sauté, la recherche s'arrête toujours à une semaine.
+    expect(prochaineOuverture([{ ...seul[0], ven: [] }], veille)).toEqual({ etat: 'inconnue' })
+  })
+
+  it('CA6 : « le dimanche et les jours fériés » ne suffit pas quand la grille ouvre le dimanche', () => {
+    const dimanche = { cle: 'dim', mmjj: '05-24', annee: 2026 } as const
+    expect(ouvertLe(avec('Fermé le dimanche et les jours fériés.', { dim: [['10:00', '12:00']] }), dimanche)).toBe('sous-reserve')
+    expect(ouvertLe(avec('Fermé le week-end et les jours fériés.'), { cle: 'jeu', mmjj: '05-21', annee: 2026 })).toBe('sous-reserve')
+    expect(ouvertLeSoir(avec('Fermé les jours fériés.'), { jour: { cle: 'jeu', mmjj: '05-21', annee: 2026 }, des: '18:00' })).toBe('oui')
+  })
+
+  it('CA3 : un créneau de nuit suit le jour où il a commencé', () => {
+    const nuit = avec('Fermé les jours fériés.', { mar: [['20:00', '02:00']], mer: [['20:00', '02:00']] })
+    // Mercredi 11 novembre, 1 h : commencé le mardi, ordinaire.
+    expect(ouvertMaintenant(nuit, new Date('2026-11-11T00:00:00Z'))).toMatchObject({ jusqua: '02:00' })
+    // Jeudi 12 novembre, 1 h : aurait commencé le 11, férié.
+    expect(ouvertMaintenant(nuit, new Date('2026-11-12T00:00:00Z')).etat).toBe('ferme')
+  })
+
+  it('CA1 : le jour férié d’Alsace-Moselle ne ferme que là', () => {
+    const saintEtienne = { cle: 'sam', mmjj: '12-26', annee: 2026 } as const
+    expect(ouvertLe(avec('Fermé les jours fériés.'), saintEtienne, 'accueil', '67')).toBe('non')
+    expect(ouvertLe(avec('Fermé les jours fériés.'), saintEtienne, 'accueil', '69')).toBe('oui')
+    const h = avec('Fermé les jours fériés.', { sam: [['15:00', '02:00']] })
+    const seize = new Date('2026-12-26T15:00:00Z')
+    expect(ouvertMaintenant(h, seize, 'accueil', '67')).toEqual({ etat: 'ferme', ferie: 'Saint-Étienne' })
+    expect(ouvertMaintenant(h, seize, 'accueil', '69').etat).toBe('ouvert')
+    // Dimanche 27, 1 h : le créneau du 26 n'a pas eu lieu en Alsace.
+    expect(ouvertMaintenant(h, new Date('2026-12-27T00:00:00Z'), 'accueil', '67').etat).toBe('ferme')
+    expect(ouvertLeSoir(h, { jour: saintEtienne, des: '18:00' }, 'accueil', '67')).toBe('non')
+    // Vendredi 25 au soir : Noël et le 26 sautés, le jeudi 31 rouvre.
+    expect(prochaineOuverture(h, new Date('2026-12-25T21:00:00Z'), 'accueil', '67')).toMatchObject({ jour: 'jeu', dansJours: 6 })
+  })
+
+  it('CA4 : sur toutes les remarques de `data/`, qui ferme un jour férié, et qui parle des fériés sans fermer', () => {
+    const remarques = [...new Set((brutes as unknown as Brasserie[]).flatMap((b) => (b.horaires ?? []).flatMap((x) => (x.remarque === undefined ? [] : [x.remarque]))))]
+    const ferme = (remarque: string) => ouvertLe(avec(remarque), { cle: 'jeu', mmjj: '05-14', annee: 2026 }) === 'non'
+    const parlent = remarques.filter((r) => /f[ée]ri[ée]/i.test(r))
+    expect(parlent.length).toBeGreaterThan(10)
+    const parVacances = 'Pendant les vacances scolaires : du lundi au samedi, sauf jours fériés. Bar à ces horaires et sur demande.'
+    // Celles qui ne ferment pas se lisent une à une : une remarque nouvelle qui s'y ajoute se relit.
+    expect(parlent.filter((r) => !ferme(r)).sort()).toEqual([
+      'Café-restaurant : ouvert du vendredi au dimanche et les jours fériés.',
+      'Horaires d\'ouverture du restaurant, service continu ; veille de jour férié : 11h30 à 00h15.',
+      'Ouvertures ponctuelles lors de fêtes, jours fériés ou animations, annoncées sur la page du brewpub.',
+      parVacances,
+    ])
+    expect(remarques.filter((r) => ferme(r) && !parlent.includes(r))).toEqual([])
+    expect(ferme('Fermé le dimanche, ouvert les jours fériés.')).toBe(false)
+    // Une exception écrite pour les vacances ne vaut pas toute l'année (La Franche).
+    expect(ferme('Pendant les vacances scolaires : du lundi au samedi, sauf jours fériés.')).toBe(false)
+  })
+
+  it('CA5 : « fermé le 25 décembre » ferme ce jour-là seulement', () => {
+    const h = avec('Fermé le 25 décembre.')
+    expect(ouvertLe(h, { cle: 'ven', mmjj: '12-25', annee: 2026 })).toBe('non')
+    expect(ouvertLe(h, { cle: 'jeu', mmjj: '05-14', annee: 2026 })).toBe('sous-reserve')
+  })
+
+  it('CA6 : une remarque qui ne dit que cela ne met plus un jour ordinaire sous réserve ; une remarque qui dit plus, si', () => {
+    for (const r of ['Fermé les jours fériés.', 'Hors jours fériés.', 'fermée le dimanche et les jours fériés', 'Fermé le 25 décembre.', 'Fermé les jours fériés, même tombant un week-end.']) expect(ouvertMaintenant(avec(r), jeudi), r).toEqual({ etat: 'ouvert', jusqua: '21:30' })
+    for (const r of ['TapRoom ; fermé les jours fériés.', 'Fermée les jours fériés et pendant les fêtes de fin d’année.']) expect(ouvertMaintenant(avec(r), jeudi), r).toEqual({ etat: 'sous-reserve', jusqua: '21:30', remarque: true })
   })
 })

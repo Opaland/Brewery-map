@@ -9,6 +9,7 @@ import {
 } from 'react'
 import { LimiteDeChargement } from './LimiteDeChargement'
 import type CarteType from './Carte'
+import { rechargerLaPage } from './recharger'
 
 type PropsCarte = ComponentProps<typeof CarteType>
 
@@ -80,7 +81,7 @@ function CarteEnEchec() {
       <button
         type="button"
         onClick={() => {
-          window.location.reload()
+          void rechargerLaPage()
         }}
       >
         {t('Recharger la page')}
