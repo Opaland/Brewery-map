@@ -1,0 +1,1869 @@
+{
+  "lot": "s578-fermetures",
+  "propositions": [
+    {
+      "n": "Brasserie des Cimes",
+      "changements": {
+        "horaires": [
+          {
+            "nature": "vente",
+            "lun": [],
+            "mar": [],
+            "mer": [],
+            "jeu": [],
+            "ven": [],
+            "sam": [],
+            "dim": [],
+            "periode": {
+              "du": "12-24",
+              "au": "12-27"
+            },
+            "jusquau": "2026-12-27",
+            "source": "https://www.brasserie-des-cimes.com",
+            "verifieLe": "2026-12-27"
+          },
+          {
+            "nature": "vente",
+            "lun": [],
+            "mar": [],
+            "mer": [],
+            "jeu": [],
+            "ven": [],
+            "sam": [],
+            "dim": [],
+            "periode": {
+              "du": "12-30",
+              "au": "01-03"
+            },
+            "jusquau": "2027-01-03",
+            "source": "https://www.brasserie-des-cimes.com",
+            "verifieLe": "2026-12-27"
+          },
+          {
+            "nature": "vente",
+            "lun": [
+              [
+                "09:00",
+                "12:30"
+              ],
+              [
+                "13:30",
+                "17:00"
+              ]
+            ],
+            "mar": [
+              [
+                "09:00",
+                "12:30"
+              ],
+              [
+                "13:30",
+                "17:00"
+              ]
+            ],
+            "mer": [
+              [
+                "09:00",
+                "12:30"
+              ],
+              [
+                "13:30",
+                "17:00"
+              ]
+            ],
+            "jeu": [
+              [
+                "09:00",
+                "12:30"
+              ],
+              [
+                "13:30",
+                "17:00"
+              ]
+            ],
+            "ven": [
+              [
+                "09:00",
+                "12:30"
+              ],
+              [
+                "13:30",
+                "16:00"
+              ]
+            ],
+            "source": "https://www.brasserie-des-cimes.com",
+            "verifieLe": "2026-12-27"
+          }
+        ]
+      },
+      "verifieLe": "2026-12-27",
+      "sources": [
+        "https://www.brasserie-des-cimes.com"
+      ],
+      "extrait": "sera fermée pour les fêtes, du 24 au 27 décembre et du 30 décembre au 03 janvier"
+    },
+    {
+      "n": "Brasserie Archimalt",
+      "changements": {
+        "horaires": [
+          {
+            "nature": "accueil",
+            "lun": [],
+            "mar": [],
+            "mer": [],
+            "jeu": [],
+            "ven": [],
+            "sam": [],
+            "dim": [],
+            "periode": {
+              "du": "12-31",
+              "au": "01-01"
+            },
+            "jusquau": "2027-01-01",
+            "source": "https://www.archimalt.fr",
+            "verifieLe": "2026-12-27"
+          },
+          {
+            "nature": "accueil",
+            "lun": [
+              [
+                "17:00",
+                "23:00"
+              ]
+            ],
+            "mar": [
+              [
+                "11:00",
+                "14:30"
+              ],
+              [
+                "17:00",
+                "23:00"
+              ]
+            ],
+            "mer": [
+              [
+                "11:00",
+                "14:30"
+              ],
+              [
+                "17:00",
+                "23:00"
+              ]
+            ],
+            "jeu": [
+              [
+                "11:00",
+                "14:30"
+              ],
+              [
+                "17:00",
+                "23:00"
+              ]
+            ],
+            "ven": [
+              [
+                "11:00",
+                "14:30"
+              ],
+              [
+                "17:00",
+                "23:00"
+              ]
+            ],
+            "sam": [
+              [
+                "17:00",
+                "23:00"
+              ]
+            ],
+            "remarque": "Les samedis de Jam Bluegrass, ouvert de 11h à 23h ; dernier service 20 min avant la fermeture.",
+            "source": "https://www.archimalt.fr",
+            "verifieLe": "2026-12-27"
+          }
+        ]
+      },
+      "verifieLe": "2026-12-27",
+      "sources": [
+        "https://www.archimalt.fr"
+      ],
+      "extrait": "OUVERT pendant les vacances de fin d'année!"
+    },
+    {
+      "n": "1989 Brewing",
+      "changements": {
+        "horaires": [
+          {
+            "nature": "accueil",
+            "lun": [],
+            "mar": [],
+            "mer": [],
+            "jeu": [],
+            "ven": [],
+            "sam": [],
+            "dim": [],
+            "periode": {
+              "du": "12-20",
+              "au": "01-05"
+            },
+            "jusquau": "2027-01-05",
+            "source": "https://1989brewing.com/taproom/",
+            "verifieLe": "2026-12-27"
+          },
+          {
+            "nature": "accueil",
+            "mer": [
+              [
+                "17:00",
+                "21:00"
+              ]
+            ],
+            "jeu": [
+              [
+                "17:00",
+                "21:00"
+              ]
+            ],
+            "ven": [
+              [
+                "11:30",
+                "14:00"
+              ],
+              [
+                "17:00",
+                "22:00"
+              ]
+            ],
+            "sam": "heures-non-precisees",
+            "remarque": "Taproom ; le samedi soir à partir de 17 h, fermeture à 21 h ou 23 h selon la page du site.",
+            "source": "https://1989brewing.com/taproom/",
+            "verifieLe": "2026-12-27"
+          }
+        ]
+      },
+      "verifieLe": "2026-12-27",
+      "sources": [
+        "https://1989brewing.com/taproom/"
+      ],
+      "extrait": "Fermeture du dimanche 20 décembre au mardi 5 janvier inclus"
+    },
+    {
+      "n": "Ouest Coast Brewery",
+      "changements": {
+        "horaires": [
+          {
+            "nature": "vente",
+            "lun": [],
+            "mar": [],
+            "mer": [],
+            "jeu": [],
+            "ven": [],
+            "sam": [],
+            "dim": [],
+            "periode": {
+              "du": "12-24",
+              "au": "01-04"
+            },
+            "jusquau": "2027-01-04",
+            "source": "https://www.ouestcoastbrewery.com/",
+            "verifieLe": "2026-12-27"
+          },
+          {
+            "nature": "vente",
+            "lun": [
+              [
+                "09:30",
+                "17:30"
+              ]
+            ],
+            "mar": [
+              [
+                "09:30",
+                "17:30"
+              ]
+            ],
+            "mer": [
+              [
+                "09:30",
+                "17:30"
+              ]
+            ],
+            "jeu": [
+              [
+                "09:30",
+                "17:30"
+              ]
+            ],
+            "ven": [
+              [
+                "09:30",
+                "17:30"
+              ]
+            ],
+            "remarque": "Vente à la bouteille ou en carton.",
+            "source": "https://www.ouestcoastbrewery.com/la-taproom/",
+            "verifieLe": "2026-12-27"
+          }
+        ]
+      },
+      "verifieLe": "2026-12-27",
+      "sources": [
+        "https://www.ouestcoastbrewery.com/",
+        "https://www.ouestcoastbrewery.com/la-taproom/"
+      ],
+      "extrait": "Fermeture annuelle du 24 décembre au 4 janvier"
+    },
+    {
+      "n": "Brasserie Deux Béliers",
+      "changements": {
+        "horaires": [
+          {
+            "nature": "vente",
+            "lun": [],
+            "mar": [],
+            "mer": [],
+            "jeu": [],
+            "ven": [],
+            "sam": [],
+            "dim": [],
+            "periode": {
+              "du": "12-27",
+              "au": "01-11"
+            },
+            "jusquau": "2027-01-11",
+            "source": "https://deuxbeliers.fr/contact/",
+            "verifieLe": "2026-12-27"
+          },
+          {
+            "nature": "vente",
+            "lun": [],
+            "mar": [
+              [
+                "15:00",
+                "18:30"
+              ]
+            ],
+            "mer": [
+              [
+                "15:00",
+                "18:30"
+              ]
+            ],
+            "jeu": [
+              [
+                "15:00",
+                "18:30"
+              ]
+            ],
+            "ven": [
+              [
+                "15:00",
+                "18:30"
+              ]
+            ],
+            "sam": [
+              [
+                "10:00",
+                "18:00"
+              ]
+            ],
+            "remarque": "Parfois fermé le samedi.",
+            "source": "https://deuxbeliers.fr/contact/",
+            "verifieLe": "2026-12-27"
+          }
+        ]
+      },
+      "verifieLe": "2026-12-27",
+      "sources": [
+        "https://deuxbeliers.fr/contact/"
+      ],
+      "extrait": "Nous ouvrons le 12 janvier"
+    },
+    {
+      "n": "Brasserie La Rochoise",
+      "changements": {
+        "horaires": [
+          {
+            "nature": "accueil",
+            "lun": [],
+            "mar": [],
+            "mer": [],
+            "jeu": [],
+            "ven": [],
+            "sam": [],
+            "dim": [],
+            "periode": {
+              "du": "12-24",
+              "au": "01-03"
+            },
+            "jusquau": "2027-01-03",
+            "source": "https://www.larochoise.com",
+            "verifieLe": "2026-12-27"
+          },
+          {
+            "nature": "vente",
+            "lun": [],
+            "mar": [],
+            "mer": [],
+            "jeu": [],
+            "ven": [],
+            "sam": [],
+            "dim": [],
+            "periode": {
+              "du": "01-01",
+              "au": "01-01"
+            },
+            "jusquau": "2027-01-01",
+            "source": "https://www.larochoise.com",
+            "verifieLe": "2026-12-27"
+          },
+          {
+            "nature": "vente",
+            "lun": [],
+            "mar": [],
+            "mer": [],
+            "jeu": [],
+            "ven": [],
+            "sam": [],
+            "dim": [],
+            "periode": {
+              "du": "01-05",
+              "au": "01-07"
+            },
+            "jusquau": "2027-01-07",
+            "source": "https://www.larochoise.com",
+            "verifieLe": "2026-12-27"
+          },
+          {
+            "nature": "accueil",
+            "lun": [
+              [
+                "11:30",
+                "15:00"
+              ],
+              [
+                "17:00",
+                "23:00"
+              ]
+            ],
+            "mar": [
+              [
+                "11:30",
+                "15:00"
+              ],
+              [
+                "17:00",
+                "23:00"
+              ]
+            ],
+            "mer": [
+              [
+                "11:30",
+                "15:00"
+              ],
+              [
+                "17:00",
+                "23:00"
+              ]
+            ],
+            "jeu": [
+              [
+                "11:30",
+                "15:00"
+              ],
+              [
+                "17:00",
+                "23:00"
+              ]
+            ],
+            "ven": [
+              [
+                "11:30",
+                "00:00"
+              ]
+            ],
+            "remarque": "Bar et restaurant (brewpub).",
+            "source": "https://www.larochoise.com",
+            "verifieLe": "2026-12-27"
+          },
+          {
+            "nature": "vente",
+            "mar": [
+              [
+                "10:00",
+                "12:30"
+              ],
+              [
+                "13:30",
+                "19:00"
+              ]
+            ],
+            "mer": [
+              [
+                "10:00",
+                "12:30"
+              ],
+              [
+                "13:30",
+                "19:00"
+              ]
+            ],
+            "jeu": [
+              [
+                "10:00",
+                "12:30"
+              ],
+              [
+                "13:30",
+                "19:00"
+              ]
+            ],
+            "ven": [
+              [
+                "10:00",
+                "12:30"
+              ],
+              [
+                "13:30",
+                "19:00"
+              ]
+            ],
+            "sam": [
+              [
+                "10:00",
+                "12:30"
+              ],
+              [
+                "13:30",
+                "19:00"
+              ]
+            ],
+            "remarque": "Boutique.",
+            "source": "https://www.larochoise.com",
+            "verifieLe": "2026-12-27"
+          }
+        ]
+      },
+      "verifieLe": "2026-12-27",
+      "sources": [
+        "https://www.larochoise.com"
+      ],
+      "extrait": "Du jeudi 24 décembre au 03 janvier 2027"
+    },
+    {
+      "n": "Brasserie Elixkir",
+      "changements": {
+        "horaires": [
+          {
+            "nature": "accueil",
+            "mer": [
+              [
+                "14:30",
+                "20:30"
+              ]
+            ],
+            "jeu": [
+              [
+                "14:30",
+                "18:00"
+              ]
+            ],
+            "ven": [],
+            "sam": [],
+            "periode": {
+              "du": "12-30",
+              "au": "01-02"
+            },
+            "jusquau": "2027-01-02",
+            "remarque": "Horaires des fêtes.",
+            "source": "https://www.elixkir.fr/",
+            "verifieLe": "2026-12-27"
+          },
+          {
+            "nature": "accueil",
+            "mer": [
+              [
+                "14:30",
+                "20:30"
+              ]
+            ],
+            "jeu": [
+              [
+                "14:30",
+                "20:30"
+              ]
+            ],
+            "ven": [
+              [
+                "14:30",
+                "22:00"
+              ]
+            ],
+            "sam": [
+              [
+                "10:00",
+                "12:00"
+              ],
+              [
+                "14:30",
+                "20:30"
+              ]
+            ],
+            "remarque": "Boutique et taproom ; fermés les jours fériés.",
+            "source": "https://www.elixkir.fr/contact/",
+            "verifieLe": "2026-12-27"
+          }
+        ]
+      },
+      "verifieLe": "2026-12-27",
+      "sources": [
+        "https://www.elixkir.fr/",
+        "https://www.elixkir.fr/contact/"
+      ],
+      "extrait": "Horaires pour les fêtes de fin d'année"
+    },
+    {
+      "n": "The Baboon (Brasserie des Babouins Jurassiens)",
+      "changements": {
+        "horaires": [
+          {
+            "nature": "vente",
+            "lun": [],
+            "mar": [],
+            "mer": [],
+            "jeu": [],
+            "ven": [],
+            "sam": [],
+            "dim": [],
+            "periode": {
+              "du": "12-19",
+              "au": "01-03"
+            },
+            "jusquau": "2027-01-03",
+            "source": "https://www.thebaboon.fr",
+            "verifieLe": "2026-12-27"
+          },
+          {
+            "nature": "accueil",
+            "lun": [],
+            "mar": [],
+            "mer": [],
+            "jeu": [],
+            "ven": [],
+            "sam": [],
+            "dim": [],
+            "periode": {
+              "du": "12-19",
+              "au": "01-03"
+            },
+            "jusquau": "2027-01-03",
+            "source": "https://www.thebaboon.fr",
+            "verifieLe": "2026-12-27"
+          },
+          {
+            "nature": "vente",
+            "jeu": [
+              [
+                "16:00",
+                "22:00"
+              ]
+            ],
+            "ven": [
+              [
+                "16:00",
+                "22:00"
+              ]
+            ],
+            "remarque": "Aussi le mercredi dès 11 h, sans heure de fin publiée ; bar aux mêmes jours.",
+            "source": "https://www.thebaboon.fr",
+            "verifieLe": "2026-12-27"
+          },
+          {
+            "nature": "accueil",
+            "mer": "heures-non-precisees",
+            "jeu": "heures-non-precisees",
+            "ven": "heures-non-precisees",
+            "remarque": "Bar : mercredi dès 11 h, jeudi et vendredi à partir de 16 h ; l'heure de fin n'est pas publiée.",
+            "source": "https://www.thebaboon.fr",
+            "verifieLe": "2026-12-27"
+          }
+        ]
+      },
+      "verifieLe": "2026-12-27",
+      "sources": [
+        "https://www.thebaboon.fr"
+      ],
+      "extrait": "Nous serons fermés du 19 décembre au 3 janvier inclus"
+    },
+    {
+      "n": "Améno",
+      "changements": {
+        "horaires": [
+          {
+            "nature": "accueil",
+            "lun": [],
+            "mar": [],
+            "mer": [],
+            "jeu": [],
+            "ven": [],
+            "sam": [],
+            "dim": [],
+            "periode": {
+              "du": "12-27",
+              "au": "01-12"
+            },
+            "jusquau": "2027-01-12",
+            "source": "https://ameno-biere.com/contact.php",
+            "verifieLe": "2026-12-27"
+          },
+          {
+            "nature": "accueil",
+            "mer": [
+              [
+                "17:00",
+                "22:30"
+              ]
+            ],
+            "jeu": [
+              [
+                "17:00",
+                "22:30"
+              ]
+            ],
+            "ven": [
+              [
+                "17:00",
+                "23:30"
+              ]
+            ],
+            "sam": [
+              [
+                "17:00",
+                "23:30"
+              ]
+            ],
+            "source": "https://ameno-biere.com/contact.php",
+            "verifieLe": "2026-12-27"
+          }
+        ]
+      },
+      "verifieLe": "2026-12-27",
+      "sources": [
+        "https://ameno-biere.com/contact.php"
+      ],
+      "extrait": "Ameno est fermé pour les vacances hivernales"
+    },
+    {
+      "n": "Brasserie Les 3 Loups",
+      "changements": {
+        "horaires": [
+          {
+            "nature": "vente",
+            "lun": [],
+            "mar": [],
+            "mer": [],
+            "jeu": [],
+            "ven": [],
+            "sam": [],
+            "dim": [],
+            "periode": {
+              "du": "12-27",
+              "au": "01-02"
+            },
+            "jusquau": "2027-01-02",
+            "source": "https://www.brasserieles3loups.fr/contact/",
+            "verifieLe": "2026-12-27"
+          },
+          {
+            "nature": "accueil",
+            "lun": [],
+            "mar": [],
+            "mer": [],
+            "jeu": [],
+            "ven": [],
+            "sam": [],
+            "dim": [],
+            "periode": {
+              "du": "12-27",
+              "au": "01-02"
+            },
+            "jusquau": "2027-01-02",
+            "source": "https://www.brasserieles3loups.fr/contact/",
+            "verifieLe": "2026-12-27"
+          },
+          {
+            "nature": "vente",
+            "lun": [
+              [
+                "07:30",
+                "16:30"
+              ]
+            ],
+            "mar": [
+              [
+                "07:30",
+                "16:30"
+              ]
+            ],
+            "mer": [
+              [
+                "07:30",
+                "16:00"
+              ]
+            ],
+            "jeu": [
+              [
+                "07:30",
+                "16:30"
+              ]
+            ],
+            "ven": [
+              [
+                "07:30",
+                "15:30"
+              ]
+            ],
+            "sam": [
+              [
+                "15:00",
+                "18:30"
+              ]
+            ],
+            "source": "https://www.brasserieles3loups.fr/contact/",
+            "verifieLe": "2026-12-27"
+          },
+          {
+            "nature": "accueil",
+            "ven": [
+              [
+                "18:00",
+                "23:30"
+              ]
+            ],
+            "remarque": "Caveau-bar.",
+            "source": "https://www.brasserieles3loups.fr/contact/",
+            "verifieLe": "2026-12-27"
+          }
+        ]
+      },
+      "verifieLe": "2026-12-27",
+      "sources": [
+        "https://www.brasserieles3loups.fr/contact/"
+      ],
+      "extrait": "seront fermés du 27 décembre au 2 janvier inclus"
+    },
+    {
+      "n": "Brasserie de Mai",
+      "changements": {
+        "horaires": [
+          {
+            "nature": "accueil",
+            "lun": [],
+            "mar": [],
+            "mer": [],
+            "jeu": [],
+            "ven": [],
+            "sam": [],
+            "dim": [],
+            "periode": {
+              "du": "12-31",
+              "au": "01-11"
+            },
+            "jusquau": "2027-01-11",
+            "source": "https://brasseriedemai.fr",
+            "verifieLe": "2026-12-27"
+          },
+          {
+            "nature": "accueil",
+            "mar": [
+              [
+                "10:00",
+                "12:30"
+              ],
+              [
+                "14:00",
+                "19:00"
+              ]
+            ],
+            "mer": [
+              [
+                "10:00",
+                "19:00"
+              ]
+            ],
+            "jeu": [
+              [
+                "10:00",
+                "19:00"
+              ]
+            ],
+            "ven": [
+              [
+                "10:00",
+                "21:00"
+              ]
+            ],
+            "sam": [
+              [
+                "10:00",
+                "19:00"
+              ]
+            ],
+            "remarque": "Dimanche fermé, sauf événements.",
+            "source": "https://brasseriedemai.fr",
+            "verifieLe": "2026-12-27"
+          }
+        ]
+      },
+      "verifieLe": "2026-12-27",
+      "sources": [
+        "https://brasseriedemai.fr"
+      ],
+      "extrait": "fermé le 31 et du 1er au 11 janvier"
+    },
+    {
+      "n": "Brasserie Fives Cail",
+      "changements": {
+        "horaires": [
+          {
+            "nature": "accueil",
+            "lun": [],
+            "mar": [],
+            "mer": [],
+            "jeu": [],
+            "ven": [],
+            "sam": [],
+            "dim": [],
+            "periode": {
+              "du": "12-31",
+              "au": "12-31"
+            },
+            "jusquau": "2026-12-31",
+            "source": "https://www.brasseriefivescail.com",
+            "verifieLe": "2026-12-27"
+          },
+          {
+            "nature": "accueil",
+            "lun": [
+              [
+                "17:00",
+                "23:00"
+              ]
+            ],
+            "mar": [
+              [
+                "17:00",
+                "00:00"
+              ]
+            ],
+            "mer": [
+              [
+                "17:00",
+                "00:00"
+              ]
+            ],
+            "jeu": [
+              [
+                "16:00",
+                "01:00"
+              ]
+            ],
+            "ven": [
+              [
+                "16:00",
+                "01:00"
+              ]
+            ],
+            "sam": [
+              [
+                "16:00",
+                "01:00"
+              ]
+            ],
+            "dim": [
+              [
+                "16:00",
+                "23:00"
+              ]
+            ],
+            "source": "https://www.brasseriefivescail.com",
+            "verifieLe": "2026-12-27"
+          }
+        ]
+      },
+      "verifieLe": "2026-12-27",
+      "sources": [
+        "https://www.brasseriefivescail.com"
+      ],
+      "extrait": "La brasserie sera fermée les 24, 25 et 31 décembre 2026"
+    },
+    {
+      "n": "Brasserie Nemeto",
+      "changements": {
+        "horaires": [
+          {
+            "nature": "vente",
+            "lun": [],
+            "mar": [],
+            "mer": [],
+            "jeu": [],
+            "ven": [],
+            "sam": [],
+            "dim": [],
+            "periode": {
+              "du": "12-25",
+              "au": "01-03"
+            },
+            "jusquau": "2027-01-03",
+            "source": "https://www.brasserienemeto.fr/",
+            "verifieLe": "2026-12-27"
+          },
+          {
+            "nature": "vente",
+            "lun": [
+              [
+                "10:00",
+                "18:00"
+              ]
+            ],
+            "mar": [
+              [
+                "10:00",
+                "18:00"
+              ]
+            ],
+            "mer": [
+              [
+                "10:00",
+                "18:00"
+              ]
+            ],
+            "jeu": [
+              [
+                "10:00",
+                "18:00"
+              ]
+            ],
+            "ven": [
+              [
+                "10:00",
+                "18:00"
+              ]
+            ],
+            "remarque": "Ouvert aussi le 1er samedi de chaque mois, de 10h30 à 13h et de 15h30 à 19h ; visite gratuite d'une heure à 15h30 ces samedis-là (sauf en décembre).",
+            "source": "https://www.brasserienemeto.fr/boutique",
+            "verifieLe": "2026-12-27"
+          }
+        ]
+      },
+      "verifieLe": "2026-12-27",
+      "sources": [
+        "https://www.brasserienemeto.fr/",
+        "https://www.brasserienemeto.fr/boutique"
+      ],
+      "extrait": "La brasserie est fermée du 25/12/26 au 03/01/27"
+    },
+    {
+      "n": "Brasserie La Voisine",
+      "changements": {
+        "horaires": [
+          {
+            "nature": "vente",
+            "mer": [
+              [
+                "16:00",
+                "19:00"
+              ]
+            ],
+            "jeu": [
+              [
+                "10:00",
+                "13:00"
+              ]
+            ],
+            "sam": [],
+            "periode": {
+              "du": "12-30",
+              "au": "01-02"
+            },
+            "jusquau": "2027-01-02",
+            "source": "https://brasserielavoisine.com",
+            "verifieLe": "2026-12-27"
+          },
+          {
+            "nature": "vente",
+            "lun": [],
+            "mar": [],
+            "mer": [],
+            "jeu": [],
+            "ven": [],
+            "sam": [],
+            "dim": [],
+            "periode": {
+              "du": "01-09",
+              "au": "01-09"
+            },
+            "jusquau": "2027-01-09",
+            "source": "https://brasserielavoisine.com",
+            "verifieLe": "2026-12-27"
+          },
+          {
+            "nature": "vente",
+            "jeu": [
+              [
+                "16:00",
+                "19:00"
+              ]
+            ],
+            "ven": [
+              [
+                "16:00",
+                "19:00"
+              ]
+            ],
+            "sam": [
+              [
+                "10:00",
+                "13:00"
+              ]
+            ],
+            "source": "https://brasserielavoisine.com",
+            "verifieLe": "2026-12-27"
+          }
+        ]
+      },
+      "verifieLe": "2026-12-27",
+      "sources": [
+        "https://brasserielavoisine.com"
+      ],
+      "extrait": "La boutique sera fermée ces deux samedis"
+    },
+    {
+      "n": "Brasserie Grenaille",
+      "changements": {
+        "horaires": [
+          {
+            "nature": "accueil",
+            "lun": [],
+            "mar": [],
+            "mer": [],
+            "jeu": [],
+            "ven": [],
+            "sam": [],
+            "dim": [],
+            "periode": {
+              "du": "12-19",
+              "au": "01-06"
+            },
+            "jusquau": "2027-01-06",
+            "source": "https://grenaille.fr",
+            "verifieLe": "2026-12-27"
+          },
+          {
+            "nature": "accueil",
+            "ven": [
+              [
+                "16:00",
+                "20:00"
+              ]
+            ],
+            "source": "https://grenaille.fr",
+            "verifieLe": "2026-12-27"
+          }
+        ]
+      },
+      "verifieLe": "2026-12-27",
+      "sources": [
+        "https://grenaille.fr"
+      ],
+      "extrait": "FERMETURE DU 19 DÉCEMBRE 2026 AU 06 JANVIER 2027"
+    },
+    {
+      "n": "Brasserie Jukebox",
+      "changements": {
+        "horaires": [
+          {
+            "nature": "accueil",
+            "lun": [],
+            "mar": [],
+            "mer": [],
+            "jeu": [],
+            "ven": [],
+            "sam": [],
+            "dim": [],
+            "periode": {
+              "du": "12-27",
+              "au": "01-03"
+            },
+            "jusquau": "2027-01-03",
+            "source": "https://brasseriejukebox.com/",
+            "verifieLe": "2026-12-27"
+          },
+          {
+            "nature": "accueil",
+            "lun": [
+              [
+                "09:00",
+                "12:00"
+              ],
+              [
+                "14:00",
+                "17:00"
+              ]
+            ],
+            "mar": [
+              [
+                "09:00",
+                "12:00"
+              ],
+              [
+                "14:00",
+                "17:00"
+              ]
+            ],
+            "mer": [
+              [
+                "09:00",
+                "12:00"
+              ],
+              [
+                "14:00",
+                "17:00"
+              ]
+            ],
+            "jeu": [
+              [
+                "09:00",
+                "12:00"
+              ],
+              [
+                "14:00",
+                "17:00"
+              ]
+            ],
+            "ven": [
+              [
+                "09:00",
+                "12:00"
+              ]
+            ],
+            "source": "https://brasseriejukebox.com/",
+            "verifieLe": "2026-12-27"
+          }
+        ]
+      },
+      "verifieLe": "2026-12-27",
+      "sources": [
+        "https://brasseriejukebox.com/"
+      ],
+      "extrait": "Fermeture pour les fêtes"
+    },
+    {
+      "n": "Brasserie Bruel",
+      "changements": {
+        "horaires": [
+          {
+            "nature": "accueil",
+            "lun": [],
+            "mar": [],
+            "mer": [],
+            "jeu": [],
+            "ven": [],
+            "sam": [],
+            "dim": [],
+            "periode": {
+              "du": "12-23",
+              "au": "01-04"
+            },
+            "jusquau": "2027-01-04",
+            "source": "https://brasseriebruel.fr/",
+            "verifieLe": "2026-12-27"
+          }
+        ]
+      },
+      "verifieLe": "2026-12-27",
+      "sources": [
+        "https://brasseriebruel.fr/"
+      ],
+      "extrait": "Brasserie fermée du 23 décembre au 4 janvier"
+    },
+    {
+      "n": "Brasserie de l'Arrec",
+      "changements": {
+        "horaires": [
+          {
+            "nature": "vente",
+            "lun": [],
+            "mar": [],
+            "mer": [],
+            "jeu": [],
+            "ven": [],
+            "sam": [],
+            "dim": [],
+            "periode": {
+              "du": "12-27",
+              "au": "01-04"
+            },
+            "jusquau": "2027-01-04",
+            "source": "https://brasseriedelarrec.fr/contact",
+            "verifieLe": "2026-12-27"
+          },
+          {
+            "nature": "vente",
+            "ven": [
+              [
+                "16:00",
+                "19:00"
+              ]
+            ],
+            "source": "https://brasseriedelarrec.fr/contact",
+            "verifieLe": "2026-12-27"
+          }
+        ]
+      },
+      "verifieLe": "2026-12-27",
+      "sources": [
+        "https://brasseriedelarrec.fr/contact"
+      ],
+      "extrait": "Réouverture de la brasserie le mardi 5 janvier 2027"
+    },
+    {
+      "n": "La Barbaude",
+      "changements": {
+        "horaires": [
+          {
+            "nature": "accueil",
+            "lun": [],
+            "mar": [],
+            "mer": [],
+            "jeu": [],
+            "ven": [],
+            "sam": [],
+            "dim": [],
+            "periode": {
+              "du": "12-25",
+              "au": "01-03"
+            },
+            "jusquau": "2027-01-03",
+            "source": "https://brasserielabarbaude.com/",
+            "verifieLe": "2026-12-27"
+          },
+          {
+            "nature": "accueil",
+            "sam": [
+              [
+                "10:00",
+                "18:00"
+              ]
+            ],
+            "source": "https://brasserielabarbaude.com/",
+            "verifieLe": "2026-12-27"
+          }
+        ]
+      },
+      "verifieLe": "2026-12-27",
+      "sources": [
+        "https://brasserielabarbaude.com/"
+      ],
+      "extrait": "Nous sommes fermés du 25 décembre 2026 au dimanche 3 janvier 2027"
+    },
+    {
+      "n": "Brasserie de la Naine",
+      "changements": {
+        "horaires": [
+          {
+            "nature": "vente",
+            "mar": [
+              [
+                "10:00",
+                "13:00"
+              ],
+              [
+                "15:00",
+                "18:30"
+              ]
+            ],
+            "mer": [
+              [
+                "10:00",
+                "18:30"
+              ]
+            ],
+            "jeu": [
+              [
+                "10:00",
+                "13:00"
+              ]
+            ],
+            "periode": {
+              "du": "12-29",
+              "au": "12-31"
+            },
+            "jusquau": "2026-12-31",
+            "source": "https://brasseriedelanaine.fr/",
+            "verifieLe": "2026-12-27"
+          },
+          {
+            "nature": "vente",
+            "lun": [],
+            "mar": [],
+            "mer": [],
+            "jeu": [],
+            "ven": [],
+            "sam": [],
+            "dim": [],
+            "periode": {
+              "du": "01-01",
+              "au": "01-14"
+            },
+            "jusquau": "2027-01-14",
+            "remarque": "Congés des « deux premières semaines de janvier », sans date de reprise précise.",
+            "source": "https://brasseriedelanaine.fr/partenaires-et-revendeurs/",
+            "verifieLe": "2026-12-27"
+          },
+          {
+            "nature": "vente",
+            "lun": [],
+            "mar": [
+              [
+                "10:00",
+                "13:00"
+              ],
+              [
+                "15:00",
+                "18:30"
+              ]
+            ],
+            "mer": [
+              [
+                "10:00",
+                "18:30"
+              ]
+            ],
+            "jeu": [
+              [
+                "10:00",
+                "13:00"
+              ],
+              [
+                "15:00",
+                "18:30"
+              ]
+            ],
+            "ven": [
+              [
+                "15:00",
+                "18:30"
+              ]
+            ],
+            "sam": [
+              [
+                "15:00",
+                "18:30"
+              ]
+            ],
+            "dim": [],
+            "remarque": "Congés annuels en janvier et à l'automne, à des dates que les pages du site ne disent pas de la même façon ; la porte peut être fermée pendant une livraison.",
+            "source": "https://brasseriedelanaine.fr/partenaires-et-revendeurs/",
+            "verifieLe": "2026-12-27"
+          }
+        ]
+      },
+      "verifieLe": "2026-12-27",
+      "sources": [
+        "https://brasseriedelanaine.fr/",
+        "https://brasseriedelanaine.fr/partenaires-et-revendeurs/"
+      ],
+      "extrait": "La brasserie fermera ensuite pour ses congés de début d’année"
+    },
+    {
+      "n": "Brasserie Stéphanoise",
+      "changements": {
+        "horaires": [
+          {
+            "nature": "vente",
+            "lun": [
+              [
+                "10:00",
+                "19:00"
+              ]
+            ],
+            "mar": [
+              [
+                "10:00",
+                "19:00"
+              ]
+            ],
+            "mer": [
+              [
+                "10:00",
+                "19:00"
+              ]
+            ],
+            "jeu": [
+              [
+                "10:00",
+                "18:00"
+              ]
+            ],
+            "ven": [],
+            "sam": [],
+            "dim": [],
+            "periode": {
+              "du": "12-28",
+              "au": "01-01"
+            },
+            "jusquau": "2027-01-01",
+            "remarque": "Boutique de Noël, jusqu’au 31 décembre.",
+            "source": "https://www.labrasseriestephanoise.com/",
+            "verifieLe": "2026-12-27"
+          },
+          {
+            "nature": "vente",
+            "ven": [
+              [
+                "14:00",
+                "18:30"
+              ]
+            ],
+            "sam": [
+              [
+                "14:00",
+                "18:30"
+              ]
+            ],
+            "remarque": "Vente à emporter, visites et dégustations ; en dehors, sur rendez-vous.",
+            "source": "https://labrasseriestephanoise.com/",
+            "verifieLe": "2026-12-27"
+          }
+        ]
+      },
+      "verifieLe": "2026-12-27",
+      "sources": [
+        "https://www.labrasseriestephanoise.com/",
+        "https://labrasseriestephanoise.com/"
+      ],
+      "extrait": "du lundi au samedi de 10 h à 19 h (fermeture à 18 h les 24 et 31 décembre)"
+    },
+    {
+      "n": "Brasserie Quentovic",
+      "changements": {
+        "horaires": [
+          {
+            "nature": "accueil",
+            "lun": [],
+            "mar": [],
+            "mer": [],
+            "jeu": [],
+            "ven": [],
+            "sam": [],
+            "dim": [],
+            "periode": {
+              "du": "12-28",
+              "au": "01-03"
+            },
+            "jusquau": "2027-01-03",
+            "source": "https://quentovic.com/vente-emporter-biere-artisanale-epicerie-cavisite/",
+            "verifieLe": "2026-12-27"
+          },
+          {
+            "nature": "accueil",
+            "ven": [
+              [
+                "15:00",
+                "19:00"
+              ]
+            ],
+            "sam": [
+              [
+                "10:00",
+                "18:00"
+              ]
+            ],
+            "remarque": "Aussi le jeudi de 15h à 19h en juillet et août. Fermée les jours fériés et pendant les fêtes de fin d’année.",
+            "periode": {
+              "du": "05-01",
+              "au": "09-30"
+            },
+            "source": "https://quentovic.com/vente-emporter-biere-artisanale-epicerie-cavisite/",
+            "verifieLe": "2026-12-27"
+          },
+          {
+            "nature": "accueil",
+            "ven": [
+              [
+                "15:00",
+                "19:00"
+              ]
+            ],
+            "remarque": "Fermée les jours fériés et pendant les fêtes de fin d’année.",
+            "periode": {
+              "du": "10-01",
+              "au": "04-30"
+            },
+            "source": "https://quentovic.com/vente-emporter-biere-artisanale-epicerie-cavisite/",
+            "verifieLe": "2026-12-27"
+          }
+        ]
+      },
+      "verifieLe": "2026-12-27",
+      "sources": [
+        "https://quentovic.com/vente-emporter-biere-artisanale-epicerie-cavisite/"
+      ],
+      "extrait": "Fermé la semaine du nouvel an"
+    },
+    {
+      "n": "Bières de la Colline",
+      "changements": {
+        "horaires": [
+          {
+            "nature": "accueil",
+            "jeu": "heures-non-precisees",
+            "ven": [],
+            "periode": {
+              "du": "12-31",
+              "au": "01-01"
+            },
+            "jusquau": "2027-01-01",
+            "remarque": "Le 31 décembre, jusqu’à 17 h.",
+            "source": "https://www.bieresdelacolline.fr",
+            "verifieLe": "2026-12-27"
+          },
+          {
+            "nature": "accueil",
+            "ven": [
+              [
+                "14:00",
+                "18:30"
+              ]
+            ],
+            "sam": [
+              [
+                "14:00",
+                "19:00"
+              ]
+            ],
+            "dim": [
+              [
+                "14:00",
+                "18:30"
+              ]
+            ],
+            "remarque": "Du lundi au jeudi : sur rendez-vous, vente à emporter seulement.",
+            "source": "https://www.bieresdelacolline.fr/contact/",
+            "verifieLe": "2026-12-27"
+          }
+        ]
+      },
+      "verifieLe": "2026-12-27",
+      "sources": [
+        "https://www.bieresdelacolline.fr",
+        "https://www.bieresdelacolline.fr/contact/"
+      ],
+      "extrait": "La brasserie sera fermée les 25/12 et 01/01"
+    },
+    {
+      "n": "L'Agrivoise",
+      "changements": {
+        "horaires": [
+          {
+            "nature": "vente",
+            "lun": [],
+            "mar": [],
+            "mer": [
+              [
+                "09:00",
+                "17:30"
+              ]
+            ],
+            "jeu": [
+              [
+                "09:00",
+                "17:30"
+              ]
+            ],
+            "ven": [
+              [
+                "15:00",
+                "23:00"
+              ]
+            ],
+            "sam": [
+              [
+                "15:00",
+                "21:00"
+              ]
+            ],
+            "dim": [],
+            "jusquau": "2026-12-31",
+            "source": "https://lagrivoise.fr/",
+            "verifieLe": "2026-12-27"
+          },
+          {
+            "nature": "accueil",
+            "lun": [],
+            "mar": [],
+            "mer": [],
+            "jeu": [],
+            "ven": [
+              [
+                "15:00",
+                "23:00"
+              ]
+            ],
+            "sam": [
+              [
+                "15:00",
+                "21:00"
+              ]
+            ],
+            "dim": [],
+            "jusquau": "2026-12-31",
+            "source": "https://lagrivoise.fr/",
+            "verifieLe": "2026-12-27"
+          },
+          {
+            "nature": "vente",
+            "lun": [],
+            "mar": [],
+            "mer": [],
+            "jeu": [],
+            "ven": [],
+            "sam": [],
+            "dim": [],
+            "periode": {
+              "du": "01-01",
+              "au": "01-31"
+            },
+            "jusquau": "2027-01-31",
+            "source": "https://lagrivoise.fr/",
+            "verifieLe": "2026-12-27"
+          },
+          {
+            "nature": "accueil",
+            "lun": [],
+            "mar": [],
+            "mer": [],
+            "jeu": [],
+            "ven": [],
+            "sam": [],
+            "dim": [],
+            "periode": {
+              "du": "01-01",
+              "au": "01-31"
+            },
+            "jusquau": "2027-01-31",
+            "source": "https://lagrivoise.fr/",
+            "verifieLe": "2026-12-27"
+          }
+        ]
+      },
+      "verifieLe": "2026-12-27",
+      "sources": [
+        "https://lagrivoise.fr/"
+      ],
+      "extrait": "Ceux-ci sont valables jusqu’à fin Décembre"
+    },
+    {
+      "n": "Brasserie des Pics",
+      "changements": {
+        "horaires": [
+          {
+            "nature": "accueil",
+            "lun": [],
+            "mar": [],
+            "mer": [],
+            "jeu": [],
+            "ven": [],
+            "sam": [],
+            "dim": [],
+            "periode": {
+              "du": "01-01",
+              "au": "01-01"
+            },
+            "jusquau": "2027-01-01",
+            "source": "http://www.brasserie-des-pics.fr",
+            "verifieLe": "2026-12-27"
+          },
+          {
+            "nature": "accueil",
+            "ven": [
+              [
+                "17:00",
+                "19:00"
+              ]
+            ],
+            "remarque": "Vente directe et bar.",
+            "source": "http://www.brasserie-des-pics.fr",
+            "verifieLe": "2026-12-27"
+          }
+        ]
+      },
+      "verifieLe": "2026-12-27",
+      "sources": [
+        "http://www.brasserie-des-pics.fr"
+      ],
+      "extrait": "FERMETURE DU 21 AU 25 INCLUS AINSI QUE LE 1er JANVIER"
+    },
+    {
+      "n": "Brasserie artisanale du Der",
+      "changements": {
+        "horaires": [
+          {
+            "nature": "vente",
+            "mer": [
+              [
+                "14:00",
+                "18:00"
+              ]
+            ],
+            "jeu": [
+              [
+                "14:00",
+                "18:00"
+              ]
+            ],
+            "ven": [
+              [
+                "14:00",
+                "18:00"
+              ]
+            ],
+            "source": "https://www.brasserieartisanaleduder.fr/",
+            "verifieLe": "2026-12-27",
+            "remarque": "Fermeture annuelle annoncée fin décembre 2026, sans date de reprise : appeler avant de venir."
+          }
+        ]
+      },
+      "verifieLe": "2026-12-27",
+      "sources": [
+        "https://www.brasserieartisanaleduder.fr/"
+      ],
+      "extrait": "avant fermeture annuelle"
+    },
+    {
+      "n": "L'Affoleuse",
+      "changements": {
+        "horaires": [
+          {
+            "nature": "accueil",
+            "ven": [
+              [
+                "15:00",
+                "19:30"
+              ]
+            ],
+            "remarque": "Du lundi au jeudi, de 8h à 17h : sur rendez-vous, en téléphonant avant. Le week-end : la source n'en dit rien.",
+            "source": "https://laffoleuse.net/",
+            "verifieLe": "2026-12-27"
+          }
+        ]
+      },
+      "verifieLe": "2026-12-27",
+      "sources": [
+        "https://laffoleuse.net/"
+      ],
+      "extrait": "du lundi au jeudi (8h-17h) sur RDV"
+    }
+  ]
+}

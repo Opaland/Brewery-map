@@ -56,6 +56,8 @@ est dans `docs/SPRINTS.md` (un paragraphe par sprint), `CHANGELOG.md`,
 
 - Son plan du 26/12 est livré : barre du bas, trois zones, aide, catégorie 4
   par règle (S493). Ses restes sont dans les issues ouvertes.
+- Avant Noël et chaque pont : relire les annonces de fermeture des sites et en
+  faire un lot de grilles datées (modèle : `docs/stories/S578.md`).
 - Relances de départements « à relancer », la plus ancienne d'abord :
   l'état et la suivante sont dans `docs/ROUTINE.md`.
 - Puis l'ordre de `docs/BACKLOG-AUTONOME.md`, et les « Restes de S… » de

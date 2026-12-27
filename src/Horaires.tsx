@@ -12,6 +12,7 @@ import {
   ouvertMaintenant,
   phraseProchaine,
   phraseInconnu,
+  grillesAMontrer,
   phraseJusquau,
   phraseFermeture,
   phraseFerme,
@@ -125,23 +126,25 @@ export function Horaires({
 }) {
   const horloge = useMinute()
   const instant = maintenant ?? horloge
-  const blocs = brasserie.horaires
+  const toutes = brasserie.horaires
   // Sans horaires, la partie ne s'affiche pas : la fiche le dit une fois,
   // en tête (S308). Fermée : plus d'horaires à suivre (S424, #413).
-  if (blocs === undefined || !enActivite(brasserie)) return null
-  const enTete = natureEnTete(blocs, instant)
+  if (toutes === undefined || !enActivite(brasserie)) return null
+  // Le calcul lit toutes les grilles ; l'écran ne montre pas une fermeture passée (S578).
+  const blocs = grillesAMontrer(toutes, instant)
+  const enTete = natureEnTete(toutes, instant)
   return (
     <div className="fiche-horaires" data-testid="fiche-horaires">
       <Titre partie className="fiche-titre">{t('Horaires')}</Titre>
       {blocs.map((b, i) => {
         // L'état du moment, une fois par nature : sur le bloc de la saison
         // du jour, ou sur le premier de la nature hors de toute période (S299).
-        const { bloc: duJour } = blocDuJour(blocs, b.nature, dateDeParis(instant))
+        const { bloc: duJour } = blocDuJour(toutes, b.nature, dateDeParis(instant))
         const premier = blocs.findIndex((x) => x.nature === b.nature) === i
         return (
           <Tableau
-            key={`${b.nature}-${b.periode?.du ?? 'année'}`}
-            blocs={blocs}
+            key={`${b.nature}-${b.periode?.du ?? 'année'}-${b.jusquau ?? ''}`}
+            blocs={toutes}
             bloc={b}
             maintenant={instant}
             departement={brasserie.d}

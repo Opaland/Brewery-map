@@ -118,6 +118,25 @@ describe('page d’une brasserie (CA3 à CA6)', () => {
     expect(html).toContain('<li>IPA</li>')
   })
 
+  it('S578 CA4 : une fermeture datée dit son année', () => {
+    const F = { lun: [], mar: [], mer: [], jeu: [], ven: [], sam: [], dim: [] }
+    const fermeture = grille({ ...F, periode: { du: '12-24', au: '01-03' } })
+    const annee = 'Fermeture annoncée jusqu’au 3 janvier 2027.'
+    expect(pageDeBrasserie(fiche({ horaires: [{ ...fermeture, jusquau: '2027-01-03' }] }), 'x')).toContain(annee)
+    expect(pageDeBrasserie(fiche({ horaires: [fermeture] }), 'x')).not.toContain('Fermeture annoncée')
+  })
+
+  it('S578 CA4 : une fermeture passée quitte la page, et lui rend ses heures structurées', () => {
+    const F = { lun: [], mar: [], mer: [], jeu: [], ven: [], sam: [], dim: [] }
+    const b = fiche({ horaires: [grille({ ...F, periode: { du: '12-24', au: '01-03' }, jusquau: '2027-01-03' }), grille()] })
+    const pendant = pageDeBrasserie(b, 'x', new Date('2027-01-03T12:00:00Z'))
+    const apres = pageDeBrasserie(b, 'x', new Date('2027-01-04T12:00:00Z'))
+    expect(pendant).toContain('Fermé au public')
+    expect(pendant).not.toContain('OpeningHoursSpecification')
+    expect(apres).not.toContain('Fermé au public')
+    expect(apres).toContain('OpeningHoursSpecification')
+  })
+
   it('« À confirmer » : le dit, avec sa raison, sans « Ce que dit la source »', () => {
     const html = pageDeBrasserie(fiche({ cat: 0, conf: '', src: '', note: 'Aucune source fiable lue pour cette brasserie.' }), 'x')
     expect(html).toContain('<strong>À confirmer</strong>')
