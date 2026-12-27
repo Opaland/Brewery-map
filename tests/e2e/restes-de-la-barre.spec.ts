@@ -8,27 +8,72 @@ test.beforeEach(async ({ page }) => {
   await attendreSuite(page)
 })
 
-test('CA1 : un double toucher sur « Effacer favoris… » n’efface rien ; « Annuler » a le focus et le rend', async ({ page }) => {
-  await page.locator('button.ligne').first().click()
-  await page.getByTestId('bouton-favori').click()
+for (const [largeur, hauteur] of [[320, 568], [412, 839]] as const) {
+  test(`CA1 : à ${String(largeur)} px, un double toucher au doigt sur « Effacer favoris… » n’efface rien ; les deux réponses se voient`, async ({ page }) => {
+    test.setTimeout(60_000)
+    await page.setViewportSize({ width: largeur, height: hauteur })
+    await page.locator('button.ligne').first().click()
+    await page.getByTestId('bouton-favori').click()
+    await versLeCarnet(page)
+    await ouvrirGardes(page)
+    const effacer = page.getByTestId('tout-effacer')
+    const cdp = await page.context().newCDPSession(page)
+    // Un doigt de 20 px de rayon : le navigateur recale le toucher sur le bouton proche.
+    const toucher = async (x: number, y: number) => {
+      await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y, radiusX: 20, radiusY: 20 }] })
+      await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] })
+    }
+    for (const part of [0.1, 0.5, 0.9])
+      for (const haut of [0.15, 0.85]) {
+        await page.evaluate(() => {
+          window.scrollTo(0, document.documentElement.scrollHeight)
+        })
+        const b = await effacer.boundingBox()
+        if (b === null) throw new Error('bouton absent')
+        const [x, y] = [b.x + b.width * part, b.y + b.height * haut]
+        await toucher(x, y)
+        await expect(page.getByTestId('confirmer-effacer')).toBeVisible()
+        await toucher(x, y)
+        // Le second toucher a rendu la question, ou l'a laissée : jamais effacé.
+        await expect(page.getByTestId('carnet-entree')).toHaveCount(1)
+        if ((await page.getByTestId('annuler-effacer').count()) > 0) {
+          const barre = (await page.getByTestId('barre-ecrans').boundingBox())?.y ?? 0
+          const oui = await page.getByTestId('confirmer-effacer').boundingBox()
+          expect((oui?.y ?? 0) + (oui?.height ?? 0)).toBeLessThanOrEqual(barre)
+          await page.getByTestId('annuler-effacer').press('Enter')
+        }
+        await expect(effacer).toBeFocused()
+      }
+  })
+}
+
+test('CA1 : « Oui, tout effacer » attend un instant ; quitter l’écran retire la question', async ({ page }) => {
   await versLeCarnet(page)
   await ouvrirGardes(page)
-  const effacer = page.getByTestId('tout-effacer')
-  await effacer.scrollIntoViewIfNeeded()
-  const b = await effacer.boundingBox()
-  if (b === null) throw new Error('bouton absent')
-  // Partout sur le bouton, d'un bord à l'autre.
-  for (const part of [0.1, 0.3, 0.5, 0.7, 0.9]) {
-    const [x, y] = [b.x + b.width * part, b.y + b.height / 2]
-    await page.mouse.click(x, y)
-    await expect(page.getByText('Sans sauvegarde, rien ne pourra être retrouvé.')).toBeVisible()
-    await expect(page.getByTestId('annuler-effacer')).toBeFocused()
-    await page.mouse.click(x, y)
-    await expect(page.getByTestId('carnet-entree')).toHaveCount(1)
-    // Le second toucher tombe sur la phrase, ou sur « Annuler ».
-    if ((await page.getByTestId('annuler-effacer').count()) > 0) await page.getByTestId('annuler-effacer').press('Enter')
-    await expect(effacer).toBeFocused()
-  }
+  // Les deux gestes dans la même tâche : aucun délai de test entre eux.
+  const desactive = await page.evaluate(() => {
+    document.querySelector<HTMLElement>('[data-testid=tout-effacer]')?.click()
+    return document.querySelector<HTMLButtonElement>('[data-testid=confirmer-effacer]')?.disabled
+  })
+  expect(desactive).toBe(true)
+  await expect(page.getByTestId('annuler-effacer')).toBeFocused()
+  await expect(page.getByTestId('confirmer-effacer')).toBeEnabled()
+  await versLaCarte(page)
+  await versLeCarnet(page)
+  await expect(page.getByTestId('tout-effacer')).toBeVisible()
+  await expect(page.getByTestId('confirmer-effacer')).toHaveCount(0)
+})
+
+test.describe('sans départ choisi', () => {
+  test.use({ depart: 'aucun' })
+  test('CA1 : tout effacer depuis l’accueil rend le focus au bloc du départ', async ({ page }) => {
+    await page.getByTestId('accueil-carnet').locator('summary').first().click()
+    await ouvrirGardes(page)
+    await page.getByTestId('tout-effacer').click()
+    await page.getByTestId('confirmer-effacer').click()
+    await expect(page.getByTestId('annonce')).toContainText('effacés de cet appareil')
+    await expect(page.getByTestId('depart')).toBeFocused()
+  })
 })
 
 test('CA2 : « ajoutée à vos favoris » ne suit pas sur un autre écran et ne revient pas ; « effacés » reste', async ({ page }) => {
@@ -55,32 +100,26 @@ test('CA3 : sur la carte, le compte nomme les filtres qu’il ne disait pas', as
   await page.getByTestId('categorie-0').click()
   await expect(page.getByTestId('compte-filtres')).toHaveCount(0)
   await versLaCarte(page)
-  await expect(page.getByTestId('compte-filtres')).toHaveText(/· filtres : ce qu’on peut y faire \(\d sur \d\)$/)
+  await expect(page.getByTestId('compte-filtres')).toHaveText(/· Filtres : ce qu’on peut y faire \(\d sur \d\)$/)
 })
 
-test('CA4 : à 320 px, l’aperçu montre tous ses boutons sans défiler, « Fermer » à côté du nom', async ({ page }) => {
-  await page.setViewportSize({ width: 320, height: 568 })
-  await page.getByTestId('recherche').fill('Ninkasi Brignais')
-  await versLaCarte(page)
-  await page.getByTestId('carte').locator('.marqueur:not(.marqueur-groupe)').click()
-  const apercu = page.getByTestId('apercu-carte')
-  await expect(page.getByTestId('apercu-etat')).toHaveText(/\S/)
-  expect(await apercu.evaluate((a) => a.scrollHeight <= a.clientHeight)).toBe(true)
-  const [cadre, fermer, nom] = await Promise.all([apercu.boundingBox(), page.getByTestId('apercu-fermer').boundingBox(), page.locator('#apercu-titre').boundingBox()])
-  if (cadre === null || fermer === null || nom === null) throw new Error('aperçu absent')
-  expect(fermer.y).toBeGreaterThanOrEqual(cadre.y)
-  expect(fermer.height).toBeGreaterThanOrEqual(44)
-  expect(fermer.y).toBeLessThan(nom.y + nom.height)
-  // Le nom ne passe pas sous le bouton.
-  const finDuNom = await page.locator('#apercu-titre').evaluate((h) => {
-    const plage = document.createRange()
-    plage.selectNodeContents(h)
-    return plage.getBoundingClientRect().right
+for (const nom of ['Ninkasi Brignais', 'BIM Brasserie Indépendante Montbrisonnaise']) {
+  test(`CA4 : à 320 px, l’aperçu de « ${nom} » tient ses trois boutons sur une ligne, sans défiler ni déborder`, async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 568 })
+    await page.getByTestId('recherche').fill(nom)
+    await versLaCarte(page)
+    await page.getByTestId('carte').locator('.marqueur:not(.marqueur-groupe)').click()
+    const apercu = page.getByTestId('apercu-carte')
+    await expect(page.locator('#apercu-titre')).toHaveText(nom)
+    const hauts = await apercu.locator('.depart-actions button').evaluateAll((l) => l.map((b) => Math.round(b.getBoundingClientRect().top)))
+    expect(hauts).toHaveLength(3)
+    expect(new Set(hauts).size).toBe(1)
+    expect(await apercu.evaluate((a) => [a.scrollHeight <= a.clientHeight, a.scrollWidth <= a.clientWidth])).toEqual([true, true])
+    // À 200 % de texte, un nom long se coupe plutôt que de sortir du cadre.
+    await page.addStyleTag({ content: 'html { font-size: 200% !important; }' })
+    await expect.poll(() => apercu.evaluate((a) => a.scrollWidth <= a.clientWidth)).toBe(true)
   })
-  expect(finDuNom).toBeLessThanOrEqual(fermer.x)
-  await page.getByTestId('apercu-fermer').click()
-  await expect(apercu).toHaveCount(0)
-})
+}
 
 test('CA5 : à 200 % de texte, les icônes de la barre restent sur une ligne', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 568 })

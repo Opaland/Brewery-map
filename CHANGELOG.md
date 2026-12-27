@@ -43,7 +43,7 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 - S434 : la ligne de la liste dit jusqu'à quand c'est ouvert, ou quand ça rouvre.
 - S436 : la case « Ouvertes maintenant ».
 - S454 : une nouvelle peinture, « L'étiquette » : un filtre coché se voit à son bord à l'encre, un filet remplace les ombres, l'en-tête est d'un cuivre uni, « À confirmer » est un anneau creux.
-- S563 : un double toucher sur « Effacer favoris… » n'efface plus rien ; un message ne suit plus d'un écran à l'autre ; la carte nomme ses filtres ; « Fermer » tient à côté du nom dans l'aperçu ; le titre de l'onglet nomme l'écran.
+- S563 : un double toucher sur « Effacer favoris… » n'efface plus rien ; un message ne suit plus d'un écran à l'autre ; la carte nomme ses filtres ; les trois boutons de l'aperçu tiennent sur une ligne à 320 px ; le titre de l'onglet nomme l'écran.
 - S562 : « Mon carnet » dit l'état du moment quand les horaires sont connus et, avec un départ choisi, la distance, la plus proche en premier, avec un résumé en tête et les réserves de la liste (« Vérifiez avant d'y aller ») ; « Voir la fiche » tient à côté du nom.
 - S561 : « carnet » n'a plus qu'un sens, l'écran qui réunit favoris, visites et notes ; la case s'appelle « Seulement les brasseries visitées ou avec ma note », et l'effacement, la sauvegarde et la confidentialité disent « visites ».
 - S495 : sur téléphone, une barre en bas de l'écran mène à la liste, à la carte et à « Mon carnet » en un geste ; le carnet a son écran (favoris, visites, notes en entier, tournée, sauvegarde, effacement), et « Plus de filtres » ne contient plus que des filtres.

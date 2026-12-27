@@ -1145,16 +1145,13 @@ html:has(.retour-carnet) { scroll-padding-top: 4rem; }
 /* S32 : l'aperçu d'une brasserie touchée sur la carte, sur téléphone.
    Posé au-dessus du bas de la carte, sans couvrir l'attribution
    d'OpenStreetMap (ODbL), qui reste lisible dessous. */
-.carte-zone { position: relative; }
+.carte-zone { container-type: inline-size; position: relative; }
 .apercu-carte {
   position: absolute;
   left: var(--espace-4);
   right: var(--espace-4);
   bottom: 28px;
   z-index: 3;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  column-gap: var(--espace-2);
   padding: var(--espace-6) var(--espace-7);
   background: var(--blanc-carte);
   color: var(--encre);
@@ -1166,20 +1163,19 @@ html:has(.retour-carnet) { scroll-padding-top: 4rem; }
   max-height: calc(100% - 36px);
   overflow-y: auto;
 }
-.apercu-carte h3 { margin: 0; font-family: var(--font-titre); font-size: var(--taille-4); line-height: 1.2; }
+.apercu-carte h3 { margin: 0; overflow-wrap: anywhere; font-family: var(--font-titre); font-size: var(--taille-4); line-height: 1.2; }
 .apercu-carte p { margin: var(--espace-2) 0 0; }
 .apercu-carte .depart-actions { margin-top: var(--espace-4); }
-/* S461 : les boutons sur une ligne, même à 320 px. */
+/* S461 : trois boutons sur une ligne. */
 .apercu-carte .depart-actions button { padding: 0 var(--espace-4); }
-/* Haute comme le bouton qu'elle remplace : le second toucher tombe dessus. */
-.carnet-effacer .champ-aide { flex: 1 0 100%; min-height: 44px; margin: 0; }
-/* S563 : « Fermer » à côté du nom ; à 320 px, seul sur un
-   second rang, il sortait de l'aperçu, qui couvre déjà presque toute la carte. */
-.apercu-carte > * { grid-column: 1 / -1; }
-.apercu-carte > h3 { grid-column: 1; }
-/* Remonté dans la marge : 44 px de haut sans 44 px de plus dans l'aperçu. */
-.apercu-carte > .apercu-fermer { grid-area: 1 / 2; align-self: start; margin: calc(-1 * var(--espace-4)) 0 calc(-1 * var(--espace-2)); }
-.apercu-carte > .apercu-fermer button { padding: 0 var(--espace-4); }
+.carnet-effacer .champ-aide { flex: 1 0 100%; margin: 0; }
+/* S563 : à 320 px, « Fermer » passait seul sur un second rang et sortait de
+   l'aperçu. Des marges plus serrées, et les trois boutons tiennent (254 px
+   pour 256). À côté du nom, il cachait les noms longs (relecture S563). */
+@container (max-width: 20em) {
+  .apercu-carte { padding-inline: var(--espace-4); }
+  .apercu-carte .depart-actions { gap: var(--espace-4) var(--espace-2); }
+}
 @media (prefers-reduced-motion: no-preference) {
   .apercu-carte { animation: apercu-entree 160ms ease-out; }
 }
