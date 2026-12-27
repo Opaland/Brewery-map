@@ -14,6 +14,7 @@ import {
   phraseInconnu,
   phraseJusquau,
   phraseFermeture,
+  phraseFerme,
   phraseSousReserve,
   type Bloc,
   type Horaires as Blocs,
@@ -47,7 +48,7 @@ function Maintenant({ blocs, bloc, maintenant, departement }: { blocs: Blocs; bl
   const texte = {
     ouvert: t('ouvert{jusqua}, d’après les horaires publiés.', { jusqua }),
     'sous-reserve': phraseSousReserve(m),
-    ferme: `${t('fermé, d’après les horaires publiés.')} ${phraseProchaine(blocs, bloc.nature, maintenant, departement)}`,
+    ferme: `${phraseFerme(m)} ${phraseProchaine(blocs, bloc.nature, maintenant, departement)}`,
     inconnu: phraseInconnu(m),
   }[m.etat]
   return (

@@ -3,6 +3,7 @@ import { LienExterne } from './LienExterne'
 import { useState, type ReactNode } from 'react'
 import { PHRASE_DU_RETOUR } from './core/itineraire'
 import type { EtapeImage } from './core/image-tournee'
+import { GpxTournee, JoursDeTournee } from './GpxTournee'
 import { ImageTournee } from './ImageTournee'
 import { texteDesFavoris } from './core/favoris-texte'
 import { usePartage } from './partager'
@@ -28,7 +29,7 @@ interface Props {
   versionFuture: boolean
   onEffacer: () => void
   /** Ma tournée (S27) : les étapes dans l'ordre, et le lien qui les ouvre. */
-  tournee?: { etapes: readonly string[]; image: readonly EtapeImage[]; lien: string; total: number; sansDepart?: boolean }
+  tournee?: { etapes: readonly string[]; image: readonly EtapeImage[]; lien: string; fiches: readonly Brasserie[]; total: number; sansDepart?: boolean }
   /** Mon carnet (S35) : combien de visites, et le filtre « pas encore visitées ». */
   nbVisites: number
   pasVisitees: boolean
@@ -176,12 +177,16 @@ export function MesFavoris({
           <LienExterne className="bouton-lien" href={tournee.lien} testid="tournee-lien">
             {t('Ouvrir la tournée dans Google Maps')}
           </LienExterne>
+          {/* Les jours où toutes sont annoncées ouvertes (S407, #376). */}
+          <JoursDeTournee etapes={tournee.fiches} />
           {/* L'image de la tournée (S34), composée dans ce téléphone. */}
           <div className="depart-actions">
             <ImageTournee etapes={tournee.image} />
+            {/* Le même trajet pour une application de vélo ou de randonnée (S407). */}
+            <GpxTournee etapes={tournee.fiches} />
           </div>
           <p className="fiche-aide">
-            {t('L’ordre se calcule dans cet appareil, de proche en proche depuis votre départ. Le lien ne contient que les brasseries ; Google Maps part de votre position s’il y a accès. Vérifiez avant de partir que chacune vous accueille. L’image ne nomme que les étapes, dans l’ordre : elle ne dit pas d’où vous partez, mais la première étape est la plus proche de vous.')}
+            {t('L’ordre se calcule dans cet appareil, de proche en proche depuis votre départ. Le lien ne contient que les brasseries ; Google Maps part de votre position s’il y a accès. Vérifiez avant de partir que chacune vous accueille. L’image ne nomme que les étapes, dans l’ordre : elle ne dit pas d’où vous partez, mais la première étape est la plus proche de votre départ.')}
           </p>
         </div>
       )}

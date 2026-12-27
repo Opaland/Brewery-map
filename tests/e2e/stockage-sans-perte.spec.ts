@@ -71,7 +71,8 @@ test('A14 : la couche OSM arrivée après l’attente est prise sans recharger',
     await new Promise((ok) => setTimeout(ok, 4500))
     await route.continue()
   })
-  await page.goto('/')
+  // Sans attendre l'événement `load` : WebKit le retient jusqu'à cette réponse.
+  await page.goto('/', { waitUntil: 'commit' })
   // En attendant : elle arrive, pas « n'a pas pu se charger » (revue Bernard S333).
   await expect(page.getByTestId('osm-attente')).toBeVisible()
   await expect(page.getByTestId('osm-absente')).toHaveCount(0)

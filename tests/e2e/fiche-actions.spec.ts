@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import { type Locator, type Page } from '@playwright/test'
 import { expect, test } from './position'
 import { sansTuiles } from './reseau'
@@ -85,6 +86,20 @@ test('S399 : « Y aller » mène à la partie Y aller, qui garde le choix de l�
   expect(apres.length).toBeGreaterThan(1)
 })
 
+test('S405 (#374) : « En transports » change les liens, et rien d’autre que la destination ne part', async ({ page }) => {
+  await ouvrir(page, 'georges', NOM)
+  const partie = page.getByTestId('fiche-y-aller')
+  const choix = partie.getByRole('combobox', { name: 'Trajet' })
+  await choix.focus()
+  await choix.selectOption({ label: 'En transports' })
+  await expect(choix).toBeFocused()
+  const google = partie.getByRole('link', { name: /^Google Maps/ })
+  await expect(google).toHaveAttribute('href', /&travelmode=transit$/)
+  expect([...new URL((await google.getAttribute('href')) ?? '').searchParams.keys()]).toEqual(['api', 'destination', 'travelmode'])
+  await expect(partie.getByRole('link', { name: /^Waze/ })).toHaveCount(0)
+  await expect(page.getByTestId('y-aller-confidentialite')).toHaveText('Le lien ne contient que la destination et le trajet choisi, pas votre position.')
+})
+
 test('S399 : rien en double, et la provenance dans un repli final', async ({ page }) => {
   await ouvrir(page, 'georges', NOM)
   const fiche = page.getByTestId('fiche')
@@ -132,4 +147,29 @@ test.describe('en anglais', () => {
     // S410 (revue adverse) : la phrase du retour est affichée traduite, pas seulement traduisible.
     await expect(page.getByTestId('y-aller-retour')).toHaveText('Plan your way back: decide who drives, or go by public transport.')
   })
+})
+
+test('S500 (#412) : une fiche « À confirmer » invite la brasserie à la compléter, sans rien déplier', async ({ page }) => {
+  const fiches = JSON.parse(readFileSync('data/breweries.json', 'utf8')) as { n: string; cat: number; d: string; fermee?: unknown }[]
+  const aConfirmer = fiches.find((b) => b.cat === 0 && b.fermee === undefined && b.d === '69')
+  expect(aConfirmer).toBeDefined()
+  if (aConfirmer === undefined) return
+  await ouvrir(page, aConfirmer.n, aConfirmer.n)
+  // Le repli final reste fermé : l'invitation est dehors.
+  await expect(page.getByTestId('fiche-repli-final')).not.toHaveAttribute('open', '')
+  const lien = page.getByTestId('fiche-inviter')
+  await lien.scrollIntoViewIfNeeded()
+  await expect.poll(async () => (await peints(lien))[0]).toBe(true)
+  await expect(page.getByTestId('fiche-invitation')).toContainText('Vous êtes cette brasserie ?')
+  const url = new URL((await lien.getAttribute('href')) ?? '')
+  expect(url.origin + url.pathname).toBe('https://github.com/Opaland/Brewery-map/issues/new')
+  expect(url.searchParams.get('title')).toContain(aConfirmer.n)
+  expect(url.searchParams.get('body')).toContain('- Bières : ')
+  expect(url.searchParams.get('body')).toContain('- Téléphone : ')
+})
+
+test('S500 : une fiche établie n’a pas d’invitation', async ({ page }) => {
+  await ouvrir(page, 'georges', NOM)
+  await expect(page.getByTestId('fiche-confiance')).toBeVisible()
+  await expect(page.getByTestId('fiche-invitation')).toHaveCount(0)
 })

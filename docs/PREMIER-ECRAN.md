@@ -145,3 +145,9 @@ Brignais (69) », le dernier choix du bloc.
   essai à l'autre parce que le relevé s'arrête 500 ms après le bloc.
 - Les fiches d'Auvergne-Rhône-Alpes sont encore embarquées, alors que la
   première visite ne les montre plus : reste au BACKLOG.
+
+## S559 (27/12) : le dictionnaire anglais à part
+
+Poids seulement (gzip 9, fichiers cités par `dist/index.html`) : 208 196
+octets avant, 186 481 après. Le temps d'affichage n'a pas été remesuré. Un
+navigateur en anglais télécharge autant qu'avant, avec une requête de plus.
