@@ -1,5 +1,5 @@
 import { type Page } from '@playwright/test'
-import { expect, test } from './position'
+import { DEPART_DES_TESTS, expect, test } from './position'
 import { ORDRE_CATEGORIES } from '../../src/core/categories'
 import { VERSION_PREFERENCES } from '../../src/core/preferences'
 import { attendreGarde, lireGarde } from './garde'
@@ -168,7 +168,7 @@ test.describe('les réglages gardés', () => {
     await attendreGarde(page, { rayonKm: 55, depart: { type: 'autour' } })
     await context.clearPermissions()
     await page.reload()
-    await expect(page.getByTestId('liste').getByRole('listitem').first()).toBeVisible()
+    await expect(page.getByTestId('depart').locator('legend')).toHaveText('Par où commencer ?')
     // Attente voulue : une demande de position partie à l'ouverture aurait le
     // temps d'échouer et de s'afficher (une absence, sur une fenêtre de temps).
     await page.waitForTimeout(1000)
@@ -185,7 +185,8 @@ test.describe('les réglages gardés', () => {
     // aurait le temps de partir avant la relecture.
     await page.waitForTimeout(800)
     expect(await lireGarde(page)).toMatchObject({ depart: { type: 'autour' } })
-    await expect(page.getByTestId('compte')).toContainText('de Brignais')
+    // Aucune liste comptée depuis un départ que personne n'a choisi (S488).
+    await expect(page.getByTestId('liste')).toHaveCount(0)
   })
 
   test('tout effacer oublie les favoris et remet les réglages d’origine', async ({ page }) => {
@@ -203,14 +204,17 @@ test.describe('les réglages gardés', () => {
     await expect(page.getByTestId('mes-favoris')).toContainText('mes favoris (1)')
     await ouvrirFiltres(page)
     await page.getByTestId('confirmer-effacer').click()
-    await expect(page.getByTestId('compte')).toContainText('30 km de Brignais')
+    // Les réglages d'origine : aucun départ choisi (S488).
+    await expect(page.getByTestId('depart').locator('legend')).toHaveText('Par où commencer ?')
     await expect(page.getByTestId('annonce')).toHaveText(/effacés de cet appareil/)
-    await expect(page.getByTestId('mes-favoris')).toContainText('mes favoris (0)')
     // Effacé veut dire absent, pas réécrit avec les valeurs par défaut.
     await page.waitForTimeout(500)
     expect(await lireGarde(page)).toBeUndefined()
     await page.reload()
+    await expect(page.getByTestId('depart').locator('legend')).toHaveText('Par où commencer ?')
+    await page.getByTestId('partir-de-brignais').click()
     await expect(page.getByTestId('compte')).toContainText('30 km de Brignais')
+    await expect(page.getByTestId('mes-favoris')).toContainText('mes favoris (0)')
   })
 })
 
@@ -242,7 +246,7 @@ test.describe('un stockage qui ne correspond plus aux données', () => {
     await page.goto('/')
     await expect(page.locator('button.ligne').nth(1)).toBeVisible()
     const noms = await page.locator('button.ligne').evaluateAll((b) => b.slice(0, 2).map((e) => e.getAttribute('data-nom') ?? ''))
-    const futur = { version: VERSION_PREFERENCES + 1, favoris: [noms[0]], rayonKm: 40, champVenuDuFutur: 'à garder' }
+    const futur = { version: VERSION_PREFERENCES + 1, favoris: [noms[0]], rayonKm: 40, depart: DEPART_DES_TESTS, champVenuDuFutur: 'à garder' }
     await ecrireGarde(page, futur)
     await page.reload()
     // Lu pour ce que cette version comprend : le favori est là.
@@ -266,12 +270,12 @@ test.describe('un stockage qui ne correspond plus aux données', () => {
     await page.goto('/')
     await expect(page.locator('button.ligne').nth(1)).toBeVisible()
     const noms = await page.locator('button.ligne').evaluateAll((b) => b.slice(0, 2).map((e) => e.getAttribute('data-nom') ?? ''))
-    await ecrireGarde(page, { version: 1, favoris: [noms[0]], rayonKm: 40 })
+    await ecrireGarde(page, { version: 1, favoris: [noms[0]], rayonKm: 40, depart: DEPART_DES_TESTS })
     await page.reload()
     await expect(page.getByTestId('compte')).toContainText('40 km')
     // Cet onglet a ouvert son stockage en version 1 ; une version plus
     // récente écrit ensuite, comme depuis une autre fenêtre.
-    const futur = { version: VERSION_PREFERENCES + 1, favoris: [noms[0]], rayonKm: 40, champVenuDuFutur: 'à garder' }
+    const futur = { version: VERSION_PREFERENCES + 1, favoris: [noms[0]], rayonKm: 40, depart: DEPART_DES_TESTS, champVenuDuFutur: 'à garder' }
     await ecrireGarde(page, futur)
     await ligne(page, noms[1] ?? '').click()
     await page.getByRole('button', { name: /Ajouter à mes favoris/ }).click()
@@ -285,7 +289,7 @@ test.describe('un stockage qui ne correspond plus aux données', () => {
     await page.goto('/')
     await expect(page.locator('button.ligne').nth(1)).toBeVisible()
     const noms = await page.locator('button.ligne').evaluateAll((b) => b.slice(0, 2).map((e) => e.getAttribute('data-nom') ?? ''))
-    await ecrireGarde(page, { version: 1, favoris: [noms[0]], rayonKm: 40 })
+    await ecrireGarde(page, { version: 1, favoris: [noms[0]], rayonKm: 40, depart: DEPART_DES_TESTS })
     await page.reload()
     await ligne(page, noms[1] ?? '').click()
     await page.getByRole('button', { name: /Ajouter à mes favoris/ }).click()
@@ -300,7 +304,7 @@ test.describe('un stockage qui ne correspond plus aux données', () => {
       rayonKm: 40,
       categories: [0, 1, 2, 3],
       type: 'style-retire',
-      depart: { type: 'brignais' },
+      depart: DEPART_DES_TESTS,
       favoris: [nom],
       favorisSeulement: false,
     })
@@ -366,6 +370,7 @@ test('sans IndexedDB, l’application marche et dit que rien n’est gardé', as
     })
   })
   await page.goto('/')
+  await page.getByTestId('partir-de-brignais').click()
   await expect(page.locator('button.ligne').first()).toBeVisible()
   await expect(page.getByTestId('stockage-texte')).toContainText('ne permet pas de garder')
   await expect(page.getByTestId('tout-effacer')).toHaveCount(0)
@@ -411,9 +416,10 @@ test('deux onglets : « tout effacer » dans l’un n’est pas défait par l’
   await page.getByTestId('confirmer-effacer').click()
   await expect(page.getByTestId('annonce')).toContainText('effacés')
   // L'autre onglet suit : ses réglages reviennent aux défauts, sans réécrire.
-  await expect(autre.getByTestId('rayon')).toHaveValue('30')
+  await expect(autre.getByTestId('depart').locator('legend')).toHaveText('Par où commencer ?')
   const relu = await context.newPage()
   await relu.goto('/')
+  await relu.getByTestId('partir-de-brignais').click()
   await expect(relu.getByTestId('rayon')).toHaveValue('30')
   await expect(relu.getByTestId('marque-favori')).toHaveCount(0)
 })
