@@ -43,7 +43,7 @@ test.describe('à 390 × 844', () => {
       /^Y aller/,
       /^Appeler le /,
       /^Site/,
-      /^Ajouter à mes favoris/,
+      /^Favori : ajouter/,
       /^J’y suis allé·e/,
       /^Partager/,
     ])
@@ -168,6 +168,63 @@ test.describe('S646 : deux rangées', () => {
     await expect(page.getByTestId('visite-retiree')).toHaveCount(0)
   })
 
+  for (const couleurs of ['none', 'active'] as const) {
+    test(`S670, CA1 : favorite et visitée, les tuiles ont un bord épaissi, sans bouger (couleurs forcées : ${couleurs})`, async ({ page }) => {
+      await page.emulateMedia({ forcedColors: couleurs })
+      await ouvrir(page, 'georges', NOM)
+      const lu = () =>
+        page.locator('.fiche-tuile').evaluateAll((els) =>
+          els.map((e) => {
+            const r = e.getBoundingClientRect()
+            // Depuis la rangée : le clic, lui, fait défiler la page.
+            const haut = e.parentElement?.getBoundingClientRect().top ?? 0
+            return { bord: getComputedStyle(e).borderTopWidth, boite: [r.left, r.top - haut, r.width, r.height].map(Math.round) }
+          }),
+        )
+      const avant = await lu()
+      expect(avant.map((x) => x.bord)).toEqual(['1px', '1px', '1px', '1px'])
+      await page.getByTestId('bouton-favori').click()
+      // Le favori seul : le mot ne change pas, rien d'autre que le bord non plus.
+      const favori = await lu()
+      expect(favori.map((x) => x.bord)).toEqual(['1px', '3px', '1px', '1px'])
+      expect(favori.map((x) => x.boite)).toEqual(avant.map((x) => x.boite))
+      await page.getByTestId('bouton-visite').click()
+      const deux = await lu()
+      expect(deux.map((x) => x.bord)).toEqual(['1px', '3px', '3px', '1px'])
+      // Toutes sur une ligne : la tuile la plus haute est alors celle au bord épais.
+      await page.getByTestId('bouton-visite').click()
+      await page.addStyleTag({ content: '[data-testid="bouton-visite"] { display: none !important }' })
+      const avec = (await lu()).map((x) => x.boite[3])
+      await page.getByTestId('bouton-favori').click()
+      expect((await lu()).map((x) => x.boite[3])).toEqual(avec)
+    })
+  }
+
+  test('S670, CA3 : la note prévient à 50 caractères de sa fin', async ({ page }) => {
+    await ouvrir(page, 'georges', NOM)
+    const note = page.getByTestId('ma-note')
+    const reste = page.getByTestId('note-reste')
+    await note.fill('a'.repeat(449))
+    await expect(reste).toHaveCount(0)
+    // La région est là avant de parler : née avec son texte, elle ne se lirait pas.
+    const annonce = page.getByTestId('note-annonce')
+    await expect(annonce).toBeEmpty()
+    await note.press('End')
+    await note.pressSequentially('b')
+    await expect(annonce).toHaveText('Votre note approche de sa fin.')
+    await expect(reste).toHaveText('Encore 50 caractères.')
+    await expect(note).toHaveAccessibleDescription('Encore 50 caractères.')
+    await note.fill('a'.repeat(499))
+    await expect(reste).toHaveText('Encore 1 caractère.')
+    // La même phrase : rien de relu entre le seuil et la fin.
+    await expect(annonce).toHaveText('Votre note approche de sa fin.')
+    await note.press('End')
+    await note.pressSequentially('bc')
+    await expect(note).toHaveValue(`${'a'.repeat(499)}b`)
+    await expect(reste).toHaveText('Votre note est pleine : la suite n’est pas gardée.')
+    await expect(annonce).toHaveText('Votre note est pleine : la suite n’est pas gardée.')
+  })
+
   test('copiée, la rangée ne rend pas deux fois ses mots', async ({ page }) => {
     await ouvrir(page, 'georges', NOM)
     const copie = await page.getByTestId('fiche-actions').evaluate((e) => {
@@ -177,7 +234,7 @@ test.describe('S646 : deux rangées', () => {
     })
     expect(copie).toContain('04 72 56 54 54')
     expect(copie.split('04 72 56 54 54')).toHaveLength(2)
-    expect(copie).not.toContain('Ajouter à mes favoris')
+    expect(copie).not.toContain('Favori : ajouter')
   })
 
   test('le nom lu contient le mot affiché (WCAG 2.5.3), favori et visite compris', async ({ page }) => {
@@ -185,7 +242,8 @@ test.describe('S646 : deux rangées', () => {
     for (let i = 0; i < 2; i++) {
       const noms = await page.getByTestId('fiche-actions').locator('.lecteur-seul + span[aria-hidden]').evaluateAll((els) => els.map((e) => [e.previousElementSibling?.textContent ?? '', e.textContent]))
       expect(noms.length).toBe(2 + i)
-      for (const [nom, mot] of noms) expect(nom.toLowerCase()).toContain(mot.toLowerCase())
+      // En entier : « favoris » ne contient pas le mot « Favori » pour une commande vocale (S670).
+      for (const [nom, mot] of noms) expect(` ${nom} `.toLowerCase()).toContain(` ${mot.toLowerCase()} `)
       await page.getByTestId('bouton-favori').click()
       await page.getByTestId('bouton-visite').click()
     }
@@ -276,7 +334,7 @@ test('S399 : rien en double, et la provenance dans un repli final', async ({ pag
 test('S399 : sans téléphone ni site, ni « Appeler » ni « Site »', async ({ page }) => {
   await ouvrir(page, 'oullins', "Bulles d'Orge")
   const actions = page.getByTestId('fiche-actions').locator(':scope > a, :scope > button')
-  await expect(actions).toHaveText([/^Y aller/, /^Ajouter à mes favoris/, /^J’y suis allé·e/, /^Partager/])
+  await expect(actions).toHaveText([/^Y aller/, /^Favori : ajouter/, /^J’y suis allé·e/, /^Partager/])
 })
 
 test.describe('en anglais', () => {
@@ -288,7 +346,7 @@ test.describe('en anglais', () => {
       /^Get there/,
       /^Call /,
       /^Website/,
-      /^Add to my favourites/,
+      /^Favourite: add/,
       /^I’ve been/,
       /^Share/,
     ])
