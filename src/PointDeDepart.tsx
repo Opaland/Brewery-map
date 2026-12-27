@@ -52,9 +52,8 @@ export function PointDeDepart({ origine, onChange, departement, relocaliser = fa
   const [propositionVue, setPropositionVue] = useState(0)
   const rienChoisi = sansDepart(origine)
   // Sans départ (S488), tout est ouvert d'office : il n'y a pas de liste à
-  // garder dans le premier écran, et un toucher de moins. Pendant une
-  // localisation aussi, pour qu'on la voie.
-  const ouverte = rienChoisi || deplie || enCours || (suggestion !== undefined && suggestion.n > propositionVue)
+  // garder dans le premier écran, et un toucher de moins.
+  const ouverte = rienChoisi || deplie || (suggestion !== undefined && suggestion.n > propositionVue)
   const derniereSuggestion = useRef(0)
   useEffect(() => {
     derniereSuggestion.current = suggestion?.n ?? 0
@@ -104,7 +103,9 @@ export function PointDeDepart({ origine, onChange, departement, relocaliser = fa
     setPrecision(null)
     setEnCours(false)
     setReprendre(false)
-  }, [origine])
+    // Pris ailleurs (la recherche, « Partir de Brignais ») : même ligne unique.
+    replier()
+  }, [origine, replier])
 
   const changer = useCallback(
     (o: Origine) => {
@@ -123,6 +124,8 @@ export function PointDeDepart({ origine, onChange, departement, relocaliser = fa
     const moi = geste.current
     const departementAuGeste = departementVu.current
     setEnCours(true)
+    // Le raccourci de l'application installée part bloc replié : qu'on voie la localisation.
+    if (parGeste) setDeplie(true)
     setMessage(null)
     setPrecision(null)
     setReprendre(false)
@@ -157,7 +160,7 @@ export function PointDeDepart({ origine, onChange, departement, relocaliser = fa
         if (geste.current !== moi) return
         setEnCours(false)
         setMessage(e instanceof Error ? t(e.message) : String(e))
-        // De quoi réessayer ou choisir une commune, sous le message.
+        // Le message, et de quoi réessayer ou choisir une commune.
         setDeplie(true)
       },
     )
@@ -258,6 +261,11 @@ export function PointDeDepart({ origine, onChange, departement, relocaliser = fa
             {enCours ? t('Localisation…') : t('Autour de moi')}
           </button>
         </div>
+        {message !== null && (
+          <p className="champ-aide" role="alert" data-testid="localisation-erreur">
+            {message}
+          </p>
+        )}
         {/* Remonté à chaque nouveau départ : rien de l'ancien ne sert pendant
             le chargement du nouveau (revue code S21). */}
         <div data-testid="depart-commune">
@@ -299,11 +307,6 @@ export function PointDeDepart({ origine, onChange, departement, relocaliser = fa
       {precision !== null && origine.type === 'position' && (
         <p className="champ-aide" role="status" data-testid="localisation-precision">
           {precision}
-        </p>
-      )}
-      {message !== null && (
-        <p className="champ-aide" role="alert" data-testid="localisation-erreur">
-          {message}
         </p>
       )}
     </fieldset>

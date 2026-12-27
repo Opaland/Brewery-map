@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { act, cleanup, render, screen } from '@testing-library/react'
+import { act, cleanup, render, screen, waitFor } from '@testing-library/react'
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest'
 import { AideDifferee } from '../../src/AideDifferee'
 import { ouvrirAide } from '../../src/ouvrirAide'
@@ -29,7 +29,10 @@ describe('S640, CA7 : l’aide qui ne se charge pas', () => {
       ouvrirAide()
     })
     expect((await screen.findByTestId('aide-absente')).textContent).toContain('rechargez la page')
-    expect(screen.getByTestId('aide')).toHaveProperty('open', true)
+    // Ouvert par un effet, qui passe juste après l'affichage : rouge une fois sur quatre en suite complète.
+    await waitFor(() => {
+      expect(screen.getByTestId('aide')).toHaveProperty('open', true)
+    })
     expect(screen.getByText('la page')).toBeDefined()
   })
 })

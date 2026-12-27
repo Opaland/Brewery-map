@@ -46,7 +46,7 @@ test('« Lille » tapé dans la recherche : un geste pour en partir (CA2, CA5)',
   // Le reste vient de la page elle-même (le code de la carte peut arriver à ce moment) : aucune adresse n'a de paramètre.
   expect(apres.filter((u) => new URL(u).search !== '')).toEqual([])
   expect(apres.filter((u) => /lille/i.test(u))).toEqual([])
-  // Le point est celui de la liste des communes : le même que par « Une commune ».
+  // Le point est celui de la liste des communes : le même que par le champ de la commune.
   const communes = (await (await page.request.get('/communes/59.json')).json()) as [string, number, number][]
   const lille = communes.find(([nom]) => nom === 'Lille')
   expect(lille).toBeDefined()

@@ -98,3 +98,15 @@ test('CA5 : localisation refusée, le bloc reste déplié avec son message', asy
   await expect(page.getByTestId('commune-depart')).toBeVisible()
   await expect(page.getByTestId('autour-de-moi')).toBeEnabled()
 })
+
+test.describe('première visite', () => {
+  test.use({ depart: 'aucun' })
+  test('CA4 : un départ pris hors du bloc le replie, même après un refus ou une ville proposée', async ({ page }) => {
+    await page.goto('/')
+    await page.getByTestId('autour-de-moi').click()
+    await expect(page.getByTestId('localisation-erreur')).toBeVisible()
+    await page.getByTestId('partir-de-brignais').click()
+    await expect(page.getByTestId('depart').locator('legend')).toHaveText('Point de départ : Brignais (69)')
+    await expect(page.getByTestId('depart-choix')).toBeHidden()
+  })
+})

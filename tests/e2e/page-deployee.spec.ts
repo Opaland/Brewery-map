@@ -64,6 +64,15 @@ test.describe('la page publiée', () => {
     // La carte ne se charge qu'à l'approche (S20) : la sonde y va, sinon son
     // chunk publié ne serait plus jamais demandé ici.
     await versLaCarte(page)
+    // Un 5xx est un hoquet de l'hébergeur (le 27/12, un 503 sur
+    // `communes/63.json` juste après la publication, servi ensuite) : on
+    // redemande le fichier, et il compte s'il manque encore. Un 404, lui,
+    // compte tout de suite.
+    for (const e of echecs.filter((x) => x.startsWith('5'))) {
+      const url = e.slice(4)
+      await expect.poll(async () => (await page.request.get(url)).status(), { message: e, timeout: 30_000 }).toBe(200)
+      echecs.splice(echecs.indexOf(e), 1)
+    }
     expect(echecs, `requêtes en échec : ${echecs.join(' | ')}`).toEqual([])
     expect(erreurs, `erreurs JavaScript : ${erreurs.join(' | ')}`).toEqual([])
   })

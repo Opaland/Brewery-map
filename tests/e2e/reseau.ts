@@ -219,7 +219,7 @@ export function communeSeulementOsm(): { texte: string; libelle: string } {
 
 /**
  * Ouvre le champ de la commune de départ, replié derrière « Changer »
- * depuis S401 (#341). Boucle sur l'état voulu (§6ter) : déjà ouvert, on n'y
+ * (S401, S642, #341). Boucle sur l'état voulu (§6ter) : déjà ouvert, on n'y
  * touche pas.
  */
 export async function ouvrirDepart(page: Page): Promise<void> {

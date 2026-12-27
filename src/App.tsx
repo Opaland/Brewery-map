@@ -758,7 +758,7 @@ export function App({
     setTexte('')
     // Tout de suite, depuis le milieu des fiches de la commune : la liste
     // change au geste. Puis le point de la liste des communes de France,
-    // comme « Une commune », si son fichier vient ET si ce départ est encore
+    // comme par le champ de la commune, si son fichier vient ET si ce départ est encore
     // celui-là : une réponse tardive n'écrase pas un geste fait entre-temps
     // (revue adverse S441 ; même règle que la localisation, S21).
     partirDeLa(origineDeCommune(c))
