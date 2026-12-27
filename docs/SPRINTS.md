@@ -3606,3 +3606,15 @@ Raté du 27/12 : la barre du bas (#520) a déplacé la carte dans son écran ; l
 ## S642 — Un départ choisi tient sur une ligne *(27/12, #341)*
 
 Le bloc du départ passe de 234 à 76 px au plus une fois le choix fait. « Autour de moi » demande alors deux touchers au lieu d'un ; la première visite et le retour d'une position ne changent pas.
+
+## S624 — Un jour ouvert sans heures se dit ouvert *(27/12, #484)*
+
+Quand la source dit un jour ouvert sans donner d'heures, puis un créneau plus tard, la fiche annonçait « les jours d'avant ne sont pas précisés ». Elle dit maintenant le jour ouvert, puis la prochaine heure connue. Une fiche concernée aujourd'hui, 1989 Brewing ; les grilles d'horaires en apporteront d'autres.
+
+## S625 — Trier ce que Safari et Firefox disent *(27/12, #250)*
+
+Les quatre échecs fixes de Safari sont expliqués, sans défaut de l'application : un mode que Safari n'a pas, une carte plus dézoomée sur un écran plus court, une façon de montrer le focus. Restent des tests instables au passage à un écran d'ordinateur.
+
+## S626 — L'alerte de démarrage ne crie plus après la réparation *(27/12)*
+
+Le crochet criait « EN ÉCHEC » dès qu'un des trois derniers runs de `main` était rouge ou annulé, même réparé depuis. Le dernier run terminé fait foi.

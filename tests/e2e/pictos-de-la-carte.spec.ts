@@ -54,6 +54,9 @@ test('CA5 : toucher le pictogramme choisit la brasserie ; la cible fait 26 px', 
 })
 
 test('CA6 : au centre de la commune de départ, le repère entoure le marqueur sans cacher son dessin', async ({ page }) => {
+  // Sur l'écran plus court d'un iPhone 13, la carte est plus dézoomée et la
+  // brasserie entre dans un groupe : la même taille pour tous (S625).
+  await page.setViewportSize({ width: 412, height: 839 })
   await versLaListe(page)
   await choisirCommune(page, 'La Palme', 'La Palme (11)')
   await versLaCarte(page)
