@@ -24,8 +24,8 @@ Une étiquette de bouteille imprimée : du papier, de l'encre, un seul cuivre.
 - Rayons : 10 et 14 px, la pilule pour les puces et les boutons.
 
 Les lignes compactes sont livrées (S486 : la citation dans la fiche, la raison
-d'un « À confirmer » sur une ligne). Le reste de la proposition (tailles de texte en quatre pas,
-barre du bas, sélecteur de moment) est dans
+d'un « À confirmer » sur une ligne), la barre du bas aussi (S495). Le reste de la proposition (tailles de texte en quatre pas,
+sélecteur de moment) est dans
 `docs/AUDIT-DESIGN-UX-2026-12-26.md` et viendra par stories.
 
 ## Jetons
@@ -93,14 +93,14 @@ Ces couleurs ne suivent pas le thème.
 | `--marqueur-bord` | `#fff` | bord des marqueurs et des pastilles |
 | `--ombre-marqueur` | ombre noire | marqueurs |
 | `--groupe-fond`, `--texte-sur-groupe` | `#7a3410`, `#fff` | marqueur d'un groupe |
-| `--depart-fond`, `--depart-bord` | `#fff`, `#1e2b23` | point de départ |
+| `--depart-fond`, `--depart-bord` | `#fff`, `#1e2b23` | point de départ : un anneau sous les marqueurs, qui les déborde (S564) |
 | `--impression-fond`, `--impression-encre` | `#fff`, `#000` | affichette imprimée |
 
 ### Formes
 
 | Jeton | Valeur | Usage |
 |---|---|---|
-| `--rayon-md` / `--rayon-lg` | 10 px / 14 px | champs, lignes / cadres |
+| `--rayon-sm` / `--rayon-md` / `--rayon-lg` | 4 px / 10 px / 14 px | groupe dans la légende / champs, lignes, groupes de la carte / cadres |
 
 ### Tailles de texte
 
@@ -157,6 +157,18 @@ Six pas : marges, retraits et écarts n'écrivent pas de longueur en dur, sauf
   sans animation si l'on demande moins de mouvement.
 - **Catégories** : des puces en grille de deux colonnes ; ce sont toujours de
   vraies cases à cocher.
+- **Barre des écrans** (S495, téléphone seulement) : Liste · Carte · Mon
+  carnet, fixée au bas de l'écran, trois parts égales, l'icône sur le
+  libellé. L'écran montré : libellé à l'encre, en gras, filet de 3 px
+  au-dessus (jamais la couleur seule). Des boutons dans une navigation, avec
+  `aria-current`. Sa hauteur est mesurée : la page et la barre du compte se
+  posent au-dessus.
+- **Mon carnet** (S495, S562) : un résumé et l'ordre, puis une entrée par
+  brasserie gardée, séparées d'un filet ; nom, commune et distance, état du
+  moment, ce qu'on peut y faire avec ses réserves (`Badge`, partagé avec la
+  liste), « Favori », « Visitée le… », la note en entier. « Voir la fiche »
+  à côté du nom, en bas de l'entrée quand la place manque ; en dernier dans
+  l'ordre de lecture. Fermées définitivement en dernier. Dessous : partage, tournée, ce qui est gardé.
 - **Quand ?** (S487) : en tête de « Plus de filtres », les mêmes puces, en
   ligne qui se replie ; ce sont de vrais boutons radio, le choix se dit par
   le bord à l'encre. Avec un moment, la liste porte un titre par groupe
@@ -167,7 +179,7 @@ Six pas : marges, retraits et écarts n'écrivent pas de longueur en dur, sauf
   l'en-tête et le pied de page. « Autour de moi » est le seul bouton plein ;
   la commune, le département et le nom sont des champs déjà ouverts ;
   « Partir de Brignais (69) » vient en dernier, en bouton secondaire.
-- **Compte** : une barre collée au bas de l'écran. Sous 700 px de hauteur,
+- **Compte** : une barre collée au bas de l'écran, au-dessus de la barre des écrans. Sous 700 px de hauteur,
   elle reste collée, plus fine et sur une ligne (revue adverse S28) ; plus
   haute qu'un quart de l'écran (texte agrandi), elle se décolle (S304).
 

@@ -1,6 +1,7 @@
 import { t } from './i18n'
 import { LienExterne } from './LienExterne'
-import { useState, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { flushSync } from 'react-dom'
 import { PHRASE_DU_RETOUR } from './core/itineraire'
 import type { EtapeImage } from './core/image-tournee'
 import { GpxTournee, JoursDeTournee } from './GpxTournee'
@@ -10,35 +11,45 @@ import { usePartage } from './partager'
 import type { Brasserie } from './core/schema'
 import { etapesAVerifier } from './core/tournee'
 
-interface Props {
-  /** Les fiches favorites en activité, une fois toutes les fiches arrivées (S482). */
-  fichesFavorites: readonly Brasserie[]
+/** Seuil de présentation (AGENTS.md §2) : plus long qu'un double toucher (300 ms au plus sur Android), trop court pour gêner. */
+const DELAI_AVANT_OUI_MS = 700
+
+interface PropsFiltres {
   /** Sur « Par où commencer ? » (S488), sans liste : ce qui la filtre ou la montre du doigt se tait. */
   surAccueil: boolean
   /** Les favoris encore présents dans les données. */
   nbFavoris: number
+  seulement: boolean
+  onSeulement: (v: boolean) => void
+  /** Mon carnet (S35) : combien de visites, et le filtre « pas encore visitées ». */
+  nbVisites: number
+  pasVisitees: boolean
+  onPasVisitees: (v: boolean) => void
+  /** « Seulement les brasseries visitées ou avec ma note » (S350) : combien de brasseries visitées ou avec ma note. */
+  nbCarnet: number
+  carnetSeulement: boolean
+  onCarnetSeulement: (v: boolean) => void
+  /** Sur ordinateur, où il n'y a pas de barre des écrans : mène au carnet, plus bas dans la page. */
+  onCarnet?: (() => void) | undefined
+}
+
+interface PropsGarde {
+  /** Les fiches favorites en activité, une fois toutes les fiches arrivées (S482). */
+  fichesFavorites: readonly Brasserie[]
   /** Les favoris dont le nom n'est plus dans les données. */
   orphelins: readonly string[]
   onRetirerOrphelins: () => void
   /** Les brasseries de visites ou de notes qui ne sont plus dans les données (A16). */
   carnetOrphelins: readonly string[]
   onRetirerCarnetOrphelins: () => void
-  seulement: boolean
-  onSeulement: (v: boolean) => void
   /** Vrai quand ce navigateur ne laisse rien garder (navigation privée…). */
   stockageDisponible: boolean
   versionFuture: boolean
+  /** Le carnet est à l'écran : ni sur un autre écran du téléphone, ni replié. */
+  montre: boolean
   onEffacer: () => void
   /** Ma tournée (S27) : les étapes dans l'ordre, et le lien qui les ouvre. */
   tournee?: { etapes: readonly string[]; image: readonly EtapeImage[]; lien: string; fiches: readonly Brasserie[]; total: number; sansDepart?: boolean }
-  /** Mon carnet (S35) : combien de visites, et le filtre « pas encore visitées ». */
-  nbVisites: number
-  pasVisitees: boolean
-  onPasVisitees: (v: boolean) => void
-  /** « Seulement mon carnet » (S350) : combien de brasseries visitées ou notées. */
-  nbCarnet: number
-  carnetSeulement: boolean
-  onCarnetSeulement: (v: boolean) => void
   /** Ce qui suit l'effacement dans le repli « gardés sur cet appareil » (S37 : la sauvegarde). */
   children?: ReactNode
 }
@@ -54,10 +65,11 @@ function FavorisEnTexte({ fiches }: { fiches: readonly Brasserie[] }) {
     remettre({ text }, text)
   }
   return (
-    <div className="depart-actions">
+    <div className="depart-actions carnet-bloc">
+      <h3>{t('Partager mes favoris')}</h3>
       {/* Dit avant le geste ce qui part, et ce qui ne part pas (Léa, S482). */}
       <p className="fiche-aide" data-testid="favoris-texte-aide">
-        {t('Noms, communes, adresses et liens de vos favoris ; ni votre départ, ni votre carnet, ni vos notes.')}
+        {t('Noms, communes, adresses et liens de vos favoris ; ni votre départ, ni vos visites, ni vos notes.')}
       </p>
       <button type="button" onClick={partager} data-testid="favoris-texte">
         {t('Partager la liste en texte')}
@@ -78,35 +90,23 @@ function FavorisEnTexte({ fiches }: { fiches: readonly Brasserie[] }) {
 }
 
 /**
- * Les favoris et ce qui est gardé (S9). La phrase dit où vivent ces choix :
- * sur l'appareil, nulle part ailleurs — et comment les effacer.
+ * Les trois cases qui filtrent la liste sur les favoris et le carnet. Elles
+ * restent dans « Plus de filtres » : ce sont des filtres (S495, #342). Le
+ * reste (tournée, partage, ce qui est gardé) est dans l'écran « Mon carnet ».
  */
 export function MesFavoris({
   surAccueil,
   nbFavoris,
-  orphelins,
-  onRetirerOrphelins,
-  carnetOrphelins,
-  onRetirerCarnetOrphelins,
   seulement,
   onSeulement,
-  stockageDisponible,
-  versionFuture,
-  onEffacer,
-  tournee,
-  fichesFavorites,
   nbVisites,
   pasVisitees,
   onPasVisitees,
   nbCarnet,
   carnetSeulement,
   onCarnetSeulement,
-  children,
-}: Props) {
-  // Effacer se confirme : un toucher de travers ne doit pas coûter tous les
-  // favoris (revue Marie S9).
-  const [confirmer, setConfirmer] = useState(false)
-  const aVerifier = etapesAVerifier(tournee?.fiches ?? [])
+  onCarnet,
+}: PropsFiltres) {
   return (
     <fieldset className="depart" data-testid="mes-favoris">
       <legend>{t('Mes favoris')}</legend>
@@ -144,13 +144,71 @@ export function MesFavoris({
           }}
           data-testid="carnet-seulement"
         />
-        {t('Seulement mon carnet : visitées ou notées ({n})', { n: nbCarnet })}
+        {t('Seulement les brasseries visitées ou avec ma note ({n})', { n: nbCarnet })}
       </label>
       {nbFavoris === 0 && !surAccueil && (
         <p className="champ-aide">
           {t('Touchez une brasserie de la liste, puis « Ajouter à mes favoris ».')}
         </p>
       )}
+      {onCarnet !== undefined && (
+        <div className="depart-actions">
+          <button type="button" onClick={onCarnet} data-testid="vers-carnet">
+            {t('Voir mon carnet')}
+          </button>
+        </div>
+      )}
+    </fieldset>
+  )
+}
+
+/**
+ * Ce que le carnet garde et permet (S9, S27, S37, S482) : le partage des
+ * favoris, la tournée, les noms disparus, et ce qui est gardé sur l'appareil.
+ * La phrase dit où vivent ces choix : sur l'appareil, nulle part ailleurs —
+ * et comment les effacer.
+ */
+export function CarnetGarde({
+  fichesFavorites,
+  orphelins,
+  onRetirerOrphelins,
+  carnetOrphelins,
+  onRetirerCarnetOrphelins,
+  stockageDisponible,
+  versionFuture,
+  montre,
+  onEffacer,
+  tournee,
+  children,
+}: PropsGarde) {
+  // Effacer se confirme : un toucher de travers ne doit pas coûter tous les
+  // favoris (revue Marie S9).
+  const [confirmer, setConfirmer] = useState(false)
+  const aVerifier = etapesAVerifier(tournee?.fiches ?? [])
+  // « Oui, tout effacer » attend un instant (S563) : au doigt, le navigateur
+  // recale le toucher sur le bouton voisin, et le second d'un double toucher
+  // effaçait tout.
+  const [arme, setArme] = useState(false)
+  useEffect(() => {
+    if (!confirmer) return
+    const minuterie = window.setTimeout(() => {
+      setArme(true)
+    }, DELAI_AVANT_OUI_MS)
+    return () => {
+      window.clearTimeout(minuterie)
+      setArme(false)
+    }
+  }, [confirmer])
+  // On quitte l'écran : la question ne reste pas posée (S24, S563).
+  const [montreVu, setMontreVu] = useState(montre)
+  if (montreVu !== montre) {
+    setMontreVu(montre)
+    setConfirmer(false)
+  }
+  const boutonEffacer = useRef<HTMLButtonElement>(null)
+  const boutonAnnuler = useRef<HTMLButtonElement>(null)
+  return (
+    <div className="carnet-garde" data-testid="carnet-garde">
       {/* Les favoris en texte (S482) : adresses et liens, ce que l'image de
           la tournée ne porte pas. */}
       {fichesFavorites.length > 0 && <FavorisEnTexte fiches={fichesFavorites} />}
@@ -163,7 +221,8 @@ export function MesFavoris({
         </p>
       )}
       {tournee !== undefined && tournee.etapes.length >= 2 && (
-        <div className="tournee" data-testid="tournee">
+        <div className="tournee carnet-bloc" data-testid="tournee">
+          <h3>{t('Ma tournée')}</h3>
           <p className="champ-aide">
             {t('Ma tournée :')}{' '}
             {tournee.etapes.join(' → ')}
@@ -249,56 +308,73 @@ export function MesFavoris({
         >
           <summary>{t('Gardés sur cet appareil seulement')}</summary>
           <p className="champ-aide" data-testid="stockage-texte">
-            {t('Vos favoris, votre carnet de visites (le nom et le jour, rien d’autre), vos notes et vos réglages (distance, départ, filtres) sont gardés sur cet appareil seulement. L’application ne les envoie à personne. Pour « Autour de moi », seul ce choix est gardé, jamais la position : elle se redemande au retour, sans fenêtre si le navigateur l’a déjà permise. Le fond de carte déjà vu est gardé ici aussi, pour servir sans connexion ; « Effacer » le retire avec le reste.')}
+            {t('Vos favoris, vos visites (le nom et le jour, rien d’autre), vos notes et vos réglages (distance, départ, filtres) sont gardés sur cet appareil seulement. L’application ne les envoie à personne. Pour « Autour de moi », seul ce choix est gardé, jamais la position : elle se redemande au retour, sans fenêtre si le navigateur l’a déjà permise. Le fond de carte déjà vu est gardé ici aussi, pour servir sans connexion ; « Effacer » le retire avec le reste.')}
           </p>
-          <div className="depart-actions">
+          {children}
+          <div className="depart-actions carnet-effacer">
             {confirmer ? (
               <>
+                <p className="champ-aide" id="effacer-consequence">
+                  {t('Tout effacer de cet appareil ? Sans sauvegarde, rien ne pourra être retrouvé.')}
+                </p>
+                {/* « Annuler » d'abord, avec le focus (S563) : un double
+                    toucher ou deux « Entrée » n'effacent rien. */}
+                <button
+                  type="button"
+                  ref={boutonAnnuler}
+                  aria-describedby="effacer-consequence"
+                  onClick={() => {
+                    flushSync(() => {
+                      setConfirmer(false)
+                    })
+                    boutonEffacer.current?.focus()
+                  }}
+                  data-testid="annuler-effacer"
+                >
+                  {t('Annuler')}
+                </button>
                 <button
                   type="button"
                   onClick={() => {
                     setConfirmer(false)
                     onEffacer()
                   }}
+                  disabled={!arme}
                   data-testid="confirmer-effacer"
                 >
                   {t('Oui, tout effacer')}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setConfirmer(false)
-                  }}
-                >
-                  {t('Annuler')}
                 </button>
               </>
             ) : (
               <button
                 type="button"
+                ref={boutonEffacer}
                 onClick={() => {
-                  setConfirmer(true)
+                  // Le focus fait défiler : les deux réponses ne restent pas sous la barre du bas.
+                  flushSync(() => {
+                    setConfirmer(true)
+                  })
+                  boutonAnnuler.current?.focus()
                 }}
                 data-testid="tout-effacer"
               >
-                {t('Effacer favoris, carnet, notes et réglages')}
+                {t('Effacer favoris, visites, notes et réglages')}
               </button>
             )}
           </div>
-          {children}
         </details>
       ) : versionFuture ? (
         <div className="confidentialite">
           <p className="champ-aide" data-testid="stockage-texte">
-            {t('Une version plus récente de Mousse de Poche a gardé vos favoris, votre carnet, vos notes et vos réglages sur cet appareil : cette page les lit sans les modifier. Rechargez-la pour retrouver la dernière version.')}
+            {t('Une version plus récente de Mousse de Poche a gardé vos favoris, vos visites, vos notes et vos réglages sur cet appareil : cette page les lit sans les modifier. Rechargez-la pour retrouver la dernière version.')}
           </p>
           {children}
         </div>
       ) : (
         <p className="champ-aide" data-testid="stockage-texte">
-          {t('Ce navigateur ne permet pas de garder vos favoris, votre carnet, vos notes et vos réglages (navigation privée, ou stockage bloqué) : ils seront oubliés en fermant la page.')}
+          {t('Ce navigateur ne permet pas de garder vos favoris, vos visites, vos notes et vos réglages (navigation privée, ou stockage bloqué) : ils seront oubliés en fermant la page.')}
         </p>
       )}
-    </fieldset>
+    </div>
   )
 }

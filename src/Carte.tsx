@@ -15,6 +15,8 @@ import urlDuWorker from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url'
 import 'maplibre-gl/dist/maplibre-gl.css'
 import { enActivite } from './core/activite'
 import { CATEGORIES, ORDRE_CATEGORIES } from './core/categories'
+import { PICTOS } from './core/pictos'
+import { Picto } from './Picto'
 import { formaterDistance, type Point } from './core/distance'
 import { empriseDesPoints, type Emprise } from './core/emprise'
 import { ECRAN_ETROIT } from './core/ecran'
@@ -173,6 +175,24 @@ function bouton(classe: string, libelle: string, texte = ''): HTMLButtonElement 
   return el
 }
 
+/** Le pictogramme de la catégorie, en SVG : le marqueur est un bouton HTML hors de React (S564). */
+function picto(cat: Categorie | 'fermee'): SVGSVGElement {
+  const NS = 'http://www.w3.org/2000/svg'
+  const svg = document.createElementNS(NS, 'svg')
+  svg.setAttribute('class', 'picto')
+  svg.setAttribute('viewBox', '0 0 24 24')
+  svg.setAttribute('aria-hidden', 'true')
+  const { plein, trait } = PICTOS[cat]
+  for (const [d, classe] of [[plein, 'picto-plein'], [trait, '']] as const) {
+    if (d === undefined) continue
+    const trace = document.createElementNS(NS, 'path')
+    trace.setAttribute('d', d)
+    if (classe !== '') trace.setAttribute('class', classe)
+    svg.append(trace)
+  }
+  return svg
+}
+
 export default function Carte({
   resultats,
   origine,
@@ -189,6 +209,8 @@ export default function Carte({
   const carte = useRef<CarteMapLibre | null>(null)
   const marqueurs = useRef(new Map<string, Marker>())
   const repere = useRef<Marker | null>(null)
+  /** Le cadre posé par l'application, tant que rien ni personne n'a bougé la carte depuis. */
+  const cadrage = useRef<Emprise | null>(null)
   const [prete, setPrete] = useState(false)
   // Le fond de carte n'a pas pu charger (hors connexion, serveur de tuiles
   // indisponible) : on le dit, au lieu d'un fond vide sans explication.
@@ -309,6 +331,7 @@ export default function Carte({
           el.addEventListener('click', () => {
             void source.getClusterExpansionZoom(idGroupe).then((zoom) => {
               if (zoom <= ZOOM_MAX && zoom > map.getZoom()) {
+                cadrage.current = null
                 map.easeTo({ center: [lon, lat], zoom, ...(mouvementReduit() ? { duration: 0 } : {}) })
                 return
               }
@@ -331,6 +354,7 @@ export default function Carte({
           const nom = String(p['nom'])
           const cat = Number(p['cat']) as Categorie
           el = bouton(`marqueur ${p['fermee'] === true ? 'cat-fermee' : `cat-${String(cat)}`}`, `${nom} — ${p['fermee'] === true ? t('Fermée') : t(CATEGORIES[cat])}`)
+          el.append(picto(p['fermee'] === true ? 'fermee' : cat))
           el.dataset['nom'] = nom
           el.setAttribute('aria-pressed', String(choisie.current === nom))
           el.addEventListener('click', () => {
@@ -372,6 +396,17 @@ export default function Carte({
         echecs = 0
         setFondAbsent(false)
       }
+    })
+
+    // Sur téléphone, la carte prend la hauteur que lui laissent le compte et
+    // la légende (S495) : une annonce de deux lignes la raccourcissait après
+    // son cadrage, et des brasseries sortaient du cadre (44 sur 45, vu en
+    // e2e). Tant que personne ne l'a bougée, elle se recadre.
+    map.on('movestart', (e) => {
+      if ((e as { originalEvent?: unknown }).originalEvent !== undefined) cadrage.current = null
+    })
+    map.on('resize', () => {
+      if (cadrage.current !== null && map.getContainer().clientHeight > 0) map.fitBounds(cadrage.current, { duration: 0 })
     })
 
     map.on('load', () => {
@@ -448,7 +483,9 @@ export default function Carte({
     if (origine !== undefined) repere.current?.setLngLat([origine.lon, origine.lat])
     el?.setAttribute('aria-label', t('Point de départ : {origine}', { origine: libelleOrigine }))
     if (!prete) return
-    carte.current?.fitBounds(cadreDesResultats ?? emprise(origine, rayonKm), {
+    const cadre = cadreDesResultats ?? emprise(origine, rayonKm)
+    cadrage.current = cadre
+    carte.current?.fitBounds(cadre, {
       duration: mouvementReduit() ? 0 : 300,
     })
   }, [prete, origine, libelleOrigine, rayonKm, cadreDesResultats])
@@ -501,6 +538,7 @@ export default function Carte({
     if (cible === null) return
     const trouvee = resultatsCourants.current.find((r) => r.brasserie.n === cible)
     if (!trouvee) return
+    cadrage.current = null
     carte.current?.easeTo({
       center: [trouvee.brasserie.lon, trouvee.brasserie.lat],
       zoom: Math.max(carte.current.getZoom(), 11),
@@ -558,7 +596,9 @@ export default function Carte({
             {/* Fermée, « À confirmer » ferait douter de la fermeture (S600). */}
             {vue.brasserie.fermee === undefined && (
               <p className={`badge cat-${String(vue.brasserie.cat)}`}>
-                <span className="pastille" aria-hidden="true" />
+                <span className="pastille" aria-hidden="true">
+                  <Picto cat={vue.brasserie.cat} />
+                </span>
                 {t(CATEGORIES[vue.brasserie.cat])}
                 {estDeOsm(vue.brasserie) ? ' · OpenStreetMap' : ''}
               </p>
@@ -602,14 +642,18 @@ export default function Carte({
       <ul className="legende-carte" aria-label={t('Légende de la carte')} data-testid="legende-carte">
         {ORDRE_CATEGORIES.map((cat) => (
           <li key={cat} className={`cat-${String(cat)}`}>
-            <span className="pastille" aria-hidden="true" />
+            <span className="pastille" aria-hidden="true">
+              <Picto cat={cat} />
+            </span>
             {t(CATEGORIES[cat])}
           </li>
         ))}
         {/* Fermée : seulement quand la carte en montre une (S600). */}
         {resultats.some((r) => !enActivite(r.brasserie)) && (
           <li className="cat-fermee">
-            <span className="pastille" aria-hidden="true" />
+            <span className="pastille" aria-hidden="true">
+              <Picto cat="fermee" />
+            </span>
             {t('Fermée')}
           </li>
         )}

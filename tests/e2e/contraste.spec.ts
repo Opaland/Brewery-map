@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright'
 import { type Page } from '@playwright/test'
 import { expect, test } from './position'
-import { ouvrirFiltres, sansTuiles, versLaCarte } from './reseau'
+import { ouvrirFiltres, sansTuiles, versLaCarte, versLaListe, versLeCarnet } from './reseau'
 
 /** Contraste élevé et couleurs forcées (S505, #276, persona Inès). */
 async function sous7(page: Page) {
@@ -21,6 +21,13 @@ async function balayer(page: Page) {
   await page.getByTestId('recherche').fill('caribrew')
   await page.locator('button.ligne[data-nom="Caribrew"]').click()
   await expect(page.getByTestId('fiche')).toBeVisible()
+  expect(await sous7(page)).toEqual([])
+  // La carte et le carnet sont deux autres écrans (S495) : la barre, la légende, une entrée.
+  await page.getByRole('button', { name: /^Ajouter à mes favoris/ }).click()
+  await versLaCarte(page)
+  expect(await sous7(page)).toEqual([])
+  await versLeCarnet(page)
+  await expect(page.getByTestId('carnet-entree').first()).toBeVisible()
   expect(await sous7(page)).toEqual([])
 }
 
@@ -69,6 +76,8 @@ for (const colorScheme of ['light', 'dark'] as const) {
         const c = getComputedStyle(e)
         return `${c.backgroundColor} ${c.color}`
       })
+    // Les raccourcis sont sur l'écran de la liste (S495).
+    await versLaListe(page)
     await page.getByRole('button', { name: 'Boire sur place', exact: true }).click()
     await expect.poll(() => peint('Boire sur place')).not.toBe(await peint('Acheter'))
     expect(await page.locator('.maplibregl-ctrl-zoom-in .maplibregl-ctrl-icon').evaluate((e) => getComputedStyle(e).filter)).toBe('none')

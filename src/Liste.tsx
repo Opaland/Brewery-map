@@ -1,13 +1,12 @@
-import { aDesHoraires } from './core/fermetures'
+import { Badge } from './Badge'
 import { Icone } from './Icone'
 import { t } from './i18n'
 import { EnFrancais } from './EnFrancais'
 import { useEffect, useMemo, useRef } from 'react'
-import { CATEGORIES } from './core/categories'
 import { formaterDistance } from './core/distance'
 import { etatDeLaLigne } from './core/horaires'
-import { citeDesHoraires, idFiche, libelleVerification } from './core/fiche'
-import { estDeOsm, noteCitee, noteDeLigne } from './core/osm-france'
+import { horairesALireEnFiche, idFiche, libelleVerification } from './core/fiche'
+import { noteCitee, noteDeLigne } from './core/osm-france'
 import { GROUPES, titreDuGroupe, type Groupe, type Moment, type Resultat } from './core/recherche'
 import type { Brasserie } from './core/schema'
 import { useMinute } from './crochets'
@@ -94,7 +93,9 @@ export function Liste({
     if (ligne === null || ligne === undefined) return
     const tropHaute = ligne.getBoundingClientRect().height > window.innerHeight
     ligne.scrollIntoView({ block: tropHaute ? 'start' : 'nearest', behavior: mouvementReduit() ? 'auto' : 'smooth' })
-  }, [selection, selectionPresente])
+    // `focaliser` : la fiche déjà ouverte, demandée de nouveau depuis la carte
+    // ou le carnet, restait hors de l’écran, focus compris (S495).
+  }, [selection, selectionPresente, focaliser])
 
   useEffect(() => {
     if (focaliser === 0) return
@@ -204,49 +205,16 @@ export function Liste({
               </span>
             </>
           )}
-          {/* Sans grille, mais la citation dit des heures : la ligne ne les
-              porte plus, elle dit où les lire, sans rien promettre de
-              l'ouverture (Hugo, revue S486 ; `citeDesHoraires`, S383). */}
-          {etats.get(brasserie.n) === undefined &&
-            brasserie.cat !== 0 &&
-            !aDesHoraires(brasserie) &&
-            brasserie.fermee === undefined &&
-            citeDesHoraires(brasserie.note) && (
-              <>
-                <span className="lecteur-seul">, </span>
-                <span className="ligne-ouvert" data-testid="ligne-horaires-en-fiche">
-                  {t('Horaires à lire dans la fiche')}
-                </span>
-              </>
-            )}
+          {etats.get(brasserie.n) === undefined && horairesALireEnFiche(brasserie) && (
+            <>
+              <span className="lecteur-seul">, </span>
+              <span className="ligne-ouvert" data-testid="ligne-horaires-en-fiche">
+                {t('Horaires à lire dans la fiche')}
+              </span>
+            </>
+          )}
           <span className="lecteur-seul">, </span>
-          <span className={`badge ${classeDeCategorie(brasserie)}`}>
-            <span className="pastille" aria-hidden="true" />
-            {/* Décision #35 : une fiche fermée ne paraît que cherchée par son
-                nom. « Fermée » y remplace la catégorie : « À confirmer »
-                laissait croire que la fermeture ne l'était pas (S600). */}
-            {brasserie.fermee === undefined ? (
-              t(CATEGORIES[brasserie.cat])
-            ) : (
-              <span className="badge-fermee" data-testid="badge-fermee">
-                {t('Fermée')}
-              </span>
-            )}
-            {/* Distincte du vérifié sans ouvrir la fiche (revue persona S25). */}
-            {estDeOsm(brasserie) && (
-              <span className="badge-osm" data-testid="badge-osm">
-                {' '}
-                · OpenStreetMap
-              </span>
-            )}
-            {/* Décision #39 : la confiance faible dit quoi faire, dès la ligne. */}
-            {brasserie.conf === 'faible' && (
-              <span className="badge-verifier" data-testid="badge-verifier">
-                {' '}
-                {t('Vérifiez avant d’y aller.')}
-              </span>
-            )}
-          </span>
+          <Badge brasserie={brasserie} />
           {/*
             S486 (#472, choix de Cédric du 26/12 : « Raison courte seule ») :
             la citation « Ce que dit la source » n'est plus sur la ligne,

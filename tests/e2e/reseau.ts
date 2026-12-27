@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs'
-import { type Page } from '@playwright/test'
+import { type Locator, type Page } from '@playwright/test'
 import { distanceKm } from '../../src/core/distance'
 import { expect, test } from './position'
 
@@ -14,13 +14,33 @@ export async function sansTuiles(page: Page): Promise<void> {
   await page.route(TUILE_OSM, (route) => route.abort())
 }
 
+/** Des tuiles vides, comme en connexion : sans elles, le message « Fond de carte incomplet » prend de la place sous la carte. */
+export async function avecTuiles(page: Page): Promise<void> {
+  const vide = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==', 'base64')
+  await page.route(TUILE_OSM, (route) => route.fulfill({ status: 200, contentType: 'image/png', body: vide }))
+}
+
 /**
  * La carte ne se charge qu'à l'approche de l'écran (S20) : un test qui en a
  * besoin y va, comme la personne qui fait défiler. Attend la carte montée, ou
  * son repli sans WebGL.
  */
+/**
+ * Va à un écran par la barre du bas (S495), une fois la page rendue : avant,
+ * la barre n'existe pas encore et passerait pour absente. Sur ordinateur, il
+ * n'y a pas de barre : rien à faire.
+ */
+async function versEcran(page: Page, onglet: Locator): Promise<void> {
+  await page.locator('.page').waitFor()
+  if ((await onglet.count()) > 0 && (await onglet.getAttribute('aria-current')) !== 'page') await onglet.click()
+}
+
 export async function versLaCarte(page: Page, options: { sansWebGLAttendu?: boolean } = {}): Promise<void> {
   const carte = page.locator('[data-testid="carte"], [data-testid="carte-absente"]')
+  // Sur téléphone, la carte est un écran de la barre du bas (S495) : on y va
+  // comme la personne, d'un geste. Sur ordinateur, la barre n'existe pas.
+  const onglet = page.getByTestId('ecran-carte')
+  await versEcran(page, onglet)
   // On boucle sur l'état voulu (CLAUDE.md §6ter) : l'attente peut ne pas être
   // encore rendue, ou déjà remplacée (grand écran) ; « compter puis faire
   // défiler » tombait entre les deux (échecs intermittents, S20).
@@ -98,6 +118,34 @@ export async function ouvrirRepliFinal(page: Page): Promise<void> {
       return repli.evaluate((d) => (d as HTMLDetailsElement).open)
     })
     .toBe(true)
+}
+
+/** L'écran « Mon carnet » (S495) : par la barre du bas sur téléphone ; sur ordinateur, il est déjà dans la page. */
+export async function versLeCarnet(page: Page): Promise<void> {
+  const onglet = page.getByTestId('ecran-carnet')
+  await versEcran(page, onglet)
+  await expect(page.getByTestId('mon-carnet')).toBeVisible()
+}
+
+/**
+ * « Gardés sur cet appareil seulement », déplié : la phrase, l'effacement et
+ * la sauvegarde. Dans l'écran « Mon carnet » depuis S495.
+ */
+export async function ouvrirGardes(page: Page): Promise<void> {
+  await versLeCarnet(page)
+  const repli = page.getByTestId('stockage-details')
+  await expect
+    .poll(async () => {
+      if (!(await repli.evaluate((d) => (d as HTMLDetailsElement).open))) await repli.locator('summary').click()
+      return repli.evaluate((d) => (d as HTMLDetailsElement).open)
+    })
+    .toBe(true)
+}
+
+/** L'écran de la liste et des filtres (S495). */
+export async function versLaListe(page: Page): Promise<void> {
+  const onglet = page.getByTestId('ecran-liste')
+  await versEcran(page, onglet)
 }
 
 export async function ouvrirFiltres(page: Page): Promise<void> {

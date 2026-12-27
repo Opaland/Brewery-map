@@ -1,5 +1,5 @@
 import { expect, test } from './position'
-import { sansTuiles, TUILE_OSM, versLaCarte } from './reseau'
+import { TUILE_OSM, sansTuiles, versLaCarte, versLaListe } from './reseau'
 
 test.beforeEach(async ({ page }) => {
   await sansTuiles(page)
@@ -30,7 +30,10 @@ test.describe('la page d’accueil', () => {
     })
     await page.goto('/')
     await versLaCarte(page)
+    // S495 : la recherche est dans l'écran de la liste ; la carte chargée reste chargée.
+    await versLaListe(page)
     await page.getByTestId('recherche').fill('lyon')
+    await versLaCarte(page)
     await expect(page.getByTestId('carte').locator('canvas')).toBeVisible()
     // Une absence se constate sur une fenêtre de temps : `networkidle` n'est
     // jamais atteint ici, MapLibre retentant les tuiles coupées.

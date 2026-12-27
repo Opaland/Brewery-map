@@ -1,6 +1,6 @@
 import type { Locator } from '@playwright/test'
 import { expect, test } from './position'
-import { ouvrirFiltres, sansTuiles } from './reseau'
+import { ouvrirFiltres, sansTuiles, versLeCarnet } from './reseau'
 
 /**
  * S465 (#473, audit design du 26/12, N9) : un seul repli, un seul bord de
@@ -41,7 +41,6 @@ test.beforeEach(async ({ page }) => {
 
 test('S465 (CA1) : les titres de repli ont une seule boîte', async ({ page }) => {
   await page.locator('button.ligne').first().click()
-  // Le repli du stockage est dans « Plus de filtres ».
   await ouvrirFiltres(page)
   const titres = {
     'Plus de filtres': page.getByTestId('plus-de-filtres-resume'),
@@ -49,8 +48,11 @@ test('S465 (CA1) : les titres de repli ont une seule boîte', async ({ page }) =
     'le stockage': page.getByTestId('stockage-details').locator('summary'),
     'la fin de la fiche': page.getByTestId('fiche-repli-final').locator('summary'),
   }
-  for (const t of Object.values(titres)) await expect(t).toBeVisible()
+  // Le repli du stockage est dans l'écran « Mon carnet » (S495) : chacun est vu sur son écran.
+  for (const [nom, t] of Object.entries(titres)) if (nom !== 'le stockage') await expect(t).toBeVisible()
   const reference = await boite(titres['Plus de filtres'])
+  await versLeCarnet(page)
+  await expect(titres['le stockage']).toBeVisible()
   expect(reference.hauteurMin).toBe('44px')
   for (const [nom, t] of Object.entries(titres)) {
     await expect.poll(() => boite(t), { message: nom }).toEqual(reference)

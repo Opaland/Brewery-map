@@ -42,7 +42,6 @@ test('S463 (CA1) : les boutons secondaires ont une seule allure', async ({ page 
   const boutons = {
     'Une commune': page.getByTestId('depart-une-commune'),
     'raccourci non actif': page.locator('.raccourci-categorie[aria-pressed="false"]').first(),
-    'Carte (barre du compte)': page.getByTestId('vers-carte'),
     'Tout afficher': page.getByTestId('tout-afficher'),
   }
   for (const b of Object.values(boutons)) await expect(b).toBeVisible()
