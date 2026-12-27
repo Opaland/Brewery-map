@@ -10,9 +10,10 @@ import { ouvrirFiltres, sansTuiles } from './reseau'
  * la première ligne à l'écran.
  */
 test.beforeEach(async ({ page }) => {
-  // Un samedi à 15 h, heure posée : « Caribrew dit son état » dépend du jour.
-  // Sans cela, le test rougissait chaque dimanche (vu le 27/12 à minuit UTC).
-  await page.clock.setFixedTime(new Date('2026-10-17T15:00:00+02:00'))
+  // Un jeudi à 19 h à Paris : sans horloge, la ligne de Caribrew (ouverte le
+  // jeudi soir) ne disait son état que certains jours, et la porte rougissait
+  // la nuit du samedi (vu le 26/12 à 0 h 26, comme S349).
+  await page.clock.setFixedTime(new Date('2026-10-22T17:00:00Z'))
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await sansTuiles(page)
   // Samedi 17/10, 17 h à Paris : Caribrew accueille. Sans heure figée, le test

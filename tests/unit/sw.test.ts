@@ -246,15 +246,15 @@ describe('le service worker', () => {
       expect(await (await sw.demander(`${portee}?raccourci=favoris`, 'navigate'))?.text()).toBe('application')
     })
 
-    it.each(['brasseries/ninkasi-brignais/', 'departements/69/', 'departements/'])('la page statique %s, jamais visitée, ne reçoit pas l’application', async (chemin) => {
+    it.each(['brasseries/69-brignais-ninkasi-brignais/', 'departements/69/', 'departements/'])('la page statique %s, jamais visitée, ne reçoit pas l’application', async (chemin) => {
       const sw = horsLigne()
       await expect(sw.demander(`${portee}${chemin}`, 'navigate')).rejects.toThrow('hors ligne')
     })
 
     it('une page statique déjà visitée est rendue depuis le cache', async () => {
       const sw = horsLigne()
-      sw.contenu.set(`${portee}brasseries/ninkasi-brignais/`, new Response('page vue'))
-      expect(await (await sw.demander(`${portee}brasseries/ninkasi-brignais/`, 'navigate'))?.text()).toBe('page vue')
+      sw.contenu.set(`${portee}brasseries/69-brignais-ninkasi-brignais/`, new Response('page vue'))
+      expect(await (await sw.demander(`${portee}brasseries/69-brignais-ninkasi-brignais/`, 'navigate'))?.text()).toBe('page vue')
     })
   })
 })
