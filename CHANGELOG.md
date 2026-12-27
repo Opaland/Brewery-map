@@ -20,6 +20,7 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 
 #### Nouveauté feature
 
+- S572 : 305 brasseries de plus ont leurs bières, lues sur leur propre site ; 508 fiches sur 981 en ont, contre 203.
 - S571 : 40 brasseries de plus ont leurs horaires, lus sur leur propre site.
 - S570 : 112 brasseries de plus ont leur téléphone, lu sur leur propre site.
 - S558 : une fermeture datée se dit (« fermeture jusqu'au 31 janvier ») dans la liste et la fiche : Rhuys, Papas Brasseurs, Cheval, Pays Welche, L'Atelier Gabriel, Auros, Kerpiton, Pietra ; Auros et Pietra ont leur première grille, et Papyllon son samedi.

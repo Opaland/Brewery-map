@@ -169,8 +169,8 @@ export function biereDeLaLecture(x: LectureDeBiere, source: string): z.infer<typ
   return { type: x.type as TypeDeBiere, libelle: chaine(x.nom), url: source }
 }
 
-/** Un lot de bières par Claude se reconnaît à son nom (`nomDuLotDeBieres`). */
-export const estLotDeBieres = (lot: string) => /^ia-bieres-\d{4}-\d{2}-\d{2}$/.test(lot)
+/** Un lot de bières se reconnaît à son nom : par Claude (`nomDuLotDeBieres`), ou d'un sprint (« s572-bieres », S572). */
+export const estLotDeBieres = (lot: string) => /^(ia-bieres-\d{4}-\d{2}-\d{2}|s\d+-bieres)$/.test(lot)
 
 /** Le nom du lot de curation tiré du fichier du jour `date`. */
 export const nomDuLotDeBieres = (date: string) => `ia-bieres-${date}`

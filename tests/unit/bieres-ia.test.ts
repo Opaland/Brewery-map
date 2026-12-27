@@ -263,6 +263,7 @@ describe('CA6 : controler relit les bières d’un lot de bières sur sa page', 
     expect(defautsBieresSurLaPage('ia-bieres-2026-12-21', p, 'Une autre page.')).toEqual(['extrait ABSENT de la page', 'bière « La Gueuleton » ABSENTE de la page'])
     const ailleurs = { ...p, changements: { beers: [{ type: 'blonde' as const, libelle: 'La Fantôme', url: PAGE }] } }
     expect(defautsBieresSurLaPage('ia-bieres-2026-12-21', ailleurs, TEXTE_PAGE)).toEqual(['bière « La Fantôme » ABSENTE de la page'])
+    expect(defautsBieresSurLaPage('s572-bieres', ailleurs, TEXTE_PAGE), 'S572 : le lot d’un sprint aussi').toEqual(['bière « La Fantôme » ABSENTE de la page'])
     expect(defautsBieresSurLaPage('dep-54-r2', ailleurs, 'rien')).toEqual([])
   })
 })

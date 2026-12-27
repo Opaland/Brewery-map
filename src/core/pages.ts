@@ -1,5 +1,5 @@
 import { enActivite } from './activite'
-import { TYPES_BIERE } from './bieres'
+import { TYPES_BIERE, typeADire } from './bieres'
 import { CATEGORIES } from './categories'
 import { NOMS_DEPARTEMENTS } from './departements'
 import { POLITIQUE_DES_PAGES, identifiantDAdresse } from './adresse-de-page'
@@ -95,7 +95,7 @@ function blocEnHtml(bloc: Bloc): string {
 function biereEnHtml(b: Brasserie['beers'][number]): string {
   const type = TYPES_BIERE.find((x) => x.type === b.type)?.libelle ?? b.type
   const nom = b.libelle ?? type
-  const texte = b.libelle !== undefined && b.type !== 'autre' ? `${nom} (${type})` : nom
+  const texte = b.libelle !== undefined && typeADire(b) ? `${nom} (${type})` : nom
   return `<li>${b.url === undefined ? echapper(texte) : lienSortant(b.url, texte)}</li>`
 }
 

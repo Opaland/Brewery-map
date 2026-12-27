@@ -3598,3 +3598,7 @@ Quand l'adresse est écrite mais que le point n'y est pas, « Y aller » prévie
 ## S571 — Les heures que la brasserie publie sur son site *(27/12, règles de Cédric du 18/10 et du 21/10 ; `docs/stories/S571.md`)*
 
 Lot `curation/s571-horaires.json` : 40 grilles lues sur les sites déjà notés, relues une à une et par un relecteur adverse. Une brasserie qui ne fait que vendre : ses heures d'ouverture valent pour la vente, et la grille le précise. Cuc passe en « acheter et consommer », Brassin des Frangins en « acheter ».
+
+## S572 — Les bières que la brasserie présente sur son site *(27/12, règles de Cédric du 18/10 et du 21/10 ; `docs/stories/S572.md`)*
+
+Lot `curation/s572-bieres.json` : 305 fiches, de deux à six bières chacune, lues sur les pages « nos bières » de 510 sites. Chaque nom et chaque style est retrouvé dans un extrait de la page par le code (règles de S428). Quand seul le nom dit le style, il compte s'il ouvre ou ferme ce nom (« La Chambord Blonde », « Blonde des Alpilles »), pas au milieu (« La Blanche Neige »). `controler` relit aussi le nom des bières d'un lot de sprint. À l'écran, le style ne se répète plus après un nom qui le dit (« Blonde · Blonde »), et une page d'accueil n'est plus appelée « page des bières ».
