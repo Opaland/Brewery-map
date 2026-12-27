@@ -49,6 +49,7 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 
 #### Nouveauté technical enabler
 
+- S576 : la sonde de la page publiée suit la barre du bas, et tourne aussi avant de publier : une sonde périmée se voit dans la porte.
 - S570 : `outils/contacts-du-site.ts` lit les téléphones sans agent ; `controler` lit douze sites à la fois (119 lignes en 20 secondes, plus de deux minutes avant).
 - S559 : les textes anglais (22 Ko compressés) ne se téléchargent plus que pour un navigateur en anglais ; le premier écran passe de 208 à 186 Ko, budget abaissé à 205 000 octets. Un fichier de l'application déjà gardé par l'appareil s'ouvre sans attendre le réseau.
 - S623 : dans le choix d'une commune, l'aide ne dit plus « Entrée cherche dans toute la France » quand une commune est déjà active ; un avertissement de GitHub sur un run vert reste au journal.

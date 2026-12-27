@@ -3653,3 +3653,7 @@ Chaque catégorie tient à une phrase du site de la brasserie, relue par
 ## S574 — Aucun lien de la carte ne mène à un site de jeux d'argent *(27/12, délégation du 26/12 ; `docs/stories/S574.md`)*
 
 Treize points OpenStreetMap citaient un nom de domaine abandonné par la brasserie, puis repris : casinos, textes truffés de liens de casino, domaines en vente ou vides, une boutique de bottes. Le point reste, le lien part (`src/core/sites-detournes.ts`), et une réextraction ne le ramène pas. `npx tsx outils/liens-detournes.ts` relit les 1 063 hôtes cités et désigne ; un humain décide. Deux désignés sont de vraies brasseries : La Géromoise, près du casino de Gérardmer, et la Bière Bio des Monts d'Or (bieresbio.fr), dont la page porte des liens cachés mais reste la sienne.
+
+## S576 — La sonde de la page publiée tourne aussi avant de publier *(27/12 ; `docs/stories/S576.md`)*
+
+Après #520, `main` est devenu rouge sur une page saine : la sonde faisait défiler jusqu'à la carte, passée derrière la barre du bas. Elle ne tournait qu'après le déploiement, donc rien ne pouvait le dire avant. Elle passe par le geste partagé des tests (`versLaCarte`) et tourne aussi dans la porte, contre `dist/`, en trois secondes ; seule l'empreinte publiée ne se lit que sur Pages.
