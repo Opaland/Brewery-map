@@ -65,6 +65,8 @@ du fichier).
 - **Brasseries** (`data/breweries.json`) : fichier fourni par Cédric le
   15/10/2026 ; chaque fiche dit sa source, ou qu'elle n'en a pas encore. Licence de réutilisation :
   **ODbL 1.0** (`data/LICENCE.md`), comme la couche OpenStreetMap.
+  À télécharger sans lire le dépôt : [données ouvertes](https://opaland.github.io/Brewery-map/donnees/)
+  (JSON, CSV, GeoJSON ; sans téléphone, S408).
 - **Communes** : Code officiel géographique de l'INSEE, via le paquet
   `@etalab/decoupage-administratif` 6.0.0 (données sous Licence Ouverte
   d'Etalab) ; leur point tiré de Wikidata (CC0). Fabriqué par

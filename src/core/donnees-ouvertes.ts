@@ -1,0 +1,262 @@
+import { TYPES_BIERE } from './bieres'
+import { CATEGORIES } from './categories'
+import { ADRESSE_PUBLIQUE, cheminDeBrasserie, echapper, gabaritDePage, identifiantPublie, type PageEcrite } from './pages'
+import type { Brasserie } from './schema'
+
+/**
+ * S408 (#377) — Les données ouvertes : les fiches de `data/` en JSON, CSV et
+ * GeoJSON, écrites au build (`build/donnees-ouvertes.ts`).
+ *
+ * Décision de Cédric du 04/12 : « ODbL partout […] avec l'attribution
+ * OpenStreetMap ». Le reste est pris par sa délégation du 26/12
+ * (docs/DECISIONS.md, docs/stories/S408.md) :
+ * - ni téléphone, ni numéro cité dans une note : 184 des 469 numéros de
+ *   `data/` sont des portables le 26/12 ; ils restent lisibles fiche par
+ *   fiche, pas dans un fichier fait pour être copié en masse ;
+ * - l'`id` figé de chaque fiche (S492, #192), qu'un réutilisateur peut garder ;
+ * - la date est celle de la lecture la plus récente, pas celle du build :
+ *   les mêmes données rendent le même fichier.
+ */
+
+export const DOSSIER_DES_DONNEES = 'donnees'
+
+export const LICENCE = {
+  nom: 'Open Database License (ODbL) 1.0',
+  url: 'https://opendatacommons.org/licenses/odbl/1-0/',
+  contenu: 'Database Contents License (DbCL) 1.0',
+} as const
+
+/**
+ * Ce qu'un réutilisateur recopie : la citation de `data/LICENCE.md`, puis
+ * OpenStreetMap (décision de Cédric du 04/12). Rien d'autre : une phrase
+ * longue y glissait deux affirmations fausses (revue adverse S408).
+ */
+export const ATTRIBUTION = `Mousse de Poche (${ADRESSE_PUBLIQUE}) ; © contributeurs OpenStreetMap`
+
+/** Change quand un champ change de nom ou de sens : un script qui relit l'export peut s'en apercevoir. */
+export const VERSION_DU_SCHEMA = 1
+
+/** Un numéro cité dans un texte libre est remplacé : il se lit sur la fiche, pas dans l'export. */
+const SEP = '[\\s\\u00a0\\u202f.\\-/]'
+/**
+ * Plus large que `MOTIF_DU_NUMERO` (les liens « Appeler ») : tirets, barres,
+ * espaces insécables, « +33 », « 0033 », « (0) ». Le séparateur reste le même
+ * d'un bout à l'autre, comme là-bas (S425, B3 : « 05.12.2026 14h » n'est pas
+ * un numéro). Un numéro écrit avec des séparateurs mêlés n'est pas reconnu :
+ * `tests/unit/donnees-ouvertes.test.ts` le cherche dans les données par un
+ * détecteur à part.
+ */
+const MOTIF_A_TAIRE = new RegExp(`(?:(?:\\+|00)33${SEP}?(?:\\(0\\)${SEP}?)?[1-9]|(?<!\\d)0[1-9])(${SEP}?)\\d{2}(?:\\1\\d{2}){3}(?!\\d)`, 'g')
+
+export function sansNumero(texte: string): string {
+  return texte.replace(MOTIF_A_TAIRE, '[numéro : voir la fiche]')
+}
+
+export interface FicheOuverte {
+  /** Donné une fois, jamais recalculé (S492). */
+  id: string
+  nom: string
+  commune: string
+  departement: string
+  adresse: string
+  latitude: number
+  longitude: number
+  /** Ce que vaut le point : `docs/DONNEES.md`, « Précision des coordonnées ». */
+  precision: Brasserie['coordPrecision']
+  /** 0 : à confirmer ; 1 à 4 : voir `categorie_libelle`. */
+  categorie: Brasserie['cat']
+  categorie_libelle: string
+  /** `null` en catégorie 0 : rien n'est établi. */
+  confiance: 'solide' | 'moyenne' | 'faible' | null
+  note: string
+  source: string | null
+  verifie_le: string | null
+  site: string | null
+  untappd: string | null
+  /** La page où `site` et `untappd` ont été lus, et le jour ; vides sans l'un ni l'autre. */
+  contact_source: string | null
+  contact_verifie_le: string | null
+  bieres: { type: string; libelle: string | null; url: string | null }[]
+  horaires: unknown[] | null
+  fermee: { source: string; verifie_le: string } | null
+  page: string
+}
+
+export function ficheOuverte(b: Brasserie): FicheOuverte {
+  return {
+    id: identifiantPublie(b),
+    nom: b.n,
+    commune: b.c,
+    departement: b.d,
+    adresse: b.addr,
+    latitude: b.lat,
+    longitude: b.lon,
+    precision: b.coordPrecision,
+    categorie: b.cat,
+    categorie_libelle: CATEGORIES[b.cat],
+    confiance: b.conf === '' ? null : b.conf,
+    note: sansNumero(b.note),
+    source: b.src === '' ? null : b.src,
+    verifie_le: b.verifieLe ?? null,
+    site: b.contact?.site ?? null,
+    untappd: b.contact?.untappd ?? null,
+    contact_source: b.contact?.site === undefined && b.contact?.untappd === undefined ? null : b.contact.source,
+    contact_verifie_le: b.contact?.site === undefined && b.contact?.untappd === undefined ? null : b.contact.verifieLe,
+    bieres: b.beers.map((x) => ({ type: x.type, libelle: x.libelle === undefined ? null : sansNumero(x.libelle), url: x.url ?? null })),
+    horaires:
+      b.horaires === undefined
+        ? null
+        : b.horaires.map(({ verifieLe, remarque, ...bloc }) => ({
+            ...bloc,
+            ...(remarque === undefined ? {} : { remarque: sansNumero(remarque) }),
+            verifie_le: verifieLe,
+          })),
+    fermee: b.fermee === undefined ? null : { source: b.fermee.source, verifie_le: b.fermee.verifieLe },
+    page: `${ADRESSE_PUBLIQUE}${cheminDeBrasserie(b)}`,
+  }
+}
+
+/** La lecture la plus récente, toutes lectures confondues ; rien si aucune n'est datée. */
+export function dateDesDonnees(fiches: readonly Brasserie[]): string | undefined {
+  return fiches
+    .flatMap((b) => [b.verifieLe, b.contact?.verifieLe, b.fermee?.verifieLe, ...(b.horaires ?? []).map((h) => h.verifieLe)])
+    .filter((d): d is string => d !== undefined)
+    .sort()
+    .at(-1)
+}
+
+const entete = (fiches: readonly Brasserie[]) => ({
+  titre: 'Mousse de Poche — les fiches de brasseries',
+  version: VERSION_DU_SCHEMA,
+  licence: LICENCE,
+  attribution: ATTRIBUTION,
+  date: dateDesDonnees(fiches) ?? null,
+  documentation: `${ADRESSE_PUBLIQUE}${DOSSIER_DES_DONNEES}/`,
+})
+
+export function exportJson(fiches: readonly Brasserie[]): string {
+  return `${JSON.stringify({ ...entete(fiches), fiches: fiches.map(ficheOuverte) }, null, 1)}\n`
+}
+
+export function exportGeoJson(fiches: readonly Brasserie[]): string {
+  return `${JSON.stringify({
+    type: 'FeatureCollection',
+    ...entete(fiches),
+    features: fiches.map((b) => {
+      // Longitude d'abord (RFC 7946) ; les propriétés ne redisent pas la position.
+      const { latitude, longitude, ...proprietes } = ficheOuverte(b)
+      return { type: 'Feature', geometry: { type: 'Point', coordinates: [longitude, latitude] }, properties: proprietes }
+    }),
+  })}\n`
+}
+
+/**
+ * Une cellule de CSV (RFC 4180). Un texte qui commencerait une formule dans
+ * un tableur (`=`, `+`, `-`, `@`, tabulation, retour chariot : la liste de
+ * l'OWASP, « CSV Injection ») reçoit une apostrophe devant ; un nombre reste
+ * un nombre.
+ */
+export function celluleCsv(valeur: string | number | null): string {
+  if (valeur === null) return ''
+  if (typeof valeur === 'number') return String(valeur)
+  const sur = /^[=+\-@\t\r]/.test(valeur) ? `'${valeur}` : valeur
+  return /[",\r\n]/.test(sur) ? `"${sur.replace(/"/g, '""')}"` : sur
+}
+
+/** Les colonnes du CSV : une ligne par fiche, à plat. Les horaires détaillés sont dans le JSON. */
+const COLONNES: readonly { nom: string; de: (f: FicheOuverte) => string | number | null }[] = [
+  { nom: 'id', de: (f) => f.id },
+  { nom: 'nom', de: (f) => f.nom },
+  { nom: 'commune', de: (f) => f.commune },
+  { nom: 'departement', de: (f) => f.departement },
+  { nom: 'adresse', de: (f) => f.adresse },
+  { nom: 'latitude', de: (f) => f.latitude },
+  { nom: 'longitude', de: (f) => f.longitude },
+  { nom: 'precision', de: (f) => f.precision },
+  { nom: 'categorie', de: (f) => f.categorie },
+  { nom: 'categorie_libelle', de: (f) => f.categorie_libelle },
+  { nom: 'confiance', de: (f) => f.confiance },
+  { nom: 'note', de: (f) => f.note },
+  { nom: 'source', de: (f) => f.source },
+  { nom: 'verifie_le', de: (f) => f.verifie_le },
+  { nom: 'site', de: (f) => f.site },
+  { nom: 'untappd', de: (f) => f.untappd },
+  { nom: 'contact_source', de: (f) => f.contact_source },
+  { nom: 'contact_verifie_le', de: (f) => f.contact_verifie_le },
+  { nom: 'bieres', de: (f) => [...new Set(f.bieres.map((x) => x.type))].join(';') },
+  { nom: 'horaires_connus', de: (f) => (f.horaires === null ? 'non' : 'oui') },
+  { nom: 'fermee_source', de: (f) => f.fermee?.source ?? null },
+  { nom: 'fermee_verifie_le', de: (f) => f.fermee?.verifie_le ?? null },
+  { nom: 'page', de: (f) => f.page },
+]
+
+export const COLONNES_DU_CSV: readonly string[] = COLONNES.map((c) => c.nom)
+
+/** UTF-8 avec sa marque d'ordre : sans elle, Excel lit les accents de travers. */
+export function exportCsv(fiches: readonly Brasserie[]): string {
+  const lignes = [COLONNES.map((c) => c.nom), ...fiches.map(ficheOuverte).map((f) => COLONNES.map((c) => celluleCsv(c.de(f))))]
+  return `\uFEFF${lignes.map((l) => l.join(',')).join('\r\n')}\r\n`
+}
+
+const CHAMPS: readonly (readonly [string, string])[] = [
+  ['version, date', 'en tête du JSON et du GeoJSON : la version de ces champs (elle change si un champ change de nom ou de sens), et le jour de la lecture la plus récente, toutes fiches confondues. Ce n’est pas le jour de publication'],
+  ['id', 'l’identifiant de la fiche, donné une fois : il reste le même si la brasserie change de nom ou de commune'],
+  ['nom, commune, departement, adresse', 'comme sur la fiche. Le département est un code, à lire comme un texte : « 01 », « 2A »'],
+  ['latitude, longitude, precision', 'le point de la carte, et ce qu’il vaut : « address », à l’adresse vérifiée ; « centre », au centre de la commune selon l’IGN, pas à l’adresse de la brasserie ; « commune », approximatif, parfois à plusieurs kilomètres du lieu'],
+  ['categorie, categorie_libelle', `0 : « ${CATEGORIES[0]} » ; 1 : « ${CATEGORIES[1]} » ; 2 : « ${CATEGORIES[2]} » ; 3 : « ${CATEGORIES[3]} » ; 4 : « ${CATEGORIES[4]} »`],
+  ['confiance', 'la qualité de la preuve sur ce qu’on peut faire sur place : solide, moyenne, faible ; vide en catégorie 0. Elle ne dit rien des horaires'],
+  ['note', 'ce que la source dit, en quelques phrases écrites pour la fiche'],
+  ['source', 'la page retenue pour dire ce qu’on peut faire sur place ; vide quand aucune ne l’est'],
+  ['verifie_le', 'le jour de la dernière lecture de la fiche ; vide quand il n’a pas été noté. L’un peut être rempli sans l’autre : une source lue sans date, ou une lecture datée qui n’a retenu aucune source'],
+  ['site, untappd, contact_source, contact_verifie_le', 'les liens de la brasserie, puis la page où ils ont été lus et le jour'],
+  ['bieres', `les bières citées par une source. JSON : type, libelle, url ; CSV : les types, séparés par « ; ». Types : ${TYPES_BIERE.map((ty) => ty.type).join(', ')}`],
+  ['horaires', 'JSON et GeoJSON seulement ; CSV : « horaires_connus », oui ou non. Voir « Lire les horaires » plus bas'],
+  ['fermee', 'la source et la date d’une fermeture ; vide pour une brasserie en activité'],
+  ['page', 'la page de la brasserie, à l’adresse de son identifiant'],
+]
+
+export function pageDesDonnees(fiches: readonly Brasserie[]): string {
+  const date = dateDesDonnees(fiches)
+  const corps = `<h1>Les données ouvertes</h1>
+<p>Les ${String(fiches.length)} fiches de brasseries de Mousse de Poche, à télécharger et à réutiliser${date === undefined ? '' : `, lues jusqu’au ${echapper(date.split('-').reverse().join('/'))}`}.</p>
+<ul>
+<li><a href="fiches.json" download>fiches.json</a> : tout, horaires compris</li>
+<li><a href="fiches.csv" download>fiches.csv</a> : une ligne par brasserie, pour un tableur. UTF-8, séparateur virgule, point décimal : dans un tableur réglé en français, passez par l’import de texte plutôt que par un double-clic</li>
+<li><a href="fiches.geojson" download>fiches.geojson</a> : pour une carte</li>
+</ul>
+<h2>Licence</h2>
+<p>Ces fichiers sont sous <a href="${LICENCE.url}" rel="noopener noreferrer">Open Database License (ODbL) 1.0</a>, et le contenu de chaque fiche sous Database Contents License (DbCL) 1.0 : vous pouvez les copier, les modifier et les redistribuer, à trois conditions. Citer « ${echapper(ATTRIBUTION)} » ; garder sous ODbL une base dérivée rendue publique ; ne pas la verrouiller.</p>
+<p>OpenStreetMap est cité parce qu’une partie des brasseries a été repérée grâce à lui. Une information reprise d’une source garde les droits de cette source. Les points OpenStreetMap que l’application montre à part, non vérifiés, ne sont pas dans ces fichiers : ils se prennent à leur source.</p>
+<h2>Ce que les fichiers ne disent pas</h2>
+<ul>
+<li>Aucun numéro de téléphone : il se lit sur la fiche de chaque brasserie. Dans une note, un numéro cité est remplacé par « [numéro : voir la fiche] ».</li>
+<li>Ce qui n’est pas établi reste « À confirmer » (catégorie 0). Toutes les fiches n’ont pas de source : le champ est alors vide.</li>
+<li>Les notes sont écrites pour la fiche : « ci-dessous » ou « la fiche » y renvoient à l’application.</li>
+<li>Les horaires ne sont pas garantis : chaque bloc donne la page lue et le jour de la lecture.</li>
+</ul>
+<h2>Les champs</h2>
+<dl>
+${CHAMPS.map(([nom, sens]) => `<dt><code>${echapper(nom)}</code></dt><dd>${echapper(sens)}</dd>`).join('\n')}
+</dl>
+<h2>Lire les horaires</h2>
+<p>Une fiche peut porter plusieurs blocs. Chacun dit sa <code>nature</code> : « accueil » (on y boit sur place) ou « vente » (on y achète) ; sa <code>source</code> et son <code>verifie_le</code> ; parfois une <code>periode</code> de l’année (<code>du</code> et <code>au</code>, en mois-jour), une date <code>jusquau</code> après laquelle il ne vaut plus, et une <code>remarque</code>.</p>
+<p>Pour chaque jour (<code>lun</code> à <code>dim</code>) : une liste de créneaux, par exemple <code>[["10:00", "19:00"]]</code> ; une liste vide, fermé ce jour-là ; le texte <code>"heures-non-precisees"</code>, ouvert sans que la source dise quand ; un jour absent, la source n’en dit rien. Un créneau dont la fin précède le début passe minuit : <code>["18:00", "00:30"]</code>.</p>
+<p>Une erreur dans une fiche ? Ouvrez-la dans l’application : elle dit comment la signaler.</p>`
+  return gabaritDePage({
+    chemin: `${DOSSIER_DES_DONNEES}/`,
+    racine: '../',
+    titre: 'Données ouvertes : les brasseries de Mousse de Poche en JSON, CSV et GeoJSON',
+    description: `Les ${String(fiches.length)} fiches de brasseries artisanales de Mousse de Poche, sous licence ODbL : JSON, CSV et GeoJSON. Une fiche qui a une source la cite.`,
+    corps,
+  })
+}
+
+/** Les trois fichiers et leur page, d'après les fiches : une fonction pure, que les tests lisent sans build. */
+export function fichiersDesDonnees(fiches: readonly Brasserie[]): PageEcrite[] {
+  return [
+    { chemin: `${DOSSIER_DES_DONNEES}/fiches.json`, contenu: exportJson(fiches) },
+    { chemin: `${DOSSIER_DES_DONNEES}/fiches.csv`, contenu: exportCsv(fiches) },
+    { chemin: `${DOSSIER_DES_DONNEES}/fiches.geojson`, contenu: exportGeoJson(fiches) },
+    { chemin: `${DOSSIER_DES_DONNEES}/index.html`, contenu: pageDesDonnees(fiches) },
+  ]
+}

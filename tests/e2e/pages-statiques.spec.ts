@@ -29,7 +29,7 @@ test('le build écrit une page par fiche, et le plan du site les nomme avec les 
   expect(new Set(brasseries)).toEqual(new Set(DONNEES.map((b) => b.id)))
   const plan = readFileSync('dist/sitemap.xml', 'utf8')
   const departements = new Set(DONNEES.filter((b) => b.fermee === undefined).map((b) => b.d))
-  expect(plan.match(/<url>/g)).toHaveLength(DONNEES.length + departements.size + 2)
+  expect(plan.match(/<url>/g)).toHaveLength(DONNEES.length + departements.size + 4) // accueil, index des départements, couverture (S406), données ouvertes (S408)
 })
 
 test('les pages ne sont pas dans le précache : le premier écran ne les charge pas (CA11)', () => {

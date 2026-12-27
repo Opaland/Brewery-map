@@ -5,6 +5,8 @@ import type { Plugin } from 'vite'
 import { enActivite } from '../src/core/activite.ts'
 import { CATEGORIES, ORDRE_CATEGORIES } from '../src/core/categories.ts'
 import { libelleVerification, phraseConfiance } from '../src/core/fiche.ts'
+import { DOSSIER_DE_LA_COUVERTURE } from '../src/core/couverture.ts'
+import { dateDesDonnees, DOSSIER_DES_DONNEES } from '../src/core/donnees-ouvertes.ts'
 import { formaterCreneaux, JOURS, libellePeriode, type Bloc } from '../src/core/horaires.ts'
 import { ADRESSE_PUBLIQUE, cheminDeBrasserie, gabaritDePage, identifiantDAdresse, pastilleDeCategorie } from '../src/core/pages.ts'
 import { lienDeFiche } from '../src/core/partage.ts'
@@ -225,6 +227,7 @@ function pageIndex(groupes: ReadonlyMap<string, readonly Brasserie[]>): Page {
     `<p>${String(total)} brasseries dans ${String(groupes.size)} départements. Pour chacune, Mousse de Poche dit si l’on peut y acheter, y boire sur place, ou si ce n’est pas encore établi.</p>`,
     '<p><a class="bouton" href="../">Voir la carte et ce qui est ouvert maintenant</a></p>',
     `<ul class="colonnes">\n${lignes.join('\n')}\n</ul>`,
+    `<p class="douce"><a href="../${DOSSIER_DE_LA_COUVERTURE}/">Ce que la carte sait, département par département</a> : pour combien de brasseries les horaires, le téléphone et les bières sont connus.</p>`,
   ].join('\n')
   return {
     chemin: `${DOSSIER}/index.html`,
@@ -251,6 +254,10 @@ export function pagesDepartements(fiches: readonly Brasserie[]): Page[] {
     { loc: ORIGINE_PUBLIEE, date: derniereVerification(fiches) },
     { loc: `${ORIGINE_PUBLIEE}${DOSSIER}/`, date: derniereVerification(fiches) },
     ...[...groupes.entries()].map(([code, g]) => ({ loc: `${ORIGINE_PUBLIEE}${DOSSIER}/${code}/`, date: derniereVerification(g) })),
+    // La couverture (S406).
+    { loc: `${ORIGINE_PUBLIEE}${DOSSIER_DE_LA_COUVERTURE}/`, date: derniereVerification(fiches) },
+    // Les données ouvertes (S408).
+    { loc: `${ORIGINE_PUBLIEE}${DOSSIER_DES_DONNEES}/`, date: dateDesDonnees(fiches) },
     // Une page par fiche (S411), fermées comprises : leur page le dit.
     ...fiches.map((b) => ({ loc: `${ORIGINE_PUBLIEE}${cheminDeBrasserie(b)}`, date: b.verifieLe })),
   ]

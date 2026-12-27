@@ -203,7 +203,7 @@ ${donnees === undefined ? '' : `<script type="application/ld+json">${jsonPourScr
 ${corps}
 </main>
 <footer>
-<p>${lien(`${racine}departements/`, 'Toutes les brasseries, par département')} · ${lien(racine, 'Ouvrir l’application')}</p>
+<p>${lien(`${racine}departements/`, 'Toutes les brasseries, par département')} · ${lien(racine, 'Ouvrir l’application')} · ${lien(`${racine}couverture/`, 'Ce que la carte sait')} · ${lien(`${racine}donnees/`, 'Données ouvertes')}</p>
 <p>Mousse de Poche dit, quand une source l’établit, si l’on peut acheter ou boire sur place dans une brasserie artisanale, et cite cette source. Sans compte, sans traceur.</p>
 <p>Ce qui n’est pas établi est marqué « À confirmer ». Une erreur ? Ouvrez la fiche dans l’application : elle dit comment la signaler. ${lien('https://github.com/Opaland/Brewery-map', 'Code source')}</p>
 <p class="mention">${echapper(MENTION_SANITAIRE)}</p>
@@ -288,6 +288,12 @@ export function pageDeBrasserie(b: Brasserie, id: string): string {
 /** Le dossier des pages de brasserie, sous la racine du site ; le service worker le nomme aussi (`public/sw.js`), un test les tient d'accord. */
 export const DOSSIER_DES_BRASSERIES = 'brasseries'
 
+/** L'`id` d'une fiche publiée ; une fiche qui n'en a pas arrête le build. */
+export function identifiantPublie(b: Pick<Brasserie, 'id' | 'n'>): string {
+  if (b.id === undefined) throw new Error(`pages : « ${b.n} » n’a pas d’identifiant`)
+  return b.id
+}
+
 /**
  * Le chemin de la page d'une fiche, sous la racine du site :
  * « brasseries/69-brignais-ninkasi-brignais/ ». Par son `id` figé (S492,
@@ -296,8 +302,7 @@ export const DOSSIER_DES_BRASSERIES = 'brasseries'
  * adresse qui changerait (§6quater).
  */
 export function cheminDeBrasserie(b: Pick<Brasserie, 'id' | 'n'>): string {
-  if (b.id === undefined) throw new Error(`pages : « ${b.n} » n’a pas d’identifiant`)
-  return `${DOSSIER_DES_BRASSERIES}/${b.id}/`
+  return `${DOSSIER_DES_BRASSERIES}/${identifiantPublie(b)}/`
 }
 
 export interface PageEcrite {
