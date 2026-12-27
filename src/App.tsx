@@ -1,3 +1,5 @@
+import { ouvrirAide } from './ouvrirAide'
+import { AideDifferee } from './AideDifferee'
 import { flushSync } from 'react-dom'
 import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { useCarnetEntreOnglets, useConnexion, useHauteurBarre, useHauteurEcrans, useListeApresFiltre, useMinute } from './crochets'
@@ -61,8 +63,7 @@ import { communeCommencePar, type CommuneIndexee } from './core/communes'
 import { communesDeFrance } from './communesFrance'
 import { lienTournee, ordonnerTournee } from './core/tournee'
 import { distanceKm, formaterDistance } from './core/distance'
-import type { EntreeDAide } from './core/aide'
-import { lienAjout, SANS_COMPTE, SUITE_SIGNALEMENT } from './core/signalement'
+import { lienAjout } from './core/signalement'
 import type { Brasserie, Categorie } from './core/schema'
 import { CarteDifferee } from './CarteDifferee'
 import { FiltreType } from './FiltreType'
@@ -73,7 +74,6 @@ import { Icone } from './Icone'
 import { Liste } from './Liste'
 import { CarnetGarde, MesFavoris } from './MesFavoris'
 import { MonCarnet } from './MonCarnet'
-import { OuvrirAide } from './ouvrirAide'
 import { PointDeDepart } from './PointDeDepart'
 import { Sauvegarde } from './Sauvegarde'
 import { appliquerTheme } from './theme'
@@ -85,8 +85,7 @@ import { rechargerLaPage } from './recharger'
 // d'ouverture (revue adverse S38 : ~57 ko de source dans le paquet principal).
 const AffichetteDifferee = lazy(() => import('./Affichette'))
 
-// L'aide (S610) : chargée au premier geste, gardée hors ligne par le précache.
-const AideDifferee = lazy(() => import('./Aide'))
+
 
 // La carte (MapLibre) pèse l'essentiel du JavaScript : chargée à part, elle ne
 // retarde pas la liste, qui suffit seule à trouver une brasserie.
@@ -418,15 +417,6 @@ export function App({
   // L'affichette à imprimer (S38) : montée le temps de l'impression, avec
   // un numéro pour qu'un second clic sur la même brasserie réimprime.
   const [affichette, setAffichette] = useState<{ brasserie: Brasserie; n: number } | null>(null)
-  // L'aide ouverte, à quelle entrée, et le bouton à qui rendre le focus (S610).
-  const [aide, setAide] = useState<{ entree?: EntreeDAide; bouton: HTMLElement } | null>(null)
-  const boutonAide = useRef<HTMLButtonElement>(null)
-  // L'aide n'a pas pu se charger : dit sous l'en-tête à l'accueil, où la
-  // barre d'annonces est sous le bord de l'écran.
-  const [aideAbsente, setAideAbsente] = useState(false)
-  const ouvrirAide = useCallback((entree: EntreeDAide | undefined, bouton: HTMLElement) => {
-    setAide(entree === undefined ? { bouton } : { entree, bouton })
-  }, [])
   // Mes notes (S36) : une par brasserie, pour soi, sur l'appareil.
   const [notes, setNotes] = useState(ini.notes)
   // Le thème au choix (S45).
@@ -772,7 +762,7 @@ export function App({
     setTexte('')
     // Tout de suite, depuis le milieu des fiches de la commune : la liste
     // change au geste. Puis le point de la liste des communes de France,
-    // comme « Une commune », si son fichier vient ET si ce départ est encore
+    // comme par le champ de la commune, si son fichier vient ET si ce départ est encore
     // celui-là : une réponse tardive n'écrase pas un geste fait entre-temps
     // (revue adverse S441 ; même règle que la localisation, S21).
     partirDeLa(origineDeCommune(c))
@@ -1404,7 +1394,6 @@ export function App({
   return (
     // `data-suite` : l'état de la suite des fiches (S294), lu par les tests
     // qui doivent la savoir arrivée avant de lire la liste.
-    <OuvrirAide.Provider value={ouvrirAide}>
     <div className="page" data-suite={suite.etat} data-ecran={telephone && !accueil ? ecran : undefined}>
       {/* S391 (#338, audit du 02/12) : 24 arrêts de tabulation séparaient le
           haut de la page de la première brasserie. Premier élément
@@ -1438,27 +1427,21 @@ export function App({
           <h1>Mousse de Poche</h1>
         </div>
         <p className="sous-titre">{t('Les brasseries artisanales autour de vous, et ce qu’on peut y faire.')}</p>
-        <Installer />
         <button
           type="button"
-          ref={boutonAide}
-          className="lien-bouton"
+          className="bouton-aide"
           aria-haspopup="dialog"
-          onClick={(e) => {
-            ouvrirAide(undefined, e.currentTarget)
+          onClick={() => {
+            ouvrirAide()
           }}
-          data-testid="bouton-aide"
+          data-testid="ouvrir-aide"
         >
           {t('Aide')}
         </button>
+        <Installer />
       </header>
 
       <MiseAJour />
-      {accueil && aideAbsente && (
-        <p className="bandeau-hors-ligne" role="alert">
-          {t('L’aide n’a pas pu se charger (connexion, ou nouvelle version publiée) : rechargez la page.')}
-        </p>
-      )}
       {!enLigne && (
         <p className="bandeau-hors-ligne" role="status" data-testid="hors-ligne">
           {t('Hors connexion : toutes les fiches restent consultables. La carte n’affiche que les zones déjà vues.')}
@@ -1807,6 +1790,16 @@ export function App({
 
             <fieldset className="categories">
               <legend>{t('Ce qu’on peut y faire')}</legend>
+              <button
+                type="button"
+                className="lien-bouton"
+                onClick={() => {
+                  ouvrirAide('categories')
+                }}
+                data-testid="voir-categories"
+              >
+                {t('Que veulent dire ces mots ?')}
+              </button>
               {/* Deux raccourcis (S400, #347) : un geste au lieu de décocher
                   trois cases. Leur contenu vient des noms des catégories. */}
               <div className="raccourcis-categories">
@@ -2160,29 +2153,7 @@ export function App({
           </Suspense>
         </LimiteDeChargement>
       )}
-      {aide !== null && (
-        <LimiteDeChargement
-          secours={null}
-          onEchec={() => {
-            setAide(null)
-            setAideAbsente(true)
-            setAnnonce(t('L’aide n’a pas pu se charger (connexion, ou nouvelle version publiée) : rechargez la page.'))
-          }}
-        >
-          <Suspense fallback={null}>
-            <AideDifferee
-              {...(aide.entree === undefined ? {} : { entree: aide.entree })}
-              onFermer={() => {
-                setAide(null)
-                // La fiche a pu se refermer dessous (« retour », S435) : son
-                // bouton n'est plus là, le focus va à « Aide ».
-                const cible = aide.bouton.isConnected ? aide.bouton : boutonAide.current
-                cible?.focus()
-              }}
-            />
-          </Suspense>
-        </LimiteDeChargement>
-      )}
+      <AideDifferee />
       <footer className="pied">
         {/* Le thème au choix (S45) : gardé avec les réglages. */}
         <fieldset className="theme-choix" data-testid="theme">
@@ -2247,8 +2218,17 @@ export function App({
           <LienExterne href={lienAjout()}>
             {t('La signaler')}
           </LienExterne>{' '}
-          {t('(sur GitHub, compte gratuit nécessaire, signalement public).')} {t(SANS_COMPTE)}{' '}
-          {t(SUITE_SIGNALEMENT)}
+          {t('(sur GitHub, compte gratuit nécessaire, signalement public).')}{' '}
+          <button
+            type="button"
+            className="lien-bouton"
+            onClick={() => {
+              ouvrirAide('corriger')
+            }}
+            data-testid="voir-corriger"
+          >
+            {t('Corriger une fiche')}
+          </button>
         </p>
         <p className="pied-lien">
           {/* S432 : des pages lisibles sans JavaScript, en français. Le lien que suit un moteur de recherche. */}
@@ -2258,6 +2238,5 @@ export function App({
         </p>
       </footer>
     </div>
-    </OuvrirAide.Provider>
   )
 }

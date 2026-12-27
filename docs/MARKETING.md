@@ -84,7 +84,7 @@ en prend (S28) :
 | La carte en grand, en premier | Sur téléphone, la carte en haut et la liste glissée dessous (motif « bottom sheet ») |
 | Des cartes de fiches visuelles | Badge coloré clair, distance en grand, actions en boutons |
 | Du mouvement doux | Transitions courtes, et rien si « moins d'animations » est demandé |
-| Une première minute guidée | Un écran d'accueil d'une phrase : « Autour de moi » ou « Une commune » |
+| Une première minute guidée | Un écran d'accueil d'une phrase : « Autour de moi » ou sa commune |
 
 Ce qu'on ne fait pas, même si c'est « sexy » : des notes et étoiles
 inventées, des photos sans droits, un compte, un classement de popularité.

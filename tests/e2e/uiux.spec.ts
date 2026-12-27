@@ -50,13 +50,6 @@ test('les boutons de zoom font 44 px', async ({ page }) => {
   }
 })
 
-test('le texte de confidentialité montre qu’il se déplie', async ({ page }) => {
-  const affichage = await page
-    .locator('[data-testid="depart"] .confidentialite summary')
-    .evaluate((s) => getComputedStyle(s).display)
-  expect(affichage).toBe('list-item')
-})
-
 test('le statut des communes ne dit pas « à moins de 100 km » de communes plus lointaines', async ({
   page,
 }) => {

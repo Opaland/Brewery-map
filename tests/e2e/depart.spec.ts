@@ -3,7 +3,7 @@ import { expect, test } from './position'
 import { ORDRE_CATEGORIES } from '../../src/core/categories'
 import { rechercher } from '../../src/core/recherche'
 import type { Brasserie } from '../../src/core/schema'
-import { choisirCommune, sansTuiles, TUILE_OSM, versLaCarte } from './reseau'
+import { choisirCommune, sansTuiles, TUILE_OSM, versLaCarte, toucherDepart, ouvrirDepart } from './reseau'
 
 const DONNEES = JSON.parse(readFileSync('data/breweries.json', 'utf8')) as Brasserie[]
 /** Une position d'essai à Anse : loin de Brignais, proche de brasseries réelles. */
@@ -23,7 +23,7 @@ test.describe('« autour de moi » (Léa)', () => {
     await page.goto('/')
     // Rien de choisi : le bloc propose de commencer (demande de Cédric du 16/10).
     await expect(page.getByTestId('depart').locator('legend')).toHaveText('Par où commencer ?')
-    await page.getByTestId('autour-de-moi').click()
+    await toucherDepart(page, 'autour-de-moi')
     // La commune la plus proche, calculée dans le téléphone (S21).
     await expect(page.getByTestId('depart').locator('legend')).toHaveText(
       'Point de départ : votre position (près de Anse)',
@@ -48,7 +48,7 @@ test.describe('« autour de moi » (Léa)', () => {
     const urls: string[] = []
     page.on('request', (r) => urls.push(r.url()))
     await page.goto('/')
-    await page.getByTestId('autour-de-moi').click()
+    await toucherDepart(page, 'autour-de-moi')
     await expect(page.getByTestId('compte')).toContainText('de votre position')
     // La carte, chargée à l'approche (S20), demande ses tuiles autour de la
     // position : le test doit l'y voir faire.
@@ -68,39 +68,37 @@ test.describe('« autour de moi » (Léa)', () => {
 
   test('l’écran dit ce qui reste dans l’appareil, et ce qui part', async ({ page }) => {
     await page.goto('/')
+    // Lue avant le geste : la phrase précède le bouton dans le document.
+    await expect(page.getByTestId('depart-vie-privee')).toHaveText('Votre position reste dans cet appareil. Voir ce qui part sur le réseau')
+    const avant = await page.evaluate(() => {
+      const t = document.querySelector('[data-testid="depart-vie-privee"]')
+      const b = document.querySelector('[data-testid="autour-de-moi"]')
+      return t !== null && b !== null && (t.compareDocumentPosition(b) & 4) !== 0
+    })
+    // Le détail est dans l'aide (S640).
+    await ouvrirDepart(page)
+    await page.getByTestId('voir-vie-privee').click()
     const texte = page.getByTestId('confidentialite')
+    await expect(texte).toBeVisible()
     await expect(texte).toContainText('ce site n’envoie vos coordonnées à personne')
-    await expect(texte).toContainText('seul le choix « Autour de moi » est gardé, pas la position')
+    await expect(texte).toContainText('seul ce choix est gardé, jamais la position')
     // Une commune choisie fait aussi charger les images de sa zone (revue Léa S21).
     await expect(texte).toContainText('votre position ou la commune choisie')
     await expect(texte).toContainText('voit donc cette zone, à quelques kilomètres près')
-    // Ce que l'appareil garde se lit avec la liste, une fois un départ choisi (S488).
-    await page.getByTestId('partir-de-brignais').click()
-    await expect(page.getByTestId('stockage-texte')).not.toContainText('jamais gardé')
-    await page.getByTestId('autre-depart').click()
-    // Replié, le texte s'annonce par une phrase visible avant le bouton (revue globale S22).
-    await expect(page.locator('[data-testid="depart"] .confidentialite summary')).toHaveText(
-      'Votre position reste dans cet appareil. Voir ce qui part sur le réseau',
-    )
     await expect(texte).toContainText('Le point de départ fait demander à ce site, dès l’ouverture, la liste des communes de sa région')
     // Avec « Autour de moi », le fichier de toute la France : rien ne dit la zone (revue adverse S295).
     await expect(texte).toContainText('celle de toute la France, la même pour tous')
     await expect(texte).toContainText('Le serveur de cette page (GitHub Pages) voit aussi votre adresse IP')
     await expect(texte).toContainText('le service de localisation de son éditeur')
-    // Lu avant le geste : le texte précède le bouton dans le document.
-    const avant = await page.evaluate(() => {
-      const t = document.querySelector('[data-testid="confidentialite"]')
-      const b = document.querySelector('[data-testid="autour-de-moi"]')
-      return t !== null && b !== null && (t.compareDocumentPosition(b) & 4) !== 0
-    })
+    await expect(texte).toContainText('vos visites (le nom et le jour, rien d’autre)')
     expect(avant).toBe(true)
   })
 
   test('« Effacer ce départ » oublie la position', async ({ page }) => {
     await page.goto('/')
-    await page.getByTestId('autour-de-moi').click()
+    await toucherDepart(page, 'autour-de-moi')
     await expect(page.getByTestId('compte')).toContainText('de votre position')
-    await page.getByTestId('autre-depart').click()
+    await toucherDepart(page, 'autre-depart')
     await expect(page.getByTestId('depart').locator('legend')).toHaveText('Par où commencer ?')
     await expect(page.getByTestId('liste')).toHaveCount(0)
   })
@@ -112,7 +110,7 @@ test.describe('localisation refusée', () => {
   test('le dit, et l’application reste utilisable depuis Brignais', async ({ page }) => {
     await sansTuiles(page)
     await page.goto('/')
-    await page.getByTestId('autour-de-moi').click()
+    await toucherDepart(page, 'autour-de-moi')
     await expect(page.getByTestId('localisation-erreur')).toContainText('Rien n’a changé')
     // Comment réautoriser, dit tout de suite (retour de Cédric du 16/10).
     await expect(page.getByTestId('localisation-erreur')).toContainText('réglages du navigateur')

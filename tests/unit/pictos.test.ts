@@ -5,7 +5,7 @@ import { PICTOS } from '../../src/core/pictos'
 
 /** S564 (#364) : la catégorie d'un marqueur se lit sans la couleur. */
 const CSS = readFileSync('src/index.css', 'utf8')
-const surCarte = /\.carte, \.legende-carte \{([^}]*)\}/.exec(CSS)?.[1] ?? ''
+const surCarte = /\.carte, \.legende-carte, \.aide-categories \{([^}]*)\}/.exec(CSS)?.[1] ?? ''
 
 function luminance(hex: string): number {
   const [r = 0, v = 0, b = 0] = [1, 3, 5].map((i) => {

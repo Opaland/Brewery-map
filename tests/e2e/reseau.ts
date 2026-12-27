@@ -144,6 +144,10 @@ export async function versLaListe(page: Page): Promise<void> {
   await versEcran(page, onglet)
 }
 
+/**
+ * Déplier « Plus de filtres et mes favoris » (S29 : replié sur téléphone).
+ * Ne fait rien s'il est déjà ouvert : on boucle sur l'état voulu (§6ter).
+ */
 export async function ouvrirFiltres(page: Page): Promise<void> {
   const repli = page.getByTestId('plus-de-filtres')
   await expect
@@ -214,12 +218,12 @@ export function communeSeulementOsm(): { texte: string; libelle: string } {
 }
 
 /**
- * Ouvre le champ de la commune de départ, replié derrière « Une commune »
- * depuis S401 (#341). Boucle sur l'état voulu (§6ter) : déjà ouvert, on n'y
+ * Ouvre le champ de la commune de départ, replié derrière « Changer »
+ * (S401, S642, #341). Boucle sur l'état voulu (§6ter) : déjà ouvert, on n'y
  * touche pas.
  */
 export async function ouvrirDepart(page: Page): Promise<void> {
-  const bouton = page.getByTestId('depart-une-commune')
+  const bouton = page.getByTestId('changer-depart')
   const champ = page.getByTestId('depart-commune')
   await expect
     .poll(async () => {
@@ -230,4 +234,10 @@ export async function ouvrirDepart(page: Page): Promise<void> {
     })
     .toBe(true)
   await expect(page.getByTestId('commune-depart')).toBeVisible()
+}
+
+/** Touche un bouton du bloc du départ, déplié d'abord s'il ne l'est pas (S642). */
+export async function toucherDepart(page: Page, id: 'autour-de-moi' | 'autre-depart'): Promise<void> {
+  await ouvrirDepart(page)
+  await page.getByTestId(id).click()
 }

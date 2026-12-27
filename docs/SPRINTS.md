@@ -3579,6 +3579,10 @@ Un marqueur ne disait sa catégorie que par sa couleur. Il porte maintenant un p
 
 `outils/captures.ts` va à la carte par la barre du bas ; captures, parcours animé (qui finit sur la carte) et `public/og.jpg` refaits. Le README montre aussi l'écran d'ordinateur.
 
+## S640 — Une aide en un seul endroit *(27/12, #345)*
+
+« Aide » dans l'en-tête ouvre un panneau de six entrées ; trois liens y mènent depuis la question qu'on se pose. Le pavé de confidentialité quitte le bloc du départ, le pied de page s'allège. Hors du premier écran, gardée pour servir sans connexion.
+
 ## S501 — Fermé un jour férié, quand la source le dit *(27/12, #298, #450)*
 
 Une remarque « fermé les jours fériés » ou « fermé le 25 décembre » ferme la brasserie ces jours-là dans la liste, « Quand ? », la fiche et la tournée (`ferieFerme`, `src/core/horaires.ts`) ; la prochaine ouverture les saute, et donne sa date au-delà d'une semaine. Une remarque qui ne dit que cela ne met plus les autres jours « sous réserve ». Des formes écrites d'avance, vérifiées sur toutes les remarques de `data/`, qui reste intact.
@@ -3702,7 +3706,7 @@ Après #520, `main` est devenu rouge sur une page saine : la sonde faisait défi
 
 ## S610 — Une aide en un seul endroit *(27/12, #345)*
 
-« Aide », dans l'en-tête, ouvre une fenêtre de six entrées, chargée au premier geste et gardée hors ligne. « Que veulent dire les catégories ? » et « Peut-on s'y fier ? » y mènent depuis la fiche. Le pied de page perd deux explications. Trois relectures ont corrigé dix phrases qui promettaient plus que le code. Le texte de confidentialité, écrit une seule fois, dit aussi que la carte se cadre sur les brasseries trouvées.
+Écrite en même temps que S640 par une autre session, sans que l'une voie l'autre. S640, plus complète, est gardée ; celle-ci n'a jamais été publiée.
 
 ## S611 — Des images à jour *(27/12, #494)*
 
@@ -3727,3 +3731,7 @@ Playwright réutilise un serveur déjà lancé sur 4317 : celui d'un autre workt
 ## S615 — Des bars oubliés *(27/12)*
 
 Les sites des 283 fiches « Acheter seulement » et des 13 « Pas de vente » relus, à la recherche d'un bar ou d'une vente. Quatre ont un bar (Burdigala, Amalthée, La Mer à Boire, Captain James) et Irvoy vend sur place. Un bar de saison compte comme un bar, la note le dit. Lots `curation/s615-irvoy-vend-sur-place.json` et `curation/s616-des-bars-oublies.json`.
+
+## S642 — Un départ choisi tient sur une ligne *(27/12, #341)*
+
+Le bloc du départ passe de 234 à 76 px au plus une fois le choix fait. « Autour de moi » demande alors deux touchers au lieu d'un ; la première visite et le retour d'une position ne changent pas.

@@ -24,7 +24,7 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 - S613 : Brasserie Sagesse suit son déménagement à Dives-sur-Mer.
 - S612 : douze brasseries de plus ont leurs horaires, lus sur leur site.
 - S509 : trente-trois brasseries passent du centre de leur commune à leur adresse, dont Ninkasi Brignais.
-- S610 : « Aide », dans l'en-tête, explique les cinq catégories, la fiabilité, les horaires, la vie privée et comment corriger une fiche ; les fiches y mènent.
+- S610 : une première version de l'aide, remplacée par celle de S640 avant d'être publiée.
 - S611 : l'aperçu d'un lien partagé et les images du README montrent l'application d'aujourd'hui.
 - S609 : le filtre « Type de bière » connaît les triples, les pale ales et les saisons, et retrouve les porters et les rousses que la source nomme.
 - S607 : les pages publiques des brasseries et des départements ont la lettre de l'application dans leurs titres.
@@ -95,6 +95,8 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 - S434 : la ligne de la liste dit jusqu'à quand c'est ouvert, ou quand ça rouvre.
 - S436 : la case « Ouvertes maintenant ».
 - S454 : une nouvelle peinture, « L'étiquette » : un filtre coché se voit à son bord à l'encre, un filet remplace les ombres, l'en-tête est d'un cuivre uni, « À confirmer » est un anneau creux.
+- S642 : un départ choisi tient sur une ligne, « Changer » déplie le reste ; à 360 px, la première brasserie se lit en entier dès l'ouverture.
+- S640 : « Aide » dans l'en-tête, six entrées, ouverte aussi depuis les filtres, une fiche et le point de départ ; la confidentialité ne s'explique plus qu'à cet endroit.
 - S567 : l'image d'un lien partagé et les captures du README montrent l'application d'aujourd'hui.
 - S566 : le bord d'un avertissement se voit en thème clair (3:1 au moins, 2:1 avant).
 - S565 : sur ordinateur, les filtres, la liste et la carte sont côte à côte : cinq brasseries et la carte entière à l'ouverture, au lieu d'une ; un filtre se règle en regardant la liste.

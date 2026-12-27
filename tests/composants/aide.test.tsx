@@ -1,33 +1,38 @@
 // @vitest-environment jsdom
-import { cleanup, render, screen, within } from '@testing-library/react'
+import { act, cleanup, render, screen, waitFor } from '@testing-library/react'
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest'
-import Aide from '../../src/Aide'
-import { ENTREES_DAIDE } from '../../src/core/aide'
-import { CATEGORIES } from '../../src/core/categories'
+import { AideDifferee } from '../../src/AideDifferee'
+import { ouvrirAide } from '../../src/ouvrirAide'
 
-// jsdom n'a pas `showModal` : l'ouverture vraie se prouve à l'écran (tests/e2e/aide.spec.ts).
+vi.mock('../../src/Aide', () => {
+  throw new Error('fichier disparu après un déploiement')
+})
 beforeAll(() => {
+  // jsdom n'a pas `showModal`.
   HTMLDialogElement.prototype.showModal = function () {
     this.open = true
   }
-  Element.prototype.scrollIntoView = vi.fn()
 })
 afterEach(cleanup)
 
-describe('l’aide (S610, #345)', () => {
-  it('CA4 : définit les cinq catégories, ni plus ni moins', () => {
-    render(<Aide onFermer={vi.fn()} />)
-    const termes = within(screen.getByTestId('aide-partie-categories')).getAllByRole('term').map((e) => e.textContent.trim())
-    expect([...termes].sort()).toEqual(Object.values(CATEGORIES).sort())
-    const sens = within(screen.getByTestId('aide-partie-categories')).getAllByRole('definition').map((e) => e.textContent)
-    expect(new Set(sens).size).toBe(5)
-  })
-
-  it('CA2 : le focus va au titre de l’entrée demandée', () => {
-    for (const entree of ENTREES_DAIDE) {
-      render(<Aide entree={entree} onFermer={vi.fn()} />)
-      expect(document.activeElement?.id).toBe(`aide-${entree}`)
-      cleanup()
-    }
+describe('S640, CA7 : l’aide qui ne se charge pas', () => {
+  it('le dit dans le panneau, sans démonter la page', async () => {
+    // React écrit l'erreur dans la console : attendue ici.
+    vi.spyOn(console, 'error').mockImplementation(() => undefined)
+    render(
+      <div>
+        <p>la page</p>
+        <AideDifferee />
+      </div>,
+    )
+    act(() => {
+      ouvrirAide()
+    })
+    expect((await screen.findByTestId('aide-absente')).textContent).toContain('rechargez la page')
+    // Ouvert par un effet, qui passe juste après l'affichage : rouge une fois sur quatre en suite complète.
+    await waitFor(() => {
+      expect(screen.getByTestId('aide')).toHaveProperty('open', true)
+    })
+    expect(screen.getByText('la page')).toBeDefined()
   })
 })

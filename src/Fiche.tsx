@@ -1,3 +1,4 @@
+import { ouvrirAide } from './ouvrirAide'
 import { usePartage } from './partager'
 import { Titre } from './Titre'
 import { enActivite } from './core/activite'
@@ -29,7 +30,6 @@ import { lienSignalement, SANS_COMPTE, SUITE_SIGNALEMENT } from './core/signalem
 import { rechercheUntappd } from './core/untappd'
 import { Bieres } from './Bieres'
 import { Contact } from './Contact'
-import { BoutonAide } from './BoutonAide'
 import { EnBref } from './EnBref'
 import { Horaires } from './Horaires'
 import { YAller } from './YAller'
@@ -375,13 +375,6 @@ export function Fiche({
       )}
       <EnBref brasserie={brasserie} sansCategorie />
       <CeQuiManque brasserie={brasserie} />
-      {/* La catégorie, en haut de la fiche, expliquée (S610, #345). Fermée,
-          la fiche ne la montre plus : rien à expliquer. */}
-      {enActivite(brasserie) && (
-        <p className="fiche-aides" data-testid="fiche-aides">
-          <BoutonAide entree="categories">{t('Que veulent dire les catégories ?')}</BoutonAide>
-        </p>
-      )}
       {/* S486 (#472, choix de Cédric du 26/12) : la citation a quitté la ligne
           de liste, elle se lit ici, entière. Libellé : décision de Cédric du
           15/10, `note` n'est pas une note chiffrée. Pas en catégorie 0 : la
@@ -425,12 +418,19 @@ export function Fiche({
           moyenne n'avait plus aucune réserve visible). */}
       {brasserie.fermee === undefined && (
         <>
-        <p className="fiche-aide" data-testid="fiche-confiance">
-          {phraseConfiance(brasserie)}
-        </p>
-        <p className="fiche-aides">
-          <BoutonAide entree="fiabilite">{t('Peut-on s’y fier ?')}</BoutonAide>
-        </p>
+          <p className="fiche-aide" data-testid="fiche-confiance">
+            {phraseConfiance(brasserie)}
+          </p>
+          <button
+            type="button"
+            className="lien-bouton fiche-aide"
+            onClick={() => {
+              ouvrirAide('confiance')
+            }}
+            data-testid="voir-confiance"
+          >
+            {t('Comment les fiches sont vérifiées')}
+          </button>
         </>
       )}
       <AideAchatSeulement brasserie={brasserie} />
