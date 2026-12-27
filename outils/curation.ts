@@ -139,7 +139,7 @@ function jsonOuNull(texte: string | undefined): unknown {
   }
 }
 
-/** L'accès relu sur sa page (S661), pour une proposition comme pour une fiche nouvelle. */
+/** L'accès relu sur sa page (S701), pour une proposition comme pour une fiche nouvelle. */
 function relireAcces(n: string, acces: Acces, page: string): number {
   const defauts = accesSurLaPage(acces, page)
   console.log(`${n} — accès sur ${acces.source} : ${defauts.length === 0 ? 'trouvé' : `ÉCART (${defauts.join(', ')})`}`)
@@ -249,7 +249,7 @@ async function controler(chemin: string | undefined) {
       console.log(`${String(i + 1)}. ${p.n} — bières sur ${p.sources[0] ?? '?'} : ${d}`)
       echecs++
     }
-    // S661 : l'entrée et les toilettes, sur la page d'acceslibre.
+    // S701 : l'entrée et les toilettes, sur la page d'acceslibre.
     const acces = p.changements.acces
     if (acces !== undefined) {
       echecs += relireAcces(`${String(i + 1)}. ${p.n}`, acces, pages.get(acces.source) ?? '')

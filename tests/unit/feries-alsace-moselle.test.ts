@@ -36,7 +36,7 @@ describe('S429 (#448) : le 26 décembre en Alsace-Moselle', () => {
   it('CA7 : en anglais, la ligne de liste ne renvoie pas à une note absente (persona Hugo)', () => {
     choisirLangue('en')
     try {
-      expect(etatDeLaLigne(fiche('67'), SAINT_ETIENNE)).toBe('Sales open now, until 12:00, to be confirmed')
+      expect(etatDeLaLigne(fiche('67'), SAINT_ETIENNE)).toBe('Sales open now, until 12:00, subject to change')
     } finally {
       choisirLangue('fr')
     }

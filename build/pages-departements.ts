@@ -190,7 +190,7 @@ function listeDesDepartements(groupes: readonly (readonly [string, readonly Bras
   return `<ul class="colonnes">\n${lignes.join('\n')}\n</ul>`
 }
 
-/** Les autres départements de la région (S660) ; rien quand il n'y en a pas. */
+/** Les autres départements de la région (S700) ; rien quand il n'y en a pas. */
 function ailleursEnRegion(code: string, groupes: ReadonlyMap<string, readonly Brasserie[]>): string {
   const region = regionConnue(code)
   const autres = [...groupes].filter(([c]) => c !== code && region !== undefined && regionConnue(c) === region)

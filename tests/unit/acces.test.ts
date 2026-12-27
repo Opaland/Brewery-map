@@ -9,7 +9,7 @@ const SOURCE = 'https://acceslibre.beta.gouv.fr/app/69-lyon/a/cafeteria/erp/essa
 const preuve = { source: SOURCE, verifieLe: '2026-12-27' }
 const PLAIN_PIED = { entree: 'plain-pied' as const, toilettes: 'adaptees' as const, ...preuve }
 
-describe('S661 : le champ `acces`', () => {
+describe('S701 : le champ `acces`', () => {
   it('CA1 : accepte ce qu’une source dit ; refuse une contradiction, un bloc sans source, un mot de trop', () => {
     expect(accesSchema.safeParse(PLAIN_PIED).success).toBe(true)
     expect(accesSchema.safeParse({ entree: 'marches', marches: 3, rampe: true, ...preuve }).success).toBe(true)
@@ -56,7 +56,7 @@ const FICHE = {
 } as Brasserie
 const lot = (acces: object) => lireLot({ lot: 'essai', propositions: [{ n: 'Essai', changements: { acces }, verifieLe: '2026-12-27', sources: [SOURCE], extrait: 'Entrée de plain pied' }] }, '2026-12-27')
 
-describe('S661 : par un lot', () => {
+describe('S701 : par un lot', () => {
   it('CA4 : l’accès entre avec sa date, sans rafraîchir celle de la fiche', () => {
     const l = lot(PLAIN_PIED)
     if (!l.ok) throw new Error(l.erreurs.join())

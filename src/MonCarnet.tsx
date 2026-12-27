@@ -84,7 +84,7 @@ export function MonCarnet({ entrees, pret, depart, onVoir, titre, onListe, child
               </div>
               <Etat fiche={e.fiche} instant={instant} />
               <p className="carnet-accueil" data-testid="carnet-accueil">
-                <Badge brasserie={e.fiche} fermee={t('Fermée définitivement')} />
+                <Badge brasserie={e.fiche} fermee={t('Fermée')} />
               </p>
               {(e.favori || e.visite !== undefined) && (
                 <p className="carnet-marques">

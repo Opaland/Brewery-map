@@ -6,12 +6,12 @@ import { t } from './i18n'
 import { LienExterne } from './LienExterne'
 import { Titre } from './Titre'
 
-/** L'entrée et les toilettes, d'après leur source (S661, #383)  ; « à confirmer » quand aucune ne le dit. */
+/** L'entrée et les toilettes, d'après leur source (S701, #383)  ; « à confirmer » quand aucune ne le dit. */
 export function Acces({ brasserie }: { brasserie: Brasserie }) {
   const { acces } = brasserie
   if (!enActivite(brasserie)) return null
   if (acces === undefined) {
-    // Le silence laissait chercher (Nadia, S661) ; « À confirmer » dit déjà tout d'une fiche de catégorie 0.
+    // Le silence laissait chercher (Nadia, S701) ; « À confirmer » dit déjà tout d'une fiche de catégorie 0.
     return brasserie.cat === 0 ? null : (
       <p className="fiche-aide" data-testid="fiche-acces-inconnu">
         {t('L’entrée et les toilettes : à confirmer auprès de la brasserie.')}

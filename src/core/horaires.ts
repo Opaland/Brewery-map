@@ -376,11 +376,11 @@ export function dateDeParis(instant: Date): string {
   return dateDecalee(instant, 0)
 }
 
-/** Les jours avant la fin d'une grille où « En bref » le dit (S662) : l'horizon de « Samedi » et « Dimanche ». */
+/** Les jours avant la fin d'une grille où « En bref » le dit (S702) : l'horizon de « Samedi » et « Dimanche ». */
 const JOURS_AVANT_LA_FIN = 7
 
 /**
- * « Ces horaires s'arrêtent le 31 décembre 2026. » (S662, #432, Hugo), quand
+ * « Ces horaires s'arrêtent le 31 décembre 2026. » (S702, #432, Hugo), quand
  * la grille du jour finit dans la semaine et que la source n'en donne pas
  * d'autre pour le lendemain.
  */

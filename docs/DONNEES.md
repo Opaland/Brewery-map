@@ -50,7 +50,7 @@ horaires que jusqu'à cette date, et le tableau qu'ils ne valent peut-être
 plus. Sans `jusquau`, le tableau dit que la source ne précise pas
 jusqu'à quand ils valent.
 
-**L'entrée, d'après une source (S661, #383).** `acces` dit « plain-pied » ou
+**L'entrée, d'après une source (S701, #383).** `acces` dit « plain-pied » ou
 « marches », et seulement si la source l'affirme : le nombre de marches, une
 rampe, les toilettes (adaptées, classiques, aucune). Le tout vient
 d'acceslibre (Licence Ouverte 2.0), relu mot à mot par `controler`, qui refuse

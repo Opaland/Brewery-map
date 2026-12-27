@@ -12,7 +12,7 @@ const SOURCE = 'https://acceslibre.beta.gouv.fr/app/69-lyon/a/cafeteria/erp/essa
 const B = { n: 'Essai', c: 'Lyon', d: '69', cat: 1 } as unknown as Brasserie
 const acces = { entree: 'plain-pied', source: SOURCE, verifieLe: '2026-12-27' } as const
 
-it('S661 CA2 : l’entrée, sa source, son jour, et la réserve', () => {
+it('S701 CA2 : l’entrée, sa source, son jour, et la réserve', () => {
   render(<Acces brasserie={{ ...B, acces }} />)
   const bloc = screen.getByTestId('fiche-acces')
   expect(bloc.textContent).toContain('Entrée de plain-pied. Toilettes : à confirmer.')
@@ -21,7 +21,7 @@ it('S661 CA2 : l’entrée, sa source, son jour, et la réserve', () => {
   expect(screen.getByRole('link').getAttribute('href')).toBe(SOURCE)
 })
 
-it('S661 CA2 : sans source, « à confirmer » ; rien en catégorie 0 ni pour une brasserie fermée', () => {
+it('S701 CA2 : sans source, « à confirmer » ; rien en catégorie 0 ni pour une brasserie fermée', () => {
   render(<Acces brasserie={{ ...B, cat: 0 }} />)
   render(<Acces brasserie={{ ...B, acces, fermee: { source: SOURCE, verifieLe: '2026-12-27' } }} />)
   expect(document.body.textContent).toBe('')

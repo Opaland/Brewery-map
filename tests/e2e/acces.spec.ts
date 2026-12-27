@@ -5,7 +5,7 @@ import { expect, test } from './position'
 const lues = validerBrasseries(JSON.parse(readFileSync('data/breweries.json', 'utf8')))
 const FICHES = lues.ok ? lues.brasseries : []
 
-// S661 (#383) : sur de vraies fiches, une qui le sait et une qui ne le sait pas.
+// S701 (#383) : sur de vraies fiches, une qui le sait et une qui ne le sait pas.
 test('la fiche dit l’entrée d’après sa source ; sans source, « à confirmer »', async ({ page }) => {
   const avec = FICHES.find((b) => b.acces?.entree === 'plain-pied' && b.acces.toilettes === 'adaptees' && b.fermee === undefined)
   const sans = FICHES.find((b) => b.acces === undefined && b.cat !== 0 && b.fermee === undefined)

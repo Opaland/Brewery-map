@@ -4,7 +4,7 @@ import { nomDuDepartement } from './pages'
 
 /**
  * La région d'un département, d'après le Code officiel géographique. Pour les
- * pages écrites au build (S617, S645, S660) seulement : l'application n'a pas à
+ * pages écrites au build (S617, S645, S700) seulement : l'application n'a pas à
  * porter ces deux listes.
  */
 const REGION_DE = new Map((departements as readonly { code: string; region: string }[]).map((d) => [d.code, d.region]))

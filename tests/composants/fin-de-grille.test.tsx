@@ -17,7 +17,7 @@ const lire = (b: Brasserie, jour: string) => {
 }
 const FIN = 'Ces horaires s’arrêtent le 31 décembre 2026.'
 
-describe('S662 (#432) : la grille s’arrête bientôt', () => {
+describe('S702 (#432) : la grille s’arrête bientôt', () => {
   it('CA1 : à sept jours de la fin, et le dernier jour', () => {
     expect(lire(fiche(bloc({ jusquau: '2026-12-31' })), '2026-12-24')).toContain(FIN)
     cleanup()

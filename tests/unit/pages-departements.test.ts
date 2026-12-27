@@ -303,7 +303,7 @@ describe('S490 (#511) : « Pas de vente » sur la page d’un département', () 
 })
 
 
-describe('S660 : d’un département à ses voisins', () => {
+describe('S700 : d’un département à ses voisins', () => {
   const page = (code: string) => PAGES.find((p) => p.chemin === `departements/${code}/index.html`)?.contenu ?? ''
 
   it('CA1 : un département mène aux autres de sa région, pas à lui-même ni ailleurs', () => {

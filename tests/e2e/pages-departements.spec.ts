@@ -307,7 +307,7 @@ test('S617 (#49) : « Quoi de neuf ? » mène aux nouveautés du mois ; axe, 320
   await expect(page).toHaveURL(/brasseries\/[^/]+\/$/)
 })
 
-test('S660 : un département mène à ses voisins ; axe, sans débordement', async ({ page }) => {
+test('S700 : un département mène à ses voisins ; axe, sans débordement', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 740 })
   await page.goto('/departements/29/')
   await expect(page.getByRole('heading', { level: 2, name: 'Ailleurs en région Bretagne' })).toBeVisible()

@@ -80,7 +80,7 @@ test('CA1 : la même réserve que la liste sur une fiche de confiance faible ; f
   expect(await nomsDuCarnet(page)).toEqual(['Ferme de la Quintillière', 'La Voie Maltée'])
   const [ferme, voie] = [page.getByTestId('carnet-entree').nth(0), page.getByTestId('carnet-entree').nth(1)]
   await expect(ferme.getByTestId('badge-verifier')).toBeVisible()
-  await expect(voie.getByTestId('badge-fermee')).toContainText('Fermée définitivement')
+  await expect(voie.getByTestId('badge-fermee')).toHaveText('Fermée')
   await expect(voie.getByTestId('carnet-etat')).toHaveCount(0)
 })
 

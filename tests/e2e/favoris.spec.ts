@@ -21,7 +21,7 @@ test.describe('les favoris (Marie)', () => {
     const n = nom ?? ''
     await ligne(page, n).click()
     await page.getByTestId('bouton-favori').click()
-    await expect(page.getByTestId('bouton-favori')).toHaveText(/^Retirer de mes favoris /)
+    await expect(page.getByTestId('bouton-favori')).toHaveText(/^Favori : retirer /)
     await expect(ligne(page, n).getByTestId('marque-favori')).toHaveCount(1)
     await ouvrirFiltres(page)
     await page.getByTestId('favoris-seulement').check()
@@ -74,7 +74,7 @@ test.describe('les favoris (Marie)', () => {
     await premiere.click()
     await page.getByTestId('bouton-favori').click()
     await page.getByTestId('bouton-favori').click()
-    await expect(page.getByTestId('bouton-favori')).toHaveText(/^Ajouter à mes favoris /)
+    await expect(page.getByTestId('bouton-favori')).toHaveText(/^Favori : ajouter /)
     await expect(page.getByTestId('marque-favori')).toHaveCount(0)
     await expect(page.getByTestId('mes-favoris')).toContainText('mes favoris (0)')
   })
@@ -251,7 +251,7 @@ test.describe('un stockage qui ne correspond plus aux données', () => {
     await expect(page.getByTestId('compte')).toContainText('40 km')
     // Un geste qui écrirait : l'objet gardé ne bouge pas.
     await ligne(page, noms[1] ?? '').click()
-    await page.getByRole('button', { name: /Ajouter à mes favoris/ }).click()
+    await page.getByRole('button', { name: /Favori : ajouter/ }).click()
     // Témoin : la même suite, en version 1, écrit bien (voir le test suivant) ;
     // ici on laisse à l'écriture le temps de partir, puis on relit.
     await page.waitForTimeout(800)
@@ -276,7 +276,7 @@ test.describe('un stockage qui ne correspond plus aux données', () => {
     const futur = { version: VERSION_PREFERENCES + 1, favoris: [noms[0]], rayonKm: 40, depart: DEPART_DES_TESTS, champVenuDuFutur: 'à garder' }
     await ecrireGarde(page, futur)
     await ligne(page, noms[1] ?? '').click()
-    await page.getByRole('button', { name: /Ajouter à mes favoris/ }).click()
+    await page.getByRole('button', { name: /Favori : ajouter/ }).click()
     // Attente voulue : on laisse à une écriture fautive le temps de partir,
     // puis on relit (une absence se constate sur une fenêtre de temps).
     await page.waitForTimeout(800)
@@ -290,7 +290,7 @@ test.describe('un stockage qui ne correspond plus aux données', () => {
     await ecrireGarde(page, { version: 1, favoris: [noms[0]], rayonKm: 40, depart: DEPART_DES_TESTS })
     await page.reload()
     await ligne(page, noms[1] ?? '').click()
-    await page.getByRole('button', { name: /Ajouter à mes favoris/ }).click()
+    await page.getByRole('button', { name: /Favori : ajouter/ }).click()
     await attendreGarde(page, { favoris: [noms[0], noms[1]] })
   })
 
@@ -383,7 +383,7 @@ test('deux onglets : un favori ajouté dans chacun, les deux restent (S24)', asy
     const ligneP = p.locator('button.ligne').nth(rang)
     await ligneP.click()
     await p.getByTestId('bouton-favori').click()
-    await expect(p.getByTestId('bouton-favori')).toHaveText(/^Retirer de mes favoris /)
+    await expect(p.getByTestId('bouton-favori')).toHaveText(/^Favori : retirer /)
     return (await ligneP.getAttribute('data-nom')) ?? ''
   }
   const premier = await ajouter(page, 0)

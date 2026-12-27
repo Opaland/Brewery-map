@@ -4,7 +4,7 @@ import type { Brasserie } from './schema'
 export type Acces = NonNullable<Brasserie['acces']>
 
 /**
- * Ce qu'une source dit de l'entrée et des toilettes (S661, #383). Jamais
+ * Ce qu'une source dit de l'entrée et des toilettes (S701, #383). Jamais
  * « accessible » : la source décrit, elle ne garantit pas, et chacun sait ce
  * qu'il peut franchir. Ce qu'elle tait est « à confirmer » (Nadia).
  */

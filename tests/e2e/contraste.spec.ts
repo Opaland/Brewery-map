@@ -23,7 +23,7 @@ async function balayer(page: Page) {
   await expect(page.getByTestId('fiche')).toBeVisible()
   expect(await sous7(page)).toEqual([])
   // La carte et le carnet sont deux autres écrans (S495) : la barre, la légende, une entrée.
-  await page.getByRole('button', { name: /^Ajouter à mes favoris/ }).click()
+  await page.getByRole('button', { name: /^Favori : ajouter/ }).click()
   await versLaCarte(page)
   expect(await sous7(page)).toEqual([])
   await versLeCarnet(page)

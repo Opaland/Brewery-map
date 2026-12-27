@@ -287,7 +287,7 @@ export const horairesSchema = z
   })
 
 /**
- * L'entrée et les toilettes, d'après acceslibre (S661, #383, Cédric le 04/12).
+ * L'entrée et les toilettes, d'après acceslibre (S701, #383, Cédric le 04/12).
  * Rien que ce que la source affirme ; sans `toilettes`, elle n'en dit rien.
  */
 export const accesSchema = z
