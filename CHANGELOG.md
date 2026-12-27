@@ -20,6 +20,8 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 
 #### Nouveauté feature
 
+- S722 : « Votre vie privée » nomme la dernière version publiée ; la page publie les empreintes de ses fichiers.
+- S721 : un style de bière tapé seul propose de filtrer par ce type ; le carnet suit « Quand ? » ; un signalement recopie la note et la source des horaires.
 - S671 : sur ordinateur, l'annonce d'un favori ne couvre plus la fin du carnet ; dans un département, le choix du départ tient sur une ligne ; pendant une recherche, la distance maximale, sans effet, n'est plus affichée. En anglais, « sous réserve » se dit « subject to change ».
 - S670 : un favori ou une visite se voit à sa tuile, au bord épaissi ; « Ma note » dit combien de caractères il reste quand elle approche de sa fin.
 - S578 : une fermeture de fêtes annoncée par la brasserie passe devant ses heures ordinaires, puis s'efface : 25 fiches ne disent plus « ouvert » à tort pendant les fêtes. L'Agrivoise a ses premières heures ; celles des 3 Loups sont corrigées.
@@ -67,6 +69,7 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 
 #### Nouveauté bug
 
+- S720 : « sous réserve » partout ; les pages de département ont « Appeler » et disent ne pas compter les points d'OpenStreetMap ; « bar » ne se propose plus comme ville ; le carnet dit où s'ouvre la fiche d'une brasserie fermée.
 - S629 : une tablette tournée pendant que la page s'ouvre ne garde plus l'écran du téléphone.
 - S628 : sur iPhone, le point de départ choisi et « Changer » tiennent sur une ligne, et le titre des cadres de réglages reste dans son cadre au lieu d'être posé sur le bord ; dans l'aide, un mot long d'un titre se coupe au lieu de dépasser, texte agrandi à 200 %.
 - S648 : une adresse inconnue ne montre plus une page blanche à qui a déjà ouvert l'application.

@@ -3839,3 +3839,15 @@ Safari pose la légende d'un `fieldset` en grille ou en `flex` sur le bord du ca
 ## S629 — La largeur de l'écran ne se perd plus *(27/12, #250)*
 
 Une fenêtre élargie ou une tablette tournée au mauvais moment gardait l'écran du téléphone pour toute la visite. La largeur se lit en un seul endroit, se relit à l'abonnement et suit aussi `resize`. Cherché à partir des instables de Safari.
+
+## S720 — Huit petits items *(27/12, premier jour du quota)*
+
+« Sous réserve » remplace « à vérifier dans la fiche » ; les pages de département disent ne pas compter les points d'OpenStreetMap là où il y en a, ont un « Appeler » et le lien des nouveautés ; « bar » ne se propose plus comme ville ; le carnet dit où s'ouvre la fiche d'une brasserie fermée.
+
+## S721 — « ipa » mène au filtre *(27/12, #549, #531, #439)*
+
+Un style tapé seul propose le filtre ; le carnet suit « Quand ? » ; un signalement recopie la note, sans numéro, et la source des horaires ; le carnet se charge à part, ce qui rend environ 5 000 octets au premier écran. La revue adverse a vu le filtre posé sans se voir sur l'accueil, et la note et les horaires perdus sur plus de cent fiches réelles.
+
+## S722 — La page publiée dit d'où elle vient *(27/12, #277)*
+
+`SHA256SUMS` et `build.json` à côté de la page, vérifiés par la sonde ; l'aide nomme la dernière version publiée ; `SECURITY.md` dit comment comparer. L'attestation de provenance reste dans l'issue.

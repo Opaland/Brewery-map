@@ -172,7 +172,7 @@ Ordre : après #322, un item par déclenchement. D'abord les défauts réparable
 | 9 | #340 (D1) | logo : trois pistes montrées le 03/12 (A chope, B houblon, C épingle), **choix de Cédric** avant tout code |
 | 10 | #348 (D9) | icônes SVG — fait le 03/12 par S398 |
 | 11 | #343 (D4) | fiche qui commence par les actions — fait le 03/12 par S399 |
-| 12 | #344 (D5) | un seul champ « Où ? Quoi ? » (rejoint #294) — attend les pistes de #294, à trancher par Cédric |
+| 12 | #344 (D5) | un seul champ « Où ? Quoi ? » (rejoint #294) — les pistes de #294 sont prises (S462, S608) ; attend son accord pour réunir les deux champs |
 | 13 | #347 (D8) | catégories lisibles — partie 1 faite le 03/12 par S400 ; le pictogramme des marqueurs : #364 |
 | 14 | #341 (D2) | une brasserie dès le premier écran — fait le 03/12 par S401 |
 | 15 | #342 (D3) | barre du bas et écran du carnet |
