@@ -80,7 +80,7 @@ test.describe('« autour de moi » (Léa)', () => {
     const texte = page.getByTestId('confidentialite')
     await expect(texte).toBeVisible()
     await expect(texte).toContainText('ce site n’envoie vos coordonnées à personne')
-    await expect(texte).toContainText('seul le choix « Autour de moi » est gardé, pas la position')
+    await expect(texte).toContainText('seul ce choix est gardé, jamais la position')
     // Une commune choisie fait aussi charger les images de sa zone (revue Léa S21).
     await expect(texte).toContainText('votre position ou la commune choisie')
     await expect(texte).toContainText('voit donc cette zone, à quelques kilomètres près')

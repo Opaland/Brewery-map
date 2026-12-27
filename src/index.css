@@ -592,7 +592,8 @@ summary { display: list-item; min-height: 44px; padding: var(--espace-6) 0; line
   --taille-2: 0.9375rem;
   --taille-3: 1rem;
   --taille-4: 1.25rem;
-  --taille-5: 1.5rem;
+  /* De 360 à 400 px, le nom suit la largeur : logo, nom, « Aide » et « Installer » sur une rangée. */
+  --taille-5: clamp(1.25rem, 10vw - 1rem, 1.5rem);
   /* De 900 à 1066 px, le nom suit la largeur : « Aide » (S640) tient sur la même rangée. */
   --taille-6: clamp(1.5rem, 3vw, 2rem);
   /* S395 (#339) : les couleurs qui ne suivent pas le thème, nommées par leur
@@ -1238,7 +1239,7 @@ html:has(.retour-carnet) { scroll-padding-top: 4rem; }
 .carnet-garde { border-top: 1px solid var(--gris-vert-clair); padding-top: var(--espace-4); }
 
 /* Sur téléphone, l'en-tête plus serré : chaque pixel gagné rapproche la
-   première brasserie (S29). Titre à 24 px, toujours le plus grand texte. */
+   première brasserie (S29). Titre de 20 à 24 px, toujours le plus grand texte. */
 /* S401 (#341) : une seule ligne, logo, nom et « Installer » ; la phrase
    d'accroche reste au lecteur d'écran (elle prenait deux lignes). Déplié,
    « Installer » prend la ligne entière sous la marque. */
@@ -1252,10 +1253,10 @@ html:has(.retour-carnet) { scroll-padding-top: 4rem; }
     column-gap: var(--espace-4);
   }
   .entete .marque { gap: var(--espace-4); margin-right: auto; }
-  /* Logo, nom, « Aide » et « Installer » sur une rangée dès 390 px (S640) :
-     le nom passe de 28 à 24 px, encore le plus grand texte de l'écran. Plus étroit, « Installer » passe
-     dessous, comme avant ; « Aide » garde ses 44 px sur 44 sans épaissir la
-     rangée : sa marge négative mord sur le vide autour. */
+  /* Logo, nom, « Aide » et « Installer » sur une rangée dès 360 px (S640).
+     Plus étroit, « Installer » passe dessous, comme avant. « Aide » garde ses
+     44 px sur 44 sans épaissir la rangée : sa marge négative mord sur le vide
+     autour. */
   .entete .logo { width: 32px; height: 32px; }
   .entete h1 { font-size: var(--taille-5); }
   .entete .bouton-aide { min-width: 44px; margin: calc(-1 * var(--espace-2)); padding: 0; background: none; border: 0; font-size: var(--taille-1); text-decoration: underline; }

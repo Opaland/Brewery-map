@@ -28,9 +28,9 @@ for (const largeur of [320, 360, 390, 412, 900, 948, 1280]) {
     const bouton = page.getByTestId('ouvrir-aide')
     const r = await bouton.boundingBox()
     expect(r?.height).toBeGreaterThanOrEqual(44)
-    // Une rangée dès 390 px. Plus étroit, « Installer » passe dessous, comme avant l'aide (96 px).
+    // Une rangée dès 360 px. Plus étroit, « Installer » passe dessous, comme avant l'aide (96 px).
     const hauteur = await page.locator('.entete').evaluate((e) => e.getBoundingClientRect().height)
-    expect(hauteur).toBeLessThanOrEqual(largeur < 390 ? 96 : 80)
+    expect(hauteur).toBeLessThanOrEqual(largeur < 360 ? 96 : largeur < 900 ? 60 : 80)
     await bouton.click()
     const aide = page.getByRole('dialog', { name: 'Aide' })
     await expect(aide.locator('details')).toHaveCount(6)

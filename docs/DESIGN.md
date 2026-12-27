@@ -114,7 +114,7 @@ garde ses points.
 | `--taille-2` | 0,9375 rem | corps du texte, intitulés et sous-titres (h5) de la fiche |
 | `--taille-3` | 1 rem | compte, sous-titre, titres de la fiche, légendes des blocs |
 | `--taille-4` | 1,25 rem | nom d'une brasserie, « Point de départ » à choisir |
-| `--taille-5` | 1,5 rem | nom de l'application sur téléphone |
+| `--taille-5` | 1,5 rem, 1,25 à 360 px de large | nom de l'application sur téléphone |
 | `--taille-6` | 2 rem, 3 % de la largeur entre 900 et 1066 px | nom de l'application sur ordinateur |
 
 ### Espacements
