@@ -3519,3 +3519,7 @@ Lot `curation/s551-sources-mortes.json`, tiré du rapport de S550 : 19 fiches do
 ## S553 — Un point OpenStreetMap devenu une fiche garde ses favoris, visites et notes *(27/12, #192, persona : Bernard)*
 
 Le carnet et le lien partagé tiennent au nom ; 208 noms ont quitté la couche OpenStreetMap depuis le 17/10, presque toujours pour devenir une fiche sous un autre nom (« Météor » → « Brasserie Meteor »). `outils/noms-devenus.ts` les relève dans l'historique git, sans requête, et écrit l'`id` de la fiche (S492) dans `src/donnees-osm/noms-devenus.json` : 203 noms suivis. Le build y met le nom d'aujourd'hui, la page le lit avec la couche OSM, hors du premier écran (3 Ko compressés). Un nom encore porté n'est jamais traduit ; si la fiche a déjà sa note ou sa visite, les deux se réunissent. Deux rapprochements faux relevés à la relecture (Pompey, Nice), d'où une règle plus stricte que celle qui retire un point. Story : `docs/stories/S553.md`.
+
+## S554 — Les heures du bar là où la source les dit *(27/12, règle de Cédric du 21/10 ; données seules)*
+
+Suite de S468 : 25 fiches où l'on boit sur place n'avaient que des heures de vente, donc jamais « ouvertes » avec « Boire sur place ». Les 14 qui citent un bar ont été relues sur leur site : lot `curation/s554-bars.json`, huit fiches. Sans heures de bar publiées : Ratz, Soma, La Boussole, Rhuys ; La Belle Joie en publie d'échues ; Naùera ne répond pas (503) ; le brewpub de Toussaint est fermé jusqu'au 7 janvier.

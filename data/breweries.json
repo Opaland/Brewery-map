@@ -5299,7 +5299,25 @@
     ],
     "remarque": "« Vente en direct & brewpub », brewpub en terrasse uniquement.",
     "source": "https://www.brasserie-letincelle.fr/",
-    "verifieLe": "2026-10-18"
+    "verifieLe": "2026-12-27"
+   },
+   {
+    "nature": "accueil",
+    "mer": [
+     [
+      "16:00",
+      "19:00"
+     ]
+    ],
+    "ven": [
+     [
+      "16:00",
+      "19:00"
+     ]
+    ],
+    "remarque": "Brewpub, en terrasse uniquement.",
+    "source": "https://www.brasserie-letincelle.fr/",
+    "verifieLe": "2026-12-27"
    }
   ]
  },
@@ -8470,7 +8488,61 @@
     "dim": [],
     "remarque": "Le Bek, bar-boutique de la brasserie, zone de Colguen à Concarneau ; « sur place ou à emporter ».",
     "source": "https://www.brasserie-bretagne.fr/boutik/",
-    "verifieLe": "2026-10-19"
+    "verifieLe": "2026-12-27"
+   },
+   {
+    "nature": "accueil",
+    "lun": [
+     [
+      "14:30",
+      "20:00"
+     ]
+    ],
+    "mar": [
+     [
+      "10:00",
+      "13:00"
+     ],
+     [
+      "14:30",
+      "20:00"
+     ]
+    ],
+    "mer": [
+     [
+      "10:00",
+      "13:00"
+     ],
+     [
+      "14:30",
+      "20:00"
+     ]
+    ],
+    "jeu": [
+     [
+      "10:00",
+      "13:00"
+     ],
+     [
+      "14:30",
+      "20:00"
+     ]
+    ],
+    "ven": [
+     [
+      "10:00",
+      "13:00"
+     ],
+     [
+      "14:30",
+      "20:00"
+     ]
+    ],
+    "sam": [],
+    "dim": [],
+    "remarque": "Le Bek, bar-boutique de la brasserie, zone de Colguen à Concarneau.",
+    "source": "https://www.brasserie-bretagne.fr/boutik/",
+    "verifieLe": "2026-12-27"
    }
   ]
  },
@@ -17741,7 +17813,16 @@
     ],
     "remarque": "Aussi le mercredi dès 11 h, sans heure de fin publiée ; bar aux mêmes jours.",
     "source": "https://www.thebaboon.fr",
-    "verifieLe": "2026-10-22"
+    "verifieLe": "2026-12-27"
+   },
+   {
+    "nature": "accueil",
+    "mer": "heures-non-precisees",
+    "jeu": "heures-non-precisees",
+    "ven": "heures-non-precisees",
+    "remarque": "Bar : mercredi dès 11 h, jeudi et vendredi à partir de 16 h ; l'heure de fin n'est pas publiée.",
+    "source": "https://www.thebaboon.fr",
+    "verifieLe": "2026-12-27"
    }
   ]
  },
@@ -25222,12 +25303,12 @@
   "km": 406.9,
   "cat": 1,
   "conf": "solide",
-  "note": "Boutique au pied des cuves, et un brewpub où l'on déguste sur place, selon le site. Le samedi, la boutique affiche « fermé jusqu'au 24 août », sans année : ce jour n'est pas repris.",
+  "note": "Boutique au pied des cuves, et un brewpub où l'on déguste sur place, selon le site. Fin décembre 2026, le site le dit fermé jusqu'au 7 janvier.",
   "addr": "2 avenue de l'Europe, 78590 Noisy-le-Roi",
   "src": "https://www.brasserietoussaint.com/restaurant-3/",
   "coordPrecision": "address",
   "beers": [],
-  "verifieLe": "2026-10-30",
+  "verifieLe": "2026-12-27",
   "contact": {
    "tel": "01 87 66 67 45",
    "site": "https://www.brasserietoussaint.com",
@@ -25261,8 +25342,14 @@
       "18:00"
      ]
     ],
+    "sam": [
+     [
+      "14:00",
+      "19:00"
+     ]
+    ],
     "source": "https://www.brasserietoussaint.com/restaurant-3/",
-    "verifieLe": "2026-10-30"
+    "verifieLe": "2026-12-27"
    }
   ]
  },
@@ -26212,13 +26299,19 @@
   "lon": 3.95021,
   "km": 379.2,
   "cat": 1,
-  "conf": "moyenne",
-  "note": "Fiche de l'office de tourisme d'Épernay : une boutique, et une taproom (bar de la brasserie) pour déguster sur place l'ensemble de ses bières. Le site de la brasserie n'a pas été lu.",
+  "conf": "solide",
+  "note": "Une boutique et une taproom (bar de la brasserie) où l'on déguste sur place toutes ses bières à la pression, d'après son site : chacune a ses horaires.",
   "addr": "1 avenue du Maréchal Foch, 51200 Épernay",
-  "src": "https://www.epernay-tourisme.com/commerce/brasserie-de-la-tete-de-chou/",
+  "src": "https://tetedechou.fr/contact",
   "coordPrecision": "address",
   "beers": [],
-  "verifieLe": "2026-10-31",
+  "verifieLe": "2026-12-27",
+  "contact": {
+   "tel": "09 51 04 58 29",
+   "site": "https://tetedechou.fr/",
+   "source": "https://tetedechou.fr/contact",
+   "verifieLe": "2026-12-27"
+  },
   "horaires": [
    {
     "nature": "vente",
@@ -26236,12 +26329,55 @@
     ],
     "sam": [
      [
-      "10:00",
+      "10:30",
       "12:30"
      ]
     ],
-    "source": "https://www.epernay-tourisme.com/commerce/brasserie-de-la-tete-de-chou/",
-    "verifieLe": "2026-10-31"
+    "remarque": "Boutique, vente à emporter.",
+    "source": "https://tetedechou.fr/contact",
+    "verifieLe": "2026-12-27"
+   },
+   {
+    "nature": "accueil",
+    "lun": [
+     [
+      "17:30",
+      "22:30"
+     ]
+    ],
+    "mar": [
+     [
+      "17:30",
+      "22:30"
+     ]
+    ],
+    "mer": [
+     [
+      "17:30",
+      "22:30"
+     ]
+    ],
+    "jeu": [
+     [
+      "17:30",
+      "00:00"
+     ]
+    ],
+    "ven": [
+     [
+      "17:30",
+      "00:30"
+     ]
+    ],
+    "sam": [
+     [
+      "17:30",
+      "00:00"
+     ]
+    ],
+    "remarque": "Taproom, au 1 bis avenue Foch.",
+    "source": "https://tetedechou.fr/contact",
+    "verifieLe": "2026-12-27"
    }
   ]
  },
@@ -26326,7 +26462,7 @@
      "au": "04-30"
     },
     "source": "https://bd-vauclair.fr/contact/",
-    "verifieLe": "2026-10-31"
+    "verifieLe": "2026-12-27"
    },
    {
     "nature": "vente",
@@ -26398,7 +26534,139 @@
      "au": "08-31"
     },
     "source": "https://bd-vauclair.fr/contact/",
-    "verifieLe": "2026-10-31"
+    "verifieLe": "2026-12-27"
+   },
+   {
+    "nature": "accueil",
+    "lun": [
+     [
+      "09:00",
+      "12:00"
+     ],
+     [
+      "13:00",
+      "15:00"
+     ]
+    ],
+    "mar": [
+     [
+      "09:00",
+      "12:00"
+     ],
+     [
+      "13:00",
+      "15:00"
+     ]
+    ],
+    "mer": [
+     [
+      "09:00",
+      "12:00"
+     ],
+     [
+      "13:00",
+      "15:00"
+     ]
+    ],
+    "jeu": [
+     [
+      "09:00",
+      "12:00"
+     ],
+     [
+      "13:00",
+      "15:00"
+     ]
+    ],
+    "ven": [
+     [
+      "09:00",
+      "12:00"
+     ],
+     [
+      "13:00",
+      "15:00"
+     ]
+    ],
+    "remarque": "Caveau bar, aux heures de la vente. Fermé le week-end et les jours fériés.",
+    "periode": {
+     "du": "09-01",
+     "au": "04-30"
+    },
+    "source": "https://bd-vauclair.fr/contact/",
+    "verifieLe": "2026-12-27"
+   },
+   {
+    "nature": "accueil",
+    "lun": [
+     [
+      "09:00",
+      "12:00"
+     ],
+     [
+      "13:00",
+      "16:00"
+     ]
+    ],
+    "mar": [
+     [
+      "09:00",
+      "12:00"
+     ],
+     [
+      "13:00",
+      "16:00"
+     ]
+    ],
+    "mer": [
+     [
+      "09:00",
+      "12:00"
+     ],
+     [
+      "13:00",
+      "16:00"
+     ]
+    ],
+    "jeu": [
+     [
+      "09:00",
+      "12:00"
+     ],
+     [
+      "13:00",
+      "16:00"
+     ]
+    ],
+    "ven": [
+     [
+      "09:00",
+      "12:00"
+     ],
+     [
+      "13:00",
+      "16:00"
+     ]
+    ],
+    "sam": [
+     [
+      "10:00",
+      "20:00"
+     ]
+    ],
+    "dim": [
+     [
+      "17:00",
+      "20:00"
+     ]
+    ],
+    "remarque": "Caveau bar, aux heures de la vente. Fermé les jours fériés.",
+    "periode": {
+     "du": "05-01",
+     "au": "08-31"
+    },
+    "source": "https://bd-vauclair.fr/contact/",
+    "verifieLe": "2026-12-27"
    }
   ]
  },
@@ -26550,7 +26818,51 @@
      ]
     ],
     "source": "https://www.brasseriecheval.fr/nos-points-de-vente/",
-    "verifieLe": "2026-10-31"
+    "verifieLe": "2026-12-27"
+   },
+   {
+    "nature": "accueil",
+    "mar": [
+     [
+      "17:00",
+      "20:00"
+     ]
+    ],
+    "ven": [
+     [
+      "16:00",
+      "22:00"
+     ]
+    ],
+    "remarque": "Bar, les mêmes soirs que la vente ; fermé en janvier et en août.",
+    "periode": {
+     "du": "02-01",
+     "au": "07-31"
+    },
+    "source": "https://www.brasseriecheval.fr/nos-points-de-vente/",
+    "verifieLe": "2026-12-27"
+   },
+   {
+    "nature": "accueil",
+    "mar": [
+     [
+      "17:00",
+      "20:00"
+     ]
+    ],
+    "ven": [
+     [
+      "16:00",
+      "22:00"
+     ]
+    ],
+    "remarque": "Bar, les mêmes soirs que la vente ; fermé en janvier et en août.",
+    "periode": {
+     "du": "09-01",
+     "au": "12-31"
+    },
+    "source": "https://www.brasseriecheval.fr/nos-points-de-vente/",
+    "verifieLe": "2026-12-27"
    }
   ]
  },
@@ -35560,7 +35872,58 @@
      "au": "04-30"
     },
     "source": "http://lesbrasseursdelajonte.fr/",
-    "verifieLe": "2026-11-23"
+    "verifieLe": "2026-12-27"
+   },
+   {
+    "nature": "vente",
+    "lun": [
+     [
+      "10:00",
+      "19:00"
+     ]
+    ],
+    "mar": [
+     [
+      "10:00",
+      "19:00"
+     ]
+    ],
+    "mer": [
+     [
+      "10:00",
+      "19:00"
+     ]
+    ],
+    "jeu": [
+     [
+      "10:00",
+      "19:00"
+     ]
+    ],
+    "ven": [
+     [
+      "10:00",
+      "19:00"
+     ]
+    ],
+    "sam": [
+     [
+      "10:00",
+      "19:00"
+     ]
+    ],
+    "dim": [
+     [
+      "10:00",
+      "19:00"
+     ]
+    ],
+    "periode": {
+     "du": "05-01",
+     "au": "06-30"
+    },
+    "source": "http://lesbrasseursdelajonte.fr/",
+    "verifieLe": "2026-12-27"
    },
    {
     "nature": "vente",
@@ -35611,7 +35974,214 @@
      "au": "08-31"
     },
     "source": "http://lesbrasseursdelajonte.fr/",
-    "verifieLe": "2026-11-23"
+    "verifieLe": "2026-12-27"
+   },
+   {
+    "nature": "vente",
+    "lun": [
+     [
+      "10:00",
+      "19:00"
+     ]
+    ],
+    "mar": [
+     [
+      "10:00",
+      "19:00"
+     ]
+    ],
+    "mer": [
+     [
+      "10:00",
+      "19:00"
+     ]
+    ],
+    "jeu": [
+     [
+      "10:00",
+      "19:00"
+     ]
+    ],
+    "ven": [
+     [
+      "10:00",
+      "19:00"
+     ]
+    ],
+    "sam": [
+     [
+      "10:00",
+      "19:00"
+     ]
+    ],
+    "dim": [
+     [
+      "10:00",
+      "19:00"
+     ]
+    ],
+    "periode": {
+     "du": "09-01",
+     "au": "09-30"
+    },
+    "source": "http://lesbrasseursdelajonte.fr/",
+    "verifieLe": "2026-12-27"
+   },
+   {
+    "nature": "accueil",
+    "lun": [
+     [
+      "10:00",
+      "19:00"
+     ]
+    ],
+    "mar": [
+     [
+      "10:00",
+      "19:00"
+     ]
+    ],
+    "mer": [
+     [
+      "10:00",
+      "19:00"
+     ]
+    ],
+    "jeu": [
+     [
+      "10:00",
+      "19:00"
+     ]
+    ],
+    "ven": [
+     [
+      "10:00",
+      "19:00"
+     ]
+    ],
+    "sam": [
+     [
+      "10:00",
+      "19:00"
+     ]
+    ],
+    "dim": [
+     [
+      "10:00",
+      "19:00"
+     ]
+    ],
+    "remarque": "Tap room et petite restauration.",
+    "periode": {
+     "du": "05-01",
+     "au": "06-30"
+    },
+    "source": "http://lesbrasseursdelajonte.fr/",
+    "verifieLe": "2026-12-27"
+   },
+   {
+    "nature": "accueil",
+    "lun": [
+     [
+      "10:00",
+      "21:00"
+     ]
+    ],
+    "mar": [
+     [
+      "10:00",
+      "21:00"
+     ]
+    ],
+    "mer": [
+     [
+      "10:00",
+      "21:00"
+     ]
+    ],
+    "jeu": [
+     [
+      "10:00",
+      "21:00"
+     ]
+    ],
+    "ven": [
+     [
+      "10:00",
+      "21:00"
+     ]
+    ],
+    "sam": [
+     [
+      "10:00",
+      "21:00"
+     ]
+    ],
+    "dim": [
+     [
+      "10:00",
+      "21:00"
+     ]
+    ],
+    "remarque": "Tap room et petite restauration.",
+    "periode": {
+     "du": "07-01",
+     "au": "08-31"
+    },
+    "source": "http://lesbrasseursdelajonte.fr/",
+    "verifieLe": "2026-12-27"
+   },
+   {
+    "nature": "accueil",
+    "lun": [
+     [
+      "10:00",
+      "19:00"
+     ]
+    ],
+    "mar": [
+     [
+      "10:00",
+      "19:00"
+     ]
+    ],
+    "mer": [
+     [
+      "10:00",
+      "19:00"
+     ]
+    ],
+    "jeu": [
+     [
+      "10:00",
+      "19:00"
+     ]
+    ],
+    "ven": [
+     [
+      "10:00",
+      "19:00"
+     ]
+    ],
+    "sam": [
+     [
+      "10:00",
+      "19:00"
+     ]
+    ],
+    "dim": [
+     [
+      "10:00",
+      "19:00"
+     ]
+    ],
+    "remarque": "Tap room et petite restauration.",
+    "periode": {
+     "du": "09-01",
+     "au": "09-30"
+    },
+    "source": "http://lesbrasseursdelajonte.fr/",
+    "verifieLe": "2026-12-27"
    }
   ]
  },
