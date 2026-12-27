@@ -182,7 +182,7 @@ describe('mon carnet : les visites (S35)', () => {
     expect(p.pasVisitees).toBe(false)
   })
 
-  it('S350 : « seulement visitées ou notées », coupé par défaut ; un stockage d’avant se lit sans lui', () => {
+  it('S350 : « seulement visitées ou avec ma note », coupé par défaut ; un stockage d’avant se lit sans lui', () => {
     expect(PREFERENCES_DEFAUT.carnetSeulement).toBe(false)
     expect(lirePreferences({ pasVisitees: true }).carnetSeulement).toBe(false)
     expect(lirePreferences({ carnetSeulement: true }).carnetSeulement).toBe(true)

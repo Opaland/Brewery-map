@@ -126,15 +126,15 @@ function texteDuCompte(
   if (n === 0 && aucuneCategorie) {
     return t('Aucune catégorie n’est cochée : cochez-en une dans « Ce qu’on peut y faire ».')
   }
-  // « Seulement les brasseries visitées ou notées » sur un carnet vide (S350) : c'est la seule
+  // « Seulement les brasseries visitées ou avec ma note » sur un carnet vide (S350) : c'est la seule
   // cause, la dire, et comment le remplir.
   // Un carnet que seule la couche OSM décochée cache n'est pas vide : le
   // dire, et comment le revoir (S357, issue #208).
   if (carnetSeulement && nbCarnet === 0 && nbCarnetSansOsm > 0) {
-    return t('Les brasseries que vous avez visitées ou notées sont cachées : elles viennent d’OpenStreetMap, et la case « Inclure les {n} brasseries repérées sur OpenStreetMap (non vérifiées) » est décochée. Cochez-la dans « Plus de filtres » pour les revoir.', { n: nbOsm })
+    return t('Les brasseries visitées ou avec votre note sont cachées : elles viennent d’OpenStreetMap, et la case « Inclure les {n} brasseries repérées sur OpenStreetMap (non vérifiées) » est décochée. Cochez-la dans « Plus de filtres » pour les revoir.', { n: nbOsm })
   }
   if (carnetSeulement && nbCarnet === 0) {
-    return t('Aucune brasserie visitée ni notée pour l’instant : dans une fiche, touchez « J’y suis allé·e » ou écrivez une note. Décochez « Seulement les brasseries visitées ou notées » dans « Plus de filtres » pour revoir toutes les brasseries.')
+    return t('Aucune visite ni note pour l’instant : dans une fiche, touchez « J’y suis allé·e » ou écrivez une note. Décochez « Seulement les brasseries visitées ou avec ma note » dans « Plus de filtres » pour revoir toutes les brasseries.')
   }
   // Les fiches des autres régions arrivent (S294) : une liste vide n'est pas
   // encore une réponse, et « aucune brasserie » serait faux. Sauf quand la
@@ -150,7 +150,7 @@ function texteDuCompte(
   // Le carnet ne garde rien de ce que les autres critères laissent : le
   // dire, seulement si c'est lui qui vide la liste (S350, comme S315).
   if (n === 0 && carnetSeulement && !videSansCarnetSeul) {
-    return t('Aucune brasserie visitée ou notée ne correspond. Décochez « Seulement les brasseries visitées ou notées » dans « Plus de filtres » pour revoir toutes les brasseries.')
+    return t('Aucune brasserie visitée ou avec votre note ne correspond. Décochez « Seulement les brasseries visitées ou avec ma note » dans « Plus de filtres » pour revoir toutes les brasseries.')
   }
   // Tout ce qui reste est dans le carnet : le dire, et comment en sortir
   // (revue adverse S35 ; « aucune brasserie à moins de 30 km » trompait).
@@ -391,7 +391,7 @@ export function App({
   // l'appareil seulement.
   const [visites, setVisites] = useState(ini.visites)
   const [pasVisitees, setPasVisitees] = useState(ini.pasVisitees)
-  // « Seulement les brasseries visitées ou notées » (S350, A26) : les visitées et les notées.
+  // « Seulement les brasseries visitées ou avec ma note » (S350, A26) : les visitées et les notées.
   const [carnetSeulement, setCarnetSeulement] = useState(ini.carnetSeulement)
   // « Quand ? » (S487, à la place des cases « ce week-end », S70, et
   // « maintenant », S436) : pas gardé d'une visite à l'autre, le moment
@@ -1095,7 +1095,7 @@ export function App({
     const retrait = visites.some((v) => v.nom === nom)
     setVisites((avant) => basculerVisite(avant, nom, dateDuJour(new Date())))
     if (!retrait) stockage.proteger()
-    setAnnonce(retrait ? t('« {nom} » retirée de vos visites.', { nom }) : t('« {nom} » notée comme visitée.', { nom }), signatureCriteres)
+    setAnnonce(retrait ? t('« {nom} » retirée de vos visites.', { nom }) : t('« {nom} » marquée comme visitée.', { nom }), signatureCriteres)
   }
 
   const retirerOrphelins = () => {
@@ -1597,7 +1597,7 @@ export function App({
             }}
             data-testid="accueil-carnet"
           >
-            <summary>{t('Mes favoris, mon carnet, une sauvegarde')}</summary>
+            <summary>{t('Mon carnet, une sauvegarde')}</summary>
             {mesFavoris}
             {monCarnet}
           </details>

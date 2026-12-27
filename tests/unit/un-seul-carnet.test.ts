@@ -8,15 +8,28 @@ import { EN } from '../../src/textes/en'
  */
 const textes = Object.entries(EN)
 
-describe('« carnet » n’a qu’un sens (S501)', () => {
-  it('aucun texte ne range le carnet à côté des favoris ou des notes, comme s’il ne les contenait pas', () => {
-    const fautifs = textes.map(([fr]) => fr).filter((fr) => /favoris, (votre )?carnet|carnet(,| et) (vos )?notes|votre carnet, ni vos notes|carnet de visites/i.test(fr))
-    expect(fautifs).toEqual([])
-  })
+/**
+ * Tout ce qui dit « carnet », en toutes lettres. Un texte de plus se relit
+ * ici : nomme-t-il bien l'écran, ou ce qu'il réunit ? Une liste de formules
+ * interdites laissait passer les autres (revue adverse S501).
+ */
+const RELUS = [
+  'Mon carnet, une sauvegarde',
+  'Votre carnet garde une visite ou une note sur une brasserie qui n’est plus dans l’application (renommée ou retirée) : {liste}. Elles ne s’affichent plus nulle part.',
+  'Votre carnet garde des visites ou des notes sur {n} brasseries qui ne sont plus dans l’application (renommées ou retirées) : {liste}. Elles ne s’affichent plus nulle part.',
+  'Mon carnet',
+  'Votre carnet est vide. Ouvrez une brasserie de la liste, puis « Ajouter à mes favoris », « J’y suis allé·e » ou écrivez une note : elle apparaîtra ici.',
+  'Votre carnet arrive avec les fiches…',
+  'Sur téléphone, une barre en bas de l’écran : la liste, la carte et « Mon carnet » en un geste. Le carnet a son écran : favoris, visites, notes, tournée, sauvegarde.',
+  'Voir mon carnet',
+  'Revenir au carnet',
+  'Une seule fiche, ouverte depuis votre carnet.',
+]
 
-  it('la case, le résumé, le compte et l’écart ne disent plus « carnet » pour « visitée ou notée »', () => {
-    const fautifs = textes.map(([fr]) => fr).filter((fr) => /seulement mon carnet|de votre carnet|dans votre carnet|du carnet$/i.test(fr))
-    expect(fautifs).toEqual([])
+describe('« carnet » n’a qu’un sens (S501)', () => {
+  it('chaque texte qui dit « carnet » a été relu : il nomme l’écran, ou ce qu’il réunit', () => {
+    const trouves = textes.map(([fr]) => fr).filter((fr) => /carnet/i.test(fr))
+    expect(trouves.sort()).toEqual([...RELUS].sort())
   })
 
   it('en anglais, « logbook » ne traduit que « carnet », et le traduit toujours', () => {

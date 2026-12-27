@@ -54,7 +54,7 @@ test('« pas encore visitées » écarte les visitées ; le compte et le résum�
   await expect(page.getByTestId('plus-de-filtres-resume')).toContainText('1 filtre actif')
 })
 
-test('« seulement visitées ou notées » montre les visitées et les notées, et rien d’autre (S350, A26)', async ({ page }) => {
+test('« seulement visitées ou avec ma note » montre les visitées et les notées, et rien d’autre (S350, A26)', async ({ page }) => {
   const lignes = page.locator('button.ligne')
   // Les fiches arrivent en deux temps (S294) : un compte lu tout de suite
   // était trop petit sur un runner lent (main rouge du 22/10, S355). On
@@ -65,7 +65,7 @@ test('« seulement visitées ou notées » montre les visitées et les notées, 
   // Carnet vide : le compte dit pourquoi la liste l'est, et comment le remplir.
   await caseCarnet.check()
   await expect(lignes).toHaveCount(0)
-  await expect(page.getByTestId('compte')).toContainText('Aucune brasserie visitée ni notée pour l’instant')
+  await expect(page.getByTestId('compte')).toContainText('Aucune visite ni note pour l’instant')
   await caseCarnet.uncheck()
   await expect.poll(() => lignes.count()).toBeGreaterThan(3)
   const visitee = (await lignes.nth(0).getAttribute('data-nom')) ?? ''
@@ -79,7 +79,7 @@ test('« seulement visitées ou notées » montre les visitées et les notées, 
   await expect(lignes).toHaveCount(2)
   await expect(page.locator(`button.ligne[data-nom="${visitee}"]`)).toHaveCount(1)
   await expect(page.locator(`button.ligne[data-nom="${notee}"]`)).toHaveCount(1)
-  await expect(page.getByTestId('compte')).toContainText('(visitées ou notées)')
+  await expect(page.getByTestId('compte')).toContainText('(visitées ou avec ma note)')
   await expect(page.getByTestId('plus-de-filtres-resume')).toContainText('1 filtre actif')
   // Avec « pas encore visitées » : la notée seule.
   await page.getByTestId('pas-visitees').check()
@@ -329,7 +329,7 @@ test('carnet caché par la couche OSM : le compte ne le dit pas vide (S357)', as
   await page.getByTestId('carnet-seulement').check()
   const compte = page.getByTestId('compte')
   await expect(compte).toContainText(/sont cachées : elles viennent d’OpenStreetMap, et la case « Inclure les \d+ brasseries repérées sur OpenStreetMap \(non vérifiées\) » est décochée/)
-  await expect(compte).not.toContainText('Aucune brasserie visitée ni notée pour l’instant')
+  await expect(compte).not.toContainText('Aucune visite ni note pour l’instant')
 })
 
 // S385 (reste de S357, Bernard) : un carnet que la couche OSM décochée cache
@@ -351,16 +351,16 @@ test('carnet en partie caché par la couche OSM : le compte dit combien (S385)',
   await ouvrirFiltres(page)
   await page.getByTestId('carnet-seulement').check()
   const compte = page.getByTestId('compte')
-  await expect(compte).toContainText(/\(visitées ou notées\)$/)
+  await expect(compte).toContainText(/\(visitées ou avec ma note\)$/)
   await page.getByTestId('avec-osm').uncheck()
-  await expect(compte).toContainText(/\(visitées ou notées, plus 1 cachée : cochez OpenStreetMap dans « Plus de filtres »\)$/)
+  await expect(compte).toContainText(/\(visitées ou avec ma note, plus 1 cachée : cochez OpenStreetMap dans « Plus de filtres »\)$/)
   // Un nom tapé qui écarte la brasserie OSM : la case n'en cache rien de plus (revue adverse S385).
   await page.getByTestId('recherche').fill('caribrew')
-  await expect(compte).toContainText(/\(visitées ou notées\)$/)
+  await expect(compte).toContainText(/\(visitées ou avec ma note\)$/)
   await page.getByTestId('recherche').fill('')
   await expect(compte).toContainText(/plus 1 cachée/)
   await page.getByTestId('avec-osm').check()
-  await expect(compte).toContainText(/\(visitées ou notées\)$/)
+  await expect(compte).toContainText(/\(visitées ou avec ma note\)$/)
 })
 
 test('S501 (CA3) : un favori sans visite ne fait pas dire « votre carnet est vide »', async ({ page }) => {
@@ -372,8 +372,8 @@ test('S501 (CA3) : un favori sans visite ne fait pas dire « votre carnet est vi
   // … et la case, qui ne compte que visites et notes, ne le contredit pas.
   await versLaListe(page)
   await ouvrirFiltres(page)
-  await expect(page.getByText('Seulement les brasseries visitées ou notées (0)')).toBeVisible()
+  await expect(page.getByText('Seulement les brasseries visitées ou avec ma note (0)')).toBeVisible()
   await page.getByTestId('carnet-seulement').check()
-  await expect(page.getByTestId('compte')).toContainText('Aucune brasserie visitée ni notée pour l’instant')
+  await expect(page.getByTestId('compte')).toContainText('Aucune visite ni note pour l’instant')
   await expect(page.getByTestId('compte')).not.toContainText('carnet')
 })

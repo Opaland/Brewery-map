@@ -19,7 +19,7 @@ interface PropsFiltres {
   nbVisites: number
   pasVisitees: boolean
   onPasVisitees: (v: boolean) => void
-  /** « Seulement les brasseries visitées ou notées » (S350) : combien de brasseries visitées ou notées. */
+  /** « Seulement les brasseries visitées ou avec ma note » (S350) : combien de brasseries visitées ou avec ma note. */
   nbCarnet: number
   carnetSeulement: boolean
   onCarnetSeulement: (v: boolean) => void
@@ -136,7 +136,7 @@ export function MesFavoris({
           }}
           data-testid="carnet-seulement"
         />
-        {t('Seulement les brasseries visitées ou notées ({n})', { n: nbCarnet })}
+        {t('Seulement les brasseries visitées ou avec ma note ({n})', { n: nbCarnet })}
       </label>
       {nbFavoris === 0 && !surAccueil && (
         <p className="champ-aide">
