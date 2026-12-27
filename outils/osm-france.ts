@@ -33,6 +33,7 @@ import {
   type ElementOverpass,
 } from '../src/core/osm-france'
 import { brasseriesSchema } from '../src/core/schema'
+import { ecrireNomsDevenus } from './noms-devenus'
 import { demanderOverpass } from './overpass'
 import { fetchCompte } from './requetes'
 
@@ -187,6 +188,8 @@ await writeFile(
   })}\n`,
 )
 
+// S553 : les noms sortis de la couche, pour que le carnet les suive.
+console.log(`${String(ecrireNomsDevenus())} nom(s) suivi(s) par le carnet`)
 console.log(`lus : ${String(lus.length)} nommés, ${String(sansNom)} sans nom (écartés)`)
 for (const [raison, n] of ecartesAuNom) console.log(`écartés au nom ou aux étiquettes, ${raison} : ${String(n)}`)
 for (const [raison, n] of exclus) console.log(`écartés, ${raison} : ${String(n)}`)

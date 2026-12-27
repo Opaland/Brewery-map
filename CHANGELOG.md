@@ -25,6 +25,7 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 
 #### Nouveauté bug
 
+- S553 : un favori, une visite, une note ou un lien partagé posés sur un point OpenStreetMap devenu une fiche suivent la fiche (« Météor » est devenu « Brasserie Meteor ») ; 203 noms suivis.
 - S551 : onze fiches dont la source ne répondait plus en citent une qui répond : Co-Hop, Kamris, La Boussole, Les Trois Clochers, L'Orge Folle, Baya, L'Escource, Brasserie du Pilat, AERoFAB, Domaine du Manchot, La Stour.
 
 ### Moteur

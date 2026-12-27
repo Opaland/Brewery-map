@@ -289,6 +289,21 @@ export function designeLaFiche(
   return distanceKm(c, b) < RAYON_MEME_BRASSERIE_KM
 }
 
+/**
+ * Assez sûr pour déplacer un favori (S553) : même cœur de nom, ou tout près.
+ * Retirer un point de trop de la carte se répare ; envoyer un favori sur une
+ * autre brasserie, non. Relus un par un le 27/12, « Beer Company » (Nice) et
+ * « La Fabrique » (Pompey) n'étaient que contenus dans le nom d'une fiche à
+ * 7 km, et n'étaient pas elle. 3 km : entre ces deux-là et les vrais, dont le
+ * plus loin sans même cœur est à 2,2 km ; au jugé (AGENTS.md §2), à relire si la table
+ * change.
+ */
+export function memeBrasserieSurement(c: { nom: string; commune: string; lat: number; lon: number }, b: Pick<Brasserie, 'n' | 'lat' | 'lon'>): boolean {
+  // La commune entre parenthèses vient de `nomsUniques`, pas de l'enseigne.
+  const nom = c.nom.replace(` (${c.commune})`, '')
+  return auSingulier(coeurDuNom(nom)) === auSingulier(coeurDuNom(b.n)) || distanceKm(c, b) < 3
+}
+
 /** Ce qui dit la bière dans un nom (« brasserie », « brew », « bière », « malt »…). */
 const MOTS_BIERE = /bras|brew|bier|beer|malt|houblon|\bhop|brau|brouw|taproom|zythum|cervoise/
 /** Ce qui dit la restauration sans ambiguïté. */

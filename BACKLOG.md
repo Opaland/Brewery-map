@@ -176,7 +176,7 @@ Demande de Cédric du 06/11 : chaque matin, la routine « Région du jour » (7 
 ## Revue du 21/10 (S333)
 
 - **Rattacher plutôt qu'effacer** les visites et notes d'une fiche
-  renommée (revue Bernard S333) : attend l'identifiant stable (S231).
+  renommée (revue Bernard S333) : fait en S553 pour un point OSM devenu fiche.
 - **Une couche OSM qui a échoué** ne se réessaie qu'au rechargement.
 
 ## Revue du 21/10 (S332)
@@ -194,7 +194,7 @@ Demande de Cédric du 06/11 : chaque matin, la routine « Région du jour » (7 
 - **Un point OSM renommé perd ses favoris.** « 3 Brasseurs (Poitiers) » est
   devenu « 3 Brasseurs » à la réextraction du 21/10 (`nomsUniques` : son
   homonyme a quitté la couche). L'identité tient au nom : un favori posé
-  sous l'ancien nom est un orphelin. Même cause que S231 (identifiant
+  sous l'ancien nom est un orphelin (suivi depuis S553). Même cause que S231 (identifiant
   stable, décision de Cédric).
 
 ## Constats sur `data/breweries.json` (relevés le 15/10, sans modification)
@@ -638,7 +638,7 @@ Le détail et les preuves sont dans `docs/REVUE-ENSEMBLE.md`.
 ## Restes de S492 (#192, identifiant figé)
 
 - L'`id` d'une fiche retirée par un lot antérieur n'est plus dans le fichier : une homonyme de la même commune, entrée plus tard, le recevrait, et avec lui l'adresse de sa page (revue adverse S492). Il faudrait un registre des `id` retirés ; un retrait reste rare et à Cédric.
-- Le carnet et le lien `#fiche=` tiennent encore au nom : story suivante, puis le renommage par lot.
+- Le carnet et le lien `#fiche=` tiennent encore au nom ; les noms sortis de la couche OSM sont suivis (S553). Renommer une fiche par un lot reste à écrire, le jour où un cas se présente : `outils/noms-devenus.ts` devra lire aussi les noms de `data/`.
 
 ## Restes de S490 (26/12)
 
@@ -650,3 +650,8 @@ Le détail et les preuves sont dans `docs/REVUE-ENSEMBLE.md`.
 - L'Orge Folle : l'office dit la boutique ouverte de 15 h à 19 h, la fiche 16 h à 19 h ; Kamris : son site se contredit sur les heures du bar. À relire avec les horaires.
 - L'Escource : la page `tourismelandes.com` écrit les heures à la française ; une grille (jeudi 10 h-12 h, 14 h-19 h 30) devient possible, et la note sur « l'écriture anglaise » est à réécrire.
 - Sans source qui réponde : Two Hats Brewing (à vérifier dans SIRENE), La Grange du Seigneur, La Dinardaise, La Val Heureuse, Fabrik2Bulles, Delbeke, Blüeme, Mozel'âne.
+
+## Restes de S553 (27/12, noms suivis)
+
+- **La couche OSM a perdu à tort au moins deux points** : « La Fabrique » (Pompey, son propre site) retirée comme si elle était La Fabrique des GrÔ (Maxéville, 7 km), et « Beer Company » (Nice) comme si elle était Blue Coast Brewing Company. `designeLaFiche` accepte un nom contenu dans l'autre jusqu'à 20 km ; à resserrer comme `memeBrasserieSurement` (S553), puis remettre ces points à la prochaine extraction.
+- « Drao » (Melesse) et « Célestin - Marquette-lez-Lille » ne sont pas suivis : même mots, plus de 3 km. Un favori posé là reste signalé disparu.
