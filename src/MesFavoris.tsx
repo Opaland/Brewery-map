@@ -1,3 +1,4 @@
+import { ouvrirAide } from './ouvrirAide'
 import { t } from './i18n'
 import { LienExterne } from './LienExterne'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
@@ -308,7 +309,17 @@ export function CarnetGarde({
         >
           <summary>{t('Gardés sur cet appareil seulement')}</summary>
           <p className="champ-aide" data-testid="stockage-texte">
-            {t('Vos favoris, vos visites (le nom et le jour, rien d’autre), vos notes et vos réglages (distance, départ, filtres) sont gardés sur cet appareil seulement. L’application ne les envoie à personne. Pour « Autour de moi », seul ce choix est gardé, jamais la position : elle se redemande au retour, sans fenêtre si le navigateur l’a déjà permise. Le fond de carte déjà vu est gardé ici aussi, pour servir sans connexion ; « Effacer » le retire avec le reste.')}
+            {t('Vos favoris, vos visites, vos notes et vos réglages : l’application ne les envoie à personne. « Effacer » les retire, avec le fond de carte déjà vu.')}{' '}
+            <button
+              type="button"
+              className="lien-bouton"
+              onClick={() => {
+                ouvrirAide('vie-privee')
+              }}
+              data-testid="carnet-vie-privee"
+            >
+              {t('Tout sur votre vie privée')}
+            </button>
           </p>
           {children}
           <div className="depart-actions carnet-effacer">

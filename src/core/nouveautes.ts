@@ -23,6 +23,7 @@ export interface Nouveaute {
 
 /** Les plus récentes d'abord. */
 export const NOUVEAUTES: readonly Nouveaute[] = [
+  { date: '2026-12-27', texte: '« Aide », en haut de l’écran : ce que veulent dire les catégories, ce que vaut une fiche, les horaires, votre vie privée, et comment corriger.' },
   { date: '2026-12-27', texte: 'Sur ordinateur, les filtres, la liste et la carte se voient ensemble : un filtre se règle en regardant ce qui reste.' },
   { date: '2026-12-27', texte: 'Sur la carte, chaque point montre par un dessin ce qu’on peut y faire : une chope, un verre, un sac, un tiret, ou « ? » quand c’est à confirmer.' },
   { date: '2026-12-27', texte: '« Mon carnet » dit l’ouverture du moment quand les horaires sont connus et, avec un point de départ, la distance : la plus proche en premier.' },

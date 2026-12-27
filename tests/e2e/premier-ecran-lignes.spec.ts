@@ -29,7 +29,7 @@ test('S401 : deux brasseries peintes dans le premier écran, « Autour de moi »
   // « Autour de moi » d'emblée (S21), après la phrase sur la position (S8).
   const autour = page.getByTestId('autour-de-moi')
   await expect.poll(() => peinte(autour)).toBe(true)
-  const phrase = page.getByTestId('depart').locator('.confidentialite summary')
+  const phrase = page.getByTestId('depart-vie-privee')
   const haut = (l: Locator) => l.evaluate((e) => e.getBoundingClientRect().top)
   expect(await haut(phrase)).toBeLessThan(await haut(autour))
   // D'où partent les distances se lit sans l'invitation retirée (Marie) :

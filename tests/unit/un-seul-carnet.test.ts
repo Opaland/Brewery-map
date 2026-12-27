@@ -25,6 +25,8 @@ const RELUS = [
   '« Mon carnet » dit l’ouverture du moment quand les horaires sont connus et, avec un point de départ, la distance : la plus proche en premier.',
   'Revenir au carnet',
   'Une seule fiche, ouverte depuis votre carnet.',
+  'Vos favoris, vos visites et vos notes sont dans « Mon carnet ».',
+  'Vos favoris, vos visites (le nom et le jour, rien d’autre), vos notes et vos réglages (distance, départ, filtres) sont gardés sur cet appareil seulement. L’application ne les envoie à personne. Pour « Autour de moi », seul ce choix est gardé, jamais la position : elle se redemande au retour, sans fenêtre si le navigateur l’a déjà permise. Le fond de carte déjà vu est gardé aussi, pour servir sans connexion. « Mon carnet » permet de tout effacer.',
 ]
 
 describe('« carnet » n’a qu’un sens (S561)', () => {
