@@ -3,7 +3,7 @@ import { DEPART_DES_TESTS, expect, test } from './position'
 import { ORDRE_CATEGORIES } from '../../src/core/categories'
 import { VERSION_PREFERENCES } from '../../src/core/preferences'
 import { attendreGarde, lireGarde } from './garde'
-import { attendreSuite, choisirCommune, ouvrirFiltres, ouvrirGardes, sansTuiles, versLeCarnet } from './reseau'
+import { attendreSuite, choisirCommune, ouvrirFiltres, ouvrirGardes, sansTuiles, versLeCarnet, toucherDepart } from './reseau'
 
 const ligne = (page: Page, nom: string) => page.locator(`button.ligne[data-nom="${nom}"]`)
 
@@ -142,7 +142,7 @@ test.describe('les réglages gardés', () => {
     await context.grantPermissions(['geolocation'])
     await context.setGeolocation({ latitude: 45.9367, longitude: 4.7208 })
     await page.goto('/')
-    await page.getByTestId('autour-de-moi').click()
+    await toucherDepart(page, 'autour-de-moi')
     await expect(page.getByTestId('compte')).toContainText('de votre position')
     // Un réglage témoin changé après le clic : quand il est écrit, l'état
     // « autour de moi » l'est aussi (revue code S9).
@@ -163,7 +163,7 @@ test.describe('les réglages gardés', () => {
     await context.grantPermissions(['geolocation'])
     await context.setGeolocation({ latitude: 45.9367, longitude: 4.7208 })
     await page.goto('/')
-    await page.getByTestId('autour-de-moi').click()
+    await toucherDepart(page, 'autour-de-moi')
     await page.getByTestId('rayon').fill('55')
     await attendreGarde(page, { rayonKm: 55, depart: { type: 'autour' } })
     await context.clearPermissions()

@@ -1,6 +1,6 @@
 import type { Locator } from '@playwright/test'
 import { expect, test } from './position'
-import { ouvrirFiltres, ouvrirRepliFinal, sansTuiles } from './reseau'
+import { ouvrirFiltres, ouvrirRepliFinal, sansTuiles, ouvrirDepart } from './reseau'
 
 /**
  * S463 (#473, audit design du 26/12, N9) : trois allures de bouton, pas neuf.
@@ -36,12 +36,12 @@ test('S463 (CA1) : les boutons secondaires ont une seule allure', async ({ page 
   // Un filtre actif fait paraître « Tout afficher ».
   await page.getByTestId('categorie-3').uncheck()
   const boutons = {
-    'Une commune': page.getByTestId('depart-une-commune'),
+    Changer: page.getByTestId('changer-depart'),
     'raccourci non actif': page.locator('.raccourci-categorie[aria-pressed="false"]').first(),
     'Tout afficher': page.getByTestId('tout-afficher'),
   }
   for (const b of Object.values(boutons)) await expect(b).toBeVisible()
-  const reference = await allure(boutons['Une commune'])
+  const reference = await allure(boutons.Changer)
   for (const [nom, b] of Object.entries(boutons)) {
     await expect.poll(() => allure(b), { message: nom }).toEqual(reference)
   }
@@ -54,6 +54,7 @@ test('S463 (CA2) : les boutons principaux ont une seule allure, au cuivre', asyn
   await page.getByTestId('recherche').fill('Brasserie Étienne')
   await page.locator('button.ligne[data-nom="Brasserie Étienne"]').click()
   await ouvrirRepliFinal(page)
+  await ouvrirDepart(page)
   const boutons = {
     'Autour de moi': page.getByTestId('autour-de-moi'),
     'l’affichette': page.getByTestId('imprimer-affichette'),
@@ -67,5 +68,5 @@ test('S463 (CA2) : les boutons principaux ont une seule allure, au cuivre', asyn
     await expect.poll(() => allure(b), { message: nom }).toEqual(reference)
   }
   // Et le principal ne se confond pas avec le secondaire.
-  expect((await allure(page.getByTestId('depart-une-commune'))).fond).not.toBe(reference.fond)
+  expect((await allure(page.getByTestId('changer-depart'))).fond).not.toBe(reference.fond)
 })

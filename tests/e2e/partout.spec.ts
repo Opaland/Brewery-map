@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs'
 import { DONNEES, NOUVEAUTES } from '../../src/core/nouveautes'
 import { attendreGarde } from './garde'
 import { expect, test } from './position'
-import { choisirCommune, communeSeulementOsm, ouvrirDepart, ouvrirFiltres, ouvrirRepliFinal, sansTuiles, versLaCarte } from './reseau'
+import { choisirCommune, communeSeulementOsm, ouvrirDepart, ouvrirFiltres, ouvrirRepliFinal, sansTuiles, versLaCarte, toucherDepart } from './reseau'
 
 /**
  * S21 — retours de Cédric du 16/10 : « Je veux pouvoir chercher partout »,
@@ -200,7 +200,7 @@ test.describe('« Autour de moi » ne demande rien qui dépende de la position (
     await page.waitForLoadState('networkidle')
     const apres: string[] = []
     page.on('request', (r) => apres.push(new URL(r.url()).pathname))
-    await page.getByTestId('autour-de-moi').click()
+    await toucherDepart(page, 'autour-de-moi')
     await expect(page.getByTestId('depart').locator('legend')).toHaveText(
       'Point de départ : votre position (près de Brest)',
     )
@@ -227,7 +227,7 @@ test.describe('une localisation tardive n’écrase pas une commune choisie (rev
       }
     })
     await page.goto('/')
-    await page.getByTestId('autour-de-moi').click()
+    await toucherDepart(page, 'autour-de-moi')
     await choisirCommune(page, 'tarare', 'Tarare (69)')
     // Attente voulue : le GPS simulé répond en 3 s ; sa réponse, arrivée après
     // le choix de Tarare, ne doit pas l'écraser.

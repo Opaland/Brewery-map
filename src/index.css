@@ -734,6 +734,13 @@ summary { display: list-item; min-height: 44px; padding: var(--espace-6) 0; line
 /* Ce qui vient d'être fait (« tout effacer ») se lit sans défiler (S495). */
 .annonce-accueil:not(:empty) { position: sticky; bottom: 0; z-index: 2; padding: var(--espace-4) 0; font-weight: 600; background: var(--papier); border-top: 1px solid var(--gris-vert-clair); }
 .depart-a-choisir legend { font-size: var(--taille-4); }
+/* Un départ choisi : son nom et « Changer » sur une rangée (S642). */
+.depart-choisi { grid-template-columns: minmax(0, 1fr) auto; align-items: center; padding-top: var(--espace-4); padding-bottom: var(--espace-4); }
+.depart-choisi > * { grid-column: 1 / -1; }
+.depart-choisi > legend { grid-column: 1; margin: 0; }
+.depart-choisi > .depart-changer { grid-column: 2; }
+.depart-choix { display: grid; gap: var(--espace-4); }
+.depart-choix[hidden] { display: none; }
 
 /* Boutons (S463, #473) : trois allures, chacune écrite une fois.
    - secondaire : pilule à bord d'encre, la règle ci-dessous ;

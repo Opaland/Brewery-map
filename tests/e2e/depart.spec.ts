@@ -3,7 +3,7 @@ import { expect, test } from './position'
 import { ORDRE_CATEGORIES } from '../../src/core/categories'
 import { rechercher } from '../../src/core/recherche'
 import type { Brasserie } from '../../src/core/schema'
-import { choisirCommune, sansTuiles, TUILE_OSM, versLaCarte } from './reseau'
+import { choisirCommune, sansTuiles, TUILE_OSM, versLaCarte, toucherDepart, ouvrirDepart } from './reseau'
 
 const DONNEES = JSON.parse(readFileSync('data/breweries.json', 'utf8')) as Brasserie[]
 /** Une position d'essai à Anse : loin de Brignais, proche de brasseries réelles. */
@@ -23,7 +23,7 @@ test.describe('« autour de moi » (Léa)', () => {
     await page.goto('/')
     // Rien de choisi : le bloc propose de commencer (demande de Cédric du 16/10).
     await expect(page.getByTestId('depart').locator('legend')).toHaveText('Par où commencer ?')
-    await page.getByTestId('autour-de-moi').click()
+    await toucherDepart(page, 'autour-de-moi')
     // La commune la plus proche, calculée dans le téléphone (S21).
     await expect(page.getByTestId('depart').locator('legend')).toHaveText(
       'Point de départ : votre position (près de Anse)',
@@ -48,7 +48,7 @@ test.describe('« autour de moi » (Léa)', () => {
     const urls: string[] = []
     page.on('request', (r) => urls.push(r.url()))
     await page.goto('/')
-    await page.getByTestId('autour-de-moi').click()
+    await toucherDepart(page, 'autour-de-moi')
     await expect(page.getByTestId('compte')).toContainText('de votre position')
     // La carte, chargée à l'approche (S20), demande ses tuiles autour de la
     // position : le test doit l'y voir faire.
@@ -76,6 +76,7 @@ test.describe('« autour de moi » (Léa)', () => {
       return t !== null && b !== null && (t.compareDocumentPosition(b) & 4) !== 0
     })
     // Le détail est dans l'aide (S640).
+    await ouvrirDepart(page)
     await page.getByTestId('voir-vie-privee').click()
     const texte = page.getByTestId('confidentialite')
     await expect(texte).toBeVisible()
@@ -95,9 +96,9 @@ test.describe('« autour de moi » (Léa)', () => {
 
   test('« Effacer ce départ » oublie la position', async ({ page }) => {
     await page.goto('/')
-    await page.getByTestId('autour-de-moi').click()
+    await toucherDepart(page, 'autour-de-moi')
     await expect(page.getByTestId('compte')).toContainText('de votre position')
-    await page.getByTestId('autre-depart').click()
+    await toucherDepart(page, 'autre-depart')
     await expect(page.getByTestId('depart').locator('legend')).toHaveText('Par où commencer ?')
     await expect(page.getByTestId('liste')).toHaveCount(0)
   })
@@ -109,7 +110,7 @@ test.describe('localisation refusée', () => {
   test('le dit, et l’application reste utilisable depuis Brignais', async ({ page }) => {
     await sansTuiles(page)
     await page.goto('/')
-    await page.getByTestId('autour-de-moi').click()
+    await toucherDepart(page, 'autour-de-moi')
     await expect(page.getByTestId('localisation-erreur')).toContainText('Rien n’a changé')
     // Comment réautoriser, dit tout de suite (retour de Cédric du 16/10).
     await expect(page.getByTestId('localisation-erreur')).toContainText('réglages du navigateur')

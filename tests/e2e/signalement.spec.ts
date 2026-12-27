@@ -1,5 +1,5 @@
 import { expect, test } from './position'
-import { ouvrirRepliFinal, sansTuiles } from './reseau'
+import { ouvrirRepliFinal, sansTuiles, toucherDepart } from './reseau'
 
 const ANSE = { latitude: 45.9367, longitude: 4.7208 }
 
@@ -30,7 +30,7 @@ test.describe('« Signaler une erreur » (Une brasserie)', () => {
     const depuisBrignais = await lienDe(nom)
     expect(new URL(depuisBrignais).searchParams.get('title')).toContain(nom)
 
-    await page.getByTestId('autour-de-moi').click()
+    await toucherDepart(page, 'autour-de-moi')
     await expect(page.getByTestId('compte')).toContainText('depuis votre position')
     expect(await lienDe(nom)).toBe(depuisBrignais)
   })

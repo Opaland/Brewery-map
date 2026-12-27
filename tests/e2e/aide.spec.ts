@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright'
 import type { Page } from '@playwright/test'
 import { expect, test } from './position'
-import { attendreSuite, ouvrirFiltres, ouvrirGardes, sansTuiles, versLeCarnet } from './reseau'
+import { attendreSuite, ouvrirDepart, ouvrirFiltres, ouvrirGardes, sansTuiles, versLeCarnet } from './reseau'
 
 /** S640 (#345) : une aide en un seul endroit, ouverte depuis l'en-tête ou depuis la question qu'on se pose. */
 test.beforeEach(async ({ page }) => {
@@ -40,6 +40,7 @@ for (const largeur of [320, 360, 390, 412, 900, 948, 1280]) {
 }
 
 test('CA2 : chaque question ouvre son entrée, dépliée, le focus dessus', async ({ page }) => {
+  await ouvrirDepart(page)
   await page.getByTestId('voir-vie-privee').click()
   await expect.poll(() => entree(page)).toBe('vie-privee')
   await page.getByTestId('fermer-aide').click()
@@ -128,6 +129,7 @@ test('fermée par son bouton, l’aide ne laisse rien derrière elle dans l’hi
 
 test('sélectionner du texte jusqu’en dehors ne ferme pas l’aide, dans un sens ni dans l’autre', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 })
+  await ouvrirDepart(page)
   await page.getByTestId('voir-vie-privee').click()
   const p = await page.getByTestId('confidentialite').locator('p').first().boundingBox()
   if (p === null) throw new Error('paragraphe absent')
@@ -153,6 +155,7 @@ test('derrière l’aide, la page ne défile pas', async ({ page }) => {
 
 test('CA3 : rouvrir la même entrée après l’avoir fermée marche encore', async ({ page }) => {
   for (let i = 0; i < 2; i++) {
+    await ouvrirDepart(page)
     await page.getByTestId('voir-vie-privee').click()
     await expect(page.getByTestId('confidentialite')).toBeVisible()
     await page.keyboard.press('Escape')
