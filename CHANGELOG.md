@@ -26,6 +26,7 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 
 #### Nouveauté technical enabler
 
+- S620 : un lancement de l'IA garde une seule date et refuse, avant tout appel, un second lancement le même jour ; la vérification de l'âge est lue comme par un navigateur, redirection vers « www. » comprise ; « vente à la ferme » n'est plus lu « fermé ».
 - S510 : dans un worktree, la porte avant commit juge ce worktree ; elle jugeait le dossier d'origine.
 - S489 : l'état de reprise de `CLAUDE.md` ne garde que l'état courant ; pas de story pour une relance de département qui ne livre que des données.
 - S488 : les tests de bout en bout partent d'un départ explicite, posé par la fixture commune.

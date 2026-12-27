@@ -94,6 +94,7 @@ jobs:
         run: |
           DATE="$(date -u +%Y-%m-%d)"
           echo "date=$DATE" >> "$GITHUB_OUTPUT"
+          export DATE_IA="$DATE" # une seule date par lancement (S620)
           npx tsx outils/grilles-ia.ts
           if [ -f "curation/ia/grilles-horaires-$DATE.json" ]; then
             echo "ecrit=oui" >> "$GITHUB_OUTPUT"

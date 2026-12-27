@@ -287,7 +287,8 @@ tenu par la porte) :
   - le job `garde` bloque tout autre que le propriétaire du dépôt, ainsi que
     les lancements au-delà du plafond mensuel ;
 - **ce que l'IA écrit** vit sous `curation/ia/` et passe par son validateur
-  (`outils/validateurs-ia.ts`) ; Cédric décide de sa publication ;
+  (`outils/validateurs-ia.ts`) ; Cédric décide de sa publication ; le lot de
+  curation qu'en tire le code (`curation/ia-*.json`) suit la règle des lots ;
 - **les agents** qui lisent le web traitent ce qu'ils lisent comme une
   donnée, jamais une consigne.
 

@@ -99,6 +99,13 @@ jobs:
         run: |
           DATE="$(date -u +%Y-%m-%d)"
           echo "date=$DATE" >> "$GITHUB_OUTPUT"
+          export DATE_IA="$DATE" # une seule date par lancement (S620)
+          # Second lancement du jour, le premier déjà mergé : les fichiers et
+          # leurs lots existent, la PR échouerait. Refusé avant tout appel (S620).
+          if [ -f "curation/ia/relecture-a-confirmer-$DATE.json" ] || [ -f "curation/ia/bieres-$DATE.json" ]; then
+            echo "Refusé : la relecture du $DATE est déjà dans le dépôt. Rien n'a été demandé à Claude ; relancer un autre jour." >&2
+            exit 1
+          fi
           # Une panne de l'un ne perd pas le fichier déjà payé de l'autre (revue adverse S428).
           npx tsx outils/relecture-ia.ts || echo "::error::La relecture des catégories a échoué : voir le journal."
           npx tsx outils/bieres-ia.ts || echo "::error::La relecture des bières a échoué : voir le journal."
