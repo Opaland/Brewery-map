@@ -589,11 +589,12 @@ export const EN: Readonly<Record<string, string>> = {
   "Voir la fiche de {nom}": "See the page of {nom}",
   "Votre carnet est vide. Ouvrez une brasserie de la liste, puis « Ajouter à mes favoris », « J’y suis allé·e » ou écrivez une note : elle apparaîtra ici.": "Your logbook is empty. Open a brewery from the list, then “Add to my favourites”, “I’ve been there” or write a note: it will appear here.",
   "Votre carnet arrive avec les fiches…": "Your logbook is coming with the brewery pages…",
-  "Filtres levés pour montrer {nom}.": "Filters cleared to show {nom}.",
   "Ma note : ": "My note: ",
   "Sur téléphone, une barre en bas de l’écran : la liste, la carte et « Mon carnet » en un geste. Le carnet a son écran : favoris, visites, notes, tournée, sauvegarde.": "On a phone, a bar at the bottom of the screen: the list, the map and “My logbook” in one tap. The logbook has its own screen: favourites, visits, notes, tour, backup.",
   "Partager mes favoris": "Share my favourites",
   "Voir mon carnet": "See my logbook",
   "Aller à la liste": "Go to the list",
   "Revenir au carnet": "Back to my logbook",
+  "Voir toute la liste": "See the whole list",
+  "Une fiche de votre carnet.": "A brewery from your logbook.",
 }

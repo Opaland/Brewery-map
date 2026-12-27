@@ -1,3 +1,4 @@
+import { flushSync } from 'react-dom'
 import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { useCarnetEntreOnglets, useConnexion, useHauteurBarre, useHauteurEcrans, useListeApresFiltre, useMinute } from './crochets'
 import { compterTypes, type TypeDeBiere } from './core/bieres'
@@ -30,7 +31,6 @@ import {
   videAussiSans,
   videParLeTexte,
   rechercher,
-  raisonsDEcart,
   rechercherPartout,
   compterParDepartement,
   libelleRaison,
@@ -57,7 +57,7 @@ import { entreesDuCarnet } from './core/carnet'
 import { communeCommencePar, type CommuneIndexee } from './core/communes'
 import { communesDeFrance } from './communesFrance'
 import { lienTournee, ordonnerTournee } from './core/tournee'
-import { formaterDistance } from './core/distance'
+import { distanceKm, formaterDistance } from './core/distance'
 import { lienAjout, SANS_COMPTE, SUITE_SIGNALEMENT } from './core/signalement'
 import type { Brasserie, Categorie } from './core/schema'
 import { CarteDifferee } from './CarteDifferee'
@@ -247,6 +247,14 @@ export function App({
   const [ficheOuverte, setFicheOuverte] = useState(() => ficheDuLien(window.location.hash))
   const [texte, setTexte] = useState(ficheOuverte ?? '')
   const [lienPartage, setLienPartage] = useState(ficheOuverte !== undefined)
+  /**
+   * La fiche vue depuis « Mon carnet » (#522) : la liste ne montre qu'elle,
+   * et les filtres, masqués, ne changent pas. Une première version mettait le
+   * nom dans la recherche et levait les filtres, pour les rendre au retour :
+   * un effacement, un rechargement ou une case cochée entre-temps rendait un
+   * état faux (revue adverse). `defilement` : celui de la liste d'avant.
+   */
+  const [vueDuCarnet, setVueDuCarnet] = useState<{ nom: string; entrees: 1 | 2 } | null>(null)
   const [rayonKm, setRayonKm] = useState<number>(ini.rayonKm)
   const [origine, setOrigine] = useState<Origine>(() => origineDesPreferences(ini.depart, COMMUNES))
   // Le départ du premier rendu, pour savoir si la personne en a changé.
@@ -335,6 +343,7 @@ export function App({
     const suivre = () => {
       const nom = ficheDuLien(window.location.hash)
       if (nom === undefined) return
+      setVueDuCarnet(null)
       setFicheOuverte(nom)
       setTexte(nom)
       setLienPartage(true)
@@ -752,7 +761,13 @@ export function App({
     }),
     [origine, rayonKm, texte, categories, type, favorisSeulement, ensembleFavoris, exclure, carnet, departement, moment],
   )
-  const resultats = useMemo(() => rechercher(cherchees, criteres), [cherchees, criteres])
+  const resultatsDesFiltres = useMemo(() => rechercher(cherchees, criteres), [cherchees, criteres])
+  const ficheDuCarnet = vueDuCarnet === null ? undefined : toutes.find((b) => b.n === vueDuCarnet.nom)
+  const enVue = ficheDuCarnet !== undefined
+  const resultats = useMemo(
+    () => (ficheDuCarnet === undefined ? resultatsDesFiltres : [{ brasserie: ficheDuCarnet, distanceKm: distanceKm(origine.point, ficheDuCarnet) }]),
+    [ficheDuCarnet, resultatsDesFiltres, origine],
+  )
   const listeApresFiltre = useListeApresFiltre(
     useMemo(() => resultats.map((r) => r.brasserie.n).join('\n'), [resultats]),
     barre,
@@ -954,6 +969,7 @@ export function App({
     setTheme(d.theme)
     // Sinon la vue « Mes favoris » réécrivait sa valeur de départ par-dessus l'effacement (A13).
     setFavorisParRaccourci(false)
+    setVueDuCarnet(null)
   }, [tenirPourPartage])
   useEffect(() => {
     remettreAZeroRef.current = remettreAZero
@@ -1040,59 +1056,6 @@ export function App({
   // L'écran « Mon carnet » (S495) : tout ce qui est gardé, couche OSM
   // comprise, une fois toutes les fiches arrivées.
   const entreesCarnet = useMemo(() => entreesDuCarnet(favoris, visites, notes, toutes), [favoris, visites, notes, toutes])
-  /**
-   * La liste telle qu'elle était avant « Voir la fiche » (#522) : y aller met
-   * le nom dans la recherche et peut lever les filtres ; « Revenir au
-   * carnet » rend tout, tant que la recherche porte encore ce nom. Le
-   * défilement de la liste, le navigateur le rend avec son entrée.
-   */
-  const [avantLaFiche, setAvantLaFiche] = useState<{ nom: string; rendre: () => void } | null>(null)
-  const detour = avantLaFiche !== null && texte === avantLaFiche.nom && !(telephone && ecran === 'carnet')
-  const revenirAuCarnet = () => {
-    const rendre = avantLaFiche?.rendre
-    setAvantLaFiche(null)
-    setSelection(null)
-    allerA('titre-carnet')
-    rendre?.()
-  }
-  /**
-   * « Voir la fiche » depuis le carnet : son nom va dans la recherche, ce qui
-   * lève le rayon (`rechercherPartout`) et dit à l'écran pourquoi la liste
-   * est courte. Si un filtre la cache encore, les filtres sont levés, et dits.
-   */
-  const voirDepuisLeCarnet = (nom: string) => {
-    // Une fiche vue après l'autre : c'est la première liste qu'on rend.
-    const dejaDetournee = avantLaFiche !== null && texte === avantLaFiche.nom
-    const rendre = dejaDetournee
-      ? avantLaFiche.rendre
-      : () => {
-          setTexte(texte)
-          setLienPartage(lienPartage)
-          setDepartement(departement)
-          setCategories(categories)
-          setType(type)
-          setFavorisSeulement(favorisSeulement)
-          setFavorisParRaccourci(favorisParRaccourci)
-          setAvecOsm(avecOsm)
-          setPasVisitees(pasVisitees)
-          setCarnetSeulement(carnetSeulement)
-          setQuand(quand)
-        }
-    const fiche = toutes.find((b) => b.n === nom)
-    if (fiche === undefined) return
-    setAvantLaFiche({ nom, rendre })
-    const cachee = raisonsDEcart(fiche, { ...criteres, texte: nom }).length > 0 || !cherchees.includes(fiche)
-    if (cachee) {
-      leverLesFiltres()
-      setAnnonce(t('Filtres levés pour montrer {nom}.', { nom }))
-    }
-    setLienPartage(false)
-    setTexte(nom)
-    versLaFiche(nom)
-    setSelection(nom)
-    setFocaliser((n) => n + 1)
-  }
-
   /** Mène à la carte ou à la liste : le focus suit, pour le clavier et le lecteur d'écran. */
   const allerA = (id: string) => {
     // Sur téléphone, la cible est peut-être sur un autre écran (S495) ; déjà
@@ -1106,6 +1069,75 @@ export function App({
     titre?.parentElement?.scrollIntoView({ block: 'start' })
     titre?.focus({ preventScroll: true })
   }
+
+  /**
+   * « Voir la fiche » depuis le carnet : elle seule dans la liste, à toute
+   * distance, filtres intacts. Son entrée d'historique se pose sur celle du
+   * carnet : la refermer, « retour » et « Revenir au carnet » sont un même
+   * geste, reculer. L'adresse perd un lien `#fiche=…` déjà lu : resté là, il
+   * empêchait de reculer.
+   */
+  const voirDepuisLeCarnet = (nom: string) => {
+    window.history.scrollRestoration = 'manual'
+    window.history.pushState(etatDeFiche(nom), '', window.location.pathname + window.location.search)
+    setVueDuCarnet({ nom, entrees: telephone ? 2 : 1 })
+    if (telephone) {
+      defilements.current.carnet = window.scrollY
+      setEcran('liste')
+    }
+    setSelection(nom)
+    setFocaliser((n) => n + 1)
+  }
+  /** Où mener la personne une fois la vue quittée ; le carnet, sauf demande. */
+  const apresLaVue = useRef<Ecran>('carnet')
+  const quitterLaVue = (vers: Ecran) => {
+    apresLaVue.current = vers
+    window.history.go(vers === 'liste' && vueDuCarnet !== null ? -vueDuCarnet.entrees : -1)
+  }
+  const surRetourDeLaVue = () => {
+    if (vueDuCarnet === null) return
+    const vers = apresLaVue.current
+    apresLaVue.current = 'carnet'
+    const { nom } = vueDuCarnet
+    const defilement = defilements.current.liste
+    // Rendue tout de suite : ce qui suit compte sur la hauteur de la liste
+    // (revue adverse : à 900 px, le carnet finissait 5 000 px plus bas).
+    flushSync(() => {
+      setVueDuCarnet(null)
+    })
+    if (vers === 'carte') {
+      montrer('carte')
+      defilements.current.liste = defilement
+      // Sur la carte, la fiche reste choisie si les filtres la montrent.
+      if (!resultatsDesFiltres.some((r) => r.brasserie.n === nom)) return
+      window.history.replaceState(etatDEcran('carte', nom), '')
+      setSelection(nom)
+    } else if (vers === 'liste') {
+      document.getElementById('titre-liste')?.focus({ preventScroll: true })
+      if (!telephone) return
+      window.scrollTo(0, defilement)
+      // L'arrivée animée de la fiche, si elle dure encore, ajoute un pas (18 à
+      // 33 px mesurés) : reposé à l'image suivante.
+      requestAnimationFrame(() => {
+        window.scrollTo(0, defilement)
+      })
+    } else if (!telephone) allerA('titre-carnet')
+  }
+  // Après les deux `popstate` d'au-dessus, qui posent la fiche et l'écran de l'entrée.
+  const surRetour = useRef(surRetourDeLaVue)
+  useEffect(() => {
+    surRetour.current = surRetourDeLaVue
+  })
+  useEffect(() => {
+    const suivre = () => {
+      surRetour.current()
+    }
+    window.addEventListener('popstate', suivre)
+    return () => {
+      window.removeEventListener('popstate', suivre)
+    }
+  }, [])
+
 
   return (
     // `data-suite` : l'état de la suite des fiches (S294), lu par les tests
@@ -1168,7 +1200,8 @@ export function App({
               type="button"
               aria-current={ecran === e ? 'page' : undefined}
               onClick={() => {
-                montrer(e)
+                if (enVue) quitterLaVue(e)
+                else montrer(e)
               }}
               data-testid={`ecran-${e}`}
             >
@@ -1179,7 +1212,14 @@ export function App({
         </nav>
       )}
       <main>
-      <section className="filtres" aria-labelledby="titre-filtres" hidden={cache('liste')} onChange={listeApresFiltre} onClick={listeApresFiltre}>
+      {enVue && !cache('liste') && (
+        <div className="retour-carnet depart-actions">
+          <button type="button" onClick={() => { quitterLaVue('carnet') }} data-testid="revenir-carnet">
+            {t('Revenir au carnet')}
+          </button>
+        </div>
+      )}
+      <section className="filtres" aria-labelledby="titre-filtres" hidden={cache('liste') || enVue} onChange={listeApresFiltre} onClick={listeApresFiltre}>
         {/* Titres pour naviguer au lecteur d'écran, invisibles à l'œil : la
             page n'en avait qu'un, le h1 (revue Inès S18). */}
         <h2 id="titre-filtres" className="lecteur-seul">
@@ -1601,7 +1641,7 @@ export function App({
       {/* Près du compte, et pas seulement sous le menu replié : choisir
           « Blanche » ne garde que les fiches aux bières renseignées, ce que
           la liste vidée ne disait pas (S295, Marie). */}
-      {type !== undefined && (
+      {type !== undefined && !enVue && (
         <p className="champ-aide" data-testid="type-actif">
           {t('Filtre par type : seules les {n} fiches dont les bières sont renseignées, sur {total}, peuvent apparaître.', {
             n: nbRenseignees,
@@ -1609,7 +1649,7 @@ export function App({
           })}
         </p>
       )}
-      {caches.length > 0 && (
+      {caches.length > 0 && !enVue && (
         <p className="champ-aide" data-testid="favoris-caches">
           {caches.length === 1
             ? t('Un favori n’est pas dans la liste : {liste}.', { liste: listeCourte(caches) })
@@ -1650,7 +1690,7 @@ export function App({
           </a>
           <Liste
             resultats={resultats}
-            moment={moment}
+            moment={enVue ? undefined : moment}
             selection={selection}
             focaliser={focaliser}
             versYAller={versYAller}
@@ -1671,6 +1711,13 @@ export function App({
               setSelection((avant) => (avant === nom ? null : nom))
             }}
           />
+          {enVue && (
+            <div className="depart-actions">
+              <button type="button" onClick={() => { quitterLaVue('liste') }} data-testid="rendre-la-liste">
+                {t('Voir toute la liste')}
+              </button>
+            </div>
+          )}
         </div>
         <div className="carte-conteneur" hidden={cache('carte')}>
           <h2 id="titre-carte" className="lecteur-seul" tabIndex={-1} ref={titreCarte}>
@@ -1678,7 +1725,7 @@ export function App({
           </h2>
           <CarteDifferee
             resultats={resultats}
-            cadrerSurResultats={partout && resultats.length > 0}
+            cadrerSurResultats={(partout || enVue) && resultats.length > 0}
             origine={origine.point}
             libelleOrigine={libelleOrigine(origine)}
             rayonKm={rayonKm}
@@ -1730,11 +1777,12 @@ export function App({
           la carte ou en revient. En fin de zone principale, elle colle
           pendant toute la lecture, filtres, liste et carte : placée avant la
           liste, elle partait avec le défilement (revue adverse S29). */}
-      <div className="barre-compte" ref={barre} data-annonce={annonce.texte !== '' && annonceVisible ? '' : undefined} data-detour={detour ? '' : undefined}>
+      <div className="barre-compte" ref={barre} data-annonce={annonce.texte !== '' && annonceVisible ? '' : undefined}>
         <p className="compte" role="status" data-testid="compte" ref={compte} tabIndex={-1}>
           {annonce.texte !== '' && annonceVisible && <span key={annonce.n} data-testid="annonce">{annonce.texte} </span>}
           {/* Le compte de la liste, à part de l'annonce : sur « Mon carnet », seule l'annonce se montre (S495). */}
           <span className="compte-nombre">
+          {enVue ? t('Une fiche de votre carnet.') : <>
           {texteDuCompte(
             suite.etat === 'attente',
             resultats.length,
@@ -1763,16 +1811,9 @@ export function App({
           {quand !== 'tout' && resultats.length > 0 && <span data-testid="compte-moment">, {phraseOuvertesAuMoment(auMoment.ouvertes, quand, { aConfirmer: auMoment.aConfirmer, accueilSeul })}</span>}
           {carnetSeulement && resultats.length > 0 ? ` ${phraseCarnetCacheParOsm(nbCarnetCacheParOsm)}` : ''}
           {pasVisitees && resultats.length > 0 ? ` ${t('(pas encore visitées)')}` : ''}
+          </>}
           </span>
         </p>
-        {/* Ici et non au-dessus de la liste : la fiche ouverte se cale en haut de l'écran, il y serait hors de vue. */}
-        {detour && (
-          <div className="depart-actions">
-            <button type="button" onClick={revenirAuCarnet} data-testid="revenir-carnet">
-              {t('Revenir au carnet')}
-            </button>
-          </div>
-        )}
       </div>
       </main>
 
