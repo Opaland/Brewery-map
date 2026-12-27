@@ -11,6 +11,8 @@ import type { Brasserie } from './core/schema'
 interface Props {
   /** Les fiches favorites en activité, une fois toutes les fiches arrivées (S482). */
   fichesFavorites: readonly Brasserie[]
+  /** Sur « Par où commencer ? » (S488), sans liste : ce qui la filtre ou la montre du doigt se tait. */
+  surAccueil: boolean
   /** Les favoris encore présents dans les données. */
   nbFavoris: number
   /** Les favoris dont le nom n'est plus dans les données. */
@@ -26,7 +28,7 @@ interface Props {
   versionFuture: boolean
   onEffacer: () => void
   /** Ma tournée (S27) : les étapes dans l'ordre, et le lien qui les ouvre. */
-  tournee?: { etapes: readonly string[]; image: readonly EtapeImage[]; lien: string; total: number }
+  tournee?: { etapes: readonly string[]; image: readonly EtapeImage[]; lien: string; total: number; sansDepart?: boolean }
   /** Mon carnet (S35) : combien de visites, et le filtre « pas encore visitées ». */
   nbVisites: number
   pasVisitees: boolean
@@ -78,6 +80,7 @@ function FavorisEnTexte({ fiches }: { fiches: readonly Brasserie[] }) {
  * sur l'appareil, nulle part ailleurs — et comment les effacer.
  */
 export function MesFavoris({
+  surAccueil,
   nbFavoris,
   orphelins,
   onRetirerOrphelins,
@@ -115,6 +118,7 @@ export function MesFavoris({
         />
         {t('Afficher seulement mes favoris ({n})', { n: nbFavoris })}
       </label>
+      {!surAccueil && (
       <label className="case">
         <input
           type="checkbox"
@@ -126,6 +130,7 @@ export function MesFavoris({
         />
         {nbVisites > 1 ? t('Seulement les brasseries pas encore visitées ({n} visitées)', { n: nbVisites }) : t('Seulement les brasseries pas encore visitées ({n} visitée)', { n: nbVisites })}
       </label>
+      )}
       {/* Le carnet n'avait pas d'écran à lui (A26) : Cédric a choisi une case (22/10). */}
       <label className="case">
         <input
@@ -138,7 +143,7 @@ export function MesFavoris({
         />
         {t('Seulement mon carnet : visitées ou notées ({n})', { n: nbCarnet })}
       </label>
-      {nbFavoris === 0 && (
+      {nbFavoris === 0 && !surAccueil && (
         <p className="champ-aide">
           {t('Touchez une brasserie de la liste, puis « Ajouter à mes favoris ».')}
         </p>
@@ -148,6 +153,12 @@ export function MesFavoris({
       {fichesFavorites.length > 0 && <FavorisEnTexte fiches={fichesFavorites} />}
       {/* Ma tournée (S27 ; idée vue sur les circuits des distilleries
           écossaises et la route du cidre). */}
+      {/* Sans départ (S488), pas de tournée : le dire, plutôt que de la cacher. */}
+      {tournee?.sansDepart === true && tournee.total >= 2 && (
+        <p className="champ-aide" data-testid="tournee-sans-depart">
+          {t('Choisissez un point de départ pour préparer une tournée de vos favoris.')}
+        </p>
+      )}
       {tournee !== undefined && tournee.etapes.length >= 2 && (
         <div className="tournee" data-testid="tournee">
           <p className="champ-aide">

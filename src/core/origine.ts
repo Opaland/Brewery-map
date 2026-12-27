@@ -7,7 +7,11 @@ import type { Brasserie } from './schema'
  * D'où l'on compte les distances (S8). Demande de Cédric du 15/10 :
  * « pouvoir faire plus loin que Brignais ».
  *
- * - `brignais` : le point par défaut du cahier des charges ;
+ * - `brignais` : **aucun départ choisi** (S488, choix de Cédric du 26/12 :
+ *   « « Par où commencer ? » seul »). Le nom vient du cahier des charges,
+ *   où Brignais était le point par défaut ; il reste celui que le stockage
+ *   garde, pour ne rien avoir à migrer. Son point ne sert à aucune distance
+ *   (`pointDeDepart`) ;
  * - `position` : la position du navigateur, demandée sur action, jamais
  *   envoyée nulle part ;
  * - `commune` : depuis S21, toute commune de France
@@ -21,6 +25,22 @@ export type Origine =
   | { type: 'commune'; cle: string; nom: string; point: Point }
 
 export const ORIGINE_DEFAUT: Origine = { type: 'brignais', point: BRIGNAIS }
+
+/**
+ * Brignais, proposé comme un départ qu'on choisit (S488) : le berceau du
+ * projet reste à un geste, mais c'est alors une commune comme une autre.
+ */
+export const DEPART_BRIGNAIS: Origine = { type: 'commune', cle: 'Brignais|69', nom: 'Brignais', point: BRIGNAIS }
+
+/** Aucun départ n'a été choisi (S488) : la seule lecture de cet état (§4). */
+export function sansDepart(o: Origine): boolean {
+  return o.type === 'brignais'
+}
+
+/** D'où compter les distances ; rien tant qu'aucun départ n'est choisi (S488). */
+export function pointDeDepart(o: Origine): Point | undefined {
+  return sansDepart(o) ? undefined : o.point
+}
 
 export interface CommuneConnue {
   /** Commune et département : deux communes homonymes ne se confondent pas. */

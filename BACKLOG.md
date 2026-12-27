@@ -596,6 +596,17 @@ Le détail et les preuves sont dans `docs/REVUE-ENSEMBLE.md`.
 - La partie « Y aller » d'une fiche fermée ne rappelle pas la fermeture (Bernard).
 - Texte à 130 % sur 320 px : la ligne « Fermée » fait défiler l'aperçu de la carte de l'intérieur (234 px pour 224), mesuré dans un Chromium émulé (Bernard).
 
+## Restes de S488 (sans départ choisi)
+
+- **Fiches d'Auvergne-Rhône-Alpes embarquées dans le premier écran** (S294) : la première visite ne les montre plus. À retirer ou à garder pour qui revient à Lyon ; les textes « Chargement des fiches des autres régions… » en dépendent. Mesure : `docs/PREMIER-ECRAN.md`, S488.
+- **« près de Lyon » ne trouve rien** (Marie) : la recherche prend « près » et « de » pour des mots de nom. Proposer « Partir de Lyon », ou ignorer ces mots.
+- **Un mot trop large sans départ** (Marie) : « Brasserie » rend 849 lignes par ordre alphabétique, sans inviter à choisir un départ.
+- À 320 px, une recherche sans départ laisse le bloc « Par où commencer ? » au-dessus de la liste : seule la barre du compte se voit (Marie).
+- **Le lendemain, un département parcouru est oublié** : l'écran redevient « Par où commencer ? » (Marie).
+- « Brasserie 767 » (Lyon) : sa note dit « établissement fermé », sans statut fermé ; à relire avec sa source (Marie).
+- Le GIF du README (`parcours.gif`) montre encore l'ancien accueil : l'enregistrement vidéo demande un `ffmpeg` de Playwright absent du conteneur cloud (#494) ; les autres captures sont refaites.
+- Non sondé : lecteur d'écran réel, deux onglets sur l'écran d'accueil.
+
 ## Restes de S487 (#468, sélecteur de moment)
 
 - **« Quand ? » hors de « Plus de filtres »** (Hugo) : il est en tête du repli, pas sur le premier écran ; à sortir avec la barre du bas (#342), dans le budget de hauteur du premier écran (S401).

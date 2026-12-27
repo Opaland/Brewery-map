@@ -116,7 +116,11 @@ test('« tout effacer » efface aussi le carnet', async ({ page }) => {
   await expect(page.getByTestId('stockage-texte')).toContainText('« Effacer » le retire avec le reste')
   await page.getByTestId('tout-effacer').click()
   await page.getByTestId('confirmer-effacer').click()
+  // Le départ est effacé aussi (S488) : on repart de Brignais pour regarder la liste.
+  await page.getByTestId('partir-de-brignais').click()
+  await expect(page.locator('button.ligne').first()).toBeVisible()
   await expect(page.getByTestId('marque-visite')).toHaveCount(0)
+  await ouvrirFiltres(page)
   await expect(page.getByTestId('pas-visitees')).toHaveAccessibleName(/\(0 visitée\)/)
   await expect.poll(() => page.evaluate(() => caches.has('mousse-tuiles-v1'))).toBe(false)
 })
@@ -240,6 +244,9 @@ test.describe('mes notes (S36)', () => {
     await expect(page.getByTestId('stockage-texte')).toContainText('vos notes')
     await page.getByTestId('tout-effacer').click()
     await page.getByTestId('confirmer-effacer').click()
+    // Le départ est effacé aussi (S488) : on repart de Brignais et on rouvre la fiche.
+    await page.getByTestId('partir-de-brignais').click()
+    await ligne.click()
     await expect(page.getByTestId('ma-note')).toHaveValue('')
   })
 
@@ -281,6 +288,8 @@ test.describe('sauvegarder et transférer (S37)', () => {
     const p2 = await autre.newPage()
     await p2.route(/tile\.openstreetmap/, (r) => r.abort())
     await p2.goto('/')
+    // Une première visite : la sauvegarde s'ouvre une fois un départ choisi (S488).
+    await p2.getByTestId('partir-de-brignais').click()
     await ouvrirFiltres(p2)
     await p2.getByTestId('stockage-details').locator('summary').click()
     // L'ouverture non plus ne demande rien au réseau (revue adverse S37).
