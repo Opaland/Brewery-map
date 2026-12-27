@@ -8,13 +8,16 @@ import { avertissementPrecision, localiser } from './localisation'
 
 interface Props {
   origine: Origine
-  onChange: (o: Origine) => void
+  /** `parGeste` : la personne vient de choisir ce départ ; faux pour un « Autour de moi » gardé, repris à l'ouverture (S507). */
+  onChange: (o: Origine, parGeste: boolean) => void
   /**
    * « Autour de moi » était le dernier choix (S21) : on relocalise à
    * l'ouverture, **seulement si le navigateur l'a déjà permis** — jamais de
    * fenêtre de permission sans geste (Léa, S8).
    */
   relocaliser?: boolean
+  /** Le département parcouru : choisi pendant la localisation, il l'emporte sur la position qui arrive (S507). */
+  departement?: string | undefined
   /**
    * Demander la position tout de suite, fenêtre comprise : la personne a
    * touché le raccourci « Autour de moi » de l'application installée (S46),
@@ -34,7 +37,7 @@ interface Props {
  * distances **dans le téléphone** et n'est envoyée nulle part ; ce qui part
  * sur le réseau est dit tel quel (les images de la carte).
  */
-export function PointDeDepart({ origine, onChange, relocaliser = false, demander = false, suggestion }: Props) {
+export function PointDeDepart({ origine, onChange, departement, relocaliser = false, demander = false, suggestion }: Props) {
   const [message, setMessage] = useState<string | null>(null)
   const [precision, setPrecision] = useState<string | null>(null)
   const [enCours, setEnCours] = useState(false)
@@ -79,14 +82,18 @@ export function PointDeDepart({ origine, onChange, relocaliser = false, demander
   // après un autre geste (une commune choisie entre-temps) est ignorée : le
   // dernier geste l'emporte (revue code S21).
   const geste = useRef(0)
+  const departementVu = useRef(departement)
+  useEffect(() => {
+    departementVu.current = departement
+  }, [departement])
   // Le départ que ce composant vient de demander. Un départ changé ailleurs
   // (« Partir de Lille » dans la recherche, S441) est un geste aussi : il
   // annule la localisation en cours et efface son message (revue adverse).
   const demande = useRef(origine)
   const poser = useCallback(
-    (o: Origine) => {
+    (o: Origine, parGeste: boolean) => {
       demande.current = o
-      onChange(o)
+      onChange(o, parGeste)
     },
     [onChange],
   )
@@ -107,14 +114,15 @@ export function PointDeDepart({ origine, onChange, relocaliser = false, demander
       setPrecision(null)
       setEnCours(false)
       setReprendre(false)
-      poser(o)
+      poser(o, true)
     },
     [poser],
   )
 
-  const autourDeMoi = useCallback(() => {
+  const autourDeMoi = useCallback((parGeste: boolean) => {
     geste.current += 1
     const moi = geste.current
+    const departementAuGeste = departementVu.current
     setEnCours(true)
     setMessage(null)
     setPrecision(null)
@@ -124,7 +132,7 @@ export function PointDeDepart({ origine, onChange, relocaliser = false, demander
         if (geste.current !== moi) return
         setEnCours(false)
         setPrecision(avertissementPrecision(precisionM))
-        poser({ type: 'position', point })
+        poser({ type: 'position', point }, parGeste && departementVu.current === departementAuGeste)
         // « Près de … » : la commune la plus proche, calculée ici. Le fichier
         // de toute la France, le même pour tous : un fichier choisi selon la
         // position la dirait au serveur (revues S21). Sans lui, on s'en passe.
@@ -135,7 +143,8 @@ export function PointDeDepart({ origine, onChange, relocaliser = false, demander
               index.map((i) => i.commune),
               point,
             )
-            if (c !== undefined) poser({ type: 'position', point, pres: c[0] })
+            // Le nom de la commune vient plus tard : ce n'est pas un nouveau geste.
+            if (c !== undefined) poser({ type: 'position', point, pres: c[0] }, false)
           },
           () => undefined,
         )
@@ -151,7 +160,7 @@ export function PointDeDepart({ origine, onChange, relocaliser = false, demander
   useEffect(() => {
     if (!demander || dejaRelocalise.current) return
     dejaRelocalise.current = true
-    autourDeMoi()
+    autourDeMoi(true)
   }, [demander, autourDeMoi])
 
   useEffect(() => {
@@ -170,7 +179,7 @@ export function PointDeDepart({ origine, onChange, relocaliser = false, demander
     navigator.permissions
       .query({ name: 'geolocation' })
       .then((p) => {
-        if (p.state === 'granted') autourDeMoi()
+        if (p.state === 'granted') autourDeMoi(false)
         else setReprendre(true)
       })
       .catch(() => {
@@ -209,7 +218,9 @@ export function PointDeDepart({ origine, onChange, relocaliser = false, demander
         <button
           type="button"
           className="bouton-principal"
-          onClick={autourDeMoi}
+          onClick={() => {
+            autourDeMoi(true)
+          }}
           disabled={enCours}
           data-testid="autour-de-moi"
         >

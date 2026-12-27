@@ -3527,6 +3527,22 @@ WebKit garde l'échec d'un module d'un rechargement à l'autre : la carte coupé
 
 Un menu « Trajet » dans la partie « Y aller » : Google Maps et Plans reçoivent le mode documenté, Waze ne se propose qu'en voiture, et l'écran nomme l'application qui ne reçoit pas le choix. Sans choix, les liens d'avant. Aucun lien ne porte autre chose que la destination et le mode. Le choix n'est pas gardé.
 
+## S505 — Contraste élevé et couleurs forcées *(27/12, #276)*
+
+Sous « Augmenter le contraste », chaque texte fait 7:1 au moins, clair et sombre, page et pages statiques : jetons calculés par `tests/unit/contraste-eleve.test.ts`, rendu mesuré par axe. En couleurs forcées (Windows), les pastilles et les marqueurs gardent la couleur de leur catégorie, un raccourci actif se distingue, les boutons de zoom se voient.
+
+## S506 — Un build qui échoue dit pourquoi *(27/12, #442)*
+
+Vite appelle `closeBundle` même après un échec : deux plugins y lisaient un `dist/` absent, et leur erreur remplaçait le message de la garde. Ils se taisent quand rien n'a été écrit. En développement, un mot du mois modifié recharge la page.
+
+## S507 — Quitter un département *(27/12, #501)*
+
+Dans un département, choisir un départ, commune ou « Autour de moi », en fait sortir : la liste compte depuis ce départ. Un « Autour de moi » gardé et repris à l'ouverture laisse le département du lien. Le bouton qui lève les filtres nomme le département qu'il quitte.
+
+## S508 — L'itinéraire dit ce qu'il ne sait pas *(27/12, #298 point 2, #491)*
+
+Quand l'adresse est écrite mais que le point n'y est pas, « Y aller » prévient : l'itinéraire cherche une adresse qui n'est pas placée sur la carte. La tournée nomme les étapes concernées avant son lien Google Maps. La barre du navigateur prend la couleur de l'en-tête, uni depuis S454.
+
 ## S510 — La porte avant commit juge l'arbre du commit *(27/12)*
 
 Claude Code lance les crochets du dossier du projet, même quand la session travaille dans un worktree : la porte jugeait l'arbre d'origine, et le premier commit de S488 est passé sur la foi d'un autre code (deux tests rouges, vus ensuite par la CI). `.claude/hooks/crochet.mjs` lit le dossier de la commande et, si c'est un worktree du même dépôt, y lance ses outils. Story : `docs/stories/S510.md`.
