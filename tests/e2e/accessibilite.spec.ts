@@ -543,7 +543,7 @@ for (const largeur of [390, 1280]) {
     await page.setViewportSize({ width: largeur, height: 800 })
     await sansTuiles(page)
     await page.goto('/')
-    if (largeur < 900) await versLaCarte(page)
+    await versLaCarte(page)
     await expect(page.getByTestId('carte').locator('.marqueur-groupe').first()).toBeVisible()
     // Le plus grand : ouvert, il laisse assez de marqueurs pour que « le plus proche » se distingue.
     const id = await page.evaluate(() => {
@@ -578,7 +578,9 @@ test('S647, CA3 : de nouveaux résultats redessinent la carte sans perdre le foc
     await attente
     await r.continue()
   })
-  await page.goto('/')
+  // Pas « load » : Safari l'attend derrière la requête retenue.
+  await page.goto('/', { waitUntil: 'domcontentloaded' })
+  await versLaCarte(page)
   const premier = page.locator('.marqueur').first()
   await expect(premier).toBeVisible()
   await premier.evaluate((e: HTMLElement) => {
@@ -614,7 +616,9 @@ test('S647, CA3 : pendant que la carte se redessine, le focus est sur elle, et u
     await attente
     await r.continue()
   })
-  await page.goto('/')
+  // Pas « load » : Safari l'attend derrière la requête retenue.
+  await page.goto('/', { waitUntil: 'domcontentloaded' })
+  await versLaCarte(page)
   const premier = page.locator('.marqueur').first()
   await expect(premier).toBeVisible()
   // La carte prend le focus dès le retrait : la personne passe alors à la recherche.
@@ -640,6 +644,7 @@ test('S647, CA2 : un marqueur sans focus qui disparaît ne prend le focus à per
   await sansTuiles(page)
   await page.setViewportSize({ width: 1280, height: 800 })
   await page.goto('/')
+  await versLaCarte(page)
   await expect(page.getByTestId('carte').locator('.marqueur').first()).toBeVisible()
   const avant = await page.locator('.marqueur-groupe').first().getAttribute('data-groupe')
   const zoom = page.locator('.maplibregl-ctrl-zoom-in')

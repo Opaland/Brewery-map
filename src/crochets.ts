@@ -7,20 +7,34 @@ import { lirePreferences, type Note, type Visite } from './core/preferences'
   dépend pas du reste de l'écran, testé à l'étage « composants ».
 */
 
-const ecranLarge = () => window.matchMedia(ECRAN_LARGE).matches
-const suivreLaLargeur = (dire: () => void) => {
-  const requete = window.matchMedia(ECRAN_LARGE)
-  requete.addEventListener('change', dire)
-  // Safari, sur la CI, n'annonçait pas toujours le changement de la requête (S629, #250).
-  window.addEventListener('resize', dire)
-  return () => {
-    requete.removeEventListener('change', dire)
-    window.removeEventListener('resize', dire)
-  }
-}
-/** L'écran a-t-il la largeur d'un ordinateur ? Relu à l'abonnement : un changement survenu entre-temps n'est pas perdu (S629). */
-export function useEcranLarge(): boolean {
-  return useSyncExternalStore(suivreLaLargeur, ecranLarge)
+export const ecranLarge = () => window.matchMedia(ECRAN_LARGE).matches
+/**
+ * L'écran a-t-il la largeur d'un ordinateur ? Relu à l'abonnement : un
+ * changement survenu depuis le premier rendu n'est pas perdu (S629, #250). Et
+ * relu à chaque `resize`, au cas où la requête n'annoncerait pas le sien.
+ * `aLElargissement` : à chaque passage de l'étroit au large.
+ */
+export function useEcranLarge(aLElargissement?: () => void): boolean {
+  const [large, setLarge] = useState(ecranLarge)
+  const connu = useRef(large)
+  useEffect(() => {
+    const suivre = () => {
+      const l = ecranLarge()
+      if (l === connu.current) return
+      connu.current = l
+      setLarge(l)
+      if (l) aLElargissement?.()
+    }
+    const requete = window.matchMedia(ECRAN_LARGE)
+    requete.addEventListener('change', suivre)
+    window.addEventListener('resize', suivre)
+    suivre()
+    return () => {
+      requete.removeEventListener('change', suivre)
+      window.removeEventListener('resize', suivre)
+    }
+  }, [aLElargissement])
+  return large
 }
 
 /** En ligne, et prête hors ligne (un service worker actif : précache complet, public/sw.js). */

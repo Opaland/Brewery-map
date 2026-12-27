@@ -457,3 +457,18 @@ test.describe('le défilement vers le focus (S379)', () => {
     expect(await appels(page)).not.toContain('carte')
   })
 })
+
+test('S629 : tablette tournée deux fois, les filtres se rouvrent à chaque passage à la grande largeur', async ({ page }) => {
+  await page.setViewportSize({ width: 1200, height: 800 })
+  await sansTuiles(page)
+  await page.goto('/')
+  const repli = page.getByTestId('plus-de-filtres')
+  await expect(repli).toHaveJSProperty('open', true)
+  await repli.locator('summary').first().click()
+  await expect(repli).toHaveJSProperty('open', false)
+  await page.setViewportSize({ width: 390, height: 800 })
+  await expect(page.getByTestId('barre-ecrans')).toBeVisible()
+  await expect(repli).toHaveJSProperty('open', false)
+  await page.setViewportSize({ width: 1200, height: 800 })
+  await expect(repli).toHaveJSProperty('open', true)
+})

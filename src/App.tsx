@@ -4,7 +4,7 @@ import { compterApercu } from './core/apercu'
 import { AideDifferee } from './AideDifferee'
 import { flushSync } from 'react-dom'
 import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
-import { useCarnetEntreOnglets, useConnexion, useEcranLarge, useHauteurBarre, useHauteurEcrans, useListeApresFiltre, useMinute } from './crochets'
+import { ecranLarge, useCarnetEntreOnglets, useConnexion, useEcranLarge, useHauteurBarre, useHauteurEcrans, useListeApresFiltre, useMinute } from './crochets'
 import { compterTypes, type TypeCherche } from './core/bieres'
 import { CATEGORIES, ORDRE_CATEGORIES, RACCOURCIS_CATEGORIES, raccourciActif, seulementSurPlace, type Raccourci } from './core/categories'
 import { chargerSuite, FICHES_PREMIER_ECRAN } from './core/donnees'
@@ -437,11 +437,9 @@ export function App({
   // brasserie était à 2,1 écrans). Ouverts sur ordinateur, où ils tiennent
   // à côté du départ, et à l'ouverture si l'un d'eux est actif : un filtre
   // réglé ne se cache pas dès l'arrivée.
-  const large = useEcranLarge()
-  const [repli, setRepli] = useState(() => ({
-    large,
-    ouvert:
-      large ||
+  const [filtresOuverts, setFiltresOuverts] = useState(
+    () =>
+      ecranLarge() ||
       ini.favorisSeulement ||
       raccourci === 'favoris' ||
       ini.pasVisitees ||
@@ -449,11 +447,14 @@ export function App({
       ini.type !== undefined ||
       ini.categories.length < ORDRE_CATEGORIES.length ||
       (couche !== null && !ini.avecOsm),
-  }))
+  )
   // Passé à 900 px de large (tablette tournée), le repli s'ouvre : les
-  // filtres y tiennent à côté du départ (revue adverse S29). Déduit, pas posé
-  // pendant le rendu : React gardait alors une largeur périmée (S629).
-  const filtresOuverts = repli.ouvert || (large && !repli.large)
+  // filtres y tiennent à côté du départ (revue adverse S29). À chaque
+  // passage, pas une fois (S629).
+  const ouvrirLesFiltres = useCallback(() => {
+    setFiltresOuverts(true)
+  }, [])
+  const large = useEcranLarge(ouvrirLesFiltres)
   // Les écrans du téléphone (S495, #342) : la liste, la carte ou le carnet,
   // un à la fois sous 900 px ; au-delà, tout est montré et la barre n'existe
   // pas. L'écran n'est pas gardé d'une visite à l'autre.
@@ -1814,7 +1815,7 @@ export function App({
           className="plus-de-filtres"
           open={filtresOuverts}
           onToggle={(e) => {
-            setRepli({ large, ouvert: e.currentTarget.open })
+            setFiltresOuverts(e.currentTarget.open)
           }}
           data-testid="plus-de-filtres"
         >
