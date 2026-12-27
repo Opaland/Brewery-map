@@ -5,6 +5,8 @@ import { BRIGNAIS, distanceKm, kmFr, type Point } from './distance'
 import { formaterCreneaux } from './horaires'
 import { adresseDeRue } from './fiche'
 import { departementDuCodePostal } from './code-postal'
+import { identifiantDAdresse } from './adresse-de-page'
+import { identifiantDeFiche } from './identifiant'
 import {
   brasserieObjetSchema,
   brasserieSchema,
@@ -65,6 +67,9 @@ const changementsSchema = brasserieObjetSchema
   // « osm » est la précision des fiches venues d'OpenStreetMap (S14, S25), pas
   // une position qu'un vérificateur affirme (revue adverse S54).
   .refine((c) => c.coordPrecision !== 'osm', { error: '« osm » est réservé aux fiches venues d’OpenStreetMap' })
+  // L'`id` (S492) se donne seul : glissé dans une autre proposition, il
+  // passerait sous les sources et l'extrait d'une autre affirmation.
+  .refine((c) => c.id === undefined || Object.keys(c).length === 1, { error: 'un identifiant se propose seul' })
 
 export const propositionSchema = z
   .object({
@@ -104,6 +109,8 @@ export const ajoutSchema = z
   .refine((a) => brasserieSchema.safeParse({ ...a.fiche, verifieLe: a.verifieLe }).success, {
     error: 'la fiche ajoutée ne passe pas le schéma d’une brasserie',
   })
+  // L'`id` n'est pas une affirmation du vérificateur (S492) : il se calcule à l'entrée.
+  .refine((a) => a.fiche.id === undefined, { error: 'une fiche nouvelle ne porte pas d’identifiant : il lui est donné à son entrée dans data/' })
   // Le centre IGN cite sa requête de commune, comme pour une proposition (S269).
   .refine((a) => a.fiche.coordPrecision !== 'centre' || a.sources.some(estUneRequeteDeCommune), {
     error: 'une fiche nouvelle au centre IGN cite une requête de commune au géocodeur (type=municipality)',
@@ -203,12 +210,25 @@ export const lotSchema = z
     retraits: z.array(retraitSchema).optional(),
   })
   .strict()
-  .refine((l) => l.revues === undefined || l.propositions.every((p) => l.revues?.includes(p.n)), {
+  .refine((l) => l.revues === undefined || l.propositions.every((p) => donneUnIdentifiant(p) || l.revues?.includes(p.n)), {
     error: 'chaque fiche proposée figure dans « revues »',
   })
 
 export type Proposition = z.infer<typeof propositionSchema>
 export type Lot = z.infer<typeof lotSchema>
+
+/**
+ * Une proposition qui ne fait que donner son `id` à une fiche (S492) :
+ * personne n'a relu la fiche, elle ne compte donc pas parmi les « revues ».
+ */
+export function donneUnIdentifiant(p: { changements: { id?: string | undefined } }): boolean {
+  return p.changements.id !== undefined
+}
+
+/** Les fiches qu'un lot a revues : son champ `revues`, ou à défaut ses propositions, hors celles qui ne donnent qu'un `id`. */
+export function revuesDuLot(lot: Pick<Lot, 'propositions' | 'revues'>): string[] {
+  return lot.revues ?? lot.propositions.filter((p) => !donneUnIdentifiant(p)).map((p) => p.n)
+}
 
 /**
  * Les numéros d'un lot : ses propositions, puis ses fiches nouvelles, puis
@@ -252,11 +272,12 @@ export function lireLot(
  * Les champs qui portent leur propre date de lecture. Changés seuls, ils ne
  * datent pas la fiche : sa « Vérifiée le » couvre ce qui n'a pas de date à
   * soi — statut, confiance, note, source, adresse, bières (docs/DONNEES.md).
- * Une position seule non plus (S52) : la catégorie n'a pas été revue.
+ * Une position seule non plus (S52) : la catégorie n'a pas été revue. Un
+ * `id` non plus (S492) : personne n'a relu la fiche.
  * Revue métier S11 : un téléphone ajouté faisait lire « vérifiée le 16/10 »
  * sur une catégorie que personne n'avait revue.
  */
-const DATES_PROPRES = new Set(['contact', 'horaires', 'lat', 'lon', 'coordPrecision'])
+const DATES_PROPRES = new Set(['contact', 'horaires', 'lat', 'lon', 'coordPrecision', 'id'])
 
 /**
  * Le fichier qui résulterait des propositions acceptées (numérotées à partir
@@ -290,8 +311,12 @@ export function appliquerLot(
   const parNom = new Map<string, Proposition>()
   lot.propositions.forEach((p, i) => {
     if (!acceptees.has(i + 1)) return
-    if (!brasseries.some((b) => b.n === p.n)) {
+    const visee = brasseries.find((b) => b.n === p.n)
+    if (visee === undefined) {
       erreurs.push(`proposition ${String(i + 1)} : aucune fiche « ${p.n} »`)
+    } else if (donneUnIdentifiant(p) && visee.id !== undefined) {
+      // Figé (S492, Cédric le 26/12 : « jamais recalculé »).
+      erreurs.push(`proposition ${String(i + 1)} : « ${p.n} » a déjà son identifiant (${visee.id}), qui ne change jamais`)
     } else if (parNom.has(p.n)) {
       erreurs.push(`proposition ${String(i + 1)} : « ${p.n} » est déjà visée par une autre acceptée`)
     } else {
@@ -311,6 +336,14 @@ export function appliquerLot(
     else if (parNom.has(r.n) || retires.has(r.n) || nomsAjoutes.has(r.n)) erreurs.push(`proposition ${String(numero)} : « ${r.n} » est déjà visée par une autre acceptée`)
     else retires.add(r.n)
   })
+  // Un nom sans lettre ni chiffre ne donnerait que « 69-lyon » pour `id`
+  // (revue adverse S492) : la fiche est refusée, nommée.
+  ajouts.forEach((a, i) => {
+    const numero = lot.propositions.length + i + 1
+    if (acceptees.has(numero) && identifiantDAdresse(a.fiche.n) === '') {
+      erreurs.push(`proposition ${String(numero)} (${a.fiche.n}) : ce nom ne donne aucun identifiant`)
+    }
+  })
   if (erreurs.length > 0) return { ok: false, erreurs }
 
   const modifiees = brasseries.filter((b) => !retires.has(b.n)).map((b) => {
@@ -323,9 +356,21 @@ export function appliquerLot(
     return { ...b, ...p.changements, ...km, ...(dateeFiche ? { verifieLe: p.verifieLe } : {}) }
   })
   // Les ajouts acceptés vont en fin de fichier : aucune ligne existante ne bouge.
+  // Dès que le fichier porte des `id` (S492), une fiche qui entre reçoit le
+  // sien ; avant le lot des identifiants, le rejeu de la garde n'en pose aucun.
+  const avecIdentifiants = modifiees.length > 0 && modifiees.every((b) => b.id !== undefined)
+  // Les `id` des fiches que ce lot retire restent pris : une homonyme qui
+  // entre avec lui n'hérite pas de leur adresse (revue adverse S492).
+  const pris = new Set([...brasseries, ...modifiees].flatMap((b) => (b.id === undefined ? [] : [b.id])))
   const nouvelles = ajouts
     .filter((_, i) => acceptees.has(lot.propositions.length + i + 1))
-    .map((a) => ({ ...a.fiche, verifieLe: a.verifieLe }))
+    .map((a) => {
+      const fiche = { ...a.fiche, verifieLe: a.verifieLe }
+      if (!avecIdentifiants) return fiche
+      const id = identifiantDeFiche(fiche, pris)
+      pris.add(id)
+      return { id, ...fiche }
+    })
   const resultat = [...modifiees, ...nouvelles]
   const v = validerBrasseries(resultat)
   if (!v.ok) {
@@ -840,7 +885,7 @@ export function revuesDesFichiers(
       erreurs.push(`${nom} : lot invalide (${l.error.issues.map((i) => i.message).join(' ; ')})`)
       continue
     }
-    ajouter(nom, l.data.revues ?? l.data.propositions.map((p) => p.n))
+    ajouter(nom, revuesDuLot(l.data))
   }
   return erreurs.length > 0 ? { ok: false, erreurs } : { ok: true, revues }
 }

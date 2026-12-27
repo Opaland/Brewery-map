@@ -1,6 +1,6 @@
 import { TYPES_BIERE } from './bieres'
 import { CATEGORIES } from './categories'
-import { ADRESSE_PUBLIQUE, cheminDeBrasserie, echapper, gabaritDePage, type PageEcrite } from './pages'
+import { ADRESSE_PUBLIQUE, cheminDeBrasserie, echapper, gabaritDePage, identifiantPublie, type PageEcrite } from './pages'
 import type { Brasserie } from './schema'
 
 /**
@@ -13,7 +13,7 @@ import type { Brasserie } from './schema'
  * - ni téléphone, ni numéro cité dans une note : 184 des 469 numéros de
  *   `data/` sont des portables le 26/12 ; ils restent lisibles fiche par
  *   fiche, pas dans un fichier fait pour être copié en masse ;
- * - pas d'identifiant promis stable (#192) : l'adresse de la page suffit ;
+ * - l'`id` figé de chaque fiche (S492, #192), qu'un réutilisateur peut garder ;
  * - la date est celle de la lecture la plus récente, pas celle du build :
  *   les mêmes données rendent le même fichier.
  */
@@ -53,6 +53,8 @@ export function sansNumero(texte: string): string {
 }
 
 export interface FicheOuverte {
+  /** Donné une fois, jamais recalculé (S492). */
+  id: string
   nom: string
   commune: string
   departement: string
@@ -82,6 +84,7 @@ export interface FicheOuverte {
 
 export function ficheOuverte(b: Brasserie): FicheOuverte {
   return {
+    id: identifiantPublie(b),
     nom: b.n,
     commune: b.c,
     departement: b.d,
@@ -109,7 +112,7 @@ export function ficheOuverte(b: Brasserie): FicheOuverte {
             verifie_le: verifieLe,
           })),
     fermee: b.fermee === undefined ? null : { source: b.fermee.source, verifie_le: b.fermee.verifieLe },
-    page: `${ADRESSE_PUBLIQUE}${cheminDeBrasserie(b.n)}`,
+    page: `${ADRESSE_PUBLIQUE}${cheminDeBrasserie(b)}`,
   }
 }
 
@@ -162,6 +165,7 @@ export function celluleCsv(valeur: string | number | null): string {
 
 /** Les colonnes du CSV : une ligne par fiche, à plat. Les horaires détaillés sont dans le JSON. */
 const COLONNES: readonly { nom: string; de: (f: FicheOuverte) => string | number | null }[] = [
+  { nom: 'id', de: (f) => f.id },
   { nom: 'nom', de: (f) => f.nom },
   { nom: 'commune', de: (f) => f.commune },
   { nom: 'departement', de: (f) => f.departement },
@@ -196,6 +200,7 @@ export function exportCsv(fiches: readonly Brasserie[]): string {
 
 const CHAMPS: readonly (readonly [string, string])[] = [
   ['version, date', 'en tête du JSON et du GeoJSON : la version de ces champs (elle change si un champ change de nom ou de sens), et le jour de la lecture la plus récente, toutes fiches confondues. Ce n’est pas le jour de publication'],
+  ['id', 'l’identifiant de la fiche, donné une fois : il reste le même si la brasserie change de nom ou de commune'],
   ['nom, commune, departement, adresse', 'comme sur la fiche. Le département est un code, à lire comme un texte : « 01 », « 2A »'],
   ['latitude, longitude, precision', 'le point de la carte, et ce qu’il vaut : « address », à l’adresse vérifiée ; « centre », au centre de la commune selon l’IGN, pas à l’adresse de la brasserie ; « commune », approximatif, parfois à plusieurs kilomètres du lieu'],
   ['categorie, categorie_libelle', `0 : « ${CATEGORIES[0]} » ; 1 : « ${CATEGORIES[1]} » ; 2 : « ${CATEGORIES[2]} » ; 3 : « ${CATEGORIES[3]} » ; 4 : « ${CATEGORIES[4]} »`],
@@ -207,7 +212,7 @@ const CHAMPS: readonly (readonly [string, string])[] = [
   ['bieres', `les bières citées par une source. JSON : type, libelle, url ; CSV : les types, séparés par « ; ». Types : ${TYPES_BIERE.map((ty) => ty.type).join(', ')}`],
   ['horaires', 'JSON et GeoJSON seulement ; CSV : « horaires_connus », oui ou non. Voir « Lire les horaires » plus bas'],
   ['fermee', 'la source et la date d’une fermeture ; vide pour une brasserie en activité'],
-  ['page', 'la page de la brasserie. Son adresse peut encore changer : ne la prenez pas pour un identifiant'],
+  ['page', 'la page de la brasserie, à l’adresse de son identifiant'],
 ]
 
 export function pageDesDonnees(fiches: readonly Brasserie[]): string {

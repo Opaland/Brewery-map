@@ -74,7 +74,13 @@ test('S399 : « Y aller » mène à la partie Y aller, qui garde le choix de l�
   const retour = page.getByTestId('y-aller-retour')
   await expect(retour).toHaveText('Pensez au retour : prévoyez qui conduit, ou prenez les transports.')
   await expect(retour).toBeInViewport()
-  expect((await retour.boundingBox())?.y ?? Infinity).toBeLessThan((await page.getByTestId('fiche-y-aller').locator('a').first().boundingBox())?.y ?? -Infinity)
+  // Les deux positions dans la même image : lues l'une après l'autre pendant le
+  // défilement animé, elles se croisaient (6 échecs sur 8, vu le 27/12).
+  const ecart = await page.getByTestId('fiche-y-aller').evaluate((partie) => {
+    const haut = (e: Element | null | undefined) => e?.getBoundingClientRect().top ?? NaN
+    return haut(partie.querySelector('a')) - haut(document.querySelector('[data-testid="y-aller-retour"]'))
+  })
+  expect(ecart).toBeGreaterThan(0)
   const apres = await page.getByTestId('fiche-y-aller').locator('a').evaluateAll((as) => as.map((a) => a.getAttribute('href')))
   expect(apres).toEqual(avant)
   expect(apres.length).toBeGreaterThan(1)
