@@ -6,7 +6,7 @@ import { JOURS_DE_TOURNEE, joursDeLaTournee } from './core/tournee'
 import { useMinute } from './crochets'
 import { langueCourante, t } from './i18n'
 
-/** Ce que le fichier contient (Léa) ; `MesFavoris.tsx` le montre avant les boutons. */
+/** Ce que le fichier contient (Léa) ; `CarnetGarde.tsx` le montre avant les boutons. */
 export function AideGpx({ etapes }: { etapes: readonly Brasserie[] }) {
   const horsAdresse = etapesHorsAdresse(etapes)
   return (

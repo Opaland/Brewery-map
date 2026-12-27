@@ -278,6 +278,11 @@ export function numerosCites(texte: string): string[] {
   return [...new Set(enPaires)]
 }
 
+/** Le texte sans ses numéros, pour ce qui part dans une issue publique (S721, même choix que S500). */
+export function sansNumeros(texte: string): string {
+  return texte.replace(MOTIF_DU_NUMERO, '(numéro non recopié)')
+}
+
 /**
  * Les numéros cités qu'on peut proposer d'appeler : les mêmes, hors 08,
  * comme `contact.tel` (revue adverse S382 : pas de lien vers un numéro

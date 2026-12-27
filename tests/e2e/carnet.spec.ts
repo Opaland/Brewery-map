@@ -378,3 +378,15 @@ test('S561 (CA3) : un favori sans visite ne fait pas dire « votre carnet est vi
   await expect(page.getByTestId('compte')).toContainText('Aucune visite ni note pour l’instant')
   await expect(page.getByTestId('compte')).not.toContainText('carnet')
 })
+
+test('« Quand ? » sur samedi : le carnet dit samedi, comme la liste (S721, #531)', async ({ page }) => {
+  const ligne = page.locator('button.ligne').filter({ hasText: /Ouvert|Fermé/ }).first()
+  const nom = (await ligne.getAttribute('data-nom')) ?? ''
+  await ligne.click()
+  await page.getByTestId('bouton-favori').click()
+  await ouvrirFiltres(page)
+  await page.getByTestId('moment-sam').check()
+  await versLeCarnet(page)
+  const entree = page.getByTestId('carnet-entree').filter({ hasText: nom })
+  await expect(entree.getByTestId('carnet-etat')).toContainText(/Samedi|Horaires à lire/)
+})

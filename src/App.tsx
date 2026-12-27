@@ -5,7 +5,8 @@ import { AideDifferee } from './AideDifferee'
 import { flushSync } from 'react-dom'
 import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { ecranLarge, useCarnetEntreOnglets, useConnexion, useEcranLarge, useHauteurBarre, useHauteurEcrans, useListeApresFiltre, useMinute } from './crochets'
-import { compterTypes, type TypeCherche } from './core/bieres'
+import { compterTypes, TYPES_BIERE, type TypeCherche } from './core/bieres'
+import { typeTape } from './core/styles-de-biere'
 import { CATEGORIES, ORDRE_CATEGORIES, RACCOURCIS, RACCOURCIS_CATEGORIES, raccourciActif, seulementSurPlace, type Raccourci } from './core/categories'
 import { chargerSuite, FICHES_PREMIER_ECRAN } from './core/donnees'
 import type { LieuTape } from './core/tournures'
@@ -75,10 +76,8 @@ import { MiseAJour } from './MiseAJour'
 import { LimiteDeChargement } from './LimiteDeChargement'
 import { Icone } from './Icone'
 import { Liste } from './Liste'
-import { CarnetGarde, MesFavoris } from './MesFavoris'
-import { MonCarnet } from './MonCarnet'
+import { MesFavoris } from './MesFavoris'
 import { PointDeDepart } from './PointDeDepart'
-import { Sauvegarde } from './Sauvegarde'
 import { appliquerTheme } from './theme'
 import { oublierLesTuiles } from './cacheTuiles'
 import type { Stockage } from './stockage'
@@ -87,6 +86,10 @@ import { rechargerLaPage } from './recharger'
 // L'affichette et son QR (S38) : chargés au premier clic, hors du chemin
 // d'ouverture (revue adverse S38 : ~57 ko de source dans le paquet principal).
 const AffichetteDifferee = lazy(() => import('./Affichette'))
+// L'écran « Mon carnet » (S721) : hors du premier écran, demandé dès l'ouverture
+// pour que la barre du bas le trouve prêt.
+const chargerCarnet = () => import('./EcranCarnet')
+const EcranCarnet = lazy(chargerCarnet)
 
 
 
@@ -462,6 +465,10 @@ export function App({
   const [ecran, setEcran] = useState<Ecran>(() => ecranDeLEtat(window.history.state) ?? 'liste')
   const titreCarte = useRef<HTMLHeadingElement>(null)
   const titreCarnet = useRef<HTMLHeadingElement>(null)
+  useEffect(() => {
+    // Sans réseau ni copie : le message du carnet le dira.
+    chargerCarnet().catch(() => undefined)
+  }, [])
   // Le défilement de chaque écran, rendu quand on y revient ; et le titre à
   // focaliser après un changement fait par la barre (clavier, lecteur d'écran).
   const defilements = useRef<Record<Ecran, number>>({ liste: 0, carte: 0, carnet: 0 })
@@ -759,6 +766,9 @@ export function App({
   // tant qu'aucun départ n'est choisi, et à partir de trois lettres.
   const texteCompare = normaliser(texte)
   const peutProposerUnDepart = sansDep && texteCompare.length >= 3
+  // « ipa » tapé seul mène au filtre par type (S721, #549).
+  const typeNomme = typeTape(texte)
+  const typePropose = typeNomme === type ? undefined : TYPES_BIERE.find((ty) => ty.type === typeNomme && (nbParType.get(ty.type) ?? 0) > 0)
   // Les communes des brasseries cherchées, couche OpenStreetMap comprise :
   // « Quimper » n'a pas de fiche vérifiée, Quimperlé a un point (#463).
   const communeDUneBrasserie = peutProposerUnDepart && cherchees.some((b) => normaliser(b.c).startsWith(texteCompare))
@@ -1399,41 +1409,49 @@ export function App({
   // repli de l'accueil : qui n'avait jamais choisi de départ y retrouve ce
   // qu'il a gardé, et un téléphone neuf y ouvre une sauvegarde (revue adverse S488).
   const monCarnet = (
-    <MonCarnet
-      entrees={entreesCarnet}
-      depart={sansDep ? undefined : libelleOrigine(origine)}
-      // Un chargement en échec n'attend plus rien : sinon « Votre carnet arrive… » restait pour toujours.
-      pret={suite.etat !== 'attente' && osm.etat !== 'attente'}
-      titre={titreCarnet}
-      onListe={telephone && !accueil ? () => { montrer('liste') } : undefined}
-      onVoir={voirDepuisLeCarnet}
+    <LimiteDeChargement
+      secours={
+        <p role="alert" data-testid="carnet-absent">
+          {t('Votre carnet n’a pas pu se charger (connexion, ou nouvelle version publiée) : rechargez la page.')}
+        </p>
+      }
     >
-      <CarnetGarde
-        orphelins={orphelins}
-        onRetirerOrphelins={retirerOrphelins}
-        carnetOrphelins={carnetOrphelins}
-        onRetirerCarnetOrphelins={retirerCarnetOrphelins}
-        stockageDisponible={stockage.disponible}
-        versionFuture={stockage.versionFuture}
-        montre={accueil ? carnetDeplie : !cache('carnet')}
-        onEffacer={toutEffacer}
-        tournee={tournee}
-        fichesFavorites={fichesFavorites}
-      >
-        {/* Changer d'appareil (S37) : un fichier, aucun serveur. Replié
-            avec ce qui est gardé : ouvert, il repoussait la liste sous
-            le premier écran d'ordinateur (porte, 904 px pour 800). */}
-        <Sauvegarde
-          actuelles={garde}
-          onReprendre={(p) => {
-            setFavoris(p.favoris)
-            setVisites(p.visites)
-            setNotes(p.notes)
-            if (aDesDonneesPersonnelles(p)) stockage.proteger()
+      <Suspense fallback={null}>
+        <EcranCarnet
+          carnet={{
+            entrees: entreesCarnet,
+            moment,
+            depart: sansDep ? undefined : libelleOrigine(origine),
+            // Un chargement en échec n'attend plus rien : sinon « Votre carnet arrive… » restait pour toujours.
+            pret: suite.etat !== 'attente' && osm.etat !== 'attente',
+            titre: titreCarnet,
+            onListe: telephone && !accueil ? () => { montrer('liste') } : undefined,
+            onVoir: voirDepuisLeCarnet,
+          }}
+          garde={{
+            orphelins,
+            onRetirerOrphelins: retirerOrphelins,
+            carnetOrphelins,
+            onRetirerCarnetOrphelins: retirerCarnetOrphelins,
+            stockageDisponible: stockage.disponible,
+            versionFuture: stockage.versionFuture,
+            montre: accueil ? carnetDeplie : !cache('carnet'),
+            onEffacer: toutEffacer,
+            tournee,
+            fichesFavorites,
+          }}
+          sauvegarde={{
+            actuelles: garde,
+            onReprendre: (p) => {
+              setFavoris(p.favoris)
+              setVisites(p.visites)
+              setNotes(p.notes)
+              if (aDesDonneesPersonnelles(p)) stockage.proteger()
+            },
           }}
         />
-      </CarnetGarde>
-    </MonCarnet>
+      </Suspense>
+    </LimiteDeChargement>
   )
 
   return (
@@ -1623,6 +1641,22 @@ export function App({
                   data-testid="voir-departement"
                 >
                   {t('Voir le département {dep}', { dep: libelleDepartement(departementCherche) })}
+                </button>
+              </div>
+            </div>
+          )}
+          {typePropose !== undefined && (
+            <div className="champ-aide" data-testid="type-tape">
+              <div className="depart-actions">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setType(typePropose.type)
+                    setTexte('')
+                    focusApresGeste(recherche.current)
+                  }}
+                >
+                  {t('Filtrer par type : {type}', { type: t(typePropose.libelle) })}
                 </button>
               </div>
             </div>

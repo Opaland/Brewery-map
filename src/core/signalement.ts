@@ -1,6 +1,6 @@
 import { TYPES_BIERE, typeADire } from './bieres'
 import { CATEGORIES } from './categories'
-import { numerosAppelables, phraseConfiance } from './fiche'
+import { numerosAppelables, phraseConfiance, sansNumeros } from './fiche'
 import type { Brasserie } from './schema'
 
 /**
@@ -92,6 +92,11 @@ function lesBieres(bieres: readonly string[], dites: number): string {
 /** Au moins ce nombre de caractères reste d'un champ coupé : assez pour le reconnaître. */
 const COUPE_MIN = 8
 
+/** La note recopiée s'arrête là : de quoi reconnaître la phrase fausse, sans manger l'URL (S721). */
+const NOTE_MAX = 200
+/** Raccourcie jusque-là quand le lien déborde ; en dessous, elle part. */
+const NOTE_MIN = 60
+
 /** Coupé par caractères (pas par unités UTF-16 : un emoji n'est pas coupé en deux). */
 function couper(texte: string, longueur: number): string {
   const car = Array.from(texte)
@@ -107,7 +112,11 @@ function couper(texte: string, longueur: number): string {
 export function lienSignalement(b: Brasserie): string {
   // Tous les champs recopiés, y compris ceux que le schéma borne déjà
   // (département, date) : la garde ne dépend pas de lui.
-  const champs: Record<'n' | 'c' | 'd' | 'addr' | 'src' | 'verifie' | 'fermee', string> = {
+  // D'où viennent les horaires affichés : ce qu'une brasserie vient le plus souvent corriger (S721, #439).
+  const horaires = (Array.isArray(b.horaires) ? b.horaires : []).map((bloc) => `lus sur ${bloc.source} le ${bloc.verifieLe}`)
+  const champs: Record<'n' | 'c' | 'd' | 'addr' | 'src' | 'verifie' | 'fermee' | 'note' | 'horaires', string> = {
+    note: typeof b.note === 'string' && b.note !== '' ? couper(sansNumeros(b.note), NOTE_MAX) : 'aucune',
+    horaires: horaires.length === 0 ? 'aucun' : [...new Set(horaires)].join(' ; '),
     n: b.n,
     c: b.c,
     d: b.d,
@@ -143,6 +152,8 @@ export function lienSignalement(b: Brasserie): string {
           )} »`,
           ]),
       `- Point sur la carte : ${PRECISION[b.coordPrecision]}`,
+      ...(champs.note === '' ? [] : [`- Note affichée : ${champs.note}`]),
+      ...(champs.horaires === '' ? [] : [`- Horaires affichés : ${champs.horaires}`]),
       // S500 (#439) : ce qu'une brasserie vient aussi corriger. Le téléphone
       // n'est pas recopié : une issue est publique et durable, et une partie
       // des numéros sont des portables (même choix que les données ouvertes, S408).
@@ -154,6 +165,18 @@ export function lienSignalement(b: Brasserie): string {
     return lien(`Signalement : ${champs.n} (${champs.c})`, `${fiche}\n\n${QUESTIONS}\n`)
   }
   let url = construire()
+  // Ce qui s'ajoute depuis S721 cède avant le reste : la note se raccourcit,
+  // puis les deux lignes partent, et les bières comme la source gardent la
+  // place qu'elles avaient.
+  while (url.length > LONGUEUR_MAX_URL && Array.from(champs.note).length > NOTE_MIN) {
+    champs.note = couper(champs.note, Math.max(NOTE_MIN, Math.floor(Array.from(champs.note).length * 0.7)))
+    url = construire()
+  }
+  if (url.length > LONGUEUR_MAX_URL) {
+    champs.note = ''
+    champs.horaires = ''
+    url = construire()
+  }
   // Les bières d'abord, entières et par la fin, en disant combien restent sur
   // la fiche : une source coupée est un lien mort (revues S500).
   while (url.length > LONGUEUR_MAX_URL && dites > 0) {

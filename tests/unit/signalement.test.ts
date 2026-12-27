@@ -227,3 +227,25 @@ describe('S500 (#439) : l’issue recopie les bières, pas le téléphone', () =
     expect(corps(B)).toMatch(/par exemple[^)]*bière/)
   })
 })
+
+describe('S721 (#439) : la note et la source des horaires sont recopiées', () => {
+  const corpsDe = (b: Brasserie) => new URL(lienSignalement(b)).searchParams.get('body') ?? ''
+  it('la note, coupée à 200 caractères, et d’où viennent les horaires', () => {
+    const b = {
+      ...B,
+      note: 'Bar le samedi. '.repeat(30),
+      horaires: [{ nature: 'accueil', sam: [['15:00', '19:00']], source: 'https://exemple.fr/horaires', verifieLe: '2026-12-01' }],
+    } as unknown as Brasserie
+    const corps = corpsDe(b)
+    const note = corps.split('\n').find((l) => l.startsWith('- Note affichée : ')) ?? ''
+    expect(note).toContain('Bar le samedi.')
+    expect(Array.from(note).length).toBeLessThanOrEqual('- Note affichée : '.length + 200)
+    expect(corps).toContain('- Horaires affichés : lus sur https://exemple.fr/horaires le 2026-12-01')
+    expect(lienSignalement(b).length).toBeLessThanOrEqual(LONGUEUR_MAX_URL)
+  })
+  it('sans note ni horaires : il le dit', () => {
+    const corps = corpsDe({ ...B, note: '', horaires: undefined })
+    expect(corps).toContain('- Note affichée : aucune')
+    expect(corps).toContain('- Horaires affichés : aucun')
+  })
+})
