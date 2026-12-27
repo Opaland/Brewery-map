@@ -1,0 +1,119 @@
+{
+ "candidat": "sirene:949580955",
+ "ajout": {
+  "fiche": {
+   "n": "La Brass'Potes",
+   "c": "Laveline-devant-Bruyères",
+   "d": "88",
+   "lat": 48.18208,
+   "lon": 6.7549,
+   "km": 317.5,
+   "cat": 1,
+   "conf": "solide",
+   "note": "Brasserie avec taproom : les bières sont proposées en bouteilles ou à la dégustation à la brasserie, les jeudi, vendredi et samedi de 17 h à 21 h 30 d’après son site.",
+   "addr": "8 rue de la Vologne, 88600 Laveline-devant-Bruyères",
+   "src": "https://www.labrasspotes.fr/",
+   "coordPrecision": "address",
+   "beers": [
+    {
+     "type": "blonde",
+     "libelle": "James Blonde",
+     "url": "https://untappd.com/b/la-brass-potes-james-blonde/5701384"
+    },
+    {
+     "type": "ipa",
+     "libelle": "Houbl'ipa",
+     "url": "https://untappd.com/b/la-brass-potes-houbl-ipa/5883662"
+    },
+    {
+     "type": "ambree",
+     "libelle": "Ambre Solaire",
+     "url": "https://untappd.com/b/la-brass-potes-ambre-solaire/5737594"
+    },
+    {
+     "type": "blanche",
+     "libelle": "Nuit Blanche",
+     "url": "https://untappd.com/b/la-brass-potes-nuit-blanche/5647254"
+    },
+    {
+     "type": "autre",
+     "libelle": "Calc’eus’Tete (Belgian Tripel)",
+     "url": "https://untappd.com/b/la-brass-potes-clac-eus-tete/5883731"
+    },
+    {
+     "type": "ipa",
+     "libelle": "été Phémère",
+     "url": "https://untappd.com/b/la-brass-potes-ete-phemere/5883599"
+    },
+    {
+     "type": "autre",
+     "libelle": "Framboisine (Fruit Beer)",
+     "url": "https://untappd.com/b/la-brass-potes-framboisine/6808614"
+    },
+    {
+     "type": "autre",
+     "libelle": "Hivernatus (Winter Ale)",
+     "url": "https://untappd.com/b/la-brass-potes-hivernatus/6109777"
+    },
+    {
+     "type": "ambree",
+     "libelle": "Automn'ambule",
+     "url": "https://untappd.com/b/la-brass-potes-automn-ambule/6238328"
+    },
+    {
+     "type": "autre",
+     "libelle": "Printanière (Märzen)",
+     "url": "https://untappd.com/b/la-brass-potes-printaniere/6371828"
+    },
+    {
+     "type": "blonde",
+     "libelle": "Brassin Des Pupilles",
+     "url": "https://untappd.com/b/la-brass-potes-brassin-des-pupilles/6355686"
+    }
+   ],
+   "contact": {
+    "tel": "06 76 58 68 11",
+    "site": "https://www.labrasspotes.fr/",
+    "source": "https://www.labrasspotes.fr/",
+    "verifieLe": "2026-12-27"
+   },
+   "horaires": [
+    {
+     "nature": "accueil",
+     "source": "https://www.labrasspotes.fr/fr/taproom-3",
+     "lun": [],
+     "mar": [],
+     "mer": [],
+     "jeu": [
+      [
+       "17:00",
+       "21:30"
+      ]
+     ],
+     "ven": [
+      [
+       "17:00",
+       "21:30"
+      ]
+     ],
+     "sam": [
+      [
+       "17:00",
+       "21:30"
+      ]
+     ],
+     "dim": [],
+     "verifieLe": "2026-12-27"
+    }
+   ]
+  },
+  "verifieLe": "2026-12-27",
+  "sources": [
+   "https://www.labrasspotes.fr/",
+   "https://www.labrasspotes.fr/fr/taproom-3",
+   "https://data.geopf.fr/geocodage/search?q=8+rue+de+la+Vologne%2C+88600+Laveline-devant-Bruy%C3%A8res&limit=5"
+  ],
+  "extrait": "disponibles en bouteilles ou à la dégustation directement à la brasserie",
+  "choix": "Portable : seule ligne publiée par la brasserie. Horaires du site repris ; l’office de Bruyères donne autre chose : écarté au profit du site. Le point OSM « La Brass'Potes » à Bruyères (node/12309547371) n’est pas confirmé par les pages lues."
+ }
+}
