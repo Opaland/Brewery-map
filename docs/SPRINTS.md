@@ -3503,10 +3503,10 @@ Réponse de Cédric du 26/12, « Oui, `id` figé ». Chaque fiche de `data/` por
 
 Sur téléphone (moins de 900 px), trois écrans, un à la fois, par une barre fixée en bas : la liste et ses filtres, la carte seule, le carnet. La carte s'atteint en un geste au lieu de faire défiler toute la liste. « Mon carnet » liste chaque brasserie favorite, visitée ou notée (`src/core/carnet.ts`), avec la note en entier et « Voir la fiche » ; la tournée, le partage en texte, la sauvegarde et l'effacement y vivent, et « Plus de filtres » ne garde que des filtres. Le geste « retour » ramène à la liste (`src/core/retour.ts`). Sur ordinateur, pas de barre : le carnet est une partie de la page. Le bouton « Carte » de la barre du compte et le crochet `useCarteEnVue` disparaissent. Story : `docs/stories/S495.md`.
 
-## S501 — « Carnet » n'a plus qu'un sens *(27/12, #524)*
+## S561 — « Carnet » n'a plus qu'un sens *(27/12, #524)*
 
 L'écran « Mon carnet » (S495) réunit favoris, visites et notes ; ailleurs, « carnet » voulait encore dire visites et notes seulement : avec un favori et aucune visite, l'écran montrait une brasserie et la case disait « Votre carnet est vide ». Les textes disent maintenant « visitées ou notées » ou « visites », en français et en anglais, tenus par `tests/unit/un-seul-carnet.test.ts`. Les noms internes et les clés du stockage ne changent pas.
 
-## S502 — Le carnet aide à choisir où retourner *(27/12, #523)*
+## S562 — Le carnet aide à choisir où retourner *(27/12, #523)*
 
 Chaque entrée de « Mon carnet » dit l'état du moment, avec les mots de la liste, et sa distance ; la plus proche du départ vient en premier. Sans départ choisi, aucune distance et l'ordre par nom, comme la liste (S488). Un résumé en tête compte brasseries, favorites, visites et notes, et dit l'ordre. Écarté : un choix d'ordre, un réglage de plus pour un carnet de quelques entrées.

@@ -13,7 +13,7 @@ interface Props {
   entrees: readonly EntreeDuCarnet[]
   /** Faux tant que toutes les fiches ne sont pas arrivées : le carnet ne se dit pas vide trop tôt. */
   pret: boolean
-  /** Le départ choisi, en mots ; absent, aucune distance n'est dite (S502). */
+  /** Le départ choisi, en mots ; absent, aucune distance n'est dite (S562). */
   depart?: string | undefined
   /** Ouvre la fiche dans la liste. */
   onVoir: (nom: string) => void
@@ -24,7 +24,7 @@ interface Props {
   children: ReactNode
 }
 
-/** L'état du moment, avec les mots de la liste (S502) ; rien quand la fiche n'en dit rien. */
+/** L'état du moment, avec les mots de la liste (S562) ; rien quand la fiche n'en dit rien. */
 function Etat({ fiche, instant }: { fiche: Brasserie; instant: Date }) {
   const etat = etatDeLaLigne(fiche, instant) ?? (horairesALireEnFiche(fiche) ? t('Horaires à lire dans la fiche') : undefined)
   if (etat === undefined) return null

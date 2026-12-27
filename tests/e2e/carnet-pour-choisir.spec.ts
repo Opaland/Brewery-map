@@ -3,7 +3,7 @@ import { expect, test } from './position'
 import { attendreSuite, sansTuiles, versLeCarnet } from './reseau'
 
 /**
- * S502 (#523) — « Mon carnet » aide à choisir où retourner : l'état du
+ * S562 (#523) — « Mon carnet » aide à choisir où retourner : l'état du
  * moment, la distance depuis le départ choisi, la plus proche en premier.
  */
 test.beforeEach(async ({ page }) => {

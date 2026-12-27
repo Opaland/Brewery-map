@@ -1067,7 +1067,7 @@ html:has(.retour-carnet) { scroll-padding-top: 4rem; }
 .carnet-accueil { display: flex; flex-wrap: wrap; align-items: center; gap: var(--espace-1) var(--espace-4); }
 .carnet-marques { display: flex; flex-wrap: wrap; gap: var(--espace-1) var(--espace-4); color: var(--encre-douce); }
 .carnet-note { white-space: pre-wrap; overflow-wrap: anywhere; }
-/* « Voir la fiche » à côté du nom ; dessous quand le nom n'a plus 9rem (S502). */
+/* « Voir la fiche » à côté du nom ; dessous quand le nom n'a plus 9rem (S562). */
 .carnet-tete { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--espace-2) var(--espace-4); }
 .carnet-qui { flex: 1 1 9rem; min-width: 0; }
 .carnet-tete .depart-actions { flex: none; margin: 0; }

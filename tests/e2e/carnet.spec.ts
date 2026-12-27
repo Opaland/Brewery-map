@@ -363,7 +363,7 @@ test('carnet en partie caché par la couche OSM : le compte dit combien (S385)',
   await expect(compte).toContainText(/\(visitées ou avec ma note\)$/)
 })
 
-test('S501 (CA3) : un favori sans visite ne fait pas dire « votre carnet est vide »', async ({ page }) => {
+test('S561 (CA3) : un favori sans visite ne fait pas dire « votre carnet est vide »', async ({ page }) => {
   await page.locator('button.ligne').first().click()
   await page.getByTestId('bouton-favori').click()
   // L'écran « Mon carnet » en montre une…

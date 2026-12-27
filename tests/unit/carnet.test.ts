@@ -36,7 +36,7 @@ describe('entreesDuCarnet (S495)', () => {
   })
 })
 
-describe('l’ordre du carnet (S502, #523)', () => {
+describe('l’ordre du carnet (S562, #523)', () => {
   const tous = ['Zythum', 'Élixir', 'abbaye']
 
   it('sans départ choisi : par nom, sans la casse ni les accents, et aucune distance', () => {
@@ -57,7 +57,7 @@ describe('l’ordre du carnet (S502, #523)', () => {
   })
 })
 
-describe('le résumé du carnet (S502, #523)', () => {
+describe('le résumé du carnet (S562, #523)', () => {
   const visites = [{ nom: 'Élixir', date: '2026-12-20' }]
   const notes = [{ nom: 'Élixir', texte: 'La blonde.' }]
 

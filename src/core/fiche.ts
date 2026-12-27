@@ -80,7 +80,7 @@ export function citeDesHoraires(texte: string): boolean {
 /**
  * Sans grille, mais la citation dit des heures : la ligne ne les porte plus,
  * elle dit où les lire, sans rien promettre de l'ouverture (Hugo, revue
- * S486). La même règle dans la liste et dans le carnet (S502).
+ * S486). La même règle dans la liste et dans le carnet (S562).
  */
 export function horairesALireEnFiche(b: Pick<Brasserie, 'cat' | 'horaires' | 'fermee' | 'note'>): boolean {
   return b.cat !== 0 && b.horaires === undefined && b.fermee === undefined && citeDesHoraires(b.note)

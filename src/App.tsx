@@ -1149,7 +1149,7 @@ export function App({
   }
   // L'écran « Mon carnet » (S495) : tout ce qui est gardé, couche OSM
   // comprise, une fois toutes les fiches arrivées.
-  // Sans départ choisi, ni distance ni ordre de proximité (S502, même règle que S488).
+  // Sans départ choisi, ni distance ni ordre de proximité (S562, même règle que S488).
   const entreesCarnet = useMemo(() => entreesDuCarnet(favoris, visites, notes, toutes, depart), [favoris, visites, notes, toutes, depart])
   const viser = (id: string) => {
     const titre = document.getElementById(id)

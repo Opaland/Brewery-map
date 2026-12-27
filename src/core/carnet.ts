@@ -10,7 +10,7 @@ export interface EntreeDuCarnet {
   /** Le jour de la visite (AAAA-MM-JJ). */
   visite?: string
   note?: string
-  /** Depuis le départ choisi ; absente quand aucun ne l'est (S502). */
+  /** Depuis le départ choisi ; absente quand aucun ne l'est (S562). */
   km?: number
 }
 
@@ -18,7 +18,7 @@ export interface EntreeDuCarnet {
  * Ce que la personne a gardé, brasserie par brasserie : favoris, visites et
  * notes réunis, chaque nom une fois. Les noms qui ne sont plus dans les
  * données sont laissés de côté : l'écran les dit à part (orphelins, A16).
- * Ordre (S502) : la plus proche du départ choisi en premier ; sans départ,
+ * Ordre (S562) : la plus proche du départ choisi en premier ; sans départ,
  * par nom, sans tenir compte de la casse ni des accents. Le calcul se fait
  * ici, dans le navigateur : la position n'en sort pas (§0).
  */
@@ -54,7 +54,7 @@ export function entreesDuCarnet(
 }
 
 /**
- * Le carnet en une ligne (S502) : ce qu'il réunit, et dans quel ordre.
+ * Le carnet en une ligne (S562) : ce qu'il réunit, et dans quel ordre.
  * `depart` : le départ choisi, en mots ; absent, aucune distance n'est dite.
  */
 export function resumeDuCarnet(entrees: readonly EntreeDuCarnet[], depart?: string): string {
