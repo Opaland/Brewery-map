@@ -3755,3 +3755,7 @@ Le crochet criait « EN ÉCHEC » dès qu'un des trois derniers runs de `main` �
 ## S622 — « Près de Lyon » trouve Lyon *(27/12, #478)*
 
 Quand une recherche ne trouve rien et qu'elle nomme un lieu, dans une phrase ou avec une faute de frappe, l'écran propose de partir de là ; si rien n'est à portée, le rayon s'élargit au geste. Un nom de brasserie juste mais caché par un filtre ne propose jamais une ville. Ces calculs ne se chargent que si la liste est vide : le premier écran garde son poids.
+
+## S627 — « Trois zones » sous Firefox et Safari *(27/12, #250)*
+
+Les tests de l'écran à trois zones attendaient une carte que le Firefox de la CI ne sait pas dessiner, et l'un lisait un défilement trop tôt sous Safari. Aucun défaut de l'application.

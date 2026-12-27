@@ -1,6 +1,6 @@
 import { type Page } from '@playwright/test'
 import { expect, test } from './position'
-import { attendreSuite, sansTuiles } from './reseau'
+import { attendreSuite, sansTuiles, versLaCarte } from './reseau'
 
 /** S565 (#346) : sur ordinateur, filtres, liste et carte côte à côte. */
 test.use({ viewport: { width: 1280, height: 800 }, isMobile: false, hasTouch: false })
@@ -10,7 +10,9 @@ test.beforeEach(async ({ page }) => {
   await page.goto('/')
   await attendreSuite(page)
   await expect(page.locator('button.ligne').nth(20)).toBeAttached()
-  await expect(page.getByTestId('carte')).toBeVisible()
+  await expect(page.getByTestId('carte').or(page.getByTestId('carte-absente'))).toBeVisible()
+  // Sans WebGL (Firefox en CI), la garde commune saute, avec sa raison (S627).
+  if ((await page.getByTestId('carte-absente').count()) > 0) await versLaCarte(page)
 })
 
 /** Les zones, et si elles sont côte à côte, dans l'ordre. */
@@ -147,8 +149,10 @@ test('CA3 : un geste dans la liste ne la ramène pas à son début', async ({ pa
   // sa hauteur, il laissait 100 px en CI (§6ter, 27/12).
   await expect
     .poll(() =>
-      page.evaluate(() => {
+      page.evaluate(async () => {
         if (window.scrollY <= 150) window.scrollBy(0, 100)
+        // Lu deux images plus tard : Safari rendait 200, puis revenait à 100 (S627).
+        await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)))
         return window.scrollY
       }),
     )

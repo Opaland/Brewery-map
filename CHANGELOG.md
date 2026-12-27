@@ -64,6 +64,7 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 
 - S552 : `controler` relit l'extrait d'une proposition sur les pages de ses sources ; il ne le faisait que pour les fiches nouvelles, et un extrait reformulé passait « sans écart ».
 - S626 : l'alerte « Déploiement de main EN ÉCHEC » au démarrage ne tombe plus quand `main` a été réparée depuis, ni sur un run annulé.
+- S627 : les tests de l'écran à trois zones ne rougissent plus Firefox et Safari, sans défaut de l'application.
 - S625 : quatre tests qui échouaient sous Safari, sans défaut de l'application, sont corrigés ou sautés avec leur raison.
 
 #### Nouveauté technical enabler
