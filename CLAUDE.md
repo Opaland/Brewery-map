@@ -53,9 +53,10 @@ est dans `docs/SPRINTS.md` (un paragraphe par sprint), `CHANGELOG.md`,
 
 **Suites**
 
-- Ce que son plan du 26/12 laisse à livrer : la catégorie 4 par règle
-  (PR #528). La barre du bas (S495, S561 à S564), les
-  trois zones sur ordinateur (S565 à S567) et l'aide (S640) sont faites.
+- Son plan du 26/12 est livré : barre du bas, trois zones, aide, catégorie 4
+  par règle (S493). Ses restes sont dans les issues ouvertes.
+- Avant Noël et chaque pont : relire les annonces de fermeture des sites et en
+  faire un lot de grilles datées (modèle : `docs/stories/S578.md`).
 - Relances de départements « à relancer », la plus ancienne d'abord :
   l'état et la suivante sont dans `docs/ROUTINE.md`.
 - Puis l'ordre de `docs/BACKLOG-AUTONOME.md`, et les « Restes de S… » de

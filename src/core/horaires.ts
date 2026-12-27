@@ -1,7 +1,7 @@
 import { langueCourante, t } from '../i18n'
 import { enActivite } from './activite'
 import { ferieCertain, jourFerie, nommerFerie, VENDREDI_SAINT } from './feries'
-import { fermetureDatee } from './fermetures'
+import { estGrilleDatee, fermetureDatee } from './fermetures'
 import { dansLaPeriode, type Brasserie } from './schema'
 
 export type Horaires = NonNullable<Brasserie['horaires']>
@@ -147,7 +147,8 @@ export interface Maintenant {
  * source a des blocs de cette nature, mais aucun pour ce jour. Un bloc dont
  * le dernier jour (`jusquau`) est passé ne compte plus : `perimeLe` dit alors
  * jusqu'à quand valait celui qui couvrait le jour (S426, #429 ; revue
- * adverse : un bloc de saison périmé n'est pas « hors période »).
+ * adverse : un bloc de saison périmé n'est pas « hors période »). Une grille
+ * datée passe devant l'ordinaire tant qu'elle vaut (S578).
  */
 export function blocDuJour(
   horaires: Horaires | undefined,
@@ -158,7 +159,8 @@ export function blocDuJour(
   const blocs = (horaires ?? []).filter((b) => b.nature === nature)
   if (blocs.length === 0) return { horsPeriode: false }
   const couvrants = blocs.filter((b) => b.periode === undefined || dansLaPeriode(b.periode, mmjj))
-  const bloc = couvrants.find((b) => b.jusquau === undefined || date <= b.jusquau)
+  const valables = couvrants.filter((b) => b.jusquau === undefined || date <= b.jusquau)
+  const bloc = valables.find(estGrilleDatee) ?? valables[0]
   if (bloc !== undefined) return { bloc, horsPeriode: false }
   const perime = couvrants[0]?.jusquau
   return perime === undefined ? { horsPeriode: true } : { horsPeriode: false, perimeLe: perime }
@@ -197,6 +199,22 @@ export function phraseJusquau(bloc: Bloc, instant: Date): string | undefined {
   return dateDeParis(instant) <= bloc.jusquau
     ? t('D’après la source, ils valent jusqu’au {date}.', { date })
     : t('La source les donnait jusqu’au {date} : ils ne valent peut-être plus.', { date })
+}
+
+/**
+ * Les grilles à montrer dans la fiche (S578) : une grille datée passée se tait
+ * dès qu'il en reste une autre de même nature ; seule, elle reste, et dit
+ * jusqu'à quand elle valait.
+ */
+export function grillesAMontrer(horaires: Horaires, instant: Date): Bloc[] {
+  const date = dateDeParis(instant)
+  const passee = (b: Bloc) => estGrilleDatee(b) && b.jusquau !== undefined && date > b.jusquau
+  return horaires.filter((b) => !passee(b) || !horaires.some((x) => x.nature === b.nature && !passee(x)))
+}
+
+/** La même fiche, sans ses grilles passées : pour les pages écrites au build (S578). */
+export function sansGrillesPassees<F extends { horaires?: Horaires | undefined }>(b: F, instant: Date): F {
+  return b.horaires === undefined ? b : { ...b, horaires: grillesAMontrer(b.horaires, instant) }
 }
 
 /** « du 1er juillet au 31 août » — la période d'un bloc de saison (S299). */
