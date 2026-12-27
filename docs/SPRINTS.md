@@ -3666,6 +3666,14 @@ Chaque catégorie tient à une phrase du site de la brasserie, relue par
 
 Treize points OpenStreetMap citaient un nom de domaine abandonné par la brasserie, puis repris : casinos, textes truffés de liens de casino, domaines en vente ou vides, une boutique de bottes. Le point reste, le lien part (`src/core/sites-detournes.ts`), et une réextraction ne le ramène pas. `npx tsx outils/liens-detournes.ts` relit les 1 063 hôtes cités et désigne ; un humain décide. Deux désignés sont de vraies brasseries : La Géromoise, près du casino de Gérardmer, et la Bière Bio des Monts d'Or (bieresbio.fr), dont la page porte des liens cachés mais reste la sienne.
 
+## S575 — Le site de la brasserie, quand la fiche ne le citait pas *(27/12, règles de Cédric du 18/10 et du 21/10 ; `docs/stories/S575.md`)*
+
+Lot `curation/s575-sites.json`, 34 lignes : 33 sites, 17 téléphones, dix fiches avec leurs horaires, 25 avec leurs bières, huit de moins « À confirmer » (317 → 309). Quatre brasseries avaient déménagé : la fiche change ensemble de commune, d'adresse et de point. Écartés : un site qui est celui d'une autre brasserie (Nico), un âge ou une commune non établis (Opé). La relecture adverse a retiré neuf bières éphémères ou au style douteux et daté trois fermetures de fin d'année.
+
+## S577 — Les fermetures de fin d'année, avec leur date *(27/12, règles de Cédric du 18/10 et du 21/10 ; `docs/stories/S577.md`)*
+
+Lot `curation/s577-fetes.json`, trois lignes : Vézère, VOL 56, Kamris. Une fermeture datée est une grille vide bornée par `jusquau`, à côté des heures ordinaires, qui reviennent seules en janvier. Dark Lab, Kura et les Brasseurs du Ried restent sans heures : leur page ne les donne pas, ou pas sûrement.
+
 ## S641 — La sonde de la page publiée tourne aussi avant *(27/12)*
 
 Raté du 27/12 : la barre du bas (#520) a déplacé la carte dans son écran ; la sonde la cherchait encore dans la liste. Elle ne tournait qu'après publication, donc la porte était verte et `main` a rougi. Elle tourne maintenant aussi contre le `dist/` local. Deux tests au doigt, faits par un outil propre à Chromium, ne rougissent plus Firefox et WebKit.
