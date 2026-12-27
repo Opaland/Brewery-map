@@ -27,6 +27,9 @@ async function attendreListe(page: Page): Promise<void> {
 }
 
 async function versLaCarte(page: Page): Promise<void> {
+  // Sur téléphone, la carte est un écran de la barre du bas (S495).
+  const onglet = page.getByTestId('ecran-carte')
+  if ((await onglet.count()) > 0) await onglet.click()
   for (let i = 0; i < 20; i++) {
     await page.evaluate(() => {
       document.querySelector('[data-testid="carte-en-attente"]')?.scrollIntoView()
@@ -59,7 +62,6 @@ async function telephone(navigateur: Browser, sombre: boolean): Promise<void> {
   await page.screenshot({ path: join(SORTIE, `telephone-fiche${suffixe}.png`) })
 
   await versLaCarte(page)
-  await page.getByTestId('carte').scrollIntoViewIfNeeded()
   await page.screenshot({ path: join(SORTIE, `telephone-carte${suffixe}.png`) })
   await contexte.close()
 }
@@ -102,7 +104,10 @@ async function parcours(navigateur: Browser): Promise<void> {
   await page.waitForTimeout(900)
   await page.getByTestId('liste').getByRole('listitem').first().getByRole('button').first().click()
   await page.getByTestId('fiche').first().scrollIntoViewIfNeeded()
-  await page.waitForTimeout(2000)
+  await page.waitForTimeout(1800)
+  // Puis la carte, d'un geste (S495).
+  await versLaCarte(page)
+  await page.waitForTimeout(1500)
   await contexte.close()
 
   const brute = readdirSync(VIDEO).find((f) => f.endsWith('.webm'))
