@@ -67,6 +67,7 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 
 #### Nouveauté bug
 
+- S508 : « Y aller » et la tournée préviennent quand l'adresse n'est pas située sur la carte ; la barre du navigateur a la couleur de l'en-tête.
 - S506 : un build refusé donne la raison, et non « dist/assets introuvable » (développement).
 - S504 : sur iPhone, « Recharger la page » fait revenir la carte ou les brasseries d'OpenStreetMap coupées par le réseau.
 - S503 : sur iPhone, refermer une fiche ne ramène plus en haut de la page ; sous Safari sur ordinateur, les filtres ne sont plus coupés entre deux colonnes.

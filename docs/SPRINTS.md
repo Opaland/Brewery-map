@@ -3538,3 +3538,7 @@ Vite appelle `closeBundle` même après un échec : deux plugins y lisaient un `
 ## S507 — Quitter un département *(27/12, #501)*
 
 Dans un département, choisir un départ, commune ou « Autour de moi », en fait sortir : la liste compte depuis ce départ. Un « Autour de moi » gardé et repris à l'ouverture laisse le département du lien. Le bouton qui lève les filtres nomme le département qu'il quitte.
+
+## S508 — L'itinéraire dit ce qu'il ne sait pas *(27/12, #298 point 2, #491)*
+
+Quand l'adresse est écrite mais que le point n'y est pas, « Y aller » prévient : l'itinéraire cherche une adresse qui n'est pas placée sur la carte. La tournée nomme les étapes concernées avant son lien Google Maps. La barre du navigateur prend la couleur de l'en-tête, uni depuis S454.

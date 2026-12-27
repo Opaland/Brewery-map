@@ -8,6 +8,7 @@ import { ImageTournee } from './ImageTournee'
 import { texteDesFavoris } from './core/favoris-texte'
 import { usePartage } from './partager'
 import type { Brasserie } from './core/schema'
+import { etapesAVerifier } from './core/tournee'
 
 interface Props {
   /** Les fiches favorites en activité, une fois toutes les fiches arrivées (S482). */
@@ -105,6 +106,7 @@ export function MesFavoris({
   // Effacer se confirme : un toucher de travers ne doit pas coûter tous les
   // favoris (revue Marie S9).
   const [confirmer, setConfirmer] = useState(false)
+  const aVerifier = etapesAVerifier(tournee?.fiches ?? [])
   return (
     <fieldset className="depart" data-testid="mes-favoris">
       <legend>{t('Mes favoris')}</legend>
@@ -174,6 +176,12 @@ export function MesFavoris({
           <p className="champ-aide" data-testid="tournee-retour">
             {t(PHRASE_DU_RETOUR)}
           </p>
+          {/* Le lien envoie des lieux que la carte n'a pas situés : le dire avant lui (S508, Hugo). */}
+          {aVerifier.length > 0 && (
+            <p className="champ-aide" data-testid="tournee-a-verifier">
+              {t('À vérifier dans Google Maps avant de partir, car cette carte n’en situe pas l’adresse : {liste}.', { liste: aVerifier.map((b) => b.n).join(', ') })}
+            </p>
+          )}
           <LienExterne className="bouton-lien" href={tournee.lien} testid="tournee-lien">
             {t('Ouvrir la tournée dans Google Maps')}
           </LienExterne>

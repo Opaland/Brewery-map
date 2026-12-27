@@ -110,9 +110,11 @@ describe('les couleurs vivent dans les jetons (S395)', () => {
     const [debut] = valeursDe('--entete-debut')
     const [fin] = valeursDe('--entete-fin')
     const [papier] = valeursDe('--papier')
-    expect(readFileSync('index.html', 'utf8')).toContain(`<meta name="theme-color" content="${debut}" />`)
+    expect(readFileSync('index.html', 'utf8')).toContain(`<meta name="theme-color" content="${fin}" />`)
+    // Les pages statiques aussi (S508, #491) : la barre du navigateur touche l'en-tête, uni depuis S454.
+    expect(readFileSync('src/core/pages.ts', 'utf8')).toContain(`<meta name="theme-color" content="${fin}">`)
     const manifeste = JSON.parse(readFileSync('public/manifest.webmanifest', 'utf8')) as Record<string, string>
-    expect(manifeste['theme_color']).toBe(debut)
+    expect(manifeste['theme_color']).toBe(fin)
     expect(manifeste['background_color']).toBe(papier)
     const tournee = readFileSync('src/ImageTournee.tsx', 'utf8')
     expect([...tournee.matchAll(/addColorStop\(\d, '(#[0-9a-f]+)'\)/g)].map((m) => m[1])).toEqual([debut, fin])
