@@ -34,11 +34,9 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 - S608 : chercher « Nice », « Rennes » ou « Alès » ne ramène plus les brasseries de Denicé, de Varennes ou de Malestroit.
 - S602 : onze brasseries cessées d'après le registre SIRENE sont dites fermées.
 - S600 : une brasserie fermée ne se dit plus « À confirmer », ni dans la liste, ni sur la carte ; sa fiche le rappelle avant l'itinéraire.
+- Vosges : la Brasserie du Pays des Lacs était placée à environ 400 m de la Scierie de Lajus ; la note de La Bonlohi ne cite plus une date qui passe.
 
 ### Moteur
-
-#### Nouveauté bug
-
 
 #### Nouveauté technical enabler
 

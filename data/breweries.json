@@ -38430,9 +38430,9 @@
   "n": "Brasserie du Pays des Lacs",
   "c": "Celles-sur-Plaine",
   "d": "88",
-  "lat": 48.4383,
-  "lon": 6.92722,
-  "km": 348.6,
+  "lat": 48.43502,
+  "lon": 6.92335,
+  "km": 348.1,
   "cat": 2,
   "conf": "moyenne",
   "note": "Brasserie et distillerie qui fabrique et vend ses bières en bouteilles. L’office du Massif des Vosges indique un magasin de vente, sans horaires : se renseigner avant de venir.",
@@ -38513,18 +38513,18 @@
   "km": 308.7,
   "cat": 1,
   "conf": "moyenne",
-  "note": "Vente directe à la brasserie, avec visite et dégustation, d’après son site. Le 27/12 il annonçait des ouvertures de 14 h à 19 h à des dates précises, dont le samedi 2 janvier 2027 ; pas de semaine type : appeler avant de venir.",
+  "note": "Vente directe à la brasserie, avec visite et dégustation, d’après son site. Fin 2026 il annonçait des ouvertures de 14 h à 19 h à des dates précises ; pas de semaine type : appeler avant de venir.",
   "addr": "15 chemin du Beillard, 88400 Gérardmer",
   "src": "https://www.labonlohi.fr/",
   "coordPrecision": "address",
   "beers": [
    {
-    "type": "blonde",
+    "type": "autre",
     "libelle": "American pale ale",
     "url": "https://www.labonlohi.fr/nos-bi%C3%A8res"
    },
    {
-    "type": "blonde",
+    "type": "autre",
     "libelle": "Belgian pale ale",
     "url": "https://www.labonlohi.fr/nos-bi%C3%A8res"
    },
