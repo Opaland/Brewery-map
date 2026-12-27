@@ -352,6 +352,11 @@ pourquoi.
   (05/12, Osseus, Dunkerque) : contenu peut-être détourné. Parade : aucune
   lecture tirée de ce site, raison sans « à relancer », et le signaler à Cédric.
 
+- **Un test qui ne tourne qu'après le merge casse `main`** (27/12, S680 : la
+  barre du bas a déplacé la carte ; les PR étaient vertes, la sonde
+  `page-publiee` rouge après déploiement). Parade : la sonde tourne aussi
+  dans la porte, contre `dist/`.
+
 ## La routine elle-même
 
 - **Une routine lancée dans une session neuve n'a pas accès au dépôt** :
