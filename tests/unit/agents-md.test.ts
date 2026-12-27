@@ -19,6 +19,15 @@ describe('AGENTS.md, source unique des règles', () => {
     expect(CLAUDE).not.toMatch(titre(id))
   })
 
+  // S489, choix de Cédric du 26/12 : l'état courant, pas un journal. Il
+  // faisait 42 Ko, relus à chaque session. 8 000 caractères : un plafond de
+  // présentation (§2), le double de ce qu'il pèse à sa réécriture ; au-delà,
+  // c'est qu'on y empile de nouveau.
+  it('CLAUDE.md ne tient que l’état courant, pas un journal (S489)', () => {
+    expect(CLAUDE.length).toBeLessThan(8000)
+    expect(CLAUDE).not.toMatch(/^- \*\*\d{1,2}(?:–\d{1,2})?\/\d{2}\b/m)
+  })
+
   it('CLAUDE.md importe AGENTS.md', () => {
     expect(CLAUDE).toMatch(/^@AGENTS\.md$/m)
   })

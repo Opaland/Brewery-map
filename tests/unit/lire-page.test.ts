@@ -28,6 +28,29 @@ describe('lirePageAvec (S386)', () => {
     // L'en-tête de controler ne change pas.
     expect(new Headers(appels[2]?.init?.headers).get('user-agent')).toBe('Mozilla/5.0 (MousseDePoche-curation)')
   })
+  it('un site qui redirige vers son « www. » se répond et se relit à l’adresse d’arrivée (S620, biere-leman.com)', async () => {
+    const appels: Appel[] = []
+    const site = siteAgeGate(appels)
+    const f = async (url: string | URL, init?: RequestInit) => {
+      const r = await site(url, init)
+      // Comme `fetch` : la réponse porte l'adresse d'arrivée.
+      if (init?.method !== 'POST') Object.defineProperty(r, 'url', { value: 'https://www.brasserie.example/' })
+      return r
+    }
+    expect((await lirePageAvec(f, 'https://brasserie.example/')).ok).toBe(true)
+    expect(appels.map((a) => a.url)).toEqual(['https://brasserie.example/', 'https://www.brasserie.example/', 'https://www.brasserie.example/'])
+  })
+  it('une vérification servie à une autre adresse ne remplace pas la page demandée (S620, revue adverse)', async () => {
+    const appels: Appel[] = []
+    const site = siteAgeGate(appels)
+    const f = async (url: string | URL, init?: RequestInit) => {
+      const r = await site(url, init)
+      if (appels.length === 1) Object.defineProperty(r, 'url', { value: 'https://brasserie.example/verif-age' })
+      return r
+    }
+    await lirePageAvec(f, 'https://brasserie.example/bieres')
+    expect(appels.map((a) => a.url)).toEqual(['https://brasserie.example/bieres', 'https://brasserie.example/verif-age', 'https://brasserie.example/bieres'])
+  })
   it('une page ordinaire se lit en une seule requête', async () => {
     const appels: Appel[] = []
     const f = (url: string | URL, init?: RequestInit) => {

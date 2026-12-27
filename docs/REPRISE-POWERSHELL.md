@@ -62,7 +62,7 @@ PowerShell, avec un accès web non bloqué.
 Avant tout, lis dans cet ordre :
 1. AGENTS.md : les règles du projet (§0 à §12). Respecte-les strictement, en
    particulier §0, §1, §1bis, §6, §7bis, §9, §10bis et §12.
-2. CLAUDE.md : l'état de reprise (dernière entrée : 31/10).
+2. CLAUDE.md : l'état de reprise (l'état courant seul, S489).
 3. docs/REVUE-GLOBALE-2026-10-30.md : la dernière revue globale et ses
    issues (#249, #250, #251).
 4. docs/DECISIONS.md : mes décisions, dont mes règles du 18/10 et du 21/10

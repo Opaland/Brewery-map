@@ -536,12 +536,29 @@ async function listeInchangee(page: Page, lignes: number): Promise<void> {
   await expect(page.getByTestId('revenir-carnet')).toHaveCount(0)
 }
 
-test('CA4 : « Revenir au carnet » ramène au carnet, et la liste est restée telle quelle', async ({ page }) => {
-  const lignes = await listeFiltree(page)
+/**
+ * Défile loin dans la liste et rend la position **réellement quittée** : le
+ * navigateur peut la recaler de quelques pixels juste après (682 au lieu de
+ * 700, un run de CI du 27/12), et c'est elle que l'application doit rendre.
+ */
+async function defilerLoin(page: Page): Promise<number> {
   await page.evaluate(() => {
     window.scrollTo(0, 700)
   })
-  await expect.poll(() => page.evaluate(() => Math.round(window.scrollY))).toBe(700)
+  let y = -1
+  await expect
+    .poll(async () => {
+      const avant = y
+      y = await page.evaluate(() => new Promise<number>((r) => requestAnimationFrame(() => requestAnimationFrame(() => { r(Math.round(window.scrollY)) }))))
+      return y > 600 && y === avant
+    })
+    .toBe(true)
+  return y
+}
+
+test('CA4 : « Revenir au carnet » ramène au carnet, et la liste est restée telle quelle', async ({ page }) => {
+  const lignes = await listeFiltree(page)
+  const quittee = await defilerLoin(page)
   await versLeCarnet(page)
   await page.getByTestId('carnet-voir').click()
   await expect(page.getByTestId('fiche')).toBeVisible()
@@ -552,7 +569,7 @@ test('CA4 : « Revenir au carnet » ramène au carnet, et la liste est restée t
   await page.goBack()
   await expect(page.getByTestId('ecran-liste')).toHaveAttribute('aria-current', 'page')
   await listeInchangee(page, lignes)
-  await expect.poll(() => page.evaluate(() => Math.round(window.scrollY))).toBe(700)
+  await expect.poll(() => page.evaluate(() => Math.round(window.scrollY))).toBe(quittee)
   // Et aucune entrée ne reste derrière.
   await page.goBack()
   await expect.poll(() => page.url()).toBe('about:blank')
@@ -564,10 +581,7 @@ for (const [geste, id] of [
 ] as const) {
   test(`CA4 : ${geste} rend la liste, ses filtres et son défilement`, async ({ page }) => {
     const lignes = await listeFiltree(page)
-    await page.evaluate(() => {
-      window.scrollTo(0, 700)
-    })
-    await expect.poll(() => page.evaluate(() => Math.round(window.scrollY))).toBe(700)
+    const quittee = await defilerLoin(page)
     await versLeCarnet(page)
     await page.getByTestId('carnet-voir').click()
     await expect(page.getByTestId('fiche')).toBeVisible()
@@ -576,7 +590,7 @@ for (const [geste, id] of [
     await expect(page.locator('#titre-liste')).toBeFocused()
     // Le navigateur, ou une arrivée animée, peut encore déplacer la page après `popstate`.
     await page.waitForTimeout(400)
-    expect(await page.evaluate(() => Math.round(window.scrollY))).toBe(700)
+    expect(await page.evaluate(() => Math.round(window.scrollY))).toBe(quittee)
   })
 }
 
