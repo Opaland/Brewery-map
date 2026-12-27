@@ -133,7 +133,7 @@ test('CA4 : « Voir la fiche » ouvre la fiche dans la liste, même hors du rayo
   // La recherche et le filtre n'ont pas changé ; l'écran dit pourquoi la liste est courte (#522).
   await expect(page.getByTestId('pas-visitees')).toBeChecked()
   await expect(page.getByTestId('recherche')).toHaveValue('')
-  await expect(page.getByTestId('compte')).toHaveText('Une fiche de votre carnet.')
+  await expect(page.getByTestId('compte')).toHaveText('Une seule fiche, ouverte depuis votre carnet.')
   // Un « retour » referme la fiche, sur le carnet ; un second mène à la liste, dans l'application.
   await page.goBack()
   await expect(page.getByTestId('fiche')).toHaveCount(0)
@@ -167,6 +167,10 @@ test('CA5 : tournée, partage, sauvegarde et effacement sont dans le carnet ; «
   await carnet.getByTestId('tout-effacer').click()
   await carnet.getByTestId('confirmer-effacer').click()
   await expect(page.getByTestId('carnet-entree')).toHaveCount(0)
+  // Le départ part aussi : « Par où commencer ? » (S488), et ce qu'on choisit ouvre la liste, pas le carnet.
+  await page.getByTestId('partir-de-brignais').click()
+  expect(await ecran(page)).toBe('liste')
+  await versLeCarnet(page)
   await expect(page.getByTestId('carnet-vide')).toBeVisible()
 })
 
@@ -403,6 +407,7 @@ test('CA5 : sur le carnet, l’effacement est dit à l’écran et la région d�
   // Sans annonce, le compte de la liste ne se montre pas, mais sa région existe pour les lecteurs d'écran.
   const region = page.getByTestId('compte')
   await expect.poll(() => region.evaluate((c) => getComputedStyle(c.parentElement ?? c).display)).not.toBe('none')
+  await expect.poll(() => page.locator('.compte-nombre').evaluate((c) => c.getBoundingClientRect().height)).toBe(0)
   await page.evaluate(() => {
     window.scrollTo(0, 0)
   })
@@ -411,9 +416,8 @@ test('CA5 : sur le carnet, l’effacement est dit à l’écran et la région d�
   await page.getByTestId('confirmer-effacer').click()
   const annonce = page.getByTestId('annonce')
   await expect(annonce).toContainText('effacés de cet appareil')
-  await expect.poll(() => peint(annonce)).toBe(true)
-  // Le compte de la liste, lui, ne s'affiche pas sur cet écran.
-  await expect.poll(() => page.locator('.compte-nombre').evaluate((c) => c.getBoundingClientRect().height)).toBe(0)
+  // L'effacement ramène à « Par où commencer ? » (S488) ; la confirmation s'y lit sans défiler.
+  await expect.poll(() => peint(page.getByTestId('annonce-accueil'))).toBe(true)
 })
 
 for (const largeur of [390, 320]) {
@@ -609,10 +613,11 @@ test('CA4 : tout effacer pendant qu’on lit une fiche du carnet ne laisse rien 
   await page.getByTestId('confirmer-effacer').click()
   await expect(page.getByTestId('annonce')).toContainText('effacés de cet appareil')
   await expect(page.getByTestId('revenir-carnet')).toHaveCount(0)
-  await expect(page.getByTestId('pas-visitees')).not.toBeChecked()
   // Et rien ne s'est réécrit derrière.
   await page.reload()
   await attendreSuite(page)
+  await page.getByTestId('partir-de-brignais').click()
+  await ouvrirFiltres(page)
   await expect(page.getByTestId('pas-visitees')).not.toBeChecked()
 })
 
@@ -671,3 +676,79 @@ for (const [largeur, hauteur] of [
     await expect(ouverte).toBeInViewport({ ratio: 0.9 })
   })
 }
+
+// Revue adverse de la vue : une fiche déjà ouverte dans la liste, un lien dans
+// l'adresse, plusieurs fiches de suite, la fenêtre réduite.
+for (const [geste, faire, arrivee] of [
+  ['« Revenir au carnet »', (page: Page) => page.getByTestId('revenir-carnet').click(), 'carnet'],
+  ['« retour »', (page: Page) => page.goBack(), 'carnet'],
+  ['« Carte »', (page: Page) => page.getByTestId('ecran-carte').click(), 'carte'],
+] as const) {
+  test(`CA4 : une autre fiche restée ouverte dans la liste, puis ${geste} : on arrive à l’écran « ${arrivee} »`, async ({ page }) => {
+    await attendreSuite(page)
+    const ligne = page.locator('button.ligne').nth(1)
+    await ligne.click()
+    await page.getByTestId('bouton-favori').click()
+    // Une autre fiche, laissée ouverte.
+    await page.locator('button.ligne').nth(4).click()
+    await expect(page.getByTestId('fiche')).toHaveCount(1)
+    await versLeCarnet(page)
+    await page.getByTestId('carnet-voir').click()
+    await expect(page.locator('button.ligne')).toHaveCount(1)
+    await faire(page)
+    // Reculer est asynchrone : un recul de trop ne se verrait qu'après coup.
+    await page.waitForTimeout(500)
+    expect(await ecran(page)).toBe(arrivee)
+  })
+}
+
+test('CA4 : arrivé par un lien partagé, voir une fiche du carnet ne remet pas le lien dans la recherche', async ({ page }) => {
+  await attendreSuite(page)
+  const noms = await page.locator('button.ligne').evaluateAll((l) => l.slice(0, 2).map((b) => (b as HTMLElement).dataset.nom ?? ''))
+  await page.locator('button.ligne').first().click()
+  await page.getByTestId('bouton-favori').click()
+  await page.goto(`/#fiche=${encodeURIComponent(noms[1] ?? '')}`)
+  await page.reload()
+  await attendreSuite(page)
+  await page.getByTestId('recherche').fill('lyon')
+  await versLeCarnet(page)
+  await page.getByTestId('carnet-voir').click()
+  await expect(page.locator('button.ligne')).toHaveCount(1)
+  await page.getByTestId('revenir-carnet').click()
+  await expect(page.getByTestId('revenir-carnet')).toHaveCount(0)
+  expect(await ecran(page)).toBe('carnet')
+  await page.getByTestId('ecran-liste').click()
+  await expect(page.getByTestId('recherche')).toHaveValue('lyon')
+  await expect(page.getByTestId('fiche')).toHaveCount(0)
+})
+
+test('CA4 : sur ordinateur, trois fiches du carnet l’une après l’autre, puis un seul retour', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 })
+  await attendreSuite(page)
+  for (const i of [0, 1, 2]) {
+    await page.locator('button.ligne').nth(i).click()
+    await page.getByTestId('bouton-favori').click()
+  }
+  await page.locator('button.ligne').nth(2).click()
+  await expect(page.getByTestId('fiche')).toHaveCount(0)
+  for (const i of [0, 1, 2]) {
+    await page.getByTestId('carnet-voir').nth(i).click()
+    await expect(page.locator('button.ligne')).toHaveCount(1)
+  }
+  await page.getByTestId('revenir-carnet').click()
+  await expect(page.getByTestId('revenir-carnet')).toHaveCount(0)
+  await expect(page.getByTestId('fiche')).toHaveCount(0)
+  await expect(page.locator('#titre-carnet')).toBeFocused()
+})
+
+test('CA4 : fenêtre réduite sous 900 px pendant la vue : « Revenir au carnet » mène à son écran', async ({ page }) => {
+  await page.setViewportSize({ width: 1000, height: 800 })
+  await attendreSuite(page)
+  await page.locator('button.ligne').first().click()
+  await page.getByTestId('bouton-favori').click()
+  await page.getByTestId('carnet-voir').click()
+  await page.setViewportSize({ width: 899, height: 800 })
+  await page.getByTestId('revenir-carnet').click()
+  await expect(page.getByTestId('ecran-carnet')).toHaveAttribute('aria-current', 'page')
+  await expect(page.locator('#titre-carnet')).toBeFocused()
+})
