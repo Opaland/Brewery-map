@@ -70,13 +70,127 @@ test('CA2 : la liste défile, les filtres et la carte restent ; les filtres déf
   expect(await page.evaluate(() => window.scrollY)).toBe(avant)
 })
 
-test('CA3 : un filtre changé au milieu de la liste la ramène à son début', async ({ page }) => {
-  await page.locator('button.ligne').nth(15).evaluate((e) => {
-    e.scrollIntoView({ block: 'center' })
+/** Le début de la zone de la liste, et si `selecteur` est entier dans la fenêtre. */
+const etatApres = (page: Page, selecteur: string) =>
+  page.evaluate((sel) => {
+    const r = document.querySelector(sel)?.getBoundingClientRect()
+    return {
+      debut: Math.round(document.querySelector('.contenu')?.getBoundingClientRect().top ?? -9999),
+      visible: r !== undefined && r.top >= 0 && r.bottom <= window.innerHeight,
+    }
+  }, selecteur)
+
+// Chacun de ces gestes laissait la page sur le carnet ou le pied (relecture
+// de S565) : la réglette et la case sortaient de l'écran sous la main.
+const GESTES: Record<string, { fait: (page: Page) => Promise<void>; controle: string }> = {
+  'un raccourci, à la souris': {
+    fait: (page) => page.getByRole('button', { name: 'Boire sur place', exact: true }).click(),
+    controle: '.raccourci-categorie',
+  },
+  'un raccourci, au clavier': {
+    fait: async (page) => {
+      await page.getByRole('button', { name: 'Boire sur place', exact: true }).focus()
+      await page.keyboard.press('Space')
+    },
+    controle: '.raccourci-categorie',
+  },
+  'la réglette, au clavier': {
+    fait: async (page) => {
+      await page.locator('.filtres input[type="range"]').focus()
+      for (let i = 0; i < 4; i++) await page.keyboard.press('ArrowLeft')
+    },
+    controle: '.filtres input[type="range"]',
+  },
+  'une recherche tapée': {
+    fait: async (page) => {
+      await page.getByTestId('recherche').focus()
+      await page.keyboard.type('ninkasi b')
+    },
+    controle: '[data-testid="recherche"]',
+  },
+  'une liste qui se vide': {
+    fait: async (page) => {
+      await page.getByTestId('favoris-seulement').focus()
+      await page.keyboard.press('Space')
+    },
+    controle: '[data-testid="favoris-seulement"]',
+  },
+}
+for (const [nom, { fait, controle }] of Object.entries(GESTES)) {
+  test(`CA3 : au milieu de la liste, ${nom} la ramène à son début, le réglage sous les yeux`, async ({ page }) => {
+    await page.locator('button.ligne').nth(25).evaluate((e) => {
+      e.scrollIntoView({ block: 'center' })
+    })
+    expect((await etatApres(page, controle)).debut).toBeLessThan(-1000)
+    await fait(page)
+    await expect.poll(async () => (await etatApres(page, controle)).debut).toBeGreaterThanOrEqual(0)
+    expect((await etatApres(page, controle)).debut).toBeLessThan(200)
+    expect((await etatApres(page, controle)).visible).toBe(true)
   })
-  await page.getByRole('button', { name: 'Boire sur place', exact: true }).click()
-  await expect.poll(() => page.locator('button.ligne').first().evaluate((e) => Math.round(e.getBoundingClientRect().top))).toBeGreaterThanOrEqual(0)
-  expect(await page.locator('button.ligne').first().evaluate((e) => e.getBoundingClientRect().top)).toBeLessThan(200)
+}
+
+test('CA3 : un geste dans la liste ne la ramène pas à son début', async ({ page }) => {
+  await page.getByTestId('favoris-seulement').scrollIntoViewIfNeeded()
+  const noms = page.locator('button.ligne')
+  // Deux favoris, eux seuls montrés, puis le second retiré depuis sa fiche.
+  for (const i of [0, 1]) {
+    await noms.nth(i).click()
+    await page.getByTestId('bouton-favori').click()
+    await noms.nth(i).click()
+  }
+  await page.getByTestId('favoris-seulement').check()
+  await expect(noms).toHaveCount(2)
+  await noms.nth(1).click()
+  // Amené à l'écran d'abord : le clic lui-même ne fait alors rien défiler.
+  await page.getByTestId('bouton-favori').hover()
+  await page.evaluate(() => {
+    window.scrollBy(0, 100)
+  })
+  const avant = await page.evaluate(() => window.scrollY)
+  expect(avant).toBeGreaterThan(150)
+  await page.getByTestId('bouton-favori').click()
+  await expect(noms).toHaveCount(1)
+  // Le navigateur garde sa place à quelques lignes près (ancrage) ; le début
+  // de la liste, lui, serait à 80 px.
+  expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(avant - 100)
+})
+
+test('CA7 : le compte ne passe ni sur la carte ni sur le carnet ; la molette, au bout des filtres, fait défiler la page', async ({ page }) => {
+  const [compte, liste] = await Promise.all([page.locator('.barre-compte').boundingBox(), page.locator('.liste-conteneur').boundingBox()])
+  if (compte === null || liste === null) throw new Error('compte ou liste absent')
+  expect(compte.x + compte.width).toBeLessThanOrEqual(liste.x + liste.width + 1)
+  const boite = await page.locator('.filtres').boundingBox()
+  if (boite === null) throw new Error('filtres absents')
+  await page.mouse.move(boite.x + 100, boite.y + 300)
+  await page.locator('.filtres').evaluate((e) => {
+    e.scrollTop = e.scrollHeight
+  })
+  await page.mouse.wheel(0, 300)
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(100)
+  await page.locator('.carnet').evaluate((e) => {
+    e.scrollIntoView({ block: 'start' })
+  })
+  const chevauche = await page.evaluate(() => {
+    const c = document.querySelector('.barre-compte')?.getBoundingClientRect()
+    const k = document.querySelector('.carnet')?.getBoundingClientRect()
+    return c === undefined || k === undefined ? 'absent' : c.bottom > k.top + 1 && c.top < k.bottom - 1
+  })
+  expect(chevauche).toBe(false)
+})
+
+test('liste vide : la phrase qui le dit est en tête, à côté de la carte', async ({ page }) => {
+  await page.getByTestId('recherche').fill('zzzz')
+  await expect(page.locator('button.ligne')).toHaveCount(0)
+  const [compte, carte] = await Promise.all([page.getByTestId('compte').boundingBox(), page.getByTestId('carte').boundingBox()])
+  if (compte === null || carte === null) throw new Error('compte ou carte absent')
+  expect(Math.abs(compte.y - carte.y)).toBeLessThan(20)
+})
+
+test('CA8 : imprimés, les filtres sont entiers', async ({ page }) => {
+  await page.emulateMedia({ media: 'print' })
+  const f = await page.locator('.filtres').evaluate((e) => ({ coupe: e.scrollHeight - e.clientHeight, position: getComputedStyle(e).position }))
+  expect(f.position).toBe('static')
+  expect(f.coupe).toBeLessThanOrEqual(1)
 })
 
 test('CA4 : à 900 px, et à 200 % de texte, la disposition d’avant, sans débordement', async ({ page }) => {

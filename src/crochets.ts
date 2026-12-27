@@ -303,6 +303,13 @@ const MARGE_HAUT_LISTE_PX = 16
  *   sous le doigt à chaque lettre.
  * Le focus ne bouge jamais.
  *
+ * Filtres collés à côté de la liste (S565), tout s'inverse : ils ne quittent
+ * pas l'écran quand la liste revient à son début, et c'est ne pas défiler qui
+ * les perd, car une page plus courte tombe sur son pied. Là, tout geste fait
+ * dans les filtres (clavier, réglette, frappe, commune) ramène au début, liste
+ * vide comprise. Pas un geste fait ailleurs : retirer un favori dans sa fiche
+ * laisse la page où elle est.
+ *
  * `cle` : la suite des brasseries affichées ; un geste qui la laisse telle
  * quelle ne fait rien défiler. Rend le gestionnaire à poser sur la zone des
  * filtres (`onChange`, `onClick`).
@@ -310,19 +317,29 @@ const MARGE_HAUT_LISTE_PX = 16
 export function useListeApresFiltre(cle: string, barre: RefObject<HTMLElement>): (e: SyntheticEvent) => void {
   const geste = useRef(false)
   const auClavier = useRef(false)
+  const dansLesFiltres = useRef(false)
   const vue = useRef(cle)
   useEffect(() => {
-    const touche = () => {
-      auClavier.current = true
+    const situer = (e: Event) => {
+      dansLesFiltres.current = e.target instanceof Element && e.target.closest('.filtres') !== null
     }
-    const pointeur = () => {
+    const touche = (e: Event) => {
+      auClavier.current = true
+      situer(e)
+    }
+    const pointeur = (e: Event) => {
       auClavier.current = false
+      situer(e)
     }
     window.addEventListener('keydown', touche, true)
     window.addEventListener('pointerdown', pointeur, true)
+    // Qui fait défiler la liste a fini de filtrer : une couche qui arrive
+    // ensuite ne l'en sort pas.
+    window.addEventListener('wheel', situer, { capture: true, passive: true })
     return () => {
       window.removeEventListener('keydown', touche, true)
       window.removeEventListener('pointerdown', pointeur, true)
+      window.removeEventListener('wheel', situer, { capture: true })
     }
   }, [])
   useEffect(() => {
@@ -331,20 +348,20 @@ export function useListeApresFiltre(cle: string, barre: RefObject<HTMLElement>):
     // Un geste qui n'a rien changé à la liste est oublié au rendu suivant.
     const demande = geste.current
     geste.current = false
-    if (!demande || !change) return
+    if (!change) return
+    const zone = document.querySelector('.zones > .filtres')
+    if (zone !== null && getComputedStyle(zone).position === 'sticky') {
+      const haut = zone.nextElementSibling?.getBoundingClientRect().top ?? 0
+      if (dansLesFiltres.current && haut < 0) window.scrollBy({ top: haut - MARGE_HAUT_LISTE_PX, behavior: 'instant' })
+      return
+    }
+    if (!demande) return
     // La première ligne, dans la liste simple comme sous le premier titre de
     // groupe quand un moment est choisi (S487) : par son bouton, car une
     // fiche ouverte peut contenir d'autres `li`.
     const ligne = document.querySelector('[data-testid="liste"] .ligne')?.closest('li') ?? null
     if (ligne === null) return
     const cadre = ligne.getBoundingClientRect()
-    // Filtres collés à côté de la liste (S565) : le geste se fait au milieu
-    // d'une longue liste, qui repart de son début.
-    const haut = document.querySelector('[data-testid="liste"]')?.getBoundingClientRect().top ?? 0
-    if (haut < 0) {
-      window.scrollBy({ top: haut - MARGE_HAUT_LISTE_PX, behavior: 'instant' })
-      return
-    }
     const b = barre.current
     const limite = b === null || b.hasAttribute('data-decollee') ? window.innerHeight : b.getBoundingClientRect().top
     // Déjà à l'écran : rien à faire. « À l'écran » = son nom se lit au-dessus

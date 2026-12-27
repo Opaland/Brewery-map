@@ -14,7 +14,7 @@ d’accueil. La définition revient à Cédric (`docs/DECISIONS.md`).
 
 | | Fiches | Complètes | Sans source | À confirmer | Sans site | Sans adresse vérifiée | Sans téléphone | Sans horaires | Sans bières |
 |---|---|---|---|---|---|---|---|---|---|
-| **Total** | 978 | 26 (3 %) | 42 | 356 | 298 | 365 | 509 | 638 | 778 |
+| **Total** | 981 | 27 (3 %) | 42 | 356 | 299 | 365 | 510 | 640 | 778 |
 | 01 · Ain | 14 | 0 (0 %) | 5 | 8 | 9 | 14 | 10 | 13 | 11 |
 | 02 · Aisne | 3 | 0 (0 %) | 0 | 0 | 0 | 1 | 0 | 2 | 3 |
 | 03 · Allier | 4 | 0 (0 %) | 0 | 0 | 0 | 0 | 0 | 2 | 4 |
@@ -102,7 +102,7 @@ d’accueil. La définition revient à Cédric (`docs/DECISIONS.md`).
 | 85 · Vendée | 17 | 4 (24 %) | 0 | 2 | 6 | 5 | 6 | 10 | 7 |
 | 86 · Vienne | 4 | 0 (0 %) | 0 | 1 | 1 | 1 | 2 | 4 | 3 |
 | 87 · Haute-Vienne | 5 | 0 (0 %) | 0 | 1 | 4 | 2 | 3 | 5 | 5 |
-| 88 · Vosges | 7 | 0 (0 %) | 0 | 2 | 0 | 0 | 0 | 4 | 7 |
+| 88 · Vosges | 10 | 1 (10 %) | 0 | 2 | 1 | 0 | 1 | 6 | 7 |
 | 89 · Yonne | 9 | 0 (0 %) | 0 | 4 | 1 | 2 | 1 | 6 | 7 |
 | 91 · Essonne | 4 | 0 (0 %) | 0 | 2 | 0 | 1 | 1 | 2 | 4 |
 | 92 · Hauts-de-Seine | 3 | 0 (0 %) | 0 | 1 | 1 | 2 | 2 | 1 | 3 |

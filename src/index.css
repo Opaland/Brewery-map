@@ -242,7 +242,7 @@ a { color: inherit; }
     column-gap: var(--espace-7);
     align-items: start;
   }
-  .zones > .contenu { display: block; min-width: 0; margin-top: var(--espace-7); }
+  .zones > .contenu { display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; margin-top: var(--espace-7); }
   .page .zones > .filtres {
     columns: auto;
     display: grid;
@@ -251,22 +251,46 @@ a { color: inherit; }
     position: sticky;
     top: var(--espace-7);
     height: var(--hauteur-zone);
-    margin: var(--espace-7) calc(-1 * var(--espace-2)) 0;
+    margin: var(--espace-7) calc(-1 * var(--espace-4)) 0;
     /* Le défilement coupe ce qui dépasse : la place de l'anneau de focus. */
-    padding: 0 var(--espace-2);
+    padding: 0 var(--espace-4);
+    scroll-padding-block: var(--espace-4) var(--espace-8);
     overflow-y: auto;
-    overscroll-behavior: contain;
     scrollbar-width: thin;
+  }
+  /* Le bas s'estompe : il y a une suite, même barre de défilement cachée. */
+  .page .zones > .filtres::after {
+    content: '';
+    position: sticky;
+    bottom: 0;
+    height: var(--espace-8);
+    background: linear-gradient(transparent, var(--papier));
+    pointer-events: none;
   }
   .page .zones > .filtres > * { margin: 0; }
   .zones .depart { padding: var(--espace-6); }
   .zones .categories { grid-template-columns: minmax(0, 1fr); }
   /* La carte et sa légende dans la hauteur de la zone. */
   .zones .carte-cadre { display: flex; flex-direction: column; height: var(--hauteur-zone); }
-  .zones .carte-zone { flex: 1; min-height: 0; display: flex; }
+  /* Sur une fenêtre basse, la légende descend plutôt que d'écraser la carte. */
+  .zones .carte-zone { flex: 1; min-height: 14rem; display: flex; }
   .zones .carte-zone > .carte { flex: 1; min-width: 0; min-height: 0; height: auto; }
-  /* Le compte sous la liste seule : en pleine largeur, il coupait la carte. */
-  .zones .barre-compte { width: calc(50% - var(--espace-7) / 2); }
+  /* Le compte colle sous la liste seule : plus large, il coupait la carte ;
+     plus loin, le carnet. Il partage pour cela la rangée de la liste (20 : après
+     les avis, placés d'eux-mêmes). Une annonce, elle, se voit partout. */
+  .zones .vues { grid-row: 20; }
+  .zones .vues::after { content: ''; grid-column: 1 / -1; height: var(--hauteur-compte, 0px); }
+  .zones .carnet-conteneur { grid-row: 21; }
+  /* Colonne dite : deux éléments d'une même rangée iraient côte à côte. */
+  .zones > .contenu > * { grid-column: 1; }
+  .zones .barre-compte { grid-row: 20; align-self: end; width: calc(50% - var(--espace-7) / 2); }
+  .zones .barre-compte[data-annonce] { grid-row: 20 / 22; }
+  /* Rien à montrer : la phrase qui le dit en tête, pas sous un grand vide. */
+  .zones .contenu-vide .barre-compte { align-self: start; position: static; margin: 0; border-top: 0; }
+}
+/* À l'impression, la disposition d'avant : les filtres collés étaient coupés. */
+@media print {
+  .page { container: none; }
 }
 
 /* Marqueurs de la carte : des boutons HTML (voir `Carte.tsx`, en-tête). */

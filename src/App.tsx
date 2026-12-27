@@ -1822,7 +1822,7 @@ export function App({
         </p>
         </>
       ) : (
-      <div className="contenu">
+      <div className={resultats.length === 0 ? 'contenu contenu-vide' : 'contenu'}>
       {/* Rien à portée (depuis Lille) : où est la plus proche, et ce que
           couvre le fichier, plutôt qu'une liste vide (revue globale S22). */}
       {/* Sans la suite, les fiches ne sont que celles de la région : « la plus
@@ -1992,7 +1992,7 @@ export function App({
       {/* L'écran « Mon carnet » (S495, #342) : sur téléphone, un écran de la
           barre du bas ; sur ordinateur, une partie de la page sous la liste
           et la carte. */}
-      <div hidden={cache('carnet')}>
+      <div className="carnet-conteneur" hidden={cache('carnet')}>
         {monCarnet}
       </div>
       {/* La barre collée en bas (S29) : le compte, et le bouton qui mène à
