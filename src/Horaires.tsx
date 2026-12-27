@@ -100,8 +100,9 @@ function Tableau({
       {/* D'où et quand : dans la provenance, une fois par site (S312). La
           période de validité, quand la source la donne (S426, #429) ; sinon,
           on ne la sait pas (S295, la fiche face à la concurrence). Une
-          fermeture datée dit déjà sa période (S558). */}
-      {(fermeture === undefined || bloc.jusquau !== undefined) && (
+          fermeture datée dit déjà sa période (S558) ; passée, elle dit son
+          année (S578). */}
+      {(fermeture === undefined || (bloc.jusquau !== undefined && dateDeParis(maintenant) > bloc.jusquau)) && (
         <p className="fiche-aide" data-testid="horaires-validite">
           {phraseJusquau(bloc, maintenant) ?? t('Ils peuvent avoir changé depuis : la source ne dit pas jusqu’à quand ils valent.')}
         </p>

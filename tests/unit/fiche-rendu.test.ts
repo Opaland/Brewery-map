@@ -208,6 +208,13 @@ describe('S426 (#429) : le tableau dit jusqu’à quand valent les horaires', ()
     expect(validite(complete, '2027-01-02T10:00:00Z')).toBe('Ils peuvent avoir changé depuis : la source ne dit pas jusqu’à quand ils valent.')
   })
 
+  it('S578 : une fermeture en cours a déjà dit sa période ; passée et seule, elle dit son année', () => {
+    const F = { lun: [], mar: [], mer: [], jeu: [], ven: [], sam: [], dim: [] }
+    const seule: Brasserie = { ...complete, horaires: [{ nature: 'accueil', ...F, periode: { du: '12-24', au: '01-03' }, jusquau: '2027-01-03', source: 'https://exemple.test/', verifieLe: '2026-12-27' }] }
+    expect(validite(seule, '2027-01-03T10:00:00Z')).toBeUndefined()
+    expect(validite(seule, '2027-01-04T10:00:00Z')).toContain('3 janvier 2027')
+  })
+
   it('en anglais aussi', () => {
     choisirLangue('en')
     try {

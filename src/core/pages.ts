@@ -45,7 +45,7 @@ const lien = (href: string, texte: string, attributs = '') => `<a href="${echapp
 const lienSortant = (href: string, texte: string) => (estLienWeb(href) ? lien(href, texte, ' rel="noopener nofollow"') : echapper(texte))
 
 const DATE = new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
-const dateEnMots = (iso: string) => DATE.format(new Date(`${iso}T00:00:00Z`))
+const dateEnMots = (iso: string) => DATE.format(new Date(`${iso}T00:00:00Z`)).replace(/^1 /, '1er ')
 
 /** « Rhône (69) », ou le code seul s'il est inconnu. */
 export function nomDuDepartement(code: string): string {
