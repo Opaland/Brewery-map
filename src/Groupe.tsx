@@ -1,4 +1,4 @@
-import { useId, type ReactNode } from 'react'
+import { type ReactNode } from 'react'
 
 /**
  * Des réglages sous un titre commun (S628). Pas un `fieldset` : dès qu'il est
@@ -7,12 +7,9 @@ import { useId, type ReactNode } from 'react'
  * lecteur d'écran, et tous les navigateurs le dessinent pareil.
  */
 export function Groupe({ titre, className, testid, children }: { titre: string; className: string; testid?: string; children: ReactNode }) {
-  const id = useId()
   return (
-    <div role="group" aria-labelledby={id} className={className} data-testid={testid}>
-      <p id={id} className="groupe-titre">
-        {titre}
-      </p>
+    <div role="group" aria-label={titre} className={className} data-testid={testid}>
+      <p className="groupe-titre">{titre}</p>
       {children}
     </div>
   )

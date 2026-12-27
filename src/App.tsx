@@ -452,10 +452,7 @@ export function App({
   // Passé à 900 px de large (tablette tournée), le repli s'ouvre : les
   // filtres y tiennent à côté du départ (revue adverse S29). À chaque
   // passage, pas une fois (S629).
-  const ouvrirLesFiltres = useCallback(() => {
-    setFiltresOuverts(true)
-  }, [])
-  const large = useEcranLarge(ouvrirLesFiltres)
+  const large = useEcranLarge(setFiltresOuverts)
   // Les écrans du téléphone (S495, #342) : la liste, la carte ou le carnet,
   // un à la fois sous 900 px ; au-delà, tout est montré et la barre n'existe
   // pas. L'écran n'est pas gardé d'une visite à l'autre.

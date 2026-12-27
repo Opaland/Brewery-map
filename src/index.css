@@ -757,9 +757,7 @@ summary { display: list-item; min-height: 44px; padding: var(--espace-6) 0; line
   border: 1px solid var(--gris-vert-clair);
   border-radius: var(--rayon-lg);
 }
-/* La légende reste dans son cadre, même sur deux lignes (« Point de départ :
-   Saint-… ») : flottante, sur toute la largeur (revue S28, 4). */
-.depart > .groupe-titre, .categories > .groupe-titre { float: left; width: 100%; padding: 0; margin: 0 0 var(--espace-4); font-family: var(--font-titre); font-weight: 650; font-size: var(--taille-3); }
+.depart > .groupe-titre, .categories > .groupe-titre { margin: 0 0 var(--espace-4); font-family: var(--font-titre); font-weight: 650; font-size: var(--taille-3); }
 /* Rien de choisi : le bloc s'annonce comme la première étape (S21). */
 /* À l'encre : au cuivre, il avait le dessin d'un champ au focus (S454). */
 .depart-a-choisir { border: 1px solid var(--encre); }
@@ -777,7 +775,7 @@ summary { display: list-item; min-height: 44px; padding: var(--espace-6) 0; line
    légende sur le bord du cadre et le bouton dessous (S628). */
 .depart-choisi { display: flex; flex-wrap: wrap; align-items: center; padding-top: var(--espace-4); padding-bottom: var(--espace-4); }
 .depart-choisi > * { flex: 1 1 100%; }
-.depart-choisi > .groupe-titre { flex: 1 1 9rem; width: auto; margin: 0; text-wrap: balance; }
+.depart-choisi > .groupe-titre { flex: 1 1 9rem; margin: 0; text-wrap: balance; }
 .depart-choisi > .depart-changer { flex: none; }
 .depart-choix { display: grid; gap: var(--espace-4); }
 
@@ -1094,9 +1092,6 @@ input[type='search']::-webkit-search-cancel-button {
 /* Le texte d'exemple des champs : 3,75:1 en sombre avec la couleur du
    navigateur (revue adverse S28) ; l'encre douce, 7:1 et plus. */
 .champ input::placeholder { color: var(--encre-douce); opacity: 1; }
-
-/* 4. Sous la légende flottante (voir `.groupe-titre`), le contenu passe dessous. */
-.groupe-titre + * { clear: both; }
 
 /* 6 et 7. La bande de catégorie, rayée pour « À confirmer », dont l'orange
    se confondait avec le cuivre de la marque (1,11:1) : un second indice que

@@ -12,18 +12,13 @@ export const ecranLarge = () => window.matchMedia(ECRAN_LARGE).matches
  * L'écran a-t-il la largeur d'un ordinateur ? Relu à l'abonnement : un
  * changement survenu depuis le premier rendu n'est pas perdu (S629, #250). Et
  * relu à chaque `resize`, au cas où la requête n'annoncerait pas le sien.
- * `aLElargissement` : à chaque passage de l'étroit au large.
+ * `ouvrir` : appelé à chaque passage de l'étroit au large, et au départ s'il l'est.
  */
-export function useEcranLarge(aLElargissement?: () => void): boolean {
+export function useEcranLarge(ouvrir?: (oui: true) => void): boolean {
   const [large, setLarge] = useState(ecranLarge)
-  const connu = useRef(large)
   useEffect(() => {
     const suivre = () => {
-      const l = ecranLarge()
-      if (l === connu.current) return
-      connu.current = l
-      setLarge(l)
-      if (l) aLElargissement?.()
+      setLarge(ecranLarge())
     }
     const requete = window.matchMedia(ECRAN_LARGE)
     requete.addEventListener('change', suivre)
@@ -33,7 +28,10 @@ export function useEcranLarge(aLElargissement?: () => void): boolean {
       requete.removeEventListener('change', suivre)
       window.removeEventListener('resize', suivre)
     }
-  }, [aLElargissement])
+  }, [])
+  useEffect(() => {
+    if (large) ouvrir?.(true)
+  }, [large, ouvrir])
   return large
 }
 

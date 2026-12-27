@@ -3,6 +3,10 @@
 Ce qui n'est pas dans le sprint actif. Rien d'ici ne se développe sans sa story
 (`docs/stories/`, CLAUDE.md §10bis). Une ligne livrée est barrée, avec sa preuve.
 
+## Poids du premier écran *(27/12, S629)*
+
+- 204 977 octets sur 205 000 (`poids.spec.ts`) : la prochaine fonction du premier écran doit d'abord en sortir quelque chose. Pas de CSS sans usage trouvé dans `src/index.css`.
+
 ## Position rendue au retour du carnet *(27/12, S629)*
 
 - `barre-du-bas.spec.ts`, CA4 « Revenir au carnet » : sur la CI (Chromium), la liste revient parfois à 682 ou 691 px au lieu de 700, et y reste. Le test est exigeant à dessein et repasse à la relance ; la porte rougit quand même (test instable).
