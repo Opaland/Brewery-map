@@ -1,0 +1,76 @@
+[
+ [
+  {
+   "cle": "sirene:811357425",
+   "enseigne": "BRASSERIE DU PAYS DES LACS",
+   "dep": "88",
+   "communes": [
+    "CELLES-SUR-PLAINE"
+   ],
+   "adresses": [
+    "1 LIEU DIT LAJUS 88110 CELLES-SUR-PLAINE"
+   ],
+   "osm": [
+    "node/14161386749"
+   ],
+   "statut": "nouveau"
+  },
+  {
+   "cle": "sirene:949580955",
+   "enseigne": "LA BRASS'POTES",
+   "dep": "88",
+   "communes": [
+    "LAVELINE-DEVANT-BRUYERES"
+   ],
+   "adresses": [
+    "8 RUE DE LA VOLOGNE 88600 LAVELINE-DEVANT-BRUYERES"
+   ],
+   "osm": [],
+   "statut": "nouveau"
+  },
+  {
+   "cle": "sirene:914782388",
+   "enseigne": "BRASSERIE LA BONLOHI",
+   "dep": "88",
+   "communes": [
+    "GERARDMER"
+   ],
+   "adresses": [
+    "15 CHEMIN DU BEILLARD 88400 GERARDMER"
+   ],
+   "osm": [],
+   "statut": "nouveau"
+  },
+  {
+   "cle": "node/12309547371",
+   "enseigne": "La Brass'Potes",
+   "dep": "88",
+   "communes": [
+    "Bruyères"
+   ],
+   "adresses": [
+    "6 Place du Commandant Paul Flesch, 88600 Bruyères"
+   ],
+   "osm": [
+    "node/12309547371"
+   ],
+   "statut": "ambigu"
+  },
+  {
+   "cle": "node/13812002857",
+   "enseigne": "Le Van à Bières",
+   "dep": "88",
+   "communes": [
+    "Dinozé"
+   ],
+   "adresses": [
+    ""
+   ],
+   "osm": [
+    "node/13812002857"
+   ],
+   "site": "https://levanabieres.sumupstore.com",
+   "statut": "nouveau"
+  }
+ ]
+]
