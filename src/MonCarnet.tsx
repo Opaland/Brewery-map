@@ -3,8 +3,9 @@ import { ordreDuCarnet, resumeDuCarnet, type EntreeDuCarnet } from './core/carne
 import { t } from './i18n'
 import { Icone } from './Icone'
 import { formaterDistance } from './core/distance'
-import { horairesALireEnFiche, libelleVerification } from './core/fiche'
-import { etatDeLaLigne } from './core/horaires'
+import { libelleVerification } from './core/fiche'
+import { etatDuCarnet } from './core/etat-du-carnet'
+import type { Moment } from './core/recherche'
 import { useMinute } from './crochets'
 import { Badge } from './Badge'
 import type { Brasserie } from './core/schema'
@@ -15,6 +16,8 @@ interface Props {
   pret: boolean
   /** Le départ choisi, en mots ; absent, aucune distance n'est dite (S562). */
   depart?: string | undefined
+  /** Le moment choisi sous « Quand ? » (S721) : le carnet le suit, comme la liste. */
+  moment?: Moment | undefined
   /** Ouvre la fiche dans la liste. */
   onVoir: (nom: string) => void
   titre: RefObject<HTMLHeadingElement>
@@ -25,8 +28,8 @@ interface Props {
 }
 
 /** L'état du moment, avec les mots de la liste (S562) ; rien quand la fiche n'en dit rien. */
-function Etat({ fiche, instant }: { fiche: Brasserie; instant: Date }) {
-  const etat = etatDeLaLigne(fiche, instant) ?? (horairesALireEnFiche(fiche) ? t('Horaires à lire dans la fiche') : undefined)
+function Etat({ fiche, instant, moment }: { fiche: Brasserie; instant: Date; moment: Moment | undefined }) {
+  const etat = etatDuCarnet(fiche, instant, moment)
   if (etat === undefined) return null
   return (
     <p className="ligne-ouvert" data-testid="carnet-etat">
@@ -39,7 +42,7 @@ function Etat({ fiche, instant }: { fiche: Brasserie; instant: Date }) {
  * L'écran « Mon carnet » (S495, #342) : ce que la personne a gardé, relu d'un
  * coup, sans rouvrir chaque fiche. Tout vient de l'appareil ; rien ne part.
  */
-export function MonCarnet({ entrees, pret, depart, onVoir, titre, onListe, children }: Props) {
+export function MonCarnet({ entrees, pret, depart, moment, onVoir, titre, onListe, children }: Props) {
   const instant = useMinute()
   return (
     <section className="carnet" aria-labelledby="titre-carnet" data-testid="mon-carnet">
@@ -82,7 +85,7 @@ export function MonCarnet({ entrees, pret, depart, onVoir, titre, onListe, child
                     )}
                   </p>
               </div>
-              <Etat fiche={e.fiche} instant={instant} />
+              <Etat fiche={e.fiche} instant={instant} moment={moment} />
               <p className="carnet-accueil" data-testid="carnet-accueil">
                 <Badge brasserie={e.fiche} fermee={t('Fermée')} />
               </p>

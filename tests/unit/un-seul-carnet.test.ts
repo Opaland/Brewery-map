@@ -15,6 +15,7 @@ const textes = Object.entries(EN)
  */
 const RELUS = [
   'Mon carnet, une sauvegarde',
+  'Votre carnet n’a pas pu se charger (connexion, ou nouvelle version publiée) : rechargez la page.',
   'Votre carnet garde une visite ou une note sur une brasserie qui n’est plus dans l’application (renommée ou retirée) : {liste}. Elles ne s’affichent plus nulle part.',
   'Votre carnet garde des visites ou des notes sur {n} brasseries qui ne sont plus dans l’application (renommées ou retirées) : {liste}. Elles ne s’affichent plus nulle part.',
   'Mon carnet',

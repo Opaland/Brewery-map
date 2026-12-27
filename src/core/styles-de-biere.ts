@@ -54,3 +54,16 @@ export function typeCherche(biere: Brasserie['beers'][number]): TypeCherche {
   const types = new Set(STYLES_NOMMES.filter(([motif]) => motif.test(texte)).map(([, type]) => type))
   return types.size === 1 ? ([...types][0] ?? 'autre') : 'autre'
 }
+
+/**
+ * Le style tapé seul dans la recherche (S721, #549) : « des stouts », « bière
+ * blanche ». Tout le texte, pas un mot dedans : « la blonde du coin » reste un
+ * nom qu'on cherche.
+ */
+export function typeTape(texte: string): TypeCherche | undefined {
+  const reste = sansAccent(texte).trim().replace(/^(?:(?:une?|des|de la|la|les?) )?(?:bieres? )?/, '')
+  for (const [motif, type] of [...STYLES_DU_FILTRE, ...STYLES_NOMMES]) {
+    if (motif.exec(reste)?.[0] === reste) return type
+  }
+  return undefined
+}

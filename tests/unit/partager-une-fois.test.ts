@@ -23,6 +23,6 @@ describe('S483 : un seul endroit remet au menu de partage ou copie', () => {
   })
 
   it('les deux boutons passent par lui', () => {
-    for (const f of ['src/Fiche.tsx', 'src/MesFavoris.tsx']) expect(readFileSync(f, 'utf8'), f).toContain('usePartage()')
+    for (const f of ['src/Fiche.tsx', 'src/CarnetGarde.tsx']) expect(readFileSync(f, 'utf8'), f).toContain('usePartage()')
   })
 })
