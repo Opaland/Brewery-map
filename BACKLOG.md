@@ -595,7 +595,7 @@ Le détail et les preuves sont dans `docs/REVUE-ENSEMBLE.md`.
 ## Restes de S488 (sans départ choisi)
 
 - **Fiches d'Auvergne-Rhône-Alpes embarquées dans le premier écran** (S294) : la première visite ne les montre plus. À retirer ou à garder pour qui revient à Lyon ; les textes « Chargement des fiches des autres régions… » en dépendent. Mesure : `docs/PREMIER-ECRAN.md`, S488.
-- **« près de Lyon » ne trouve rien** (Marie) : la recherche prend « près » et « de » pour des mots de nom. Proposer « Partir de Lyon », ou ignorer ces mots.
+- **Ce que la recherche d'un lieu ne sait pas lire** (hors périmètre de S622) : les codes postaux, les quartiers et les régions ; « à Lyon » trouve dix brasseries sur treize et ne propose donc pas de partir de Lyon.
 - **Un mot trop large sans départ** (Marie) : « Brasserie » rend 849 lignes par ordre alphabétique, sans inviter à choisir un départ.
 - À 320 px, une recherche sans départ laisse le bloc « Par où commencer ? » au-dessus de la liste : seule la barre du compte se voit (Marie).
 - **Le lendemain, un département parcouru est oublié** : l'écran redevient « Par où commencer ? » (Marie).

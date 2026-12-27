@@ -3796,6 +3796,14 @@ Un lien mort menait à la page 404 de GitHub, en anglais, sans chemin de retour.
 
 Trois boutons étaient séparés par cinq paragraphes. L'image et le fichier GPX tiennent sur une rangée ; le détail passe dans un repli. Ce qui touche à la vie privée reste visible : le départ n'est pas écrit, mais se devine.
 
+## S622 — « Près de Lyon » trouve Lyon *(27/12, #478)*
+
+Quand une recherche ne trouve rien et qu'elle nomme un lieu, dans une phrase ou avec une faute de frappe, l'écran propose de partir de là ; si rien n'est à portée, le rayon s'élargit au geste. Un nom de brasserie juste mais caché par un filtre ne propose jamais une ville. Ces calculs ne se chargent que si la liste est vide : le premier écran garde son poids.
+
+## S627 — « Trois zones » sous Firefox *(27/12, #250)*
+
+Les tests de l'écran à trois zones attendaient une carte que le Firefox de la CI ne sait pas dessiner. Aucun défaut de l'application.
+
 ## S670 — Le favori se voit et se dit *(27/12, #544, #525)*
 
 Seule l'étoile distinguait un favori : sa tuile, comme celle d'une visite, prend un bord épaissi. Le nom lu commence par le mot affiché, pour qui commande à la voix. La note, limitée à 500 caractères, prévient à 50 de la fin.
