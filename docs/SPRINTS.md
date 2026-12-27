@@ -3618,3 +3618,15 @@ Le panneau de l'aide s'ouvre avant son contenu : en retard de quelques secondes,
 ## S645 — Le sommaire des départements, par région *(27/12, #466)*
 
 Les 94 liens de `departements/` tenaient en une seule liste, 5 041 px au téléphone. Un repli natif par région, sans JavaScript, avec ses comptes ; la région vient du Code officiel géographique.
+
+## S624 — Un jour ouvert sans heures se dit ouvert *(27/12, #484)*
+
+Quand la source dit un jour ouvert sans donner d'heures, puis un créneau plus tard, la fiche annonçait « les jours d'avant ne sont pas précisés ». Elle dit maintenant le jour ouvert, puis la prochaine heure connue. Une fiche concernée aujourd'hui, 1989 Brewing ; les grilles d'horaires en apporteront d'autres.
+
+## S625 — Trier ce que Safari et Firefox disent *(27/12, #250)*
+
+Les quatre échecs fixes de Safari sont expliqués, sans défaut de l'application : un mode que Safari n'a pas, une carte plus dézoomée sur un écran plus court, une façon de montrer le focus. Restent des tests instables au passage à un écran d'ordinateur.
+
+## S626 — L'alerte de démarrage ne crie plus après la réparation *(27/12)*
+
+Le crochet criait « EN ÉCHEC » dès qu'un des trois derniers runs de `main` était rouge ou annulé, même réparé depuis. Le dernier run terminé fait foi.

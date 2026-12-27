@@ -26,9 +26,15 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 
 #### Nouveauté bug
 
+- S624 : un jour que la source dit ouvert, sans donner d'heures, n'est plus annoncé « pas précisé » : la fiche le dit ouvert, puis donne la prochaine heure connue.
 - Vosges : la Brasserie du Pays des Lacs était placée à environ 400 m de la Scierie de Lajus ; la note de La Bonlohi ne cite plus une date qui passe.
 
 ### Moteur
+
+#### Nouveauté bug
+
+- S626 : l'alerte « Déploiement de main EN ÉCHEC » au démarrage ne tombe plus quand `main` a été réparée depuis, ni sur un run annulé.
+- S625 : quatre tests qui échouaient sous Safari, sans défaut de l'application, sont corrigés ou sautés avec leur raison.
 
 #### Nouveauté technical enabler
 

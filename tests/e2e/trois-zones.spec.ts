@@ -141,10 +141,11 @@ test('CA3 : un geste dans la liste ne la ramène pas à son début', async ({ pa
   await page.getByTestId('favoris-seulement').check()
   await expect(noms).toHaveCount(2)
   await noms.nth(1).click()
-  // Amené à l'écran d'abord : le clic lui-même ne fait alors rien défiler.
-  await page.getByTestId('bouton-favori').hover()
-  await page.evaluate(() => {
-    window.scrollBy(0, 100)
+  // Amené à 200 px du haut : le clic lui-même ne fait alors rien défiler, et
+  // le défilement ne dépend pas des polices de la machine (100 px sur la CI,
+  // davantage ici : `hover` ne défile que si le bouton est hors de l'écran).
+  await page.getByTestId('bouton-favori').evaluate((e) => {
+    window.scrollBy({ top: e.getBoundingClientRect().top - 200, behavior: 'instant' })
   })
   const avant = await page.evaluate(() => window.scrollY)
   expect(avant).toBeGreaterThan(150)
