@@ -1,12 +1,12 @@
+import { Badge } from './Badge'
 import { Icone } from './Icone'
 import { t } from './i18n'
 import { EnFrancais } from './EnFrancais'
 import { useEffect, useMemo, useRef } from 'react'
-import { CATEGORIES } from './core/categories'
 import { formaterDistance } from './core/distance'
 import { etatDeLaLigne } from './core/horaires'
 import { horairesALireEnFiche, idFiche, libelleVerification } from './core/fiche'
-import { estDeOsm, noteCitee, noteDeLigne } from './core/osm-france'
+import { noteCitee, noteDeLigne } from './core/osm-france'
 import { GROUPES, titreDuGroupe, type Groupe, type Moment, type Resultat } from './core/recherche'
 import type { Brasserie } from './core/schema'
 import { useMinute } from './crochets'
@@ -211,31 +211,7 @@ export function Liste({
             </>
           )}
           <span className="lecteur-seul">, </span>
-          <span className={`badge cat-${String(brasserie.cat)}`}>
-            <span className="pastille" aria-hidden="true" />
-            {t(CATEGORIES[brasserie.cat])}
-            {/* Distincte du vérifié sans ouvrir la fiche (revue persona S25). */}
-            {estDeOsm(brasserie) && (
-              <span className="badge-osm" data-testid="badge-osm">
-                {' '}
-                · OpenStreetMap
-              </span>
-            )}
-            {/* Décision #39 : la confiance faible dit quoi faire, dès la ligne. */}
-            {brasserie.conf === 'faible' && (
-              <span className="badge-verifier" data-testid="badge-verifier">
-                {' '}
-                {t('Vérifiez avant d’y aller.')}
-              </span>
-            )}
-            {/* Décision #35 : une fiche fermée ne paraît que cherchée par son nom. */}
-            {brasserie.fermee !== undefined && (
-              <span className="badge-fermee" data-testid="badge-fermee">
-                {' '}
-                · {t('fermée')}
-              </span>
-            )}
-          </span>
+          <Badge brasserie={brasserie} />
           {/*
             S486 (#472, choix de Cédric du 26/12 : « Raison courte seule ») :
             la citation « Ce que dit la source » n'est plus sur la ligne,

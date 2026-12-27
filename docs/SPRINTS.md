@@ -3509,4 +3509,8 @@ L'écran « Mon carnet » (S495) réunit favoris, visites et notes ; ailleurs, �
 
 ## S562 — Le carnet aide à choisir où retourner *(27/12, #523)*
 
-Chaque entrée de « Mon carnet » dit l'état du moment, avec les mots de la liste, et sa distance ; la plus proche du départ vient en premier. Sans départ choisi, aucune distance et l'ordre par nom, comme la liste (S488). Un résumé en tête compte brasseries, favorites, visites et notes, et dit l'ordre. Écarté : un choix d'ordre, un réglage de plus pour un carnet de quelques entrées.
+Dans « Mon carnet », une entrée dit l'état du moment quand sa fiche donne des horaires (21 % des fiches un samedi à 15 h), avec les mots et les réserves de la liste, et sa distance ; la plus proche du départ vient en premier. Sans départ choisi, aucune distance et l'ordre par nom, comme la liste (S488). Un résumé en tête compte brasseries, favorites, visites et notes, et dit l'ordre. Écarté : un choix d'ordre, un réglage de plus pour un carnet de quelques entrées.
+
+## S563 — Les restes de la barre du bas *(27/12, #525)*
+
+Six défauts bas des revues de S495. Le plus utile : la page défilait sous le doigt, et le second toucher d'un double toucher sur « Effacer favoris… » tombait sur « Oui, tout effacer ». La question prend la place du bouton, « Annuler » vient en premier avec le focus. Écarté : retirer l'entrée d'historique de l'écran au-delà de 900 px, qui ferait perdre la carte à qui tourne son téléphone.

@@ -22,7 +22,7 @@ const RELUS = [
   'Votre carnet arrive avec les fiches…',
   'Sur téléphone, une barre en bas de l’écran : la liste, la carte et « Mon carnet » en un geste. Le carnet a son écran : favoris, visites, notes, tournée, sauvegarde.',
   'Voir mon carnet',
-  '« Mon carnet » dit si chaque brasserie est ouverte et à quelle distance, la plus proche en premier.',
+  '« Mon carnet » dit l’ouverture du moment quand les horaires sont connus et, avec un point de départ, la distance : la plus proche en premier.',
   'Revenir au carnet',
   'Une seule fiche, ouverte depuis votre carnet.',
 ]

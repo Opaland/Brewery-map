@@ -1,4 +1,5 @@
 import { t } from '../i18n'
+import { enActivite } from './activite'
 import { distanceKm, type Point } from './distance'
 import type { Note, Visite } from './preferences'
 import type { Brasserie } from './schema'
@@ -19,7 +20,8 @@ export interface EntreeDuCarnet {
  * notes réunis, chaque nom une fois. Les noms qui ne sont plus dans les
  * données sont laissés de côté : l'écran les dit à part (orphelins, A16).
  * Ordre (S562) : la plus proche du départ choisi en premier ; sans départ,
- * par nom, sans tenir compte de la casse ni des accents. Le calcul se fait
+ * par nom, sans tenir compte de la casse ni des accents. Fermées
+ * définitivement en dernier, comme la liste d'un moment (S487). Le calcul se fait
  * ici, dans le navigateur : la position n'en sort pas (§0).
  */
 export function entreesDuCarnet(
@@ -50,14 +52,14 @@ export function entreesDuCarnet(
         },
       ]
     })
-    .sort((a, b) => (a.km ?? 0) - (b.km ?? 0) || tri.compare(a.fiche.n, b.fiche.n))
+    .sort((a, b) => Number(!enActivite(a.fiche)) - Number(!enActivite(b.fiche)) || (a.km ?? 0) - (b.km ?? 0) || tri.compare(a.fiche.n, b.fiche.n))
 }
 
-/**
- * Le carnet en une ligne (S562) : ce qu'il réunit, et dans quel ordre.
- * `depart` : le départ choisi, en mots ; absent, aucune distance n'est dite.
- */
-export function resumeDuCarnet(entrees: readonly EntreeDuCarnet[], depart?: string): string {
+/** Le nombre et son mot ne se séparent pas en fin de ligne. */
+const lie = (texte: string) => texte.replaceAll(' ', '\u00a0')
+
+/** Le carnet en une ligne (S562) : ce qu'il réunit ; ce qui vaut zéro n'est pas dit. */
+export function resumeDuCarnet(entrees: readonly EntreeDuCarnet[]): string {
   const n = entrees.length
   const favorites = entrees.filter((e) => e.favori).length
   const visitees = entrees.filter((e) => e.visite !== undefined).length
@@ -66,10 +68,11 @@ export function resumeDuCarnet(entrees: readonly EntreeDuCarnet[], depart?: stri
   if (favorites > 0) parties.push(favorites > 1 ? t('{n} favorites', { n: favorites }) : t('{n} favorite', { n: favorites }))
   if (visitees > 0) parties.push(visitees > 1 ? t('{n} visitées', { n: visitees }) : t('{n} visitée', { n: visitees }))
   if (notees > 0) parties.push(t('{n} avec une note', { n: notees }))
-  if (depart === undefined) {
-    if (n > 1) parties.push(t('par ordre alphabétique'))
-  } else {
-    parties.push(n > 1 ? t('la plus proche d’abord, depuis {origine}', { origine: depart }) : t('distance depuis {origine}', { origine: depart }))
-  }
-  return parties.join(' · ')
+  return parties.map(lie).join(' · ')
+}
+
+/** Dans quel ordre, et d'où les distances sont comptées. `depart` : le départ choisi, en mots. */
+export function ordreDuCarnet(n: number, depart?: string): string | undefined {
+  if (depart === undefined) return n > 1 ? t('Par ordre alphabétique.') : undefined
+  return n > 1 ? t('La plus proche d’abord, depuis {origine}.', { origine: depart }) : t('Distance depuis {origine}.', { origine: depart })
 }
