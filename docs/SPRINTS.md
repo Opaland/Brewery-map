@@ -3700,7 +3700,7 @@ Treize points OpenStreetMap citaient un nom de domaine abandonné par la brasser
 
 ## S575 — Le site de la brasserie, quand la fiche ne le citait pas *(27/12, règles de Cédric du 18/10 et du 21/10 ; `docs/stories/S575.md`)*
 
-Lot `curation/s575-sites.json`, 34 lignes : 33 sites, 17 téléphones, dix fiches avec leurs horaires, 25 avec leurs bières, huit de moins « À confirmer » (317 → 309). Quatre brasseries avaient déménagé : la fiche change ensemble de commune, d'adresse et de point. Écartés : un site qui est celui d'une autre brasserie (Nico), un âge ou une commune non établis (Opé). La relecture adverse a retiré neuf bières éphémères ou au style douteux et daté trois fermetures de fin d'année.
+Lot `curation/s575-sites.json`, 34 lignes : 33 sites, 17 téléphones, dix fiches avec leurs horaires, 25 avec leurs bières, huit de moins « À confirmer » (317 → 309). Trois brasseries avaient déménagé, et la commune de Cabule ne suivait pas son adresse : la fiche change ensemble de commune, d'adresse et de point. Écartés : un site qui est celui d'une autre brasserie (Nico), un âge ou une commune non établis (Opé). La relecture adverse a retiré neuf bières éphémères ou au style douteux et daté trois fermetures de fin d'année.
 
 ## S577 — Les fermetures de fin d'année, avec leur date *(27/12, règles de Cédric du 18/10 et du 21/10 ; `docs/stories/S577.md`)*
 
@@ -3763,3 +3763,7 @@ Le bloc du départ passe de 234 à 76 px au plus une fois le choix fait. « Auto
 ## S617 — Les nouveautés du mois, par région *(27/12, #49)*
 
 `nouveautes/` liste les arrivées, les fermetures, les déménagements et les catégories établies ou corrigées, par région puis par commune ; une page par mois depuis octobre. Tout vient des lots et de leurs accords, lus au build : aucune saisie à tenir à jour. Écarté : un écran dans l'application, qui pèserait sur le premier chargement.
+
+## S619 — Une porte trop longue refuse le commit *(27/12)*
+
+La porte dépasse dix minutes, le délai du crochet : Claude Code laissait alors passer le commit, sans verdict. S617 est parti ainsi avec cinq tests rouges (un lien haut de 36 px au lieu de 44), corrigés ici. Le crochet se coupe maintenant de lui-même avant ce délai, et refuse.

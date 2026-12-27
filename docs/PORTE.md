@@ -83,10 +83,14 @@ hook le dit lui-même).
 
 ## Décision (au jugé, CLAUDE.md §2 : un délai d'outil, pas un calcul)
 
-- Le délai du hook passe de 300 s à **600 s** (`.claude/settings.json`) : la
+- Le délai du hook passe de 600 s à **1800 s** (`.claude/settings.json`, S619,
+  27/12 ; il était passé de 300 à 600 s le 17/10). Passé ce délai, Claude Code
+  laisse la commande partir : le crochet se coupe donc lui-même à 1740 s et
+  refuse le commit. La
   porte entière reste avant chaque commit, comme le veut le cahier des
   charges.
-- **Budget** : la porte locale reste sous **450 s** (trois quarts du délai).
+- **Budget** : la porte locale reste sous **450 s** (trois quarts du
+  délai d'alors). **Dépassé** le 27/12 : plus de 600 s.
   Au-delà, S234 la découpe : un sous-ensemble e2e étiqueté `@porte` en local,
   la suite complète en CI, en parallèle.
 - Pistes écartées : plusieurs exécutants Playwright en local (CLAUDE.md §6,

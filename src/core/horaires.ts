@@ -1,6 +1,6 @@
 import { langueCourante, t } from '../i18n'
 import { enActivite } from './activite'
-import { ferieCertain, jourFerie } from './feries'
+import { ferieCertain, jourFerie, nommerFerie, VENDREDI_SAINT } from './feries'
 import { fermetureDatee } from './fermetures'
 import { dansLaPeriode, type Brasserie } from './schema'
 
@@ -425,7 +425,7 @@ export function ouvertMaintenant(
 export function phraseSousReserve(m: Maintenant): string {
   const jusqua = m.jusqua === undefined ? '' : t(' jusqu’à {heure}', { heure: formaterHeure(m.jusqua) })
   if (m.ferie === undefined) return t('ouvert{jusqua} selon les créneaux, sous réserve de la remarque ci-dessous.', { jusqua })
-  const ferie = t('ouvert{jusqua} selon les créneaux, mais c’est un jour férié ({ferie}) : la source ne dit pas si ses horaires valent ce jour-là.', {
+  const ferie = m.ferie === VENDREDI_SAINT() ? t('ouvert{jusqua} selon les créneaux, mais c’est le {ferie} : la source ne dit pas si ses horaires valent ce jour-là.', { jusqua, ferie: m.ferie }) : t('ouvert{jusqua} selon les créneaux, mais c’est un jour férié ({ferie}) : la source ne dit pas si ses horaires valent ce jour-là.', {
     jusqua,
     ferie: m.ferie,
   })
@@ -455,7 +455,7 @@ export function phraseEtatInconnu(m: Maintenant, horaires: Horaires, nature: Blo
   const quand = quandProchaine(p)
   const connue =
     p.ferie !== undefined
-      ? t('Prochaine ouverture connue : {quand}, sous réserve ({ferie}, jour férié).', { quand, ferie: p.ferie })
+      ? t('Prochaine ouverture connue : {quand}, sous réserve ({ferie}).', { quand, ferie: nommerFerie(p.ferie) })
       : p.sousReserve
         ? t('Prochaine ouverture connue : {quand}, sous réserve.', { quand })
         : t('Prochaine ouverture connue : {quand}.', { quand })
@@ -582,12 +582,12 @@ function phraseJourSansHeure(p: JourSansHeure): string {
   const jour = p.dansJours === 7 ? t('{jour} prochain', { jour: nomDuJour(p.jour) }) : jourEtDate(p)
   if (p.joursNonPrecises === true) {
     if (p.ferie !== undefined)
-      return t('Prochain jour ouvert connu : {jour}, heures non précisées par la source, sous réserve ({ferie}, jour férié) ; les jours d’avant ne sont pas précisés.', { jour, ferie: p.ferie })
+      return t('Prochain jour ouvert connu : {jour}, heures non précisées par la source, sous réserve ({ferie}) ; les jours d’avant ne sont pas précisés.', { jour, ferie: nommerFerie(p.ferie) })
     return p.sousReserve
       ? t('Prochain jour ouvert connu : {jour}, heures non précisées par la source, sous réserve ; les jours d’avant ne sont pas précisés.', { jour })
       : t('Prochain jour ouvert connu : {jour}, heures non précisées par la source ; les jours d’avant ne sont pas précisés.', { jour })
   }
-  if (p.ferie !== undefined) return t('Prochain jour ouvert : {jour}, heures non précisées par la source, sous réserve ({ferie}, jour férié).', { jour, ferie: p.ferie })
+  if (p.ferie !== undefined) return t('Prochain jour ouvert : {jour}, heures non précisées par la source, sous réserve ({ferie}).', { jour, ferie: nommerFerie(p.ferie) })
   return p.sousReserve
     ? t('Prochain jour ouvert : {jour}, heures non précisées par la source, sous réserve.', { jour })
     : t('Prochain jour ouvert : {jour}, heures non précisées par la source.', { jour })
@@ -611,7 +611,7 @@ export function phraseProchaine(horaires: Horaires, nature: Bloc['nature'], inst
     // S624 (#484) : « les jours d'avant ne sont pas précisés » était faux d'un jour dit ouvert.
     const heure =
       p.ferie !== undefined
-        ? t('Prochaine heure connue : {quand}, sous réserve ({ferie}, jour férié).', { quand, ferie: p.ferie })
+        ? t('Prochaine heure connue : {quand}, sous réserve ({ferie}).', { quand, ferie: nommerFerie(p.ferie) })
         : p.sousReserve
           ? t('Prochaine heure connue : {quand}, sous réserve.', { quand })
           : t('Prochaine heure connue : {quand}.', { quand })
@@ -620,12 +620,12 @@ export function phraseProchaine(horaires: Horaires, nature: Bloc['nature'], inst
   if (p.joursNonPrecises === true) {
     // S384 : le créneau est publié, les jours d'avant ne le sont pas.
     if (p.ferie !== undefined)
-      return t('Prochaine ouverture connue : {quand}, sous réserve ({ferie}, jour férié) ; les jours d’avant ne sont pas précisés par la source.', { quand, ferie: p.ferie })
+      return t('Prochaine ouverture connue : {quand}, sous réserve ({ferie}) ; les jours d’avant ne sont pas précisés par la source.', { quand, ferie: nommerFerie(p.ferie) })
     return p.sousReserve
       ? t('Prochaine ouverture connue : {quand}, sous réserve ; les jours d’avant ne sont pas précisés par la source.', { quand })
       : t('Prochaine ouverture connue : {quand} ; les jours d’avant ne sont pas précisés par la source.', { quand })
   }
-  if (p.ferie !== undefined) return t('Prochaine ouverture : {quand}, sous réserve ({ferie}, jour férié).', { quand, ferie: p.ferie })
+  if (p.ferie !== undefined) return t('Prochaine ouverture : {quand}, sous réserve ({ferie}).', { quand, ferie: nommerFerie(p.ferie) })
   return p.sousReserve ? t('Prochaine ouverture : {quand}, sous réserve.', { quand }) : t('Prochaine ouverture : {quand}.', { quand })
 }
 

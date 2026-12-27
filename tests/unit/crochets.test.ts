@@ -1,5 +1,5 @@
 import { spawnSync } from 'node:child_process'
-import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, utimesSync, writeFileSync } from 'node:fs'
+import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, utimesSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, describe, expect, it } from 'vitest'
@@ -282,6 +282,40 @@ describe('le lanceur .claude/hooks/crochet.mjs', () => {
     // S306 (C2) : en panne, le lanceur refuse aussi un commit écrit autrement.
     const autre = lancer(mjs, 'porte-avant-commit', entree('git -C . commit -m x'))
     expect(JSON.parse(autre.stdout)).toMatchObject({ hookSpecificOutput: { permissionDecision: 'deny' } })
+  })
+
+  // S619 : au-delà du délai de settings.json, Claude Code laisse passer la
+  // commande ; cinq tests rouges sont partis ainsi le 27/12.
+  it('refuse le commit quand la porte n’a pas fini à temps', () => {
+    dossier = mkdtempSync(join(tmpdir(), 'crochet-'))
+    const hooks = join(dossier, '.claude', 'hooks')
+    const tsx = join(dossier, 'node_modules', 'tsx', 'dist')
+    for (const d of [hooks, tsx, join(dossier, 'outils')]) mkdirSync(d, { recursive: true })
+    const source = readFileSync('.claude/hooks/crochet.mjs', 'utf8')
+    const court = source.replace(/const DELAI_PORTE_S = [\d_]+/, 'const DELAI_PORTE_S = 1')
+    expect(court).not.toBe(source)
+    writeFileSync(join(hooks, 'crochet.mjs'), court)
+    writeFileSync(join(dossier, 'outils', 'crochet.ts'), '')
+    writeFileSync(join(tsx, 'cli.mjs'), `import { spawn } from 'node:child_process'\nspawn('sh', ['-c', 'sleep 3; touch ${join(dossier, 'survivante')}'])\nsetTimeout(() => {}, 4_000)\n`)
+    const r = lancer(join(hooks, 'crochet.mjs'), 'porte-avant-commit', entree('git commit -m x'))
+    expect(JSON.parse(r.stdout)).toMatchObject({
+      hookSpecificOutput: { permissionDecision: 'deny', permissionDecisionReason: expect.stringContaining('pas fini') as string },
+    })
+    // Ses étapes s'arrêtent avec elle (sous Windows, le groupe n'existe pas).
+    if (process.platform !== 'win32') {
+      spawnSync('sleep', ['3'])
+      expect(existsSync(join(dossier, 'survivante'))).toBe(false)
+    }
+  })
+
+  it('le délai de la porte finit avant celui de Claude Code', () => {
+    const delai = Number(/const DELAI_PORTE_S = ([\d_]+)/.exec(readFileSync('.claude/hooks/crochet.mjs', 'utf8'))?.[1]?.replaceAll('_', ''))
+    const reglages = JSON.parse(readFileSync('.claude/settings.json', 'utf8')) as {
+      hooks: { PreToolUse: { hooks: { command: string; timeout: number }[] }[] }
+    }
+    const crochet = reglages.hooks.PreToolUse.flatMap((m) => m.hooks).find((h) => h.command.includes('porte-avant-commit'))
+    expect(delai).toBeGreaterThan(0)
+    expect(delai).toBeLessThan(crochet?.timeout ?? 0)
   })
 
   // S510 : le crochet du dossier d'origine jugeait l'arbre d'origine, pas le

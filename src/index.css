@@ -490,6 +490,8 @@ summary { display: list-item; min-height: 44px; padding: var(--espace-6) 0; line
   text-decoration: underline;
   cursor: pointer;
 }
+/* Un lien seul sur sa ligne : la cible fait 44 px, comme un bouton (S619). */
+.lien-haut { display: inline-flex; align-items: center; min-height: 44px; }
 .depart-actions { display: flex; flex-wrap: wrap; gap: var(--espace-4); }
 
 /* Couleur du texte : l'or d'alors (--attention-bord) mesurait 2,27:1 sur blanc, sous les 3:1 de WCAG 1.4.11 (revue S9). */

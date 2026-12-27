@@ -105,7 +105,8 @@ describe('S616 (#448) : le Vendredi saint, férié dans une partie des communes'
       const b = fiche(d)
       const m = ouvertMaintenant(b.horaires, VENDREDI_SAINT, 'vente', d)
       expect(m.etat, d).toBe('sous-reserve')
-      expect(phraseSousReserve(m)).toContain('(Vendredi saint, selon la commune)')
+      expect(phraseSousReserve(m)).toContain('mais c’est le Vendredi saint, férié selon la commune : la source')
+      expect(phraseSousReserve(m)).not.toContain('jour férié')
     }
     expect(ouvertMaintenant(fiche('75').horaires, VENDREDI_SAINT, 'vente', '75').etat).toBe('ouvert')
     // Le vendredi d'avant est un jour ordinaire.

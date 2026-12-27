@@ -39,6 +39,7 @@ export function changementsParMois(accords: readonly AccordDuMois[], fiches: rea
   const parNom = new Map(fiches.map((b) => [b.n, b]))
   const parMois = new Map<string, Map<string, Nature>>()
   // La dernière catégorie écrite par un lot : la redire n'est pas un changement.
+  // Celle de l'import n'y est pas : la confirmer par une source compte.
   const categorie = new Map<string, unknown>()
   for (const { nom, acceptees, lot } of [...accords].sort((a, b) => (a.nom < b.nom ? -1 : a.nom > b.nom ? 1 : 0))) {
     const mois = `${nom.slice(0, 4)}-${nom.slice(4, 6)}`
@@ -54,7 +55,7 @@ export function changementsParMois(accords: readonly AccordDuMois[], fiches: rea
       if (p !== undefined) {
         const { fermee, c, cat } = p.changements
         if (fermee !== undefined) noter(p.n, 'fermee')
-        // Une commune ne se corrige qu'au déménagement : les onze lots du 27/12 qui la changent le disent.
+        // Déménagement ou commune corrigée (Cabule) : le lot ne les distingue pas, la page non plus.
         if (c !== undefined) noter(p.n, 'demenagee')
         if (cat !== undefined && cat !== 0 && cat !== categorie.get(p.n)) noter(p.n, 'categorie')
         if (cat !== undefined) categorie.set(p.n, cat)
@@ -92,7 +93,7 @@ export const DOSSIER_DES_NOUVEAUTES = 'nouveautes'
 const COMPTES: readonly [Nature, string, string][] = [
   ['arrivee', 'brasserie arrivée sur la carte', 'brasseries arrivées sur la carte'],
   ['fermee', 'fermée', 'fermées'],
-  ['demenagee', 'déménagée', 'déménagées'],
+  ['demenagee', 'dont la commune change', 'dont la commune change'],
   ['categorie', 'dont on sait mieux ce qu’on peut y faire', 'dont on sait mieux ce qu’on peut y faire'],
 ]
 
@@ -102,8 +103,8 @@ function ligne({ nature, fiche }: Changement, racine: string): string {
   const ferme = fiche.fermee !== undefined
   const quoi: Record<Nature, string> = {
     fermee: '<strong>Fermée</strong>',
-    arrivee: `<strong>Nouvelle</strong> · ${ferme ? 'fermée depuis' : cat}`,
-    demenagee: `<strong>A déménagé ici</strong> · ${ferme ? 'fermée depuis' : cat}`,
+    arrivee: `<strong>Ajoutée à la carte</strong> · ${ferme ? 'fermée depuis' : cat}`,
+    demenagee: `<strong>Change de commune</strong> · ${ferme ? 'fermée depuis' : cat}`,
     categorie: ferme ? 'Fermée depuis' : cat,
   }
   return `<li><a href="${racine}${cheminDeBrasserie(fiche)}">${echapper(fiche.n)}</a>, ${echapper(fiche.c)} (${fiche.d})<br>${quoi[nature]}</li>`
@@ -122,7 +123,7 @@ function pageDuMois(m: Mois, tous: readonly Mois[]): { chemin: string; contenu: 
   const autres = tous.filter((x) => x !== m)
   const corps = `<h1>Les nouveautés ${duMois(m.mois)}</h1>
 <p>${comptes.join(', ')}.</p>
-<p class="aide">Le mois est celui où la carte l’a appris : une brasserie a pu ouvrir, fermer ou déménager avant. Les téléphones, les horaires et les bières ajoutés ne sont pas listés ici.</p>
+<p class="aide">Le mois est celui où la carte l’a appris : une brasserie ajoutée peut être ancienne, une autre a pu fermer ou déménager avant. « Change de commune » : un déménagement, ou une commune corrigée. Les téléphones, les horaires et les bières ajoutés ne sont pas listés ici.</p>
 ${[...parRegion]
   .sort(([a], [b]) => a.localeCompare(b, 'fr'))
   .map(

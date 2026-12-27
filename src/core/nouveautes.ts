@@ -27,7 +27,7 @@ export const NOUVEAUTES: readonly Nouveaute[] = [
   { date: '2026-12-27', texte: 'Le point de départ choisi tient sur une ligne, avec « Changer » : on voit plus de brasseries dès l’ouverture.' },
   { date: '2026-12-27', texte: '« Aide », en haut de l’écran : ce que veulent dire les catégories, ce que vaut une fiche, les horaires, votre vie privée, et comment corriger.' },
   { date: '2026-12-27', texte: 'Sur ordinateur, les filtres, la liste et la carte se voient ensemble : un filtre se règle en regardant ce qui reste.' },
-  { date: '2026-12-27', texte: '33 fiches de plus mènent au site de la brasserie ; quatre brasseries qui ont déménagé sont à leur nouvelle adresse (Hoodo, Longue Vie, Cabule, Two Dudes).' },
+  { date: '2026-12-27', texte: '33 fiches de plus mènent au site de la brasserie ; trois brasseries qui ont déménagé sont à leur nouvelle adresse (Hoodo, Longue Vie, Two Dudes).' },
   { date: '2026-12-27', texte: '27 brasseries de plus disent si l’on peut y acheter ou y boire, d’après leur propre site.' },
   { date: '2026-12-27', texte: 'Les bières de 305 brasseries de plus, lues sur leur propre site : chercher une blonde ou une IPA en trouve deux fois plus.' },
   { date: '2026-12-27', texte: 'Les horaires de 40 brasseries de plus, lus sur leur propre site.' },

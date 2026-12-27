@@ -2192,7 +2192,7 @@ export function App({
           </ul>
           {/* Page écrite au build (S617, #49) : rien de plus au premier chargement. */}
           <p>
-            <a href="nouveautes/" data-testid="nouveautes-du-mois">{t('Brasseries arrivées, fermées ou déménagées, mois par mois et par région')}</a>
+            <a className="lien-haut" href="nouveautes/" data-testid="nouveautes-du-mois">{t('Brasseries arrivées, fermées ou déménagées, mois par mois et par région')}</a>
           </p>
           {/* S381 : après la liste, séparé d'un filet (Emma). */}
           <MotDuMois mot={motDuMois} />
