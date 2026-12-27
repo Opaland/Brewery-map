@@ -419,13 +419,16 @@ export function phraseFerme(m: Maintenant): string {
     : t('fermé aujourd’hui, jour férié ({ferie}), d’après la source.', { ferie: m.ferie })
 }
 
+/** S431 (#456) : un jour dit ouvert, sans heures. */
+type JourSansHeure = { etat: 'jour-sans-heure'; jour: CleJour; date?: string; dansJours: number; sousReserve: boolean; ferie?: string; joursNonPrecises?: true }
+
 export type Prochaine =
   /** `date`, « MM-JJ », au-delà d'une semaine seulement : « vendredi » seul se lirait le plus proche (S501). */
-  | { etat: 'connue'; jour: CleJour; date?: string; heure: string; dansJours: number; sousReserve: boolean; ferie?: string; joursNonPrecises?: true }
+  | { etat: 'connue'; jour: CleJour; date?: string; heure: string; dansJours: number; sousReserve: boolean; ferie?: string; joursNonPrecises?: true; dAbord?: JourSansHeure }
   /** `fermeture` : la source annonce une fermeture datée dans la semaine (S558, #302). */
   | { etat: 'inconnue'; perimeLe?: string; fermeture?: { du: string; au: string } }
-  /** S431 (#456) : aucun créneau dans la semaine, mais un jour ouvert sans heures. */
-  | { etat: 'jour-sans-heure'; jour: CleJour; date?: string; dansJours: number; sousReserve: boolean; ferie?: string; joursNonPrecises?: true }
+  /** Aucun créneau dans la semaine, mais un jour ouvert sans heures. */
+  | JourSansHeure
 
 /**
  * La prochaine ouverture d'après les créneaux publiés (S295 : « fermé »
@@ -452,7 +455,7 @@ export function prochaineOuverture(
   let nonPrecis = false
   let tu = false
   let fermeture: { du: string; au: string } | undefined
-  let sansHeure: Extract<Prochaine, { etat: 'jour-sans-heure' }> | undefined
+  let sansHeure: JourSansHeure | undefined
   const inconnue = (): Prochaine => (fermeture === undefined ? { etat: 'inconnue' } : { etat: 'inconnue', fermeture })
   // Un jour férié sauté (S501) : le même jour, une semaine plus tard, est
   // hors de cette fenêtre ; elle s'allonge d'autant.
@@ -500,6 +503,8 @@ export function prochaineOuverture(
         sousReserve: remarqueNuance(bloc) || ferie !== undefined,
         ...(ferie === undefined ? {} : { ferie }),
         ...(nonPrecis ? { joursNonPrecises: true as const } : {}),
+        // Un jour dit ouvert sans heures vient avant : la fiche le dit d'abord (S624).
+        ...(sansHeure === undefined ? {} : { dAbord: sansHeure }),
       }
     }
   }
@@ -527,6 +532,22 @@ export function quandProchaine(p: Extract<Prochaine, { etat: 'connue' }>): strin
         : t('{jour} à {heure}', { jour: jourEtDate(p), heure })
 }
 
+/** « Prochain jour ouvert : samedi, heures non précisées par la source. » (S431) */
+function phraseJourSansHeure(p: JourSansHeure): string {
+  const jour = p.dansJours === 7 ? t('{jour} prochain', { jour: nomDuJour(p.jour) }) : jourEtDate(p)
+  if (p.joursNonPrecises === true) {
+    if (p.ferie !== undefined)
+      return t('Prochain jour ouvert connu : {jour}, heures non précisées par la source, sous réserve ({ferie}, jour férié) ; les jours d’avant ne sont pas précisés.', { jour, ferie: p.ferie })
+    return p.sousReserve
+      ? t('Prochain jour ouvert connu : {jour}, heures non précisées par la source, sous réserve ; les jours d’avant ne sont pas précisés.', { jour })
+      : t('Prochain jour ouvert connu : {jour}, heures non précisées par la source ; les jours d’avant ne sont pas précisés.', { jour })
+  }
+  if (p.ferie !== undefined) return t('Prochain jour ouvert : {jour}, heures non précisées par la source, sous réserve ({ferie}, jour férié).', { jour, ferie: p.ferie })
+  return p.sousReserve
+    ? t('Prochain jour ouvert : {jour}, heures non précisées par la source, sous réserve.', { jour })
+    : t('Prochain jour ouvert : {jour}, heures non précisées par la source.', { jour })
+}
+
 /**
  * « Prochaine ouverture : vendredi à 14 h. » — ou rien de déduit (S295, RF3).
  * Tous les blocs de la nature : la saison suivante, si elle est publiée,
@@ -539,21 +560,18 @@ export function phraseProchaine(horaires: Horaires, nature: Bloc['nature'], inst
     return p.perimeLe === undefined
       ? t('La source ne dit pas quand elle rouvre.')
       : t('La source ne donne ses horaires que jusqu’au {date}.', { date: dateLongue(p.perimeLe) })
-  if (p.etat === 'jour-sans-heure') {
-    const jour = p.dansJours === 7 ? t('{jour} prochain', { jour: nomDuJour(p.jour) }) : jourEtDate(p)
-    if (p.joursNonPrecises === true) {
-      if (p.ferie !== undefined)
-        return t('Prochain jour ouvert connu : {jour}, heures non précisées par la source, sous réserve ({ferie}, jour férié) ; les jours d’avant ne sont pas précisés.', { jour, ferie: p.ferie })
-      return p.sousReserve
-        ? t('Prochain jour ouvert connu : {jour}, heures non précisées par la source, sous réserve ; les jours d’avant ne sont pas précisés.', { jour })
-        : t('Prochain jour ouvert connu : {jour}, heures non précisées par la source ; les jours d’avant ne sont pas précisés.', { jour })
-    }
-    if (p.ferie !== undefined) return t('Prochain jour ouvert : {jour}, heures non précisées par la source, sous réserve ({ferie}, jour férié).', { jour, ferie: p.ferie })
-    return p.sousReserve
-      ? t('Prochain jour ouvert : {jour}, heures non précisées par la source, sous réserve.', { jour })
-      : t('Prochain jour ouvert : {jour}, heures non précisées par la source.', { jour })
-  }
+  if (p.etat === 'jour-sans-heure') return phraseJourSansHeure(p)
   const quand = quandProchaine(p)
+  if (p.dAbord !== undefined) {
+    // S624 (#484) : « les jours d'avant ne sont pas précisés » était faux d'un jour dit ouvert.
+    const heure =
+      p.ferie !== undefined
+        ? t('Prochaine heure connue : {quand}, sous réserve ({ferie}, jour férié).', { quand, ferie: p.ferie })
+        : p.sousReserve
+          ? t('Prochaine heure connue : {quand}, sous réserve.', { quand })
+          : t('Prochaine heure connue : {quand}.', { quand })
+    return `${phraseJourSansHeure(p.dAbord)} ${heure}`
+  }
   if (p.joursNonPrecises === true) {
     // S384 : le créneau est publié, les jours d'avant ne le sont pas.
     if (p.ferie !== undefined)

@@ -42,6 +42,13 @@ sauts disaient le contraire, retirés).
   (écoute de `touchstart`) reste à prouver sur un iPhone réel (S96) ;
 - carte : le morceau MapLibre arrive plus lentement → `versLaCarte` attend
   15 s (attente de test).
+- couleurs forcées (`contraste.spec.ts`) : Safari n'a pas ce mode → sauté
+  sous WebKit (S625) ;
+- écran plus court : la carte se dézoome plus, et une brasserie seule sur un
+  Pixel 7 peut y entrer dans un groupe. Aucun défaut ; le test pose sa
+  taille d'écran (S625) ;
+- focus posé par le code après un toucher : Safari ne le montre pas comme un
+  focus au clavier ; le test passe par Tab (S625).
 
 **Firefox (Android)**
 - sans écran en CI, Firefox n'a pas WebGL : la carte dit qu'elle ne peut
@@ -51,19 +58,10 @@ sauts disaient le contraire, retirés).
   moteur. `carte-moteurs.spec.ts` exige la carte là où WebGL existe, le
   message ailleurs.
 
-## Pas encore trié (CI du 17/10, commit d24e599)
+## Pas encore trié (CI du 27/12, commit 750429e)
 
-C'est pour cela que le job reste informatif. Il ne passera bloquant qu'une fois ces cas rangés :
-
-- WebKit, depuis le retrait des sauts sur la taille d'écran (3435deb) :
-  `uiux.spec.ts:71` et `:76` (une brasserie dans le premier écran à
-  1280 × 800), `uiux.spec.ts:115` (option active peinte à 320 px). Les
-  deux tests à 1280 de `accessibilite.spec.ts` sont instables. L'ancien saut
-  les cachait : ils sont à comprendre, pas à resauter ;
-- WebKit : `depart.spec.ts:44` (après « autour de moi », rien ne part hors
-  l'application) ; `performance.spec.ts:38` (carte qui ne se charge pas,
-  la liste reste) ; `raccourcis.spec.ts:36` instable ;
-- Firefox : `anglais.spec.ts:58` (attribution de la carte, qui dépend de la
-  carte dessinée) ; `uiux.spec.ts:92` à 412 et à 320 px (le compte collant
-  et le focus au clavier) ; `depart.spec.ts:89` et le thème forcé sont
-  instables.
+Firefox est vert depuis le 27/12 (deux runs de suite). WebKit reste
+informatif tant que ces instables n'ont pas de cause : `barre-du-bas.spec.ts`
+CA4 et CA8, tous au passage à un écran d'ordinateur (900 ou 1 280 px) ; ils
+passent à la relance. La liste du 17/10 ne s'y retrouve plus : ces tests
+passent ou ont été réécrits depuis.

@@ -3677,3 +3677,15 @@ Lot `curation/s577-fetes.json`, trois lignes : Vézère, VOL 56, Kamris. Une fer
 ## S641 — La sonde de la page publiée tourne aussi avant *(27/12)*
 
 Raté du 27/12 : la barre du bas (#520) a déplacé la carte dans son écran ; la sonde la cherchait encore dans la liste. Elle ne tournait qu'après publication, donc la porte était verte et `main` a rougi. Elle tourne maintenant aussi contre le `dist/` local. Deux tests au doigt, faits par un outil propre à Chromium, ne rougissent plus Firefox et WebKit.
+
+## S624 — Un jour ouvert sans heures se dit ouvert *(27/12, #484)*
+
+Quand la source dit un jour ouvert sans donner d'heures, puis un créneau plus tard, la fiche annonçait « les jours d'avant ne sont pas précisés ». Elle dit maintenant le jour ouvert, puis la prochaine heure connue. Une fiche concernée aujourd'hui, 1989 Brewing ; les grilles d'horaires en apporteront d'autres.
+
+## S625 — Trier ce que Safari et Firefox disent *(27/12, #250)*
+
+Les quatre échecs fixes de Safari sont expliqués, sans défaut de l'application : un mode que Safari n'a pas, une carte plus dézoomée sur un écran plus court, une façon de montrer le focus. Restent des tests instables au passage à un écran d'ordinateur.
+
+## S626 — L'alerte de démarrage ne crie plus après la réparation *(27/12)*
+
+Le crochet criait « EN ÉCHEC » dès qu'un des trois derniers runs de `main` était rouge ou annulé, même réparé depuis. Le dernier run terminé fait foi.
