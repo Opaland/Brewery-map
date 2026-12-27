@@ -3751,3 +3751,7 @@ Les quatre échecs fixes de Safari sont expliqués, sans défaut de l'applicatio
 ## S626 — L'alerte de démarrage ne crie plus après la réparation *(27/12)*
 
 Le crochet criait « EN ÉCHEC » dès qu'un des trois derniers runs de `main` était rouge ou annulé, même réparé depuis. Le dernier run terminé fait foi.
+
+## S622 — « Près de Lyon » trouve Lyon *(27/12, #478)*
+
+Quand une recherche ne trouve rien et qu'elle nomme un lieu, dans une phrase ou avec une faute de frappe, l'écran propose de partir de là ; si rien n'est à portée, le rayon s'élargit au geste. Un nom de brasserie juste mais caché par un filtre ne propose jamais une ville. Ces calculs ne se chargent que si la liste est vide : le premier écran garde son poids.

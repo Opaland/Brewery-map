@@ -20,6 +20,7 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 
 #### Nouveauté feature
 
+- S622 : « une brasserie près de Lyon », « Quimpr » ou « brasseries Ardèche » ne laissent plus une liste vide : l'écran propose de partir de Lyon, de Quimper, ou d'ouvrir l'Ardèche.
 - S616 : le Vendredi saint se dit « sous réserve » en Moselle et en Alsace, où il est férié selon la commune ; « seulement le premier samedi du mois » n'ouvre plus les autres samedis ; l'aide lente à charger ne prend plus le clavier à qui tape.
 - S615 : cinq brasseries étaient mal classées : on boit sur place chez Burdigala, Amalthée, La Mer à Boire et Captain James, et Irvoy vend à la brasserie.
 - S613 : Brasserie Sagesse suit son déménagement à Dives-sur-Mer.
