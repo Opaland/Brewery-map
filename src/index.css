@@ -757,7 +757,7 @@ summary { display: list-item; min-height: 44px; padding: var(--espace-6) 0; line
   border: 1px solid var(--gris-vert-clair);
   border-radius: var(--rayon-lg);
 }
-.depart > .groupe-titre, .categories > .groupe-titre { margin: 0 0 var(--espace-4); font-family: var(--font-titre); font-weight: 650; font-size: var(--taille-3); }
+.depart > .groupe-titre, .categories > .groupe-titre { width: 100%; margin: 0 0 var(--espace-4); font-family: var(--font-titre); font-weight: 650; font-size: var(--taille-3); }
 /* Rien de choisi : le bloc s'annonce comme la première étape (S21). */
 /* À l'encre : au cuivre, il avait le dessin d'un champ au focus (S454). */
 .depart-a-choisir { border: 1px solid var(--encre); }

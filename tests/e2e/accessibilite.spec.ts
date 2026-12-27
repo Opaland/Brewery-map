@@ -751,6 +751,11 @@ test('S628 : les cinq groupes de réglages s’annoncent par leur titre', async 
   await ouvrirFiltres(page)
   await expect(groupe('Quand ?')).toBeVisible()
   await expect(groupe('Ce qu’on peut y faire')).toBeVisible()
+  // Le titre a sa ligne : « Quand ? » est en `flex`, il y passait à côté du premier choix.
+  for (const nom of ['Quand ?', 'Ce qu’on peut y faire']) {
+    const { bas, haut } = await groupe(nom).evaluate((g) => ({ bas: g.querySelector('.groupe-titre')?.getBoundingClientRect().bottom ?? NaN, haut: g.querySelector('.case')?.getBoundingClientRect().top ?? NaN }))
+    expect(haut, nom).toBeGreaterThanOrEqual(bas)
+  }
   await expect(groupe('Mes favoris')).toBeVisible()
   await page.getByTestId('theme').scrollIntoViewIfNeeded()
   await expect(groupe('Apparence')).toBeVisible()
