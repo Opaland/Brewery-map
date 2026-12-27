@@ -16,7 +16,7 @@ consultable hors connexion.
 
 - **Toute la France** : 981 fiches vérifiées dans 94 départements (01, 02, 03, 04, 05,
   06, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 29, 2A, 2B, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43,
-  44, 45, 46, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 91, 92, 93, 94, 95), et 520 brasseries repérées sur OpenStreetMap
+  44, 45, 46, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 91, 92, 93, 94, 95), et 521 brasseries repérées sur OpenStreetMap
   ailleurs,
   affichées « À confirmer », sur une liste et une carte.
 - **Partir de n'importe où** : « Autour de moi », ou une commune tapée parmi
@@ -34,8 +34,8 @@ Rien n'est inventé : sans source, une fiche dit « À confirmer » et pourquoi.
 Depuis le 18/10, par la règle de Cédric (`docs/DECISIONS.md`) : 44 des 166
 fiches d'origine ont été complétées d'après leur propre site (19
 téléphones, 10 horaires, 17 listes de bières, 14 positions à l'adresse) ;
-354 sont aujourd'hui placées au centre de leur commune selon l'IGN, faute
-d'adresse vérifiée ; 36 brasseries de Normandie, 81 de Bretagne et 75 des Pays de la Loire et
+227 sont aujourd'hui placées au centre de leur commune selon l'IGN et 90 sur
+leur point OpenStreetMap, faute d'adresse vérifiée ; 36 brasseries de Normandie, 81 de Bretagne et 75 des Pays de la Loire et
 d'Indre-et-Loire sont ajoutées, puis 22 du Centre-Val de Loire et de
 Bretagne (S327, S328), 37 de l'Allier, du Cantal, du Puy-de-Dôme et de la
 Haute-Savoie (S341), et 46 de Bourgogne-Franche-Comté (S342). Les
@@ -56,7 +56,7 @@ l'application, sous « Votre position reste dans cet appareil ».
 
 | Téléphone | Fiche | Carte, thème sombre |
 | --- | --- | --- |
-| <img src="docs/captures/telephone-accueil.png" alt="Accueil sur téléphone : par où commencer, recherche, filtres" width="240"> | <img src="docs/captures/telephone-fiche.png" alt="Une fiche détaillée : ce qui manque dit une fois, Y aller, source, confiance" width="240"> | <img src="docs/captures/telephone-carte-sombre.png" alt="La carte en thème sombre, avec le compte des brasseries à moins de 30 km" width="240"> |
+| <img src="docs/captures/telephone-accueil.png" alt="La liste sur téléphone : le départ, la recherche, la brasserie la plus proche, la barre du bas" width="240"> | <img src="docs/captures/telephone-fiche.png" alt="Une fiche : ce qu'on peut y faire, si c'est ouvert, Y aller, Appeler, l'adresse" width="240"> | <img src="docs/captures/telephone-carte-sombre.png" alt="La carte en thème sombre : un dessin par catégorie, la légende, le compte des brasseries" width="240"> |
 
 Sur ordinateur, les filtres, la liste et la carte côte à côte :
 

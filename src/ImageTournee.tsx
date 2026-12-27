@@ -14,11 +14,8 @@ async function dessiner(etapes: readonly EtapeImage[]): Promise<Blob> {
   canvas.height = plan.hauteur
   const ctx = canvas.getContext('2d')
   if (ctx === null) throw new Error('canvas')
-  // Les couleurs de l'en-tête (design system v2, `docs/DESIGN.md`).
-  const fond = ctx.createLinearGradient(0, 0, plan.largeur, plan.hauteur)
-  fond.addColorStop(0, '#7a3410')
-  fond.addColorStop(1, '#9c4a17')
-  ctx.fillStyle = fond
+  // L'aplat de l'en-tête (`--entete-fin`, S454, S611 ; `docs/DESIGN.md`).
+  ctx.fillStyle = '#9c4a17'
   ctx.fillRect(0, 0, plan.largeur, plan.hauteur)
   // Les graisses dessinées, chargées pour de bon : `fonts.ready` n'attend
   // pas une graisse que la page n'a pas encore demandée (revue adverse S34).

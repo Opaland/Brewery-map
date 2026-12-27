@@ -41,7 +41,8 @@ describe('le lien « Signaler une erreur »', () => {
       fermee: { source: 'https://exemple.fr/radiee', verifieLe: '2026-10-01' },
     }
     const corps = parametres(lienSignalement(fermee)).get('body') ?? ''
-    expect(corps).toContain(`- Ce que la fiche affiche sur la source ci-dessus : « ${phraseConfiance(fermee)} »`)
+    // S600 : fermée, la fiche ne montre plus de phrase sur la source.
+    expect(corps).not.toContain('Ce que la fiche affiche sur la source')
     expect(corps).toContain('- Point sur la carte : au centre de la commune selon l’IGN')
     expect(corps).toContain('- Dite fermée, selon : https://exemple.fr/radiee')
     expect(parametres(lienSignalement({ ...B, fermee: undefined })).get('body')).not.toContain('fermée')

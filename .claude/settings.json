@@ -8,7 +8,7 @@
           {
             "type": "command",
             "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/crochet.mjs\" porte-avant-commit",
-            "timeout": 600,
+            "timeout": 1800,
             "statusMessage": "Porte avant commit : lint, typecheck, tests, garde de data/, build, e2e…"
           },
           {

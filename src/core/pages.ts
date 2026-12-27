@@ -1,10 +1,10 @@
 import { enActivite } from './activite'
-import { TYPES_BIERE } from './bieres'
+import { TYPES_BIERE, typeADire } from './bieres'
 import { CATEGORIES } from './categories'
 import { NOMS_DEPARTEMENTS } from './departements'
 import { POLITIQUE_DES_PAGES, identifiantDAdresse } from './adresse-de-page'
-import { adresseDeRue, hoteDeSource, lienTelephone } from './fiche'
-import { JOURS, type Bloc, type CleJour } from './horaires'
+import { adresseDeRue, hoteDeSource, origineDuNumero, lienTelephone } from './fiche'
+import { JOURS, phraseFermeture, type Bloc, type CleJour } from './horaires'
 import { MENTION_SANITAIRE } from './registre-evin'
 import { estLienWeb } from './lien'
 import type { Brasserie } from './schema'
@@ -82,17 +82,20 @@ function blocEnHtml(bloc: Bloc): string {
   const periode = bloc.periode === undefined ? '' : `, du ${jourDuMois(bloc.periode.du)} au ${jourDuMois(bloc.periode.au)}`
   const lignes = JOURS.map((j) => `<tr><th scope="row">${j.nom}</th><td>${echapper(creneaux(bloc[j.cle]))}</td></tr>`).join('')
   const remarque = bloc.remarque === undefined ? '' : `<p><strong>À savoir :</strong> ${echapper(bloc.remarque)}</p>`
+  const fermeture = phraseFermeture(bloc)
   const validite =
     bloc.jusquau === undefined
       ? 'Ils peuvent avoir changé depuis : la source ne dit pas jusqu’à quand ils valent.'
       : `La source les donne jusqu’au ${dateEnMots(bloc.jusquau)}.`
-  return `${remarque}<table><caption>${titre}${echapper(periode)}</caption><tbody>${lignes}</tbody></table><p class="aide">Lus sur ${lienSortant(bloc.source, hoteDeSource(bloc.source) ?? bloc.source)} le ${dateEnMots(bloc.verifieLe)}. ${validite}</p>`
+  const lus = `Lus sur ${lienSortant(bloc.source, hoteDeSource(bloc.source) ?? bloc.source)} le ${dateEnMots(bloc.verifieLe)}.`
+  if (fermeture !== undefined) return `${remarque}<p>${echapper(fermeture)}</p><p class="aide">${lus}</p>`
+  return `${remarque}<table><caption>${titre}${echapper(periode)}</caption><tbody>${lignes}</tbody></table><p class="aide">${lus} ${validite}</p>`
 }
 
 function biereEnHtml(b: Brasserie['beers'][number]): string {
   const type = TYPES_BIERE.find((x) => x.type === b.type)?.libelle ?? b.type
   const nom = b.libelle ?? type
-  const texte = b.libelle !== undefined && b.type !== 'autre' ? `${nom} (${type})` : nom
+  const texte = b.libelle !== undefined && typeADire(b) ? `${nom} (${type})` : nom
   return `<li>${b.url === undefined ? echapper(texte) : lienSortant(b.url, texte)}</li>`
 }
 
@@ -140,7 +143,8 @@ function heuresStructurees(b: Brasserie): object[] | undefined {
  */
 export function donneesStructurees(b: Brasserie, adresse: string): Record<string, unknown> | undefined {
   if (!enActivite(b)) return undefined
-  const precis = b.coordPrecision === 'address' || b.coordPrecision === 'osm'
+  // Un moteur ne lirait pas « non vérifié sur place » : le point d'OpenStreetMap n'y va pas (S557).
+  const precis = b.coordPrecision === 'address'
   const memes = [b.contact?.site, b.contact?.untappd].filter((x): x is string => x !== undefined && estLienWeb(x))
   const heures = heuresStructurees(b)
   return {
@@ -196,6 +200,7 @@ ${sansAdresse === true ? '' : `<meta property="og:url" content="${echapper(adres
 <meta property="og:image" content="${ADRESSE_PUBLIQUE}og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="${racine}icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="${racine}polices.css">
 <link rel="stylesheet" href="${racine}pages.css">
 ${donnees === undefined ? '' : `<script type="application/ld+json">${jsonPourScript(donnees)}</script>\n`}</head>
 <body>
@@ -258,6 +263,12 @@ export function pastilleDeCategorie(cat: Brasserie['cat']): string {
   return `<span class="pastille cat-${String(cat)}" aria-hidden="true"></span>`
 }
 
+/** D'où vient le numéro, comme sur la fiche (S560, revue adverse) : la page disait « Lu sur » le site de la note, pas le sien. */
+function luSur(b: Brasserie): string {
+  const hote = origineDuNumero(b)
+  return hote === undefined || b.contact === undefined ? '' : `. Numéro lu sur ${lienSortant(b.contact.source, hote)}.`
+}
+
 /** La page d'une brasserie. `id` est son identifiant figé (S492), qui fait son adresse. */
 export function pageDeBrasserie(b: Brasserie, id: string): string {
   const racine = '../../'
@@ -284,7 +295,7 @@ export function pageDeBrasserie(b: Brasserie, id: string): string {
   // Fermée et « À confirmer » : la note n'est pas une raison d'attendre, mais elle reste dite.
   else if (!actif) parties.push('<h2>Ce que dit la fiche</h2>', `<p>${echapper(b.note)}</p>`)
   if (adresseDeRue(b)) parties.push('<h2>Adresse</h2>', `<p>${echapper(b.addr)}</p>`)
-  if (actif && b.contact?.tel !== undefined) parties.push('<h2>Téléphone</h2>', `<p>${lien(lienTelephone(b.contact.tel), b.contact.tel)}</p>`)
+  if (actif && b.contact?.tel !== undefined) parties.push('<h2>Téléphone</h2>', `<p>${lien(lienTelephone(b.contact.tel), b.contact.tel)}${luSur(b)}</p>`)
   if (b.contact?.site !== undefined) parties.push('<h2>Site</h2>', `<p>${lienSortant(b.contact.site, hoteDeSource(b.contact.site) ?? b.contact.site)}</p>`)
   if (actif && b.horaires !== undefined) parties.push('<h2>Horaires</h2>', ...b.horaires.map(blocEnHtml))
   if (b.beers.length > 0) parties.push('<h2>Bières</h2>', `<ul>${b.beers.map(biereEnHtml).join('')}</ul>`)

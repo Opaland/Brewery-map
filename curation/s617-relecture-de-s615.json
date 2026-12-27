@@ -1,0 +1,44 @@
+{
+  "lot": "s617-relecture-de-s615",
+  "propositions": [
+    {
+      "n": "Brasserie Irvoy",
+      "changements": {
+        "conf": "faible",
+        "note": "On y achète ses bières et on y retire ses commandes, d'après son site, ancien et sans heures : appeler avant d'y aller."
+      },
+      "verifieLe": "2026-12-27",
+      "sources": [
+        "http://www.brasserie-irvoy.fr/nous-contacter"
+      ],
+      "extrait": "« Acheter sur place », « Toutes les commandes sont à récupérer à la Brasserie Irvoy ! », « © 2016 brasserie-irvoy.fr ».",
+      "choix": "Relecture adverse : la page est datée de 2016, confiance « faible » (docs/DONNEES.md) ; la phrase de l'office n'avait plus de lien."
+    },
+    {
+      "n": "Brasserie Sagesse",
+      "changements": {
+        "note": "Son site donne une adresse à Dives-sur-Mer, partagée avec Dam Bière, et les heures de sa boutique ; l'établissement du Breuil-en-Auge est fermé depuis le 5 janvier 2026, d'après SIRENE."
+      },
+      "verifieLe": "2026-12-27",
+      "sources": [
+        "https://www.brasserie-sagesse.shop/",
+        "https://recherche-entreprises.api.gouv.fr/search?q=797401650"
+      ],
+      "extrait": "Site : « Bière SAGESSE / DAM Bière Av. Fr. Mitterrand 14160 Dives Sur Mer ». SIRENE : siège 4 RUE ANDRE DRUELLE 14130 LE BREUIL-EN-AUGE, date_fermeture \"2026-01-05\".",
+      "choix": "Relecture adverse : le site ne parle pas de déménagement, SIRENE le montre."
+    },
+    {
+      "n": "Captain James",
+      "changements": {
+        "note": "Bar et terrasse à la brasserie l'été, avec food truck du jeudi au samedi soir, d'après un article de son site ; l'accueil du site donne les heures de vente directe toute l'année."
+      },
+      "verifieLe": "2026-12-27",
+      "sources": [
+        "https://www.captain-james.fr/",
+        "https://www.captain-james.fr/post/l-%C3%A9t%C3%A9-%C3%A0-la-brasserie-captain-james"
+      ],
+      "extrait": "« la terrasse de la brasserie est l'endroit idéal pour faire une pause » ; accueil : « De septembre à juin ».",
+      "choix": "Relecture adverse : la vente du reste de l'année est sur l'accueil du site, pas dans l'article."
+    }
+  ]
+}

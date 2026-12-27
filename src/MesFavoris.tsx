@@ -249,12 +249,12 @@ export function CarnetGarde({
           <JoursDeTournee etapes={tournee.fiches} />
           {/* Dit avant les gestes, à la vue (Léa, S34, S407) ; le détail se replie (S649). */}
           <p className="champ-aide" data-testid="tournee-vie-privee">
-            {t('Rien de ce que vous emportez n’écrit votre départ ni votre position, mais il se devine : la première étape en est la plus proche. Vérifiez avant de partir que chaque brasserie vous accueille.')}
+            {t('Rien de ce que vous emportez n’écrit votre départ ni votre position, mais il se devine : ce sont les étapes les plus proches, la plus proche d’abord. Google Maps, lui, part de votre position s’il y a accès. Vérifiez avant de partir que chaque brasserie vous accueille.')}
           </p>
           <details className="tournee-detail" data-testid="tournee-detail">
             <summary>{t('Ce que contiennent le lien, l’image et le fichier')}</summary>
             <p className="champ-aide">
-              {t('L’ordre se calcule dans cet appareil, de proche en proche depuis votre départ. Le lien ne contient que les brasseries ; Google Maps part de votre position s’il y a accès. L’image ne nomme que les étapes, dans l’ordre.')}
+              {t('L’ordre se calcule dans cet appareil, de proche en proche depuis votre départ. Le lien ne contient que les brasseries. L’image ne nomme que les étapes, dans l’ordre.')}
             </p>
             <AideGpx etapes={tournee.fiches} />
           </details>

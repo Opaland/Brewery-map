@@ -20,7 +20,14 @@ test('parcourir un département : ses brasseries, à toute distance', async ({ p
 
 test('ma tournée : deux favoris, un lien Google Maps sans le départ', async ({ page }) => {
   await page.goto('/')
-  for (const rang of [0, 1]) {
+  // La plus proche, et la première dont la carte ne situe pas l'adresse (CA4
+  // de S508) : les deux premières y sont toutes deux depuis S509.
+  const lues = JSON.parse(readFileSync('data/breweries.json', 'utf8')) as { n: string; coordPrecision: string }[]
+  await page.locator('button.ligne').first().waitFor()
+  const lignes = await page.locator('button.ligne .ligne-nom').allTextContents()
+  const sansAdresse = lignes.findIndex((l) => lues.some((f) => l.trim() === f.n && f.coordPrecision !== 'address'))
+  expect(sansAdresse).toBeGreaterThan(0)
+  for (const rang of [0, sansAdresse]) {
     await page.locator('button.ligne').nth(rang).click()
     await page.getByTestId('bouton-favori').click()
     await page.locator('button.ligne').nth(rang).click()
@@ -57,7 +64,7 @@ test('ma tournée : deux favoris, un lien Google Maps sans le départ', async ({
   const [image, gpxB, reserve] = await Promise.all(['tournee-image', 'tournee-gpx', 'tournee-vie-privee'].map((id) => page.getByTestId(id).boundingBox()))
   expect(image?.y).toBe(gpxB?.y)
   expect((reserve?.y ?? Infinity) + (reserve?.height ?? 0)).toBeLessThan(image?.y ?? 0)
-  await expect(page.getByTestId('tournee-vie-privee')).toContainText('il se devine')
+  await expect(page.getByTestId('tournee-vie-privee')).toContainText('il se devine : ce sont les étapes les plus proches, la plus proche d’abord. Google Maps, lui, part de votre position s’il y a accès.')
   // Le détail est replié, avant les boutons ; ouvert, il dit les étapes approchées.
   const detail = page.getByTestId('tournee-detail')
   await expect(page.getByTestId('tournee-gpx-aide')).toBeHidden()
@@ -96,7 +103,7 @@ test('la provenance dit quoi faire avant de partir, selon la confiance', async (
   await page.locator('button.ligne').first().click()
   await ouvrirRepliFinal(page)
   await expect(page.getByTestId('fiche-provenance')).toBeVisible()
-  await expect(page.getByTestId('fiche-confiance')).toHaveText(/^(La source décrit précisément ce qu’on peut faire sur place\.|La source cite la vente ou l’accueil, avec des réserves ou des manques\.|La source n’indique pas de vente sur place, avec des réserves ou des manques\.|Ce qu’on peut y faire est probable, pas établi par la source : .*avant d’y aller\.|Rien n’établit encore ce qu’on peut y faire\.)$/)
+  await expect(page.getByTestId('fiche-confiance')).toHaveText(/^(La source décrit précisément ce qu’on peut faire sur place\.|La source cite la vente ou l’accueil, avec des réserves ou des manques\.|La source n’indique pas de vente sur place, avec des réserves ou des manques\.|Ce qu’on peut y faire est probable, pas établi par la source : .*avant d’y aller\.|Ce qu’on peut y faire reste à confirmer : la source ne suffit pas à l’établir\.)$/)
 })
 
 test('un lien partagé ouvre la fiche, même hors du rayon', async ({ page }) => {

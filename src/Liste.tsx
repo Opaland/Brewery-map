@@ -8,11 +8,15 @@ import { etatDeLaLigne } from './core/horaires'
 import { horairesALireEnFiche, idFiche, libelleVerification } from './core/fiche'
 import { noteCitee, noteDeLigne } from './core/osm-france'
 import { GROUPES, titreDuGroupe, type Groupe, type Moment, type Resultat } from './core/recherche'
+import type { Visite } from './core/preferences'
 import type { Brasserie } from './core/schema'
 import { useMinute } from './crochets'
 import { Fiche } from './Fiche'
 import { mouvementReduit } from './mouvement'
 import { NIVEAU_DE_FICHE } from './niveau'
+
+/** La couleur d'une ligne : sa catégorie, ou « fermée » (S600), qui n'est pas « À confirmer ». */
+const classeDeCategorie = (b: Brasserie): string => (b.fermee === undefined ? `cat-${String(b.cat)}` : 'cat-fermee')
 
 /** Un identifiant par groupe (S487), écrit en toutes lettres : l'audit des e2e le retrouve. */
 const TESTID_GROUPE: Readonly<Record<Groupe, string>> = {
@@ -39,6 +43,7 @@ interface Props {
   /** Mon carnet (S35) : nom → date de la visite (AAAA-MM-JJ). */
   visites?: ReadonlyMap<string, string>
   onBasculerVisite?: (nom: string, date?: string) => void
+  visiteRetiree?: Visite | undefined
   /** Mes notes (S36) : nom → texte. */
   notes?: ReadonlyMap<string, string>
   onEcrireNote?: (nom: string, texte: string) => void
@@ -58,6 +63,7 @@ export function Liste({
   onBasculerFavori,
   visites = new Map<string, string>(),
   onBasculerVisite = () => undefined,
+  visiteRetiree,
   notes = new Map<string, string>(),
   onEcrireNote = () => undefined,
   onImprimer = () => undefined,
@@ -148,7 +154,7 @@ export function Liste({
       <li key={brasserie.n} className={ouverte ? 'ouverte' : undefined}>
         <button
           type="button"
-          className={`ligne cat-${String(brasserie.cat)}`}
+          className={`ligne ${classeDeCategorie(brasserie)}`}
           aria-expanded={ouverte}
           aria-controls={ouverte ? idFiche(brasserie.n) : undefined}
           data-nom={brasserie.n}
@@ -218,9 +224,11 @@ export function Liste({
             la fiche la dit. La raison d'un « À confirmer » y reste
             (AGENTS.md §0 : « avec sa raison »), entière dans le DOM,
             donc dans le nom lu ; le CSS n'en peint qu'une ligne tant que
-            la ligne est fermée.
+            la ligne est fermée. Pas sur une brasserie fermée : la raison
+            d'un « À confirmer » n'y a plus de sens (S600), et la fiche
+            donne la source de la fermeture.
           */}
-          {brasserie.cat === 0 && (
+          {brasserie.cat === 0 && brasserie.fermee === undefined && (
             <>
               <span className="lecteur-seul">, </span>
               <span className="ligne-note">
@@ -238,6 +246,7 @@ export function Liste({
               onBasculerFavori(brasserie.n)
             }}
             visite={visite}
+            retiree={visiteRetiree?.nom === brasserie.n ? visiteRetiree.date : undefined}
             onBasculerVisite={(date) => {
               onBasculerVisite(brasserie.n, date)
             }}

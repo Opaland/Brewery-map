@@ -1,0 +1,170 @@
+{
+  "lot": "s602-fermees-sirene",
+  "propositions": [
+    {
+      "n": "Tom & Co",
+      "changements": {
+        "fermee": {
+          "source": "https://recherche-entreprises.api.gouv.fr/search?q=831138904",
+          "verifieLe": "2026-12-27"
+        }
+      },
+      "verifieLe": "2026-12-27",
+      "sources": [
+        "https://recherche-entreprises.api.gouv.fr/search?q=831138904"
+      ],
+      "extrait": "SIRENE : TOM AND CO, SIREN 831138904, 5 rue des Capucins, 69001 Lyon ; entreprise cessée (état C) le 29/06/2023 ; 0 établissement ouvert ; activité 11.05Z (fabrication de bière).",
+      "choix": "Règle de Cédric du 20/10 (« Les brasseries fermées d'après SIRENE : une simple note, ou le statut « fermée » ? » → « oui fermé ») : entreprise cessée, aucun établissement ouvert, établissement dans la commune de la fiche, et aucun repreneur brassicole à la même adresse dans le registre."
+    },
+    {
+      "n": "Brasserie du Mont Popey",
+      "changements": {
+        "fermee": {
+          "source": "https://recherche-entreprises.api.gouv.fr/search?q=840435333",
+          "verifieLe": "2026-12-27"
+        }
+      },
+      "verifieLe": "2026-12-27",
+      "sources": [
+        "https://recherche-entreprises.api.gouv.fr/search?q=840435333"
+      ],
+      "extrait": "SIRENE : BRASSERIE DU MONT POPEY, SIREN 840435333, 155 chemin de l'Étang, 69490 Saint-Forgeux ; entreprise cessée (état C) le 04/12/2025 ; 0 établissement ouvert ; activité 11.05Z (fabrication de bière).",
+      "choix": "Règle de Cédric du 20/10 (« Les brasseries fermées d'après SIRENE : une simple note, ou le statut « fermée » ? » → « oui fermé ») : entreprise cessée, aucun établissement ouvert, établissement dans la commune de la fiche, et aucun repreneur brassicole à la même adresse dans le registre."
+    },
+    {
+      "n": "Brasserie des 2 Roches",
+      "changements": {
+        "fermee": {
+          "source": "https://recherche-entreprises.api.gouv.fr/search?q=829822378",
+          "verifieLe": "2026-12-27"
+        }
+      },
+      "verifieLe": "2026-12-27",
+      "sources": [
+        "https://recherche-entreprises.api.gouv.fr/search?q=829822378"
+      ],
+      "extrait": "SIRENE : BRASSERIE DES 2 ROCHES, SIREN 829822378, 1298 chemin Tillier La Crouze, 71960 Vergisson, fermé ; siège à Romanèche-Thorins, fermé aussi ; entreprise cessée (état C) le 23/05/2025 ; 0 établissement ouvert ; activité 11.05Z (fabrication de bière).",
+      "choix": "Règle de Cédric du 20/10 (« Les brasseries fermées d'après SIRENE : une simple note, ou le statut « fermée » ? » → « oui fermé ») : entreprise cessée, aucun établissement ouvert, établissement dans la commune de la fiche, et aucun repreneur brassicole à la même adresse dans le registre."
+    },
+    {
+      "n": "Brasserie de la Pérouze",
+      "changements": {
+        "fermee": {
+          "source": "https://recherche-entreprises.api.gouv.fr/search?q=901529529",
+          "verifieLe": "2026-12-27"
+        }
+      },
+      "verifieLe": "2026-12-27",
+      "sources": [
+        "https://recherche-entreprises.api.gouv.fr/search?q=901529529"
+      ],
+      "extrait": "SIRENE : entreprise individuelle LA BRASSERIE DE LA PEROUZE, SIREN 901529529, 360 route de Boissey, 01380 Bâgé-Dommartin ; entreprise cessée (état C) le 31/12/2024 ; 0 établissement ouvert ; activité 11.05Z (fabrication de bière).",
+      "choix": "Règle de Cédric du 20/10 (« Les brasseries fermées d'après SIRENE : une simple note, ou le statut « fermée » ? » → « oui fermé ») : entreprise cessée, aucun établissement ouvert, établissement dans la commune de la fiche, et aucun repreneur brassicole à la même adresse dans le registre."
+    },
+    {
+      "n": "La Poulette des Ebaudis",
+      "changements": {
+        "fermee": {
+          "source": "https://recherche-entreprises.api.gouv.fr/search?q=794732321",
+          "verifieLe": "2026-12-27"
+        }
+      },
+      "verifieLe": "2026-12-27",
+      "sources": [
+        "https://recherche-entreprises.api.gouv.fr/search?q=794732321"
+      ],
+      "extrait": "SIRENE : entreprise individuelle LA POULETTE DES EBAUDIS, SIREN 794732321, lot. Les Mûres, 01310 Curtafond ; entreprise cessée (état C) le 31/05/2016 ; 0 établissement ouvert ; activité 11.05Z (fabrication de bière).",
+      "choix": "Règle de Cédric du 20/10 (« Les brasseries fermées d'après SIRENE : une simple note, ou le statut « fermée » ? » → « oui fermé ») : entreprise cessée, aucun établissement ouvert, établissement dans la commune de la fiche, et aucun repreneur brassicole à la même adresse dans le registre."
+    },
+    {
+      "n": "La Mousse du Hérisson",
+      "changements": {
+        "fermee": {
+          "source": "https://recherche-entreprises.api.gouv.fr/search?q=852692722",
+          "verifieLe": "2026-12-27"
+        }
+      },
+      "verifieLe": "2026-12-27",
+      "sources": [
+        "https://recherche-entreprises.api.gouv.fr/search?q=852692722"
+      ],
+      "extrait": "SIRENE : LA MOUSSE DU HERISSON, SIREN 852692722, ZA de Clape-Loup, rue du Grand Chêne, 69280 Sainte-Consorce ; entreprise cessée (état C) le 16/07/2024 ; 0 établissement ouvert ; activité 11.05Z (fabrication de bière).",
+      "choix": "Règle de Cédric du 20/10 (« Les brasseries fermées d'après SIRENE : une simple note, ou le statut « fermée » ? » → « oui fermé ») : entreprise cessée, aucun établissement ouvert, établissement dans la commune de la fiche, et aucun repreneur brassicole à la même adresse dans le registre. MAISON BOURNAS (987593092), seconde brasserie à cette adresse, est cessée aussi, le 07/10/2026."
+    },
+    {
+      "n": "La brasserie des Marais",
+      "changements": {
+        "fermee": {
+          "source": "https://recherche-entreprises.api.gouv.fr/search?q=809690373",
+          "verifieLe": "2026-12-27"
+        }
+      },
+      "verifieLe": "2026-12-27",
+      "sources": [
+        "https://recherche-entreprises.api.gouv.fr/search?q=809690373"
+      ],
+      "extrait": "SIRENE : entreprise individuelle LA BRASSERIE DES MARAIS, SIREN 809690373, 6 rue du Cormier, 35600 Bains-sur-Oust, fermé ; siège à Renac, fermé aussi ; entreprise cessée (état C) le 31/12/2021 ; 0 établissement ouvert ; activité 11.05Z (fabrication de bière).",
+      "choix": "Règle de Cédric du 20/10 (« Les brasseries fermées d'après SIRENE : une simple note, ou le statut « fermée » ? » → « oui fermé ») : entreprise cessée, aucun établissement ouvert, établissement dans la commune de la fiche, et aucun repreneur brassicole à la même adresse dans le registre."
+    },
+    {
+      "n": "B3 Brasserie Bio de Briançon",
+      "changements": {
+        "fermee": {
+          "source": "https://recherche-entreprises.api.gouv.fr/search?q=799252168",
+          "verifieLe": "2026-12-27"
+        }
+      },
+      "verifieLe": "2026-12-27",
+      "sources": [
+        "https://recherche-entreprises.api.gouv.fr/search?q=799252168"
+      ],
+      "extrait": "SIRENE : BRASSERIE BIO DE BRIANCON (BRASSERIE B3), SIREN 799252168, 23 avenue de la Libération, 05100 Briançon ; entreprise cessée (état C) le 23/04/2024 ; 0 établissement ouvert ; activité 11.05Z (fabrication de bière).",
+      "choix": "Règle de Cédric du 20/10 (« Les brasseries fermées d'après SIRENE : une simple note, ou le statut « fermée » ? » → « oui fermé ») : entreprise cessée, aucun établissement ouvert, établissement dans la commune de la fiche, et aucun repreneur brassicole à la même adresse dans le registre."
+    },
+    {
+      "n": "Brasserie la Perle Noire",
+      "changements": {
+        "fermee": {
+          "source": "https://recherche-entreprises.api.gouv.fr/search?q=803309988",
+          "verifieLe": "2026-12-27"
+        }
+      },
+      "verifieLe": "2026-12-27",
+      "sources": [
+        "https://recherche-entreprises.api.gouv.fr/search?q=803309988"
+      ],
+      "extrait": "SIRENE : entreprise individuelle BRASSERIE LA PERLE NOIRE, SIREN 803309988, 1529 route de Saint-Amour, 39160 Balanod ; entreprise cessée (état C) le 01/12/2026 ; 0 établissement ouvert ; activité 11.05Z (fabrication de bière).",
+      "choix": "Règle de Cédric du 20/10 (« Les brasseries fermées d'après SIRENE : une simple note, ou le statut « fermée » ? » → « oui fermé ») : entreprise cessée, aucun établissement ouvert, établissement dans la commune de la fiche, et aucun repreneur brassicole à la même adresse dans le registre. Le site de la brasserie répondait déjà « en maintenance » le 30/11."
+    },
+    {
+      "n": "Coldie Brewery",
+      "changements": {
+        "fermee": {
+          "source": "https://recherche-entreprises.api.gouv.fr/search?q=841040553",
+          "verifieLe": "2026-12-27"
+        }
+      },
+      "verifieLe": "2026-12-27",
+      "sources": [
+        "https://recherche-entreprises.api.gouv.fr/search?q=841040553"
+      ],
+      "extrait": "SIRENE : COLDIE, SIREN 841040553, 82 rue Jaboulay, 69007 Lyon ; entreprise cessée (état C) le 08/12/2022 ; 0 établissement ouvert ; activité 56.30Z (débit de boissons).",
+      "choix": "Règle de Cédric du 20/10 (« Les brasseries fermées d'après SIRENE : une simple note, ou le statut « fermée » ? » → « oui fermé ») : entreprise cessée, aucun établissement ouvert, établissement dans la commune de la fiche, et aucun repreneur brassicole à la même adresse dans le registre. Deux bars sont inscrits depuis à cette adresse ; aucun n'est une brasserie."
+    },
+    {
+      "n": "Brasserie Kiltin'",
+      "changements": {
+        "fermee": {
+          "source": "https://recherche-entreprises.api.gouv.fr/search?q=832365357",
+          "verifieLe": "2026-12-27"
+        }
+      },
+      "verifieLe": "2026-12-27",
+      "sources": [
+        "https://recherche-entreprises.api.gouv.fr/search?q=832365357"
+      ],
+      "extrait": "SIRENE : TAYLOR & SON, SIREN 832365357, 9 rue Chenoise, 38000 Grenoble ; entreprise cessée (état C) le 07/10/2025 ; 0 établissement ouvert ; activité 56.30Z (débit de boissons).",
+      "choix": "Règle de Cédric du 20/10 (« Les brasseries fermées d'après SIRENE : une simple note, ou le statut « fermée » ? » → « oui fermé ») : entreprise cessée, aucun établissement ouvert, établissement dans la commune de la fiche, et aucun repreneur brassicole à la même adresse dans le registre."
+    }
+  ]
+}

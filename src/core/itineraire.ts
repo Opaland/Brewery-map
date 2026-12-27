@@ -25,7 +25,8 @@ export type Destination =
  * « Montagny ») ; l'écran dit que ce n'est pas l'adresse.
  */
 export function destination(b: Brasserie): Destination {
-  // Une fiche OSM : son point, posé sur la carte par un contributeur, plutôt
+  // Un point de la couche OSM, ou une fiche dont l'IGN n'a pas trouvé
+  // l'adresse (S557) : le point, posé sur la carte par un contributeur, plutôt
   // qu'une adresse souvent sans commune (« 80 rue des moulins », 123 cas au
   // 16/10), qu'un service de guidage placerait n'importe où (revue S25).
   if (b.coordPrecision === 'osm') return { mode: 'osm', lat: b.lat, lon: b.lon }

@@ -1,14 +1,14 @@
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
-import { TYPES_BIERE, type TypeDeBiere } from '../../src/core/bieres'
+import { TYPES_BIERE, type TypeCherche } from '../../src/core/bieres'
 import { FiltreType } from '../../src/FiltreType'
 
 /**
  * Le filtre rempli n'existe pas encore dans les données réelles (aucune
  * bière) : son rendu est prouvé ici, avec des nombres de test (revue code S5).
  */
-const rendu = (n: [TypeDeBiere, number][]) =>
+const rendu = (n: [TypeCherche, number][]) =>
   renderToStaticMarkup(
     createElement(FiltreType, {
       nbParType: new Map(n),
@@ -53,7 +53,10 @@ describe('les explications affichées', () => {
       stout: 'noire, café et chocolat',
       sour: 'acidulée, souvent fruitée',
       'sans-alcool': 'pas ou très peu d’alcool',
-      autre: 'un style précisé sur la fiche',
+      autre: 'un autre style, ou un style que la brasserie ne dit pas',
+      triple: 'forte, de tradition belge',
+      'pale-ale': 'blonde ou ambrée, houblonnée',
+      saison: 'de tradition belge, sèche et rafraîchissante',
     })
   })
 })

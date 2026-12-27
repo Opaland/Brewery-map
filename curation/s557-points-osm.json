@@ -1,0 +1,1265 @@
+{
+ "lot": "s557-points-osm",
+ "propositions": [
+  {
+   "n": "Brasserie Paillette",
+   "changements": {
+    "lat": 49.33981,
+    "lon": 0.10096,
+    "coordPrecision": "osm"
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/13176942306.json"
+   ],
+   "extrait": "« Paillette », Avenue Ox and Bucks : 49.33981, 0.10096.",
+   "choix": "Adresse non trouvée : 1,3 km du point d'avant (décision #36, S557)."
+  },
+  {
+   "n": "Brasserie de l'Odon",
+   "changements": {
+    "lat": 49.01577,
+    "lon": -0.63791,
+    "coordPrecision": "osm"
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/10350280045.json"
+   ],
+   "extrait": "« Brasserie de l'Odon », Rue de Vire : 49.01577, -0.63791.",
+   "choix": "Adresse non trouvée : 2,5 km du point d'avant (décision #36, S557)."
+  },
+  {
+   "n": "Brasserie des 9 Mondes",
+   "changements": {
+    "lat": 49.23828,
+    "lon": -0.25158,
+    "coordPrecision": "osm"
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/6055961590.json"
+   ],
+   "extrait": "« Brasserie des 9 Mondes », Rue de l'Artisanat : 49.23828, -0.25158.",
+   "choix": "Adresse non trouvée : 1,4 km du point d'avant (décision #36, S557)."
+  },
+  {
+   "n": "Fée d'Orge",
+   "changements": {
+    "lat": 48.90282,
+    "lon": -1.50275,
+    "coordPrecision": "osm"
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/10211767570.json"
+   ],
+   "extrait": "« Fée d'Orge », Rue du Clos des Mares : 48.90282, -1.50275.",
+   "choix": "Adresse non trouvée : 2,7 km du point d'avant (décision #36, S557)."
+  },
+  {
+   "n": "Le Bercail",
+   "changements": {
+    "lat": 48.43021,
+    "lon": 0.08812,
+    "coordPrecision": "osm"
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/12296090080.json"
+   ],
+   "extrait": "« Le Bercail » : 48.43021, 0.08812.",
+   "choix": "Adresse non trouvée : 0,3 km du point d'avant (décision #36, S557)."
+  },
+  {
+   "n": "Brasserie du Perche",
+   "changements": {
+    "lat": 48.58761,
+    "lon": 0.75591,
+    "coordPrecision": "osm"
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/14206102015.json"
+   ],
+   "extrait": "« Brasserie du Perche » : 48.58761, 0.75591.",
+   "choix": "Adresse non trouvée : 2,7 km du point d'avant (décision #36, S557)."
+  },
+  {
+   "n": "Union-B",
+   "changements": {
+    "lat": 49.53393,
+    "lon": 1.05122,
+    "coordPrecision": "osm"
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/6593943858.json"
+   ],
+   "extrait": "« Union-B », Rue de la Clérette : 49.53393, 1.05122.",
+   "choix": "Adresse non trouvée : 1,0 km du point d'avant (décision #36, S557)."
+  },
+  {
+   "n": "Brasserie BakPaker",
+   "changements": {
+    "lat": 49.67828,
+    "lon": 1.27244,
+    "coordPrecision": "osm"
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/way/283759092/full.json"
+   ],
+   "extrait": "« Brasserie Bakpaker », ZI des Aulnaies : 49.67828, 1.27244.",
+   "choix": "Adresse non trouvée : 0,2 km du point d'avant (décision #36, S557)."
+  },
+  {
+   "n": "Brasserie de Guerlédan",
+   "changements": {
+    "lat": 48.20364,
+    "lon": -2.99127,
+    "coordPrecision": "osm"
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/12097842828.json"
+   ],
+   "extrait": "« Brasserie de Guerlédan » : 48.20364, -2.99127.",
+   "choix": "Adresse non trouvée : 3,2 km du point d'avant (décision #36, S557)."
+  },
+  {
+   "n": "Brasstillerie KanArFoll",
+   "changements": {
+    "lat": 48.79222,
+    "lon": -3.46685,
+    "coordPrecision": "osm"
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/7489748142.json"
+   ],
+   "extrait": "« Brasstillerie KanArFoll », Route de Kerambellec : 48.79222, -3.46685.",
+   "choix": "Adresse non trouvée : 2,3 km du point d'avant (décision #36, S557)."
+  },
+  {
+   "n": "Brasserie Philomenn",
+   "changements": {
+    "lat": 48.7817,
+    "lon": -3.22277,
+    "coordPrecision": "osm"
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/6503738019.json"
+   ],
+   "extrait": "« Philomenn - Brasserie Artisanale Touken », Parc Sainte-Catherine : 48.7817, -3.22277.",
+   "choix": "Adresse non trouvée : 0,8 km du point d'avant (décision #36, S557)."
+  },
+  {
+   "n": "La Fréheloise",
+   "changements": {
+    "lat": 48.6283,
+    "lon": -2.35998,
+    "coordPrecision": "osm"
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/8915666271.json"
+   ],
+   "extrait": "« La Fréheloise », Rue de la Pièce Monsieur : 48.6283, -2.35998.",
+   "choix": "Adresse non trouvée : 1,1 km du point d'avant (décision #36, S557)."
+  },
+  {
+   "n": "Brasserie Dimezell",
+   "changements": {
+    "lat": 48.44542,
+    "lon": -2.64386,
+    "coordPrecision": "osm"
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/7491754420.json"
+   ],
+   "extrait": "« Brasserie Malterie Dimezell », Rue du Pilon : 48.44542, -2.64386.",
+   "choix": "Adresse non trouvée : 2,4 km du point d'avant (décision #36, S557)."
+  },
+  {
+   "n": "Brasserie des 7 Îles",
+   "changements": {
+    "lat": 48.81659,
+    "lon": -3.51159,
+    "coordPrecision": "osm"
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/13039830603.json"
+   ],
+   "extrait": "« Brasserie des 7 Iles » : 48.81659, -3.51159.",
+   "choix": "Adresse non trouvée : 0,1 km du point d'avant (décision #36, S557)."
+  },
+  {
+   "n": "Brasserie de La Ville Porte Amour",
+   "changements": {
+    "lat": 48.51906,
+    "lon": -2.92743,
+    "coordPrecision": "osm"
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/7491767353.json"
+   ],
+   "extrait": "« Brasserie de La Ville Porte Amour », La Ville Porte Amour : 48.51906, -2.92743.",
+   "choix": "Adresse non trouvée : 2,7 km du point d'avant (décision #36, S557)."
+  },
+  {
+   "n": "Brasserie An Alarc'h",
+   "changements": {
+    "lat": 48.3802,
+    "lon": -3.84354,
+    "coordPrecision": "osm"
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/3558601597.json"
+   ],
+   "extrait": "« Brasserie An Alarc'h », Kroaz An Herry : 48.3802, -3.84354.",
+   "choix": "Adresse non trouvée : 1,3 km du point d'avant (décision #36, S557)."
+  },
+  {
+   "n": "Brasserie D'Istribilh",
+   "changements": {
+    "lat": 48.60844,
+    "lon": -4.33135,
+    "coordPrecision": "osm"
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/way/54022033/full.json"
+   ],
+   "extrait": "« Brasserie D’istribilh » : 48.60844, -4.33135.",
+   "choix": "Adresse non trouvée : 2,6 km du point d'avant (décision #36, S557)."
+  },
+  {
+   "n": "Brasserie Arvarus",
+   "changements": {
+    "lat": 48.403,
+    "lon": -4.72132,
+    "coordPrecision": "osm"
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/12771857099.json"
+   ],
+   "extrait": "« Arvarus » : 48.403, -4.72132.",
+   "choix": "Adresse non trouvée : 1,2 km du point d'avant (décision #36, S557)."
+  },
+  {
+   "n": "En Bières Inconnues",
+   "changements": {
+    "lat": 48.38917,
+    "lon": -4.49903,
+    "coordPrecision": "osm"
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/way/910137900/full.json"
+   ],
+   "extrait": "« En Bières inconnues » : 48.38917, -4.49903.",
+   "choix": "Adresse non trouvée : 1,9 km du point d'avant (décision #36, S557)."
+  },
+  {
+   "n": "Microbrasserie PAB",
+   "changements": {
+    "lat": 48.74558,
+    "lon": -4.01327,
+    "coordPrecision": "osm"
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/12985439390.json"
+   ],
+   "extrait": "« PAB » : 48.74558, -4.01327.",
+   "choix": "Adresse non trouvée : 0,0 km du point d'avant (décision #36, S557)."
+  },
+  {
+   "n": "Brasserie Plouc",
+   "changements": {
+    "lat": 48.53915,
+    "lon": -1.8455,
+    "coordPrecision": "osm"
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/7491942730.json"
+   ],
+   "extrait": "« Brasserie Plouc », La Ville Goriou : 48.53915, -1.8455.",
+   "choix": "Adresse non trouvée : 1,5 km du point d'avant (décision #36, S557)."
+  },
+  {
+   "n": "Brasserie de la Bizhhh",
+   "changements": {
+    "lat": 48.09478,
+    "lon": -1.7712,
+    "coordPrecision": "osm"
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/6495267125.json"
+   ],
+   "extrait": "« Brasserie de la Bizhhh », Rue Nationale : 48.09478, -1.7712.",
+   "choix": "Adresse non trouvée : 1,4 km du point d'avant (décision #36, S557)."
+  },
+  {
+   "n": "Brasserie Louarn",
+   "changements": {
+    "lat": 48.13783,
+    "lon": -1.94128,
+    "coordPrecision": "osm"
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/11933316105.json"
+   ],
+   "extrait": "« Louarn », Impasse de l'Émoussoir : 48.13783, -1.94128.",
+   "choix": "Adresse non trouvée : 1,6 km du point d'avant (décision #36, S557)."
+  },
+  {
+   "n": "Ferme-Brasserie Drao",
+   "changements": {
+    "lat": 48.24407,
+    "lon": -1.67078,
+    "coordPrecision": "osm"
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/way/1000859372/full.json"
+   ],
+   "extrait": "« Drao » : 48.24407, -1.67078.",
+   "choix": "Adresse non trouvée : 3,0 km du point d'avant (décision #36, S557)."
+  },
+  {
+   "n": "Microbrasserie VOL 56",
+   "changements": {
+    "lat": 47.51825,
+    "lon": -2.78195,
+    "coordPrecision": "osm"
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/13202136482.json"
+   ],
+   "extrait": "« Microbrasserie VOL 56 », rue Stibiden : 47.51825, -2.78195.",
+   "choix": "Adresse non trouvée : 1,9 km du point d'avant (décision #36, S557)."
+  },
+  {
+   "n": "Brasserie La Bambelle",
+   "changements": {
+    "lat": 47.72899,
+    "lon": -2.28873,
+    "coordPrecision": "osm"
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/4477695357.json"
+   ],
+   "extrait": "« Brasserie La Bambelle » : 47.72899, -2.28873.",
+   "choix": "Adresse non trouvée : 1,1 km du point d'avant (décision #36, S557)."
+  },
+  {
+   "n": "L'âne Brasseur",
+   "changements": {
+    "lat": 48.19265,
+    "lon": -3.02997,
+    "coordPrecision": "osm"
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/7935469837.json"
+   ],
+   "extrait": "« L'âne Brasseur » : 48.19265, -3.02997.",
+   "choix": "Adresse non trouvée : 2,1 km du point d'avant (décision #36, S557)."
+  },
+  {
+   "n": "Brasserie Domani",
+   "changements": {
+    "lat": 47.60482,
+    "lon": -2.67227,
+    "coordPrecision": "osm"
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/13712266887.json"
+   ],
+   "extrait": "« Domani », Route de Surzur : 47.60482, -2.67227.",
+   "choix": "Adresse non trouvée : 3,3 km du point d'avant (décision #36, S557)."
+  },
+  {
+   "n": "Brasserie Tête Haute",
+   "changements": {
+    "lat": 47.32065,
+    "lon": -1.38146,
+    "coordPrecision": "osm"
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/way/171221997/full.json"
+   ],
+   "extrait": "« Brasserie Tête Haute » : 47.32065, -1.38146.",
+   "choix": "Adresse non trouvée : 2,6 km du point d'avant (décision #36, S557)."
+  },
+  {
+   "n": "Brasserie La Maison Blanche",
+   "changements": {
+    "lat": 46.97935,
+    "lon": -1.80001,
+    "coordPrecision": "osm"
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/way/72125603/full.json"
+   ],
+   "extrait": "« La Maison Blanche », Rue Thomas Edison : 46.97935, -1.80001.",
+   "choix": "Adresse non trouvée : 3,1 km du point d'avant (décision #36, S557)."
+  },
+  {
+   "n": "3 Brasseurs Saint-Sébastien-sur-Loire",
+   "changements": {
+    "lat": 47.19127,
+    "lon": -1.48922,
+    "coordPrecision": "osm"
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/way/65505066/full.json"
+   ],
+   "extrait": "« 3 Brasseurs » : 47.19127, -1.48922.",
+   "choix": "Adresse non trouvée : 1,4 km du point d'avant (décision #36, S557)."
+  },
+  {
+   "n": "La Piautre",
+   "changements": {
+    "lat": 47.39865,
+    "lon": -0.27741,
+    "coordPrecision": "osm"
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/4278587091.json"
+   ],
+   "extrait": "« La Piautre » : 47.39865, -0.27741.",
+   "choix": "Adresse non trouvée : 1,6 km du point d'avant (décision #36, S557)."
+  },
+  {
+   "n": "Sterne & Mousse",
+   "changements": {
+    "lat": 47.35956,
+    "lon": -0.6494,
+    "coordPrecision": "osm"
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/6395824703.json"
+   ],
+   "extrait": "« Brasserie Sterne et Mousse », Avenue d'Angers : 47.35956, -0.6494.",
+   "choix": "Adresse non trouvée : 1,2 km du point d'avant (décision #36, S557)."
+  },
+  {
+   "n": "Brasserie Penrose",
+   "changements": {
+    "lat": 47.48444,
+    "lon": -0.53379,
+    "coordPrecision": "osm"
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/9124286281.json"
+   ],
+   "extrait": "« Penrose » : 47.48444, -0.53379.",
+   "choix": "Adresse non trouvée : 2,8 km du point d'avant (décision #36, S557)."
+  },
+  {
+   "n": "Brasserie Les Deux Brunes",
+   "changements": {
+    "lat": 47.12264,
+    "lon": -0.13901,
+    "coordPrecision": "osm"
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/12400982165.json"
+   ],
+   "extrait": "« Les deux brunes », Rue des Ammonites, ZI de l’Europe : 47.12264, -0.13901.",
+   "choix": "Adresse non trouvée : 2,2 km du point d'avant (décision #36, S557)."
+  },
+  {
+   "n": "Brasserie Mélusine",
+   "changements": {
+    "lat": 46.91775,
+    "lon": -0.95645,
+    "coordPrecision": "osm"
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/7082485555.json"
+   ],
+   "extrait": "« Brasserie Mélusine », ZA La Barboire : 46.91775, -0.95645.",
+   "choix": "Adresse non trouvée : 4,0 km du point d'avant (décision #36, S557)."
+  },
+  {
+   "n": "Brasserie La Palisse",
+   "changements": {
+    "lat": 46.68413,
+    "lon": 1.43293,
+    "coordPrecision": "osm"
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/13810711759.json"
+   ],
+   "extrait": "« Brasserie La Palisse », Place des Marronniers : 46.68413, 1.43293.",
+   "choix": "Adresse non trouvée : 1,0 km du point d'avant (décision #36, S557)."
+  },
+  {
+   "n": "Brasserie du Sancy",
+   "changements": {
+    "lat": 45.51093,
+    "lon": 2.93165,
+    "coordPrecision": "osm"
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/13810536073.json"
+   ],
+   "extrait": "« Brasserie du Sancy » : 45.51093, 2.93165.",
+   "choix": "Adresse non trouvée : 1,1 km du point d'avant (décision #36, S557)."
+  },
+  {
+   "n": "Brasserie des sources de l'Ouche",
+   "changements": {
+    "lat": 47.08813,
+    "lon": 4.67462,
+    "coordPrecision": "osm"
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/11403951214.json"
+   ],
+   "extrait": "« Brasserie des sources de l’Ouche » : 47.08813, 4.67462.",
+   "choix": "Adresse non trouvée : 0,3 km du point d'avant (décision #36, S557)."
+  },
+  {
+   "n": "Brasserie La Kanopée",
+   "changements": {
+    "lat": 47.29828,
+    "lon": 4.81924,
+    "coordPrecision": "osm"
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/6765218586.json"
+   ],
+   "extrait": "« La Kanopée » : 47.29828, 4.81924.",
+   "choix": "Adresse non trouvée : 1,3 km du point d'avant (décision #36, S557)."
+  },
+  {
+   "n": "Terra Comtix",
+   "changements": {
+    "lat": 47.19688,
+    "lon": 6.1475,
+    "coordPrecision": "osm"
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/8040405920.json"
+   ],
+   "extrait": "« Terra Comtix » : 47.19688, 6.1475.",
+   "choix": "Adresse non trouvée : 0,3 km du point d'avant (décision #36, S557)."
+  },
+  {
+   "n": "La Chauffouillarde",
+   "changements": {
+    "lat": 47.0449,
+    "lon": 6.70549,
+    "coordPrecision": "osm"
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/8891128698.json"
+   ],
+   "extrait": "« La Chauffouillarde » : 47.0449, 6.70549.",
+   "choix": "Adresse non trouvée : 3,0 km du point d'avant (décision #36, S557)."
+  },
+  {
+   "n": "La Rouget de Lisle",
+   "changements": {
+    "lat": 46.74961,
+    "lon": 5.44354,
+    "coordPrecision": "osm"
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/way/480687423/full.json"
+   ],
+   "extrait": "« Brasserie La Rouget de Lisle », Rue de la Verne : 46.74961, 5.44354.",
+   "choix": "Adresse non trouvée : 0,8 km du point d'avant (décision #36, S557)."
+  },
+  {
+   "n": "Brasserie Cordoeil",
+   "changements": {
+    "lat": 44.09082,
+    "lon": 6.50258,
+    "coordPrecision": "osm"
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/way/196652351/full.json"
+   ],
+   "extrait": "« Brasserie Cordœil » : 44.09082, 6.50258.",
+   "choix": "Adresse non trouvée : 0,4 km du point d'avant (décision #36, S557)."
+  },
+  {
+   "n": "Brasserie d'Ancelle",
+   "changements": {
+    "lat": 44.62229,
+    "lon": 6.20365,
+    "coordPrecision": "osm"
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/way/69689919/full.json"
+   ],
+   "extrait": "« Brasserie d'Ancelle », Chemin de Bellevue : 44.62229, 6.20365.",
+   "choix": "Adresse non trouvée : 1,0 km du point d'avant (décision #36, S557)."
+  },
+  {
+   "n": "Aquae Maltae",
+   "changements": {
+    "lat": 43.535,
+    "lon": 5.43557,
+    "coordPrecision": "osm"
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/9931817876.json"
+   ],
+   "extrait": "« Aquae Maltae », Rue de l'Ancienne Minoterie : 43.535, 5.43557.",
+   "choix": "Adresse non trouvée : 2,5 km du point d'avant (décision #36, S557)."
+  },
+  {
+   "n": "La Snook",
+   "changements": {
+    "lat": 43.59179,
+    "lon": 5.8463,
+    "coordPrecision": "osm"
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/7274140076.json"
+   ],
+   "extrait": "« La Snook » : 43.59179, 5.8463.",
+   "choix": "Adresse non trouvée : 0,8 km du point d'avant (décision #36, S557)."
+  },
+  {
+   "n": "Brasserie Neuja",
+   "changements": {
+    "lat": 43.07087,
+    "lon": 5.90781,
+    "coordPrecision": "osm"
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/way/205054010/full.json"
+   ],
+   "extrait": "« Brasserie Neuja » : 43.07087, 5.90781.",
+   "choix": "Adresse non trouvée : 1,2 km du point d'avant (décision #36, S557)."
+  },
+  {
+   "n": "Améno",
+   "changements": {
+    "lat": 44.16038,
+    "lon": 4.86109,
+    "coordPrecision": "osm"
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/way/996274090/full.json"
+   ],
+   "extrait": "« Brasserie Ameno » : 44.16038, 4.86109.",
+   "choix": "Adresse non trouvée : 2,5 km du point d'avant (décision #36, S557)."
+  },
+  {
+   "n": "Brasserie Quentovic",
+   "changements": {
+    "lat": 50.42403,
+    "lon": 1.89664,
+    "coordPrecision": "osm"
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/6067309743.json"
+   ],
+   "extrait": "« Brasserie Quentovic » : 50.42403, 1.89664.",
+   "choix": "Adresse non trouvée : 0,2 km du point d'avant (décision #36, S557)."
+  },
+  {
+   "n": "Bears' Tavern",
+   "changements": {
+    "lat": 49.90281,
+    "lon": 2.28698,
+    "coordPrecision": "osm"
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/9952959651.json"
+   ],
+   "extrait": "« Bears' Tavern - Microbrasserie », Quai Charles Tellier : 49.90281, 2.28698.",
+   "choix": "Adresse non trouvée : 0,4 km du point d'avant (décision #36, S557)."
+  },
+  {
+   "n": "Brasserie Hommelpap",
+   "changements": {
+    "lat": 50.73654,
+    "lon": 2.76667,
+    "coordPrecision": "osm"
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/10730714849.json"
+   ],
+   "extrait": "« Brasserie Hommelpap » : 50.73654, 2.76667.",
+   "choix": "Adresse non trouvée : 1,9 km du point d'avant (décision #36, S557)."
+  },
+  {
+   "n": "Brasserie Thiriez",
+   "changements": {
+    "lat": 50.88505,
+    "lon": 2.4329,
+    "coordPrecision": "osm"
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/6067309792.json"
+   ],
+   "extrait": "« Brasserie Thiriez » : 50.88505, 2.4329.",
+   "choix": "Adresse non trouvée : 0,6 km du point d'avant (décision #36, S557)."
+  },
+  {
+   "n": "Le Singe Savant",
+   "changements": {
+    "lat": 50.6212,
+    "lon": 3.06606,
+    "coordPrecision": "osm"
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/12625419255.json"
+   ],
+   "extrait": "« Le Singe Savant », Rue d'Arras : 50.6212, 3.06606.",
+   "choix": "Adresse non trouvée : 1,8 km du point d'avant (décision #36, S557)."
+  },
+  {
+   "n": "Brasserie de Vaucelles",
+   "changements": {
+    "lat": 50.07784,
+    "lon": 3.22332,
+    "coordPrecision": "osm"
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/way/842455670/full.json"
+   ],
+   "extrait": "« Brasserie de l'Abbaye de Vaucelles » : 50.07784, 3.22332.",
+   "choix": "Adresse non trouvée : 1,2 km du point d'avant (décision #36, S557)."
+  },
+  {
+   "n": "Brasserie Nemeto",
+   "changements": {
+    "lat": 48.89352,
+    "lon": 2.19523,
+    "coordPrecision": "osm"
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/way/1024690864/full.json"
+   ],
+   "extrait": "« Nemeto » : 48.89352, 2.19523.",
+   "choix": "Adresse non trouvée : 0,7 km du point d'avant (décision #36, S557)."
+  },
+  {
+   "n": "Les Anges Déchus",
+   "changements": {
+    "lat": 48.58401,
+    "lon": 3.56002,
+    "coordPrecision": "osm"
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/way/225205516/full.json"
+   ],
+   "extrait": "« Les Anges Déchus », Rue Jean Moulin : 48.58401, 3.56002.",
+   "choix": "Adresse non trouvée : 1,2 km du point d'avant (décision #36, S557)."
+  },
+  {
+   "n": "Senses Brewing",
+   "changements": {
+    "lat": 49.26669,
+    "lon": 4.04093,
+    "coordPrecision": "osm"
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/7905575381.json"
+   ],
+   "extrait": "« Senses Brewing » : 49.26669, 4.04093.",
+   "choix": "Adresse non trouvée : 2,0 km du point d'avant (décision #36, S557)."
+  },
+  {
+   "n": "La Bière de Metz",
+   "changements": {
+    "lat": 49.0676,
+    "lon": 6.24698,
+    "coordPrecision": "osm"
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/5670534585.json"
+   ],
+   "extrait": "« La Bière de Metz », Rue de la Fontaine à l'Auge : 49.0676, 6.24698.",
+   "choix": "Adresse non trouvée : 0,8 km du point d'avant (décision #36, S557)."
+  },
+  {
+   "n": "La Grenouille Assoiffée",
+   "changements": {
+    "lat": 48.91334,
+    "lon": 6.78688,
+    "coordPrecision": "osm"
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/9212474016.json"
+   ],
+   "extrait": "« La Grenouille Assoiffée » : 48.91334, 6.78688.",
+   "choix": "Adresse non trouvée : 0,2 km du point d'avant (décision #36, S557)."
+  },
+  {
+   "n": "Brasserie artisanale des Quatre Pays",
+   "changements": {
+    "lat": 47.60808,
+    "lon": 7.22191,
+    "coordPrecision": "osm"
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/5983901622.json"
+   ],
+   "extrait": "« Brasserie des Quatre Pays », Rue de Lattre de Tassigny : 47.60808, 7.22191.",
+   "choix": "Adresse non trouvée : 1,1 km du point d'avant (décision #36, S557)."
+  },
+  {
+   "n": "La Nouge",
+   "changements": {
+    "lat": 45.39094,
+    "lon": 0.22628,
+    "coordPrecision": "osm"
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/way/128988244/full.json"
+   ],
+   "extrait": "« La Nouge » : 45.39094, 0.22628.",
+   "choix": "Adresse non trouvée : 0,8 km du point d'avant (décision #36, S557)."
+  },
+  {
+   "n": "Les Brasseurs Cueilleurs",
+   "changements": {
+    "lat": 46.07399,
+    "lon": -0.87186,
+    "coordPrecision": "osm"
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/7419565007.json"
+   ],
+   "extrait": "« Brasseurs Cueilleurs » : 46.07399, -0.87186.",
+   "choix": "Adresse non trouvée : 0,6 km du point d'avant (décision #36, S557)."
+  },
+  {
+   "n": "Brasserie des Anges",
+   "changements": {
+    "lat": 45.43271,
+    "lon": 1.7045,
+    "coordPrecision": "osm"
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/9361027139.json"
+   ],
+   "extrait": "« La Brasserie des Anges », Place de la chapelle : 45.43271, 1.7045.",
+   "choix": "Adresse non trouvée : 1,0 km du point d'avant (décision #36, S557)."
+  },
+  {
+   "n": "Brasserie Corrézienne",
+   "changements": {
+    "lat": 45.03426,
+    "lon": 1.73338,
+    "coordPrecision": "osm"
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/5861421328.json"
+   ],
+   "extrait": "« Brasserie Corrézienne » : 45.03426, 1.73338.",
+   "choix": "Adresse non trouvée : 0,7 km du point d'avant (décision #36, S557)."
+  },
+  {
+   "n": "Brasserie Les 2 Ours",
+   "changements": {
+    "lat": 45.03791,
+    "lon": 0.3559,
+    "coordPrecision": "osm"
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/9826983413.json"
+   ],
+   "extrait": "« Brasserie Les 2 Ours », Rue Marcel Janet : 45.03791, 0.3559.",
+   "choix": "Adresse non trouvée : 2,6 km du point d'avant (décision #36, S557)."
+  },
+  {
+   "n": "Brasserie de Bel Air (La Bergère)",
+   "changements": {
+    "lat": 46.15145,
+    "lon": 0.96327,
+    "coordPrecision": "osm"
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/9022756684.json"
+   ],
+   "extrait": "« Brasserie de Bel Air » : 46.15145, 0.96327.",
+   "choix": "Adresse non trouvée : 2,3 km du point d'avant (décision #36, S557)."
+  },
+  {
+   "n": "Brasserie Garona",
+   "changements": {
+    "lat": 44.89402,
+    "lon": -0.77022,
+    "coordPrecision": "osm"
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/9163317608.json"
+   ],
+   "extrait": "« Garona », Rue de Belfort : 44.89402, -0.77022.",
+   "choix": "Adresse non trouvée : 0,7 km du point d'avant (décision #36, S557)."
+  },
+  {
+   "n": "Naùera",
+   "changements": {
+    "lat": 45.14565,
+    "lon": -0.81055,
+    "coordPrecision": "osm"
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/way/365331314/full.json"
+   ],
+   "extrait": "« Nauera » : 45.14565, -0.81055.",
+   "choix": "Adresse non trouvée : 4,0 km du point d'avant (décision #36, S557)."
+  },
+  {
+   "n": "Brasserie de Lugazaut",
+   "changements": {
+    "lat": 44.07841,
+    "lon": -0.15842,
+    "coordPrecision": "osm"
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/12551335591.json"
+   ],
+   "extrait": "« Brasserie de Lugazaut », Route de Losse : 44.07841, -0.15842.",
+   "choix": "Adresse non trouvée : 3,0 km du point d'avant (décision #36, S557)."
+  },
+  {
+   "n": "Brasserie Cath'",
+   "changements": {
+    "lat": 43.61579,
+    "lon": -1.39564,
+    "coordPrecision": "osm"
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/12571210452.json"
+   ],
+   "extrait": "« Brasserie Cath' », Allée Artiguenave : 43.61579, -1.39564.",
+   "choix": "Adresse non trouvée : 3,8 km du point d'avant (décision #36, S557)."
+  },
+  {
+   "n": "La Clouque",
+   "changements": {
+    "lat": 43.45284,
+    "lon": -0.92017,
+    "coordPrecision": "osm"
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/12231286488.json"
+   ],
+   "extrait": "« La Clouque », Chemin de Lagisquet : 43.45284, -0.92017.",
+   "choix": "Adresse non trouvée : 2,0 km du point d'avant (décision #36, S557)."
+  },
+  {
+   "n": "Brasserie Luma",
+   "changements": {
+    "lat": 43.3216,
+    "lon": -1.04642,
+    "coordPrecision": "osm"
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/12643108386.json"
+   ],
+   "extrait": "« Brasserie Luma », Ainaren Karrika : 43.3216, -1.04642.",
+   "choix": "Adresse non trouvée : 1,2 km du point d'avant (décision #36, S557)."
+  },
+  {
+   "n": "La Gabarde",
+   "changements": {
+    "lat": 46.73087,
+    "lon": -0.40985,
+    "coordPrecision": "osm"
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/7809052902.json"
+   ],
+   "extrait": "« La Gabarde » : 46.73087, -0.40985.",
+   "choix": "Adresse non trouvée : 1,0 km du point d'avant (décision #36, S557)."
+  },
+  {
+   "n": "Pirates du Clain",
+   "changements": {
+    "lat": 46.51501,
+    "lon": 0.33602,
+    "coordPrecision": "osm"
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/6948670803.json"
+   ],
+   "extrait": "« Pirates du Clain », Avenue de la Plage : 46.51501, 0.33602.",
+   "choix": "Adresse non trouvée : 3,9 km du point d'avant (décision #36, S557)."
+  },
+  {
+   "n": "Globe Trotter Brasserie",
+   "changements": {
+    "lat": 43.13282,
+    "lon": 1.60633,
+    "coordPrecision": "osm"
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/11383719966.json"
+   ],
+   "extrait": "« Globe Trotter Brasserie » : 43.13282, 1.60633.",
+   "choix": "Adresse non trouvée : 1,7 km du point d'avant (décision #36, S557)."
+  },
+  {
+   "n": "Brasserie de l'Éphémère (BIM)",
+   "changements": {
+    "lat": 42.89028,
+    "lon": 1.34846,
+    "coordPrecision": "osm"
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/way/168580816/full.json"
+   ],
+   "extrait": "« Brasserie de l'éphémère », Rue du Pont : 42.89028, 1.34846.",
+   "choix": "Adresse non trouvée : 1,0 km du point d'avant (décision #36, S557)."
+  },
+  {
+   "n": "La Calmettoise",
+   "changements": {
+    "lat": 44.18324,
+    "lon": 2.63741,
+    "coordPrecision": "osm"
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/11919904531.json"
+   ],
+   "extrait": "« La Calmettoise » : 44.18324, 2.63741.",
+   "choix": "Adresse non trouvée : 2,9 km du point d'avant (décision #36, S557)."
+  },
+  {
+   "n": "La Grande Casserole",
+   "changements": {
+    "lat": 44.22409,
+    "lon": 4.47563,
+    "coordPrecision": "osm"
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/14131506107.json"
+   ],
+   "extrait": "« la grande casserole » : 44.22409, 4.47563.",
+   "choix": "Adresse non trouvée : 1,7 km du point d'avant (décision #36, S557)."
+  },
+  {
+   "n": "Hoppycampe",
+   "changements": {
+    "lat": 43.55716,
+    "lon": 1.25719,
+    "coordPrecision": "osm"
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/14049394906.json"
+   ],
+   "extrait": "« Hoppycampe », Rue des Landes : 43.55716, 1.25719.",
+   "choix": "Adresse non trouvée : 2,5 km du point d'avant (décision #36, S557)."
+  },
+  {
+   "n": "Brasserie du Midi",
+   "changements": {
+    "lat": 43.64192,
+    "lon": 1.53246,
+    "coordPrecision": "osm"
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/4130601014.json"
+   ],
+   "extrait": "« Brasserie du Midi », Chemin de Borde Haute : 43.64192, 1.53246.",
+   "choix": "Adresse non trouvée : 0,4 km du point d'avant (décision #36, S557)."
+  },
+  {
+   "n": "La Braxéenne",
+   "changements": {
+    "lat": 43.59,
+    "lon": 1.17888,
+    "coordPrecision": "osm"
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/12912754859.json"
+   ],
+   "extrait": "« La Braxéenne », Avenue du Roulage : 43.59, 1.17888.",
+   "choix": "Adresse non trouvée : 0,7 km du point d'avant (décision #36, S557)."
+  },
+  {
+   "n": "La Brasserie du Lez",
+   "changements": {
+    "lat": 43.70137,
+    "lon": 3.85338,
+    "coordPrecision": "osm"
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/8677581396.json"
+   ],
+   "extrait": "« Brasserie du Lez », Sica Les Vergers du Lez - Route de Montferrier : 43.70137, 3.85338.",
+   "choix": "Adresse non trouvée : 2,4 km du point d'avant (décision #36, S557)."
+  },
+  {
+   "n": "Brasserie du Tarnon",
+   "changements": {
+    "lat": 44.27122,
+    "lon": 3.6054,
+    "coordPrecision": "osm"
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/9900294170.json"
+   ],
+   "extrait": "« Brasserie du Tarnon » : 44.27122, 3.6054.",
+   "choix": "Adresse non trouvée : 2,4 km du point d'avant (décision #36, S557)."
+  },
+  {
+   "n": "Les Brasseurs de la Jonte",
+   "changements": {
+    "lat": 44.19787,
+    "lon": 3.48378,
+    "coordPrecision": "osm"
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/way/1007057796/full.json"
+   ],
+   "extrait": "« Les Brasseurs de la Jonte », Mas Pradès : 44.19787, 3.48378.",
+   "choix": "Adresse non trouvée : 0,4 km du point d'avant (décision #36, S557)."
+  },
+  {
+   "n": "Cap d'Ona",
+   "changements": {
+    "lat": 42.50544,
+    "lon": 2.76442,
+    "coordPrecision": "osm"
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/12625778905.json"
+   ],
+   "extrait": "« Cap d'Ona », Route de Saint Jean : 42.50544, 2.76442.",
+   "choix": "Adresse non trouvée : 1,5 km du point d'avant (décision #36, S557)."
+  },
+  {
+   "n": "La Cabane",
+   "changements": {
+    "lat": 44.23103,
+    "lon": 1.75521,
+    "coordPrecision": "osm"
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/8775971350.json"
+   ],
+   "extrait": "« La Cabane », Zone Artisanale Pech de Rondols : 44.23103, 1.75521.",
+   "choix": "Adresse non trouvée : 1,1 km du point d'avant (décision #36, S557)."
+  },
+  {
+   "n": "Brasserie Paysanne de l'Artois",
+   "changements": {
+    "lat": 50.32985,
+    "lon": 2.88694,
+    "coordPrecision": "osm"
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/way/641318870/full.json"
+   ],
+   "extrait": "« Brasserie Paysanne de l'Artois » : 50.32985, 2.88694.",
+   "choix": "Adresse non trouvée : 0,2 km du point d'avant (décision #36, S557)."
+  },
+  {
+   "n": "La Margoulette",
+   "changements": {
+    "lat": 49.4215,
+    "lon": 4.25666,
+    "coordPrecision": "osm"
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/way/559069640/full.json"
+   ],
+   "extrait": "« La Margoulette » : 49.4215, 4.25666.",
+   "choix": "Adresse non trouvée : 0,3 km du point d'avant (décision #36, S557)."
+  },
+  {
+   "n": "Brasserie Meteor",
+   "changements": {
+    "lat": 48.75695,
+    "lon": 7.56775,
+    "coordPrecision": "osm"
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/3419542697.json"
+   ],
+   "extrait": "« Météor » : 48.75695, 7.56775.",
+   "choix": "Adresse non trouvée : 1,2 km du point d'avant (décision #36, S557)."
+  }
+ ]
+}

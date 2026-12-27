@@ -12,13 +12,14 @@ import { sansCle } from './build/sans-cle.ts'
 import { motDuMois } from './build/mot-du-mois.ts'
 import { pagesParDepartement } from './build/pages-departements.ts'
 import { pagesStatiques } from './build/pages-statiques.ts'
+import { policesDesPages } from './build/polices-des-pages.ts'
 
 export default defineConfig({
   // Chemins relatifs : la page tient sous /Brewery-map/ comme à la racine.
   // Repris de Sentiers, où ce réglage évite par construction le piège du
   // chemin de base GitHub Pages.
   base: './',
-  plugins: [viderDist(), themeAuChoixPlugin(), react(), validerDonnees(), decouperDonnees(), validerDonneesOsm(), precacheServiceWorker(), politiqueDeSecurite(), prechargerCoucheOsm(), motDuMois(), pagesParDepartement(), pagesStatiques(), sansCle()],
+  plugins: [viderDist(), themeAuChoixPlugin(), react(), validerDonnees(), decouperDonnees(), validerDonneesOsm(), precacheServiceWorker(), politiqueDeSecurite(), prechargerCoucheOsm(), motDuMois(), pagesParDepartement(), pagesStatiques(), policesDesPages(), sansCle()],
   test: {
     // S236 : l'étage « composants » (jsdom, choisi par fichier).
     // Les deux extensions partout : un test `.ts` posé parmi les composants ne tournait pas, sans rien dire (S504).

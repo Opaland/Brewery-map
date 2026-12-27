@@ -584,9 +584,55 @@ test('S647, CA3 : de nouveaux résultats redessinent la carte sans perdre le foc
     e.dataset['ancien'] = 'oui'
     e.focus()
   })
+  const la = await premier.evaluate((e) => {
+    const r = e.getBoundingClientRect()
+    return { x: r.x + r.width / 2, y: r.y + r.height / 2 }
+  })
   laisser()
   await expect(page.locator('.marqueur[data-ancien]')).toHaveCount(0)
   await expect.poll(() => page.evaluate(() => document.activeElement?.classList.contains('marqueur') ?? false)).toBe(true)
+  // Et c'est le plus proche de celui qui l'avait.
+  const ecarts = await page.evaluate(({ x, y }) => {
+    const loin = (e: Element | null) => {
+      const r = e?.getBoundingClientRect()
+      return r === undefined ? Infinity : Math.hypot(r.x + r.width / 2 - x, r.y + r.height / 2 - y)
+    }
+    return { ici: loin(document.activeElement), mini: Math.min(...[...document.querySelectorAll('.marqueur')].map(loin)) }
+  }, la)
+  expect(ecarts.ici).toBeLessThanOrEqual(ecarts.mini + 1)
+})
+
+test('S647, CA3 : pendant que la carte se redessine, le focus est sur elle, et un clic ailleurs le garde', async ({ page }) => {
+  await sansTuiles(page)
+  await page.setViewportSize({ width: 1280, height: 800 })
+  let laisser: () => void = () => undefined
+  const attente = new Promise<void>((ok) => {
+    laisser = ok
+  })
+  await page.route(/brasseries-osm-/, async (r) => {
+    await attente
+    await r.continue()
+  })
+  await page.goto('/')
+  const premier = page.locator('.marqueur').first()
+  await expect(premier).toBeVisible()
+  // La carte prend le focus dès le retrait : la personne passe alors à la recherche.
+  await page.evaluate(() => {
+    const canvas = document.querySelector('.maplibregl-canvas')
+    canvas?.addEventListener('focus', () => {
+      ;(window as unknown as { carteVue: boolean }).carteVue = true
+      document.querySelector<HTMLElement>('[data-testid="recherche"]')?.focus()
+    })
+  })
+  await premier.evaluate((e: HTMLElement) => {
+    e.dataset['ancien'] = 'oui'
+    e.focus()
+  })
+  laisser()
+  await expect(page.locator('.marqueur[data-ancien]')).toHaveCount(0)
+  await expect(page.locator('.marqueur').first()).toBeVisible()
+  expect(await page.evaluate(() => (window as unknown as { carteVue?: boolean }).carteVue)).toBe(true)
+  await expect(page.getByTestId('recherche')).toBeFocused()
 })
 
 test('S647, CA2 : un marqueur sans focus qui disparaît ne prend le focus à personne', async ({ page }) => {

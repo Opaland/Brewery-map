@@ -1,0 +1,130 @@
+{
+  "lot": "s616-des-bars-oublies",
+  "propositions": [
+    {
+      "n": "Brasserie Burdigala",
+      "changements": {
+        "cat": 1,
+        "conf": "solide",
+        "note": "Le BurdigaBar, dans la brasserie : bières à la pression et petite restauration, d'après son site, qui publie ses heures. Vente à emporter au tarif producteur, visites avec dégustation.",
+        "src": "https://www.bieredebordeaux.com/points-de-vente-copy/",
+        "horaires": [
+          {
+            "nature": "accueil",
+            "mar": [
+              [
+                "11:00",
+                "20:30"
+              ]
+            ],
+            "mer": [
+              [
+                "11:00",
+                "22:00"
+              ]
+            ],
+            "jeu": [
+              [
+                "11:00",
+                "22:00"
+              ]
+            ],
+            "ven": [
+              [
+                "11:00",
+                "22:00"
+              ]
+            ],
+            "source": "https://www.bieredebordeaux.com/points-de-vente-copy/",
+            "verifieLe": "2026-12-27"
+          },
+          {
+            "nature": "vente",
+            "lun": [
+              [
+                "09:30",
+                "17:00"
+              ]
+            ],
+            "mar": [
+              [
+                "09:30",
+                "20:30"
+              ]
+            ],
+            "mer": [
+              [
+                "09:30",
+                "22:00"
+              ]
+            ],
+            "jeu": [
+              [
+                "09:30",
+                "22:00"
+              ]
+            ],
+            "ven": [
+              [
+                "09:30",
+                "22:00"
+              ]
+            ],
+            "source": "https://www.bieredebordeaux.com/points-de-vente/",
+            "verifieLe": "2026-12-27"
+          }
+        ]
+      },
+      "verifieLe": "2026-12-27",
+      "sources": [
+        "https://www.bieredebordeaux.com/points-de-vente-copy/",
+        "https://www.bieredebordeaux.com/points-de-vente/"
+      ],
+      "extrait": "Page « Bar » : « BurdigaBar & Cantine », « Nos 5 bières, fraiches comme jamais, sont là pour vous décontracter », « BAR AFTERWORK OUVERT Le mardi de 11h00 à 20h30 Du mercredi AU VENDREDI DE 11H00 à 22H00 ». Points de vente : « Ouverture : Lundi de 9h30 à 17h / Mardi de 9h30 à 20h30 / Mercredi au Vendredi de 9h30 à 22h ».",
+      "choix": "La note disait « non retenu en catégorie 1 faute de passage exact » : le passage est sur la page « Bar »."
+    },
+    {
+      "n": "Brasserie Amalthée",
+      "changements": {
+        "cat": 1,
+        "note": "Le bar de la brasserie (« Brewpub ») ouvre le jeudi et le vendredi à partir de 17 h ; il est fermé l'hiver, réouverture annoncée le 5 février. La boutique est ouverte presque tous les jours, à des heures qui changent chaque semaine, d'après son site.",
+        "src": "https://brasserieamalthee.fr/la-brasserie/"
+      },
+      "verifieLe": "2026-12-27",
+      "sources": [
+        "https://brasserieamalthee.fr/la-brasserie/",
+        "https://brasserieamalthee.fr/contact/"
+      ],
+      "extrait": "« Retrouvez nos bières directement au bar, tous les jeudis et vendredis à partir de 17h » ; « Brewpub fermé pour l'hiver 2026 - réouverture le 5 février » ; « Boutique ouverte tous les jours (ou presque) ».",
+      "choix": "Bar saisonnier : classé comme les autres (Kauri, Bière bio des Monts d'Or). Pas de grille : le site donne une heure d'ouverture sans fermeture."
+    },
+    {
+      "n": "Brasserie La Mer à Boire",
+      "changements": {
+        "cat": 1,
+        "note": "Le bar de la brasserie sert à la pression d'avril à octobre, aux heures de la boutique ; la boutique et la dégustation sont ouvertes toute l'année. Visite sur réservation, d'après son site.",
+        "src": "https://brasserielameraboire.com/visite-et-bar-de-la-brasserie/"
+      },
+      "verifieLe": "2026-12-27",
+      "sources": [
+        "https://brasserielameraboire.com/visite-et-bar-de-la-brasserie/"
+      ],
+      "extrait": "« Le Bar D'avril à octobre À la belle saison, le bar vous accueille, sur les horaires d'ouverture de la boutique , pour boire nos bières à la pression en direct sur le lieu de production ».",
+      "choix": "Bar saisonnier : classé comme les autres. La grille reste « vente », seule vraie en hiver."
+    },
+    {
+      "n": "Captain James",
+      "changements": {
+        "cat": 1,
+        "note": "Bar et terrasse à la brasserie l'été, avec food truck du jeudi au samedi soir ; le reste de l'année, vente directe. D'après son site.",
+        "src": "https://www.captain-james.fr/post/l-%C3%A9t%C3%A9-%C3%A0-la-brasserie-captain-james"
+      },
+      "verifieLe": "2026-12-27",
+      "sources": [
+        "https://www.captain-james.fr/post/l-%C3%A9t%C3%A9-%C3%A0-la-brasserie-captain-james"
+      ],
+      "extrait": "« la terrasse de la brasserie est l'endroit idéal pour faire une pause. Installez-vous, commandez une bière brassée à quelques mètres de votre table » ; « les cuves sont juste derrière le bar ».",
+      "choix": "Article du 14 juillet, dont les dates de concert sont celles de 2026. Bar saisonnier : classé comme les autres."
+    }
+  ]
+}

@@ -192,15 +192,14 @@ self.addEventListener('fetch', (event) => {
   if (request.method !== 'GET') return
   const url = new URL(request.url)
   if (request.mode === 'navigate') {
-    // Les pages par département (S432), par brasserie (S411) et celle des
-    // données ouvertes et de la couverture (S408, S406 ; `tests/unit/donnees-ouvertes.test.ts` tient la
-    // liste) ne sont pas
-    // l'application : hors ligne, `index.html` servi à leur place
-    // chercherait ses fichiers au mauvais endroit (chemins relatifs) et
-    // resterait blanc. Sans repli : la page déjà vue vient du cache, une
-    // page jamais vue échoue franchement.
+    // L'application n'a qu'une adresse, la racine. Partout ailleurs (pages
+    // statiques, adresse inconnue), `index.html` servi en secours chercherait
+    // ses fichiers au mauvais endroit (chemins relatifs) et resterait blanc :
+    // la page déjà vue vient du cache, la 404 du réseau passe telle quelle
+    // (S648), une page jamais vue échoue franchement hors ligne. Une liste de
+    // dossiers à exclure laissait passer toute adresse inconnue.
     const sousLaPortee = url.pathname.slice(new URL(self.registration.scope).pathname.length)
-    const estApplication = !/^(departements|brasseries|donnees|couverture)\//.test(sousLaPortee)
+    const estApplication = sousLaPortee === '' || sousLaPortee === 'index.html'
     event.respondWith(reseauPuisCache(event, request, estApplication ? './index.html' : undefined))
     return
   }

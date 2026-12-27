@@ -107,11 +107,20 @@ if (!existsSync(tsx) || !existsSync(outil)) {
   refuserLeCommit(`Porte avant commit : impossible de la lancer, node_modules/tsx est absent de ${racine}. Y lancer \`npm ci\`.`)
 }
 
+// Avant le délai de `settings.json` (un test le tient) : quand c'est Claude
+// Code qui coupe, la commande passe sans verdict. La porte a dépassé ses dix
+// minutes le 27/12, et cinq tests rouges sont partis ainsi (S619).
+const DELAI_PORTE_S = 1_740
+
 const r = spawnSync(process.execPath, [tsx, outil, nom], {
   cwd: racine,
   input: entree,
   encoding: 'utf8',
   maxBuffer: 64 * 1024 * 1024,
+  timeout: DELAI_PORTE_S * 1000,
+  // Un groupe à elle : au délai, ses étapes (build, Playwright) s'arrêtent avec
+  // elle au lieu de tourner sans maître dans l'arbre.
+  detached: process.platform !== 'win32',
 })
 if (r.status !== 0) {
   // Hors commit, un crochet qui plante (ou un nom mal écrit dans
@@ -120,6 +129,14 @@ if (r.status !== 0) {
   if (nom !== 'porte-avant-commit') {
     process.stderr.write(`Crochet « ${nom} » en échec (code ${r.status}).\n${(r.stderr ?? '').slice(-2000)}`)
     process.exit(1)
+  }
+  if (r.error?.code === 'ETIMEDOUT') {
+    try {
+      process.kill(-r.pid, 'SIGKILL')
+    } catch {
+      // Déjà finie, ou Windows, qui n'a pas de groupe.
+    }
+    refuserLeCommit(`Porte avant commit : elle n'a pas fini en ${String(DELAI_PORTE_S)} s, donc rien n'est prouvé. Lancer \`npm run porte\` à part pour voir l'étape qui traîne.`)
   }
   refuserLeCommit(`Porte avant commit : le crochet a planté (code ${r.status}).\n${r.error?.message ?? ''}${(r.stderr ?? '').slice(-2000)}`)
 }

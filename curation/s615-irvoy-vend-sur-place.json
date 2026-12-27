@@ -1,0 +1,25 @@
+{
+  "lot": "s615-irvoy-vend-sur-place",
+  "propositions": [
+    {
+      "n": "Brasserie Irvoy",
+      "changements": {
+        "cat": 2,
+        "conf": "moyenne",
+        "note": "On y achète ses bières et on y retire ses commandes, d'après son site, sans heures : appeler avant. L'office de tourisme dit qu'elle ne se visite pas.",
+        "src": "http://www.brasserie-irvoy.fr/nous-contacter",
+        "addr": "14 rue Claude Genin, 38100 Grenoble",
+        "lat": 45.18217,
+        "lon": 5.74631,
+        "coordPrecision": "address"
+      },
+      "verifieLe": "2026-12-27",
+      "sources": [
+        "http://www.brasserie-irvoy.fr/nous-contacter",
+        "https://data.geopf.fr/geocodage/search?q=14+rue+Claude+Genin%2C+38100+Grenoble&limit=1"
+      ],
+      "extrait": "Page « Nous contacter » : « Acheter sur place Brasserie Irvoy 14 rue Claude Genin 38100 GRENOBLE », « Toutes les commandes sont à récupérer à la Brasserie Irvoy ! ». Géocodeur IGN : « 14 Rue Claude Genin 38100 Grenoble », numéro.",
+      "choix": "« Pas de vente » venait de l'office de tourisme, qui dit seulement qu'elle ne se visite pas. SIRENE a deux établissements ouverts ; la page n'affiche que celui de la rue Claude Genin."
+    }
+  ]
+}

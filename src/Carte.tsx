@@ -125,7 +125,7 @@ function versGeoJSON(resultats: readonly Resultat[]): FeatureCollection {
     features: resultats.map(({ brasserie }) => ({
       type: 'Feature',
       geometry: { type: 'Point', coordinates: [brasserie.lon, brasserie.lat] },
-      properties: { nom: brasserie.n, cat: brasserie.cat },
+      properties: { nom: brasserie.n, cat: brasserie.cat, fermee: brasserie.fermee !== undefined },
     })),
   }
 }
@@ -177,7 +177,7 @@ function bouton(classe: string, libelle: string, texte = ''): HTMLButtonElement 
 }
 
 /** Le pictogramme de la catégorie, en SVG : le marqueur est un bouton HTML hors de React (S564). */
-function picto(cat: Categorie): SVGSVGElement {
+function picto(cat: Categorie | 'fermee'): SVGSVGElement {
   const NS = 'http://www.w3.org/2000/svg'
   const svg = document.createElementNS(NS, 'svg')
   svg.setAttribute('class', 'picto')
@@ -356,8 +356,8 @@ export default function Carte({
         } else {
           const nom = String(p['nom'])
           const cat = Number(p['cat']) as Categorie
-          el = bouton(`marqueur cat-${String(cat)}`, `${nom} — ${t(CATEGORIES[cat])}`)
-          el.append(picto(cat))
+          el = bouton(`marqueur ${p['fermee'] === true ? 'cat-fermee' : `cat-${String(cat)}`}`, `${nom} — ${p['fermee'] === true ? t('Fermée') : t(CATEGORIES[cat])}`)
+          el.append(picto(p['fermee'] === true ? 'fermee' : cat))
           el.dataset['nom'] = nom
           el.setAttribute('aria-pressed', String(choisie.current === nom))
           el.addEventListener('click', () => {
@@ -369,10 +369,10 @@ export default function Carte({
       // Un marqueur retiré avec le focus (un groupe qu'on vient d'ouvrir) le
       // rendait à `body`, en haut de la page (Inès, #474) : il passe au plus
       // proche, ou à la carte s'il n'en reste aucun (S647).
-      // Les résultats changés retirent les marqueurs avant ce dessin : le focus
-      // ne se rend que si personne ne l'a repris entre-temps.
+      // Les résultats changés retirent les marqueurs avant ce dessin : la carte a
+      // gardé le focus, le marqueur ne le prend que s'il y est encore.
       let perdu =
-        focusPerdu.current !== null && document.activeElement === document.body ? map.project(focusPerdu.current) : undefined
+        focusPerdu.current !== null && document.activeElement === map.getCanvas() ? map.project(focusPerdu.current) : undefined
       focusPerdu.current = null
       for (const [cle, marqueur] of actifs) {
         if (!vus.has(cle)) {
@@ -480,7 +480,11 @@ export default function Carte({
   useEffect(() => {
     if (!prete) return
     for (const m of marqueurs.current.values()) {
-      if (m.getElement() === document.activeElement) focusPerdu.current = m.getLngLat()
+      if (m.getElement() === document.activeElement) {
+        focusPerdu.current = m.getLngLat()
+        // Tout de suite : les nouveaux marqueurs peuvent tarder (tuiles lentes).
+        carte.current?.getCanvas().focus({ preventScroll: true })
+      }
       m.remove()
     }
     marqueurs.current.clear()
@@ -617,13 +621,16 @@ export default function Carte({
                 {t('Fermée')}
               </p>
             )}
-            <p className={`badge cat-${String(vue.brasserie.cat)}`}>
-              <span className="pastille" aria-hidden="true">
-                <Picto cat={vue.brasserie.cat} />
-              </span>
-              {t(CATEGORIES[vue.brasserie.cat])}
-              {estDeOsm(vue.brasserie) ? ' · OpenStreetMap' : ''}
-            </p>
+            {/* Fermée, « À confirmer » ferait douter de la fermeture (S600). */}
+            {vue.brasserie.fermee === undefined && (
+              <p className={`badge cat-${String(vue.brasserie.cat)}`}>
+                <span className="pastille" aria-hidden="true">
+                  <Picto cat={vue.brasserie.cat} />
+                </span>
+                {t(CATEGORIES[vue.brasserie.cat])}
+                {estDeOsm(vue.brasserie) ? ' · OpenStreetMap' : ''}
+              </p>
+            )}
             <div className="depart-actions">
               <button
                 type="button"
@@ -669,6 +676,15 @@ export default function Carte({
             {t(CATEGORIES[cat])}
           </li>
         ))}
+        {/* Fermée : seulement quand la carte en montre une (S600). */}
+        {resultats.some((r) => !enActivite(r.brasserie)) && (
+          <li className="cat-fermee">
+            <span className="pastille" aria-hidden="true">
+              <Picto cat="fermee" />
+            </span>
+            {t('Fermée')}
+          </li>
+        )}
         <li>
           <span className="pastille pastille-groupe" aria-hidden="true" />
           {t('Plusieurs brasseries')}

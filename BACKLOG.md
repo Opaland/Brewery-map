@@ -176,7 +176,7 @@ Demande de Cédric du 06/11 : chaque matin, la routine « Région du jour » (7 
 ## Revue du 21/10 (S333)
 
 - **Rattacher plutôt qu'effacer** les visites et notes d'une fiche
-  renommée (revue Bernard S333) : attend l'identifiant stable (S231).
+  renommée (revue Bernard S333) : fait en S553 pour un point OSM devenu fiche.
 - **Une couche OSM qui a échoué** ne se réessaie qu'au rechargement.
 
 ## Revue du 21/10 (S332)
@@ -194,7 +194,7 @@ Demande de Cédric du 06/11 : chaque matin, la routine « Région du jour » (7 
 - **Un point OSM renommé perd ses favoris.** « 3 Brasseurs (Poitiers) » est
   devenu « 3 Brasseurs » à la réextraction du 21/10 (`nomsUniques` : son
   homonyme a quitté la couche). L'identité tient au nom : un favori posé
-  sous l'ancien nom est un orphelin. Même cause que S231 (identifiant
+  sous l'ancien nom est un orphelin (suivi depuis S553). Même cause que S231 (identifiant
   stable, décision de Cédric).
 
 ## Constats sur `data/breweries.json` (relevés le 15/10, sans modification)
@@ -589,9 +589,7 @@ Le détail et les preuves sont dans `docs/REVUE-ENSEMBLE.md`.
 
 ## Restes de S467 (26/12)
 
-- Le marqueur d'une brasserie fermée s'annonce « nom — À confirmer », sans « fermée » (`src/Carte.tsx`, nom accessible du bouton ; relecture adverse).
-- **Question à Cédric** (Bernard) : une fiche fermée montre encore « À confirmer » et « Rien n'établit encore ce qu'on peut y faire », qui laissent croire que la fermeture n'est pas sûre : (a) les masquer sur une fiche fermée, (b) retirer seulement la phrase, (c) ne rien changer.
-- La partie « Y aller » d'une fiche fermée ne rappelle pas la fermeture (Bernard).
+- Faits en S600 : le marqueur, la ligne et l'aperçu disent « Fermée », sans « À confirmer » ; « Y aller » rappelle la fermeture.
 - Texte à 130 % sur 320 px : la ligne « Fermée » fait défiler l'aperçu de la carte de l'intérieur (234 px pour 224), mesuré dans un Chromium émulé (Bernard).
 
 ## Restes de S488 (sans départ choisi)
@@ -628,18 +626,45 @@ Le détail et les preuves sont dans `docs/REVUE-ENSEMBLE.md`.
 
 ## Restes de S468 (26/12)
 
-- **Données** : 25 fiches de catégorie 1 ou 4 (sur 195 avec horaires) n'ont que des blocs « vente » ; avec « Boire sur place », elles ne passent plus « Ouvertes ce week-end » ni « Ouvertes maintenant ». Pour quatre au moins (Brasserie Cheval, The Baboon, La Boussole, Naùera), la note ou la remarque dit que le bar suit ces heures : un lot qui ajoute le bloc « accueil » là où la source le dit (règle de Cédric du 18/10, PR listant les lignes). Relevé par la relecture adverse, les 25 notes non relues une à une.
+- **Données** : 25 fiches de catégorie 1 ou 4 (sur 195 avec horaires) n'ont que des blocs « vente » ; avec « Boire sur place », elles ne passent plus « Ouvertes ce week-end » ni « Ouvertes maintenant ». Relues le 27/12 (S554) : sept ont reçu leurs heures de bar. Restent : le brewpub de Toussaint (Noisy-le-Roi), à ajouter après le 7 janvier (mardi et mercredi 12 h-14 h ; jeudi à samedi 12 h-14 h et 17 h-23 h, sur `www.brasserietoussaint.com/restaurant/`), La Belle Joie (heures du bar échues au 08/04/2026, mercredi redit jusqu'en avril 2027) et Naùera (site en 503).
 - Avec « Boire sur place » et aucun filtre d'ouverture, la ligne de La Rochoise dit encore « Vente ouverte maintenant, jusqu'à 19 h » : exact, mais Hugo y lit « ouvert » (`etatPourLaListe`, `src/core/horaires.ts`). À reprendre avec le sélecteur de moment (#468).
 - Une brasserie écartée par le filtre ne s'explique que cherchée par son nom, ou en favori ; « accueil » n'est relié à « Boire sur place » nulle part à l'écran ; « sur 1491 » compte les catégories décochées (Hugo ; le dernier point date d'avant S468).
 
 ## Restes de S492 (#192, identifiant figé)
 
 - L'`id` d'une fiche retirée par un lot antérieur n'est plus dans le fichier : une homonyme de la même commune, entrée plus tard, le recevrait, et avec lui l'adresse de sa page (revue adverse S492). Il faudrait un registre des `id` retirés ; un retrait reste rare et à Cédric.
-- Le carnet et le lien `#fiche=` tiennent encore au nom : story suivante, puis le renommage par lot.
+- Le carnet et le lien `#fiche=` tiennent encore au nom ; les noms sortis de la couche OSM sont suivis (S553). Renommer une fiche par un lot reste à écrire, le jour où un cas se présente : `outils/noms-devenus.ts` devra lire aussi les noms de `data/`.
 
 ## Restes de S490 (26/12)
 
 - **Données, à Cédric** : La Beer Fabrique (Lyon 1er) est en « Pas de vente » alors que sa note dit « aucune vente de bière citée » : `docs/DONNEES.md` définit cette catégorie par « une source dit que rien n'est vendu sur place ». La Sun Microbrasserie (Montauban) : « fermé au public » et « ouvert sur réservation » dans la même note. À relire par un lot.
+
+## Restes de S601 (27/12)
+
+- Une remarque d'horaires peut contredire la date annoncée : « fermé en janvier » (Brasserie de Rhuys), « seulement le premier samedi de chaque mois » (Blüeme), « pendant les vacances, tous les jours » (La Banne). La ligne dit « à vérifier dans la fiche » ou « sous réserve » ; les lire demanderait un champ du schéma (Hugo).
+
+## Restes de S602 (27/12) : parties de l'adresse de leur fiche, d'après SIRENE
+
+Entreprises actives, dont l'établissement à l'adresse de la fiche est fermé. Un siège peut bouger sans la brasserie : à confirmer sur une source publique avant de déménager la fiche.
+- Vers une autre adresse : Hoodo (Tarare, 69 ; restauration), Brasserie Longue Vie (Saint-Félicien, 07), Brasserie de Cluny (Bergesserin, 71), Brasserie du Marrel (Saint-Julien-Molin-Molette, 42), Brasserie Solstice (Sassenage, 38 ; marchand de vin), Une Petite Mousse (Grenoble ; vente à distance), Brasserie L'Olifant (Ancenis-Saint-Géréon, 44), Brasserie du Pays Flamand (Merville, 59), L'Once Troy (Géraudot, 10), Brasserie Cheval (Chaudeney-sur-Moselle, 54), La Brasserie du Pépère (Condom, 32), Brasserie L'Excentrique (Verniolle et Varilhes, 09).
+- Aucun établissement ouvert, entreprise pas encore cessée : Malt Emoi, Brasserie du Vercors (Biercors), Fabrik2Bulles, La Clé de Voûte, La Bistraille, Brasserie Lub', La Petite Landaise, Brasserie Baltringue. Sans doute fermées ; la règle du 20/10 attend que l'entreprise soit cessée. À relire dans quelques mois.
+
+## Restes de S550 et S551 (27/12, sources relues)
+
+- `outils/recontrole.ts` ne relit que `src` : quatre fiches de l'Ariège (Co-Hop, Kamris, Les Trois Clochers, L'Orge Folle) et une de Loire-Atlantique (AERoFAB) gardent des horaires dont la page ne répond plus. Le relevé doit lire aussi les sources des horaires et du contact.
+- L'Orge Folle : l'office dit la boutique ouverte de 15 h à 19 h, la fiche 16 h à 19 h ; Kamris : son site se contredit sur les heures du bar. À relire avec les horaires.
+- L'Escource : la page `tourismelandes.com` écrit les heures à la française ; une grille (jeudi 10 h-12 h, 14 h-19 h 30) devient possible, et la note sur « l'écriture anglaise » est à réécrire.
+- Sans source qui réponde : Two Hats Brewing (à vérifier dans SIRENE), La Grange du Seigneur, La Dinardaise, La Val Heureuse, Fabrik2Bulles, Delbeke, Blüeme, Mozel'âne.
+
+## Restes de S553 (27/12, noms suivis)
+
+## Restes de S557 (27/12, points OpenStreetMap)
+
+- 22 fiches sans adresse trouvée ont un point dans une autre commune (Ragnar, Barnei, Rull, La Travée…). Pour la Guernouillette, son site dit Saint-Brieuc et la fiche Plérin ; pour la brasserie des Marais, le point est à Renac et la fiche dit Bains-sur-Oust : déménagement, ou commune mal dite ; à lire une par une. Les autres écartées ont une rue qui ne correspond pas, deux points, un point « approximatif » ou un objet introuvable. Liste : sortie de `outils/positions-osm.ts`.
+- Dix fiches à l'adresse vérifiée ont leur point à plus de 1 km (Rabourdin, Waale, La Riff…) : l'adresse l'emporte ; si la brasserie a déménagé, c'est OpenStreetMap qui date.
+- Restes de S559 : première visite sur iPhone en anglais, dictionnaire coupé par le réseau : WebKit garde peut-être l'échec du module d'un rechargement à l'autre (`src/recharger.ts`) ; non vérifié. Le service worker installé, la copie gardée répond.
+- Restes de S570 : `contact` n'a qu'un `verifieLe` et une `source` pour le téléphone, le site et Untappd ; en ajoutant un téléphone, on redate les deux autres sans les avoir relus. 26 sites donnent plusieurs numéros : à lire à la main.
+- Restes de S571 : après le 12 janvier 2027, relire les horaires de Brasserie de la Vézère, Microbrasserie VOL 56, Les Brasseurs du Ried, Brasserie Kura et Dark Lab Brewing (fermées aux fêtes, non reprises) ; Brasserie du Pilat (calendrier daté de l'année).
 
 ## Restes de S510 (27/12)
 

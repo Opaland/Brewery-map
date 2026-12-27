@@ -5,7 +5,7 @@ import { AideDifferee } from './AideDifferee'
 import { flushSync } from 'react-dom'
 import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { useCarnetEntreOnglets, useConnexion, useHauteurBarre, useHauteurEcrans, useListeApresFiltre, useMinute } from './crochets'
-import { compterTypes, type TypeDeBiere } from './core/bieres'
+import { compterTypes, type TypeCherche } from './core/bieres'
 import { CATEGORIES, ORDRE_CATEGORIES, RACCOURCIS_CATEGORIES, raccourciActif, seulementSurPlace, type Raccourci } from './core/categories'
 import { chargerSuite, FICHES_PREMIER_ECRAN } from './core/donnees'
 import { communeExacte, communesConnues, DEPART_BRIGNAIS, libelleOrigine, origineDeCommune, pointDeDepart, sansDepart, type Origine } from './core/origine'
@@ -24,6 +24,7 @@ import {
   rayonPourInclure,
   versStockage,
   type Preferences,
+  type Visite,
   VERSION_PREFERENCES,
 } from './core/preferences'
 import {
@@ -56,7 +57,9 @@ import { MotDuMois } from './MotDuMois'
 import { lireRaccourci } from './core/raccourcis'
 import { t } from './i18n'
 import { LienExterne } from './LienExterne'
+import { favorisSuivis, notesSuivies, visitesSuivies, type NomsDevenus } from './core/noms-devenus'
 import { ficheDuLien } from './core/partage'
+import { texteProche } from './core/proches'
 import { ecranDeLEtat, etatDEcran, etatDeFiche, ficheDeLEtat, gesteDEcran, gesteHistorique, type Ecran } from './core/retour'
 import { entreesDuCarnet } from './core/carnet'
 import { communeCommencePar, type CommuneIndexee } from './core/communes'
@@ -84,6 +87,8 @@ import { rechargerLaPage } from './recharger'
 // L'affichette et son QR (S38) : chargés au premier clic, hors du chemin
 // d'ouverture (revue adverse S38 : ~57 ko de source dans le paquet principal).
 const AffichetteDifferee = lazy(() => import('./Affichette'))
+
+
 
 // La carte (MapLibre) pèse l'essentiel du JavaScript : chargée à part, elle ne
 // retarde pas la liste, qui suffit seule à trouver une brasserie.
@@ -242,7 +247,7 @@ const TESTID_MOMENT: Readonly<Record<Quand, string>> = {
 
 /** Les visites reçues d'un autre onglet, relues par les mêmes règles que le stockage. */
 
-type Couche = { brasseries: readonly Brasserie[]; extrait: string } | null
+type Couche = { brasseries: readonly Brasserie[]; extrait: string; devenus: NomsDevenus } | null
 
 export function App({
   stockage,
@@ -372,7 +377,7 @@ export function App({
       window.removeEventListener('hashchange', suivre)
     }
   }, [])
-  const [type, setType] = useState<TypeDeBiere | undefined>(ini.type)
+  const [type, setType] = useState<TypeCherche | undefined>(ini.type)
   const [favoris, setFavoris] = useState<readonly string[]>(ini.favoris)
   // Un raccourci de l'application installée (S46), lu une fois puis retiré
   // de l'adresse : un lien partagé ensuite ne le porte pas.
@@ -839,6 +844,16 @@ export function App({
   // Tant que les fiches ou la couche arrivent, la liste n'est pas encore
   // « vide » : un nom de brasserie d'une autre région faisait lire le
   // fichier sur une connexion lente (revue adverse S437).
+  // Une faute de frappe (S605, #465) : le texte le plus proche qui mène à une
+  // brasserie, filtres compris : proposer un nom que la liste ne montrerait
+  // pas ne sert à rien (revue adverse).
+  const candidatProche = useMemo(() => {
+    if (resultats.length > 0 || suite.etat === 'attente' || osm.etat === 'attente') return undefined
+    if (departementNomme !== undefined || !videParLeTexte(cherchees, criteres)) return undefined
+    const lieu = criteres.departement === undefined ? cherchees : cherchees.filter((b) => b.d === criteres.departement)
+    const corrige = texteProche(lieu, texte)
+    return corrige !== undefined && rechercher(cherchees, { ...criteres, texte: corrige }).length > 0 ? corrige : undefined
+  }, [resultats, suite.etat, osm.etat, cherchees, criteres, texte, departementNomme])
   const chercherEnFrance =
     peutProposerUnDepart &&
     !communeDUneBrasserie &&
@@ -847,7 +862,7 @@ export function App({
     osm.etat !== 'attente'
   const [communesFrance, setCommunesFrance] = useState<readonly CommuneIndexee[]>()
   useEffect(() => {
-    if (!chercherEnFrance || communesFrance !== undefined) return
+    if ((!chercherEnFrance && candidatProche === undefined) || communesFrance !== undefined) return
     let attendu = true
     communesDeFrance().then(
       (index) => {
@@ -859,12 +874,19 @@ export function App({
     return () => {
       attendu = false
     }
-  }, [chercherEnFrance, communesFrance])
+  }, [chercherEnFrance, candidatProche, communesFrance])
   const communeDeFrance = useMemo(
     () => chercherEnFrance && communesFrance !== undefined && communeCommencePar(communesFrance, texte),
     [chercherEnFrance, communesFrance, texte],
   )
   const communeTapee = communeDUneBrasserie || communeDeFrance
+  // « Calais » n'est pas « palais » mal tapé : un texte qui commence le nom
+  // d'une commune de France n'est jamais corrigé. Sans le fichier des
+  // communes, rien ne se propose (revue adverse S605).
+  const proche =
+    candidatProche !== undefined && !communeTapee && exacte === undefined && communesFrance !== undefined && !communeCommencePar(communesFrance, texte)
+      ? candidatProche
+      : undefined
   // Pas `criteres` en entier : marquer une visite change `exclure`, mettre
   // en favori change `seulement`, et l'annonce de ce geste s'effaçait aussitôt.
   const signatureCriteres = JSON.stringify([origine, rayonKm, texte, categories, type, favorisSeulement, pasVisitees, carnetSeulement, departement, quand, avecOsm, vueDuCarnet?.nom])
@@ -977,6 +999,30 @@ export function App({
   // Le carnet compte ce qu'on peut voir : une visite d'une brasserie OSM,
   // couche décochée, ne gonfle pas le nombre (revue adverse S35).
   const nomsCherches = useMemo(() => new Set(cherchees.map((b) => b.n)), [cherchees])
+  // Un point OpenStreetMap devenu une fiche a changé de nom (S553) : ce que
+  // la personne avait gardé, et le lien qu'on lui a envoyé, suivent.
+  const actuels = useMemo(
+    () => (osm.etat === 'pret' ? new Map(Object.entries(osm.devenus)) : undefined),
+    [osm],
+  )
+  // Pendant le rendu plutôt qu'après : l'écran ne montre jamais l'ancien nom
+  // comme disparu. Une seconde passe ne change rien (plus aucun ancien nom,
+  // donc les mêmes listes), donc le rendu se stabilise.
+  if (actuels !== undefined && actuels.size > 0) {
+    const f = favorisSuivis(favoris, actuels)
+    const v = visitesSuivies(visites, actuels)
+    const n = notesSuivies(notes, actuels)
+    if (f !== favoris) setFavoris(f)
+    if (v !== visites) setVisites(v)
+    if (n !== notes) setNotes(n)
+    const ouverte = selection === null ? undefined : actuels.get(selection)
+    if (ouverte !== undefined) setSelection(ouverte)
+    const liee = ficheOuverte === undefined ? undefined : actuels.get(ficheOuverte)
+    if (liee !== undefined) {
+      setFicheOuverte(liee)
+      if (texte === ficheOuverte) setTexte(liee)
+    }
+  }
   const orphelins = osm.etat === 'pret' && suite.etat === 'pret' ? favoris.filter((f) => !nomsConnus.has(f)) : []
   const nbFavorisConnus = favoris.length - orphelins.length
   // Les visites et notes d'une fiche renommée ou retirée : dites, et
@@ -1078,7 +1124,11 @@ export function App({
    * l'autre onglet réécrivait ses réglages et défaisait l'effacement (revue
    * adverse S24).
    */
+  // La visite qu'on vient de retirer, à remettre à son jour. Ici et non dans la
+  // fiche : « Tout effacer » l'efface aussi (Léa, S646).
+  const [visiteRetiree, setVisiteRetiree] = useState<Visite>()
   const remettreAZero = useCallback(() => {
+    setVisiteRetiree(undefined)
     const d = PREFERENCES_DEFAUT
     dejaGarde.current = JSON.stringify(versStockage(d))
     tenirPourPartage(d)
@@ -1129,6 +1179,7 @@ export function App({
   }
 
   const basculerUneVisite = (nom: string, date = dateDuJour(new Date())) => {
+    setVisiteRetiree(visites.find((v) => v.nom === nom))
     const retrait = visites.some((v) => v.nom === nom)
     setVisites((avant) => basculerVisite(avant, nom, date))
     if (!retrait) stockage.proteger()
@@ -1539,6 +1590,23 @@ export function App({
                   data-testid="voir-departement"
                 >
                   {t('Voir le département {dep}', { dep: libelleDepartement(departementCherche) })}
+                </button>
+              </div>
+            </div>
+          )}
+          {proche !== undefined && (
+            <div className="champ-aide">
+              <div className="depart-actions">
+                <button
+                  type="button"
+                  className="bouton-principal"
+                  onClick={() => {
+                    setTexte(proche)
+                    focusApresGeste(recherche.current)
+                  }}
+                  data-testid="texte-proche"
+                >
+                  {t('Chercher « {texte} »', { texte: proche })}
                 </button>
               </div>
             </div>
@@ -1979,6 +2047,7 @@ export function App({
             onBasculerFavori={basculerUnFavori}
             visites={datesDeVisite}
             onBasculerVisite={basculerUneVisite}
+            visiteRetiree={visiteRetiree}
             notes={textesDeNote}
             onEcrireNote={(nom, texte) => {
               setNotes((avant) => ecrireNote(avant, nom, texte))
@@ -2136,6 +2205,10 @@ export function App({
               </li>
             ))}
           </ul>
+          {/* Page écrite au build (S617, #49) : rien de plus au premier chargement. */}
+          <p>
+            <a className="lien-haut" href="nouveautes/" data-testid="nouveautes-du-mois">{t('Brasseries arrivées, fermées ou déménagées, mois par mois et par région')}</a>
+          </p>
           {/* S381 : après la liste, séparé d'un filet (Emma). */}
           <MotDuMois mot={motDuMois} />
         </details>

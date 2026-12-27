@@ -64,7 +64,7 @@
     "src/Installer.tsx",
     "src/invitationInstallation.ts",
     "src/nouvelleVersion.ts",
-    "src/i18n.ts",
+    "src/i18n.ts", "src/Aide.tsx", "src/BoutonAide.tsx", "src/Confidentialite.tsx", "src/ouvrirAide.ts",
     "src/textes",
     "tests"
   ]

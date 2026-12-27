@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { type Locator, type Page } from '@playwright/test'
 import { expect, test } from './position'
-import { sansTuiles } from './reseau'
+import { sansTuiles, versLeCarnet } from './reseau'
 
 /**
  * S399 (#343, D4) : la fiche commence par ses actions. Sur le trottoir, Hugo
@@ -151,6 +151,33 @@ test.describe('S646 : deux rangées', () => {
     await expect(page.getByTestId('visite-retiree')).toHaveCount(0)
     // Le bouton touché a disparu : le focus revient à la tuile.
     await expect(page.getByTestId('bouton-visite')).toBeFocused()
+  })
+
+  test('Léa : « Tout effacer » efface aussi le jour d’une visite retirée', async ({ page, context }) => {
+    await ouvrir(page, 'georges', NOM)
+    await page.getByTestId('bouton-visite').click()
+    await page.getByTestId('bouton-visite').click()
+    await expect(page.getByTestId('visite-retiree')).toBeVisible()
+    const autre = await context.newPage()
+    await sansTuiles(autre)
+    await autre.goto('/')
+    await versLeCarnet(autre)
+    await autre.getByTestId('stockage-details').locator('summary').click()
+    await autre.getByTestId('tout-effacer').click()
+    await autre.getByTestId('confirmer-effacer').click()
+    await expect(page.getByTestId('visite-retiree')).toHaveCount(0)
+  })
+
+  test('copiée, la rangée ne rend pas deux fois ses mots', async ({ page }) => {
+    await ouvrir(page, 'georges', NOM)
+    const copie = await page.getByTestId('fiche-actions').evaluate((e) => {
+      const s = window.getSelection()
+      s?.selectAllChildren(e)
+      return s?.toString() ?? ''
+    })
+    expect(copie).toContain('04 72 56 54 54')
+    expect(copie.split('04 72 56 54 54')).toHaveLength(2)
+    expect(copie).not.toContain('Ajouter à mes favoris')
   })
 
   test('le nom lu contient le mot affiché (WCAG 2.5.3), favori et visite compris', async ({ page }) => {

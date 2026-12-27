@@ -3,12 +3,13 @@ import path from 'node:path'
 import liste from '@etalab/decoupage-administratif/data/departements.json'
 import regions from '@etalab/decoupage-administratif/data/regions.json'
 import type { Plugin } from 'vite'
+import { nouveautesDuDepot } from './nouveautes.ts'
 import { enActivite } from '../src/core/activite.ts'
 import { CATEGORIES, ORDRE_CATEGORIES } from '../src/core/categories.ts'
 import { libelleVerification, phraseConfiance } from '../src/core/fiche.ts'
 import { DOSSIER_DE_LA_COUVERTURE } from '../src/core/couverture.ts'
 import { dateDesDonnees, DOSSIER_DES_DONNEES } from '../src/core/donnees-ouvertes.ts'
-import { formaterCreneaux, JOURS, libellePeriode, type Bloc } from '../src/core/horaires.ts'
+import { formaterCreneaux, JOURS, libellePeriode, phraseFermeture, type Bloc } from '../src/core/horaires.ts'
 import { ADRESSE_PUBLIQUE, cheminDeBrasserie, gabaritDePage, identifiantDAdresse, pastilleDeCategorie } from '../src/core/pages.ts'
 import { lienDeFiche } from '../src/core/partage.ts'
 import type { Brasserie } from '../src/core/schema.ts'
@@ -93,6 +94,7 @@ interface Page {
 function horaires(blocs: readonly Bloc[]): string {
   return blocs
     .map((bloc) => {
+      const fermeture = phraseFermeture(bloc)
       const nature = bloc.nature === 'accueil' ? 'Accueil du public' : 'Vente'
       const periode = bloc.periode === undefined ? '' : ` (${libellePeriode(bloc.periode)})`
       const jours = JOURS.filter((j) => bloc[j.cle] !== undefined)
@@ -102,6 +104,7 @@ function horaires(blocs: readonly Bloc[]): string {
       const jusquau = bloc.jusquau === undefined ? '' : ` D’après la source, jusqu’au ${libelleVerification(bloc.jusquau)}.`
       // La source et la date du bloc, pas celles de la fiche : elles diffèrent souvent (revue adverse S432).
       const lu = ` <span class="douce">Horaires lus le ${echapper(libelleVerification(bloc.verifieLe))} · <a href="${echapper(bloc.source)}" rel="noopener nofollow">leur source</a></span>`
+      if (fermeture !== undefined) return `<p>${echapper(fermeture)}${echapper(remarque)}${echapper(jusquau)}${lu}</p>`
       return `<p><strong>${echapper(nature + periode)} :</strong> ${echapper(jours === '' ? 'jours non précisés' : jours)}.${echapper(remarque)}${echapper(jusquau)}${lu}</p>`
     })
     .join('\n')
@@ -275,7 +278,7 @@ function derniereVerification(fiches: readonly Brasserie[]): string | undefined 
 }
 
 /** Les pages et le plan du site, d'après les fiches : une fonction pure, que les tests lisent sans build. */
-export function pagesDepartements(fiches: readonly Brasserie[]): Page[] {
+export function pagesDepartements(fiches: readonly Brasserie[], nouveautes: readonly { loc: string }[] = []): Page[] {
   const groupes = parDepartement(fiches)
   const pages = [pageIndex(groupes), ...[...groupes.entries()].map(([code, g]) => pageDuDepartement(code, g))]
   const adresses = [
@@ -286,6 +289,8 @@ export function pagesDepartements(fiches: readonly Brasserie[]): Page[] {
     { loc: `${ORIGINE_PUBLIEE}${DOSSIER_DE_LA_COUVERTURE}/`, date: derniereVerification(fiches) },
     // Les données ouvertes (S408).
     { loc: `${ORIGINE_PUBLIEE}${DOSSIER_DES_DONNEES}/`, date: dateDesDonnees(fiches) },
+    // Les nouveautés, mois par mois (S617).
+    ...nouveautes.map((n) => ({ loc: `${ORIGINE_PUBLIEE}${n.loc}`, date: undefined })),
     // Une page par fiche (S411), fermées comprises : leur page le dit.
     ...fiches.map((b) => ({ loc: `${ORIGINE_PUBLIEE}${cheminDeBrasserie(b)}`, date: b.verifieLe })),
   ]
@@ -305,7 +310,7 @@ export function pagesParDepartement(): Plugin {
       // Le même fichier que l'application, que `validerDonnees` a déjà fait
       // échouer s'il était invalide (§6quater).
       const fiches = JSON.parse(await readFile(path.resolve('data/breweries.json'), 'utf8')) as Brasserie[]
-      for (const page of pagesDepartements(fiches)) this.emitFile({ type: 'asset', fileName: page.chemin, source: page.contenu })
+      for (const page of pagesDepartements(fiches, nouveautesDuDepot(fiches))) this.emitFile({ type: 'asset', fileName: page.chemin, source: page.contenu })
     },
   }
 }

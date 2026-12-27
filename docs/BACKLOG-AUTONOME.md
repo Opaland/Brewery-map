@@ -49,7 +49,7 @@ fichier, puis les notifications.
      reste devient une issue.
 6. **La PR.**
    - `Closes #n` quand une issue existe.
-   - Merge en squash quand les deux `porte` et les deux `visuel` sont verts
+   - Merge en squash quand `porte` et `visuel` sont verts, aucune ligne en attente
      (§7bis ; décision de Cédric du 15/10 : autonome dans les PR).
    - Vérifier ensuite le déploiement et la sonde `page-publiee`.
 7. **La code review de fin** *(demande de Cédric du 03/12)*. Elle se déclenche à la fin de chaque routine, une fois la PR mergée :

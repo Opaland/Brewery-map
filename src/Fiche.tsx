@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useRef } from 'react'
 import { ouvrirAide } from './ouvrirAide'
 import { usePartage } from './partager'
 import { Titre } from './Titre'
@@ -18,6 +18,7 @@ import {
   type Lecture,
   libelleVerification,
   lienTelephone,
+  origineDuNumero,
   phraseConfiance,
   phraseDuManque,
 } from './core/fiche'
@@ -152,6 +153,20 @@ export function InvitationBrasserie({ brasserie }: { brasserie: Brasserie }) {
   )
 }
 
+/**
+ * « Acheter seulement » (le mot de Cédric) laissait croire qu'aucune
+ * dégustation n'existe, quand la note en décrit une pendant la visite (S600,
+ * #288). La fiche nuance sans rien affirmer de plus que la note.
+ */
+export function AideAchatSeulement({ brasserie }: { brasserie: Brasserie }) {
+  if (brasserie.cat !== 2 || !enActivite(brasserie)) return null
+  return (
+    <p className="fiche-aide" data-testid="fiche-achat-seulement">
+      {t('Cette catégorie n’exclut ni une visite, ni une dégustation, ni un bar ouvert de temps en temps : voyez ce que dit la source.')}
+    </p>
+  )
+}
+
 // Des fonctions : la langue est choisie après le chargement du module.
 const CE_QUI_EST_LU: Readonly<Record<Lecture['quoi'], () => string>> = {
   fiche: () => t('la fiche'),
@@ -261,6 +276,7 @@ export function Fiche({
   favori,
   onBasculerFavori,
   visite,
+  retiree,
   onBasculerVisite,
   note,
   onEcrireNote,
@@ -271,6 +287,8 @@ export function Fiche({
   favori: boolean
   onBasculerFavori: () => void
   visite: string | undefined
+  /** Le jour d'une visite qu'on vient de retirer : la noter de nouveau écrirait aujourd'hui. */
+  retiree: string | undefined
   /** `date` : celle d'une visite retirée par erreur, qu'on remet. */
   onBasculerVisite: (date?: string) => void
   note: string
@@ -281,9 +299,8 @@ export function Fiche({
   // Le nom de la brasserie, pour qui parcourt les boutons sans la ligne (S295, Inès).
   const pour = <span className="lecteur-seul"> {brasserie.n}</span>
   const titre = `${idFiche(brasserie.n)}-titre`
+  const origine = enActivite(brasserie) ? origineDuNumero(brasserie) : undefined
   const idYAller = `${idFiche(brasserie.n)}-y-aller`
-  // Le jour d'une visite qu'on vient de retirer : la noter de nouveau écrirait aujourd'hui.
-  const [retiree, setRetiree] = useState<string>()
   const boutonVisite = useRef<HTMLButtonElement>(null)
   return (
     <section className="fiche" id={idFiche(brasserie.n)} aria-labelledby={titre} data-testid="fiche">
@@ -298,7 +315,11 @@ export function Fiche({
           <LienExterne href={brasserie.fermee.source}>
             {hoteDeSource(brasserie.fermee.source) ?? t('la source')}
           </LienExterne>
-          {t(', lue le {date}.', { date: libelleVerification(brasserie.fermee.verifieLe) })}
+          {t(', lue le {date}.', { date: libelleVerification(brasserie.fermee.verifieLe) })}{' '}
+          {/* Fermée à tort : le recours, là où on le lit (S600, une brasserie). */}
+          <LienExterne href={lienSignalement(brasserie)} testid="fiche-rouverte">
+            {t('Elle est ouverte ? Dites-le')}
+          </LienExterne>
         </p>
       )}
       {/* Les actions d'abord (S399, #343, audit du 02/12 : « J'y suis
@@ -362,7 +383,6 @@ export function Fiche({
         <button type="button" className="fiche-tuile"
           ref={boutonVisite}
           onClick={() => {
-            setRetiree(visite)
             onBasculerVisite()
           }}
           data-testid="bouton-visite"
@@ -390,8 +410,8 @@ export function Fiche({
               {t('Visite du {date} retirée.', { date: libelleVerification(retiree) })}{' '}
               <button
                 type="button"
+                className="lien-bouton"
                 onClick={() => {
-                  setRetiree(undefined)
                   onBasculerVisite(retiree)
                   boutonVisite.current?.focus()
                 }}
@@ -404,6 +424,13 @@ export function Fiche({
           )
         )}
       </div>
+      {/* Un office de tourisme n'est pas la brasserie : le nom du site le dit
+          sans liste d'offices à tenir (S560, #257, Bernard). */}
+      {origine !== undefined && (
+        <p className="fiche-aide" data-testid="origine-du-numero">
+          {t('Numéro lu sur {hote}.', { hote: origine })}
+        </p>
+      )}
       <EnBref brasserie={brasserie} sansCategorie />
       <CeQuiManque brasserie={brasserie} />
       {/* S486 (#472, choix de Cédric du 26/12) : la citation a quitté la ligne
@@ -447,19 +474,24 @@ export function Fiche({
       {/* Ce que vaut la fiche, en une phrase (S320) : à la vue, hors du repli
           final où est la provenance (revue adverse S399 : une confiance
           moyenne n'avait plus aucune réserve visible). */}
-      <p className="fiche-aide" data-testid="fiche-confiance">
-        {phraseConfiance(brasserie)}
-      </p>
-      <button
-        type="button"
-        className="lien-bouton fiche-aide"
-        onClick={() => {
-          ouvrirAide('confiance')
-        }}
-        data-testid="voir-confiance"
-      >
-        {t('Comment les fiches sont vérifiées')}
-      </button>
+      {brasserie.fermee === undefined && (
+        <>
+          <p className="fiche-aide" data-testid="fiche-confiance">
+            {phraseConfiance(brasserie)}
+          </p>
+          <button
+            type="button"
+            className="lien-bouton fiche-aide"
+            onClick={() => {
+              ouvrirAide('confiance')
+            }}
+            data-testid="voir-confiance"
+          >
+            {t('Comment les fiches sont vérifiées')}
+          </button>
+        </>
+      )}
+      <AideAchatSeulement brasserie={brasserie} />
       <InvitationBrasserie brasserie={brasserie} />
       {brasserie.horaires !== undefined && enActivite(brasserie) && (
         <p className="fiche-aide" data-testid="fiche-avertissement">
@@ -501,6 +533,13 @@ export function Fiche({
             {t('Signaler une erreur sur cette fiche')}
           </LienExterne>
           <span className="fiche-aide">{aideSignalement()}</span>
+          {/* Corrigée ici seulement, l'erreur reviendrait à la lecture
+              suivante (S560, #292). */}
+          {(brasserie.src !== '' || brasserie.fermee !== undefined) && !estDeOsm(brasserie) && (
+            <span className="fiche-aide" data-testid="corriger-a-la-source">
+              {t('Si l’erreur vient de la page que nous avons lue, faites-la corriger là-bas aussi : elle pourrait revenir.')}
+            </span>
+          )}
         </p>
         {/* Une fiche OSM se corrige d'abord à la source, pour tout le monde
             (revue persona S25 ; idée vue sur OpenBeerMap, veille S27). */}
@@ -513,13 +552,16 @@ export function Fiche({
             {t('(compte OpenStreetMap gratuit).')}
           </p>
         )}
-        {/* L'affichette de comptoir (S38) : pour la brasserie elle-même. */}
+        {/* L'affichette de comptoir (S38) : pour la brasserie elle-même.
+            Pas sur une fermée : elle imprimait « À confirmer » (S600). */}
+        {brasserie.fermee === undefined && (
         <p className="fiche-aide">
           <button type="button" className="bouton-lien" onClick={onImprimer} data-testid="imprimer-affichette">
             {t('Imprimer une affichette avec QR code')}
           </button>{' '}
           {t('Pour le comptoir de la brasserie : ce que dit cette fiche, et un QR code qui l’ouvre.')}
         </p>
+        )}
       </details>
       {/* La fiche dépasse un écran : refermer sans remonter jusqu'à sa ligne
           (revue UI/UX du 16/10, 1 073 px pour 839). */}

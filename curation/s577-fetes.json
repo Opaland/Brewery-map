@@ -1,0 +1,328 @@
+{
+  "lot": "s577-fetes",
+  "propositions": [
+    {
+      "n": "Brasserie de la Vézère",
+      "changements": {
+        "horaires": [
+          {
+            "nature": "accueil",
+            "lun": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ],
+            "mar": [
+              [
+                "08:00",
+                "18:00"
+              ]
+            ],
+            "mer": [
+              [
+                "08:00",
+                "19:00"
+              ]
+            ],
+            "jeu": [
+              [
+                "08:00",
+                "00:00"
+              ]
+            ],
+            "ven": [
+              [
+                "08:00",
+                "22:00"
+              ]
+            ],
+            "sam": [
+              [
+                "15:00",
+                "20:00"
+              ]
+            ],
+            "dim": [],
+            "periode": {
+              "du": "04-01",
+              "au": "09-30"
+            },
+            "remarque": "Hors événements : en cas de doute, appeler avant de venir.",
+            "source": "http://www.brasserie-vezere.fr/",
+            "verifieLe": "2026-12-27"
+          },
+          {
+            "nature": "accueil",
+            "lun": [],
+            "mar": [
+              [
+                "08:00",
+                "18:00"
+              ]
+            ],
+            "mer": [
+              [
+                "08:00",
+                "17:00"
+              ]
+            ],
+            "jeu": [
+              [
+                "08:00",
+                "23:00"
+              ]
+            ],
+            "ven": [
+              [
+                "08:00",
+                "18:00"
+              ]
+            ],
+            "dim": [],
+            "periode": {
+              "du": "10-01",
+              "au": "12-20"
+            },
+            "remarque": "Hors événements. Le samedi : pendant les vacances scolaires et les ponts seulement, ou sur rendez-vous. Le lundi : sur rendez-vous.",
+            "source": "http://www.brasserie-vezere.fr/",
+            "verifieLe": "2026-12-27"
+          },
+          {
+            "nature": "accueil",
+            "lun": [],
+            "mar": [
+              [
+                "08:00",
+                "18:00"
+              ]
+            ],
+            "mer": [
+              [
+                "08:00",
+                "17:00"
+              ]
+            ],
+            "jeu": [
+              [
+                "08:00",
+                "23:00"
+              ]
+            ],
+            "ven": [
+              [
+                "08:00",
+                "18:00"
+              ]
+            ],
+            "dim": [],
+            "periode": {
+              "du": "01-12",
+              "au": "03-31"
+            },
+            "remarque": "Hors événements. Le samedi : pendant les vacances scolaires et les ponts seulement, ou sur rendez-vous. Le lundi : sur rendez-vous.",
+            "source": "http://www.brasserie-vezere.fr/",
+            "verifieLe": "2026-12-27"
+          },
+          {
+            "nature": "vente",
+            "lun": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ],
+            "mer": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ],
+            "jeu": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ],
+            "ven": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ],
+            "mar": [],
+            "periode": {
+              "du": "12-21",
+              "au": "12-31"
+            },
+            "jusquau": "2026-12-31",
+            "remarque": "Horaires de la boutique pendant les fêtes ; pas d'apéro du jeudi le 31 décembre.",
+            "source": "http://www.brasserie-vezere.fr/",
+            "verifieLe": "2026-12-27"
+          },
+          {
+            "nature": "vente",
+            "lun": [],
+            "mar": [],
+            "mer": [],
+            "jeu": [],
+            "ven": [],
+            "sam": [],
+            "dim": [],
+            "periode": {
+              "du": "01-01",
+              "au": "01-11"
+            },
+            "jusquau": "2027-01-11",
+            "source": "http://www.brasserie-vezere.fr/",
+            "verifieLe": "2026-12-27"
+          }
+        ]
+      },
+      "verifieLe": "2026-12-27",
+      "sources": [
+        "http://www.brasserie-vezere.fr/"
+      ],
+      "extrait": "Horaires de la boutique pendant les fêtes"
+    },
+    {
+      "n": "Microbrasserie VOL 56",
+      "changements": {
+        "horaires": [
+          {
+            "nature": "vente",
+            "lun": [],
+            "mar": [
+              [
+                "14:00",
+                "17:00"
+              ]
+            ],
+            "mer": [
+              [
+                "14:00",
+                "17:00"
+              ]
+            ],
+            "jeu": [
+              [
+                "10:00",
+                "12:00"
+              ],
+              [
+                "14:00",
+                "17:00"
+              ]
+            ],
+            "ven": [
+              [
+                "10:00",
+                "12:00"
+              ],
+              [
+                "14:00",
+                "17:00"
+              ]
+            ],
+            "sam": [],
+            "dim": [],
+            "periode": {
+              "du": "01-04",
+              "au": "12-23"
+            },
+            "source": "https://www.microbrasserie-vol56.fr/o%C3%B9-nous-trouver",
+            "verifieLe": "2026-12-27"
+          },
+          {
+            "nature": "vente",
+            "lun": [],
+            "mar": [],
+            "mer": [
+              [
+                "14:00",
+                "17:00"
+              ]
+            ],
+            "jeu": [],
+            "ven": [],
+            "sam": [],
+            "dim": [],
+            "periode": {
+              "du": "12-24",
+              "au": "01-03"
+            },
+            "jusquau": "2027-01-03",
+            "remarque": "Vacances de Noël : ouverte seulement le mercredi 30 décembre.",
+            "source": "https://www.microbrasserie-vol56.fr/o%C3%B9-nous-trouver",
+            "verifieLe": "2026-12-27"
+          }
+        ]
+      },
+      "verifieLe": "2026-12-27",
+      "sources": [
+        "https://www.microbrasserie-vol56.fr/o%C3%B9-nous-trouver"
+      ],
+      "extrait": "Horaires d'ouverture de la boutique VOL 56"
+    },
+    {
+      "n": "Brasserie Kamris",
+      "changements": {
+        "contact": {
+          "tel": "06 08 93 89 68",
+          "site": "https://www.brasseriekamris.fr/",
+          "source": "https://www.brasseriekamris.fr/",
+          "verifieLe": "2026-12-27"
+        },
+        "horaires": [
+          {
+            "nature": "vente",
+            "jeu": [
+              [
+                "10:00",
+                "17:00"
+              ]
+            ],
+            "ven": [
+              [
+                "10:00",
+                "17:00"
+              ]
+            ],
+            "remarque": "Magasin de la brasserie.",
+            "source": "https://www.brasseriekamris.fr/",
+            "verifieLe": "2026-12-27"
+          },
+          {
+            "nature": "accueil",
+            "ven": [
+              [
+                "16:00",
+                "23:00"
+              ]
+            ],
+            "sam": [
+              [
+                "16:00",
+                "23:00"
+              ]
+            ],
+            "dim": [
+              [
+                "16:00",
+                "23:00"
+              ]
+            ],
+            "remarque": "Bar et pizzas ; concerts et soirées annoncés sur le site.",
+            "source": "https://www.brasseriekamris.fr/",
+            "verifieLe": "2026-12-27"
+          }
+        ]
+      },
+      "verifieLe": "2026-12-27",
+      "sources": [
+        "https://www.brasseriekamris.fr/"
+      ],
+      "extrait": "Vente directe à la brasserie du jeudi et vendredi de 10h-17h"
+    }
+  ]
+}

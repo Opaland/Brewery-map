@@ -1,0 +1,1804 @@
+{
+ "lot": "s561-telephones",
+ "propositions": [
+  {
+   "n": "Caribrew",
+   "changements": {
+    "contact": {
+     "site": "https://microbrasseriecaribrew.fr",
+     "source": "https://microbrasseriecaribrew.fr",
+     "verifieLe": "2026-12-27",
+     "tel": "06 20 44 98 52"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://microbrasseriecaribrew.fr"
+   ],
+   "extrait": "06 20 44 98 52"
+  },
+  {
+   "n": "Autour de la Bière (Taluyers)",
+   "changements": {
+    "contact": {
+     "site": "https://www.autourdelabiere.fr/",
+     "source": "https://www.autourdelabiere.fr/",
+     "verifieLe": "2026-12-27",
+     "tel": "06 24 66 28 37"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://www.autourdelabiere.fr/"
+   ],
+   "extrait": "Appelez-nous : 0624662837"
+  },
+  {
+   "n": "Brasserie Animus",
+   "changements": {
+    "contact": {
+     "site": "https://www.brasserieanimus.com/",
+     "source": "https://www.brasserieanimus.com/contact",
+     "verifieLe": "2026-12-27",
+     "tel": "06 95 10 82 98"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://www.brasserieanimus.com/contact"
+   ],
+   "extrait": "dre Sabatier 69520 Grigny ​ 06 95 10 82 98 brasserieanimus@g"
+  },
+  {
+   "n": "Ferme de la Quintillière",
+   "changements": {
+    "contact": {
+     "site": "http://www.fermedelaquintilliere.com/bieres-busard/",
+     "source": "http://www.fermedelaquintilliere.com/bieres-busard/",
+     "verifieLe": "2026-12-27",
+     "tel": "06 35 13 86 50"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "http://www.fermedelaquintilliere.com/bieres-busard/"
+   ],
+   "extrait": "06 35 13 86 50"
+  },
+  {
+   "n": "Bière bio des Monts d'Or",
+   "changements": {
+    "contact": {
+     "site": "https://www.bieresbio.fr/",
+     "source": "https://www.bieresbio.fr/",
+     "verifieLe": "2026-12-27",
+     "tel": "06 21 90 20 63"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://www.bieresbio.fr/"
+   ],
+   "extrait": "ucteur , tous les jours en prenant RV par SM S au 06 21 90 20 63 ou par mail à petrus@biere"
+  },
+  {
+   "n": "La Dame de Malt",
+   "changements": {
+    "contact": {
+     "site": "http://www.labiere-artisanale.com/",
+     "source": "http://www.labiere-artisanale.com/contact.php",
+     "verifieLe": "2026-12-27",
+     "tel": "06 08 68 62 65"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "http://www.labiere-artisanale.com/contact.php"
+   ],
+   "extrait": "1 impasse des pommiers 38280 villette d'anthon Tél : 06.08.68.62.65 Ouvert : le vendredi de 1"
+  },
+  {
+   "n": "Brasserie Amalthée",
+   "changements": {
+    "contact": {
+     "site": "https://brasserieamalthee.fr",
+     "untappd": "https://untappd.com/BrasserieAmalthee",
+     "source": "https://brasserieamalthee.fr",
+     "verifieLe": "2026-12-27",
+     "tel": "07 88 73 45 00"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://brasserieamalthee.fr"
+   ],
+   "extrait": "égales Contact 07 88 73 45 00 contact[@]brasserieamalthee.f"
+  },
+  {
+   "n": "Brasserie Longue Vie",
+   "changements": {
+    "contact": {
+     "site": "https://longue-vie.fr/",
+     "source": "https://longue-vie.fr/",
+     "verifieLe": "2026-12-27",
+     "tel": "06 40 47 57 68"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://longue-vie.fr/"
+   ],
+   "extrait": "bières hors des ces horaires, n hésitez pas à prendre RDV (06 40 47 57 68)"
+  },
+  {
+   "n": "La Mousse du Guiers",
+   "changements": {
+    "contact": {
+     "site": "https://brasserie-du-guiers.jimdoweb.com/",
+     "source": "https://brasserie-du-guiers.jimdoweb.com/",
+     "verifieLe": "2026-12-27",
+     "tel": "06 88 18 49 16"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://brasserie-du-guiers.jimdoweb.com/"
+   ],
+   "extrait": "06 88 18 49 16 Mail : [email pro"
+  },
+  {
+   "n": "Brasserie Kokine",
+   "changements": {
+    "contact": {
+     "site": "https://www.kokine-bieres.com/",
+     "source": "https://www.kokine-bieres.com/",
+     "verifieLe": "2026-12-27",
+     "tel": "06 63 40 68 35"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://www.kokine-bieres.com/"
+   ],
+   "extrait": "\"telephone\": \"+33663406835\""
+  },
+  {
+   "n": "Brasserie Kura",
+   "changements": {
+    "contact": {
+     "site": "https://www.kuradebourgogne.com/",
+     "source": "https://www.kuradebourgogne.com/pages/nous-contacter",
+     "verifieLe": "2026-12-27",
+     "tel": "09 85 10 43 85"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://www.kuradebourgogne.com/pages/nous-contacter"
+   ],
+   "extrait": "mme de produits et leurs usages. Contactez-nous Téléphone : +33 (0)9 85 10 43 85 Email : commerce@kuradeb"
+  },
+  {
+   "n": "Brasserie des Cimes",
+   "changements": {
+    "contact": {
+     "site": "https://www.brasserie-des-cimes.com",
+     "untappd": "https://untappd.com/BrasserieDesCimes",
+     "source": "https://brasserie-des-cimes.com/visite-de-la-brasserie/",
+     "verifieLe": "2026-12-27",
+     "tel": "04 79 88 16 80"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://brasserie-des-cimes.com/visite-de-la-brasserie/"
+   ],
+   "extrait": "Au plus tard, la veille Au 04 79 88 16 80"
+  },
+  {
+   "n": "Brasserie Irvoy",
+   "changements": {
+    "contact": {
+     "site": "http://www.brasserie-irvoy.fr/",
+     "source": "http://www.brasserie-irvoy.fr/nous-contacter",
+     "verifieLe": "2026-12-27",
+     "tel": "06 51 54 42 61"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "http://www.brasserie-irvoy.fr/nous-contacter"
+   ],
+   "extrait": "Brasserie Irvoy 14 rue Claude Genin 38100 GRENOBLE 06 51 54 42 61 info@brasserie-irvoy.fr"
+  },
+  {
+   "n": "Brasserie Archimalt",
+   "changements": {
+    "contact": {
+     "site": "https://www.archimalt.fr",
+     "untappd": "https://untappd.com/Archimalt",
+     "source": "https://www.archimalt.fr",
+     "verifieLe": "2026-12-27",
+     "tel": "04 79 65 91 90"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://www.archimalt.fr"
+   ],
+   "extrait": "\"telephone\": \"+33479659190\""
+  },
+  {
+   "n": "Brasserie Motueka",
+   "changements": {
+    "contact": {
+     "site": "https://brasseriemotueka.fr/",
+     "source": "https://brasseriemotueka.fr/",
+     "verifieLe": "2026-12-27",
+     "tel": "07 68 86 84 62"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://brasseriemotueka.fr/"
+   ],
+   "extrait": "07 68 86 84 62"
+  },
+  {
+   "n": "La Barbue",
+   "changements": {
+    "contact": {
+     "site": "https://brasserielabarbue.fr/",
+     "source": "https://brasserielabarbue.fr/",
+     "verifieLe": "2026-12-27",
+     "tel": "07 86 21 71 23"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://brasserielabarbue.fr/"
+   ],
+   "extrait": "ail : cecile@brasserielabarbue.fr Ou par téléphone : 07 86 21 71 23"
+  },
+  {
+   "n": "Brasserie Grésiv'ale",
+   "changements": {
+    "contact": {
+     "site": "https://gresivale.fr/",
+     "source": "https://gresivale.fr/contact/",
+     "verifieLe": "2026-12-27",
+     "tel": "06 40 16 86 05"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://gresivale.fr/contact/"
+   ],
+   "extrait": "Adresse: Chemin des Gîtes, Barraux Téléphone: 0640168605 Email: tchoukar38@gma"
+  },
+  {
+   "n": "Brasserie Sagesse",
+   "changements": {
+    "contact": {
+     "site": "https://www.brasserie-sagesse.shop/",
+     "source": "https://www.brasserie-sagesse.shop/",
+     "verifieLe": "2026-12-27",
+     "tel": "06 30 56 65 89"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://www.brasserie-sagesse.shop/"
+   ],
+   "extrait": "CONTACT US Tel. 06 30 56 65 89 ​ Bie"
+  },
+  {
+   "n": "Brasserie Insulaire",
+   "changements": {
+    "contact": {
+     "site": "https://brasserie-insulaire.com/",
+     "source": "https://brasserie-insulaire.com/",
+     "verifieLe": "2026-12-27",
+     "tel": "06 27 53 55 25"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://brasserie-insulaire.com/"
+   ],
+   "extrait": "18h Contactez-nous ! 06 27 53 55 25 brasserie.insulaire@gmail.co"
+  },
+  {
+   "n": "Brasserie Pinte de Saire",
+   "changements": {
+    "contact": {
+     "site": "https://brasseriepintedesaire.fr",
+     "source": "https://brasseriepintedesaire.fr",
+     "verifieLe": "2026-12-27",
+     "tel": "06 62 76 53 70"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://brasseriepintedesaire.fr"
+   ],
+   "extrait": "06 62 76 53 70"
+  },
+  {
+   "n": "Captain James",
+   "changements": {
+    "contact": {
+     "site": "https://captain-james.fr",
+     "source": "https://www.captain-james.fr/contact",
+     "verifieLe": "2026-12-27",
+     "tel": "06 17 24 94 73"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://www.captain-james.fr/contact"
+   ],
+   "extrait": "ter, de prendre de nos nouvelles...? Appelez nous au 06 17 24 94 73 Il est 2H du matin, n"
+  },
+  {
+   "n": "Brasserie Léopard",
+   "changements": {
+    "contact": {
+     "site": "https://brasserie-leopard.fr",
+     "source": "https://brasserie-leopard.fr",
+     "verifieLe": "2026-12-27",
+     "tel": "07 70 55 70 80"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://brasserie-leopard.fr"
+   ],
+   "extrait": "07 70 55 70 80"
+  },
+  {
+   "n": "Brasserie Sainte Beuve",
+   "changements": {
+    "contact": {
+     "site": "https://brasserie-sainte-beuve.eproshopping.fr/",
+     "source": "https://brasserie-sainte-beuve.eproshopping.fr/",
+     "verifieLe": "2026-12-27",
+     "tel": "06 72 11 39 63"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://brasserie-sainte-beuve.eproshopping.fr/"
+   ],
+   "extrait": "06 72 11 39 63"
+  },
+  {
+   "n": "Brasserie Bakbuk",
+   "changements": {
+    "contact": {
+     "site": "https://www.brasserie-bakbuk.com/",
+     "source": "https://www.brasserie-bakbuk.com/",
+     "verifieLe": "2026-12-27",
+     "tel": "02 35 07 60 58"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://www.brasserie-bakbuk.com/"
+   ],
+   "extrait": "\"telephone\": \"0235076058\""
+  },
+  {
+   "n": "L'Armateur",
+   "changements": {
+    "contact": {
+     "site": "https://www.brasserielarmateur.fr/",
+     "source": "https://www.brasserielarmateur.fr/",
+     "verifieLe": "2026-12-27",
+     "tel": "06 46 42 08 62"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://www.brasserielarmateur.fr/"
+   ],
+   "extrait": "questions contactez-nous par mail ou par téléphone au +33 6 46 42 08 62"
+  },
+  {
+   "n": "Brasstillerie KanArFoll",
+   "changements": {
+    "contact": {
+     "site": "https://www.kanarfoll.com/",
+     "source": "https://www.kanarfoll.com/",
+     "verifieLe": "2026-12-27",
+     "tel": "06 12 38 33 33"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://www.kanarfoll.com/"
+   ],
+   "extrait": "S-GUIREC, France Email : kanarfoll@gmail.com Téléphone +33 6 12 38 33 33"
+  },
+  {
+   "n": "Brasserie Kerampont",
+   "changements": {
+    "contact": {
+     "site": "https://kerampont.com/",
+     "source": "https://kerampont.com/",
+     "verifieLe": "2026-12-27",
+     "tel": "06 79 26 63 48"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://kerampont.com/"
+   ],
+   "extrait": "hent kozh Montroulez 22300, Lannion Téléphone Guillaume 06 79 26 63 48 Mail brasseriekerampont@g"
+  },
+  {
+   "n": "Brasserie Uncle",
+   "changements": {
+    "contact": {
+     "site": "https://www.brasserie-uncle.com/",
+     "source": "https://www.brasserie-uncle.com/",
+     "verifieLe": "2026-12-27",
+     "tel": "06 83 03 17 77"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://www.brasserie-uncle.com/"
+   ],
+   "extrait": "pe 22680 Binic-Étables-sur-Mer – info@brasserie-uncle.com – 06 83 03 17 77 L’abus d’alcool est dangereu"
+  },
+  {
+   "n": "Brasserie Dimezell",
+   "changements": {
+    "contact": {
+     "site": "https://www.brasserie-dimezell.bzh/",
+     "source": "https://www.brasserie-dimezell.bzh/",
+     "verifieLe": "2026-12-27",
+     "tel": "02 96 68 23 97"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://www.brasserie-dimezell.bzh/"
+   ],
+   "extrait": "n ZA de l'Espérance 22120 QUESSOY BRETAGNE Mobile : 02 96 68 23 97 Mail : brasserie.dimezell@"
+  },
+  {
+   "n": "Brasserie des 7 Îles",
+   "changements": {
+    "contact": {
+     "site": "https://www.brasseriedes7iles.com/",
+     "source": "https://www.brasseriedes7iles.com/",
+     "verifieLe": "2026-12-27",
+     "tel": "07 55 63 99 73"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://www.brasseriedes7iles.com/"
+   ],
+   "extrait": "Contactez-nous: Tel: +33.(0)7.55.63.99.73 Retrouvez-no"
+  },
+  {
+   "n": "Brasserie Nautica",
+   "changements": {
+    "contact": {
+     "site": "https://brasserienautica.fr/",
+     "source": "https://brasserienautica.fr/contact/",
+     "verifieLe": "2026-12-27",
+     "tel": "06 21 30 72 03"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://brasserienautica.fr/contact/"
+   ],
+   "extrait": "joindre A: 2 ZA la Gare, 22830 Plouasne T: +33621307203 E: contact@brasseriena"
+  },
+  {
+   "n": "Brasserie Les Alchimistes Ivres",
+   "changements": {
+    "contact": {
+     "site": "https://www.alchimistes-ivres.com/",
+     "source": "https://www.alchimistes-ivres.com/",
+     "verifieLe": "2026-12-27",
+     "tel": "07 68 35 72 21"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://www.alchimistes-ivres.com/"
+   ],
+   "extrait": "Rue de l'avenir 22250 Broons alchimistes.ivres@gmail.com - 07.68.35.72.21 Siret : 949 509 814 00"
+  },
+  {
+   "n": "Brasserie D'Istribilh",
+   "changements": {
+    "contact": {
+     "site": "https://www.distribilh.bzh/",
+     "source": "https://www.distribilh.bzh/",
+     "verifieLe": "2026-12-27",
+     "tel": "06 52 56 23 98"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://www.distribilh.bzh/"
+   ],
+   "extrait": "D'Istribilh, Lestevennok, 29260 Plouider | 06 52 56 23 98 | bier.distribilh@gmail.com"
+  },
+  {
+   "n": "En Bières Inconnues",
+   "changements": {
+    "contact": {
+     "site": "https://enbieresinconnues.fr/",
+     "source": "https://enbieresinconnues.fr/",
+     "verifieLe": "2026-12-27",
+     "tel": "06 95 87 78 08"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://enbieresinconnues.fr/"
+   ],
+   "extrait": "06.95.87.78.08"
+  },
+  {
+   "n": "Sklent",
+   "changements": {
+    "contact": {
+     "site": "https://sklent.bzh/",
+     "source": "https://sklent.bzh/",
+     "verifieLe": "2026-12-27",
+     "tel": "06 49 54 43 62"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://sklent.bzh/"
+   ],
+   "extrait": "Brasserie Sklent 1 rue Ernest Renan 29800 Landerneau 06 49 54 43 62 Ouverture le vendredi de"
+  },
+  {
+   "n": "Brasserie Diaoul",
+   "changements": {
+    "contact": {
+     "site": "https://brasseriediaoul.com/",
+     "source": "https://brasseriediaoul.com/",
+     "verifieLe": "2026-12-27",
+     "tel": "06 87 26 09 06"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://brasseriediaoul.com/"
+   ],
+   "extrait": "Kermenguy Le Juch 29100 0687260906"
+  },
+  {
+   "n": "Kauri Brewery",
+   "changements": {
+    "contact": {
+     "site": "https://fr.kauribrewery.com/",
+     "source": "https://fr.kauribrewery.com/",
+     "verifieLe": "2026-12-27",
+     "tel": "06 24 43 24 08"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://fr.kauribrewery.com/"
+   ],
+   "extrait": "\"telephone\": \"+33(0)6 24 43 24 08\""
+  },
+  {
+   "n": "Brasserie Síbín",
+   "changements": {
+    "contact": {
+     "site": "https://sibin.beer/",
+     "source": "https://sibin.beer/contact/",
+     "verifieLe": "2026-12-27",
+     "tel": "07 64 08 81 93"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://sibin.beer/contact/"
+   ],
+   "extrait": "e La Garenne 29830 Plouguin Finistère info@sibin.beer 07 64 08 81 93"
+  },
+  {
+   "n": "MicroBrasserie-Distillerie sOavenn",
+   "changements": {
+    "contact": {
+     "site": "https://soavenn.bzh/",
+     "source": "https://soavenn.bzh/",
+     "verifieLe": "2026-12-27",
+     "tel": "06 01 88 69 53"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://soavenn.bzh/"
+   ],
+   "extrait": "tillerie sOavenn 355, rue des Dentelles 29250 SANTEC Tel : 06 01 88 69 53 Mail Nos produits sont dis"
+  },
+  {
+   "n": "Le Brasseur Bavarois",
+   "changements": {
+    "contact": {
+     "site": "https://lebrasseurbavarois.fr/",
+     "source": "https://lebrasseurbavarois.fr/",
+     "verifieLe": "2026-12-27",
+     "tel": "07 78 13 39 62"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://lebrasseurbavarois.fr/"
+   ],
+   "extrait": "Assortiments Mon compte · Une question ? +33 7 78 13 39 62 Livraison en 4 à 6 jours"
+  },
+  {
+   "n": "Brasserie du Vieux Singe",
+   "changements": {
+    "contact": {
+     "site": "https://www.vieuxsinge.com/",
+     "source": "https://www.vieuxsinge.com/",
+     "verifieLe": "2026-12-27",
+     "tel": "06 74 78 54 89"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://www.vieuxsinge.com/"
+   ],
+   "extrait": "e le jeudi (14h-18h) et le vendredi (10h-18h). ☏ 06 74 78 54 89"
+  },
+  {
+   "n": "Brasserie Minimum",
+   "changements": {
+    "contact": {
+     "site": "https://brasserieminimum.fr/",
+     "source": "https://brasserieminimum.fr/",
+     "verifieLe": "2026-12-27",
+     "tel": "07 80 02 96 83"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://brasserieminimum.fr/"
+   ],
+   "extrait": "rie Minimum, 20 avenue Alexis Rey, 35440 Montreuil sur Ille 07 80 02 96 83 contact@brasserieminimum.fr"
+  },
+  {
+   "n": "Brasserie Louarn",
+   "changements": {
+    "contact": {
+     "site": "https://louarn.bzh/",
+     "source": "https://louarn.bzh/",
+     "verifieLe": "2026-12-27",
+     "tel": "06 65 68 48 56"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://louarn.bzh/"
+   ],
+   "extrait": "de fûts. Contact brasserielouarn@gmail.com 06 65 68 48 56"
+  },
+  {
+   "n": "Ferme-Brasserie Drao",
+   "changements": {
+    "contact": {
+     "site": "https://brasseriedrao.com/",
+     "source": "https://brasseriedrao.com/",
+     "verifieLe": "2026-12-27",
+     "tel": "06 75 55 29 78"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://brasseriedrao.com/"
+   ],
+   "extrait": "Contactez-nous ! brasseriedrao@gmail.com 06 75 55 29 78"
+  },
+  {
+   "n": "La brasserie des Marais",
+   "changements": {
+    "contact": {
+     "site": "https://labrasseriedesmarais.wordpress.com/",
+     "source": "https://labrasseriedesmarais.wordpress.com/contact/",
+     "verifieLe": "2026-12-27",
+     "tel": "06 15 74 52 33"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://labrasseriedesmarais.wordpress.com/contact/"
+   ],
+   "extrait": "06 15 74 52 33"
+  },
+  {
+   "n": "Brasserie de l'Estran (Grand Coeff)",
+   "changements": {
+    "contact": {
+     "site": "https://beer.grandcoeff.bzh/",
+     "source": "https://beer.grandcoeff.bzh/",
+     "verifieLe": "2026-12-27",
+     "tel": "06 32 70 93 17"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://beer.grandcoeff.bzh/"
+   ],
+   "extrait": "0632709317"
+  },
+  {
+   "n": "Microbrasserie VOL 56",
+   "changements": {
+    "contact": {
+     "site": "https://www.microbrasserie-vol56.fr/",
+     "source": "https://www.microbrasserie-vol56.fr/o%C3%B9-nous-trouver",
+     "verifieLe": "2026-12-27",
+     "tel": "07 61 74 80 45"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://www.microbrasserie-vol56.fr/o%C3%B9-nous-trouver"
+   ],
+   "extrait": "ous sommes joignables du lundi au vendredi, de 9h a 17h, au 07 61 74 80 45 Horaires d'ouver"
+  },
+  {
+   "n": "Brasserie La Bambelle",
+   "changements": {
+    "contact": {
+     "site": "http://www.labambelle.com/",
+     "source": "http://www.labambelle.com/",
+     "verifieLe": "2026-12-27",
+     "tel": "06 86 55 30 27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "http://www.labambelle.com/"
+   ],
+   "extrait": "Brasserie La Bambelle Lanvaux 56220 Saint Gravé tél : 06.86.55.30.27 mail : labambelle@gmail.com"
+  },
+  {
+   "n": "Brasserie de Rhuys (P'tite Mamm)",
+   "changements": {
+    "contact": {
+     "site": "https://ptitemamm.beer/",
+     "source": "https://ptitemamm.beer/",
+     "verifieLe": "2026-12-27",
+     "tel": "06 08 84 53 06"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://ptitemamm.beer/"
+   ],
+   "extrait": "La page Facebook s'ouvre dans une nouvelle fenêtre 06 08 84 53 06 Ptitemamm Br"
+  },
+  {
+   "n": "Brasserie Gwennili",
+   "changements": {
+    "contact": {
+     "site": "https://brasserie-gwennili.fr/",
+     "source": "https://brasserie-gwennili.fr/",
+     "verifieLe": "2026-12-27",
+     "tel": "06 31 17 99 58"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://brasserie-gwennili.fr/"
+   ],
+   "extrait": "\"telephone\": \"+33 6 31 17 99 58\""
+  },
+  {
+   "n": "Yermat Bier",
+   "changements": {
+    "contact": {
+     "site": "https://yermatbier.fr/",
+     "source": "https://yermatbier.fr/",
+     "verifieLe": "2026-12-27",
+     "tel": "07 69 02 97 49"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://yermatbier.fr/"
+   ],
+   "extrait": "56570 Locmiquélic yermatbier@gmail.com 0769029749"
+  },
+  {
+   "n": "Brasserie Kerpiton",
+   "changements": {
+    "contact": {
+     "site": "https://www.brasseriekerpiton.com/",
+     "source": "https://www.brasseriekerpiton.com/contact/",
+     "verifieLe": "2026-12-27",
+     "tel": "06 28 36 05 69"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://www.brasseriekerpiton.com/contact/"
+   ],
+   "extrait": "06 28 36 05 69"
+  },
+  {
+   "n": "Brasserie Domani",
+   "changements": {
+    "contact": {
+     "site": "https://www.brasserie-domani.fr/",
+     "source": "https://www.brasserie-domani.fr/contact",
+     "verifieLe": "2026-12-27",
+     "tel": "06 80 01 71 95"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://www.brasserie-domani.fr/contact"
+   ],
+   "extrait": "aps Nous contacter brasserie@maisondomani.fr 06 80 01 71 95 Nom complet *"
+  },
+  {
+   "n": "Brasserie Brume",
+   "changements": {
+    "contact": {
+     "site": "https://brasserie-brume.fr/",
+     "source": "https://brasserie-brume.fr/",
+     "verifieLe": "2026-12-27",
+     "tel": "06 42 30 37 33"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://brasserie-brume.fr/"
+   ],
+   "extrait": "Contactez-nous au 06 42 30 37 33 ou via notre page"
+  },
+  {
+   "n": "Microbrasserie l'Esk'ale",
+   "changements": {
+    "contact": {
+     "site": "https://www.brasserieleskale.fr/",
+     "source": "https://www.brasserieleskale.fr/",
+     "verifieLe": "2026-12-27",
+     "tel": "06 38 04 38 66"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://www.brasserieleskale.fr/"
+   ],
+   "extrait": "ht 2026 | Brasserie L'Eskale 56240 - KERNASCLEDEN | Tél : 06 38 04 38 66 | Mentions Légales | Cond"
+  },
+  {
+   "n": "Brasserie La Hulotte",
+   "changements": {
+    "contact": {
+     "site": "https://www.brasserie-lahulotte.fr/",
+     "source": "https://www.brasserie-lahulotte.fr/",
+     "verifieLe": "2026-12-27",
+     "tel": "06 19 44 63 21"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://www.brasserie-lahulotte.fr/"
+   ],
+   "extrait": "\"telephone\": \"+33619446321\""
+  },
+  {
+   "n": "Ouest Coast Brewery",
+   "changements": {
+    "contact": {
+     "site": "https://www.ouestcoastbrewery.com/",
+     "source": "https://www.ouestcoastbrewery.com/contact/",
+     "verifieLe": "2026-12-27",
+     "tel": "06 12 89 17 30"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://www.ouestcoastbrewery.com/contact/"
+   ],
+   "extrait": "enir des informations pour les professionnels. 06.12.89.17.30 BONJOUR@OUESTCOA"
+  },
+  {
+   "n": "X'Pression",
+   "changements": {
+    "contact": {
+     "site": "https://www.xpression.fr/",
+     "source": "https://www.xpression.fr/",
+     "verifieLe": "2026-12-27",
+     "tel": "06 67 29 66 02"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://www.xpression.fr/"
+   ],
+   "extrait": "créneau ? Appelez-nous, on s'arrange. 06 67 29 66 02 Anthony vous répond (sauf qu"
+  },
+  {
+   "n": "Brasserie Deux Béliers",
+   "changements": {
+    "contact": {
+     "site": "https://deuxbeliers.fr/",
+     "source": "https://deuxbeliers.fr/contact/",
+     "verifieLe": "2026-12-27",
+     "tel": "06 15 16 14 59"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://deuxbeliers.fr/contact/"
+   ],
+   "extrait": "Contact - Contact Nous contacter contact@deuxbeliers.fr 06 15 16 14 59 Horaires : Congés de fin d a"
+  },
+  {
+   "n": "Brasserie La Déviation",
+   "changements": {
+    "contact": {
+     "site": "https://brasserie-ladeviation.fr/",
+     "source": "https://brasserie-ladeviation.fr/",
+     "verifieLe": "2026-12-27",
+     "tel": "07 81 96 82 39"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://brasserie-ladeviation.fr/"
+   ],
+   "extrait": "s et Assiociations Contactez-nous au 07 81 96 82 39"
+  },
+  {
+   "n": "La Belle de Maine",
+   "changements": {
+    "contact": {
+     "site": "https://www.belledemaine.fr/",
+     "source": "https://www.belledemaine.fr/",
+     "verifieLe": "2026-12-27",
+     "tel": "06 60 02 62 55"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://www.belledemaine.fr/"
+   ],
+   "extrait": "l : brasserie@belledemaine.fr Téléphone : 06.60.02.62.55 Suivez-nous"
+  },
+  {
+   "n": "Sterne & Mousse",
+   "changements": {
+    "contact": {
+     "site": "https://sterneetmousse.fr/",
+     "source": "https://sterneetmousse.fr/contact-brasserie-artisanale/",
+     "verifieLe": "2026-12-27",
+     "tel": "06 71 89 29 31"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://sterneetmousse.fr/contact-brasserie-artisanale/"
+   ],
+   "extrait": "Téléphone 06 71 89 29 31"
+  },
+  {
+   "n": "Brasserie Penrose",
+   "changements": {
+    "contact": {
+     "site": "https://www.penrose-angers.fr/",
+     "source": "https://www.penrose-angers.fr/",
+     "verifieLe": "2026-12-27",
+     "tel": "07 65 29 45 33"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://www.penrose-angers.fr/"
+   ],
+   "extrait": "\"telephone\": \"+33765294533\""
+  },
+  {
+   "n": "La Feuille Rouge",
+   "changements": {
+    "contact": {
+     "site": "https://lafeuillerouge.com/",
+     "source": "https://lafeuillerouge.com/",
+     "verifieLe": "2026-12-27",
+     "tel": "06 95 32 53 91"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://lafeuillerouge.com/"
+   ],
+   "extrait": "06 95 32 53 91 18 rue Virginie Vasli"
+  },
+  {
+   "n": "La Chaloupe Brasserie",
+   "changements": {
+    "contact": {
+     "site": "https://www.la-chaloupe-brasserie.fr/",
+     "source": "https://www.la-chaloupe-brasserie.fr/",
+     "verifieLe": "2026-12-27",
+     "tel": "06 76 69 41 75"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://www.la-chaloupe-brasserie.fr/"
+   ],
+   "extrait": "06 76 69 41 75"
+  },
+  {
+   "n": "Brasserie Jolicoeur",
+   "changements": {
+    "contact": {
+     "site": "https://www.bierejolicoeur.com/",
+     "source": "https://www.bierejolicoeur.com/contact/",
+     "verifieLe": "2026-12-27",
+     "tel": "07 85 06 06 00"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://www.bierejolicoeur.com/contact/"
+   ],
+   "extrait": "07 85 06 06 00"
+  },
+  {
+   "n": "Brasserie du Marsouin",
+   "changements": {
+    "contact": {
+     "site": "https://brasseriedumarsouin.fr/",
+     "source": "https://brasseriedumarsouin.fr/",
+     "verifieLe": "2026-12-27",
+     "tel": "06 06 40 83 68"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://brasseriedumarsouin.fr/"
+   ],
+   "extrait": "Tél : 06 06 40 83 68"
+  },
+  {
+   "n": "Brasserie des Canailles",
+   "changements": {
+    "contact": {
+     "site": "https://www.brasseriedescanailles.fr/",
+     "untappd": "https://untappd.com/w/brasserie-des-canailles/461563",
+     "source": "https://www.brasseriedescanailles.fr/contact",
+     "verifieLe": "2026-12-27",
+     "tel": "06 70 00 16 67"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://www.brasseriedescanailles.fr/contact"
+   ],
+   "extrait": "nt ferdinand lefevre 37210 rochecorbon, france T : 06 70 00 16 67 tchin@brasseriedescanaill"
+  },
+  {
+   "n": "Brasserie du Vauret",
+   "changements": {
+    "contact": {
+     "site": "https://www.brasserieduvauret.fr/",
+     "source": "https://www.brasserieduvauret.fr/",
+     "verifieLe": "2026-12-27",
+     "tel": "07 83 76 08 49"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://www.brasserieduvauret.fr/"
+   ],
+   "extrait": "45430 Mardié 07 83 76 08 49 b"
+  },
+  {
+   "n": "Mouss'bat",
+   "changements": {
+    "contact": {
+     "site": "https://www.moussbat.com/",
+     "source": "https://www.moussbat.com/",
+     "verifieLe": "2026-12-27",
+     "tel": "06 50 53 57 95"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://www.moussbat.com/"
+   ],
+   "extrait": "Une question ? 06 50 53 57 95"
+  },
+  {
+   "n": "La Riole",
+   "changements": {
+    "contact": {
+     "site": "https://lariole.com",
+     "source": "https://lariole.com/page-de-contact/",
+     "verifieLe": "2026-12-27",
+     "tel": "06 60 73 40 00"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://lariole.com/page-de-contact/"
+   ],
+   "extrait": "LinkedIn Téléphone 06 60 73 40 00 Email"
+  },
+  {
+   "n": "La Brasserie du Four à Briques",
+   "changements": {
+    "contact": {
+     "site": "https://labrasseriedufourabriques.com/",
+     "source": "https://labrasseriedufourabriques.com/",
+     "verifieLe": "2026-12-27",
+     "tel": "07 87 25 37 50"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://labrasseriedufourabriques.com/"
+   ],
+   "extrait": "com +33 7 87 25 37 50"
+  },
+  {
+   "n": "Microbrasserie Loch'Ale",
+   "changements": {
+    "contact": {
+     "site": "https://loch-ale.fr/",
+     "source": "https://loch-ale.fr/",
+     "verifieLe": "2026-12-27",
+     "tel": "06 99 25 13 54"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://loch-ale.fr/"
+   ],
+   "extrait": "serie Loch Ale 33 rue Alain Gerbault 56400 Auray Tel : 06 99 25 13 54"
+  },
+  {
+   "n": "Brasserie Distillerie Veyrat",
+   "changements": {
+    "contact": {
+     "site": "https://www.brasserie-veyrat.com",
+     "source": "https://www.brasserie-veyrat.com/contact/",
+     "verifieLe": "2026-12-27",
+     "tel": "07 69 40 46 19"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://www.brasserie-veyrat.com/contact/"
+   ],
+   "extrait": "avoie MAIL Contact@brasserie-veyrat.com TELEPHONE 07.69.40.46.19"
+  },
+  {
+   "n": "Outer Range Brewing Alps",
+   "changements": {
+    "contact": {
+     "site": "https://outerrangealps.com/",
+     "source": "https://outerrangealps.com/policies/contact-information",
+     "verifieLe": "2026-12-27",
+     "tel": "04 50 21 44 65"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://outerrangealps.com/policies/contact-information"
+   ],
+   "extrait": "531 Rue de Capitaine Bulle 74700, Sallanches, FR +33 4 50 21 44 65"
+  },
+  {
+   "n": "Brasserie Bouillant",
+   "changements": {
+    "contact": {
+     "site": "https://brasseriebouillant.fr",
+     "source": "https://brasseriebouillant.fr",
+     "verifieLe": "2026-12-27",
+     "tel": "07 52 08 04 25"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://brasseriebouillant.fr"
+   ],
+   "extrait": "\"telephone\": \"+33752080425\""
+  },
+  {
+   "n": "90 BPM Brewing Co.",
+   "changements": {
+    "contact": {
+     "site": "https://www.90bpm.beer/",
+     "untappd": "https://untappd.com/90BPMBrewingCo",
+     "source": "https://www.90bpm.beer/pages/nous-contacter",
+     "verifieLe": "2026-12-27",
+     "tel": "09 70 70 75 30"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://www.90bpm.beer/pages/nous-contacter"
+   ],
+   "extrait": "3 rue des murées 21121 AHUY contact@90bpm.fr Tel : 09 70 70 75 30"
+  },
+  {
+   "n": "Brasserie Cuc",
+   "changements": {
+    "contact": {
+     "site": "http://www.brasserie-cuc.com/",
+     "source": "http://www.brasserie-cuc.com/",
+     "verifieLe": "2026-12-27",
+     "tel": "06 61 98 60 23"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "http://www.brasserie-cuc.com/"
+   ],
+   "extrait": "ar et vente directe Vendredi, de 16 h à 19 h Contact 06 61 98 60 23 info@brasserie-cuc.com"
+  },
+  {
+   "n": "Micro brasserie Transitions",
+   "changements": {
+    "contact": {
+     "site": "https://microbrasserietransitions.fr",
+     "source": "https://microbrasserietransitions.fr",
+     "verifieLe": "2026-12-27",
+     "tel": "06 12 64 32 67"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://microbrasserietransitions.fr"
+   ],
+   "extrait": "La Ciotat contact@microbrasserietransitions.fr +33 (0)6 12 64 32 67 Suivez-nous sur les"
+  },
+  {
+   "n": "Brasserie Artisanale du Luberon",
+   "changements": {
+    "contact": {
+     "site": "https://brasserie-luberon.com",
+     "source": "https://brasserie-luberon.com",
+     "verifieLe": "2026-12-27",
+     "tel": "09 80 74 10 97"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://brasserie-luberon.com"
+   ],
+   "extrait": "CONTACT 0980741097"
+  },
+  {
+   "n": "Waale",
+   "changements": {
+    "contact": {
+     "site": "https://www.waale.fr/",
+     "source": "https://www.waale.fr/",
+     "verifieLe": "2026-12-27",
+     "tel": "09 70 71 80 88"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://www.waale.fr/"
+   ],
+   "extrait": "lundi au vendredi, de 9 h 30 à 12 h 30 et de 14 h à 18 h. 09 70 71 80 88 Nos bières chez vous Com"
+  },
+  {
+   "n": "Brasserie Motte Cordonnier",
+   "changements": {
+    "contact": {
+     "site": "https://bieresmottecordonnier.fr",
+     "source": "https://bieresmottecordonnier.fr",
+     "verifieLe": "2026-12-27",
+     "tel": "03 68 38 60 06"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://bieresmottecordonnier.fr"
+   ],
+   "extrait": "🌟Visite et dégustation de 3 produits (sur demande au 03 68 38 60 06 ) : 10€ par personne par grou"
+  },
+  {
+   "n": "Brasserie de Vaucelles",
+   "changements": {
+    "contact": {
+     "site": "https://www.brasseriedevaucelles.fr",
+     "source": "https://www.brasseriedevaucelles.fr",
+     "verifieLe": "2026-12-27",
+     "tel": "03 61 41 80 64"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://www.brasseriedevaucelles.fr"
+   ],
+   "extrait": "\"telephone\": \"03 61 41 80 64\""
+  },
+  {
+   "n": "Aux Enfants Terribles",
+   "changements": {
+    "contact": {
+     "site": "https://auxenfantsterribles.fr",
+     "source": "https://auxenfantsterribles.fr",
+     "verifieLe": "2026-12-27",
+     "tel": "03 20 11 01 04"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://auxenfantsterribles.fr"
+   ],
+   "extrait": "\"telephone\": \"+33320110104\""
+  },
+  {
+   "n": "Brasserie Gallia",
+   "changements": {
+    "contact": {
+     "site": "https://galliaparis.com",
+     "untappd": "https://untappd.com/Gallia1890",
+     "source": "https://galliaparis.com/pages/visiter-la-brasserie",
+     "verifieLe": "2026-12-27",
+     "tel": "06 33 06 54 28"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://galliaparis.com/pages/visiter-la-brasserie"
+   ],
+   "extrait": "medi de 11h à 19h Mail : visite@galliaparis.com Téléphone : 06 33 06 54 28"
+  },
+  {
+   "n": "Micro-Brasserie Forge",
+   "changements": {
+    "contact": {
+     "site": "https://www.microbrasserieforge.fr",
+     "source": "https://www.microbrasserieforge.fr",
+     "verifieLe": "2026-12-27",
+     "tel": "07 69 84 85 77"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://www.microbrasserieforge.fr"
+   ],
+   "extrait": "aux dates qui vous conviennent. Écrivez-nous ou appelez le 07 69 84 85 77 , et nous organisons le reste"
+  },
+  {
+   "n": "Senses Brewing",
+   "changements": {
+    "contact": {
+     "site": "https://www.sensesbrewing.com",
+     "source": "https://www.sensesbrewing.com",
+     "verifieLe": "2026-12-27",
+     "tel": "07 82 88 42 44"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://www.sensesbrewing.com"
+   ],
+   "extrait": "\"telephone\": \"07 82 88 42 44\""
+  },
+  {
+   "n": "Brasserie Barnei",
+   "changements": {
+    "contact": {
+     "site": "https://www.brasseriebarnei.com/",
+     "source": "https://www.brasseriebarnei.com/",
+     "verifieLe": "2026-12-27",
+     "tel": "06 31 95 70 45"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://www.brasseriebarnei.com/"
+   ],
+   "extrait": "\"telephone\": \"0631957045\""
+  },
+  {
+   "n": "Timothy's Le Brasseur du Pape",
+   "changements": {
+    "contact": {
+     "site": "https://www.brasserie-timothys.com",
+     "source": "https://www.brasserie-timothys.com",
+     "verifieLe": "2026-12-27",
+     "tel": "07 66 42 22 18"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://www.brasserie-timothys.com"
+   ],
+   "extrait": "\"telephone\": \"+33 (0)7 66 42 22 18\""
+  },
+  {
+   "n": "La Bicéphale",
+   "changements": {
+    "contact": {
+     "site": "https://labicephale.fr",
+     "source": "https://labicephale.fr/contact/",
+     "verifieLe": "2026-12-27",
+     "tel": "06 18 49 43 50"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://labicephale.fr/contact/"
+   ],
+   "extrait": ". En cas de besoin, nous sommes joignables au 06 18 49 43 50 ou via le formulaire de conta"
+  },
+  {
+   "n": "Brasserie La Débauche",
+   "changements": {
+    "contact": {
+     "site": "https://www.brasserie-ladebauche.com/",
+     "source": "https://www.brasserie-ladebauche.com/contact",
+     "verifieLe": "2026-12-27",
+     "tel": "05 86 07 70 65"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://www.brasserie-ladebauche.com/contact"
+   ],
+   "extrait": "Téléphone 05 86 07 70 65"
+  },
+  {
+   "n": "CharentAles",
+   "changements": {
+    "contact": {
+     "site": "https://www.charentales.fr",
+     "source": "https://www.charentales.fr",
+     "verifieLe": "2026-12-27",
+     "tel": "05 45 71 16 31"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://www.charentales.fr"
+   ],
+   "extrait": "\"telephone\": \"+33545711631\""
+  },
+  {
+   "n": "Brasserie Mascaret",
+   "changements": {
+    "contact": {
+     "site": "https://www.bieremascaret.com/",
+     "source": "https://www.bieremascaret.com/contact-2/",
+     "verifieLe": "2026-12-27",
+     "tel": "09 81 11 12 26"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://www.bieremascaret.com/contact-2/"
+   ],
+   "extrait": "t 20 Rue Charles Cante, 33110 Le Bouscat Notre téléphone : 09 81 11 12 26 Offres"
+  },
+  {
+   "n": "Brasserie Pontacus",
+   "changements": {
+    "contact": {
+     "site": "https://www.pontacus.com/",
+     "source": "https://www.pontacus.com/accueil/contact/",
+     "verifieLe": "2026-12-27",
+     "tel": "06 67 14 43 07"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://www.pontacus.com/accueil/contact/"
+   ],
+   "extrait": "s place Saint-Laurent 64530 Pontacq Tel : 06.67.14.43.07 [email protected]"
+  },
+  {
+   "n": "La Manufacture de Bières",
+   "changements": {
+    "contact": {
+     "site": "http://www.lamanufacturedebieres.fr/",
+     "untappd": "https://untappd.com/laManufPoitiers",
+     "source": "http://www.lamanufacturedebieres.fr/contact-2/",
+     "verifieLe": "2026-12-27",
+     "tel": "09 83 34 75 94"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "http://www.lamanufacturedebieres.fr/contact-2/"
+   ],
+   "extrait": "e les mails parce que là tout de suite on est en réunion) : 09 83 34 75 94 Notre adresse : 146 avenue du"
+  },
+  {
+   "n": "Brasserie La Mer à Boire",
+   "changements": {
+    "contact": {
+     "site": "https://brasserielameraboire.com/",
+     "source": "https://brasserielameraboire.com/",
+     "verifieLe": "2026-12-27",
+     "tel": "06 63 09 88 12"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://brasserielameraboire.com/"
+   ],
+   "extrait": "\"telephone\": \"+33663098812\""
+  },
+  {
+   "n": "BDQ Taproom & Kitchen",
+   "changements": {
+    "contact": {
+     "site": "https://www.bdq.fr",
+     "source": "https://www.bdq.fr",
+     "verifieLe": "2026-12-27",
+     "tel": "06 77 92 56 89"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://www.bdq.fr"
+   ],
+   "extrait": "\"telephone\": \"0677925689\""
+  },
+  {
+   "n": "BDQ Beer Co.",
+   "changements": {
+    "contact": {
+     "site": "https://www.bdq.fr",
+     "source": "https://www.bdq.fr",
+     "verifieLe": "2026-12-27",
+     "tel": "06 77 92 56 89"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://www.bdq.fr"
+   ],
+   "extrait": "\"telephone\": \"0677925689\""
+  },
+  {
+   "n": "Microbrasserie Bibemus",
+   "changements": {
+    "contact": {
+     "site": "http://microbrasseriebibemus.fr",
+     "source": "http://microbrasseriebibemus.fr",
+     "verifieLe": "2026-12-27",
+     "tel": "09 75 56 47 01"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "http://microbrasseriebibemus.fr"
+   ],
+   "extrait": "Téléphone +33975564701"
+  },
+  {
+   "n": "Brasserie Étienne",
+   "changements": {
+    "contact": {
+     "site": "https://www.brasserieetienne.com/",
+     "source": "https://www.brasserieetienne.com/",
+     "verifieLe": "2026-12-27",
+     "tel": "06 62 88 03 71"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://www.brasserieetienne.com/"
+   ],
+   "extrait": "\"telephone\": \"+33662880371\""
+  },
+  {
+   "n": "La Casa'Bières",
+   "changements": {
+    "contact": {
+     "site": "https://lacasabieres.fr/",
+     "source": "https://lacasabieres.fr/nous-contacter",
+     "verifieLe": "2026-12-27",
+     "tel": "06 73 09 87 94"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://lacasabieres.fr/nous-contacter"
+   ],
+   "extrait": "06.73.09.87.94"
+  },
+  {
+   "n": "Brasserie Nova Céleste",
+   "changements": {
+    "contact": {
+     "site": "https://brasserienovaceleste.fr/",
+     "source": "https://brasserienovaceleste.fr/contact/",
+     "verifieLe": "2026-12-27",
+     "tel": "06 32 57 71 74"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://brasserienovaceleste.fr/contact/"
+   ],
+   "extrait": "06 32 57 71 74"
+  },
+  {
+   "n": "Brasserie Chimantá",
+   "changements": {
+    "contact": {
+     "site": "https://www.brasserie-chimanta.com/",
+     "source": "https://www.brasserie-chimanta.com/contact",
+     "verifieLe": "2026-12-27",
+     "tel": "06 20 38 86 85"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://www.brasserie-chimanta.com/contact"
+   ],
+   "extrait": "ot! Envoyer Telephone: 06 20 38 86 85"
+  },
+  {
+   "n": "Brasserie Caporal",
+   "changements": {
+    "contact": {
+     "site": "https://brasserie-caporal.com/",
+     "source": "https://brasserie-caporal.com/",
+     "verifieLe": "2026-12-27",
+     "tel": "05 34 64 14 31"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://brasserie-caporal.com/"
+   ],
+   "extrait": "bles dans le Beergarden. Il vous suffit de nous appeler au 0534641431 . Nous prendrons vos informat"
+  },
+  {
+   "n": "La Brasserie du Levant",
+   "changements": {
+    "contact": {
+     "site": "https://www.labrasseriedulevant.fr/",
+     "source": "https://www.labrasseriedulevant.fr/",
+     "verifieLe": "2026-12-27",
+     "tel": "09 81 23 46 61"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://www.labrasseriedulevant.fr/"
+   ],
+   "extrait": "\"telephone\": \"09 81 23 46 61 \""
+  },
+  {
+   "n": "Brasserie Le Détour",
+   "changements": {
+    "contact": {
+     "site": "https://ledetour.beer",
+     "source": "https://ledetour.beer",
+     "verifieLe": "2026-12-27",
+     "tel": "09 52 67 73 75"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://ledetour.beer"
+   ],
+   "extrait": "ue du Pasteur Jean Cadier, 34000 Montpellier +33 (0)952677375 contact@ledetour.beer F"
+  },
+  {
+   "n": "Brasserie La Singulière",
+   "changements": {
+    "contact": {
+     "site": "https://site.lasinguliere7.fr/",
+     "source": "https://site.lasinguliere7.fr/",
+     "verifieLe": "2026-12-27",
+     "tel": "09 86 54 00 60"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://site.lasinguliere7.fr/"
+   ],
+   "extrait": "Nous contacter +33 9 86 54 00 60"
+  },
+  {
+   "n": "La Méridienne",
+   "changements": {
+    "contact": {
+     "site": "https://lameridienneibos.fr",
+     "source": "https://lameridienneibos.fr",
+     "verifieLe": "2026-12-27",
+     "tel": "06 25 69 08 95"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://lameridienneibos.fr"
+   ],
+   "extrait": "0625690895"
+  },
+  {
+   "n": "Brasserie Oxit",
+   "changements": {
+    "contact": {
+     "site": "https://www.oxit.fr/",
+     "source": "https://www.oxit.fr/",
+     "verifieLe": "2026-12-27",
+     "tel": "05 63 40 81 01"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://www.oxit.fr/"
+   ],
+   "extrait": "Albi Zone Artisanale 81630 BEAUVAIS SUR TESCOU Tel : 05.63.40.81.01 Mail : contact@oxit.fr"
+  },
+  {
+   "n": "Iron",
+   "changements": {
+    "contact": {
+     "site": "https://brasserie-iron.com/",
+     "source": "https://brasserie-iron.com/",
+     "verifieLe": "2026-12-27",
+     "tel": "06 45 15 84 10"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://brasserie-iron.com/"
+   ],
+   "extrait": "Contact bonjour@brasserie-iron.com 06.45.15.84.10 4905 Route de Saint-Nauphar"
+  },
+  {
+   "n": "Brasserie Baltringue",
+   "changements": {
+    "contact": {
+     "site": "https://www.brasseriebaltringue.fr/",
+     "source": "https://www.brasseriebaltringue.fr/contact/",
+     "verifieLe": "2026-12-27",
+     "tel": "06 78 17 42 22"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://www.brasseriebaltringue.fr/contact/"
+   ],
+   "extrait": "82160 PARISOT Brasseur, responsable des achats -Julien : 06 78 17 42 22 Email: contact(arobase)brasse"
+  },
+  {
+   "n": "La Bouquine",
+   "changements": {
+    "contact": {
+     "site": "https://www.brasserie-bouquine.com",
+     "source": "https://www.brasserie-bouquine.com",
+     "verifieLe": "2026-12-27",
+     "tel": "09 53 79 04 19"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://www.brasserie-bouquine.com"
+   ],
+   "extrait": "7b Rue des Compagnons 51350 Cormontreuil 09 53 79 04 19 © Brasserie la B"
+  }
+ ]
+}

@@ -190,9 +190,9 @@ describe('page d’une brasserie (CA3 à CA6)', () => {
 })
 
 describe('données structurées (CA5)', () => {
-  it('un Brewery, avec la position seulement quand elle est celle du lieu', () => {
+  it('un Brewery, avec la position seulement à l’adresse vérifiée', () => {
     expect(donneesStructurees(fiche(), 'u')).toMatchObject({ '@type': 'Brewery', name: 'Brasserie de l’Été', geo: { latitude: 47.99, longitude: -4.1 } })
-    expect(donneesStructurees(fiche({ coordPrecision: 'osm' }), 'u')).toHaveProperty('geo')
+    expect(donneesStructurees(fiche({ coordPrecision: 'osm' }), 'u')).not.toHaveProperty('geo')
     expect(donneesStructurees(fiche({ coordPrecision: 'centre' }), 'u')).not.toHaveProperty('geo')
     expect(donneesStructurees(fiche({ coordPrecision: 'commune' }), 'u')).not.toHaveProperty('geo')
   })
@@ -250,12 +250,6 @@ describe('l’ensemble des pages (CA7)', () => {
 
   it('l’adresse publique est celle qu’index.html annonce', () => {
     expect(readFileSync('index.html', 'utf8')).toContain(`<meta property="og:url" content="${ADRESSE_PUBLIQUE}" />`)
-  })
-
-  // §4ter : le service worker écrit ces deux dossiers à la main (il ne peut rien importer).
-  it('le service worker nomme les dossiers des pages statiques', () => {
-    // Données ouvertes comprises (S408) : la liste entière est tenue par `tests/unit/donnees-ouvertes.test.ts`.
-    expect(readFileSync('public/sw.js', 'utf8')).toContain(`/^(${DOSSIER}|${DOSSIER_DES_BRASSERIES}|`)
   })
 })
 

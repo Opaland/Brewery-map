@@ -10,9 +10,9 @@
  */
 export const DONNEES = {
   /** Les 16 premiers caractères du SHA-256 de `data/breweries.json`. */
-  empreinte: '70da4981e2d30504',
+  empreinte: '9fa71dae163d4541',
   phrase:
-    'Fiches vérifiées : 151 complétées les 18 et 19 octobre 2026, d’après leur propre site ; 354 placées au centre de leur commune selon l’IGN, faute d’adresse vérifiée ; 825 brasseries ajoutées en Normandie, en Bretagne, dans les Pays de la Loire, en Centre-Val de Loire, en Auvergne-Rhône-Alpes, en Bourgogne-Franche-Comté, en Provence-Alpes-Côte d’Azur, en Corse, dans les Hauts-de-France, en Île-de-France, dans le Grand Est, en Nouvelle-Aquitaine et en Occitanie.',
+    'Fiches vérifiées : 151 complétées les 18 et 19 octobre 2026, d’après leur propre site ; 90 placées sur leur point OpenStreetMap et, faute d’adresse vérifiée, 227 placées au centre de leur commune selon l’IGN ; 825 brasseries ajoutées en Normandie, en Bretagne, dans les Pays de la Loire, en Centre-Val de Loire, en Auvergne-Rhône-Alpes, en Bourgogne-Franche-Comté, en Provence-Alpes-Côte d’Azur, en Corse, dans les Hauts-de-France, en Île-de-France, dans le Grand Est, en Nouvelle-Aquitaine et en Occitanie.',
 } as const
 
 export interface Nouveaute {
@@ -24,9 +24,15 @@ export interface Nouveaute {
 /** Les plus récentes d'abord. */
 export const NOUVEAUTES: readonly Nouveaute[] = [
   { date: '2026-12-27', texte: 'Dans une fiche, « Y aller », le téléphone, le site, « Favori » et le reste tiennent sur deux rangées : les horaires et l’adresse se voient plus tôt.' },
+  { date: '2026-12-27', texte: 'Une page dit, mois par mois et par région, les brasseries arrivées, fermées ou déménagées : le lien est ici, sous la liste.' },
   { date: '2026-12-27', texte: 'Le point de départ choisi tient sur une ligne, avec « Changer » : on voit plus de brasseries dès l’ouverture.' },
   { date: '2026-12-27', texte: '« Aide », en haut de l’écran : ce que veulent dire les catégories, ce que vaut une fiche, les horaires, votre vie privée, et comment corriger.' },
   { date: '2026-12-27', texte: 'Sur ordinateur, les filtres, la liste et la carte se voient ensemble : un filtre se règle en regardant ce qui reste.' },
+  { date: '2026-12-27', texte: '33 fiches de plus mènent au site de la brasserie ; trois brasseries qui ont déménagé sont à leur nouvelle adresse (Hoodo, Longue Vie, Two Dudes).' },
+  { date: '2026-12-27', texte: '27 brasseries de plus disent si l’on peut y acheter ou y boire, d’après leur propre site.' },
+  { date: '2026-12-27', texte: 'Les bières de 305 brasseries de plus, lues sur leur propre site : chercher une blonde ou une IPA en trouve deux fois plus.' },
+  { date: '2026-12-27', texte: 'Les horaires de 40 brasseries de plus, lus sur leur propre site.' },
+  { date: '2026-12-27', texte: 'Le téléphone de 112 brasseries de plus, lu sur leur propre site.' },
   { date: '2026-12-27', texte: 'Sur la carte, chaque point montre par un dessin ce qu’on peut y faire : une chope, un verre, un sac, un tiret, ou « ? » quand c’est à confirmer.' },
   { date: '2026-12-27', texte: '« Mon carnet » dit l’ouverture du moment quand les horaires sont connus et, avec un point de départ, la distance : la plus proche en premier.' },
   { date: '2026-12-27', texte: 'Sur téléphone, une barre en bas de l’écran : la liste, la carte et « Mon carnet » en un geste. Le carnet a son écran : favoris, visites, notes, tournée, sauvegarde.' },

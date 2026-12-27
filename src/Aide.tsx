@@ -51,7 +51,7 @@ const CORPS: Readonly<Record<SujetAide, () => ReactNode>> = {
   confiance: () => (
     <>
       <p>{t('Chaque fiche vérifiée dit d’où elle vient, ou qu’aucune source n’est encore trouvée. C’est le plus souvent le site de la brasserie, une page officielle ou un office de tourisme ; parfois un guide ou un article. Tout en bas, « D’où vient cette fiche » mène à la page lue, avec sa date quand elle est connue.')}</p>
-      <p>{t('Une phrase dit ce que vaut la source sur ce qu’on peut faire sur place, jamais sur les horaires. Les quatre niveaux, à quelques mots près :')}</p>
+      <p>{t('Une phrase dit ce que vaut la source sur ce qu’on peut faire sur place, jamais sur les horaires. Ses mots varient un peu d’une fiche à l’autre ; le plus souvent :')}</p>
       <ul>
         {(['solide', 'moyenne', 'faible', ''] as const).map((conf) => (
           <li key={conf}>{phraseConfiance({ conf, note: '' })}</li>

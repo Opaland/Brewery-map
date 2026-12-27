@@ -85,7 +85,7 @@ Ces couleurs ne suivent pas le thème.
 
 | Jeton | Valeur | Usage |
 |---|---|---|
-| `--entete-debut`, `--entete-fin` | `#7a3410` → `#9c4a17` | dégradé de la marque, recopié en dur dans les images de la tournée et de l'aperçu (un test les tient d'accord) ; l'en-tête, uni depuis S454, et la couleur du thème du navigateur (S508) prennent `--entete-fin` (texte blanc : 6,17:1) |
+| `--entete-fin` | `#9c4a17` | aplat de la marque : l'en-tête (S454), la couleur du thème du navigateur (S508), l'image de la tournée et celle d'un lien partagé (S611), où il est recopié en dur (un test les tient d'accord) ; texte blanc : 6,17:1 |
 | `--texte-sur-entete` | `#fff` | texte et focus de l'en-tête |
 | `--entete-voile`, `--entete-voile-bord` | blanc à 14 % et 55 % | boutons de l'en-tête |
 | `--voile` | `rgba(20, 14, 8, 0.55)` | ce qui est derrière un panneau modal (l'aide, S640) |

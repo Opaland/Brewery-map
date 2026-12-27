@@ -29,7 +29,7 @@ test('le build écrit une page par fiche, et le plan du site les nomme avec les 
   expect(new Set(brasseries)).toEqual(new Set(DONNEES.map((b) => b.id)))
   const plan = readFileSync('dist/sitemap.xml', 'utf8')
   const departements = new Set(DONNEES.filter((b) => b.fermee === undefined).map((b) => b.d))
-  expect(plan.match(/<url>/g)).toHaveLength(DONNEES.length + departements.size + 4) // accueil, index des départements, couverture (S406), données ouvertes (S408)
+  expect(plan.match(/<url>/g)).toHaveLength(DONNEES.length + departements.size + 4 + readdirSync('dist/nouveautes').length) // accueil, index des départements, couverture (S406), données ouvertes (S408) ; une page de nouveautés par mois (S617)
 })
 
 test('les pages ne sont pas dans le précache : le premier écran ne les charge pas (CA11)', () => {
@@ -37,10 +37,24 @@ test('les pages ne sont pas dans le précache : le premier écran ne les charge 
   const liste = /self\.__PRECACHE__ = (\[[^\]]*\])/.exec(sw)?.[1] ?? '[]'
   const fichiers = JSON.parse(liste) as string[]
   expect(fichiers.length).toBeGreaterThan(5)
-  expect(fichiers.filter((f) => /^\.\/(brasseries|departements)\//.test(f) || f.includes('sitemap') || f.includes('pages.css'))).toEqual([])
+  expect(fichiers.filter((f) => /^\.\/(brasseries|departements|nouveautes)\//.test(f) || f.includes('sitemap') || f.includes('pages.css') || f.includes('polices.css'))).toEqual([])
 })
 
 test.describe('une page statique', () => {
+  test('S607 : le titre est peint en Fraunces, seule police chargée, celle de l’application', async ({ page }) => {
+    const polices: string[] = []
+    page.on('response', (r) => {
+      if (r.url().endsWith('.woff2')) polices.push(new URL(r.url()).pathname)
+    })
+    await page.goto(PAGE)
+    // `check` seul est vrai pour une famille inconnue : la police doit être chargée.
+    await expect.poll(() => page.evaluate(() => [...document.fonts].map((f) => `${f.family.replace(/"/g, '')} ${f.status}`))).toEqual(['Fraunces Variable loaded'])
+    expect(await page.locator('h1').evaluate((e) => getComputedStyle(e).fontFamily)).toMatch(/^"?Fraunces Variable/)
+    expect(polices).toHaveLength(1)
+    expect(polices[0]).toMatch(/^\/assets\/fraunces-/)
+    expect(existsSync(`dist${polices[0] ?? ''}`)).toBe(true)
+  })
+
   test('ne charge aucun script et rien hors de l’origine ; sa politique l’interdit (CA8)', async ({ page }) => {
     const demandes: string[] = []
     const erreurs: string[] = []
@@ -138,4 +152,25 @@ test('S648 : la page 404 est écrite par le build, tient sur un téléphone, et 
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Cette page n’existe pas')
   await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320)
   expect(readFileSync('dist/sw.js', 'utf8')).not.toContain('404.html')
+})
+
+test.describe('S648, CA5 : l’application déjà ouverte', () => {
+  test.use({ serviceWorkers: 'allow' })
+  test('une adresse inconnue rend la 404 du serveur, pas l’application blanche', async ({ page, context }) => {
+    await page.goto('/')
+    await page.evaluate(async () => {
+      await navigator.serviceWorker.ready
+      if (navigator.serviceWorker.controller === null) await new Promise((ok) => { navigator.serviceWorker.addEventListener('controllerchange', ok, { once: true }) })
+    })
+    // Ce que Pages répond, et que `vite preview` ne sait pas faire. La requête vient du service worker.
+    let vue = false
+    await context.route(/\/nexistepas\/$/, async (r) => {
+      if (r.request().serviceWorker() !== null) vue = true
+      await r.fulfill({ status: 404, contentType: 'text/html', body: readFileSync('dist/404.html', 'utf8') })
+    })
+    const r = await page.goto('/nexistepas/')
+    expect(r?.status()).toBe(404)
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Cette page n’existe pas')
+    expect(vue).toBe(true)
+  })
 })

@@ -42,8 +42,7 @@ est dans `docs/SPRINTS.md` (un paragraphe par sprint), `CHANGELOG.md`,
   `relecture-ia.yml` (catégories et bières), le mot du mois.
 - Déclarer le plan du site (`sitemap.xml`) dans la Search Console.
 - Une adresse de contact hors GitHub (#38) ; le logo (#340) ; dire qu'un
-  numéro vient d'un office (#257) ; le Vendredi saint en Alsace-Moselle
-  (#448) ; la source de la Perle Noire (#311) ; les deux brasseries du
+  numéro vient d'un office (#257) ; la source de la Perle Noire (#311) ; les deux brasseries du
   Territoire de Belfort (#308) ; Paname (#400) ; les essais d'agents (#216).
 - Envoyer (ou jeter) le brouillon de courriel pour Projet Amertume ; les trois
   questions de `docs/ETUDE-NETATMO.md` ; la liste `curation/A-MONTRER.md` ;
