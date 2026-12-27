@@ -27,6 +27,7 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 
 #### Nouveauté bug
 
+- S602 : douze brasseries cessées d'après le registre SIRENE sont dites fermées.
 - S600 : une brasserie fermée ne se dit plus « À confirmer », ni dans la liste, ni sur la carte ; sa fiche le rappelle avant l'itinéraire.
 
 ### Moteur

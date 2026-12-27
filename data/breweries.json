@@ -338,7 +338,12 @@
   "addr": "82 rue Jaboulay, 69007 Lyon",
   "src": "https://tribunedelyon.fr/2018/11/02/ou-boire-un-verre-coldie-brewery/",
   "coordPrecision": "commune",
-  "beers": []
+  "beers": [],
+  "verifieLe": "2026-12-27",
+  "fermee": {
+   "source": "https://recherche-entreprises.api.gouv.fr/search?q=841040553",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "69-lyon-7e-malting-pot",
@@ -758,7 +763,12 @@
   "addr": "5 rue des Capucins, 69001 Lyon",
   "src": "https://www.mesbieres.fr/brasseurs/tom-co/",
   "coordPrecision": "commune",
-  "beers": []
+  "beers": [],
+  "verifieLe": "2026-12-27",
+  "fermee": {
+   "source": "https://recherche-entreprises.api.gouv.fr/search?q=831138904",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "69-lyon-3e-microbrasserie-de-montchat",
@@ -1164,7 +1174,12 @@
   "addr": "Saint-Forgeux",
   "src": "",
   "coordPrecision": "centre",
-  "beers": []
+  "beers": [],
+  "verifieLe": "2026-12-27",
+  "fermee": {
+   "source": "https://recherche-entreprises.api.gouv.fr/search?q=840435333",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "69-saint-forgeux-hoodo",
@@ -1180,7 +1195,12 @@
   "addr": "Saint-Forgeux",
   "src": "",
   "coordPrecision": "centre",
-  "beers": []
+  "beers": [],
+  "verifieLe": "2026-12-27",
+  "fermee": {
+   "source": "https://recherche-entreprises.api.gouv.fr/search?q=531022051",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "38-villette-d-anthon-la-dame-de-malt",
@@ -3029,7 +3049,12 @@
   "addr": "Vergisson",
   "src": "",
   "coordPrecision": "centre",
-  "beers": []
+  "beers": [],
+  "verifieLe": "2026-12-27",
+  "fermee": {
+   "source": "https://recherche-entreprises.api.gouv.fr/search?q=829822378",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "42-pouilly-sous-charlieu-les-brasseurs-du-sornin",
@@ -3211,7 +3236,12 @@
   "addr": "360 route de Boissey, 01380 Bâgé-Dommartin",
   "src": "https://www.auvergnerhonealpes-tourisme.com/en/fiches/gaec-ferme-de-la-perouze/",
   "coordPrecision": "centre",
-  "beers": []
+  "beers": [],
+  "verifieLe": "2026-12-27",
+  "fermee": {
+   "source": "https://recherche-entreprises.api.gouv.fr/search?q=901529529",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "01-curtafond-la-poulette-des-ebaudis",
@@ -3227,7 +3257,12 @@
   "addr": "Lot. Les Mûres, 01310 Curtafond",
   "src": "https://hophophop.com/brasserie-artisanale/auvergne-rhone-alpes/ain/curtafond/la-poulette-des-ebaudis",
   "coordPrecision": "centre",
-  "beers": []
+  "beers": [],
+  "verifieLe": "2026-12-27",
+  "fermee": {
+   "source": "https://recherche-entreprises.api.gouv.fr/search?q=794732321",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "01-peyrieu-two-hats-brewing",
@@ -5074,7 +5109,12 @@
   "addr": "9 rue Chenoise, 38000 Grenoble",
   "src": "https://brasseries-france.info/actu/kiltin-brewpub.php",
   "coordPrecision": "centre",
-  "beers": []
+  "beers": [],
+  "verifieLe": "2026-12-27",
+  "fermee": {
+   "source": "https://recherche-entreprises.api.gouv.fr/search?q=832365357",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "38-le-sappey-en-chartreuse-la-bonne-fabrique",
@@ -5638,7 +5678,12 @@
   "addr": "Rue du Grand Chêne, PA de Clape-Loup, 69280 Sainte-Consorce",
   "src": "https://www.hophophop.com/",
   "coordPrecision": "centre",
-  "beers": []
+  "beers": [],
+  "verifieLe": "2026-12-27",
+  "fermee": {
+   "source": "https://recherche-entreprises.api.gouv.fr/search?q=852692722",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "14-saint-arnoult-brasserie-paillette",
@@ -10106,11 +10151,15 @@
   "src": "https://labrasseriedesmarais.wordpress.com/",
   "coordPrecision": "centre",
   "beers": [],
-  "verifieLe": "2026-10-17",
+  "verifieLe": "2026-12-27",
   "contact": {
    "site": "https://labrasseriedesmarais.wordpress.com/",
    "source": "https://labrasseriedesmarais.wordpress.com/",
    "verifieLe": "2026-10-17"
+  },
+  "fermee": {
+   "source": "https://recherche-entreprises.api.gouv.fr/search?q=809690373",
+   "verifieLe": "2026-12-27"
   }
  },
  {
@@ -19039,7 +19088,11 @@
   "src": "https://provence-alpes-cotedazur.com/en/offers/b3-brasserie-bio-de-briancon-briancon-en-2878479/",
   "coordPrecision": "address",
   "beers": [],
-  "verifieLe": "2026-10-27"
+  "verifieLe": "2026-12-27",
+  "fermee": {
+   "source": "https://recherche-entreprises.api.gouv.fr/search?q=799252168",
+   "verifieLe": "2026-12-27"
+  }
  },
  {
   "id": "05-devoluy-brasserie-interstellaire-du-devoluy",
@@ -37012,11 +37065,15 @@
   "src": "https://geotrek-cd39-aggregator.makina-corpus.net/api/v2/touristiccontent/1400/?language=fr",
   "coordPrecision": "address",
   "beers": [],
-  "verifieLe": "2026-11-30",
+  "verifieLe": "2026-12-27",
   "contact": {
    "site": "https://brasserie-perle-noire.fr/",
    "source": "https://geotrek-cd39-aggregator.makina-corpus.net/api/v2/touristiccontent/1400/?language=fr",
    "verifieLe": "2026-11-30"
+  },
+  "fermee": {
+   "source": "https://recherche-entreprises.api.gouv.fr/search?q=803309988",
+   "verifieLe": "2026-12-27"
   }
  },
  {

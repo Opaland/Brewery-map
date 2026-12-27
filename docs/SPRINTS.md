@@ -3554,3 +3554,7 @@ Beaucoup de sources ne citent que leurs jours d'ouverture : les autres jours, la
 ## S603 — Petits restes des relectures, côté outils *(27/12, #404, #410, #427)*
 
 Le formulaire « Age Gate » se lit attribut par attribut, comme dans un navigateur. « Vente à la ferme » et « fermeture à 19 h » ne ferment plus un jour. Le jour d'un lot de Claude se compte une fois, dans le workflow.
+
+## S602 — Les brasseries que le registre dit fermées *(27/12)*
+
+Le registre SIRENE relu pour toutes les fiches en activité : 12 brasseries cessées passent « fermées » par la règle du 20/10 ; 11 autres restent ouvertes, un repreneur, un site en service ou un doute à l'appui. Les entreprises parties de leur adresse sont au BACKLOG.
