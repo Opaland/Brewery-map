@@ -2091,11 +2091,7 @@ export function App({
           </Suspense>
         </LimiteDeChargement>
       )}
-      <AideDifferee
-        onEchec={() => {
-          setAnnonce(t('L’aide n’a pas pu se charger (connexion, ou nouvelle version publiée) : rechargez la page.'))
-        }}
-      />
+      <AideDifferee />
       <footer className="pied">
         {/* Le thème au choix (S45) : gardé avec les réglages. */}
         <fieldset className="theme-choix" data-testid="theme">

@@ -291,6 +291,8 @@ a { color: inherit; }
 /* À l'impression, la disposition d'avant : les filtres collés étaient coupés. */
 @media print {
   .page { container: none; }
+  /* Imprimée ouverte, l'aide se répétait sur chaque feuille, par-dessus la page. */
+  .aide { display: none; }
 }
 
 /* Marqueurs de la carte : des boutons HTML (voir `Carte.tsx`, en-tête). */
@@ -591,7 +593,8 @@ summary { display: list-item; min-height: 44px; padding: var(--espace-6) 0; line
   --taille-3: 1rem;
   --taille-4: 1.25rem;
   --taille-5: 1.5rem;
-  --taille-6: 2rem;
+  /* De 900 à 1066 px, le nom suit la largeur : « Aide » (S640) tient sur la même rangée. */
+  --taille-6: clamp(1.5rem, 3vw, 2rem);
   /* S395 (#339) : les couleurs qui ne suivent pas le thème, nommées par leur
      rôle plutôt qu'écrites en dur (mêmes valeurs qu'avant). */
   --entete-debut: #7a3410;
@@ -838,6 +841,7 @@ input[type='search']::-webkit-search-cancel-button {
   gap: var(--espace-4);
 }
 .categories legend { width: 100%; }
+.categories > .lien-bouton { grid-column: 1 / -1; }
 .categories .case {
   border: 1.5px solid var(--gris-vert-clair);
   /* Pas une pilule : un libellé sur trois lignes sortait de sa courbe et
@@ -1064,7 +1068,7 @@ input[type='search']::-webkit-search-cancel-button {
 @media (min-width: 900px) {
   .entete { padding: var(--espace-7) var(--espace-8); display: flex; flex-wrap: wrap; align-items: center; gap: var(--espace-2) var(--espace-8); }
   .entete h1 { font-size: var(--taille-6); }
-  .entete .sous-titre { margin: 0; flex: 1; min-width: 16rem; }
+  .entete .sous-titre { margin: 0; flex: 1; min-width: 12rem; }
   .categories { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
@@ -1291,16 +1295,18 @@ html:has(.retour-carnet) { scroll-padding-top: 4rem; }
   background: var(--papier);
   color: var(--encre);
   box-shadow: var(--ombre-forte);
-  overscroll-behavior: contain;
 }
+/* Derrière l'aide, la page ne défile pas ; la place de sa barre reste, sans saut. */
+html:has(.aide[open]) { overflow: hidden; scrollbar-gutter: stable; }
 .aide::backdrop { background: var(--voile); }
 .aide-contenu { padding: 0 var(--espace-7) var(--espace-7); }
-.aide-tete { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; margin: 0; padding: var(--espace-4) 0; background: var(--papier); }
-.aide-tete h2 { margin: 0; font-family: var(--font-titre); font-size: var(--taille-5); }
+.aide-tete { position: sticky; top: 0; z-index: 1; display: flex; flex-wrap: nowrap; align-items: center; justify-content: space-between; margin: 0; padding: var(--espace-4) 0; background: var(--papier); }
+/* À 320 px et 200 % de texte, « Aide » et « Fermer » restent sur une ligne. */
+.aide-tete h2 { margin: 0; font-family: var(--font-titre); font-size: var(--taille-4); }
 .aide details { border-top: 1px solid var(--gris-vert-clair); scroll-margin-top: 4rem; }
 .aide summary { scroll-margin-top: 4rem; }
 .aide-titre { display: inline; margin: 0; font-family: var(--font-titre); font-weight: 650; font-size: var(--taille-3); }
-.aide-texte { padding-bottom: var(--espace-6); }
+.aide-texte { padding-bottom: var(--espace-6); overflow-wrap: anywhere; }
 .aide-texte p, .aide-texte ul, .aide-texte dl { margin: 0 0 var(--espace-6); }
 .aide-texte h4 { margin: 0 0 var(--espace-1); font-size: var(--taille-2); }
 .aide-texte li { margin-bottom: var(--espace-2); }

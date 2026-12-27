@@ -115,7 +115,7 @@ garde ses points.
 | `--taille-3` | 1 rem | compte, sous-titre, titres de la fiche, légendes des blocs |
 | `--taille-4` | 1,25 rem | nom d'une brasserie, « Point de départ » à choisir |
 | `--taille-5` | 1,5 rem | nom de l'application sur téléphone |
-| `--taille-6` | 2 rem | nom de l'application sur ordinateur |
+| `--taille-6` | 2 rem, 3 % de la largeur entre 900 et 1066 px | nom de l'application sur ordinateur |
 
 ### Espacements
 
@@ -142,13 +142,17 @@ Six pas : marges, retraits et écarts n'écrivent pas de longueur en dur, sauf
   l'affichette, « Appeler ») : pilule pleine au cuivre. **Secondaire** (tous
   les autres) : pilule à bord d'encre, fond `--blanc-carte`. **Lien** :
   souligné, sans boîte. Deux cas à part : les boutons de l'en-tête, en voile
-  sur le cuivre, et un raccourci de catégorie actif, plein à l'encre (un
+  sur le cuivre (« Aide » y est un lien souligné sur téléphone), et un raccourci de catégorie actif, plein à l'encre (un
   état, pas une allure). Aucun bouton ne prend la couleur d'une catégorie.
 - **Repli** (S465) : une seule boîte pour le titre, écrite une fois : cible de
   44 px, triangle du navigateur, hauteur de ligne qui suit le texte (20 px au
   moins). Un repli qui titre une partie de la page (« Plus de filtres »,
   « Quoi de neuf ? ») est en gras ; celui de la confidentialité est en
   `--encre-douce`.
+- **Panneau modal** (l'aide, S640, `src/PanneauAide.tsx`) : `dialog` du
+  navigateur, 40 rem au plus, fond `--papier`, derrière lui `--voile` ; titre
+  et « Fermer » collés en haut ; six replis. « Retour », Échap et un toucher à
+  côté le referment seul ; la page ne défile pas derrière.
 - **Champ** (recherche, listes, note) : bord de 1,5 px `--bord-champ`, rayon
   de 10 px, fond `--blanc-carte`, écrit une fois.
 - **Ligne de liste** : un cadre au filet, bande de 6 px à la couleur de sa

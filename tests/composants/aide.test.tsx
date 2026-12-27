@@ -1,31 +1,35 @@
 // @vitest-environment jsdom
-import { act, cleanup, render, waitFor } from '@testing-library/react'
-import { afterEach, describe, expect, it, vi } from 'vitest'
+import { act, cleanup, render, screen } from '@testing-library/react'
+import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest'
 import { AideDifferee } from '../../src/AideDifferee'
 import { ouvrirAide } from '../../src/ouvrirAide'
 
 vi.mock('../../src/Aide', () => {
   throw new Error('fichier disparu après un déploiement')
 })
+beforeAll(() => {
+  // jsdom n'a pas `showModal`.
+  HTMLDialogElement.prototype.showModal = function () {
+    this.open = true
+  }
+})
 afterEach(cleanup)
 
 describe('S640, CA7 : l’aide qui ne se charge pas', () => {
-  it('le dit à la page, sans la démonter', async () => {
+  it('le dit dans le panneau, sans démonter la page', async () => {
     // React écrit l'erreur dans la console : attendue ici.
     vi.spyOn(console, 'error').mockImplementation(() => undefined)
-    const onEchec = vi.fn()
-    const { container } = render(
+    render(
       <div>
         <p>la page</p>
-        <AideDifferee onEchec={onEchec} />
+        <AideDifferee />
       </div>,
     )
     act(() => {
       ouvrirAide()
     })
-    await waitFor(() => {
-      expect(onEchec).toHaveBeenCalledTimes(1)
-    })
-    expect(container.textContent).toBe('la page')
+    expect((await screen.findByTestId('aide-absente')).textContent).toContain('rechargez la page')
+    expect(screen.getByTestId('aide')).toHaveProperty('open', true)
+    expect(screen.getByText('la page')).toBeDefined()
   })
 })

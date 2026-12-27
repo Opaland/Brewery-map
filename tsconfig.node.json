@@ -51,6 +51,7 @@
     "src/ouvrirAide.ts",
     "src/Aide.tsx",
     "src/AideDifferee.tsx",
+    "src/PanneauAide.tsx",
     "src/Picto.tsx",
     "src/LimiteDeChargement.tsx",
     "src/apercu.ts",

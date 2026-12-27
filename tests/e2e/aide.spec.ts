@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright'
 import type { Page } from '@playwright/test'
 import { expect, test } from './position'
-import { attendreSuite, ouvrirFiltres, sansTuiles } from './reseau'
+import { attendreSuite, ouvrirFiltres, ouvrirGardes, sansTuiles, versLeCarnet } from './reseau'
 
 /** S640 (#345) : une aide en un seul endroit, ouverte depuis l'en-tête ou depuis la question qu'on se pose. */
 test.beforeEach(async ({ page }) => {
@@ -10,18 +10,19 @@ test.beforeEach(async ({ page }) => {
   await attendreSuite(page)
 })
 
-/** L'entrée dépliée et focalisée, vue dans la fenêtre. */
+/** L'entrée dépliée et focalisée, son titre peint : ni hors de la fenêtre, ni sous l'en-tête collé (§1bis). */
 const entree = (page: Page) =>
   page.evaluate(() => {
     const a = document.activeElement
     const d = a?.parentElement
     const r = a?.getBoundingClientRect()
-    return d instanceof HTMLDetailsElement && d.open && r !== undefined && r.top >= 0 && r.bottom <= window.innerHeight
+    const peint = (y: number) => r !== undefined && a?.contains(document.elementFromPoint(r.left + 30, y)) === true
+    return d instanceof HTMLDetailsElement && d.open && r !== undefined && peint(r.top + 3) && peint(r.bottom - 3)
       ? d.dataset.sujet
       : undefined
   })
 
-for (const largeur of [320, 360, 390, 412, 1280]) {
+for (const largeur of [320, 360, 390, 412, 900, 948, 1280]) {
   test(`CA1 : à ${String(largeur)} px, « Aide » ouvre six entrées repliées ; l’en-tête ne grandit pas`, async ({ page }) => {
     await page.setViewportSize({ width: largeur, height: 740 })
     const bouton = page.getByTestId('ouvrir-aide')
@@ -53,6 +54,19 @@ test('CA2 : chaque question ouvre son entrée, dépliée, le focus dessus', asyn
   await page.getByTestId('fermer-aide').click()
   await page.getByTestId('voir-corriger').click()
   await expect.poll(() => entree(page)).toBe('corriger')
+  await page.getByTestId('fermer-aide').click()
+  await page.locator('button.ligne').first().click()
+  await ouvrirGardes(page)
+  await page.getByTestId('carnet-vie-privee').click()
+  await expect.poll(() => entree(page)).toBe('vie-privee')
+})
+
+test('CA2 : à 320 px et 200 % de texte, l’entrée demandée se lit sous l’en-tête, sans déborder', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 740 })
+  await page.addStyleTag({ content: 'html { font-size: 200% !important; }' })
+  await page.getByTestId('voir-corriger').click()
+  await expect.poll(() => entree(page)).toBe('corriger')
+  expect(await page.getByTestId('aide').evaluate((d) => d.scrollWidth - d.clientWidth)).toBeLessThanOrEqual(0)
 })
 
 const FERMETURES: Record<string, (page: Page) => Promise<void>> = {
@@ -75,6 +89,67 @@ for (const [nom, fermer] of Object.entries(FERMETURES)) {
     expect(Math.abs((await page.evaluate(() => window.scrollY)) - avant)).toBeLessThan(2)
   })
 }
+
+test('« retour » referme l’aide seule : la fiche reste, puis se referme à son tour', async ({ page }) => {
+  await page.locator('button.ligne').first().click()
+  await page.getByTestId('voir-confiance').click()
+  await expect(page.getByTestId('aide')).toBeVisible()
+  await page.goBack()
+  await expect(page.getByTestId('aide')).toHaveCount(0)
+  await expect(page.getByTestId('fiche')).toBeVisible()
+  await expect(page.getByTestId('voir-confiance')).toBeFocused()
+  await page.goBack()
+  await expect(page.getByTestId('fiche')).toHaveCount(0)
+})
+
+test('« retour », l’aide ouverte sur une fiche vue du carnet : la vue reste', async ({ page }) => {
+  await page.locator('button.ligne').first().click()
+  await page.getByTestId('bouton-favori').click()
+  await versLeCarnet(page)
+  await page.getByTestId('carnet-voir').click()
+  for (const fermer of [() => page.goBack(), () => page.keyboard.press('Escape')]) {
+    await page.getByTestId('voir-confiance').click()
+    await expect(page.getByTestId('aide')).toBeVisible()
+    await fermer()
+    await expect(page.getByTestId('aide')).toHaveCount(0)
+    await expect(page.getByTestId('revenir-carnet')).toBeVisible()
+  }
+  await page.getByTestId('revenir-carnet').click()
+  await expect(page.getByTestId('ecran-carnet')).toHaveAttribute('aria-current', 'page')
+})
+
+test('fermée par son bouton, l’aide ne laisse rien derrière elle dans l’historique', async ({ page }) => {
+  const avant = await page.evaluate(() => JSON.stringify(window.history.state))
+  await page.getByTestId('ouvrir-aide').click()
+  await expect.poll(() => page.evaluate(() => JSON.stringify(window.history.state))).not.toBe(avant)
+  await page.getByTestId('fermer-aide').click()
+  await expect.poll(() => page.evaluate(() => JSON.stringify(window.history.state))).toBe(avant)
+})
+
+test('sélectionner du texte jusqu’en dehors ne ferme pas l’aide, dans un sens ni dans l’autre', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 })
+  await page.getByTestId('voir-vie-privee').click()
+  const p = await page.getByTestId('confidentialite').locator('p').first().boundingBox()
+  if (p === null) throw new Error('paragraphe absent')
+  for (const [a, b] of [[p.x + 40, 40], [40, p.x + 40]] as const) {
+    await page.mouse.move(a, p.y + 8)
+    await page.mouse.down()
+    await page.mouse.move(b, p.y + 8, { steps: 5 })
+    await page.mouse.up()
+    await expect(page.getByTestId('aide')).toBeVisible()
+  }
+})
+
+test('derrière l’aide, la page ne défile pas', async ({ page }) => {
+  await page.getByTestId('ouvrir-aide').click()
+  await expect(page.getByTestId('aide')).toBeVisible()
+  const avant = await page.evaluate(() => window.scrollY)
+  await page.mouse.move(4, 700)
+  await page.mouse.wheel(0, 600)
+  // Une molette n'a pas d'évènement de fin : le temps qu'elle défilerait.
+  await page.waitForTimeout(300)
+  expect(await page.evaluate(() => window.scrollY)).toBe(avant)
+})
 
 test('CA3 : rouvrir la même entrée après l’avoir fermée marche encore', async ({ page }) => {
   for (let i = 0; i < 2; i++) {
