@@ -77,11 +77,22 @@ test.describe('la page publiée', () => {
     expect(erreurs, `erreurs JavaScript : ${erreurs.join(' | ')}`).toEqual([])
   })
 
+  // S648 : Pages rend notre page à une adresse inconnue, pas la sienne, en anglais.
+  test('une adresse inconnue rend la page 404 de Mousse de Poche', async ({ request }) => {
+    test.skip(!PUBLIEE, '`vite preview` rend l’application à une adresse inconnue')
+    const r = await request.get(new URL('brasseries/nexistepas/', URL_SONDEE).href)
+    expect(r.status()).toBe(404)
+    expect(await r.text()).toContain('Cette page n’existe pas')
+  })
+
   // S432 : les pages par département et le plan du site, tels que Pages les sert (§7).
   test('une page de département et le plan du site répondent', async ({ page, request }) => {
     const reponse = await page.goto(new URL('departements/69/', URL_SONDEE).href, { timeout: 30_000 })
     expect(reponse?.status()).toBe(200)
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Brasseries artisanales : Rhône (69)')
+    // Le sommaire par région (S645).
+    const sommaire = await request.get(new URL('departements/', URL_SONDEE).href)
+    expect(await sommaire.text()).toContain('<summary>Bretagne')
     const plan = await request.get(new URL('sitemap.xml', URL_SONDEE).href)
     expect(plan.status()).toBe(200)
     expect(await plan.text()).toContain('/departements/69/</loc>')

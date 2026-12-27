@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { type Locator, type Page } from '@playwright/test'
 import { expect, test } from './position'
-import { sansTuiles } from './reseau'
+import { sansTuiles, versLeCarnet } from './reseau'
 
 /**
  * S399 (#343, D4) : la fiche commence par ses actions. Sur le trottoir, Hugo
@@ -60,6 +60,154 @@ test.describe('à 390 × 844', () => {
     const ouverte = page.locator('li.ouverte')
     await expect(ouverte.getByText('Acheter et consommer sur place', { exact: false })).toHaveCount(1)
   })
+})
+
+/** Les boîtes des actions, dans l'ordre du document. */
+const boites = (page: Page) =>
+  page.getByTestId('fiche-actions').locator(':scope > a, :scope > button').evaluateAll((els) =>
+    els.map((e) => {
+      const r = e.getBoundingClientRect()
+      // Un mot coupé tient sur deux lignes, sans que rien ne déborde (Emma : « favourite / s »).
+      const coupes: string[] = []
+      for (const n of [...e.childNodes].flatMap((c) => (c instanceof Element && c.getAttribute('aria-hidden') === 'true' && c.tagName === 'SPAN' ? [...c.childNodes] : [c])).filter((c) => c instanceof Text)) {
+        for (const m of (n.textContent).matchAll(/\S+/g)) {
+          const mot = document.createRange()
+          mot.setStart(n, m.index)
+          mot.setEnd(n, m.index + m[0].length)
+          if (new Set([...mot.getClientRects()].map((c) => Math.round(c.top))).size > 1) coupes.push(m[0])
+        }
+      }
+      return { coupes, gauche: Math.round(r.left), droite: Math.round(r.right), haut: Math.round(r.top), bas: Math.round(r.bottom), deborde: e.scrollWidth > e.clientWidth + 1 }
+    }),
+  )
+
+test.describe('S646 : deux rangées', () => {
+  test.use({ viewport: { width: 390, height: 844 } })
+
+  test('CA1 : « Y aller » et « Appeler », puis quatre tuiles, sous 150 px', async ({ page }) => {
+    await ouvrir(page, 'georges', NOM)
+    const b = await boites(page)
+    expect(b).toHaveLength(6)
+    expect(new Set(b.slice(0, 2).map((x) => x.haut)).size).toBe(1)
+    expect(new Set(b.slice(2).map((x) => x.haut)).size).toBe(1)
+    expect(b[2].haut).toBeGreaterThan(b[0].bas)
+    // La rangée des tuiles va jusqu'au même bord que la première.
+    expect(Math.abs(b[5].droite - b[1].droite)).toBeLessThanOrEqual(1)
+    expect((await page.getByTestId('fiche-actions').boundingBox())?.height).toBeLessThan(150)
+    // Une tuile « Site » est un lien, « Partager » un bouton : la même forme.
+    const rayons = await page.locator('.fiche-tuile').evaluateAll((els) => els.map((e) => getComputedStyle(e).borderRadius))
+    expect(new Set(rayons).size).toBe(1)
+  })
+
+  test('CA4 : sans téléphone, « Y aller » est seul sur sa rangée', async ({ page }) => {
+    await ouvrir(page, 'oullins', "Bulles d'Orge")
+    const b = await boites(page)
+    expect(b[1].haut).toBeGreaterThan(b[0].bas)
+    expect(new Set(b.slice(1).map((x) => x.haut)).size).toBe(1)
+  })
+
+  for (const langue of ['fr-FR', 'en-US']) {
+    for (const largeur of [360, 375, 390]) {
+      test.describe(`${langue}, ${String(largeur)} px`, () => {
+        test.use({ locale: langue, viewport: { width: largeur, height: 844 } })
+        test('CA1 : deux rangées, avant et après favori, visite et partage ; aucun mot coupé, rien ne saute', async ({ page }) => {
+          await page.addInitScript(() => {
+            Object.defineProperty(navigator, 'share', { value: undefined })
+            Object.defineProperty(navigator, 'clipboard', { value: { writeText: () => Promise.resolve() } })
+          })
+          await ouvrir(page, 'georges', NOM)
+          const releve = async () => {
+            const b = await boites(page)
+            expect(b.flatMap((x) => x.coupes)).toEqual([])
+            expect([...new Set(b.map((x) => x.haut))]).toHaveLength(2)
+            return b.map((x) => ({ gauche: x.gauche, haut: x.haut - b[0].haut }))
+          }
+          const avant = await releve()
+          expect((await page.getByTestId('fiche-actions').boundingBox())?.height).toBeLessThan(150)
+          await page.getByTestId('bouton-favori').click()
+          await page.getByTestId('bouton-visite').click()
+          await page.getByTestId('bouton-partager').click()
+          const etat = page.getByTestId('partage-etat')
+          await expect(etat).not.toBeEmpty()
+          expect((await releve()).map((x) => x.haut)).toEqual(avant.map((x) => x.haut))
+          // L'état du partage vient sous les tuiles, il ne les tasse pas.
+          const bas = Math.max(...(await boites(page)).map((x) => x.bas))
+          expect((await etat.boundingBox())?.y).toBeGreaterThanOrEqual(bas)
+        })
+      })
+    }
+  }
+
+  test('une visite touchée par erreur se remet, à son jour', async ({ page }) => {
+    await page.clock.setFixedTime(new Date('2026-03-10T12:00:00'))
+    await ouvrir(page, 'georges', NOM)
+    await page.getByTestId('bouton-visite').click()
+    await expect(page.getByTestId('visite-jour')).toHaveText('Visitée le 10 mars 2026')
+    await page.clock.setFixedTime(new Date('2026-12-27T12:00:00'))
+    await page.getByTestId('bouton-visite').click()
+    await expect(page.getByTestId('visite-retiree')).toContainText('Visite du 10 mars 2026 retirée.')
+    await page.getByTestId('visite-remettre').click()
+    await expect(page.getByTestId('visite-jour')).toHaveText('Visitée le 10 mars 2026')
+    await expect(page.getByTestId('visite-retiree')).toHaveCount(0)
+    // Le bouton touché a disparu : le focus revient à la tuile.
+    await expect(page.getByTestId('bouton-visite')).toBeFocused()
+  })
+
+  test('Léa : « Tout effacer » efface aussi le jour d’une visite retirée', async ({ page, context }) => {
+    await ouvrir(page, 'georges', NOM)
+    await page.getByTestId('bouton-visite').click()
+    await page.getByTestId('bouton-visite').click()
+    await expect(page.getByTestId('visite-retiree')).toBeVisible()
+    const autre = await context.newPage()
+    await sansTuiles(autre)
+    await autre.goto('/')
+    await versLeCarnet(autre)
+    await autre.getByTestId('stockage-details').locator('summary').click()
+    await autre.getByTestId('tout-effacer').click()
+    await autre.getByTestId('confirmer-effacer').click()
+    await expect(page.getByTestId('visite-retiree')).toHaveCount(0)
+  })
+
+  test('copiée, la rangée ne rend pas deux fois ses mots', async ({ page }) => {
+    await ouvrir(page, 'georges', NOM)
+    const copie = await page.getByTestId('fiche-actions').evaluate((e) => {
+      const s = window.getSelection()
+      s?.selectAllChildren(e)
+      return s?.toString() ?? ''
+    })
+    expect(copie).toContain('04 72 56 54 54')
+    expect(copie.split('04 72 56 54 54')).toHaveLength(2)
+    expect(copie).not.toContain('Ajouter à mes favoris')
+  })
+
+  test('le nom lu contient le mot affiché (WCAG 2.5.3), favori et visite compris', async ({ page }) => {
+    await ouvrir(page, 'georges', NOM)
+    for (let i = 0; i < 2; i++) {
+      const noms = await page.getByTestId('fiche-actions').locator('.lecteur-seul + span[aria-hidden]').evaluateAll((els) => els.map((e) => [e.previousElementSibling?.textContent ?? '', e.textContent]))
+      expect(noms.length).toBe(2 + i)
+      for (const [nom, mot] of noms) expect(nom.toLowerCase()).toContain(mot.toLowerCase())
+      await page.getByTestId('bouton-favori').click()
+      await page.getByTestId('bouton-visite').click()
+    }
+  })
+
+  for (const [cas, largeur, taille] of [['320 px', 320, '100%'], ['390 px à 200 %', 390, '200%'], ['320 px à 200 %', 320, '200%']] as const) {
+    test(`CA2, CA3 : ${cas}, rien ne déborde ni ne se recouvre, l’ordre peint est celui de la lecture`, async ({ page }) => {
+      await page.setViewportSize({ width: largeur, height: 844 })
+      await ouvrir(page, 'georges', NOM)
+      await page.addStyleTag({ content: `html { font-size: ${taille} !important }` })
+      const b = await boites(page)
+      for (const [i, x] of b.entries()) {
+        expect(x.deborde, String(i)).toBe(false)
+        expect(x.coupes, String(i)).toEqual([])
+        // À la largeur posée : la rangée, elle, s'élargit avec ce qui déborde (§1bis).
+        expect(x.droite, String(i)).toBeLessThanOrEqual(largeur)
+        expect(Math.min(x.droite - x.gauche, x.bas - x.haut), String(i)).toBeGreaterThanOrEqual(44)
+        const avant = b[i - 1]
+        if (i > 0) expect(x.haut >= avant.bas || (x.haut === avant.haut && x.gauche >= avant.droite), String(i)).toBe(true)
+      }
+    })
+  }
 })
 
 test('S399 : « Y aller » mène à la partie Y aller, qui garde le choix de l’application', async ({ page }) => {

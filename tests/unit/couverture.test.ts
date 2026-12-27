@@ -3,9 +3,7 @@ import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { DOSSIER, pagesDepartements } from '../../build/pages-departements'
 import { CHAMPS_COMPLETUDE } from '../../src/core/completude'
-import { DOSSIER_DES_NOUVEAUTES } from '../../src/core/changements'
 import { couverture, DOSSIER_DE_LA_COUVERTURE, pageDeCouverture } from '../../src/core/couverture'
-import { DOSSIER_DES_BRASSERIES } from '../../src/core/pages'
 import { DOSSIER_DES_DONNEES } from '../../src/core/donnees-ouvertes'
 import type { Brasserie } from '../../src/core/schema'
 
@@ -59,11 +57,6 @@ describe('S406 (#375) : la couverture par département', () => {
     const pages = pagesDepartements(FICHES)
     expect(pages.find((p) => p.chemin === 'sitemap.xml')?.contenu).toContain(`<loc>https://opaland.github.io/Brewery-map/${DOSSIER_DE_LA_COUVERTURE}/</loc>`)
     expect(pages.find((p) => p.chemin === `${DOSSIER}/index.html`)?.contenu).toContain(`href="../${DOSSIER_DE_LA_COUVERTURE}/"`)
-  })
-
-  it('§4ter : le service worker ne sert pas l’application à la place de cette page', () => {
-    const motif = /estApplication = !\/\^\(([^)]+)\)\\\/\//.exec(readFileSync('public/sw.js', 'utf8'))?.[1]
-    expect(motif?.split('|').sort()).toEqual([DOSSIER, DOSSIER_DES_BRASSERIES, DOSSIER_DES_DONNEES, DOSSIER_DE_LA_COUVERTURE, DOSSIER_DES_NOUVEAUTES].sort())
   })
 
   it('revue adverse : le HTML porte les chiffres, dans l’ordre des colonnes, et des dates en clair', () => {

@@ -1,6 +1,11 @@
 import { readFileSync } from 'node:fs'
 import { runInNewContext } from 'node:vm'
 import { afterEach, describe, expect, it, vi } from 'vitest'
+import { DOSSIER } from '../../build/pages-departements'
+import { DOSSIER_DES_NOUVEAUTES } from '../../src/core/changements'
+import { DOSSIER_DE_LA_COUVERTURE } from '../../src/core/couverture'
+import { DOSSIER_DES_DONNEES } from '../../src/core/donnees-ouvertes'
+import { DOSSIER_DES_BRASSERIES } from '../../src/core/pages'
 
 /**
  * Le service worker, exécuté tel qu'écrit (`public/sw.js`) dans un contexte
@@ -260,9 +265,20 @@ describe('le service worker', () => {
       expect(await (await sw.demander(`${portee}?raccourci=favoris`, 'navigate'))?.text()).toBe('application')
     })
 
-    it.each(['brasseries/69-brignais-ninkasi-brignais/', 'departements/69/', 'departements/'])('la page statique %s, jamais visitée, ne reçoit pas l’application', async (chemin) => {
+    it.each([DOSSIER, DOSSIER_DES_BRASSERIES, DOSSIER_DES_DONNEES, DOSSIER_DE_LA_COUVERTURE, DOSSIER_DES_NOUVEAUTES].flatMap((d) => [`${d}/`, `${d}/69/`]).concat('nexistepas', 'nexistepas/', '404.html'))('%s, jamais visitée, ne reçoit pas l’application', async (chemin) => {
       const sw = horsLigne()
       await expect(sw.demander(`${portee}${chemin}`, 'navigate')).rejects.toThrow('hors ligne')
+    })
+
+    it('S648 : une adresse inconnue rend la 404 du réseau, pas l’application', async () => {
+      const sw = charger(() => Promise.resolve(new Response('<404>', { status: 404 })), { portee })
+      sw.contenu.set(`${portee}index.html`, new Response('application'))
+      for (const chemin of ['nexistepas', 'nexistepas/', 'nexistepas/a/b', 'brasseries/nexistepas/']) {
+        const r = await sw.demander(`${portee}${chemin}`, 'navigate')
+        expect([r?.status, await r?.text()]).toEqual([404, '<404>'])
+      }
+      // La racine, elle, garde son secours.
+      expect(await (await sw.demander(portee, 'navigate'))?.text()).toBe('application')
     })
 
     it('une page statique déjà visitée est rendue depuis le cache', async () => {

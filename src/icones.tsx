@@ -11,6 +11,13 @@ export const TRACES = {
   favori: () => <path d="M12 3.5l2.6 5.3 5.9.9-4.2 4.1 1 5.8L12 16.9l-5.3 2.7 1-5.8-4.2-4.1 5.9-.9z" fill="currentColor" />,
   'favori-vide': () => <path d="M12 3.5l2.6 5.3 5.9.9-4.2 4.1 1 5.8L12 16.9l-5.3 2.7 1-5.8-4.2-4.1 5.9-.9z" />,
   visite: () => <path d="M5 12.5l4.5 4.5L19 7.5" />,
+  // Un lieu : « J'y suis allé·e », avant la coche (S646).
+  lieu: () => (
+    <>
+      <path d="M12 21c4.5-4.6 6.5-8 6.5-11a6.5 6.5 0 0 0-13 0c0 3 2 6.4 6.5 11z" />
+      <circle cx="12" cy="10" r="2.2" />
+    </>
+  ),
   note: () => <path d="M4 20h4L19 9l-4-4L4 16zM14 6l4 4" />,
   appeler: () => (
     <path d="M5 4h3.5l2 5-2.5 1.5a11 11 0 0 0 5.5 5.5l1.5-2.5 5 2V19a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z" />
