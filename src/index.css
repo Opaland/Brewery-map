@@ -1308,8 +1308,9 @@ html:has(.retour-carnet) { scroll-padding-top: 4rem; }
 html:has(.aide[open]) { overflow: hidden; scrollbar-gutter: stable; }
 .aide::backdrop { background: var(--voile); }
 .aide-contenu { padding: 0 var(--espace-7) var(--espace-7); }
-.aide-tete { position: sticky; top: 0; z-index: 1; display: flex; flex-wrap: nowrap; align-items: center; justify-content: space-between; margin: 0; padding: var(--espace-4) 0; background: var(--papier); }
-/* À 320 px et 200 % de texte, « Aide » et « Fermer » restent sur une ligne. */
+.aide-tete { position: sticky; top: 0; z-index: 1; display: flex; flex-wrap: wrap; gap: 0 var(--espace-2); align-items: center; justify-content: space-between; margin: 0; padding: var(--espace-4) 0; background: var(--papier); }
+/* À 320 px et 200 % de texte, « Aide » et « Fermer » tiennent sur une ligne dans nos polices ; plus large, « Fermer » passe dessous. */
+.aide-tete button { padding-inline: var(--espace-4); }
 .aide-tete h2 { margin: 0; font-family: var(--font-titre); font-size: var(--taille-4); }
 .aide details { border-top: 1px solid var(--gris-vert-clair); scroll-margin-top: 4rem; }
 .aide summary { scroll-margin-top: 4rem; }
