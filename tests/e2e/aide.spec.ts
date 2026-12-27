@@ -146,7 +146,8 @@ test('sélectionner du texte jusqu’en dehors ne ferme pas l’aide, dans un se
   }
 })
 
-test('derrière l’aide, la page ne défile pas', async ({ page }) => {
+test('derrière l’aide, la page ne défile pas', async ({ page, browserName }) => {
+  test.skip(browserName === 'webkit', 'Playwright ne simule pas la molette sous WebKit mobile (S628)')
   await page.getByTestId('ouvrir-aide').click()
   await expect(page.getByTestId('aide')).toBeVisible()
   const avant = await page.evaluate(() => window.scrollY)

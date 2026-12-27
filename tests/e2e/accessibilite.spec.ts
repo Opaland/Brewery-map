@@ -456,7 +456,8 @@ test('S391 (#338) : la première tabulation mène à la liste, en deux touches',
       premiere.evaluate((e) => {
         const r = e.getBoundingClientRect()
         const peinte = document.elementFromPoint(r.left + r.width / 2, r.top + 4)
-        return r.top >= 0 && peinte !== null && e.contains(peinte)
+        // Une fraction de pixel : Safari s'arrête entre deux (S628).
+        return r.top >= -1 && peinte !== null && e.contains(peinte)
       }),
     )
     .toBe(true)

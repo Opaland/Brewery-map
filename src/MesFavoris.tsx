@@ -1,3 +1,4 @@
+import { Groupe } from './Groupe'
 import { ouvrirAide } from './ouvrirAide'
 import { t } from './i18n'
 import { LienExterne } from './LienExterne'
@@ -109,8 +110,7 @@ export function MesFavoris({
   onCarnet,
 }: PropsFiltres) {
   return (
-    <fieldset className="depart" data-testid="mes-favoris">
-      <legend>{t('Mes favoris')}</legend>
+    <Groupe className="depart" testid="mes-favoris" titre={t('Mes favoris')}>
       <label className="case">
         <input
           type="checkbox"
@@ -159,7 +159,7 @@ export function MesFavoris({
           </button>
         </div>
       )}
-    </fieldset>
+    </Groupe>
   )
 }
 

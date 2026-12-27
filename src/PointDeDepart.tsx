@@ -66,7 +66,7 @@ export function PointDeDepart({ origine, onChange, departement, relocaliser = fa
   // Le focus après un geste qui change le bloc (S488) : « Changer » n'existe
   // qu'une fois le départ choisi, et « Effacer ce départ » disparaît avec lui.
   // Posé après le rendu qui suit le geste.
-  const bloc = useRef<HTMLFieldSetElement>(null)
+  const bloc = useRef<HTMLDivElement>(null)
   const focusApres = useRef<'changer' | 'bloc' | null>(null)
   useEffect(() => {
     const cible = focusApres.current
@@ -199,10 +199,10 @@ export function PointDeDepart({ origine, onChange, departement, relocaliser = fa
   return (
     // Focalisable par le code seulement : le focus y vient quand l'écran
     // redevient « Par où commencer ? » ; sa légende est alors lue.
-    <fieldset className={rienChoisi ? 'depart depart-a-choisir' : 'depart depart-choisi'} data-testid="depart" ref={bloc} tabIndex={-1}>
-      <legend>
+    <div role="group" aria-labelledby="depart-titre" className={rienChoisi ? 'depart depart-a-choisir' : 'depart depart-choisi'} data-testid="depart" ref={bloc} tabIndex={-1}>
+      <p id="depart-titre" className="groupe-titre">
         {rienChoisi ? t('Par où commencer ?') : t('Point de départ : {origine}', { origine: libelleOrigine(origine) }).replace(' :', '\u00a0:')}
-      </legend>
+      </p>
       {!rienChoisi && (
         <div className="depart-actions depart-changer">
           <button
@@ -309,6 +309,6 @@ export function PointDeDepart({ origine, onChange, departement, relocaliser = fa
           {precision}
         </p>
       )}
-    </fieldset>
+    </div>
   )
 }

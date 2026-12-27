@@ -22,10 +22,10 @@ test.describe('« autour de moi » (Léa)', () => {
   test('rien n’est demandé au chargement ; tout part du toucher du bouton', async ({ page }) => {
     await page.goto('/')
     // Rien de choisi : le bloc propose de commencer (demande de Cédric du 16/10).
-    await expect(page.getByTestId('depart').locator('legend')).toHaveText('Par où commencer ?')
+    await expect(page.getByTestId('depart').locator('.groupe-titre')).toHaveText('Par où commencer ?')
     await toucherDepart(page, 'autour-de-moi')
     // La commune la plus proche, calculée dans le téléphone (S21).
-    await expect(page.getByTestId('depart').locator('legend')).toHaveText(
+    await expect(page.getByTestId('depart').locator('.groupe-titre')).toHaveText(
       'Point de départ : votre position (près de Anse)',
     )
     const attendue = premiere({ lat: ANSE.latitude, lon: ANSE.longitude })
@@ -99,7 +99,7 @@ test.describe('« autour de moi » (Léa)', () => {
     await toucherDepart(page, 'autour-de-moi')
     await expect(page.getByTestId('compte')).toContainText('de votre position')
     await toucherDepart(page, 'autre-depart')
-    await expect(page.getByTestId('depart').locator('legend')).toHaveText('Par où commencer ?')
+    await expect(page.getByTestId('depart').locator('.groupe-titre')).toHaveText('Par où commencer ?')
     await expect(page.getByTestId('liste')).toHaveCount(0)
   })
 })
@@ -114,7 +114,7 @@ test.describe('localisation refusée', () => {
     await expect(page.getByTestId('localisation-erreur')).toContainText('Rien n’a changé')
     // Comment réautoriser, dit tout de suite (retour de Cédric du 16/10).
     await expect(page.getByTestId('localisation-erreur')).toContainText('réglages du navigateur')
-    await expect(page.getByTestId('depart').locator('legend')).toHaveText('Par où commencer ?')
+    await expect(page.getByTestId('depart').locator('.groupe-titre')).toHaveText('Par où commencer ?')
     // Un autre geste reste à portée (S488) : la liste vient.
     await page.getByTestId('partir-de-brignais').click()
     await expect(page.getByTestId('liste').getByRole('listitem').first()).toBeVisible()
@@ -126,7 +126,7 @@ test('partir d’une commune, plus loin que Brignais', async ({ page }) => {
   await sansTuiles(page)
   await page.goto('/')
   await choisirCommune(page, 'tarare', 'Tarare (69)')
-  await expect(page.getByTestId('depart').locator('legend')).toHaveText(
+  await expect(page.getByTestId('depart').locator('.groupe-titre')).toHaveText(
     'Point de départ : Tarare (69)',
   )
   await expect(page.getByTestId('liste').getByRole('listitem').first()).toContainText(
@@ -149,6 +149,6 @@ test.describe('sans départ choisi (S488)', () => {
     await expect(options.first()).toHaveText('Nantes (44)')
     await expect(options.first()).toHaveAttribute('aria-selected', 'true')
     await champ.press('Enter')
-    await expect(page.getByTestId('depart').locator('legend')).toHaveText('Point de départ : Nantes (44)')
+    await expect(page.getByTestId('depart').locator('.groupe-titre')).toHaveText('Point de départ : Nantes (44)')
   })
 })

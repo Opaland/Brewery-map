@@ -2,6 +2,9 @@ import { expect, test } from './position'
 import { attendreSuite, choisirCommune, sansTuiles, versLaCarte, versLaListe } from './reseau'
 
 /** S564 (#364, #471) : sur la carte, la forme dit la catégorie, pas la seule couleur. */
+// Sur l'écran plus court d'un iPhone 13, la carte est plus dézoomée et des
+// brasseries entrent dans un groupe : la même taille pour tous (S625, S628).
+test.use({ viewport: { width: 412, height: 839 } })
 test.beforeEach(async ({ page }) => {
   await sansTuiles(page)
   await page.goto('/')
@@ -54,9 +57,6 @@ test('CA5 : toucher le pictogramme choisit la brasserie ; la cible fait 26 px', 
 })
 
 test('CA6 : au centre de la commune de départ, le repère entoure le marqueur sans cacher son dessin', async ({ page }) => {
-  // Sur l'écran plus court d'un iPhone 13, la carte est plus dézoomée et la
-  // brasserie entre dans un groupe : la même taille pour tous (S625).
-  await page.setViewportSize({ width: 412, height: 839 })
   await versLaListe(page)
   await choisirCommune(page, 'La Palme', 'La Palme (11)')
   await versLaCarte(page)

@@ -3767,3 +3767,7 @@ Le bloc du départ passe de 234 à 76 px au plus une fois le choix fait. « Auto
 ## S619 — Une porte trop longue refuse le commit *(27/12)*
 
 La porte dépasse dix minutes, le délai du crochet : Claude Code laissait alors passer le commit, sans verdict. S617 est parti ainsi avec cinq tests rouges (un lien haut de 36 px au lieu de 44), corrigés ici. Le crochet se coupe maintenant de lui-même avant ce délai, et refuse.
+
+## S628 — Sur iPhone, les titres des cadres restent dans leur cadre *(27/12, #250)*
+
+Safari pose la légende d'un `fieldset` en grille ou en `flex` sur le bord du cadre : depuis S642, le départ choisi n'y tenait plus sur une ligne. Vu dans une capture du job WebKit. Les cinq cadres de réglages deviennent des groupes nommés (`src/Groupe.tsx`), et un test interdit le retour du `fieldset`. Les autres échecs de Safari et Firefox venus de S642 tenaient aux tests.

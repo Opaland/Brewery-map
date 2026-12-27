@@ -168,14 +168,14 @@ test.describe('les réglages gardés', () => {
     await attendreGarde(page, { rayonKm: 55, depart: { type: 'autour' } })
     await context.clearPermissions()
     await page.reload()
-    await expect(page.getByTestId('depart').locator('legend')).toHaveText('Par où commencer ?')
+    await expect(page.getByTestId('depart').locator('.groupe-titre')).toHaveText('Par où commencer ?')
     // Attente voulue : une demande de position partie à l'ouverture aurait le
     // temps d'échouer et de s'afficher (une absence, sur une fenêtre de temps).
     await page.waitForTimeout(1000)
     // Aucune demande partie : ni erreur de localisation, ni bouton en cours.
     await expect(page.getByTestId('localisation-erreur')).toHaveCount(0)
     await expect(page.getByTestId('autour-de-moi')).toHaveText('Autour de moi')
-    await expect(page.getByTestId('depart').locator('legend')).toHaveText('Par où commencer ?')
+    await expect(page.getByTestId('depart').locator('.groupe-titre')).toHaveText('Par où commencer ?')
     // Le choix n'est pas perdu pour autant (revue code S21 : il était effacé
     // du stockage à l'ouverture), et l'écran dit comment le reprendre.
     await expect(page.getByTestId('depart-reprendre')).toHaveText(
@@ -203,13 +203,13 @@ test.describe('les réglages gardés', () => {
     await expect(page.getByTestId('carnet-entree')).toHaveCount(1)
     await page.getByTestId('confirmer-effacer').click()
     // Les réglages d'origine : aucun départ choisi (S488).
-    await expect(page.getByTestId('depart').locator('legend')).toHaveText('Par où commencer ?')
+    await expect(page.getByTestId('depart').locator('.groupe-titre')).toHaveText('Par où commencer ?')
     await expect(page.getByTestId('annonce')).toHaveText(/effacés de cet appareil/)
     // Effacé veut dire absent, pas réécrit avec les valeurs par défaut.
     await page.waitForTimeout(500)
     expect(await lireGarde(page)).toBeUndefined()
     await page.reload()
-    await expect(page.getByTestId('depart').locator('legend')).toHaveText('Par où commencer ?')
+    await expect(page.getByTestId('depart').locator('.groupe-titre')).toHaveText('Par où commencer ?')
     await page.getByTestId('partir-de-brignais').click()
     await expect(page.getByTestId('compte')).toContainText('30 km de Brignais')
     await expect(page.getByTestId('mes-favoris')).toContainText('mes favoris (0)')
@@ -412,7 +412,7 @@ test('deux onglets : « tout effacer » dans l’un n’est pas défait par l’
   await page.getByTestId('confirmer-effacer').click()
   await expect(page.getByTestId('annonce')).toContainText('effacés')
   // L'autre onglet suit : ses réglages reviennent aux défauts, sans réécrire.
-  await expect(autre.getByTestId('depart').locator('legend')).toHaveText('Par où commencer ?')
+  await expect(autre.getByTestId('depart').locator('.groupe-titre')).toHaveText('Par où commencer ?')
   const relu = await context.newPage()
   await relu.goto('/')
   await relu.getByTestId('partir-de-brignais').click()

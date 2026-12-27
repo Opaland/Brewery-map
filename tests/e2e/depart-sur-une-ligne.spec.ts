@@ -1,4 +1,4 @@
-import { type Locator } from '@playwright/test'
+import { type Locator, type Page } from '@playwright/test'
 import { expect, test } from './position'
 import { sansTuiles } from './reseau'
 
@@ -18,15 +18,18 @@ for (const largeur of [360, 390, 1280]) {
     await page.setViewportSize({ width: largeur, height: 740 })
     await page.goto('/')
     const bloc = page.getByTestId('depart')
-    await expect(bloc.locator('legend')).toHaveText('Point de départ : Brignais (69)')
+    await expect(bloc.locator('.groupe-titre')).toHaveText('Point de départ : Brignais (69)')
     await expect(page.getByRole('button', { name: 'Changer le point de départ' })).toHaveAttribute('aria-expanded', 'false')
     await expect(page.getByTestId('depart-choix')).toBeHidden()
     const boite = await bloc.boundingBox()
     expect(boite?.height).toBeLessThanOrEqual(76)
     // Le nom et le bouton se partagent la rangée, sans se couvrir.
-    const [nom, bouton] = await Promise.all([bloc.locator('legend').boundingBox(), page.getByTestId('changer-depart').boundingBox()])
+    const [nom, bouton] = await Promise.all([bloc.locator('.groupe-titre').boundingBox(), page.getByTestId('changer-depart').boundingBox()])
     if (nom === null || bouton === null) throw new Error('rangée absente')
     expect(nom.x + nom.width).toBeLessThanOrEqual(bouton.x)
+    // Dans le cadre, pas posé sur son bord : Safari l'y mettait (S628).
+    expect(nom.y).toBeGreaterThan((boite?.y ?? Infinity) + 2)
+    expect(Math.abs(nom.y + nom.height / 2 - bouton.y - bouton.height / 2)).toBeLessThanOrEqual(4)
     expect(bouton.height).toBeGreaterThanOrEqual(44)
   })
 }
@@ -35,7 +38,7 @@ test('CA1 : à 320 px et 200 % de texte, « Changer » passe sous le nom sans le
   await page.setViewportSize({ width: 320, height: 740 })
   await page.goto('/')
   await page.addStyleTag({ content: 'html { font-size: 200% !important; }' })
-  const nom = page.getByTestId('depart').locator('legend')
+  const nom = page.getByTestId('depart').locator('.groupe-titre')
   const bas = async () => ((await nom.boundingBox())?.y ?? 0) + ((await nom.boundingBox())?.height ?? 0)
   await expect.poll(async () => ((await page.getByTestId('changer-depart').boundingBox())?.y ?? 0) - (await bas())).toBeGreaterThanOrEqual(0)
   // Aucun mot plus large que le nom ne déborde.
@@ -72,7 +75,7 @@ test('CA4 : une commune choisie replie le bloc, le focus sur « Changer »', asy
   await page.getByTestId('changer-depart').click()
   await page.getByTestId('commune-depart').fill('Lyon')
   await page.getByRole('option', { name: 'Lyon (69)', exact: true }).click()
-  await expect(page.getByTestId('depart').locator('legend')).toHaveText('Point de départ : Lyon (69)')
+  await expect(page.getByTestId('depart').locator('.groupe-titre')).toHaveText('Point de départ : Lyon (69)')
   await expect(page.getByTestId('depart-choix')).toBeHidden()
   await expect(page.getByTestId('changer-depart')).toBeFocused()
 })
@@ -83,14 +86,23 @@ test.describe('avec la position', () => {
     await page.goto('/')
     await page.getByTestId('changer-depart').click()
     await page.getByTestId('autour-de-moi').click()
-    await expect(page.getByTestId('depart').locator('legend')).toContainText('Lyon')
+    await expect(page.getByTestId('depart').locator('.groupe-titre')).toContainText('Lyon')
     await expect(page.getByTestId('depart-choix')).toBeHidden()
     await expect(page.getByTestId('localisation-precision')).toBeVisible()
     await expect(page.getByTestId('changer-depart')).toBeFocused()
   })
 })
 
+/** Un refus, le même pour tous : Firefox sans autorisation pose la question et n'en revient pas (S628). */
+const refuser = (page: Page) =>
+  page.addInitScript(() => {
+    navigator.geolocation.getCurrentPosition = (_ok, ko) => {
+      ko?.({ code: 1, message: 'refus', PERMISSION_DENIED: 1, POSITION_UNAVAILABLE: 2, TIMEOUT: 3 })
+    }
+  })
+
 test('CA5 : localisation refusée, le bloc reste déplié avec son message', async ({ page }) => {
+  await refuser(page)
   await page.goto('/')
   await page.getByTestId('changer-depart').click()
   await page.getByTestId('autour-de-moi').click()
@@ -102,11 +114,12 @@ test('CA5 : localisation refusée, le bloc reste déplié avec son message', asy
 test.describe('première visite', () => {
   test.use({ depart: 'aucun' })
   test('CA4 : un départ pris hors du bloc le replie, même après un refus ou une ville proposée', async ({ page }) => {
+    await refuser(page)
     await page.goto('/')
     await page.getByTestId('autour-de-moi').click()
     await expect(page.getByTestId('localisation-erreur')).toBeVisible()
     await page.getByTestId('partir-de-brignais').click()
-    await expect(page.getByTestId('depart').locator('legend')).toHaveText('Point de départ : Brignais (69)')
+    await expect(page.getByTestId('depart').locator('.groupe-titre')).toHaveText('Point de départ : Brignais (69)')
     await expect(page.getByTestId('depart-choix')).toBeHidden()
   })
 })

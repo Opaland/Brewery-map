@@ -157,7 +157,7 @@ test('un départ gardé à l’ancien format hors de la région est relu à l’
   const liberer = await retenirLaSuite(page)
   await page.reload()
   // Vergisson n'est pas encore lisible : aucun départ, plutôt que Brignais (S488).
-  await expect(page.getByTestId('depart').locator('legend')).toHaveText('Par où commencer ?')
+  await expect(page.getByTestId('depart').locator('.groupe-titre')).toHaveText('Par où commencer ?')
   liberer()
   await expect(page.getByText(/Distance maximale depuis Vergisson/)).toBeVisible()
 })

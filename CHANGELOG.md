@@ -50,6 +50,7 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 
 #### Nouveauté bug
 
+- S628 : sur iPhone, le point de départ choisi et « Changer » tiennent sur une ligne, et le titre des cadres de réglages reste dans son cadre au lieu d'être posé sur le bord.
 - S624 : un jour que la source dit ouvert, sans donner d'heures, n'est plus annoncé « pas précisé » : la fiche le dit ouvert, puis donne la prochaine heure connue.
 
 - S608 : chercher « Nice », « Rennes » ou « Alès » ne ramène plus les brasseries de Denicé, de Varennes ou de Malestroit.
