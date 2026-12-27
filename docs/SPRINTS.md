@@ -3629,3 +3629,7 @@ Lot `curation/s573-sur-place.json` : 27 fiches quittent « À confirmer » (344 
 317), cinq gagnent leurs horaires, une brasserie est fermée (Kanaha Beer).
 Chaque catégorie tient à une phrase du site de la brasserie, relue par
 `controler` ; les visites sur réservation seulement restent « À confirmer ».
+
+## S574 — Aucun lien de la carte ne mène à un site de jeux d'argent *(27/12, délégation du 26/12 ; `docs/stories/S574.md`)*
+
+Treize points OpenStreetMap citaient un nom de domaine abandonné par la brasserie, puis repris : casinos, textes truffés de liens de casino, domaines en vente ou vides, une boutique de bottes. Le point reste, le lien part (`src/core/sites-detournes.ts`), et une réextraction ne le ramène pas. `npx tsx outils/liens-detournes.ts` relit les 1 063 hôtes cités et désigne ; un humain décide. Deux désignés sont de vraies brasseries : La Géromoise, près du casino de Gérardmer, et la Bière Bio des Monts d'Or (bieresbio.fr), dont la page porte des liens cachés mais reste la sienne.

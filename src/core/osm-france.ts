@@ -7,6 +7,7 @@ import { BRIGNAIS, distanceKm } from './distance'
 import { MOTIF_DEPARTEMENT, type Brasserie } from './schema'
 import { departementDuCodePostal } from './code-postal'
 import { estLienWeb } from './lien'
+import { siteAGarder } from './sites-detournes'
 
 /**
  * Toute la France (S25, demande de Cédric du 16/10 : « ouvrir toute la
@@ -451,7 +452,9 @@ export function retirerCeQuiADesFiches(
     retirees.push({ osm, nom, fiche })
     return false
   })
-  return { couche: { ...couche, brasseries: gardees }, retirees }
+  // S574 : un domaine racheté par un casino perd son lien, le point reste.
+  const sansDetournes = gardees.map((b): typeof b => [b[0], b[1], b[2], b[3], b[4], b[5], b[6], siteAGarder(b[7]), b[8]])
+  return { couche: { ...couche, brasseries: sansDetournes }, retirees }
 }
 
 /**

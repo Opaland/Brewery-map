@@ -35,6 +35,7 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 
 #### Nouveauté bug
 
+- S574 : treize liens de la carte menaient à un casino en ligne, à un domaine à vendre ou à une boutique de bottes (noms de domaine abandonnés par la brasserie, puis repris) ; ils sont retirés, les points restent.
 - S553 : un favori, une visite, une note ou un lien partagé posés sur un point OpenStreetMap devenu une fiche suivent la fiche (« Météor » est devenu « Brasserie Meteor ») ; 205 noms suivis.
 - S556 : « Beer Company » (Nice) revient sur la carte : elle avait été prise pour une autre brasserie, à 7 km.
 - S551 : onze fiches dont la source ne répondait plus en citent une qui répond : Co-Hop, Kamris, La Boussole, Les Trois Clochers, L'Orge Folle, Baya, L'Escource, Brasserie du Pilat, AERoFAB, Domaine du Manchot, La Stour.
@@ -50,9 +51,8 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 
 - S570 : `outils/contacts-du-site.ts` lit les téléphones sans agent ; `controler` lit douze sites à la fois (119 lignes en 20 secondes, plus de deux minutes avant).
 - S559 : les textes anglais (22 Ko compressés) ne se téléchargent plus que pour un navigateur en anglais ; le premier écran passe de 208 à 186 Ko, budget abaissé à 205 000 octets. Un fichier de l'application déjà gardé par l'appareil s'ouvre sans attendre le réseau.
-- S555 : la CI ne lance plus qu'un run par PR, au lieu de deux identiques.
 - S623 : dans le choix d'une commune, l'aide ne dit plus « Entrée cherche dans toute la France » quand une commune est déjà active ; un avertissement de GitHub sur un run vert reste au journal.
-- S621 : un seul run de CI par envoi sur une PR, au lieu de deux ; Safari et Firefox, informatifs, seulement sur `main` ; au démarrage, un run en file n'est plus dit « en échec ».
+- S555, S621 : un seul run de CI par envoi sur une PR, au lieu de deux ; Safari et Firefox, informatifs, seulement sur `main` ; au démarrage, un run en file n'est plus dit « en échec ».
 - S620 : un lancement de l'IA garde une seule date et refuse, avant tout appel, un second lancement le même jour ; la vérification de l'âge est lue comme par un navigateur, redirection vers « www. » comprise ; « vente à la ferme » n'est plus lu « fermé ».
 - S510 : dans un worktree, la porte avant commit juge ce worktree ; elle jugeait le dossier d'origine.
 - S489 : l'état de reprise de `CLAUDE.md` ne garde que l'état courant ; pas de story pour une relance de département qui ne livre que des données.
