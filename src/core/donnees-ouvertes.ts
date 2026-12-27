@@ -237,7 +237,7 @@ export function pageDesDonnees(fiches: readonly Brasserie[]): string {
 </ul>
 <h2>Licence</h2>
 <p>Ces fichiers sont sous <a href="${LICENCE.url}" rel="noopener noreferrer">Open Database License (ODbL) 1.0</a>, et le contenu de chaque fiche sous Database Contents License (DbCL) 1.0 : vous pouvez les copier, les modifier et les redistribuer, à trois conditions. Citer « ${echapper(ATTRIBUTION)} » ; garder sous ODbL une base dérivée rendue publique ; ne pas la verrouiller.</p>
-<p>OpenStreetMap est cité parce qu’une partie des brasseries a été repérée grâce à lui. Une information reprise d’une source garde les droits de cette source. Les points OpenStreetMap que l’application montre à part, non vérifiés, ne sont pas dans ces fichiers : ils se prennent à leur source.</p>
+<p>OpenStreetMap est cité parce qu’une partie des brasseries a été repérée grâce à lui. Une information reprise d’une source garde les droits de cette source. Les points OpenStreetMap que l’application ajoute à sa liste, non vérifiés, ne sont pas dans ces fichiers : ils se prennent à leur source.</p>
 <h2>Ce que les fichiers ne disent pas</h2>
 <ul>
 <li>Aucun numéro de téléphone : il se lit sur la fiche de chaque brasserie. Dans une note, un numéro cité est remplacé par « [numéro : voir la fiche] ».</li>

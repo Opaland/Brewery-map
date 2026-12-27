@@ -23,7 +23,7 @@ est dans `docs/SPRINTS.md` (un paragraphe par sprint), `CHANGELOG.md`,
 | Où en sont l'application et les fiches | `docs/ETAT.md` |
 | Ce que Cédric a décidé, mot pour mot | `docs/DECISIONS.md` |
 | La routine du matin, un département par jour | `docs/APPRENTISSAGES.md`, puis `docs/ROUTINE.md` (son état y est) |
-| Le backlog autonome, un jour sur deux, et son ordre | `docs/BACKLOG-AUTONOME.md` |
+| Le backlog autonome, tous les jours, et son ordre | `docs/BACKLOG-AUTONOME.md` |
 | Ce qui reste à faire, sprint par sprint | `BACKLOG.md`, et les issues ouvertes |
 | PR, CI, merge et déploiement dans une session cloud | `docs/REPRISE-CLOUD.md` |
 | Reprendre sur le PC fixe sous Windows | `docs/REPRISE-POWERSHELL.md` |

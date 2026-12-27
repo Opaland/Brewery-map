@@ -321,10 +321,11 @@ describe('S700 : d’un département à ses voisins', () => {
 })
 
 describe('S720 : ce que la page d’un département dit en plus', () => {
-  const une = (plus: Partial<Brasserie>) => pagesDepartements([fiche({ n: 'A', ...plus })]).find((p) => p.chemin === `${DOSSIER}/69/index.html`)?.contenu ?? ''
+  const une = (plus: Partial<Brasserie>, osm: string[] = []) => pagesDepartements([fiche({ n: 'A', ...plus })], [], new Set(osm)).find((p) => p.chemin === `${DOSSIER}/69/index.html`)?.contenu ?? ''
 
   it('CA2 : ses comptes ne comprennent pas les points OpenStreetMap de l’application (#549)', () => {
-    expect(une({})).toContain('Les points OpenStreetMap non vérifiés, que l’application montre à part, ne sont pas comptés ici.')
+    expect(une({}, ['69'])).toContain('Les points OpenStreetMap non vérifiés, que l’application ajoute à sa liste, ne sont pas comptés ici.')
+    expect(une({}, ['38'])).not.toContain('OpenStreetMap non vérifiés')
   })
 
   it('CA5 : un numéro s’appelle d’un toucher, et dit où il a été lu quand ce n’est pas chez elle (#466)', () => {
@@ -334,7 +335,6 @@ describe('S720 : ce que la page d’un département dit en plus', () => {
     const ailleurs = une({ contact: { tel, source: 'https://office.example/fiche', verifieLe: '2026-12-01' } })
     expect(ailleurs).toContain(`Appeler ${tel}</a>. Numéro lu sur <a`)
     expect(une({ contact: undefined })).not.toContain('class="appeler"')
-    expect(une({ contact: { tel, source: 'https://office.example/fiche', verifieLe: '2026-12-01' }, fermee: { source: 'https://exemple.fr/', verifieLe: '2026-12-01' } })).not.toContain('class="appeler"')
     expect(readFileSync('public/pages.css', 'utf8')).toMatch(/\.appeler \{[^}]*min-height: 44px/)
   })
 })

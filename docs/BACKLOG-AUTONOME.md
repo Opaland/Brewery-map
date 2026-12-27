@@ -1,14 +1,12 @@
 # Backlog autonome, tous les jours
 
 Demande de Cédric du 23/11, mot pour mot : « met en place un backlog autonome
-complete tout les 2 jours (comme Sentier) ». Le modèle est la routine de
-Sentiers (`Opaland/Rando-generator`, « Sentiers — backlog autonome (1 jour
-sur 2) », `docs/PLAN_AGENTIQUE_16_10.md`) : à chaque déclenchement, un seul
-item codable du backlog, traité de bout en bout.
+complete tout les 2 jours (comme Sentier) ». Depuis le 27/12, sa demande la
+rend **quotidienne**, avec un quota par taille (ci-dessous).
 
-Une tâche planifiée, « Backlog autonome (1 jour sur 2) », s'en charge. Elle
-fire dans la même session que « Département du jour », un jour sur deux à
-13 h 23 (heure de Paris), à l'écart de la routine du matin (7 h 47).
+La tâche planifiée « Backlog autonome (tous les jours) » s'en charge : elle
+fire dans la même session que « Département du jour », à 13 h 23 (heure de
+Paris), à l'écart de la routine du matin (7 h 47).
 
 **À lire en premier, comme la routine** : `docs/APPRENTISSAGES.md`, puis ce
 fichier, puis les notifications.
@@ -181,7 +179,7 @@ Ordre : après #322, un item par déclenchement. D'abord les défauts réparable
 | 16 | #345 (D6) | aide en un seul endroit |
 | 17 | #346 (D7) | ordinateur en trois zones |
 
-Au rythme d'un item tous les deux jours, il faut environ un mois. Les plus gros (D3, D5, D6) peuvent demander deux déclenchements : la story le dit, et le premier livre une partie utile seule.
+Estimation du 02/12, au rythme d'alors (un item sur deux jours) : un mois. Les plus gros (D3, D5, D6) peuvent demander deux déclenchements : la story le dit, et le premier livre une partie utile seule.
 
  (à revérifier à chaque déclenchement)
 
