@@ -43,8 +43,10 @@ pourquoi.
   « ouvert » ou « fermé maintenant », une promesse que la source ne fait pas.
   Parade : les heures vont dans la note, avec « sur rendez-vous » en tête.
 - **Un prix à la bouteille dans un restaurant n'est pas une vente à emporter**
-  (20/11, La Vacqueroise) ; un bar sans vente dite reste en catégorie 0, faute
-  de « pas de vente à emporter » écrit (catégorie 4). Parade : chercher une
+  (20/11, La Vacqueroise) ; un bar de brasserie dont la source dit qu'on y
+  boit, sans citer de vente à emporter, passe en catégorie 4 (règle de Cédric du
+  26/12 ; avant, il restait en 0). Une page « Boutique » du site suffit à en
+  douter (KM5, 27/12). Parade : chercher une
   phrase qui dit « à emporter », « boutique » ou « vente » avant la catégorie 1.
 - **Un agent peut inventer un lieu à partir d'un jeu de mots** (20/11, « Canal
   du demi » devenu « au bord du canal du Midi »). Parade : chaque mot de lieu de
@@ -256,8 +258,9 @@ pourquoi.
   l'étiquette « affiche aux visiteurs » a fait rougir `carnet.spec.ts:145`, qui
   refuse `/visit/i` pour qu'aucune date de visite ne parte). Parade : avant de
   changer un texte du signalement ou du partage, lancer ce test e2e.
-- **Une PR a deux runs** : attendre les deux lignes `porte` et les deux
-  `visuel` avant de merger (§7bis). `navigateurs (firefox)` et
+- **Une PR a un run depuis S555** (deux avant le 27/12) : attendre `porte` et
+  `visuel` avant de merger (§7bis). Une PR en conflit avec `main` n'a aucun
+  run : fusionner `main` d'abord. `navigateurs (firefox)` et
   `navigateurs (webkit)` sont informatifs et rouges partout (#250).
 - **Après un merge en squash**, repartir de `origin/main` (`git checkout -B`)
   avant le travail suivant.
@@ -336,8 +339,8 @@ pourquoi.
   d'approbation », et la protection de `main` ne compte pas les lignes
   `porte` et `visuel` d'un run lancé à la main (« 2 of 2 required status
   checks are expected »). Parade : pousser ensuite un vrai commit de la
-  branche (la suite du sprint, ou ce qui reste à écrire), qui relance les
-  runs `push` et `pull_request` ; jamais de commit vide, et ne pas
+  branche (la suite du sprint, ou ce qui reste à écrire), qui relance le
+  run `pull_request` ; jamais de commit vide, et ne pas
   approuver le run à la place de Cédric.
 
 - **Un fichier écrit par l'IA, validé contre les données du jour, rougit à la

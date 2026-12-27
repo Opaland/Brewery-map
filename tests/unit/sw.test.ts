@@ -221,6 +221,20 @@ describe('le service worker', () => {
     expect(await sw.contenu.get('https://exemple.fr/assets/Carte-DqKXCFIK.js')?.text()).toBe('// carte gardée')
   })
 
+  it('S559 : un fichier haché en cache est rendu sans réseau ni attente ; sans copie, il vient du réseau et reste', async () => {
+    const demandes: string[] = []
+    const sw = charger((url) => {
+      demandes.push(url)
+      return url.includes('/en-') ? new Promise<Response>(() => undefined) : Promise.resolve(new Response('// reçu'))
+    })
+    sw.contenu.set('https://exemple.fr/assets/en-CwHJy9en.js', new Response('// anglais'))
+    // Le réseau est muet : seule une réponse sans lui peut finir ici.
+    expect(await (await sw.demander('https://exemple.fr/assets/en-CwHJy9en.js'))?.text()).toBe('// anglais')
+    expect(demandes).toEqual([])
+    expect(await (await sw.demander('https://exemple.fr/assets/Carte-DqKXCFIK.js'))?.text()).toBe('// reçu')
+    expect(await sw.contenu.get('https://exemple.fr/assets/Carte-DqKXCFIK.js')?.text()).toBe('// reçu')
+  })
+
   it('relit toujours au serveur un fichier sans empreinte, même présent dans une version précédente', async () => {
     const demandes: string[] = []
     const sw = charger((url) => {

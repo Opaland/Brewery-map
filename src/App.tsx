@@ -51,6 +51,7 @@ import { MotDuMois } from './MotDuMois'
 import { lireRaccourci } from './core/raccourcis'
 import { t } from './i18n'
 import { LienExterne } from './LienExterne'
+import { favorisSuivis, notesSuivies, visitesSuivies, type NomsDevenus } from './core/noms-devenus'
 import { ficheDuLien } from './core/partage'
 import { texteProche } from './core/proches'
 import { etatDeFiche, ficheDeLEtat, gesteHistorique } from './core/retour'
@@ -235,7 +236,7 @@ const TESTID_MOMENT: Readonly<Record<Quand, string>> = {
 
 /** Les visites reçues d'un autre onglet, relues par les mêmes règles que le stockage. */
 
-type Couche = { brasseries: readonly Brasserie[]; extrait: string } | null
+type Couche = { brasseries: readonly Brasserie[]; extrait: string; devenus: NomsDevenus } | null
 
 export function App({
   stockage,
@@ -855,6 +856,30 @@ export function App({
   // Le carnet compte ce qu'on peut voir : une visite d'une brasserie OSM,
   // couche décochée, ne gonfle pas le nombre (revue adverse S35).
   const nomsCherches = useMemo(() => new Set(cherchees.map((b) => b.n)), [cherchees])
+  // Un point OpenStreetMap devenu une fiche a changé de nom (S553) : ce que
+  // la personne avait gardé, et le lien qu'on lui a envoyé, suivent.
+  const actuels = useMemo(
+    () => (osm.etat === 'pret' ? new Map(Object.entries(osm.devenus)) : undefined),
+    [osm],
+  )
+  // Pendant le rendu plutôt qu'après : l'écran ne montre jamais l'ancien nom
+  // comme disparu. Une seconde passe ne change rien (plus aucun ancien nom,
+  // donc les mêmes listes), donc le rendu se stabilise.
+  if (actuels !== undefined && actuels.size > 0) {
+    const f = favorisSuivis(favoris, actuels)
+    const v = visitesSuivies(visites, actuels)
+    const n = notesSuivies(notes, actuels)
+    if (f !== favoris) setFavoris(f)
+    if (v !== visites) setVisites(v)
+    if (n !== notes) setNotes(n)
+    const ouverte = selection === null ? undefined : actuels.get(selection)
+    if (ouverte !== undefined) setSelection(ouverte)
+    const liee = ficheOuverte === undefined ? undefined : actuels.get(ficheOuverte)
+    if (liee !== undefined) {
+      setFicheOuverte(liee)
+      if (texte === ficheOuverte) setTexte(liee)
+    }
+  }
   const orphelins = osm.etat === 'pret' && suite.etat === 'pret' ? favoris.filter((f) => !nomsConnus.has(f)) : []
   const nbFavorisConnus = favoris.length - orphelins.length
   // Les visites et notes d'une fiche renommée ou retirée : dites, et

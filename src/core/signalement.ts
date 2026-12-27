@@ -1,4 +1,4 @@
-import { TYPES_BIERE } from './bieres'
+import { TYPES_BIERE, typeADire } from './bieres'
 import { CATEGORIES } from './categories'
 import { numerosAppelables, phraseConfiance } from './fiche'
 import type { Brasserie } from './schema'
@@ -76,7 +76,8 @@ const PRECISION: Readonly<Record<Brasserie['coordPrecision'], string>> = {
 /** « La Houblonnée (IPA) », « Blonde » : le libellé et le type, comme la fiche ; le type seul quand la bière n'a pas de nom. */
 function biereAffichee(x: Brasserie['beers'][number]): string {
   const type = TYPES_BIERE.find((t) => t.type === x.type)?.libelle ?? x.type
-  return x.libelle === undefined ? type : `${x.libelle} (${type})`
+  if (x.libelle === undefined) return type
+  return x.type === 'autre' || typeADire(x) ? `${x.libelle} (${type})` : x.libelle
 }
 
 /** Les `dites` premières bières, puis combien d'autres la fiche affiche : jamais un nom coupé. */
@@ -137,7 +138,7 @@ export function lienSignalement(b: Brasserie): string {
         : [
           `- Ce que la fiche affiche sur la source ci-dessus : « ${phraseConfiance(
             // Le fuzz (S282) passe des fiches hors schéma : une note absente ne doit pas tout faire tomber.
-            { conf: b.conf, note: typeof b.note === 'string' ? b.note : '', contact: b.contact, cat: b.cat },
+            { conf: b.conf, note: typeof b.note === 'string' ? b.note : '', contact: b.contact, cat: b.cat, src: typeof b.src === 'string' ? b.src : '' },
             'fr',
           )} »`,
           ]),

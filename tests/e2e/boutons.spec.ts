@@ -1,4 +1,8 @@
+import { readFileSync } from 'node:fs'
 import type { Locator } from '@playwright/test'
+import { enActivite } from '../../src/core/activite'
+import { numerosAppelables } from '../../src/core/fiche'
+import type { Brasserie } from '../../src/core/schema'
 import { expect, test } from './position'
 import { ouvrirFiltres, ouvrirRepliFinal, sansTuiles } from './reseau'
 
@@ -52,8 +56,13 @@ test('S463 (CA2) : les boutons principaux ont une seule allure, au cuivre', asyn
   // Une fiche dont la note cite un numéro : le bouton « Appeler » en bloc (S382).
   const rayon = page.getByTestId('rayon')
   await rayon.fill((await rayon.getAttribute('max')) ?? '')
-  await page.getByTestId('recherche').fill('Brasserie Étienne')
-  await page.locator('button.ligne[data-nom="Brasserie Étienne"]').click()
+  // Lue dans `data/` : celle qui était écrite ici a reçu un téléphone vérifié (S570).
+  const fiches = JSON.parse(readFileSync('data/breweries.json', 'utf8')) as Brasserie[]
+  const citee = fiches.find((b) => enActivite(b) && b.contact?.tel === undefined && numerosAppelables(b.note).length > 0)
+  expect(citee, 'une fiche dont seule la note cite un numéro').toBeDefined()
+  const nom = citee?.n ?? ''
+  await page.getByTestId('recherche').fill(nom)
+  await page.locator(`button.ligne[data-nom="${nom}"]`).click()
   await ouvrirRepliFinal(page)
   const boutons = {
     'Autour de moi': page.getByTestId('autour-de-moi'),

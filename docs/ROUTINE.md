@@ -41,7 +41,7 @@ compléter les fiches existantes (téléphones, horaires, bières).
 6. **Appliquer, mettre les chiffres à jour, ouvrir la PR** qui liste chaque
    fiche ; la CI tourne.
 7. **Décider** :
-   - CI verte (`porte` et `visuel`, deux runs chacun) et aucune case
+   - CI verte (`porte` et `visuel`, un run depuis S555) et aucune case
      ouverte : merger, vérifier le déploiement et la sonde ; le département
      est **terminé** ; demain, le département suivant de la file.
    - Sinon : le département **reste en cours** ; noter ce qui bloque dans

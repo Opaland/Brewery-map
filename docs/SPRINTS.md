@@ -3507,6 +3507,46 @@ Sur une fiche en activité « À confirmer », une phrase et un lien « Complét
 
 Réponse de Cédric du 26/12, « Oui, `id` figé ». Chaque fiche de `data/` porte un `id` (département, commune, nom : « 69-brignais-ninkasi-brignais »), donné aux 978 fiches par le lot `curation/s490-identifiants.json` et son accord, que la garde rejoue ; une fiche nouvelle reçoit le sien en entrant (`appliquerLot`, suffixe si l'`id` est pris) ; une proposition qui change un `id` existant est refusée, et un lot d'identifiants ne compte pas ses fiches comme revues. Le schéma le laisse facultatif (le fichier du 15/10 n'en a pas), le build l'exige. La page d'une brasserie passe de `brasseries/<nom>/` à `brasseries/<id>/` : les adresses publiées le 26/12 changent une fois. Les données ouvertes (S408) le publient (`id`), et leur page dit qu'il ne change pas. L'application ne le lit pas encore : le découpage ne le lui envoie pas, le premier écran ne grossit pas. Suite : le carnet et le lien d'une fiche par l'`id` (S491), puis le renommage par lot. Story : `docs/stories/S492.md`.
 
+## S493 — Onze « À confirmer » où l'on boit sur place *(27/12, règle de Cédric du 26/12)*
+
+Lot `curation/s493-sur-place.json` : 101 « À confirmer » lus un par un sur la source déjà notée, onze retenus. Neuf passent en « Consommer sur place seulement » (la source dit qu'on y boit, et ne cite pas la vente à emporter), deux en « Acheter et consommer sur place » (Uncle, Jumie : la source cite le bar et la boutique). Chaque extrait relu sur la page brute. `docs/DONNEES.md` dit la règle du 26/12 pour la catégorie 4. Laissées « À confirmer », faute de phrase nette : La Tuf (on ne sait pas où la bière est brassée), KM5 Bière (son site a une page « Boutique »), Buvett, Longue Vie, l'Hermine, L'Âne Doré, La Déviation, La Camaraderie, Chromatique, BDQ, Séranne, Abracada'Brasserie.
+
+## S552 — `controler` relit l'extrait d'une proposition *(27/12, raté du jour)*
+
+Le lot `s493-sur-place` passait `controler` « sans écart » avec un extrait absent de sa page (Brass.Art : la page écrit « N ous », lettrine à part) : pour une proposition, l'outil ne vérifiait que le statut de la page ; l'extrait ne se relisait que pour une fiche nouvelle (S247) et les lots de Claude. `ecartDExtrait` (`src/core/curation.ts`) le relit sur les pages des sources de chaque proposition, citation par citation. Ne se jugent pas : une proposition qui ne donne qu'un `id`, une source en JSON (IGN, SIRENE), une grille de Claude (revue adverse : le premier jet les faisait rougir à tort). Story : `docs/stories/S552.md`.
+
+## S550 — Les sources déjà notées, relues sans agent *(27/12, revue stratégique, chantier C)*
+
+`npx tsx outils/recontrole.ts --ecrire` relit une fois chaque source de `data/` (931 adresses, un hôte à la fois, par `lirePageAvec` : comptée, sans refus contourné) et écrit `curation/RECONTROLE.md` : les fiches dont la source est introuvable, muette, en panne, refusée à l'outil, ou lue sans nommer la brasserie (au moins un mot propre du nom, sans accents ni casse ; seuil de présentation, écrit dans `outils/recontrole-regles.ts`). Premier passage, le 27/12 : 862 fiches sur 935 dont la source se lit et nomme la brasserie ; 16 introuvables (dont cinq de l'office de l'Ariège), 3 injoignables, 8 sans le nom, 7 en panne, 38 refusées, une réponse 202. Revue adverse : huit trouvailles traitées (entité hors d'Unicode, PDF et 202 non jugés, entités et textes de remplacement lus, mots courts cherchés entiers, fiches non jugées comptées, « www. » même hôte, cellules échappées). Rien ne change dans `data/` : le rapport dit quoi relire en premier. Le numéro S550 est pris loin des autres sessions du jour. Story : `docs/stories/S550.md`.
+
+## S551 — Onze sources mortes remplacées *(27/12, règle de Cédric du 21/10)*
+
+Lot `curation/s551-sources-mortes.json`, tiré du rapport de S550 : 19 fiches dont la source était introuvable ou muette, relues par deux agents ; onze citent une page qui répond, l'extrait relu par `controler` (S552). Seule `src` change, sauf deux notes (Domaine du Manchot, Brasserie La Stour) qui citaient l'ancienne page. Restent sans source qui réponde : Two Hats Brewing (fermeture possible, sources contradictoires), La Grange du Seigneur (site en panne), La Dinardaise, La Val Heureuse, Fabrik2Bulles, Brasserie Delbeke, Blüeme, Mozel'âne.
+
+## S553 — Un point OpenStreetMap devenu une fiche garde ses favoris, visites et notes *(27/12, #192, persona : Bernard)*
+
+Le carnet et le lien partagé tiennent au nom ; 208 noms ont quitté la couche OpenStreetMap depuis le 17/10, presque toujours pour devenir une fiche sous un autre nom (« Météor » → « Brasserie Meteor »). `outils/noms-devenus.ts` les relève dans l'historique git, sans requête, et écrit l'`id` de la fiche (S492) dans `src/donnees-osm/noms-devenus.json` : 203 noms suivis. Le build y met le nom d'aujourd'hui, la page le lit avec la couche OSM, hors du premier écran (3 Ko compressés). Un nom encore porté n'est jamais traduit ; si la fiche a déjà sa note ou sa visite, les deux se réunissent. Deux rapprochements faux relevés à la relecture (Pompey, Nice), d'où une règle plus stricte que celle qui retire un point. Story : `docs/stories/S553.md`.
+
+## S554 — Les heures du bar là où la source les dit *(27/12, règle de Cédric du 21/10 ; données seules)*
+
+Suite de S468 : 25 fiches où l'on boit sur place n'avaient que des heures de vente, donc jamais « ouvertes » avec « Boire sur place ». Les 14 qui citent un bar ont été relues sur leur site : lot `curation/s554-bars.json`, huit fiches. Sans heures de bar publiées : Ratz, Soma, La Boussole, Rhuys ; La Belle Joie en publie d'échues ; Naùera ne répond pas (503) ; le brewpub de Toussaint est fermé jusqu'au 7 janvier.
+
+## S556 — Un point OpenStreetMap n'est plus pris pour une autre brasserie *(27/12 ; `docs/stories/S556.md`)*
+
+Un nom contenu dans celui d'une fiche ne la désigne plus qu'à moins de 5 km (20 km avant) ; mesuré sur les 996 points portés par la couche. « Beer Company » (Nice) revient ; « La Fabrique » (Pompey), restaurant selon SIRENE, reste dehors. Couche à 523 points.
+
+## S557 — Le point OpenStreetMap plutôt que le centre du village *(27/12, #274 ; `docs/stories/S557.md`)*
+
+90 fiches dont l'IGN n'avait pas trouvé l'adresse passent du centre de leur commune au point OpenStreetMap de la même brasserie ; elles en étaient à une médiane de 1,3 km. Étalonné sur 272 fiches à l'adresse vérifiée : 94 % des points à 0,3 km ou moins. `outils/positions-osm.ts` fait le lot, `controler` relit chaque objet.
+
+## S558 — Une fermeture datée se dit « fermé jusqu'au 30 juin » *(27/12, #302, une part de #450 ; `docs/stories/S558.md`)*
+
+Un bloc de saison dont les sept jours sont fermés est une fermeture datée : la ligne et la fiche disent sa fin, `controler` en déduit les bornes des saisons voisines. Neuf fiches par la règle du 21/10 (`curation/s558-fermetures.json`).
+
+## S559 — Le dictionnaire anglais hors du premier écran *(27/12 ; `docs/stories/S559.md`)*
+
+La fusion de #526 portait le premier écran à 208 196 octets pour un budget de 208 000. Le dictionnaire anglais (22 Ko gzip) a son propre fichier, demandé par les seuls navigateurs en anglais ; s'il ne vient pas en 3 s, la page part en français. Premier écran : 186 527 octets, budget 205 000.
+
 ## S501 — Fermé un jour férié, quand la source le dit *(27/12, #298, #450)*
 
 Une remarque « fermé les jours fériés » ou « fermé le 25 décembre » ferme la brasserie ces jours-là dans la liste, « Quand ? », la fiche et la tournée (`ferieFerme`, `src/core/horaires.ts`) ; la prochaine ouverture les saute, et donne sa date au-delà d'une semaine. Une remarque qui ne dit que cela ne met plus les autres jours « sous réserve ». Des formes écrites d'avance, vérifiées sur toutes les remarques de `data/`, qui reste intact.
@@ -3527,6 +3567,14 @@ WebKit garde l'échec d'un module d'un rechargement à l'autre : la carte coupé
 
 Un menu « Trajet » dans la partie « Y aller » : Google Maps et Plans reçoivent le mode documenté, Waze ne se propose qu'en voiture, et l'écran nomme l'application qui ne reçoit pas le choix. Sans choix, les liens d'avant. Aucun lien ne porte autre chose que la destination et le mode. Le choix n'est pas gardé.
 
+## S555 — Un seul run de CI par PR *(27/12, délégation du 26/12 ; `docs/stories/S555.md`)*
+
+Une PR lançait deux fois la même suite (`push` et `pull_request`), huit jobs au lieu de quatre. Sur 33 commits mesurés, aucun verdict contraire entre les deux. `push` ne vaut plus que pour `main` ; la règle de merge (§7bis) ne change pas.
+
+## S560 — « À confirmer » sans se contredire, et d'où vient le numéro *(27/12, #292, #257 ; `docs/stories/S560.md`)*
+
+La phrase des « À confirmer » ne nie plus ce que la note décrit ; 44 numéros disent où ils ont été lus, faute d'être sur un site connu comme celui de la brasserie (11 sur un office alors que son site est connu, 33 sans site renseigné) ; le signalement invite la brasserie à corriger aussi la page lue.
+
 ## S505 — Contraste élevé et couleurs forcées *(27/12, #276)*
 
 Sous « Augmenter le contraste », chaque texte fait 7:1 au moins, clair et sombre, page et pages statiques : jetons calculés par `tests/unit/contraste-eleve.test.ts`, rendu mesuré par axe. En couleurs forcées (Windows), les pastilles et les marqueurs gardent la couleur de leur catégorie, un raccourci actif se distingue, les boutons de zoom se voient.
@@ -3545,7 +3593,7 @@ Quand l'adresse est écrite mais que le point n'y est pas, « Y aller » prévie
 
 ## S600 — Une fiche fermée ne dit plus « À confirmer » *(27/12, #292, #288, restes de S467)*
 
-« Fermée » remplace la catégorie sur la ligne, l'aperçu et le nom du marqueur ; la réserve sur « ce qu'on peut y faire » disparaît, « Y aller » rappelle la fermeture. « Rien n'établit encore… » devient « Ce qu'on peut y faire reste à confirmer. ». Une fiche venue d'un site de tourisme invite à le prévenir aussi ; « Acheter seulement » n'exclut plus une visite.
+« Fermée » remplace la catégorie sur la ligne, l'aperçu et le nom du marqueur ; la réserve sur « ce qu'on peut y faire » disparaît, « Y aller » rappelle la fermeture. « Acheter seulement » n'exclut plus une visite.
 
 ## S601 — La prochaine ouverture connue *(27/12, #286)*
 
@@ -3570,3 +3618,15 @@ Dans une commune, le texte tapé commence un mot. Douze villes ramenaient des in
 ## S609 — Trouver les triples, les pale ales et les saisons *(27/12, #50)*
 
 Le filtre lit le style que le libellé d'une bière « autre » nomme : « Autre » passe de 210 bières à 86. `data/` et les fiches ne changent pas.
+
+## S570 — Le téléphone que la brasserie publie sur son site *(27/12, règle de Cédric du 21/10 ; `docs/stories/S570.md`)*
+
+`outils/contacts-du-site.ts` lit le site déjà noté de chaque fiche sans téléphone, et ne propose que s'il n'y trouve qu'un numéro. Étalon : 275 fois sur 280, celui de la fiche. Lot `curation/s561-telephones.json` : 112 lignes. `controler` lit maintenant douze sites à la fois.
+
+## S571 — Les heures que la brasserie publie sur son site *(27/12, règles de Cédric du 18/10 et du 21/10 ; `docs/stories/S571.md`)*
+
+Lot `curation/s571-horaires.json` : 40 grilles lues sur les sites déjà notés, relues une à une et par un relecteur adverse. Une brasserie qui ne fait que vendre : ses heures d'ouverture valent pour la vente, et la grille le précise. Cuc passe en « acheter et consommer », Brassin des Frangins en « acheter ».
+
+## S572 — Les bières que la brasserie présente sur son site *(27/12, règles de Cédric du 18/10 et du 21/10 ; `docs/stories/S572.md`)*
+
+Lot `curation/s572-bieres.json` : 305 fiches, de deux à six bières chacune, lues sur les pages « nos bières » de 510 sites. Chaque nom et chaque style est retrouvé dans un extrait de la page par le code (règles de S428). Quand seul le nom dit le style, il compte s'il ouvre ou ferme ce nom (« La Chambord Blonde », « Blonde des Alpilles »), pas au milieu (« La Blanche Neige »). `controler` relit aussi le nom des bières d'un lot de sprint. À l'écran, le style ne se répète plus après un nom qui le dit (« Blonde · Blonde »), et une page d'accueil n'est plus appelée « page des bières ».

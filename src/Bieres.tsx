@@ -1,4 +1,4 @@
-import { lienDeBiere, TYPES_BIERE } from './core/bieres'
+import { estUnAccueil, lienDeBiere, TYPES_BIERE, typeADire } from './core/bieres'
 import { Titre } from './Titre'
 import { motsDesBieres } from './core/lexique'
 import type { Brasserie } from './core/schema'
@@ -44,7 +44,9 @@ export function Bieres({ brasserie }: { brasserie: Brasserie }) {
       {titre}
       {catalogue !== undefined && (
         <p data-testid="bieres-catalogue">
-          <LienExterne href={catalogue}>{t('La page des bières de la brasserie')}</LienExterne>
+          <LienExterne href={catalogue}>
+            {estUnAccueil(catalogue) ? t('Le site de la brasserie, où elle présente ses bières') : t('La page des bières de la brasserie')}
+          </LienExterne>
         </p>
       )}
       <ul>
@@ -52,6 +54,8 @@ export function Bieres({ brasserie }: { brasserie: Brasserie }) {
           const type = LIBELLE.get(biere.type)
           // Le nom de la bière ne dit pas son style : le type suit, sauf
           // « autre », dont le libellé porte déjà le style (revue métier S16).
+          // (en anglais, « La Blanche » ne dit pas « Wheat beer » : un type
+          // traduit se dit toujours, revue adverse S572)
           const montrerType =
             type !== undefined && (biere.libelle === undefined || biere.type !== 'autre')
           // La glose d'un type, à sa première bière seulement (S316, revue
@@ -63,7 +67,7 @@ export function Bieres({ brasserie }: { brasserie: Brasserie }) {
               ? type === undefined
                 ? biere.type
                 : t(type.libelle)
-              : montrerType
+              : montrerType && (typeADire(biere) || t(type.libelle) !== type.libelle)
                 ? `${biere.libelle} · ${t(type.libelle)}`
                 : biere.libelle
           const lien = liens[i] ?? null
@@ -80,7 +84,10 @@ export function Bieres({ brasserie }: { brasserie: Brasserie }) {
                   {nom}
                   {lien.nature === 'annuaire' &&
                     t(' (page de la brasserie dans un annuaire, pas de cette bière)')}
-                  {lien.nature === 'catalogue' && t(' (page des bières de la brasserie, pas de cette seule bière)')}
+                  {lien.nature === 'catalogue' &&
+                    (estUnAccueil(lien.url)
+                      ? t(' (page d’accueil de la brasserie, pas de cette seule bière)')
+                      : t(' (page des bières de la brasserie, pas de cette seule bière)'))}
                 </LienExterne>
               )}
               {montrerType && premiereDuType && <span className="fiche-aide-inline"> — {t(type.explication)}</span>}

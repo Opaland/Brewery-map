@@ -1,3 +1,4 @@
+import { estUnAccueil, typeADire } from '../../src/core/bieres'
 import { ORDRE_CATEGORIES } from '../../src/core/categories'
 import { describe, expect, it } from 'vitest'
 import { compterTypes, lienDeBiere, TYPES_BIERE } from '../../src/core/bieres'
@@ -132,5 +133,26 @@ describe('S609 (#50) : le style que le libellé d’une bière « autre » nomme
     const b = avecBieres('A', [{ type: 'autre', libelle: 'La Triple' }])
     expect(compterTypes([b]).get('triple')).toBe(1)
     expect(compterTypes([b]).get('autre')).toBe(0)
+  })
+})
+
+describe('S572 : le style, dit une fois', () => {
+  it('chaque type : tu quand le nom le dit, dit sinon', () => {
+    const cas = [
+      ['blonde', 'Ma Blonde'], ['lager', 'Hoppy Pils'], ['blanche', 'BLANCHE bio'], ['ipa', 'FADA DIPA'], ['ambree', 'L’Ambrée'],
+      ['brune', 'La brune'], ['stout', 'Dry Stout'], ['sour', 'Sour cerise'], ['sans-alcool', 'Blonde sans alcool'],
+    ] as const
+    for (const [type, libelle] of cas) {
+      expect(typeADire({ type, libelle }), libelle).toBe(false)
+      expect(typeADire({ type, libelle: 'La Dorée' }), type).toBe(true)
+      expect(typeADire({ type }), type).toBe(true)
+    }
+    expect(typeADire({ type: 'autre', libelle: 'Triple' })).toBe(false)
+    expect(typeADire({ type: 'ipa', libelle: 'Municipa' })).toBe(true)
+  })
+
+  it('une page d’accueil, et ce qui n’en est pas une', () => {
+    for (const u of ['https://a.fr', 'https://a.fr/', 'https://a.fr/index.html', 'https://a.fr/index.php']) expect(estUnAccueil(u), u).toBe(true)
+    for (const u of ['https://a.fr/bieres', 'https://a.fr/?p=12', 'https://a.fr/bieres/index.html']) expect(estUnAccueil(u), u).toBe(false)
   })
 })

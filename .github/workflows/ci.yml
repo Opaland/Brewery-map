@@ -6,7 +6,11 @@ name: CI et déploiement
 # dont la CI était rouge.
 
 on:
+  # `main` seulement (S555) : une PR lançait deux fois la même suite. Son run
+  # `pull_request` teste la fusion avec `main`, et `main` exige une branche à
+  # jour : c'est le même arbre.
   push:
+    branches: [main]
   pull_request:
   workflow_dispatch:
 

@@ -217,7 +217,8 @@ bon enchaîne ». Le libellé « Consommer sur place seulement » est gardé. Un
 bar de brasserie dont la source dit qu'on y boit, sans parler de vente à
 emporter, se classe en 1 avec une confiance faible (la première option
 proposée) ; le 4 reste réservé à une source qui dit qu'on ne vend pas à
-emporter.
+emporter. (Remplacé le 26/12 pour les « À confirmer » : catégorie 4 par règle,
+voir « les choix restants ».)
 
 ## Réponses de Cédric du 31/10
 
@@ -445,17 +446,21 @@ Lu ainsi : jusqu'au 27/12 à 18 h, les décisions de produit, de texte et de des
 | S488 | sans départ choisi : le pied de page et un repli « Mes favoris, mon carnet, une sauvegarde » restent sous « Par où commencer ? » ; sans départ, une recherche se range par nom ; « Effacer ce départ » | l'écran nu, où un carnet gardé paraissait perdu ; un tri par département | S488 |
 | #379 | le texte : « Pensez au retour : prévoyez qui conduit, ou prenez les transports. » ; pas sur une fiche fermée | un lien vers Alcool Info Service ; une version qui cite le vélo | S410 |
 | #377 | l'export ne porte aucun téléphone (un numéro cité dans une note y devient « [numéro : voir la fiche] ») ; pas d'identifiant promis stable avant #192 (publié depuis S492, `id`) ; la couche OSM n'y est pas ; date = lecture la plus récente | tout exporter, portables compris ; dater du build | S408 |
+| #274 | 90 fiches sans adresse trouvée prennent leur point OpenStreetMap (décision #36) ; « Y aller » mène à ce point, même si une adresse est écrite, puisque l'IGN ne l'a pas trouvée | garder le centre de la commune ; prendre aussi les points d'une autre commune ; envoyer l'adresse écrite au service de guidage | S557 |
 | #375 | la couverture compte les brasseries en activité ; des nombres, pas de pourcentages par département ; les fiches datées et la dernière lecture | une « date moyenne de vérification » ; la lecture la plus ancienne (74 fiches sans date) | S406 |
 | #376 | le GPX porte les étapes affichées (quatre au plus) ; les jours regardés : les sept à venir ; « ouverte » = accueil ou vente, à un moment de la journée | tous les favoris dans le fichier ; trente jours ; ne garder que les jours où les créneaux s'enchaînent | S407 |
 | #412, #439 | l'invitation à la brasserie sur toute fiche en activité « À confirmer », hors du repli ; l'issue recopie les bières et **pas le téléphone** (elle dit seulement si la fiche en affiche un) | recopier le numéro dans une issue publique ; sortir « Signaler une erreur » du repli pour toutes les fiches (laissé à #343) | S500 |
 | #298 (1), #450 (2) | « fermé les jours fériés », dans la remarque d'une grille, ferme vraiment ces jours-là ; seules des formes écrites d'avance sont lues | un champ `ferieFerme` dans le schéma ; lire la note | S501 |
+| #292, #257 | « À confirmer » dit « Ce qu'on peut y faire reste à confirmer : la source ne suffit pas à l'établir » ; un numéro lu ailleurs que sur le site de la brasserie dit où ; « Signaler une erreur » invite à corriger aussi la page lue | nier toute preuve alors que la note en cite une ; une liste d'offices de tourisme, toujours incomplète | S560 |
 | #483 | le fichier des communes reste lu quand la liste est vide, filtres compris ; la phrase est corrigée | ne plus le lire quand un filtre vide la liste : une ville au nom porté par une brasserie n'aurait plus de proposition, pour un fichier que le service worker garde déjà | S502 |
+| Horaires | une brasserie où l'on ne fait qu'acheter : ses « horaires d'ouverture » valent pour la vente, avec une remarque quand la page ne le dit pas | ne pas poser de grille, comme pour un lieu qui fait bar et boutique : « Quand ? » resterait muet sur elle | S571 |
+| CI | `ci.yml` ne lance plus qu'un run par PR (`push` sur `main` seulement) ; l'exigence avant merge ne change pas | garder deux runs identiques ; retirer WebKit et Firefox des PR | S555 |
 | #276 | « plus de contraste » : l'en-tête, le cuivre et les filets s'assombrissent dans ce mode seulement ; en couleurs forcées, pastilles et marqueurs gardent leur couleur | laisser le système tout repeindre : la catégorie se perdait sur la carte | S505 |
 | #374 | « Trajet » : un menu, aucun choix par défaut, non gardé d'une fiche à l'autre ; Waze seulement en voiture | quatre boutons ; retenir le dernier choix | S405 |
 | #501 (2, 3) | choisir un départ (commune, « Autour de moi ») lève le département ; le bouton dit « Quitter le département … » ; dans un département, une phrase remplace la réglette de distance | garder le département (S27), avec une phrase de plus ; un second bouton | S507 |
 | #298 (2) | une adresse écrite dont le point n'est pas à l'adresse : la fiche prévient que l'itinéraire part vers un lieu non placé sur la carte ; la tournée nomme ces étapes avant son lien ; les liens ne changent pas | envoyer au centre de la commune ; vérifier chaque lieu-dit | S508 |
 | #491 | la couleur du thème du navigateur prend celle de l'en-tête | garder la marche de couleur ; attendre un vrai téléphone | S508 |
-| #292, #288 (1), S467 | une fiche fermée dit « Fermée » à la place de la catégorie, sans la raison de l'« À confirmer » ; « Acheter seulement » garde son nom, avec une phrase sur la fiche ; l'office de tourisme est nommé pour y corriger aussi | renommer la catégorie 2 ; garder « À confirmer » sur une fiche fermée | S600 |
+| #292, #288 (1), S467 | une fiche fermée dit « Fermée » à la place de la catégorie, sans la raison de l'« À confirmer » ; « Acheter seulement » garde son nom, avec une phrase sur la fiche | renommer la catégorie 2 ; garder « À confirmer » sur une fiche fermée | S600 |
 | #286 | un jour que la source ne cite pas reste « non précisé », jamais « fermé » ; la prochaine ouverture connue se dit quand même | lire « du jeudi au dimanche » comme « fermé les autres jours » ; un mot « sur demande » par jour | S601 |
 | Une faute de frappe (S605, #465) | Le nom le plus proche se propose, il ne s'applique pas | Une recherche tolérante partout (« ours » trouverait « tours ») | S605 |
 | La police des pages publiques (S607, #470) | Fraunces pour les titres seulement (37 ko, déjà ceux de l'application) | Inter aussi (48 ko de plus) | S607 |

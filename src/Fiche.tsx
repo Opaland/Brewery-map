@@ -16,6 +16,7 @@ import {
   type Lecture,
   libelleVerification,
   lienTelephone,
+  origineDuNumero,
   phraseConfiance,
   phraseDuManque,
 } from './core/fiche'
@@ -24,7 +25,6 @@ import { estDeOsm, noteCitee, noteDeFiche, siteOsm } from './core/osm-france'
 import { lienDeFiche } from './core/partage'
 import { NOTE_MAX } from './core/preferences'
 import type { Brasserie } from './core/schema'
-import { estSiteDeTourisme } from './core/site-de-tourisme'
 import { lienSignalement, SANS_COMPTE, SUITE_SIGNALEMENT } from './core/signalement'
 import { rechercheUntappd } from './core/untappd'
 import { Bieres } from './Bieres'
@@ -146,18 +146,6 @@ export function AideAchatSeulement({ brasserie }: { brasserie: Brasserie }) {
   return (
     <p className="fiche-aide" data-testid="fiche-achat-seulement">
       {t('Cette catégorie n’exclut ni une visite, ni une dégustation, ni un bar ouvert de temps en temps : voyez ce que dit la source.')}
-    </p>
-  )
-}
-
-/** L'erreur corrigée chez nous restait chez l'office, qui la republie (S600, #292). */
-export function PrevenirLOffice({ brasserie }: { brasserie: Brasserie }) {
-  const hote = hoteDeSource(brasserie.src)
-  if (hote === null || !estSiteDeTourisme(hote)) return null
-  return (
-    <p className="fiche-aide" data-testid="fiche-office">
-      {t('Cette fiche reprend la page d’un site de tourisme : si elle se trompe, prévenez-le aussi, sur')}{' '}
-      <LienExterne href={brasserie.src}>{hote}</LienExterne>.
     </p>
   )
 }
@@ -290,6 +278,7 @@ export function Fiche({
   // Le nom de la brasserie, pour qui parcourt les boutons sans la ligne (S295, Inès).
   const pour = <span className="lecteur-seul"> {brasserie.n}</span>
   const titre = `${idFiche(brasserie.n)}-titre`
+  const origine = enActivite(brasserie) ? origineDuNumero(brasserie) : undefined
   const idYAller = `${idFiche(brasserie.n)}-y-aller`
   return (
     <section className="fiche" id={idFiche(brasserie.n)} aria-labelledby={titre} data-testid="fiche">
@@ -376,6 +365,13 @@ export function Fiche({
         </button>
         <BoutonPartager nom={brasserie.n} />
       </div>
+      {/* Un office de tourisme n'est pas la brasserie : le nom du site le dit
+          sans liste d'offices à tenir (S560, #257, Bernard). */}
+      {origine !== undefined && (
+        <p className="fiche-aide" data-testid="origine-du-numero">
+          {t('Numéro lu sur {hote}.', { hote: origine })}
+        </p>
+      )}
       <EnBref brasserie={brasserie} sansCategorie />
       <CeQuiManque brasserie={brasserie} />
       {/* S486 (#472, choix de Cédric du 26/12) : la citation a quitté la ligne
@@ -466,6 +462,13 @@ export function Fiche({
             {t('Signaler une erreur sur cette fiche')}
           </LienExterne>
           <span className="fiche-aide">{aideSignalement()}</span>
+          {/* Corrigée ici seulement, l'erreur reviendrait à la lecture
+              suivante (S560, #292). */}
+          {(brasserie.src !== '' || brasserie.fermee !== undefined) && !estDeOsm(brasserie) && (
+            <span className="fiche-aide" data-testid="corriger-a-la-source">
+              {t('Si l’erreur vient de la page que nous avons lue, faites-la corriger là-bas aussi : elle pourrait revenir.')}
+            </span>
+          )}
         </p>
         {/* Une fiche OSM se corrige d'abord à la source, pour tout le monde
             (revue persona S25 ; idée vue sur OpenBeerMap, veille S27). */}
@@ -478,7 +481,6 @@ export function Fiche({
             {t('(compte OpenStreetMap gratuit).')}
           </p>
         )}
-        <PrevenirLOffice brasserie={brasserie} />
         {/* L'affichette de comptoir (S38) : pour la brasserie elle-même.
             Pas sur une fermée : elle imprimait « À confirmer » (S600). */}
         {brasserie.fermee === undefined && (

@@ -27,8 +27,8 @@ confirmer ».
 
 `data/breweries.json` doit être exactement le fichier fourni le 15/10 (relu
 dans git, empreinte fixée), auquel on rejoue les accords écrits de Cédric
-(`curation/accords/`). `outils/garde-donnees.ts` le vérifie en CI à chaque
-push et chaque PR ; `.github/CODEOWNERS` désigne Cédric pour `data/` et les
+(`curation/accords/`). `outils/garde-donnees.ts` le vérifie en CI sur chaque
+PR et chaque commit de `main` ; `.github/CODEOWNERS` désigne Cédric pour `data/` et les
 accords, sans imposer sa revue (sa décision du 31/10, #209).
 
 ## 3. Le code
@@ -59,7 +59,8 @@ accords, sans imposer sa revue (sa décision du 31/10, #209).
 - **`public/sw.js`** : le service worker.
   - Le précache est complet ou rien (`build/precache-sw.ts`) ; un fichier
     haché déjà dans un cache précédent est repris sans réseau (S295).
-  - Le réseau d'abord, mais 4 s au plus quand le cache a le fichier
+  - Un fichier haché déjà en cache est rendu sans réseau (S559).
+  - Pour le reste, le réseau d'abord, mais 4 s au plus quand le cache a le fichier
     (S295) ; repli sur le cache en cas de 404.
   - Les tuiles : 600 au plus, la moins récemment vue part la première ;
     « Tout effacer » les retire (`src/cacheTuiles.ts`).

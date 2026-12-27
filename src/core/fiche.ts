@@ -1,3 +1,4 @@
+import { aDesHoraires } from './fermetures'
 import { langueCourante, t } from '../i18n'
 
 const traduire = t
@@ -94,7 +95,7 @@ export function ceQuiManque(b: Pick<Brasserie, 'addr' | 'c' | 'contact' | 'note'
   if (b.contact?.tel === undefined && !citeUnNumero(b.note)) manque.push('telephone')
   // Des horaires cités par la note ne sont pas « absents » : il leur manque
   // le tableau (S383, #281).
-  if (b.horaires === undefined) manque.push(citeDesHoraires(b.note) ? 'horairesEnNote' : 'horaires')
+  if (!aDesHoraires(b)) manque.push(citeDesHoraires(b.note) ? 'horairesEnNote' : 'horaires')
   if (b.beers.length === 0) manque.push('bieres')
   return manque
 }
@@ -128,7 +129,7 @@ export function phraseDuManque(manque: readonly Manque[]): string {
  * « Appelez » seulement si un numéro est connu (revue métier S17, Bernard).
  */
 export function phraseConfiance(
-  b: Pick<Brasserie, 'conf' | 'note' | 'contact' | 'fermee'> & Partial<Pick<Brasserie, 'cat'>>,
+  b: Pick<Brasserie, 'conf' | 'note' | 'contact' | 'fermee'> & Partial<Pick<Brasserie, 'cat' | 'src'>>,
   langue: 'interface' | 'fr' = 'interface',
 ): string {
   // S389 (#336) : le signalement la veut en français, quelle que soit la
@@ -153,9 +154,11 @@ export function phraseConfiance(
         ? t('Ce qu’on peut y faire est probable, pas établi par la source : appelez ou lisez-la avant d’y aller.')
         : t('Ce qu’on peut y faire est probable, pas établi par la source : lisez-la avant d’y aller.')
     case '':
-      // « Rien n’établit encore… » niait une note qui décrit parfois un
-      // taproom (#292, S600) : la phrase dit l’état, la note dit pourquoi.
-      return t('Ce qu’on peut y faire reste à confirmer.')
+      // Pas « rien n'établit » : la note peut décrire un bar que la source
+      // cite sans dire s'il accueille le public (S560, #292).
+      return b.src === undefined || b.src === ''
+        ? t('Ce qu’on peut y faire reste à confirmer : aucune source ne l’établit.')
+        : t('Ce qu’on peut y faire reste à confirmer : la source ne suffit pas à l’établir.')
   }
 }
 
@@ -197,6 +200,17 @@ export function lecturesDeLaFiche(b: Pick<Brasserie, 'src' | 'verifieLe' | 'cont
     groupe.lectures.push(l.date === undefined ? { quoi: l.quoi, url: l.url } : { quoi: l.quoi, url: l.url, date: l.date })
   }
   return groupes
+}
+
+/**
+ * Le site où le numéro a été lu, quand ce n'est pas celui de la brasserie
+ * (S560, #257) : un office de tourisme, le plus souvent.
+ */
+export function origineDuNumero(b: Pick<Brasserie, 'contact'>): string | undefined {
+  const { tel, source, site } = b.contact ?? {}
+  if (tel === undefined || source === undefined) return undefined
+  const hote = hoteDeSource(source)
+  return hote === null || (site !== undefined && hoteDeSource(site) === hote) ? undefined : hote
 }
 
 /** Le site de la source, lisible (« nomadebiere.fr »), ou null s'il n'y en a pas. */

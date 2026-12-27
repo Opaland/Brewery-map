@@ -1,3 +1,4 @@
+import { aDesHoraires } from './core/fermetures'
 import { Icone } from './Icone'
 import { t } from './i18n'
 import { EnFrancais } from './EnFrancais'
@@ -208,7 +209,7 @@ export function Liste({
               l'ouverture (Hugo, revue S486 ; `citeDesHoraires`, S383). */}
           {etats.get(brasserie.n) === undefined &&
             brasserie.cat !== 0 &&
-            brasserie.horaires === undefined &&
+            !aDesHoraires(brasserie) &&
             brasserie.fermee === undefined &&
             citeDesHoraires(brasserie.note) && (
               <>

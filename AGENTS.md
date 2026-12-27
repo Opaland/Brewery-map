@@ -183,8 +183,9 @@ après chaque publication ; un déploiement vert sans elle ne prouve rien.
 ## 7bis. Attendre la CI, c'est attendre toutes ses lignes
 
 Raté du 21/10 : la PR #166 a été mergée alors que `porte` tournait encore.
-Une PR a deux runs (push et pull_request), donc deux lignes `porte` et deux
-`visuel` ; la boucle d'attente s'arrêtait à la première verte. On ne merge
+Une PR avait alors deux runs (push et pull_request), donc deux lignes `porte`
+et deux `visuel` ; la boucle d'attente s'arrêtait à la première verte. Depuis
+S555 (27/12), une PR n'a qu'un run ; la règle reste la même. On ne merge
 que quand **aucune** ligne `porte` ni `visuel` n'est en attente, et
 qu'aucune n'est rouge (`docs/RETRO-2026-10-21.md`).
 

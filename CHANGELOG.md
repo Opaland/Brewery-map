@@ -24,7 +24,15 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 - S607 : les pages publiques des brasseries et des départements ont la lettre de l'application dans leurs titres.
 - S605 : après une faute de frappe, l'écran propose le nom le plus proche (« ninkazi » → « Chercher « ninkasi » »).
 - S601 : quand la source ne dit rien du jour, la liste et la fiche donnent la prochaine ouverture connue ; « En bref » parle de la vente quand elle seule est ouverte.
-- S600 : une fiche dont la source est un site de tourisme invite à le prévenir aussi ; « Acheter seulement » précise qu'une visite ou une dégustation peut exister.
+- S600 : « Acheter seulement » précise qu'une visite ou une dégustation peut exister.
+- S572 : 305 brasseries de plus ont leurs bières, lues sur leur propre site ; 508 fiches sur 981 en ont, contre 203.
+- S571 : 40 brasseries de plus ont leurs horaires, lus sur leur propre site.
+- S570 : 112 brasseries de plus ont leur téléphone, lu sur leur propre site.
+- S558 : une fermeture datée se dit (« fermeture jusqu'au 31 janvier ») dans la liste et la fiche : Rhuys, Papas Brasseurs, Cheval, Pays Welche, L'Atelier Gabriel, Auros, Kerpiton, Pietra ; Auros et Pietra ont leur première grille, et Papyllon son samedi.
+- S557 : 90 brasseries quittent le centre de leur village pour le point qu'OpenStreetMap leur donne ; « Y aller » y mène. Elles en étaient à 1,3 km en médiane.
+- S554 : les heures du bar, et plus seulement de la vente, pour sept brasseries : Tête de Chou (Épernay), Vauclair, L'Etincelle, Brasserie de Bretagne (Le Bek), Cheval, The Baboon et Les Brasseurs de la Jonte. Elles paraissent enfin dans « Ouvertes maintenant » avec « Boire sur place ». La boutique de Toussaint retrouve son samedi.
+- S493 : onze brasseries quittent « À confirmer » : neuf où l'on boit sur place (Déferle, Entre 2 Mondes, Brass.Art, Aurignac Ale, La Singulière, Toria, La Vacqueroise, Baudille, Les Brasseurs de l'Adour) et deux où l'on boit et achète (Uncle, Jumie).
+- S560 : une fiche « À confirmer » ne dit plus que rien n'est établi quand sa note cite un bar ; un numéro lu sur un autre site que celui de la brasserie dit lequel ; « Signaler une erreur » invite à corriger aussi la page lue.
 - Trois brasseries de plus dans les Vosges : La Brass’Potes (Laveline-devant-Bruyères), La Bonlohi (Gérardmer), Pays des Lacs (Celles-sur-Plaine).
 - S507 : dans un département, choisir un départ en fait sortir ; un bouton dit « Quitter le département … ».
 - S488 : à la première visite, l'écran demande « Par où commencer ? » (autour de moi, une commune, un département, un nom) au lieu de compter les distances depuis Brignais ; sans départ choisi, la liste d'une recherche se range par nom, sans distance.
@@ -34,13 +42,24 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 - S608 : chercher « Nice », « Rennes » ou « Alès » ne ramène plus les brasseries de Denicé, de Varennes ou de Malestroit.
 - S602 : onze brasseries cessées d'après le registre SIRENE sont dites fermées.
 - S600 : une brasserie fermée ne se dit plus « À confirmer », ni dans la liste, ni sur la carte ; sa fiche le rappelle avant l'itinéraire.
+- S553 : un favori, une visite, une note ou un lien partagé posés sur un point OpenStreetMap devenu une fiche suivent la fiche (« Météor » est devenu « Brasserie Meteor ») ; 205 noms suivis.
+- S556 : « Beer Company » (Nice) revient sur la carte : elle avait été prise pour une autre brasserie, à 7 km.
+- S551 : onze fiches dont la source ne répondait plus en citent une qui répond : Co-Hop, Kamris, La Boussole, Les Trois Clochers, L'Orge Folle, Baya, L'Escource, Brasserie du Pilat, AERoFAB, Domaine du Manchot, La Stour.
 - Vosges : la Brasserie du Pays des Lacs était placée à environ 400 m de la Scierie de Lajus ; la note de La Bonlohi ne cite plus une date qui passe.
 
 ### Moteur
 
+#### Nouveauté bug
+
+- S552 : `controler` relit l'extrait d'une proposition sur les pages de ses sources ; il ne le faisait que pour les fiches nouvelles, et un extrait reformulé passait « sans écart ».
+
 #### Nouveauté technical enabler
 
+- S570 : `outils/contacts-du-site.ts` lit les téléphones sans agent ; `controler` lit douze sites à la fois (119 lignes en 20 secondes, plus de deux minutes avant).
+- S559 : les textes anglais (22 Ko compressés) ne se téléchargent plus que pour un navigateur en anglais ; le premier écran passe de 208 à 186 Ko, budget abaissé à 205 000 octets. Un fichier de l'application déjà gardé par l'appareil s'ouvre sans attendre le réseau.
+- S555 : la CI ne lance plus qu'un run par PR, au lieu de deux identiques.
 - S488 : les tests de bout en bout partent d'un départ explicite, posé par la fixture commune.
+- S550 : les sources déjà notées se relisent sans agent (`outils/recontrole.ts`) ; premier rapport, `curation/RECONTROLE.md` : sur 935 fiches, 16 sources introuvables, 3 sites muets, 8 pages qui ne nomment plus la brasserie.
 
 ## 2026-12-26
 

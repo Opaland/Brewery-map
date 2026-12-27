@@ -53,7 +53,7 @@ describe('les explications affichées', () => {
       stout: 'noire, café et chocolat',
       sour: 'acidulée, souvent fruitée',
       'sans-alcool': 'pas ou très peu d’alcool',
-      autre: 'un style précisé sur la fiche',
+      autre: 'un autre style, ou un style que la brasserie ne dit pas',
       triple: 'forte, de tradition belge',
       'pale-ale': 'blonde ou ambrée, houblonnée',
       saison: 'de tradition belge, sèche et rafraîchissante',

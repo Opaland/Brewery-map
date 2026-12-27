@@ -22,12 +22,12 @@ describe('phraseConfiance (S320, Cédric le 20/10 : des phrases)', () => {
     expect(phraseConfiance({ ...b, fermee: { source: 'https://exemple.test/', verifieLe: '2026-11-01' } })).not.toContain('appelez')
   })
   it('dit chaque niveau en une phrase, sans le mot « confiance »', () => {
-    const phrases = (['solide', 'moyenne', 'faible', ''] as const).map((conf) => phraseConfiance({ conf, note: '' }))
+    const phrases = (['solide', 'moyenne', 'faible', ''] as const).map((conf) => phraseConfiance({ conf, note: '', src: 'https://exemple.fr/' }))
     expect(phrases).toEqual([
       'La source décrit précisément ce qu’on peut faire sur place.',
       'La source cite la vente ou l’accueil, avec des réserves ou des manques.',
       'Ce qu’on peut y faire est probable, pas établi par la source : lisez-la avant d’y aller.',
-      'Ce qu’on peut y faire reste à confirmer.',
+      'Ce qu’on peut y faire reste à confirmer : la source ne suffit pas à l’établir.',
     ])
     for (const p of phrases) expect(p.toLowerCase()).not.toContain('confiance')
   })

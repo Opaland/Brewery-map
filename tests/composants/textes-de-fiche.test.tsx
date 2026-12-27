@@ -1,9 +1,8 @@
 // @vitest-environment jsdom
 import { cleanup, render, screen } from '@testing-library/react'
 import { afterEach, describe, expect, it } from 'vitest'
-import { AideAchatSeulement, PrevenirLOffice } from '../../src/Fiche'
+import { AideAchatSeulement } from '../../src/Fiche'
 import type { Brasserie } from '../../src/core/schema'
-import { estSiteDeTourisme } from '../../src/core/site-de-tourisme'
 
 afterEach(() => {
   cleanup()
@@ -28,29 +27,5 @@ describe('S600 : « Acheter seulement » n’exclut pas une visite (#288)', () =
     }
     render(<AideAchatSeulement brasserie={{ ...B, fermee: FERMEE }} />)
     expect(screen.queryByTestId('fiche-achat-seulement')).toBeNull()
-  })
-})
-
-describe('S600 : corriger aussi à l’office de tourisme (#292)', () => {
-  it('CA3 : la source est un office : il est nommé, avec le lien de sa page', () => {
-    const src = 'https://www.tourisme-occitanie.com/fiche/essai/'
-    render(<PrevenirLOffice brasserie={{ ...B, src }} />)
-    const bloc = screen.getByTestId('fiche-office')
-    expect(bloc.textContent).toContain('tourisme-occitanie.com')
-    expect(bloc.textContent).toContain('prévenez-le aussi')
-    expect(bloc.querySelector('a')?.getAttribute('href')).toBe(src)
-  })
-
-  it('CA3 : un site de destination sans le mot « tourisme » aussi (une brasserie, revue S600)', () => {
-    for (const h of ['www.morbihan.com', 'en.visitlimousin.com', 'destination-angers.com', 'visit.alsace', 'www.ot-vermandois.com']) expect(estSiteDeTourisme(h), h).toBe(true)
-    for (const h of ['brasserie-morbihan.com', 'morbihan.com.test', 'untappd.com', 'visite-brasserie.fr']) expect(estSiteDeTourisme(h), h).toBe(false)
-  })
-
-  it('CA3 : rien pour le site de la brasserie, OpenStreetMap, ni sans source ; seul le nom de domaine compte', () => {
-    for (const src of ['https://brasserie.test/', 'https://www.openstreetmap.org/node/1', '', 'https://brasserie.test/tourisme']) {
-      const { unmount } = render(<PrevenirLOffice brasserie={{ ...B, src }} />)
-      expect(screen.queryByTestId('fiche-office'), src).toBeNull()
-      unmount()
-    }
   })
 })

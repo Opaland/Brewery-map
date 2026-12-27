@@ -10,7 +10,7 @@ Schéma : `src/core/schema.ts` ; le build échoue sur une ligne invalide.
 |---|---|---|
 | 1 | Acheter et consommer sur place | une source cite la vente **et** la consommation sur place |
 | 2 | Acheter seulement | une source cite la vente, sans bar ni dégustation ouverte |
-| 4 | Consommer sur place seulement | une source cite la consommation sur place **et** dit qu'on ne vend pas à emporter (demande de Cédric du 28/10, S368) |
+| 4 | Consommer sur place seulement | une source cite la consommation sur place, et aucune ne cite la vente à emporter (demande de Cédric du 28/10, S368 ; sa règle du 26/12 : le silence de la source sur la vente suffit) |
 | 3 | Pas de vente | une source dit que rien n'est vendu sur place |
 | 0 | À confirmer | rien n'est établi ; la raison est dans `note` |
 
@@ -27,7 +27,7 @@ le niveau et le dit en une phrase (`phraseConfiance`, `src/core/fiche.ts`).
 | `solide` | la source décrit précisément ce qu'on peut faire sur place | « La source décrit précisément ce qu’on peut faire sur place. » |
 | `moyenne` | la source cite la vente ou l'accueil, avec des réserves ou des manques | « La source cite la vente ou l’accueil, avec des réserves ou des manques. » ; pour « Pas de vente » : « La source n’indique pas de vente sur place, avec des réserves ou des manques. » (S490) |
 | `faible` | catégorie déduite, probable, ou tirée d'une source ancienne ou indirecte | « Ce qu’on peut y faire est probable, pas établi par la source : appelez ou lisez-la avant d’y aller. » (sans « appelez » si aucun numéro n'est connu) |
-| *(vide)* | catégorie 0 uniquement : aucune preuve retenue | « Ce qu'on peut y faire reste à confirmer. » |
+| *(vide)* | catégorie 0 uniquement : aucune preuve retenue | « Ce qu’on peut y faire reste à confirmer : la source ne suffit pas à l’établir. » (sans source : « aucune source ne l’établit. ») |
 
 **Les horaires d'une saison (S299).** Un bloc d'horaires peut porter une
 `periode` `{ "du": "MM-JJ", "au": "MM-JJ" }`, bornes comprises. Elle peut
@@ -73,7 +73,11 @@ Aucune note chiffrée n'est affichée tant qu'aucune n'a d'origine identifiable.
 | `commune` | approximative : ce point n’est pas l’adresse de la brasserie, et peut en être à plusieurs kilomètres. C'est le point d'origine du fichier, généré par une IA (Cédric, 18/10), et non un centre de commune (S59, `docs/PRECISION.md`) | 166 | 13 (sans centre IGN trouvé) |
 | `centre` | au centre de la commune selon l’IGN : ce n’est pas l’adresse de la brasserie (S268, décision de Cédric du 18/10) | 0 | 227 |
 | `address` | à l'adresse vérifiée : géocodée par la Géoplateforme de l'IGN, dont la requête est une des sources (S52) | 0 | 118 |
-| `osm` | point placé sur OpenStreetMap, non vérifié sur place | 0 | 0 (couche à part) |
+| `osm` | point placé sur OpenStreetMap, non vérifié sur place | 0 | 0 (couche à part) ; 90 fiches depuis S557 (27/12) |
+
+Une fiche dont l'IGN n'a pas trouvé l'adresse prend le point OpenStreetMap de
+la même brasserie, s'il n'y en a qu'un et qu'il est dans sa commune (S557,
+décision #36). « Y aller » mène alors au point, pas à l'adresse écrite.
 
 La carte s'arrête au zoom 14 pour ne pas faire croire à une adresse exacte.
 
@@ -121,6 +125,13 @@ fiche (`appliquerLot`, `src/core/curation.ts`).
 
 Présente dans le fichier, **jamais lue** : l'application calcule la sienne
 (décision de Cédric, 15/10 ; BACKLOG D6).
+
+## Fermeture datée (S558)
+
+« Fermé en janvier », « d'octobre à fin juin » : un bloc d'`horaires` de saison
+(`periode`) dont les **sept jours** sont `[]`. La liste et la fiche disent sa
+fin. Une fermeture sans dates (« l'hiver ») reste dans la note. Une fiche qui
+n'a que ce bloc compte toujours comme sans horaires.
 
 ## Contact (`contact`, facultatif — S4)
 

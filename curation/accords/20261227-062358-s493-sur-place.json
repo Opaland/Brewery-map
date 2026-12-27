@@ -1,0 +1,19 @@
+{
+  "lot": "s493-sur-place",
+  "empreinte": "587baff3b4be",
+  "acceptees": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
+  "date": "2026-12-27",
+  "parole": "Règle de Cédric du 26/12 (docs/DECISIONS.md, « les choix restants », catégorie 4) : « Oui, par règle » : relu un par un, listé ligne par ligne dans la PR, appliqué sans attendre sa relecture. Uncle et Jumie, qui passent en catégorie 1 : sa règle du 21/10 (docs/DECISIONS.md), « pour les modifs ou création de fiche » « si tu trouve les infos sur google par exemple ne me demande pas la persommission de la fiche »."
+}

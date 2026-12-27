@@ -1,3 +1,4 @@
+import { aDesHoraires } from '../../src/core/fermetures'
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { DOSSIER, pagesDepartements } from '../../build/pages-departements'
@@ -21,7 +22,8 @@ describe('S406 (#375) : la couverture par département', () => {
       expect([l.fiches, l.etablies, l.horaires, l.telephone, l.bieres], l.d).toEqual([
         du.length,
         du.filter((b) => b.cat !== 0).length,
-        du.filter((b) => b.horaires !== undefined).length,
+        // Une fermeture datée seule n'est pas une grille (S558).
+        du.filter(aDesHoraires).length,
         du.filter((b) => b.contact?.tel !== undefined).length,
         du.filter((b) => b.beers.length > 0).length,
       ])

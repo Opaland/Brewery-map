@@ -18,8 +18,12 @@ import { expect, test } from './position'
  * écran (un fichier à part, demandé juste après). Mesuré à 189 402 octets
  * (218 991 avant), budget refixé par la même règle (mesure + environ 10 %) :
  * 208 000, à la baisse.
+ *
+ * S559 (27/12) : le dictionnaire anglais sort à son tour (22 Ko gzip, que
+ * seuls les navigateurs en anglais demandent). Budget refixé par la même
+ * règle, à la baisse encore : 205 000.
  */
-const BUDGETS = { premierEcran: 208_000, carte: 310_000, travailleur: 158_000 }
+const BUDGETS = { premierEcran: 205_000, carte: 310_000, travailleur: 158_000 }
 
 const gz = (fichier: string) => gzipSync(readFileSync(`dist/${fichier}`), { level: 9 }).length
 
@@ -43,6 +47,8 @@ test('le premier écran tient son budget', () => {
   expect(fichiers.some((f) => /^assets\/index-[^/]+\.css$/.test(f))).toBe(true)
   // La suite des fiches n'y est pas : ni chargée ni annoncée par le HTML (S294).
   expect(fichiers.some((f) => /\/breweries-/.test(f))).toBe(false)
+  // Le dictionnaire anglais a son fichier, et la page ne l'annonce pas (S559).
+  expect(fichiers).not.toContain(seul('en-'))
   const total = fichiers.reduce((s, f) => s + gz(f), 0)
   expect(total, `premier écran : ${String(total)} octets gzip (${fichiers.join(', ')})`).toBeLessThanOrEqual(BUDGETS.premierEcran)
 })

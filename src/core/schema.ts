@@ -58,7 +58,8 @@ export const confianceSchema = z.enum(['solide', 'moyenne', 'faible', ''])
  * - `centre` : au centre de la commune selon l'IGN (S268, Cédric le 18/10) ;
  * - `commune` : le point d'origine du fichier, non vérifié (généré par une IA,
  *   Cédric le 18/10), ou celui d'une fiche nouvelle des lots départementaux ;
- * - `osm` : posé par un contributeur d'OpenStreetMap.
+ * - `osm` : posé par un contributeur d'OpenStreetMap ; un point de la couche, ou
+ *   celui d'une fiche dont l'adresse n'a pas été trouvée (S557, décision #36).
  */
 export const precisionSchema = z.enum(['address', 'centre', 'commune', 'osm'])
 
@@ -192,6 +193,12 @@ export const periodeSchema = z.object({ du: moisJourSchema, au: moisJourSchema }
 export function rangDuJour(mmjj: string): number {
   const [m = 1, j = 1] = mmjj.split('-').map(Number)
   return JOURS_DU_MOIS.slice(0, m - 1).reduce((a, b) => a + b, 0) + j
+}
+
+/** Le second jour suit-il le premier dans l'année ? Le 28 et le 29 février précèdent tous deux le 1er mars. */
+export function seSuivent(veille: string, lendemain: string): boolean {
+  const ecart = (rangDuJour(lendemain) - rangDuJour(veille) + 366) % 366
+  return ecart === 1 || (veille === '02-28' && lendemain === '03-01')
 }
 
 /** La période couvre-t-elle ce jour « MM-JJ » ? */
