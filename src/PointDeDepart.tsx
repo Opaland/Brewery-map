@@ -2,7 +2,7 @@ import { t } from './i18n'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { ChoixCommune } from './ChoixCommune'
 import { communeLaPlusProche } from './core/communes'
-import { libelleOrigine, ORIGINE_DEFAUT, sansDepart, type Origine } from './core/origine'
+import { libelleOrigine, ORIGINE_DEFAUT, sansDepart, type Origine, origineDeCommuneFrance } from './core/origine'
 import { communesDeFrance } from './communesFrance'
 import { avertissementPrecision, localiser } from './localisation'
 
@@ -211,7 +211,7 @@ export function PointDeDepart({ origine, onChange, departement, relocaliser = fa
             S22). La phrase visible dit déjà l'essentiel, avant le bouton. */}
         <summary>{t('Votre position reste dans cet appareil. Voir ce qui part sur le réseau')}</summary>
         <p className="champ-aide" data-testid="confidentialite">
-          {t('« Autour de moi » utilise votre position seulement dans cet appareil, pour calculer les distances : ce site n’envoie vos coordonnées à personne, et seul le choix « Autour de moi » est gardé, pas la position. Pour vous situer, le navigateur peut interroger le service de localisation de son éditeur : ce site n’y a pas la main. La carte se centre sur le point de départ — votre position ou la commune choisie — et charge auprès d’OpenStreetMap les images de cette zone : ce serveur voit donc cette zone, à quelques kilomètres près, et votre adresse IP — comme pour toute carte en ligne. Le serveur de cette page (GitHub Pages) voit aussi votre adresse IP, comme tout site ouvert. Le point de départ fait demander à ce site, dès l’ouverture, la liste des communes de sa région — ou, avec « Autour de moi » et tant qu’aucun départ n’est choisi, celle de toute la France, la même pour tous.')}
+          {t('« Autour de moi » utilise votre position seulement dans cet appareil, pour calculer les distances : ce site n’envoie vos coordonnées à personne, et seul le choix « Autour de moi » est gardé, pas la position. Pour vous situer, le navigateur peut interroger le service de localisation de son éditeur : ce site n’y a pas la main. La carte se centre sur le point de départ — votre position ou la commune choisie — et charge auprès d’OpenStreetMap les images de cette zone : ce serveur voit donc cette zone, à quelques kilomètres près, et votre adresse IP — comme pour toute carte en ligne. Le serveur de cette page (GitHub Pages) voit aussi votre adresse IP, comme tout site ouvert. Le point de départ fait demander à ce site, dès l’ouverture, la liste des communes de sa région — ou, avec « Autour de moi », tant qu’aucun départ n’est choisi ou quand une recherche ne trouve rien, celle de toute la France, la même pour tous.')}
         </p>
       </details>
       <div className="depart-actions">
@@ -282,8 +282,8 @@ export function PointDeDepart({ origine, onChange, departement, relocaliser = fa
           depuisPosition={origine.type === 'position'}
           sansDepart={rienChoisi}
           suggestion={suggestion}
-          onChoisir={([nom, dep, lat, lon]) => {
-            changer({ type: 'commune', cle: `${nom}|${dep}`, nom, point: { lat, lon } })
+          onChoisir={(c) => {
+            changer(origineDeCommuneFrance(c))
             // Le champ se replie ; le focus revient au bouton qui l'ouvre,
             // plutôt que de tomber en haut de la page.
             replier()
