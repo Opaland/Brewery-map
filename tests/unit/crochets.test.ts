@@ -223,6 +223,14 @@ describe('l’état du déploiement au démarrage', () => {
     expect(contexte(messageDeploiement([{ name: 'CI', conclusion: 'success' }, { name: 'Pages', conclusion: null }]))).toBe(
       'Déploiement de main : CI: success · Pages: en cours',
     )
+    // S626 : le dernier run terminé fait foi. Un rouge réparé depuis, ou un
+    // run annulé parce qu'un plus récent l'a remplacé, n'est pas une panne.
+    const suite = (...c: (string | null)[]) => contexte(messageDeploiement(c.map((conclusion) => ({ name: 'CI', conclusion }))))
+    expect(suite('success', 'failure', 'success')).toBe('Déploiement de main : CI: success · CI: failure · CI: success')
+    expect(suite(null, 'cancelled', 'success')).not.toContain('EN ÉCHEC')
+    expect(suite('cancelled', 'failure', 'success')).toContain('EN ÉCHEC')
+    expect(suite(null, 'failure', 'success')).toContain('EN ÉCHEC')
+    expect(suite('timed_out', 'success')).toContain('EN ÉCHEC')
     expect(contexte(messageDeploiement(null))).toContain('gh absent')
     expect(contexte(messageDeploiement([]))).toContain('indisponible')
   })
