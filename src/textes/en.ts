@@ -319,7 +319,7 @@ export const EN: Readonly<Record<string, string>> = {
   "Fond de carte incomplet ou indisponible. Les brasseries restent placées, et la liste est complète. Hors connexion, seules les zones déjà affichées sur cet appareil restent visibles.": "Base map incomplete or unavailable. The breweries stay in place, and the list is complete. Offline, only the areas already shown on this device stay visible.",
   "Carte des brasseries (la liste contient les mêmes informations)": "Map of the breweries (the list holds the same information)",
   "Légende de la carte": "Map legend",
-  "Carte : elle se charge quand vous faites défiler jusqu’ici.": "Map: it loads when you scroll down to here.",
+  "Carte : elle se charge quand elle arrive à l’écran.": "Map: it loads when it comes into view.",
   "La carte n’a pas pu se charger (connexion ?). La liste reste complète, avec les mêmes informations.": "The map could not load (connection?). The list stays complete, with the same information.",
   "La carte ne peut pas s’afficher sur cet appareil. La liste contient toutes les brasseries.": "The map cannot be shown on this device. The list holds all the breweries.",
   "À confirmer": "To be confirmed",
