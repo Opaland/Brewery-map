@@ -1,5 +1,5 @@
 import { expect, test } from './position'
-import { ouvrirFiltres, sansTuiles } from './reseau'
+import { sansTuiles, versLeCarnet } from './reseau'
 
 /** S482 (#465, P6) — mes favoris en texte : adresses et liens, pour une messagerie. */
 test.beforeEach(async ({ page }) => {
@@ -21,8 +21,8 @@ test.beforeEach(async ({ page }) => {
 })
 
 test('sans favori, rien à partager', async ({ page }) => {
-  await ouvrirFiltres(page)
-  await expect(page.getByTestId('mes-favoris')).toBeVisible()
+  await versLeCarnet(page)
+  await expect(page.getByTestId('mon-carnet')).toBeVisible()
   await expect(page.getByTestId('favoris-texte')).toHaveCount(0)
 })
 
@@ -35,7 +35,7 @@ test('deux favoris : le texte copié porte leurs noms, leurs liens et la mention
     await page.getByTestId('bouton-favori').click()
     await page.locator('button.ligne').nth(rang).click()
   }
-  await ouvrirFiltres(page)
+  await versLeCarnet(page)
   const bouton = page.getByTestId('favoris-texte')
   await expect(bouton).toBeVisible()
   const requetes: string[] = []
@@ -66,7 +66,7 @@ test('le menu de partage refuse (autre chose qu’une annulation) : le texte se 
   await ligne.click()
   await page.getByTestId('bouton-favori').click()
   await page.locator('button.ligne').first().click()
-  await ouvrirFiltres(page)
+  await versLeCarnet(page)
   const etat = page.getByTestId('favoris-texte-etat')
   await page.getByTestId('favoris-texte').click()
   await expect(etat).toHaveText('Liste copiée.')
@@ -94,7 +94,7 @@ test('le menu de partage refermé : rien n’est dit, rien n’est copié', asyn
   await ligne.click()
   await page.getByTestId('bouton-favori').click()
   await page.locator('button.ligne').first().click()
-  await ouvrirFiltres(page)
+  await versLeCarnet(page)
   await page.getByTestId('favoris-texte').click()
   await expect(page.getByTestId('favoris-texte')).toBeVisible()
   await expect(page.getByTestId('favoris-texte-etat')).toHaveText('')

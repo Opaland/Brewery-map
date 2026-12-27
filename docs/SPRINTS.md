@@ -3507,6 +3507,26 @@ Sur une fiche en activité « À confirmer », une phrase et un lien « Complét
 
 Réponse de Cédric du 26/12, « Oui, `id` figé ». Chaque fiche de `data/` porte un `id` (département, commune, nom : « 69-brignais-ninkasi-brignais »), donné aux 978 fiches par le lot `curation/s490-identifiants.json` et son accord, que la garde rejoue ; une fiche nouvelle reçoit le sien en entrant (`appliquerLot`, suffixe si l'`id` est pris) ; une proposition qui change un `id` existant est refusée, et un lot d'identifiants ne compte pas ses fiches comme revues. Le schéma le laisse facultatif (le fichier du 15/10 n'en a pas), le build l'exige. La page d'une brasserie passe de `brasseries/<nom>/` à `brasseries/<id>/` : les adresses publiées le 26/12 changent une fois. Les données ouvertes (S408) le publient (`id`), et leur page dit qu'il ne change pas. L'application ne le lit pas encore : le découpage ne le lui envoie pas, le premier écran ne grossit pas. Suite : le carnet et le lien d'une fiche par l'`id` (S491), puis le renommage par lot. Story : `docs/stories/S492.md`.
 
+## S495 — Une barre du bas Liste · Carte · Mon carnet, et un écran du carnet *(26–27/12, #342, D3)*
+
+Sur téléphone (moins de 900 px), trois écrans, un à la fois, par une barre fixée en bas : la liste et ses filtres, la carte seule, le carnet. La carte s'atteint en un geste au lieu de faire défiler toute la liste. « Mon carnet » liste chaque brasserie favorite, visitée ou notée (`src/core/carnet.ts`), avec la note en entier et « Voir la fiche » ; la tournée, le partage en texte, la sauvegarde et l'effacement y vivent, et « Plus de filtres » ne garde que des filtres. Le geste « retour » ramène à la liste (`src/core/retour.ts`). Sur ordinateur, pas de barre : le carnet est une partie de la page. Le bouton « Carte » de la barre du compte et le crochet `useCarteEnVue` disparaissent. Story : `docs/stories/S495.md`.
+
+## S561 — « Carnet » n'a plus qu'un sens *(27/12, #524)*
+
+L'écran « Mon carnet » (S495) réunit favoris, visites et notes ; ailleurs, « carnet » voulait encore dire visites et notes seulement : avec un favori et aucune visite, l'écran montrait une brasserie et la case disait « Votre carnet est vide ». Les textes disent maintenant « visitées ou notées » ou « visites », en français et en anglais, tenus par `tests/unit/un-seul-carnet.test.ts`. Les noms internes et les clés du stockage ne changent pas.
+
+## S562 — Le carnet aide à choisir où retourner *(27/12, #523)*
+
+Dans « Mon carnet », une entrée dit l'état du moment quand sa fiche donne des horaires (21 % des fiches un samedi à 15 h), avec les mots et les réserves de la liste, et sa distance ; la plus proche du départ vient en premier. Sans départ choisi, aucune distance et l'ordre par nom, comme la liste (S488). Un résumé en tête compte brasseries, favorites, visites et notes, et dit l'ordre. Écarté : un choix d'ordre, un réglage de plus pour un carnet de quelques entrées.
+
+## S563 — Les restes de la barre du bas *(27/12, #525)*
+
+Six défauts bas des revues de S495. Le plus utile : le second toucher d'un double toucher sur « Effacer favoris… » pouvait tomber sur « Oui, tout effacer ». « Annuler » vient en premier avec le focus, et « Oui » attend 700 ms. Écarté : retirer l'entrée d'historique de l'écran au-delà de 900 px, qui ferait perdre la carte à qui tourne son téléphone.
+
+## S564 — Un pictogramme dans chaque marqueur *(27/12, #364)*
+
+Un marqueur ne disait sa catégorie que par sa couleur. Il porte maintenant un pictogramme blanc (4,5:1 au moins sur chaque couleur), le même que la légende ; un groupe devient un carré arrondi, à la place d'un rond proche d'« À confirmer » (#471). Marqueurs de 24 à 26 px. Écarté : l'anneau creux pour « À confirmer », qui se lisait comme le point de départ.
+
 ## S501 — Fermé un jour férié, quand la source le dit *(27/12, #298, #450)*
 
 Une remarque « fermé les jours fériés » ou « fermé le 25 décembre » ferme la brasserie ces jours-là dans la liste, « Quand ? », la fiche et la tournée (`ferieFerme`, `src/core/horaires.ts`) ; la prochaine ouverture les saute, et donne sa date au-delà d'une semaine. Une remarque qui ne dit que cela ne met plus les autres jours « sous réserve ». Des formes écrites d'avance, vérifiées sur toutes les remarques de `data/`, qui reste intact.

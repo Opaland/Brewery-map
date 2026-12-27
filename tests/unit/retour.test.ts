@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { etatDeFiche, ficheDeLEtat, gesteHistorique } from '../../src/core/retour'
+import { ecranDeLEtat, etatDEcran, etatDeFiche, ficheDeLEtat, gesteDEcran, gesteHistorique } from '../../src/core/retour'
 
 describe('le geste « retour » referme la fiche (S435)', () => {
   const sansLien = { lienDansLAdresse: false }
@@ -39,3 +39,21 @@ describe('le geste « retour » referme la fiche (S435)', () => {
     expect(ficheDeLEtat({ fiche: 'A', autre: 1 })).toBe('A')
   })
 })
+
+describe('les écrans du téléphone dans l’historique (S495)', () => {
+  it('la carte ou le carnet pousse une entrée ; passer de l’un à l’autre la remplace', () => {
+    expect(gesteDEcran('carte', undefined)).toBe('pousser')
+    expect(gesteDEcran('carnet', 'carte')).toBe('remplacer')
+    expect(gesteDEcran('carte', 'carnet')).toBe('remplacer')
+  })
+  it('revenir à la liste recule, seulement si l’entrée courante est celle d’un écran', () => {
+    expect(gesteDEcran('liste', 'carte')).toBe('reculer')
+    expect(gesteDEcran('liste', undefined)).toBe('rien')
+  })
+  it('un état venu d’ailleurs, ou celui d’une fiche, ne donne pas d’écran', () => {
+    for (const etat of [null, undefined, 'carte', 3, {}, { ecran: 'liste' }, { ecran: 'ailleurs' }, { fiche: 'A' }, []]) expect(ecranDeLEtat(etat)).toBeUndefined()
+    expect(ecranDeLEtat(etatDEcran('carte'))).toBe('carte')
+    expect(ecranDeLEtat({ ecran: 'carnet', autre: 1 })).toBe('carnet')
+  })
+})
+

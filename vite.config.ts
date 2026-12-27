@@ -25,6 +25,6 @@ export default defineConfig({
     include: ['tests/{unit,composants}/**/*.test.{ts,tsx}'],
     environment: 'node',
     // S387 (AGENTS.md §13) : aucun test n'appelle Claude pour de vrai.
-    setupFiles: ['tests/setup-ia.ts'],
+    setupFiles: ['tests/setup-ia.ts', 'tests/setup-langue.ts'],
   },
 })

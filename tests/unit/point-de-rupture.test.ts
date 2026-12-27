@@ -28,7 +28,8 @@ describe('le point de rupture', () => {
 
   it('chaque requête de largeur du CSS est l’une des deux', () => {
     const requetes = fichiersDeSrc(/\.css$/).flatMap((f) =>
-      [...readFileSync(join('src', f), 'utf8').matchAll(/\([^()]*\)/g)]
+      // `@container` mesure un bloc, pas l'écran : il n'a pas de point de rupture à partager (S562).
+      [...readFileSync(join('src', f), 'utf8').replaceAll(/@container [^{]*/g, '').matchAll(/\([^()]*\)/g)]
         .map((m) => m[0])
         .filter((r) => CONDITION_DE_LARGEUR.test(r)),
     )

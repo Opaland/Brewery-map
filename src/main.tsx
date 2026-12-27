@@ -6,7 +6,7 @@ import { brasseriesOsm } from './osmFrance'
 import { ouvrirStockage } from './stockage'
 import { surveillerMiseAJour } from './nouvelleVersion'
 import { appliquerTheme } from './theme'
-import { choisirLangue, langueDe, t } from './i18n'
+import { langueDe, preparerLangue, t } from './i18n'
 import { ecouterInvitationTot } from './invitationInstallation'
 
 // Les réglages gardés sont lus avant le premier rendu : sinon la carte se
@@ -24,9 +24,12 @@ document.addEventListener('touchstart', () => undefined, { passive: true })
 // L'invitation à installer, écoutée avant le rendu (S333, A29).
 ecouterInvitationTot()
 
-// La langue de l'interface, avant tout rendu (S48).
-choisirLangue(langueDe(navigator.languages))
-document.title = t('Mousse de Poche — brasseries artisanales')
+// La langue de l'interface, avant tout rendu (S48). L'anglais va chercher son
+// dictionnaire (S559), en même temps que la couche et le stockage ; il
+// n'attend pas plus que la couche.
+const langue = preparerLangue(langueDe(navigator.languages), DELAI_COUCHE_MS).then(() => {
+  document.title = t('Mousse de Poche — brasseries artisanales')
+})
 
 const racine = document.getElementById('root')
 if (racine) {
@@ -59,7 +62,7 @@ if (racine) {
       }, DELAI_COUCHE_MS)
     }),
   ])
-  void Promise.all([ouvrirStockage(), couche]).then(([stockage, couche]) => {
+  void Promise.all([ouvrirStockage(), couche, langue]).then(([stockage, couche]) => {
     // Le thème choisi (S45), posé avant le premier rendu : pas d'éclair clair.
     appliquerTheme(stockage.initiales.theme)
     createRoot(racine).render(

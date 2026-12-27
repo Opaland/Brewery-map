@@ -1,7 +1,7 @@
 import type { Page } from '@playwright/test'
 import { expect, test } from './position'
 import { ORDRE_CATEGORIES } from '../../src/core/categories'
-import { attendreSuite, choisirCommune, ouvrirDepart, ouvrirFiltres, sansTuiles, versLaCarte } from './reseau'
+import { attendreSuite, choisirCommune, ouvrirDepart, ouvrirFiltres, sansTuiles, versLaCarte, versLaListe } from './reseau'
 
 /** Revue UI/UX globale du 16/10 (après S23) : ce qui a été corrigé. */
 test.beforeEach(async ({ page }) => {
@@ -117,14 +117,16 @@ test.describe('le compte collant ne cache aucun focus (WCAG 2.4.11, revue advers
           const f = document.activeElement
           // La barre collée entière (S29 : le compte et le bouton « Carte »).
           const c = document.querySelector('.barre-compte')
-          if (!(f instanceof HTMLElement) || c === null || c.contains(f)) return null
+          // La barre des écrans (S495), fixée dessous : un focus caché par elle compte aussi.
+          const ecrans = document.querySelector('.barre-ecrans')
+          if (!(f instanceof HTMLElement) || c === null || c.contains(f) || ecrans?.contains(f) === true) return null
           const r = f.getBoundingClientRect()
           if (r.bottom <= 0 || r.top >= window.innerHeight) return null
           const vu = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2)
           // Ce qui tient au-dessus de la barre s'y voit en entier, pas seulement son centre (S379).
-          const barre = c.getBoundingClientRect().top
+          const barre = Math.min(c.getBoundingClientRect().top, ecrans?.getBoundingClientRect().top ?? Infinity)
           const tient = r.height <= barre
-          return (vu !== null && c.contains(vu)) || (tient && r.bottom > barre + 1) ? (f.dataset['testid'] ?? f.tagName) : null
+          return (vu !== null && (c.contains(vu) || ecrans?.contains(vu) === true)) || (tient && r.bottom > barre + 1) ? (f.dataset['testid'] ?? f.tagName) : null
         })
         if (cache !== null) caches.push(cache)
       }
@@ -176,17 +178,29 @@ test('ajouter un favori ne recadre pas la carte (revue adverse S24)', async ({ p
   await attendreSuite(page)
   await page.getByTestId('recherche').fill('tom')
   await versLaCarte(page)
+  // Sur téléphone, la liste et la carte sont deux écrans (S495) : la fiche
+  // s'ouvre dans la liste, la mesure se prend sur la carte, avant et après.
+  await versLaListe(page)
   await page.locator('button.ligne').first().click()
+  await versLaCarte(page)
   // Le repère mesuré dans la carte : ce qui se mesure est un recadrage, pas
-  // un défilement de la page.
+  // un défilement de la page. Depuis le centre de la carte (S495) : sa
+  // hauteur suit celle du compte, qui grandit d'une ligne quand il annonce
+  // le favori ; la carte garde alors son centre, et un coin aurait bougé de
+  // la moitié (12 px mesurés) sans qu'elle soit recadrée.
   const repere = () =>
     page.evaluate(() => {
       const r = document.querySelector('.marqueur-origine')?.getBoundingClientRect()
       const c = document.querySelector('[data-testid="carte"]')?.getBoundingClientRect()
-      return r === undefined || c === undefined ? null : { x: r.x - c.x, y: r.y - c.y }
+      return r === undefined || c === undefined
+        ? null
+        : {
+            x: r.x - c.x - c.width / 2,
+            y: r.y - c.y - c.height / 2,
+            // Posé au pixel entier dans la carte : MapLibre arrondit à l'arrêt.
+            entier: Number.isInteger(r.x - c.x) && Number.isInteger(r.y - c.y),
+          }
     })
-  // Le bouton d'abord à l'écran : depuis S295 il est plus bas dans la fiche.
-  await page.getByTestId('bouton-favori').scrollIntoViewIfNeeded()
   // La carte s'est posée sur la brasserie choisie, plutôt qu'une attente
   // fixe (§1bis, revue S295) : deux mesures à 500 ms d'écart égales, et sur
   // des pixels entiers — MapLibre pose le marqueur au sous-pixel pendant un
@@ -194,19 +208,25 @@ test('ajouter un favori ne recadre pas la carte (revue adverse S24)', async ({ p
   // suspendu plus de 500 ms au sous-pixel, puis finissait au clic suivant :
   // « moins d'un pixel en 200 ms » le prenait pour l'arrêt (5 échecs sur 8,
   // `main` compris, le 20/10).
-  let avant = await repere()
-  await expect
-    .poll(async () => {
-      const precedente = avant
-      avant = await repere()
-      return (
-        precedente !== null && avant !== null &&
-        precedente.x === avant.x && precedente.y === avant.y &&
-        Number.isInteger(avant.x) && Number.isInteger(avant.y)
-      )
-    }, { intervals: [500], timeout: 10_000 })
-    .toBe(true)
+  const pose = async () => {
+    let avant = await repere()
+    await expect
+      .poll(async () => {
+        const precedente = avant
+        avant = await repere()
+        return (
+          precedente !== null && avant !== null &&
+          precedente.x === avant.x && precedente.y === avant.y &&
+          avant.entier
+        )
+      }, { intervals: [500], timeout: 10_000 })
+      .toBe(true)
+    return avant
+  }
+  const avant = await pose()
+  await versLaListe(page)
   await page.getByTestId('bouton-favori').click()
+  await versLaCarte(page)
   // Attente voulue : un recadrage de la carte, s'il partait, aurait fini.
   await page.waitForTimeout(800)
   const apres = await repere()
@@ -235,26 +255,27 @@ test.describe('premier écran sur téléphone (S29)', () => {
     expect(ligne + 44).toBeLessThanOrEqual(barre)
   })
 
-  test('dans la liste, le bouton « Carte » reste à l’écran et y mène ; puis « Liste » en revient', async ({ page }) => {
+  test('dans la liste, « Carte » reste à l’écran et y mène ; puis « Liste » en revient (S495 : la barre des écrans)', async ({ page }) => {
     await page.evaluate(() => {
       window.scrollTo(0, 3000)
     })
-    const bouton = page.getByTestId('vers-carte')
+    const carte = page.getByTestId('ecran-carte')
     // Peint, pas seulement présent (§1bis).
     await expect
       .poll(() =>
-        bouton.evaluate((b) => {
+        carte.evaluate((b) => {
           const r = b.getBoundingClientRect()
-          return document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2) === b
+          const vu = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2)
+          return vu !== null && b.contains(vu)
         }),
       )
       .toBe(true)
-    await bouton.click()
+    await carte.click()
     await expect(page.locator('#titre-carte')).toBeFocused()
-    await expect(bouton).toHaveText('Liste')
-    await bouton.click()
+    await expect(carte).toHaveAttribute('aria-current', 'page')
+    await page.getByTestId('ecran-liste').click()
     await expect(page.locator('#titre-liste')).toBeFocused()
-    await expect(bouton).toHaveText('Carte')
+    await expect(page.getByTestId('ecran-liste')).toHaveAttribute('aria-current', 'page')
   })
 
   test('les filtres repliés disent ce qu’ils cachent', async ({ page }) => {

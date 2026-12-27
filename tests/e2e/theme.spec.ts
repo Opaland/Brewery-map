@@ -1,6 +1,6 @@
 import { attendreGarde } from './garde'
 import { expect, test } from './position'
-import { sansTuiles, versLaCarte } from './reseau'
+import { ouvrirGardes, sansTuiles, versLaCarte } from './reseau'
 
 /** S45 — le thème au choix, clair, sombre ou comme le téléphone. */
 const fond = (page: import('@playwright/test').Page) =>
@@ -51,8 +51,7 @@ test('le thème choisi est posé avant le premier rendu (revue adverse S45)', as
 test('« tout effacer » remet l’apparence du téléphone', async ({ page }) => {
   await page.goto('/')
   await page.getByTestId('theme-sombre').check()
-  await page.getByTestId('plus-de-filtres-resume').click()
-  await page.getByTestId('stockage-details').locator('summary').click()
+  await ouvrirGardes(page)
   await page.getByTestId('tout-effacer').click()
   await page.getByTestId('confirmer-effacer').click()
   await expect(page.getByTestId('theme-auto')).toBeChecked()
