@@ -1,6 +1,4 @@
-import { langueCourante, t } from '../i18n'
-
-const traduire = t
+import { langueCourante, t, t as traduire } from '../i18n'
 import { enActivite } from './activite'
 import { normaliser } from './recherche'
 import { TELEPHONE_APPELABLE, type Brasserie } from './schema'

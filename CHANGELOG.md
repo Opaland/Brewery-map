@@ -24,10 +24,15 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 - S507 : dans un département, choisir un départ en fait sortir ; un bouton dit « Quitter le département … ».
 - S488 : à la première visite, l'écran demande « Par où commencer ? » (autour de moi, une commune, un département, un nom) au lieu de compter les distances depuis Brignais ; sans départ choisi, la liste d'une recherche se range par nom, sans distance.
 
+#### Nouveauté bug
+
+- Vosges : la Brasserie du Pays des Lacs était placée à environ 400 m de la Scierie de Lajus ; la note de La Bonlohi ne cite plus une date qui passe.
+
 ### Moteur
 
 #### Nouveauté technical enabler
 
+- S623 : dans le choix d'une commune, l'aide ne dit plus « Entrée cherche dans toute la France » quand une commune est déjà active ; un avertissement de GitHub sur un run vert reste au journal.
 - S621 : un seul run de CI par envoi sur une PR, au lieu de deux ; Safari et Firefox, informatifs, seulement sur `main` ; au démarrage, un run en file n'est plus dit « en échec ».
 - S620 : un lancement de l'IA garde une seule date et refuse, avant tout appel, un second lancement le même jour ; la vérification de l'âge est lue comme par un navigateur, redirection vers « www. » comprise ; « vente à la ferme » n'est plus lu « fermé ».
 - S510 : dans un worktree, la porte avant commit juge ce worktree ; elle jugeait le dossier d'origine.

@@ -289,7 +289,7 @@ describe.each(REFUS_DE_PR)('S388 (#322) : quand GitHub refuse la PR de $fichier,
 
   const REFUS = 'GitHub Actions is not permitted to create or approve pull requests'
 
-  function lancer(erreurGh: string | null): { code: number; resume: string } {
+  function lancer(erreurGh: string | null, avertissement = ''): { code: number; resume: string; journal: string } {
     const dossier = mkdtempSync(join(tmpdir(), 's388-'))
     try {
       const bin = join(dossier, 'bin')
@@ -298,7 +298,7 @@ describe.each(REFUS_DE_PR)('S388 (#322) : quand GitHub refuse la PR de $fichier,
       writeFileSync(
         join(bin, 'gh'),
         erreurGh === null
-          ? '#!/bin/sh\necho https://github.com/o/r/pull/1\n'
+          ? `#!/bin/sh\necho "${avertissement}" >&2\necho https://github.com/o/r/pull/1\n`
           : `#!/bin/sh\necho "${erreurGh}" >&2\nexit 1\n`,
         { mode: 0o755 },
       )
@@ -306,9 +306,12 @@ describe.each(REFUS_DE_PR)('S388 (#322) : quand GitHub refuse la PR de $fichier,
       writeFileSync(resume, '')
       writeFileSync(join(dossier, 'etape.sh'), script)
       let code = 0
+      let journal = ''
       try {
-        execFileSync('bash', ['-e', join(dossier, 'etape.sh')], {
+        // La sortie d'erreur, lue aussi quand l'étape réussit.
+        journal = execFileSync('bash', ['-c', 'bash -e "$0" 2>&1', join(dossier, 'etape.sh')], {
           stdio: 'pipe',
+          encoding: 'utf8',
           env: {
             PATH: `${bin}:${process.env.PATH ?? ''}`,
             ...variables,
@@ -322,7 +325,7 @@ describe.each(REFUS_DE_PR)('S388 (#322) : quand GitHub refuse la PR de $fichier,
       } catch (e) {
         code = (e as { status?: number }).status ?? 1
       }
-      return { code, resume: readFileSync(resume, 'utf8') }
+      return { code, resume: readFileSync(resume, 'utf8'), journal }
     } finally {
       rmSync(dossier, { recursive: true, force: true })
     }
@@ -348,6 +351,12 @@ describe.each(REFUS_DE_PR)('S388 (#322) : quand GitHub refuse la PR de $fichier,
     const { code, resume } = lancer(null)
     expect(code).toBe(0)
     expect(resume).not.toContain('Allow GitHub Actions')
+  })
+
+  it('succès avec un avertissement de gh : le journal le garde (S623, #367)', () => {
+    const { code, journal } = lancer(null, 'Warning: 1 uncommitted change')
+    expect(code).toBe(0)
+    expect(journal).toContain('Warning: 1 uncommitted change')
   })
 
   it('autre échec : le résumé recopie l’erreur et ne fait pas cocher le réglage (revue adverse S388)', () => {

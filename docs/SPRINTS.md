@@ -3558,3 +3558,7 @@ Un lancement garde une seule date, même à minuit ; un second lancement le mêm
 ## S621 — Un seul run de CI par envoi *(27/12)*
 
 La file de CI bloquait toutes les sessions : chaque envoi sur une PR passait deux fois la même chaîne, avec Safari et Firefox informatifs à chaque fois (environ 41 minutes de machine, dont 6 utiles au merge). `ci.yml` ne part plus que sur une PR ou sur `main`, et les navigateurs informatifs seulement sur `main` ou à la main. Les lignes exigées ne changent pas. Story : `docs/stories/S621.md`.
+
+## S623 — Petits restes des code reviews *(27/12, #367)*
+
+Dans le choix d'une commune, « Entrée cherche dans toute la France » disparaît quand une commune est active aux flèches : Entrée la choisit. Un avertissement de `gh` sur un run vert des workflows de l'IA reste dans le journal. Un commentaire et un import remis à leur place.

@@ -1,0 +1,61 @@
+{
+ "lot": "cr-2026-12-27-vosges",
+ "propositions": [
+  {
+   "n": "Brasserie du Pays des Lacs",
+   "changements": {
+    "lat": 48.43502,
+    "lon": 6.92335,
+    "coordPrecision": "address"
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://data.geopf.fr/geocodage/search?q=1+La+Scierie+Lajus+88110+Celles-sur-Plaine&limit=3",
+    "https://recherche-entreprises.api.gouv.fr/search?q=811357425",
+    "https://www.openstreetmap.org/node/14161386749"
+   ],
+   "extrait": "1 La Scierie Lajus 88110 Celles-sur-Plaine",
+   "choix": "Code review du 27/12 : « 1 Lajus » plaçait la brasserie à environ 400 m ; SIRENE (1 lieu-dit Lajus, 48.436, 6.9235) et le point OpenStreetMap (1 La scierie Lajus) désignent la Scierie."
+  },
+  {
+   "n": "Brasserie La Bonlohi",
+   "changements": {
+    "note": "Vente directe à la brasserie, avec visite et dégustation, d’après son site. Fin 2026 il annonçait des ouvertures de 14 h à 19 h à des dates précises ; pas de semaine type : appeler avant de venir.",
+    "beers": [
+     {
+      "type": "autre",
+      "libelle": "American pale ale",
+      "url": "https://www.labonlohi.fr/nos-bi%C3%A8res"
+     },
+     {
+      "type": "autre",
+      "libelle": "Belgian pale ale",
+      "url": "https://www.labonlohi.fr/nos-bi%C3%A8res"
+     },
+     {
+      "type": "ipa",
+      "libelle": "IPA",
+      "url": "https://www.labonlohi.fr/nos-bi%C3%A8res"
+     },
+     {
+      "type": "blanche",
+      "libelle": "Hefeweizen",
+      "url": "https://www.labonlohi.fr/nos-bi%C3%A8res"
+     },
+     {
+      "type": "stout",
+      "libelle": "Sweet Stout",
+      "url": "https://www.labonlohi.fr/nos-bi%C3%A8res"
+     }
+    ]
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://www.labonlohi.fr/",
+    "https://www.labonlohi.fr/nos-bi%C3%A8res"
+   ],
+   "extrait": "Visite / dégustation / vente directe",
+   "choix": "Code review du 27/12 : la date du 2 janvier 2027 aurait vieilli en une semaine ; « pale ale » ne dit pas la couleur, type « autre »."
+  }
+ ]
+}
