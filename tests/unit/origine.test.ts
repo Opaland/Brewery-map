@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { BRIGNAIS } from '../../src/core/distance'
-import { communeExacte, communesConnues, DEPART_BRIGNAIS, libelleOrigine, ORIGINE_DEFAUT, origineDeCommune, pointDeDepart, sansDepart } from '../../src/core/origine'
+import { communeExacte, communesConnues, DEPART_BRIGNAIS, libelleOrigine, ORIGINE_DEFAUT, origineDeCommune, libellePartirDe, pointDeDepart, sansDepart } from '../../src/core/origine'
 import type { Brasserie } from '../../src/core/schema'
 import { LIGNES_REELLES } from './lignes-reelles'
 
@@ -95,5 +95,20 @@ describe('S488 : aucun départ choisi', () => {
     const o = { type: 'position' as const, point: { lat: 50.6, lon: 3.06 } }
     expect(sansDepart(o)).toBe(false)
     expect(pointDeDepart(o)).toEqual(o.point)
+  })
+})
+
+describe('« Partir de… » dans un français juste (S622, Marie)', () => {
+  it.each([
+    ['Lyon', 'Partir de Lyon (01)'],
+    ['Annecy', 'Partir d’Annecy (01)'],
+    ['Épinal', 'Partir d’Épinal (01)'],
+    ['Le Mans', 'Partir du Mans (01)'],
+    ["Les Sables-d'Olonne", "Partir des Sables-d'Olonne (01)"],
+    ['La Rochelle', 'Partir de La Rochelle (01)'],
+    ["L'Isle-Adam", "Partir de L'Isle-Adam (01)"],
+    ['Haguenau', 'Partir de Haguenau (01)'],
+  ])('%s', (nom, attendu) => {
+    expect(libellePartirDe({ type: 'commune', cle: `${nom}|01`, nom, point: { lat: 0, lon: 0 } })).toBe(attendu)
   })
 })

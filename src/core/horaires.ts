@@ -450,7 +450,8 @@ export function phraseEtatInconnu(m: Maintenant, horaires: Horaires, nature: Blo
   const pourquoi = phraseInconnu(m)
   const p = prochaineOuverture(horaires, instant, nature, departement)
   if (p.etat === 'inconnue') return pourquoi
-  if (p.etat === 'jour-sans-heure') return `${pourquoi} ${phraseProchaine(horaires, nature, instant, departement)}`
+  // Un jour dit ouvert sans heures vient avant le créneau (S624) : le dire d'abord.
+  if (p.etat === 'jour-sans-heure' || p.dAbord !== undefined) return `${pourquoi} ${phraseProchaine(horaires, nature, instant, departement)}`
   // « Les jours d'avant ne sont pas précisés » (S384) redirait `pourquoi`.
   const quand = quandProchaine(p)
   const connue =
