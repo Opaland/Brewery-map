@@ -218,6 +218,8 @@ describe('l’état du déploiement au démarrage', () => {
 
   it('dit un main rouge, un main vert, et l’absence de gh', () => {
     expect(contexte(messageDeploiement([{ name: 'CI', conclusion: 'failure' }]))).toMatch(/^⚠ Déploiement de main EN ÉCHEC — CI: failure/)
+    // `gh` rend une conclusion vide pour un run en file (S621).
+    expect(contexte(messageDeploiement([{ name: 'CI', conclusion: '' }, { name: 'CI', conclusion: 'success' }]))).toBe('Déploiement de main : CI: en cours · CI: success')
     expect(contexte(messageDeploiement([{ name: 'CI', conclusion: 'success' }, { name: 'Pages', conclusion: null }]))).toBe(
       'Déploiement de main : CI: success · Pages: en cours',
     )

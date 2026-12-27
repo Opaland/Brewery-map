@@ -3538,3 +3538,7 @@ Choix de Cédric du 26/12, « Les deux ». L'état de reprise de `CLAUDE.md` ét
 ## S620 — Les outils de l'IA : restes des code reviews *(27/12, #404, #410, #427, #484)*
 
 Un lancement garde une seule date, même à minuit ; un second lancement le même jour s'arrête avant d'appeler Claude ; la vérification de l'âge est lue par `jsdom`, comme un navigateur, au lieu d'expressions régulières, et un site qui mène à son « www. » se relit (biere-leman.com) ; « vente à la ferme » n'est plus lu « fermé ». Le test exécute l'étape même des workflows. Story : `docs/stories/S620.md`.
+
+## S621 — Un seul run de CI par envoi *(27/12)*
+
+La file de CI bloquait toutes les sessions : chaque envoi sur une PR passait deux fois la même chaîne, avec Safari et Firefox informatifs à chaque fois (environ 41 minutes de machine, dont 6 utiles au merge). `ci.yml` ne part plus que sur une PR ou sur `main`, et les navigateurs informatifs seulement sur `main` ou à la main. Les lignes exigées ne changent pas. Story : `docs/stories/S621.md`.

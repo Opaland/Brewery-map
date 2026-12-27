@@ -250,9 +250,11 @@ pourquoi.
   l'étiquette « affiche aux visiteurs » a fait rougir `carnet.spec.ts:145`, qui
   refuse `/visit/i` pour qu'aucune date de visite ne parte). Parade : avant de
   changer un texte du signalement ou du partage, lancer ce test e2e.
-- **Une PR a deux runs** : attendre les deux lignes `porte` et les deux
-  `visuel` avant de merger (§7bis). `navigateurs (firefox)` et
-  `navigateurs (webkit)` sont informatifs et rouges partout (#250).
+- **Une PR a un seul run depuis S621** : attendre `porte` et `visuel`, toutes
+  les lignes de ces noms (une branche d'avant S621 en a encore deux de
+  chaque, §7bis). `navigateurs (firefox)` et `navigateurs (webkit)` ne tournent
+  plus que sur `main`, informatifs (#250). Une PR en conflit n'a aucun run :
+  fusionner `main` d'abord (`docs/REPRISE-CLOUD.md`).
 - **Après un merge en squash**, repartir de `origin/main` (`git checkout -B`)
   avant le travail suivant.
 - **Les chiffres écrits** (README, ETAT, LINKEDIN, MARKETING, nouveautés FR
@@ -330,8 +332,8 @@ pourquoi.
   d'approbation », et la protection de `main` ne compte pas les lignes
   `porte` et `visuel` d'un run lancé à la main (« 2 of 2 required status
   checks are expected »). Parade : pousser ensuite un vrai commit de la
-  branche (la suite du sprint, ou ce qui reste à écrire), qui relance les
-  runs `push` et `pull_request` ; jamais de commit vide, et ne pas
+  branche (la suite du sprint, ou ce qui reste à écrire), qui relance le
+  run `pull_request` ; jamais de commit vide, et ne pas
   approuver le run à la place de Cédric.
 
 - **Un fichier écrit par l'IA, validé contre les données du jour, rougit à la

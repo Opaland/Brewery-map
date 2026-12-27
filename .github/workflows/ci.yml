@@ -5,8 +5,13 @@ name: CI et déploiement
 # deux workflows séparés (comme sur Sentiers) laissaient publier un `main`
 # dont la CI était rouge.
 
+# S621 : un seul run par envoi. Avec `push` sur toutes les branches, chaque PR
+# passait deux fois la même chaîne, et la file bloquait tout le monde (mesuré
+# le 27/12 : docs/stories/S621.md). Une branche sans PR se vérifie à la main
+# (workflow_dispatch).
 on:
   push:
+    branches: [main]
   pull_request:
   workflow_dispatch:
 
@@ -81,8 +86,10 @@ jobs:
 
   # S234 : la même suite sur Safari d'iPhone (WebKit) et Firefox. Informatif
   # tant que ses échecs ne sont pas triés (docs/NAVIGATEURS.md) : il ne
-  # bloque ni la porte ni le déploiement.
+  # bloque ni la porte ni le déploiement. Sur `main` et à la main, pas sur une
+  # PR (S621) : 15 minutes de machine par envoi, que le merge n'attend pas.
   navigateurs:
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     continue-on-error: true

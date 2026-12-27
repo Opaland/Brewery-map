@@ -456,8 +456,6 @@ chacun demande une décision ou une vérification de source.
   - Les actions officielles sont fixées par tag (`@v4`), pas par SHA ;
     `deploy-pages` tourne avec `id-token: write`. Fixer par SHA et laisser
     Dependabot (`github-actions`) les tenir à jour.
-  - `push` sur toutes les branches plus `pull_request` : une PR d'une
-    branche du dépôt passe deux fois la porte (un coût, pas un risque).
   - `mutation.yml` installe Stryker par `npm install --no-save` : ses
     dépendances ne sont pas verrouillées (job en lecture seule, sans secret).
   - Un commit poussé par `visuel-references` (jeton du dépôt) ne relance pas

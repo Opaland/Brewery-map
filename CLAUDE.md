@@ -76,5 +76,6 @@ est dans `docs/SPRINTS.md` (un paragraphe par sprint), `CHANGELOG.md`,
   première visite.
 - Le premier écran a un budget d'octets et de hauteur
   (`docs/PREMIER-ECRAN.md`, `tests/e2e/premier-ecran-lignes.spec.ts`).
-- `navigateurs (webkit)` et `navigateurs (firefox)` sont informatifs (#250) ;
+- `navigateurs (webkit)` et `navigateurs (firefox)` sont informatifs (#250) et ne
+  tournent que sur `main` (S621) ;
   S503 a lancé la suite sous WebKit dans le conteneur (`docs/stories/S503.md`).

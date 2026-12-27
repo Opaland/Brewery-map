@@ -46,7 +46,7 @@ paragraphe de `docs/SPRINTS.md` suffisent. L'état se tient **ici**, pas dans
 6. **Appliquer, mettre les chiffres à jour, ouvrir la PR** qui liste chaque
    fiche ; la CI tourne.
 7. **Décider** :
-   - CI verte (`porte` et `visuel`, deux runs chacun) et aucune case
+   - CI verte (`porte` et `visuel`) et aucune case
      ouverte : merger, vérifier le déploiement et la sonde ; le département
      est **terminé** ; demain, le département suivant de la file.
    - Sinon : le département **reste en cours** ; noter ce qui bloque dans

@@ -60,6 +60,19 @@ describe('les workflows', () => {
     expect(ci).not.toMatch(/group:\s*pages\s*\n(?:\s*#.*\n)*\s*cancel-in-progress:\s*true/)
   })
 
+  it('S621 : une PR n’a qu’un run, avec les deux lignes exigées, et sans les navigateurs informatifs', () => {
+    const ci = workflows.find((w) => w.f === 'ci.yml')?.texte ?? ''
+    // Toute la rubrique `on:` : un `push` sans branche doublait chaque PR.
+    expect(/^on:\n((?: {2}.*\n)+)/m.exec(ci)?.[1]).toBe('  push:\n    branches: [main]\n  pull_request:\n  workflow_dispatch:\n')
+    const job = (nom: string) => new RegExp(`\\n {2}${nom}:\\n([\\s\\S]*?)(?=\\n {2}[\\w-]+:\\n|$)`).exec(ci)?.[1] ?? ''
+    expect(job('navigateurs')).toMatch(/^ {4}if: github\.event_name != 'pull_request'$/m)
+    // La protection de `main` attend ces deux noms : un job écarté compte comme vert.
+    for (const nom of ['porte', 'visuel']) {
+      expect(job(nom), nom).toMatch(/runs-on/)
+      expect(job(nom), nom).not.toMatch(/^ {4}if:/m)
+    }
+  })
+
   it('C9 : la sonde de la page publiée reçoit l’empreinte du build de ce commit', () => {
     const ci = workflows.find((w) => w.f === 'ci.yml')?.texte ?? ''
     const sonde = ci.slice(ci.indexOf('\n  page-publiee:'))
