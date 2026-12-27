@@ -64,12 +64,13 @@ sauts disaient le contraire, retirés).
   moteur. `carte-moteurs.spec.ts` exige la carte là où WebGL existe, le
   message ailleurs.
 - localisation refusée : sans autorisation posée, Firefox attend une réponse
-  que personne ne donne ; le test pose lui-même le refus (S628).
+  que personne ne donne ; le test pose lui-même le refus (S628) ;
+- aide à 320 px, texte à 200 % : un vrai défaut avec une police large, un mot
+  de titre dépassait de 17 px ; il se coupe maintenant (S628).
 
 ## Pas encore trié (CI du 27/12, commit 750429e)
 
-`trois-zones.spec.ts` sous Firefox, et l'aide à 320 px : corrigés avec S622 et
-#534. WebKit reste
+`trois-zones.spec.ts` sous Firefox : corrigé par S627. WebKit reste
 informatif tant que ces instables n'ont pas de cause : `barre-du-bas.spec.ts`
 CA4 et CA8, tous au passage à un écran d'ordinateur (900 ou 1 280 px) ; ils
 passent à la relance. La liste du 17/10 ne s'y retrouve plus : ces tests

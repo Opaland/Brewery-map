@@ -1350,6 +1350,7 @@ html:has(.retour-carnet) { scroll-padding-top: 4rem; }
 /* L'aide (S640, #345) : un panneau modal. Plein écran ou presque sur
    téléphone, une colonne lisible ailleurs. */
 .aide {
+  overflow-wrap: anywhere;
   width: min(40rem, calc(100vw - 2 * var(--espace-4)));
   max-height: calc(100dvh - 2 * var(--espace-4));
   /* Calé en haut : centré, il se déplaçait quand son contenu arrive ou se déplie, « Fermer » sous le doigt. */
@@ -1372,7 +1373,7 @@ html:has(.aide[open]) { overflow: hidden; scrollbar-gutter: stable; }
 .aide details { border-top: 1px solid var(--gris-vert-clair); scroll-margin-top: 4rem; }
 .aide summary { scroll-margin-top: 4rem; }
 .aide-titre { display: inline; margin: 0; font-family: var(--font-titre); font-weight: 650; font-size: var(--taille-3); }
-.aide-texte { padding-bottom: var(--espace-6); overflow-wrap: anywhere; }
+.aide-texte { padding-bottom: var(--espace-6); }
 .aide-texte p, .aide-texte ul, .aide-texte dl { margin: 0 0 var(--espace-6); }
 .aide-texte h4 { margin: 0 0 var(--espace-1); font-size: var(--taille-2); }
 .aide-texte li { margin-bottom: var(--espace-2); }

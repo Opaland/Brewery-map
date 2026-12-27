@@ -72,6 +72,9 @@ test('CA2 : à 320 px et 200 % de texte, l’entrée demandée se lit sous l’e
   // Une police de secours plus large (la CI du 27/12) : « Fermer » passe dessous plutôt que dehors.
   await page.addStyleTag({ content: '* { font-family: "DejaVu Sans", monospace !important; }' })
   await expect.poll(deborde).toBeLessThanOrEqual(0)
+  // Firefox, sur la CI, prend une police plus large encore : un mot de titre dépassait de 17 px (S628).
+  await page.addStyleTag({ content: '* { letter-spacing: 0.12em !important; }' })
+  await expect.poll(deborde).toBeLessThanOrEqual(0)
 })
 
 const FERMETURES: Record<string, (page: Page) => Promise<void>> = {
