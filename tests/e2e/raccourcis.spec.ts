@@ -37,7 +37,7 @@ test('« Mes favoris » ouvre sur les seuls favoris, sans changer le lancement s
   await page.goto('/?raccourci=favoris')
   await expect(page.getByTestId('favoris-seulement')).toBeChecked()
   await expect(page.getByTestId('favoris-seulement')).toBeVisible()
-  expect(await page.evaluate(() => window.location.search)).toBe('')
+  await expect.poll(() => page.evaluate(() => window.location.search)).toBe('')
   // Une vue, pas un réglage (revue adverse S46).
   await page.waitForTimeout(500)
   await page.goto('/')

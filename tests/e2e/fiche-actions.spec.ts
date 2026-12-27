@@ -86,6 +86,20 @@ test('S399 : « Y aller » mène à la partie Y aller, qui garde le choix de l�
   expect(apres.length).toBeGreaterThan(1)
 })
 
+test('S405 (#374) : « En transports » change les liens, et rien d’autre que la destination ne part', async ({ page }) => {
+  await ouvrir(page, 'georges', NOM)
+  const partie = page.getByTestId('fiche-y-aller')
+  const choix = partie.getByRole('combobox', { name: 'Trajet' })
+  await choix.focus()
+  await choix.selectOption({ label: 'En transports' })
+  await expect(choix).toBeFocused()
+  const google = partie.getByRole('link', { name: /^Google Maps/ })
+  await expect(google).toHaveAttribute('href', /&travelmode=transit$/)
+  expect([...new URL((await google.getAttribute('href')) ?? '').searchParams.keys()]).toEqual(['api', 'destination', 'travelmode'])
+  await expect(partie.getByRole('link', { name: /^Waze/ })).toHaveCount(0)
+  await expect(page.getByTestId('y-aller-confidentialite')).toHaveText('Le lien ne contient que la destination et le trajet choisi, pas votre position.')
+})
+
 test('S399 : rien en double, et la provenance dans un repli final', async ({ page }) => {
   await ouvrir(page, 'georges', NOM)
   const fiche = page.getByTestId('fiche')

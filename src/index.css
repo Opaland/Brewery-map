@@ -206,6 +206,11 @@ a { color: inherit; }
      (une ligne de gagnée, il en fallait trois) et replier la section des
      favoris (un geste de plus pour ce qui se consulte souvent). */
   .page .filtres > .plus-de-filtres { break-inside: auto; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+  /* Un bloc, pas une grille : WebKit ne lit pas `break-inside` sur les
+     éléments d'une grille, et coupait un menu en deux entre deux colonnes
+     sous Safari de bureau (S503). */
+  .page .plus-de-filtres-corps { display: block; }
+  .page .plus-de-filtres-corps > * + * { margin-top: var(--espace-6); }
   .plus-de-filtres > summary, .plus-de-filtres-corps > * { break-inside: avoid; }
   .plus-de-filtres > summary { break-after: avoid; }
   .vues { grid-template-columns: 1fr 1fr; align-items: start; }
@@ -294,6 +299,7 @@ a { color: inherit; }
 ul.fiche-liens { list-style: none; margin: var(--espace-2) 0 0; padding: 0; }
 .fiche-y-aller { margin-bottom: var(--espace-6); }
 .fiche-y-aller p { margin: 0; }
+.y-aller-trajet { margin-top: var(--espace-4); }
 
 /* Lu par les lecteurs d'écran, invisible à l'œil (motif usuel « sr-only »). */
 .lecteur-seul {

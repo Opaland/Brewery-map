@@ -3502,3 +3502,23 @@ Sur une fiche en activité « À confirmer », une phrase et un lien « Complét
 ## S492 — Un identifiant figé dans chaque fiche *(26/12, #192)*
 
 Réponse de Cédric du 26/12, « Oui, `id` figé ». Chaque fiche de `data/` porte un `id` (département, commune, nom : « 69-brignais-ninkasi-brignais »), donné aux 978 fiches par le lot `curation/s490-identifiants.json` et son accord, que la garde rejoue ; une fiche nouvelle reçoit le sien en entrant (`appliquerLot`, suffixe si l'`id` est pris) ; une proposition qui change un `id` existant est refusée, et un lot d'identifiants ne compte pas ses fiches comme revues. Le schéma le laisse facultatif (le fichier du 15/10 n'en a pas), le build l'exige. La page d'une brasserie passe de `brasseries/<nom>/` à `brasseries/<id>/` : les adresses publiées le 26/12 changent une fois. Les données ouvertes (S408) le publient (`id`), et leur page dit qu'il ne change pas. L'application ne le lit pas encore : le découpage ne le lui envoie pas, le premier écran ne grossit pas. Suite : le carnet et le lien d'une fiche par l'`id` (S491), puis le renommage par lot. Story : `docs/stories/S492.md`.
+
+## S501 — Fermé un jour férié, quand la source le dit *(27/12, #298, #450)*
+
+Une remarque « fermé les jours fériés » ou « fermé le 25 décembre » ferme la brasserie ces jours-là dans la liste, « Quand ? », la fiche et la tournée (`ferieFerme`, `src/core/horaires.ts`) ; la prochaine ouverture les saute, et donne sa date au-delà d'une semaine. Une remarque qui ne dit que cela ne met plus les autres jours « sous réserve ». Des formes écrites d'avance, vérifiées sur toutes les remarques de `data/`, qui reste intact.
+
+## S502 — Le fichier des communes : la phrase dit vrai *(27/12, #483)*
+
+Le commentaire de `src/App.tsx` et la story S437 disaient qu'un nom de brasserie trouvé ne fait jamais lire `communes-france.json` : c'est faux quand un filtre vide la liste. Le comportement reste, la phrase change (`docs/DECISIONS.md`).
+
+## S503 — Safari : la page ne saute plus, les filtres ne sont plus coupés *(27/12, #250)*
+
+WebKit installé dans le conteneur : les rouges informatifs de #250 se reproduisent enfin ici. Deux vrais défauts : refermer une fiche lue plus bas ramenait l'iPhone en haut de la page (défaut de S435) ; sous Safari de bureau, un menu ou des boutons de filtre étaient peints à cheval sur deux colonnes. Trois autres rouges venaient des tests.
+
+## S504 — Safari : « Recharger la page » recharge ce qui manquait *(27/12, #250)*
+
+WebKit garde l'échec d'un module d'un rechargement à l'autre : la carte coupée par le réseau ne revenait jamais. Les trois boutons « Recharger la page » redemandent d'abord les fichiers jamais venus (`src/recharger.ts`).
+
+## S405 — « Y aller » à pied, à vélo, en transports *(27/12, #374)*
+
+Un menu « Trajet » dans la partie « Y aller » : Google Maps et Plans reçoivent le mode documenté, Waze ne se propose qu'en voiture, et l'écran nomme l'application qui ne reçoit pas le choix. Sans choix, les liens d'avant. Aucun lien ne porte autre chose que la destination et le mode. Le choix n'est pas gardé.
