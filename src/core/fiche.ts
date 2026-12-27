@@ -1,7 +1,5 @@
+import { langueCourante, t, t as traduire } from '../i18n'
 import { aDesHoraires } from './fermetures'
-import { langueCourante, t } from '../i18n'
-
-const traduire = t
 import { enActivite } from './activite'
 import { normaliser } from './recherche'
 import { TELEPHONE_APPELABLE, type Brasserie } from './schema'
@@ -88,7 +86,7 @@ export function citeDesHoraires(texte: string): boolean {
  * S486). La même règle dans la liste et dans le carnet (S562).
  */
 export function horairesALireEnFiche(b: Pick<Brasserie, 'cat' | 'horaires' | 'fermee' | 'note'>): boolean {
-  return b.cat !== 0 && b.horaires === undefined && b.fermee === undefined && citeDesHoraires(b.note)
+  return b.cat !== 0 && !aDesHoraires(b) && b.fermee === undefined && citeDesHoraires(b.note)
 }
 
 /** Ce que la fiche ne sait pas encore (S308), dit une fois, en tête. */

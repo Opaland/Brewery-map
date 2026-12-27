@@ -7639,11 +7639,11 @@
   "lat": 48.58761,
   "lon": 0.75591,
   "km": 443.1,
-  "cat": 0,
-  "conf": "",
-  "note": "Site officiel avec rubriques boutique, visite dégustation et libre-service, sans horaires ni adresse lus : catégorie à confirmer.",
+  "cat": 1,
+  "conf": "moyenne",
+  "note": "Le site de la brasserie annonce une taproom et, quand elle est fermée en semaine, un bar en libre-service sous le préau. Sa page « Boutique » annonce aussi des bières à emporter, en fûts et en bouteilles.",
   "addr": "L'Home-Chamondot",
-  "src": "http://brasserieduperche.com/",
+  "src": "https://www.brasserieduperche.com/beer-garden/",
   "coordPrecision": "osm",
   "beers": [
    {
@@ -8077,14 +8077,14 @@
   "lat": 48.79222,
   "lon": -3.46685,
   "km": 710.4,
-  "cat": 0,
-  "conf": "",
-  "note": "Visite et dégustation sur place, boutique ouverte en semaine ; la vente n'est pas dite explicitement.",
+  "cat": 2,
+  "conf": "solide",
+  "note": "Le site annonce une boutique à la brasserie, où l'on trouve ses bières. La dégustation sur place se fait avec la visite, à réserver auprès de l'office de tourisme ; il ne cite pas de bar.",
   "addr": "Kerambellec, 22700 Perros-Guirec",
-  "src": "https://www.kanarfoll.com/",
+  "src": "https://www.kanarfoll.com/la-boutique",
   "coordPrecision": "osm",
   "beers": [],
-  "verifieLe": "2026-10-17",
+  "verifieLe": "2026-12-27",
   "contact": {
    "tel": "06 12 38 33 33",
    "site": "https://www.kanarfoll.com/",
@@ -9536,9 +9536,9 @@
   "lat": 48.38917,
   "lon": -4.49903,
   "km": 762.9,
-  "cat": 0,
-  "conf": "",
-  "note": "Bières proposées dans les locaux de la brasserie à Brest et chez des revendeurs ; vente ou consommation sur place non établie.",
+  "cat": 2,
+  "conf": "moyenne",
+  "note": "Le site de la brasserie dit que ses bières sont disponibles dans ses locaux de Brest, où elle tient aussi une cave à bières. Il annonce des dégustations gratuites avec des brasseurs invités, sans dire qu'on y boit en temps ordinaire.",
   "addr": "Brest",
   "src": "https://enbieresinconnues.fr/",
   "coordPrecision": "osm",
@@ -9559,7 +9559,7 @@
     "libelle": "Saison"
    }
   ],
-  "verifieLe": "2026-10-18",
+  "verifieLe": "2026-12-27",
   "contact": {
    "tel": "06 95 87 78 08",
    "site": "https://enbieresinconnues.fr/",
@@ -10395,9 +10395,9 @@
   "lat": 48.42528,
   "lon": -1.91334,
   "km": 590.2,
-  "cat": 0,
-  "conf": "",
-  "note": "Vente en ligne et sur les marchés ; horaires publiés (lundi, mardi, mercredi, vendredi 12 h–19 h) sans dire ce qu'on fait à la brasserie.",
+  "cat": 2,
+  "conf": "solide",
+  "note": "À la question « où acheter les bières », le site répond : en ligne, à la brasserie de Pleugueneuc et sur des marchés. Il ne dit pas si l'on y boit.",
   "addr": "5 La Coudraie, 35720 Pleugueneuc",
   "src": "https://lebrasseurbavarois.fr/",
   "coordPrecision": "address",
@@ -10409,13 +10409,47 @@
     "type": "blanche"
    }
   ],
-  "verifieLe": "2026-10-17",
+  "verifieLe": "2026-12-27",
   "contact": {
    "tel": "07 78 13 39 62",
    "site": "https://lebrasseurbavarois.fr/",
    "source": "https://lebrasseurbavarois.fr/",
    "verifieLe": "2026-12-27"
-  }
+  },
+  "horaires": [
+   {
+    "nature": "vente",
+    "lun": [
+     [
+      "12:00",
+      "19:00"
+     ]
+    ],
+    "mar": [
+     [
+      "12:00",
+      "19:00"
+     ]
+    ],
+    "mer": [
+     [
+      "12:00",
+      "19:00"
+     ]
+    ],
+    "jeu": [],
+    "ven": [
+     [
+      "12:00",
+      "19:00"
+     ]
+    ],
+    "sam": [],
+    "dim": [],
+    "source": "https://lebrasseurbavarois.fr/",
+    "verifieLe": "2026-12-27"
+   }
+  ]
  },
  {
   "id": "35-fougeres-brasserie-l-embardee",
@@ -10793,11 +10827,11 @@
   "lat": 48.30748,
   "lon": -1.67065,
   "km": 568.2,
-  "cat": 0,
-  "conf": "",
-  "note": "Gamme et boutique en ligne ; le site ne dit pas si l'on peut acheter ou consommer sur place.",
+  "cat": 2,
+  "conf": "solide",
+  "note": "Le site de la brasserie propose de retirer gratuitement à la brasserie, sur rendez-vous, les bières commandées en ligne. Il ne dit pas si l'on y boit.",
   "addr": "20 avenue Alexis Rey, 35440 Montreuil-sur-Ille",
-  "src": "https://brasserieminimum.fr/",
+  "src": "https://brasserieminimum.fr/boutique",
   "coordPrecision": "address",
   "beers": [
    {
@@ -10816,7 +10850,7 @@
     "type": "blanche"
    }
   ],
-  "verifieLe": "2026-10-17",
+  "verifieLe": "2026-12-27",
   "contact": {
    "tel": "07 80 02 96 83",
    "site": "https://brasserieminimum.fr/",
@@ -11243,11 +11277,11 @@
   "lat": 47.51825,
   "lon": -2.78195,
   "km": 610.9,
-  "cat": 0,
-  "conf": "",
-  "note": "Le site ne se lit que par son titre ; vente, horaires et bières non lus.",
+  "cat": 2,
+  "conf": "solide",
+  "note": "Le site de la brasserie invite à venir acheter ses bières à sa boutique de Sarzeau. Il ne dit pas si l'on peut y boire un verre.",
   "addr": "Sarzeau",
-  "src": "https://www.microbrasserie-vol56.fr",
+  "src": "https://www.microbrasserie-vol56.fr/",
   "coordPrecision": "osm",
   "beers": [
    {
@@ -11508,9 +11542,9 @@
   "lat": 47.69819,
   "lon": -3.10669,
   "km": 640.1,
-  "cat": 0,
-  "conf": "",
-  "note": "Vente directe annoncée, sans lieu ni horaires sur la page.",
+  "cat": 2,
+  "conf": "solide",
+  "note": "Le site de la brasserie annonce la vente directe à la brasserie, aux horaires d'ouverture, sans les écrire. Il ne dit pas si l'on y boit.",
   "addr": "Locoal-Mendon",
   "src": "https://brasserie-gwennili.fr/",
   "coordPrecision": "centre",
@@ -11526,7 +11560,7 @@
     "libelle": "Saison"
    }
   ],
-  "verifieLe": "2026-10-18",
+  "verifieLe": "2026-12-27",
   "contact": {
    "tel": "06 31 17 99 58",
    "site": "https://brasserie-gwennili.fr/",
@@ -13883,11 +13917,11 @@
   "lat": 47.20387,
   "lon": -0.98296,
   "km": 471.2,
-  "cat": 0,
-  "conf": "",
-  "note": "Brasserie avec rubriques bar, restaurant et magasin sur son site ; rien sur la page lue ne dit qu'on y achète ou consomme ; brassage sur place à Beaupréau.",
+  "cat": 1,
+  "conf": "moyenne",
+  "note": "Le site de la brasserie nomme, à la même adresse, un bar, un restaurant et un magasin. Il donne des heures sans dire lesquelles valent pour le bar ou pour le magasin.",
   "addr": "Beaupréau-en-Mauges",
-  "src": "https://www.larombiere.com/",
+  "src": "https://www.larombiere.com/contact/",
   "coordPrecision": "centre",
   "beers": [
    {
@@ -13906,7 +13940,7 @@
     "type": "lager"
    }
   ],
-  "verifieLe": "2026-10-17",
+  "verifieLe": "2026-12-27",
   "contact": {
    "tel": "02 41 85 54 26",
    "site": "https://www.larombiere.com/",
@@ -18664,11 +18698,11 @@
   "lat": 46.07769,
   "lon": 6.5717,
   "km": 147.6,
-  "cat": 0,
-  "conf": "",
-  "note": "La brasserie existe, d'après son site et l'office de tourisme ; l'office dit qu'elle n'ouvre pas au public et qu'elle est ouverte toute l'année : ce qu'on peut y faire n'est pas établi.",
+  "cat": 2,
+  "conf": "moyenne",
+  "note": "Le site de la brasserie propose de commander en ligne et de retirer ses bières à la brasserie de Cluses, en semaine. Il ne dit pas si l'on y boit ; son bar est à Chamonix.",
   "addr": "32 rue du Docteur Gallet, 74300 Cluses",
-  "src": "https://www.haute-savoie-tourisme.org/index.php/6935635-brasserie-big-mountain",
+  "src": "https://www.bigmtnbrew.co/fr/beers/",
   "coordPrecision": "address",
   "beers": [
    {
@@ -19247,14 +19281,14 @@
   "lat": 47.31208,
   "lon": 4.85603,
   "km": 182.3,
-  "cat": 0,
-  "conf": "",
-  "note": "La brasserie existe ; son site propose de commander en ligne, avec retrait sur place ou livraison, sans dire si l'on peut acheter ou boire sur place sans commander.",
+  "cat": 2,
+  "conf": "solide",
+  "note": "Le site de la brasserie propose de commander en ligne et de retirer ses bières sur place. Il ne dit pas si l'on peut acheter sans commander, ni si l'on y boit.",
   "addr": "30 rue de l’Aule, 21410 Fleurey-sur-Ouche",
   "src": "https://brasseriebouillant.fr",
   "coordPrecision": "address",
   "beers": [],
-  "verifieLe": "2026-10-22",
+  "verifieLe": "2026-12-27",
   "contact": {
    "tel": "07 52 08 04 25",
    "site": "https://brasseriebouillant.fr",
@@ -19981,11 +20015,11 @@
   "lat": 47.19688,
   "lon": 6.1475,
   "km": 200.1,
-  "cat": 0,
-  "conf": "",
-  "note": "Brasserie existante (site, registre, OpenStreetMap). Aucune page ne dit que l’on peut y acheter ou boire : à confirmer.",
+  "cat": 2,
+  "conf": "solide",
+  "note": "Le site de la brasserie annonce des ventes sur place et des retraits, sur rendez-vous. Il ne dit pas si l'on y boit.",
   "addr": "ZI du Noret, 25620 Mamirolle",
-  "src": "https://www.terracomtix.com",
+  "src": "https://terracomtix.com/contact/",
   "coordPrecision": "osm",
   "beers": [
    {
@@ -20025,11 +20059,11 @@
   "lat": 47.24475,
   "lon": 6.18136,
   "km": 206.0,
-  "cat": 0,
-  "conf": "",
-  "note": "Brasserie existante (site, registre, OpenStreetMap). Son site donne des horaires sans dire ce qu’on peut y faire : à confirmer.",
+  "cat": 4,
+  "conf": "moyenne",
+  "note": "Le site de la brasserie a une page « Le bar » : un lieu ouvert au public, où toute sa gamme est présente. Il ne dit pas si l'on peut acheter des bières à emporter.",
   "addr": "26 Grande Rue, 25360 Nancray",
-  "src": "http://www.bieredudoubs.com",
+  "src": "https://www.bieredudoubs.com/le-bar/",
   "coordPrecision": "address",
   "beers": [
    {
@@ -20064,7 +20098,41 @@
    "site": "http://www.bieredudoubs.com",
    "source": "http://www.bieredudoubs.com",
    "verifieLe": "2026-10-22"
-  }
+  },
+  "horaires": [
+   {
+    "nature": "accueil",
+    "lun": [],
+    "mar": [],
+    "mer": [
+     [
+      "16:00",
+      "19:00"
+     ]
+    ],
+    "jeu": [
+     [
+      "16:00",
+      "19:00"
+     ]
+    ],
+    "ven": [
+     [
+      "16:00",
+      "19:00"
+     ]
+    ],
+    "sam": [
+     [
+      "16:00",
+      "19:00"
+     ]
+    ],
+    "dim": [],
+    "source": "https://www.bieredudoubs.com/le-bar/",
+    "verifieLe": "2026-12-27"
+   }
+  ]
  },
  {
   "id": "25-pontarlier-brasserie-la-bonne-bouille",
@@ -20374,11 +20442,11 @@
   "lat": 46.99261,
   "lon": 6.46308,
   "km": 196.7,
-  "cat": 0,
-  "conf": "",
-  "note": "La brasserie existe (son site, en construction, et l’office de tourisme Montagnes du Jura). Son site donne trois créneaux « à la brasserie » sans dire si l’on y achète ou boit : à confirmer.",
+  "cat": 1,
+  "conf": "solide",
+  "note": "Le site de la brasserie dit qu'elle sert ses bières au bar et vend ses bouteilles en vente directe, sous les voûtes de l'abbaye.",
   "addr": "4 rue du Val Saugeais, 25650 Pays-de-Montbenoît",
-  "src": "https://sadje.fr",
+  "src": "https://sadje.fr/vente-nous-trouver/",
   "coordPrecision": "address",
   "beers": [
    {
@@ -27939,11 +28007,11 @@
   "lat": 51.07067,
   "lon": 2.52096,
   "km": 622.2,
-  "cat": 0,
-  "conf": "",
-  "note": "La brasserie existe (site officiel diabinte.fr, marque DIABINTE). Elle propose des visites d'atelier avec dégustation pour les groupes, sur rendez-vous. Le site ne dit pas qu'on y achète ou boit sur place : la boutique « DIABINTE La Boutique » est à Dunkerque et la page ne décrit pas ce qu'elle vend.",
+  "cat": 2,
+  "conf": "solide",
+  "note": "Le site de la brasserie annonce la vente directe à la brasserie, à Bray-Dunes. La dégustation n'y est proposée qu'aux groupes, sur rendez-vous.",
   "addr": "59 rue Roger Salengro, 59123 Bray-Dunes",
-  "src": "https://diabinte.fr/contact/",
+  "src": "https://diabinte.fr/les-produits/",
   "coordPrecision": "address",
   "beers": [
    {
@@ -27973,7 +28041,36 @@
    "site": "https://diabinte.fr",
    "source": "https://diabinte.fr/contact/",
    "verifieLe": "2026-10-29"
-  }
+  },
+  "horaires": [
+   {
+    "nature": "vente",
+    "jeu": [
+     [
+      "10:00",
+      "12:00"
+     ]
+    ],
+    "ven": [
+     [
+      "10:00",
+      "12:00"
+     ],
+     [
+      "15:00",
+      "18:00"
+     ]
+    ],
+    "sam": [
+     [
+      "15:00",
+      "18:00"
+     ]
+    ],
+    "source": "https://diabinte.fr",
+    "verifieLe": "2026-12-27"
+   }
+  ]
  },
  {
   "id": "59-roncq-brasserie-lilloise",
@@ -28124,11 +28221,11 @@
   "lat": 50.68598,
   "lon": 2.8935,
   "km": 574.0,
-  "cat": 0,
-  "conf": "",
-  "note": "La brasserie existe et reçoit le vendredi de 15h à 18h, mais sa page ne dit pas qu'on peut y acheter ou y boire une bière sur place ; les bières se commandent en ligne.",
+  "cat": 2,
+  "conf": "solide",
+  "note": "Le site de la brasserie annonce la vente directe à la brasserie, le vendredi. La dégustation n'est dite que pour des groupes, sur demande.",
   "addr": "4 avenue Pierre Mauroy, 59280 Armentières",
-  "src": "https://bieresmottecordonnier.fr",
+  "src": "https://bieresmottecordonnier.fr/nous-trouver/",
   "coordPrecision": "address",
   "beers": [
    {
@@ -30788,14 +30885,14 @@
   "lat": 48.45151,
   "lon": 2.15441,
   "km": 366.2,
-  "cat": 0,
-  "conf": "",
-  "note": "Le site donne des horaires, le vendredi et le samedi de 14h à 18h ou sur rendez-vous, sans dire ce qu'on peut y acheter ou y boire.",
+  "cat": 4,
+  "conf": "moyenne",
+  "note": "Le site de la brasserie dit qu'on y est accueilli, sur rendez-vous, pour boire une bière. Il ne dit pas si l'on peut en acheter à emporter.",
   "addr": "25 avenue des Grenots, 91150 Étampes",
   "src": "https://www.kingsofnawakbrewery.com",
   "coordPrecision": "address",
   "beers": [],
-  "verifieLe": "2026-10-30",
+  "verifieLe": "2026-12-27",
   "contact": {
    "tel": "07 49 86 50 04",
    "site": "https://www.kingsofnawakbrewery.com",
@@ -31516,11 +31613,11 @@
   "lat": 49.26669,
   "lon": 4.04093,
   "km": 403.0,
-  "cat": 0,
-  "conf": "",
-  "note": "Microbrasserie de Reims : le site officiel présente sa gamme et une boutique en ligne, il ne dit pas si l'on peut acheter ou boire à la brasserie même. Un bar-restaurant, Le Shed, occupe le même lieu (49 rue Gosset, lu sur Untappd) ; le site le décrit comme « un lieu distinct » de la brasserie, sans horaires. Aucun téléphone publié par la brasserie.",
+  "cat": 4,
+  "conf": "moyenne",
+  "note": "Le site invite à venir boire les bières de la brasserie à son bar-restaurant, Le Shed, qui réunit la production et le bar. Il ne dit pas si l'on peut acheter des bières à emporter.",
   "addr": "Reims",
-  "src": "https://www.sensesbrewing.com/nos-bieres/",
+  "src": "https://www.sensesbrewing.com/shop/boutique",
   "coordPrecision": "osm",
   "beers": [
    {
@@ -32532,11 +32629,11 @@
   "lat": 48.44733,
   "lon": 6.56351,
   "km": 337.4,
-  "cat": 0,
-  "conf": "",
-  "note": "Le site de la brasserie dit qu'elle est ouverte le mercredi et le vendredi de 17h à 19h, et dès que la porte est ouverte, et que toutes ses ventes se font en circuit court. Il ne dit pas en toutes lettres qu'on y achète, ni qu'on y boit.",
+  "cat": 2,
+  "conf": "moyenne",
+  "note": "Pour trouver ses bières, le site renvoie à ses revendeurs, à un marché et « en direct à la brasserie », le mercredi et le vendredi. Il ne dit pas si l'on y boit.",
   "addr": "19 Grande Rue, 54129 Magnières",
-  "src": "https://brasserietumulte.fr/brasserie/",
+  "src": "https://brasserietumulte.fr/",
   "coordPrecision": "address",
   "beers": [
    {
@@ -32574,7 +32671,7 @@
   },
   "horaires": [
    {
-    "nature": "accueil",
+    "nature": "vente",
     "mer": [
      [
       "17:00",
@@ -32587,9 +32684,9 @@
       "19:00"
      ]
     ],
-    "remarque": "Et dès que la porte est ouverte.",
-    "source": "https://brasserietumulte.fr/brasserie/",
-    "verifieLe": "2026-10-31"
+    "remarque": "Et dès que la porte est ouverte, dit la page.",
+    "source": "https://brasserietumulte.fr/",
+    "verifieLe": "2026-12-27"
    }
   ]
  },
@@ -36139,11 +36236,11 @@
   "lat": 45.39094,
   "lon": 0.22628,
   "km": 354.1,
-  "cat": 0,
-  "conf": "",
-  "note": "La brasserie existe (site officiel, bières présentées). Le site dit qu'elle ouvre le vendredi et sur rendez-vous, sans dire si l'on peut y acheter ou y boire.",
+  "cat": 1,
+  "conf": "solide",
+  "note": "Le site de la brasserie donne ses tarifs aux particuliers à la ferme : bouteilles et fûts à emporter, et un verre à boire sur place. Hors du jour d'ouverture, on vient sur rendez-vous.",
   "addr": "Nougerede, 16190 Salles-Lavalette",
-  "src": "https://lanouge.fr/",
+  "src": "https://lanouge.fr/les-bieres-de-la-nouge/",
   "coordPrecision": "osm",
   "beers": [
    {
@@ -37454,11 +37551,11 @@
   "lat": 45.96338,
   "lon": 1.46636,
   "km": 256.8,
-  "cat": 0,
-  "conf": "",
-  "note": "Brasserie rurale artisanale existante (site officiel). Le site ne donne ni adresse, ni téléphone, ni horaires ; ce qu'on peut y faire n'est pas établi (le site invite à passer sur place, sans dire la vente).",
+  "cat": 1,
+  "conf": "moyenne",
+  "note": "Le site de la brasserie invite à passer goûter ses bières et à repartir avec un carton. Il annonce la vente directe à la brasserie et demande d'appeler avant de venir.",
   "addr": "Leycuras, 26 route du Bassin, 87240 Saint-Laurent-les-Églises",
-  "src": "https://brasseriebram.org",
+  "src": "https://brasseriebram.org/nous-contacter/",
   "coordPrecision": "centre",
   "beers": [
    {
@@ -37536,9 +37633,9 @@
   "lat": 44.86243,
   "lon": -0.23329,
   "km": 400.6,
-  "cat": 0,
-  "conf": "",
-  "note": "Le site se présente comme brasserie et bar à bière près de Libourne ; il ne dit pas que la bière est brassée sur place : ce qu'on peut y faire reste à confirmer.",
+  "cat": 4,
+  "conf": "moyenne",
+  "note": "Le site se présente comme un bar à bière et annonce des soirées sur la terrasse de la brasserie, le jeudi, de mai à octobre. Il ne dit pas si l'on peut acheter des bières à emporter sur place.",
   "addr": "1316 route de Moulon, 33420 Génissac",
   "src": "https://km5biere.com/",
   "coordPrecision": "address",
@@ -37641,11 +37738,11 @@
   "lat": 44.8711,
   "lon": -0.60824,
   "km": 429.0,
-  "cat": 0,
-  "conf": "",
-  "note": "Le site de la brasserie annonce une visite gratuite suivie d'une dégustation ; il ne dit pas si l'on peut acheter ou boire hors visite.",
+  "cat": 2,
+  "conf": "solide",
+  "note": "Le site annonce une boutique à la brasserie, où l'on choisit ses bières. La dégustation se fait lors d'une visite payante, sur inscription ; il ne cite pas de bar.",
   "addr": "20 rue Charles Cante, 33110 Le Bouscat",
-  "src": "https://www.bieremascaret.com/contact",
+  "src": "https://www.bieremascaret.com/contact-2/",
   "coordPrecision": "address",
   "beers": [
    {
@@ -38513,7 +38610,7 @@
   "km": 485.0,
   "cat": 0,
   "conf": "",
-  "note": "Le site de la brasserie annonce « Suite à l'incendie, la brasserie est fermée jusqu'à nouvel ordre » et, plus bas, « Brasserie ouverte au public et vente directe » : ce qu'on peut y faire n'est pas établi tant que la réouverture n'est pas annoncée. Horaires de boutique non repris pour cette raison.",
+  "note": "Le bandeau du site de la brasserie annonce : « Suite à l'incendie, la brasserie est fermée définitivement ». Sa page de contact, plus ancienne, dit encore « jusqu'à nouvel ordre ».",
   "addr": "143 Rue de la Ferronnerie, 40600 Biscarrosse",
   "src": "https://www.kanahabeer.com/",
   "coordPrecision": "address",
@@ -38550,6 +38647,10 @@
    "site": "https://www.kanahabeer.com/",
    "source": "https://www.kanahabeer.com/contact",
    "verifieLe": "2026-11-06"
+  },
+  "fermee": {
+   "source": "https://www.kanahabeer.com/",
+   "verifieLe": "2026-12-27"
   }
  },
  {
@@ -40898,20 +40999,39 @@
   "lat": 42.98267,
   "lon": 2.00758,
   "km": 370.5,
-  "cat": 0,
-  "conf": "",
-  "note": "L'atelier de production de BDQ Beer Co., à Chalabre depuis 2018. Le site ne dit ni vente ni visite sur place : ses bières se boivent au taproom de Puivert.",
+  "cat": 4,
+  "conf": "solide",
+  "note": "Le site annonce un bar avec terrasse au premier étage de la brasserie, à Chalabre : quatre bières à la pression. Il ne dit pas si l'on peut acheter des bières à emporter. BDQ a un autre bar à Puivert.",
   "addr": "1 Rue Capitaine Danjou, 11230 Chalabre",
-  "src": "https://www.bdq.fr/infos-pratiques",
+  "src": "https://www.bdq.fr/barandterrasse",
   "coordPrecision": "address",
   "beers": [],
-  "verifieLe": "2026-11-12",
+  "verifieLe": "2026-12-27",
   "contact": {
    "tel": "06 77 92 56 89",
    "site": "https://www.bdq.fr",
    "source": "https://www.bdq.fr",
    "verifieLe": "2026-12-27"
-  }
+  },
+  "horaires": [
+   {
+    "nature": "accueil",
+    "mar": [
+     [
+      "17:00",
+      "22:00"
+     ]
+    ],
+    "jeu": [
+     [
+      "17:00",
+      "22:00"
+     ]
+    ],
+    "source": "https://www.bdq.fr/barandterrasse",
+    "verifieLe": "2026-12-27"
+   }
+  ]
  },
  {
   "id": "12-arvieu-la-calmettoise",
@@ -41913,11 +42033,11 @@
   "lat": 44.28719,
   "lon": 4.10496,
   "km": 162.5,
-  "cat": 0,
-  "conf": "",
-  "note": "Micro-brasserie cévenole installée à Bessèges depuis 2020, d'après son site. Seule la vente sur les marchés est dite, par l'office de tourisme d'Occitanie : rien ne dit qu'on peut acheter ou boire à la brasserie.",
+  "cat": 2,
+  "conf": "solide",
+  "note": "Le site de la brasserie invite à venir s'y ravitailler les jours d'ouverture et les jours de brassage. Il annonce des concerts en soirée l'été, sans dire si l'on y boit.",
   "addr": "33 rue du Docteur Paul Vermale, 30160 Bessèges",
-  "src": "https://www.tourisme-occitanie.com/fr/fiche/degustation/la-casa-bieres-besseges_TFOSITRA2_DEG_7235619/",
+  "src": "https://lacasabieres.fr/nous-trouver",
   "coordPrecision": "address",
   "beers": [
    {
@@ -41937,7 +42057,21 @@
    "site": "https://lacasabieres.fr/",
    "source": "https://lacasabieres.fr/nous-contacter",
    "verifieLe": "2026-12-27"
-  }
+  },
+  "horaires": [
+   {
+    "nature": "vente",
+    "jeu": [
+     [
+      "10:00",
+      "12:30"
+     ]
+    ],
+    "remarque": "La page ajoute les jours de brassage, et les jeudis d'été (juillet et août) jusqu'à 22h30.",
+    "source": "https://lacasabieres.fr/nous-trouver",
+    "verifieLe": "2026-12-27"
+   }
+  ]
  },
  {
   "id": "30-aveze-brasserie-artisanale-d-aveze",
@@ -43913,9 +44047,9 @@
   "lat": 43.886,
   "lon": 3.70374,
   "km": 215.5,
-  "cat": 0,
-  "conf": "",
-  "note": "Brasserie de la papeterie de Brissac, où l'on peut venir déguster ses bières ; une actualité de saison annonce un verre en terrasse les jours de semaine jusqu'à 19 h, d'après son site. Le samedi et la vente ne sont pas dits.",
+  "cat": 4,
+  "conf": "moyenne",
+  "note": "Le site de la brasserie invite à venir boire ses bières sur place, et annonce une terrasse ouverte en semaine à la belle saison. Il ne dit pas lui-même si l'on peut en acheter à emporter.",
   "addr": "Bât 4 La Papeterie, 34190 Brissac",
   "src": "https://brasseriedelaseranne.fr",
   "coordPrecision": "centre",
@@ -47116,11 +47250,11 @@
   "lat": 48.90871,
   "lon": 2.35781,
   "km": 402.4,
-  "cat": 0,
-  "conf": "",
-  "note": "Le site officiel a une boutique en ligne et une rubrique « Les visites ».",
+  "cat": 2,
+  "conf": "solide",
+  "note": "Le site de la brasserie dit que ses bières s'achètent sur place à l'unité, ou se commandent en ligne et se retirent. Il ne dit pas si l'on y boit.",
   "addr": "137 avenue du Président Wilson, 93210 Saint-Denis",
-  "src": "https://demoryparis.com/",
+  "src": "https://demoryparis.com/collections/biere",
   "coordPrecision": "address",
   "beers": [
    {
@@ -47643,9 +47777,9 @@
   "lat": 49.24728,
   "lon": 2.80551,
   "km": 423.4,
-  "cat": 0,
-  "conf": "",
-  "note": "Le site de la brasserie a une boutique et ouvre ses portes le vendredi et le samedi après-midi. Il ne cite le bar qu'une fois, dans un avis de fermeture d'un samedi 15 août sans année : boire sur place n'est pas confirmé. Pas de visite.",
+  "cat": 1,
+  "conf": "moyenne",
+  "note": "Le site de la brasserie cite une boutique et un bar, ouverts au public en fin de semaine. Il précise qu'il n'y a pas de visite.",
   "addr": "588 rue de Drucy, 60800 Trumilly",
   "src": "http://www.st-rieul.com/",
   "coordPrecision": "address",
@@ -47698,8 +47832,29 @@
      ]
     ],
     "dim": [],
+    "periode": {
+     "du": "01-04",
+     "au": "12-19"
+    },
     "source": "http://www.st-rieul.com/",
-    "verifieLe": "2026-12-14"
+    "verifieLe": "2026-12-27"
+   },
+   {
+    "nature": "accueil",
+    "lun": [],
+    "mar": [],
+    "mer": [],
+    "jeu": [],
+    "ven": [],
+    "sam": [],
+    "dim": [],
+    "periode": {
+     "du": "12-20",
+     "au": "01-03"
+    },
+    "jusquau": "2027-01-03",
+    "source": "http://www.st-rieul.com/",
+    "verifieLe": "2026-12-27"
    }
   ]
  },

@@ -1,0 +1,586 @@
+{
+  "lot": "s573-sur-place",
+  "propositions": [
+    {
+      "n": "Brasserie du Perche",
+      "changements": {
+        "cat": 1,
+        "conf": "moyenne",
+        "note": "Le site de la brasserie annonce une taproom et, quand elle est fermée en semaine, un bar en libre-service sous le préau. Sa page « Boutique » annonce aussi des bières à emporter, en fûts et en bouteilles.",
+        "src": "https://www.brasserieduperche.com/beer-garden/"
+      },
+      "verifieLe": "2026-12-27",
+      "sources": [
+        "https://www.brasserieduperche.com/beer-garden/"
+      ],
+      "extrait": "vous pouvez rejoindre les Blaireaux Assoiffés, au bar sous le préau."
+    },
+    {
+      "n": "Brasserie Minimum",
+      "changements": {
+        "cat": 2,
+        "conf": "solide",
+        "note": "Le site de la brasserie propose de retirer gratuitement à la brasserie, sur rendez-vous, les bières commandées en ligne. Il ne dit pas si l'on y boit.",
+        "src": "https://brasserieminimum.fr/boutique"
+      },
+      "verifieLe": "2026-12-27",
+      "sources": [
+        "https://brasserieminimum.fr/boutique"
+      ],
+      "extrait": "A la brasserie, sur RDV, sur un marché."
+    },
+    {
+      "n": "La Rombière",
+      "changements": {
+        "cat": 1,
+        "conf": "moyenne",
+        "note": "Le site de la brasserie nomme, à la même adresse, un bar, un restaurant et un magasin. Il donne des heures sans dire lesquelles valent pour le bar ou pour le magasin.",
+        "src": "https://www.larombiere.com/contact/"
+      },
+      "verifieLe": "2026-12-27",
+      "sources": [
+        "https://www.larombiere.com/contact/"
+      ],
+      "extrait": "Brasserie artisanale / Côté Bar / Côté Restaurant / Le Magasin"
+    },
+    {
+      "n": "Big Mountain Brewing Company",
+      "changements": {
+        "cat": 2,
+        "conf": "moyenne",
+        "note": "Le site de la brasserie propose de commander en ligne et de retirer ses bières à la brasserie de Cluses, en semaine. Il ne dit pas si l'on y boit ; son bar est à Chamonix.",
+        "src": "https://www.bigmtnbrew.co/fr/beers/"
+      },
+      "verifieLe": "2026-12-27",
+      "sources": [
+        "https://www.bigmtnbrew.co/fr/beers/"
+      ],
+      "extrait": "Retrait à notre brasserie de Cluses du lundi au vendredi."
+    },
+    {
+      "n": "Brasserie Sâdjé",
+      "changements": {
+        "cat": 1,
+        "conf": "solide",
+        "note": "Le site de la brasserie dit qu'elle sert ses bières au bar et vend ses bouteilles en vente directe, sous les voûtes de l'abbaye.",
+        "src": "https://sadje.fr/vente-nous-trouver/"
+      },
+      "verifieLe": "2026-12-27",
+      "sources": [
+        "https://sadje.fr/vente-nous-trouver/"
+      ],
+      "extrait": "Sous les voûtes de l’Abbaye, nous brassons, nous servons au bar"
+    },
+    {
+      "n": "La Casa'Bières",
+      "changements": {
+        "cat": 2,
+        "conf": "solide",
+        "note": "Le site de la brasserie invite à venir s'y ravitailler les jours d'ouverture et les jours de brassage. Il annonce des concerts en soirée l'été, sans dire si l'on y boit.",
+        "src": "https://lacasabieres.fr/nous-trouver",
+        "horaires": [
+          {
+            "nature": "vente",
+            "jeu": [
+              [
+                "10:00",
+                "12:30"
+              ]
+            ],
+            "source": "https://lacasabieres.fr/nous-trouver",
+            "verifieLe": "2026-12-27",
+            "remarque": "La page ajoute les jours de brassage, et les jeudis d'été (juillet et août) jusqu'à 22h30."
+          }
+        ]
+      },
+      "verifieLe": "2026-12-27",
+      "sources": [
+        "https://lacasabieres.fr/nous-trouver"
+      ],
+      "extrait": "quand la porte est ouverte, vous pouvez venir vous ravitailler !"
+    },
+    {
+      "n": "Demory Paris",
+      "changements": {
+        "cat": 2,
+        "conf": "solide",
+        "note": "Le site de la brasserie dit que ses bières s'achètent sur place à l'unité, ou se commandent en ligne et se retirent. Il ne dit pas si l'on y boit.",
+        "src": "https://demoryparis.com/collections/biere"
+      },
+      "verifieLe": "2026-12-27",
+      "sources": [
+        "https://demoryparis.com/collections/biere"
+      ],
+      "extrait": "Toutes nos références sont disponibles sur place à l'unité."
+    },
+    {
+      "n": "Brasserie Bouillant",
+      "changements": {
+        "cat": 2,
+        "conf": "solide",
+        "note": "Le site de la brasserie propose de commander en ligne et de retirer ses bières sur place. Il ne dit pas si l'on peut acheter sans commander, ni si l'on y boit."
+      },
+      "verifieLe": "2026-12-27",
+      "sources": [
+        "https://brasseriebouillant.fr"
+      ],
+      "extrait": "Commandez directement via notre boutique en ligne avec retrait sur place ou livraison à domicile"
+    },
+    {
+      "n": "Brasserie Motte Cordonnier",
+      "changements": {
+        "cat": 2,
+        "conf": "solide",
+        "note": "Le site de la brasserie annonce la vente directe à la brasserie, le vendredi. La dégustation n'est dite que pour des groupes, sur demande.",
+        "src": "https://bieresmottecordonnier.fr/nous-trouver/"
+      },
+      "verifieLe": "2026-12-27",
+      "sources": [
+        "https://bieresmottecordonnier.fr/nous-trouver/"
+      ],
+      "extrait": "Vente en direct chaque vendredi de 15h à 19h à la Brasserie."
+    },
+    {
+      "n": "La Nouge",
+      "changements": {
+        "cat": 1,
+        "conf": "solide",
+        "note": "Le site de la brasserie donne ses tarifs aux particuliers à la ferme : bouteilles et fûts à emporter, et un verre à boire sur place. Hors du jour d'ouverture, on vient sur rendez-vous.",
+        "src": "https://lanouge.fr/les-bieres-de-la-nouge/"
+      },
+      "verifieLe": "2026-12-27",
+      "sources": [
+        "https://lanouge.fr/les-bieres-de-la-nouge/"
+      ],
+      "extrait": "Consommation sur place 25cl : 3€"
+    },
+    {
+      "n": "Brasserie BRÂM",
+      "changements": {
+        "cat": 1,
+        "conf": "moyenne",
+        "note": "Le site de la brasserie invite à passer goûter ses bières et à repartir avec un carton. Il annonce la vente directe à la brasserie et demande d'appeler avant de venir.",
+        "src": "https://brasseriebram.org/nous-contacter/"
+      },
+      "verifieLe": "2026-12-27",
+      "sources": [
+        "https://brasseriebram.org/nous-contacter/"
+      ],
+      "extrait": "passer nous voir, pour en savoir plus sur notre démarche, pour goûter nos bières et repartir avec un carton plein…"
+    },
+    {
+      "n": "En Bières Inconnues",
+      "changements": {
+        "cat": 2,
+        "conf": "moyenne",
+        "note": "Le site de la brasserie dit que ses bières sont disponibles dans ses locaux de Brest, où elle tient aussi une cave à bières. Il annonce des dégustations gratuites avec des brasseurs invités, sans dire qu'on y boit en temps ordinaire."
+      },
+      "verifieLe": "2026-12-27",
+      "sources": [
+        "https://enbieresinconnues.fr/"
+      ],
+      "extrait": "Bières disponibles au sein de nos locaux à Brest et dans les caves, épiceries, bars et restaurant de la région"
+    },
+    {
+      "n": "Microbrasserie VOL 56",
+      "changements": {
+        "cat": 2,
+        "conf": "solide",
+        "note": "Le site de la brasserie invite à venir acheter ses bières à sa boutique de Sarzeau. Il ne dit pas si l'on peut y boire un verre.",
+        "src": "https://www.microbrasserie-vol56.fr/"
+      },
+      "verifieLe": "2026-12-27",
+      "sources": [
+        "https://www.microbrasserie-vol56.fr/"
+      ],
+      "extrait": "Vous pouvez retrouver toutes nos bières sur notre boutique en ligne ou venir nous rencontrer directement à la boutique, au 9 rue Stibiden, dans la zone artisanale de Kerollaire à Sarzeau."
+    },
+    {
+      "n": "KM5 Bière",
+      "changements": {
+        "cat": 4,
+        "conf": "moyenne",
+        "note": "Le site se présente comme un bar à bière et annonce des soirées sur la terrasse de la brasserie, le jeudi, de mai à octobre. Il ne dit pas si l'on peut acheter des bières à emporter sur place."
+      },
+      "verifieLe": "2026-12-27",
+      "sources": [
+        "https://km5biere.com/"
+      ],
+      "extrait": "nous faisons des After-Work sur la terrasse de la brasserie."
+    },
+    {
+      "n": "Brasserie de la Séranne",
+      "changements": {
+        "cat": 4,
+        "conf": "moyenne",
+        "note": "Le site de la brasserie invite à venir boire ses bières sur place, et annonce une terrasse ouverte en semaine à la belle saison. Il ne dit pas lui-même si l'on peut en acheter à emporter."
+      },
+      "verifieLe": "2026-12-27",
+      "sources": [
+        "https://brasseriedelaseranne.fr"
+      ],
+      "extrait": "c’est ici que vous pouvez venir les déguster"
+    },
+    {
+      "n": "Brasserie St Rieul",
+      "changements": {
+        "cat": 1,
+        "conf": "moyenne",
+        "note": "Le site de la brasserie cite une boutique et un bar, ouverts au public en fin de semaine. Il précise qu'il n'y a pas de visite.",
+        "horaires": [
+          {
+            "nature": "accueil",
+            "lun": [],
+            "mar": [],
+            "mer": [],
+            "jeu": [],
+            "ven": [
+              [
+                "14:00",
+                "19:00"
+              ]
+            ],
+            "sam": [
+              [
+                "15:00",
+                "19:00"
+              ]
+            ],
+            "dim": [],
+            "periode": {
+              "du": "01-04",
+              "au": "12-19"
+            },
+            "source": "http://www.st-rieul.com/",
+            "verifieLe": "2026-12-27"
+          },
+          {
+            "nature": "accueil",
+            "lun": [],
+            "mar": [],
+            "mer": [],
+            "jeu": [],
+            "ven": [],
+            "sam": [],
+            "dim": [],
+            "periode": {
+              "du": "12-20",
+              "au": "01-03"
+            },
+            "jusquau": "2027-01-03",
+            "source": "http://www.st-rieul.com/",
+            "verifieLe": "2026-12-27"
+          }
+        ]
+      },
+      "verifieLe": "2026-12-27",
+      "sources": [
+        "http://www.st-rieul.com/"
+      ],
+      "extrait": "La boutique et le bar resterons ouvert vendredi 18 et samedi 19 décembre."
+    },
+    {
+      "n": "Brasstillerie KanArFoll",
+      "changements": {
+        "cat": 2,
+        "conf": "solide",
+        "note": "Le site annonce une boutique à la brasserie, où l'on trouve ses bières. La dégustation sur place se fait avec la visite, à réserver auprès de l'office de tourisme ; il ne cite pas de bar.",
+        "src": "https://www.kanarfoll.com/la-boutique"
+      },
+      "verifieLe": "2026-12-27",
+      "sources": [
+        "https://www.kanarfoll.com/la-boutique"
+      ],
+      "extrait": "Une boutique est disponible à la brasserie. Vous trouverez les bières de la Brasserie Kanarfoll aux côtés du cidre, du jus de pomme, de la farine..."
+    },
+    {
+      "n": "Senses Brewing",
+      "changements": {
+        "cat": 4,
+        "conf": "moyenne",
+        "note": "Le site invite à venir boire les bières de la brasserie à son bar-restaurant, Le Shed, qui réunit la production et le bar. Il ne dit pas si l'on peut acheter des bières à emporter.",
+        "src": "https://www.sensesbrewing.com/shop/boutique"
+      },
+      "verifieLe": "2026-12-27",
+      "sources": [
+        "https://www.sensesbrewing.com/shop/boutique"
+      ],
+      "extrait": "Vous pouvez toujours venir nous voir à Reims, à notre bar - restaurant pour déguster nos bières classiques et nos nouveautés à la pression."
+    },
+    {
+      "n": "Brasserie Mascaret",
+      "changements": {
+        "cat": 2,
+        "conf": "solide",
+        "note": "Le site annonce une boutique à la brasserie, où l'on choisit ses bières. La dégustation se fait lors d'une visite payante, sur inscription ; il ne cite pas de bar.",
+        "src": "https://www.bieremascaret.com/contact-2/"
+      },
+      "verifieLe": "2026-12-27",
+      "sources": [
+        "https://www.bieremascaret.com/contact-2/"
+      ],
+      "extrait": "La boutique de la brasserie est ouverte"
+    },
+    {
+      "n": "Brasserie Gwennili",
+      "changements": {
+        "cat": 2,
+        "conf": "solide",
+        "note": "Le site de la brasserie annonce la vente directe à la brasserie, aux horaires d'ouverture, sans les écrire. Il ne dit pas si l'on y boit."
+      },
+      "verifieLe": "2026-12-27",
+      "sources": [
+        "https://brasserie-gwennili.fr/"
+      ],
+      "extrait": "En vente directe : À la brasserie aux horaires d'ouverture"
+    },
+    {
+      "n": "Terra Comtix",
+      "changements": {
+        "cat": 2,
+        "conf": "solide",
+        "note": "Le site de la brasserie annonce des ventes sur place et des retraits, sur rendez-vous. Il ne dit pas si l'on y boit.",
+        "src": "https://terracomtix.com/contact/"
+      },
+      "verifieLe": "2026-12-27",
+      "sources": [
+        "https://terracomtix.com/contact/"
+      ],
+      "extrait": "Visites, ventes sur place et retraits sur rendez-vous."
+    },
+    {
+      "n": "Brasserie des Dunes de Flandre",
+      "changements": {
+        "cat": 2,
+        "conf": "solide",
+        "note": "Le site de la brasserie annonce la vente directe à la brasserie, à Bray-Dunes. La dégustation n'y est proposée qu'aux groupes, sur rendez-vous.",
+        "src": "https://diabinte.fr/les-produits/",
+        "horaires": [
+          {
+            "nature": "vente",
+            "jeu": [
+              [
+                "10:00",
+                "12:00"
+              ]
+            ],
+            "ven": [
+              [
+                "10:00",
+                "12:00"
+              ],
+              [
+                "15:00",
+                "18:00"
+              ]
+            ],
+            "sam": [
+              [
+                "15:00",
+                "18:00"
+              ]
+            ],
+            "source": "https://diabinte.fr",
+            "verifieLe": "2026-12-27"
+          }
+        ]
+      },
+      "verifieLe": "2026-12-27",
+      "sources": [
+        "https://diabinte.fr/les-produits/",
+        "https://diabinte.fr"
+      ],
+      "extrait": "Nos bières sont en vente directe à la Brasserie des Dunes de Flandre à Bray-Dunes"
+    },
+    {
+      "n": "Brasserie Tumulte",
+      "changements": {
+        "cat": 2,
+        "conf": "moyenne",
+        "note": "Pour trouver ses bières, le site renvoie à ses revendeurs, à un marché et « en direct à la brasserie », le mercredi et le vendredi. Il ne dit pas si l'on y boit.",
+        "src": "https://brasserietumulte.fr/",
+        "horaires": [
+          {
+            "nature": "vente",
+            "mer": [
+              [
+                "17:00",
+                "19:00"
+              ]
+            ],
+            "ven": [
+              [
+                "17:00",
+                "19:00"
+              ]
+            ],
+            "source": "https://brasserietumulte.fr/",
+            "verifieLe": "2026-12-27",
+            "remarque": "Et dès que la porte est ouverte, dit la page."
+          }
+        ]
+      },
+      "verifieLe": "2026-12-27",
+      "sources": [
+        "https://brasserietumulte.fr/"
+      ],
+      "extrait": "En direct à la brasserie À Magnières les mercredis et vendredis"
+    },
+    {
+      "n": "Le Brasseur Bavarois",
+      "changements": {
+        "cat": 2,
+        "conf": "solide",
+        "note": "À la question « où acheter les bières », le site répond : en ligne, à la brasserie de Pleugueneuc et sur des marchés. Il ne dit pas si l'on y boit.",
+        "horaires": [
+          {
+            "nature": "vente",
+            "lun": [
+              [
+                "12:00",
+                "19:00"
+              ]
+            ],
+            "mar": [
+              [
+                "12:00",
+                "19:00"
+              ]
+            ],
+            "mer": [
+              [
+                "12:00",
+                "19:00"
+              ]
+            ],
+            "jeu": [],
+            "ven": [
+              [
+                "12:00",
+                "19:00"
+              ]
+            ],
+            "sam": [],
+            "dim": [],
+            "source": "https://lebrasseurbavarois.fr/",
+            "verifieLe": "2026-12-27"
+          }
+        ]
+      },
+      "verifieLe": "2026-12-27",
+      "sources": [
+        "https://lebrasseurbavarois.fr/"
+      ],
+      "extrait": "Dans notre boutique en ligne (livraison en France métropolitaine continentale), à la brasserie de Pleugueneuc et sur des marchés en Bretagne."
+    },
+    {
+      "n": "Kings of Nawak Brewery",
+      "changements": {
+        "cat": 4,
+        "conf": "moyenne",
+        "note": "Le site de la brasserie dit qu'on y est accueilli, sur rendez-vous, pour boire une bière. Il ne dit pas si l'on peut en acheter à emporter."
+      },
+      "verifieLe": "2026-12-27",
+      "sources": [
+        "https://www.kingsofnawakbrewery.com"
+      ],
+      "extrait": "on vous accueille pour vous faire partager notre passion, boire une bonne bière artisanale ou simplement discuter."
+    },
+    {
+      "n": "Bière du Doubs",
+      "changements": {
+        "cat": 4,
+        "conf": "moyenne",
+        "note": "Le site de la brasserie a une page « Le bar » : un lieu ouvert au public, où toute sa gamme est présente. Il ne dit pas si l'on peut acheter des bières à emporter.",
+        "src": "https://www.bieredudoubs.com/le-bar/",
+        "horaires": [
+          {
+            "nature": "accueil",
+            "lun": [],
+            "mar": [],
+            "mer": [
+              [
+                "16:00",
+                "19:00"
+              ]
+            ],
+            "jeu": [
+              [
+                "16:00",
+                "19:00"
+              ]
+            ],
+            "ven": [
+              [
+                "16:00",
+                "19:00"
+              ]
+            ],
+            "sam": [
+              [
+                "16:00",
+                "19:00"
+              ]
+            ],
+            "dim": [],
+            "source": "https://www.bieredudoubs.com/le-bar/",
+            "verifieLe": "2026-12-27"
+          }
+        ]
+      },
+      "verifieLe": "2026-12-27",
+      "sources": [
+        "https://www.bieredudoubs.com/le-bar/"
+      ],
+      "extrait": "Elle a la particularité d’être ouverte au public."
+    },
+    {
+      "n": "BDQ Beer Co.",
+      "changements": {
+        "cat": 4,
+        "conf": "solide",
+        "note": "Le site annonce un bar avec terrasse au premier étage de la brasserie, à Chalabre : quatre bières à la pression. Il ne dit pas si l'on peut acheter des bières à emporter. BDQ a un autre bar à Puivert.",
+        "src": "https://www.bdq.fr/barandterrasse",
+        "horaires": [
+          {
+            "nature": "accueil",
+            "mar": [
+              [
+                "17:00",
+                "22:00"
+              ]
+            ],
+            "jeu": [
+              [
+                "17:00",
+                "22:00"
+              ]
+            ],
+            "source": "https://www.bdq.fr/barandterrasse",
+            "verifieLe": "2026-12-27"
+          }
+        ]
+      },
+      "verifieLe": "2026-12-27",
+      "sources": [
+        "https://www.bdq.fr/barandterrasse"
+      ],
+      "extrait": "Elle est habilement caché au premier étage de la BDQ Beer Co. à Chalabre."
+    },
+    {
+      "n": "Kanaha Beer",
+      "changements": {
+        "fermee": {
+          "source": "https://www.kanahabeer.com/",
+          "verifieLe": "2026-12-27"
+        },
+        "note": "Le bandeau du site de la brasserie annonce : « Suite à l'incendie, la brasserie est fermée définitivement ». Sa page de contact, plus ancienne, dit encore « jusqu'à nouvel ordre »."
+      },
+      "verifieLe": "2026-12-27",
+      "sources": [
+        "https://www.kanahabeer.com/"
+      ],
+      "extrait": "Suite à l'incendie, la brasserie est fermée définitivement"
+    }
+  ]
+}

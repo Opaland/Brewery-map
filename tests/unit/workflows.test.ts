@@ -60,6 +60,19 @@ describe('les workflows', () => {
     expect(ci).not.toMatch(/group:\s*pages\s*\n(?:\s*#.*\n)*\s*cancel-in-progress:\s*true/)
   })
 
+  it('S621 : une PR n’a qu’un run, avec les deux lignes exigées, et sans les navigateurs informatifs', () => {
+    const ci = workflows.find((w) => w.f === 'ci.yml')?.texte ?? ''
+    // Toute la rubrique `on:` : un `push` sans branche doublait chaque PR.
+    expect(/^on:\n((?: {2}.*\n)+)/m.exec(ci)?.[1]).toBe('  push:\n    branches: [main]\n  pull_request:\n  workflow_dispatch:\n')
+    const job = (nom: string) => new RegExp(`\\n {2}${nom}:\\n([\\s\\S]*?)(?=\\n {2}[\\w-]+:\\n|$)`).exec(ci)?.[1] ?? ''
+    expect(job('navigateurs')).toMatch(/^ {4}if: github\.event_name != 'pull_request'$/m)
+    // La protection de `main` attend ces deux noms : un job écarté compte comme vert.
+    for (const nom of ['porte', 'visuel']) {
+      expect(job(nom), nom).toMatch(/runs-on/)
+      expect(job(nom), nom).not.toMatch(/^ {4}if:/m)
+    }
+  })
+
   it('C9 : la sonde de la page publiée reçoit l’empreinte du build de ce commit', () => {
     const ci = workflows.find((w) => w.f === 'ci.yml')?.texte ?? ''
     const sonde = ci.slice(ci.indexOf('\n  page-publiee:'))
@@ -276,7 +289,7 @@ describe.each(REFUS_DE_PR)('S388 (#322) : quand GitHub refuse la PR de $fichier,
 
   const REFUS = 'GitHub Actions is not permitted to create or approve pull requests'
 
-  function lancer(erreurGh: string | null): { code: number; resume: string } {
+  function lancer(erreurGh: string | null, avertissement = ''): { code: number; resume: string; journal: string } {
     const dossier = mkdtempSync(join(tmpdir(), 's388-'))
     try {
       const bin = join(dossier, 'bin')
@@ -285,7 +298,7 @@ describe.each(REFUS_DE_PR)('S388 (#322) : quand GitHub refuse la PR de $fichier,
       writeFileSync(
         join(bin, 'gh'),
         erreurGh === null
-          ? '#!/bin/sh\necho https://github.com/o/r/pull/1\n'
+          ? `#!/bin/sh\necho "${avertissement}" >&2\necho https://github.com/o/r/pull/1\n`
           : `#!/bin/sh\necho "${erreurGh}" >&2\nexit 1\n`,
         { mode: 0o755 },
       )
@@ -293,9 +306,12 @@ describe.each(REFUS_DE_PR)('S388 (#322) : quand GitHub refuse la PR de $fichier,
       writeFileSync(resume, '')
       writeFileSync(join(dossier, 'etape.sh'), script)
       let code = 0
+      let journal = ''
       try {
-        execFileSync('bash', ['-e', join(dossier, 'etape.sh')], {
+        // La sortie d'erreur, lue aussi quand l'étape réussit.
+        journal = execFileSync('bash', ['-c', 'bash -e "$0" 2>&1', join(dossier, 'etape.sh')], {
           stdio: 'pipe',
+          encoding: 'utf8',
           env: {
             PATH: `${bin}:${process.env.PATH ?? ''}`,
             ...variables,
@@ -309,7 +325,7 @@ describe.each(REFUS_DE_PR)('S388 (#322) : quand GitHub refuse la PR de $fichier,
       } catch (e) {
         code = (e as { status?: number }).status ?? 1
       }
-      return { code, resume: readFileSync(resume, 'utf8') }
+      return { code, resume: readFileSync(resume, 'utf8'), journal }
     } finally {
       rmSync(dossier, { recursive: true, force: true })
     }
@@ -335,6 +351,12 @@ describe.each(REFUS_DE_PR)('S388 (#322) : quand GitHub refuse la PR de $fichier,
     const { code, resume } = lancer(null)
     expect(code).toBe(0)
     expect(resume).not.toContain('Allow GitHub Actions')
+  })
+
+  it('succès avec un avertissement de gh : le journal le garde (S623, #367)', () => {
+    const { code, journal } = lancer(null, 'Warning: 1 uncommitted change')
+    expect(code).toBe(0)
+    expect(journal).toContain('Warning: 1 uncommitted change')
   })
 
   it('autre échec : le résumé recopie l’erreur et ne fait pas cocher le réglage (revue adverse S388)', () => {

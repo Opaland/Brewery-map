@@ -31,6 +31,12 @@ une PR qui propose quelque chose, fermer une issue sans y répondre
    « injoignable » deux veilles de suite passent en tête de la liste 2 ou 3 ;
    le rapport seul ne change aucune fiche.
 
+7. **Les liens détournés** (S574) : `npx tsx outils/liens-detournes.ts` lit un
+   lien par hôte cité par la carte et désigne les pages de jeux d'argent,
+   d'escorte ou de domaine à vendre. Regarder chacune (La Géromoise et
+   bieresbio.fr sont de vraies brasseries) ; un détournement confirmé s'ajoute
+   à `src/core/sites-detournes.ts`, puis `npx tsx outils/osm-retirer.ts`.
+
 **Une étape qui échoue** (réseau, outil) se dit dans la PR, et la veille
 **continue les autres** : un échec d'OSM ne doit pas coûter les
 signalements.

@@ -140,8 +140,11 @@ export function messageDeploiement(executions: Execution[] | null | 'indisponibl
   if (executions === 'indisponible' || executions.length === 0) {
     return auDemarrage('Déploiement de main : état indisponible. À vérifier à la main.')
   }
-  const resume = executions.map((e) => `${e.name}: ${e.conclusion ?? 'en cours'}`).join(' · ')
-  const rouge = executions.some((e) => e.conclusion !== null && e.conclusion !== 'success')
+  // `gh` rend une conclusion vide, et non `null`, pour un run en file : le
+  // crochet criait à l'échec pendant que la CI attendait (vu le 27/12, S621).
+  const enCours = (e: Execution): boolean => e.conclusion === null || e.conclusion === ''
+  const resume = executions.map((e) => `${e.name}: ${enCours(e) ? 'en cours' : String(e.conclusion)}`).join(' · ')
+  const rouge = executions.some((e) => !enCours(e) && e.conclusion !== 'success')
   return auDemarrage(
     rouge
       ? `⚠ Déploiement de main EN ÉCHEC — ${resume}. Ne rien empiler dessus : corriger d’abord (voir AGENTS.md, §9 « Ce qui vaut arrêt »).`

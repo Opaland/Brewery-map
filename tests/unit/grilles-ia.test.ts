@@ -154,6 +154,32 @@ describe('CA2 : defautsDeGrille', () => {
     expect(defautsDeGrille(vente(jours), EXT_SC, SC).join(' ; ')).toMatch(motif)
   })
 
+  it.each([
+    ['à la ferme', 'Vente à la ferme le samedi 10h-12h.', '10:00', '12:00'],
+    ['l’heure de fermeture', 'Samedi, ouverture 10h, fermeture 19h.', '10:00', '19:00'],
+  ])('« %s » ne dit pas un jour fermé (S620, #410)', (_cas, note, de, a) => {
+    expect(defautsDeGrille(vente({ sam: [[de, a]] }), note, fiche('Ici', { cat: 2, note }))).toEqual([])
+  })
+
+  it.each([
+    ['fermé', 'Fermé le samedi 10h-12h.'],
+    ['fermée', 'La ferme est fermée le samedi 10h-12h.'],
+    ['fermeture d’un jour', 'Fermeture le samedi 10h-12h.'],
+    ['fermeture d’un créneau', 'Samedi fermeture 10h-12h.'],
+    ['fermeture d’un créneau en toutes lettres', 'Samedi fermeture 10h à 12h.'],
+    ['fermeture d’un créneau à la demie', 'Samedi fermeture 10h00 - 12h.'],
+    ['fermeture d’un créneau, barre', 'Samedi, fermeture 10h/12h.'],
+    ['fermeture d’un créneau, tiret long', 'Samedi, fermeture 10h — 12h.'],
+    ['fermeture, puis retour', 'Samedi, fermeture 10h puis retour à 12h.'],
+  ])('« %s » dit toujours un jour fermé (S620)', (_cas, note) => {
+    expect(defautsDeGrille(vente({ sam: [['10:00', '12:00']] }), note, fiche('Ici', { cat: 2, note })).join(' ; ')).toMatch(/sam absent de l'extrait|heures sans leur jour/)
+  })
+
+  it('la pause « fermeture 12h, reprise 14h » n’est pas une ouverture (S620, revue adverse)', () => {
+    const note = 'Samedi 9h-18h, fermeture 12h, reprise 14h.'
+    expect(defautsDeGrille(vente({ sam: [['12:00', '14:00']] }), note, fiche('Ici', { cat: 2, note })).join(' ; ')).toMatch(/heure que l'extrait dit de fermeture/)
+  })
+
   it('refuse des heures attribuées au mauvais jour', () => {
     const f = fiche('BIM', { cat: 2, note: 'Mar et jeu 8h-17h, ven 17h-20h.' })
     expect(defautsDeGrille(vente({ mar: [['17:00', '20:00']], ven: [['08:00', '17:00']] }), 'Mar et jeu 8h-17h, ven 17h-20h.', f).join(' ; ')).toMatch(

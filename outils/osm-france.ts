@@ -33,6 +33,7 @@ import {
   type ElementOverpass,
 } from '../src/core/osm-france'
 import { brasseriesSchema } from '../src/core/schema'
+import { siteAGarder } from '../src/core/sites-detournes'
 import { ecrireNomsDevenus } from './noms-devenus'
 import { demanderOverpass } from './overpass'
 import { fetchCompte } from './requetes'
@@ -182,7 +183,7 @@ await writeFile(
       arrondi(u.lat),
       arrondi(u.lon),
       u.adresse,
-      u.site ?? '',
+      siteAGarder(u.site),
       u.deduite ? 1 : 0,
     ]),
   })}\n`,

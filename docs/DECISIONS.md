@@ -473,3 +473,4 @@ Lu ainsi : jusqu'au 27/12 à 18 h, les décisions de produit, de texte et de des
 | #345 | une fenêtre d'aide chargée au premier geste ; des questions écrites en entier dans la fiche ; le titre du téléphone un peu plus petit pour qu'« Aide » tienne à côté d'« Installer » | une page à part ; un « ? » nu sur chaque ligne ; retirer la confidentialité du départ | S610 |
 | #494 | l'image de partage montre la carte et ses pictogrammes, en aplat | la liste ; garder le dégradé | S611 |
 | Placer une fiche à son adresse | l'IGN doit rendre le même numéro, la même voie et le même code postal, et l'adresse se relire sur une page publique | un seuil sur le score du géocodeur ; accepter la rue sans le numéro | S509 |
+| CI | un seul run par envoi sur une PR ; Safari et Firefox, informatifs, sur `main` et à la main seulement | garder deux runs par PR ; retirer `pull_request` plutôt que `push` (plus de CI pour un fork) ; retirer ces deux navigateurs | S621 |

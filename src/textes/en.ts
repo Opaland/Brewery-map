@@ -601,6 +601,7 @@ export const EN: Readonly<Record<string, string>> = {
   "Ce qu’on peut y faire reste à confirmer : la source ne suffit pas à l’établir.": "What you can do there is still to be confirmed: the source is not enough to establish it.",
   "Le téléphone de 112 brasseries de plus, lu sur leur propre site.": "The phone number of 112 more breweries, read on their own website.",
   "Les horaires de 40 brasseries de plus, lus sur leur propre site.": "The opening hours of 40 more breweries, read on their own website.",
+  "27 brasseries de plus disent si l’on peut y acheter ou y boire, d’après leur propre site.": "27 more breweries now say whether you can buy or drink there, according to their own website.",
   "Les bières de 305 brasseries de plus, lues sur leur propre site : chercher une blonde ou une IPA en trouve deux fois plus.": "The beers of 305 more breweries, read on their own website: searching for a blonde or an IPA finds twice as many.",
   "Numéro lu sur {hote}.": "Number read on {hote}.",
   "Si l’erreur vient de la page que nous avons lue, faites-la corriger là-bas aussi : elle pourrait revenir.": "If the mistake comes from the page we read, have it corrected there too: it could come back.",

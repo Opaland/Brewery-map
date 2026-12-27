@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import { type Locator, type Page } from '@playwright/test'
 import { expect, test } from './position'
 import { choisirCommune, ouvrirFiltres, sansTuiles } from './reseau'
@@ -247,14 +248,33 @@ test('une brasserie fermée définitivement, cherchée par son nom, reste avec u
   await expect.poll(() => peint(page.getByTestId('groupe-fermees'))).toBe(true)
 })
 
+/** Une « À confirmer » ouverte au public le samedi, en un créneau à l'heure pile, et dite fermée le dimanche. */
+function aConfirmerDuSamedi(): { n: string; creneau: string } {
+  type Bloc = { nature: string; periode?: unknown; jusquau?: string; sam?: string[][]; dim?: string[][] }
+  type Fiche = { n: string; cat: number; fermee?: unknown; horaires?: Bloc[] }
+  const fiches = JSON.parse(readFileSync('data/breweries.json', 'utf8')) as Fiche[]
+  for (const b of fiches.filter((x) => x.cat === 0 && x.fermee === undefined && /^[\p{L} '’-]+$/u.test(x.n))) {
+    const blocs = b.horaires ?? []
+    const h = blocs.find((x) => x.nature === 'accueil' && x.periode === undefined && x.jusquau === undefined)
+    const samedi = h?.sam ?? []
+    if (blocs.length !== 1 || samedi.length !== 1 || h?.dim?.length !== 0) continue
+    const heures = samedi.flat()
+    if (heures.every((x) => /^\d\d:00$/.test(x))) return { n: b.n, creneau: heures.map((x) => `${String(Number(x.slice(0, 2)))} h`).join(' – ') }
+  }
+  throw new Error('Aucune « À confirmer » ouverte le samedi et fermée le dimanche dans data/')
+}
+
 /** Relectures S487 (adverse, Inès, Hugo) : le compte ne contredit pas la ligne. */
 test('un « À confirmer » dont les horaires annoncent une ouverture : le compte le dit, sans le ranger parmi les ouvertes', async ({ page }) => {
+  // Cherchée dans `data/` et non nommée : St Rieul, puis d'autres, ont quitté
+  // « À confirmer » (S573), et le test tombait avec elles.
+  const { n, creneau } = aConfirmerDuSamedi()
   await ouvrir(page, LUNDI_MIDI)
-  await page.getByTestId('recherche').fill('St Rieul')
+  await page.getByTestId('recherche').fill(n)
   await page.getByTestId('moment-sam').check()
-  await expect(lignesDu(page, 'groupe-a-confirmer')).toHaveText([/Brasserie St Rieul/])
+  await expect(lignesDu(page, 'groupe-a-confirmer')).toHaveText([new RegExp(n)])
   await expect(page.getByTestId('groupe-ouvertes')).toHaveCount(0)
-  await expect(page.locator('button.ligne', { hasText: 'Brasserie St Rieul' }).getByTestId('ligne-ouvert')).toHaveText('Samedi : 15 h – 19 h')
+  await expect(page.locator('button.ligne', { hasText: n }).getByTestId('ligne-ouvert')).toHaveText(`Samedi : ${creneau}`)
   await expect(page.getByTestId('compte-moment')).toHaveText(', dont 1 à confirmer qui annonce ouvrir samedi')
   // Dimanche, son accueil est dit fermé : écartée, et le compte ne promet plus rien.
   await page.getByTestId('moment-dim').check()

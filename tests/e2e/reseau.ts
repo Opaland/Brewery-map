@@ -101,10 +101,6 @@ export async function choisirCommune(page: Page, texte: string, libelle: string)
 }
 
 /**
- * Déplier « Plus de filtres et mes favoris » (S29 : replié sur téléphone).
- * Ne fait rien s'il est déjà ouvert : on boucle sur l'état voulu (§6ter).
- */
-/**
  * Ouvre le repli final de la fiche ouverte (S399, #343) : la provenance, le
  * signalement, la correction sur OpenStreetMap et l'affichette y sont.
  */

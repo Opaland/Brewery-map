@@ -17,6 +17,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { fichesAGriller, nomDuLotDeGrilles, type FichierDeGrilles } from '../src/core/grilles-ia'
 import { validerBrasseries } from '../src/core/schema'
 import { cleDisponible, clientClaude, messageSansCle } from './claude'
+import { dateDuLancement } from './date-ia'
 import { proposerGrilles } from './grilles-ia-redaction'
 import { validerGrilles } from './validateurs-ia'
 
@@ -75,7 +76,7 @@ if (fiches.length === 0) {
   process.exit(0)
 }
 
-const date = new Date().toISOString().slice(0, 10)
+const date = dateDuLancement()
 if (existsSync(`curation/ia/grilles-horaires-${date}.json`)) {
   console.error(`curation/ia/grilles-horaires-${date}.json existe déjà : rien n’est demandé ni écrasé.`)
   process.exit(1)
