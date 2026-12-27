@@ -1034,14 +1034,14 @@ input[type='search']::-webkit-search-cancel-button {
 .page[data-ecran='carte'] .carte-fond-absent { order: 1; }
 .page[data-ecran='carte'] .legende-carte { order: 2; }
 /* Sur la carte, le compte en une ligne plus fine : il prenait 97 px. */
-/* De même avec « Revenir au carnet » à côté (#522) : à la taille des titres,
-   la barre passait le quart de l'écran et se décollait, bouton hors de vue. */
-.barre-compte[data-detour] .compte,
 .page[data-ecran='carte'] .compte { font-family: inherit; font-size: var(--taille-1); font-weight: 600; padding: var(--espace-2); line-height: 1.25; }
 
-/* `nowrap` : sur deux lignes, le bouton prenait la hauteur gagnée. */
-.barre-compte .depart-actions { flex: none; margin: 0; }
-.barre-compte .depart-actions button { white-space: nowrap; }
+/* Une fiche vue depuis le carnet (#522) : le chemin du retour reste en haut
+   de l'écran pendant qu'on la lit ; la fiche se cale dessous. */
+.retour-carnet { position: sticky; top: 0; z-index: 3; margin: 0 0 var(--espace-4); padding: var(--espace-2) 0; background: var(--papier); }
+html:has(.retour-carnet) { scroll-padding-top: 4rem; }
+/* Un écran très bas (téléphone couché) : il défile avec le reste. */
+@media (max-height: 25rem) { .retour-carnet { position: static; } }
 
 /* Mon carnet (S495) : une entrée par brasserie gardée, séparées d'un filet. */
 .carnet { margin: var(--espace-7) 0; max-width: 42rem; }

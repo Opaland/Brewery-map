@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test } from './position'
-import { attendreSuite, avecTuiles, ouvrirFiltres, sansTuiles, versLaCarte, versLeCarnet } from './reseau'
+import { attendreSuite, avecTuiles, ouvrirFiltres, ouvrirGardes, sansTuiles, versLaCarte, versLeCarnet } from './reseau'
 import type { Locator, Page } from '@playwright/test'
 
 /**
@@ -130,14 +130,16 @@ test('CA4 : « Voir la fiche » ouvre la fiche dans la liste, même hors du rayo
   await expect(ligne).toHaveAttribute('aria-expanded', 'true')
   await expect(ligne).toBeFocused()
   await expect.poll(() => peint(page.getByTestId('fiche'))).toBe(true)
-  // Dit à l'écran : le nom est dans la recherche, et le filtre levé est annoncé.
-  await expect(page.getByTestId('recherche')).toHaveValue(nom)
-  await expect(page.getByTestId('pas-visitees')).not.toBeChecked()
-  await expect(page.getByTestId('compte')).toContainText(`Filtres levés pour montrer ${nom}.`)
-  // Un seul « retour » referme la fiche, sur la liste, dans l'application.
+  // La recherche et le filtre n'ont pas changé ; l'écran dit pourquoi la liste est courte (#522).
+  await expect(page.getByTestId('pas-visitees')).toBeChecked()
+  await expect(page.getByTestId('recherche')).toHaveValue('')
+  await expect(page.getByTestId('compte')).toHaveText('Une fiche de votre carnet.')
+  // Un « retour » referme la fiche, sur le carnet ; un second mène à la liste, dans l'application.
   await page.goBack()
   await expect(page.getByTestId('fiche')).toHaveCount(0)
-  expect(await ecran(page)).toBe('liste')
+  expect(await ecran(page)).toBe('carnet')
+  await page.goBack()
+  await expect(page.getByTestId('ecran-liste')).toHaveAttribute('aria-current', 'page')
   expect(page.url().startsWith('http://localhost')).toBe(true)
 })
 
@@ -453,28 +455,36 @@ test('CA3 : le carnet vide mène à la liste par un bouton', async ({ page }) =>
   await expect(page.locator('#titre-liste')).toBeFocused()
 })
 
-test('CA4 : la fiche ouverte depuis le carnet puis refermée laisse sa ligne à l’écran, pas le pied de page', async ({ page }) => {
-  await attendreSuite(page)
-  const ligne = page.locator('button.ligne').nth(9)
-  const nom = (await ligne.getAttribute('data-nom')) ?? ''
-  await ligne.click()
-  await page.getByTestId('bouton-favori').click()
-  await ligne.click()
-  // La liste laissée loin en bas.
-  await page.evaluate(() => {
-    window.scrollTo(0, document.documentElement.scrollHeight)
-  })
-  await versLeCarnet(page)
-  await page.getByTestId('carnet-voir').click()
-  await expect(page.getByTestId('fiche')).toBeVisible()
-  await page.goBack()
-  await expect(page.getByTestId('fiche')).toHaveCount(0)
-  // Le navigateur rend un défilement après `popstate`, pas tout de suite :
-  // lue trop tôt, la ligne serait encore là. Vu rouge sur le build d'avant les
-  // corrections de revue (ligne à y = −315, l'écran sur le pied de page).
-  await page.waitForTimeout(600)
-  await expect.poll(() => peint(page.locator(`button.ligne[data-nom="${nom}"]`))).toBe(true)
-})
+for (const [geste, refermer] of [
+  ['le geste « retour »', async (page: Page) => { await page.goBack() }],
+  ['sa ligne touchée', async (page: Page) => { await page.locator('li.ouverte > .ligne').click() }],
+  ['Échap', async (page: Page) => { await page.keyboard.press('Escape') }],
+] as const) {
+  for (const largeur of [412, 1280]) {
+    test(`CA4 : une fiche du carnet refermée par ${geste} ramène au carnet, à ${String(largeur)} px`, async ({ page }) => {
+      await page.setViewportSize({ width: largeur, height: 839 })
+      await attendreSuite(page)
+      const ligne = page.locator('button.ligne').nth(9)
+      await ligne.click()
+      await page.getByTestId('bouton-favori').click()
+      await ligne.click()
+      // La liste laissée loin en bas.
+      await page.evaluate(() => {
+        window.scrollTo(0, document.documentElement.scrollHeight)
+      })
+      if (largeur < 900) await versLeCarnet(page)
+      await page.getByTestId('carnet-voir').click()
+      await expect(page.getByTestId('fiche')).toBeVisible()
+      await refermer(page)
+      await expect(page.getByTestId('fiche')).toHaveCount(0)
+      await expect(page.getByTestId('revenir-carnet')).toHaveCount(0)
+      await expect(page.locator('#titre-carnet')).toBeFocused()
+      // Le navigateur rend un défilement après `popstate`, pas tout de suite.
+      await page.waitForTimeout(500)
+      expect(await peint(page.locator('#titre-carnet'))).toBe(true)
+    })
+  }
+}
 
 test('CA7 : le geste « retour » porte le focus sur le titre de la liste', async ({ page }) => {
   await page.getByTestId('ecran-carnet').click()
@@ -495,8 +505,12 @@ test('CA3 : chaque entrée du carnet dit ce que la fiche établit de l’accueil
   await expect.poll(() => peint(page.getByTestId('carnet-accueil'))).toBe(true)
 })
 
-// #522 (personas Cédric et Inès) : voir une fiche défaisait la liste, et rien ne ramenait au carnet.
-test('CA4 : « Revenir au carnet » ramène au carnet et rend la recherche, les filtres et la liste d’avant', async ({ page }) => {
+// #522 (personas Cédric et Inès) : voir une fiche défaisait la liste, et rien
+// ne ramenait au carnet. Puis la revue adverse : rendre les filtres après coup
+// rendait un état faux. La fiche est une vue ; les filtres ne bougent pas.
+
+/** Une brasserie visitée, cachée par « pas encore visitées », et « lyon » cherché ; rend le nombre de lignes. */
+async function listeFiltree(page: Page): Promise<number> {
   await attendreSuite(page)
   await page.locator('button.ligne').nth(3).click()
   await page.getByTestId('bouton-favori').click()
@@ -504,46 +518,138 @@ test('CA4 : « Revenir au carnet » ramène au carnet et rend la recherche, les 
   await page.locator('button.ligne').nth(3).click()
   await page.getByTestId('recherche').fill('lyon')
   await ouvrirFiltres(page)
-  // Un filtre qui cache la brasserie visitée : la voir le lève.
   await page.getByTestId('pas-visitees').check()
+  const lignes = await page.locator('button.ligne').count()
+  expect(lignes).toBeGreaterThan(1)
+  return lignes
+}
+async function listeInchangee(page: Page, lignes: number): Promise<void> {
+  await expect(page.getByTestId('fiche')).toHaveCount(0)
+  await expect(page.getByTestId('recherche')).toHaveValue('lyon')
+  await expect(page.getByTestId('pas-visitees')).toBeChecked()
+  await expect(page.locator('button.ligne')).toHaveCount(lignes)
+  await expect(page.getByTestId('revenir-carnet')).toHaveCount(0)
+}
+
+test('CA4 : « Revenir au carnet » ramène au carnet, et la liste est restée telle quelle', async ({ page }) => {
+  const lignes = await listeFiltree(page)
   await page.evaluate(() => {
     window.scrollTo(0, 700)
   })
   await expect.poll(() => page.evaluate(() => Math.round(window.scrollY))).toBe(700)
-  const lignes = await page.locator('button.ligne').count()
-  expect(lignes).toBeGreaterThan(1)
-  await expect(page.getByTestId('revenir-carnet')).toHaveCount(0)
   await versLeCarnet(page)
   await page.getByTestId('carnet-voir').click()
   await expect(page.getByTestId('fiche')).toBeVisible()
-  await expect(page.getByTestId('pas-visitees')).not.toBeChecked()
-  // Le bouton se voit sans défiler, fiche ouverte.
-  await expect.poll(() => peint(page.getByTestId('revenir-carnet'))).toBe(true)
+  await expect(page.locator('button.ligne')).toHaveCount(1)
   await page.getByTestId('revenir-carnet').click()
   expect(await ecran(page)).toBe('carnet')
   await expect(page.locator('#titre-carnet')).toBeFocused()
   await page.goBack()
   await expect(page.getByTestId('ecran-liste')).toHaveAttribute('aria-current', 'page')
-  await expect(page.getByTestId('fiche')).toHaveCount(0)
-  await expect(page.getByTestId('recherche')).toHaveValue('lyon')
-  await expect(page.getByTestId('pas-visitees')).toBeChecked()
-  await expect(page.locator('button.ligne')).toHaveCount(lignes)
+  await listeInchangee(page, lignes)
   await expect.poll(() => page.evaluate(() => Math.round(window.scrollY))).toBe(700)
-  await expect(page.getByTestId('revenir-carnet')).toHaveCount(0)
   // Et aucune entrée ne reste derrière.
   await page.goBack()
   await expect.poll(() => page.url()).toBe('about:blank')
 })
 
-test('CA4 : « Revenir au carnet » s’efface dès qu’on cherche autre chose', async ({ page }) => {
-  await attendreSuite(page)
-  await page.locator('button.ligne').first().click()
-  await page.getByTestId('bouton-favori').click()
+for (const [geste, id] of [
+  ['« Voir toute la liste »', 'rendre-la-liste'],
+  ['« Liste » dans la barre', 'ecran-liste'],
+] as const) {
+  test(`CA4 : ${geste} rend la liste, ses filtres et son défilement`, async ({ page }) => {
+    const lignes = await listeFiltree(page)
+    await page.evaluate(() => {
+      window.scrollTo(0, 700)
+    })
+    await expect.poll(() => page.evaluate(() => Math.round(window.scrollY))).toBe(700)
+    await versLeCarnet(page)
+    await page.getByTestId('carnet-voir').click()
+    await expect(page.getByTestId('fiche')).toBeVisible()
+    await page.getByTestId(id).click()
+    await listeInchangee(page, lignes)
+    await expect(page.locator('#titre-liste')).toBeFocused()
+    // Le navigateur, ou une arrivée animée, peut encore déplacer la page après `popstate`.
+    await page.waitForTimeout(400)
+    expect(await page.evaluate(() => Math.round(window.scrollY))).toBe(700)
+  })
+}
+
+test('CA4 : « Carte » depuis une fiche du carnet montre toute la carte ; la liste revient ensuite', async ({ page }) => {
+  const lignes = await listeFiltree(page)
   await versLeCarnet(page)
   await page.getByTestId('carnet-voir').click()
+  await expect(page.getByTestId('fiche')).toBeVisible()
+  await page.getByTestId('ecran-carte').click()
+  // Reculer est asynchrone : un écran posé trop tôt serait défait juste après.
+  await page.waitForTimeout(400)
+  expect(await ecran(page)).toBe('carte')
+  await page.getByTestId('ecran-liste').click()
+  expect(await ecran(page)).toBe('liste')
+  await listeInchangee(page, lignes)
+})
+
+test('CA4 : une fiche du carnet, puis un rechargement : les filtres sont encore là', async ({ page }) => {
+  await listeFiltree(page)
+  await versLeCarnet(page)
+  await page.getByTestId('carnet-voir').click()
+  await expect(page.getByTestId('fiche')).toBeVisible()
+  await page.reload()
+  await attendreSuite(page)
+  await expect(page.getByTestId('pas-visitees')).toBeChecked()
+})
+
+test('CA4 : tout effacer pendant qu’on lit une fiche du carnet ne laisse rien à rendre (ordinateur)', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 })
+  await listeFiltree(page)
+  await page.getByTestId('carnet-voir').click()
   await expect(page.getByTestId('revenir-carnet')).toBeVisible()
-  await page.getByTestId('recherche').fill('lyon')
+  await ouvrirGardes(page)
+  await page.getByTestId('tout-effacer').click()
+  await page.getByTestId('confirmer-effacer').click()
+  await expect(page.getByTestId('annonce')).toContainText('effacés de cet appareil')
   await expect(page.getByTestId('revenir-carnet')).toHaveCount(0)
+  await expect(page.getByTestId('pas-visitees')).not.toBeChecked()
+  // Et rien ne s'est réécrit derrière.
+  await page.reload()
+  await attendreSuite(page)
+  await expect(page.getByTestId('pas-visitees')).not.toBeChecked()
+})
+
+for (const [largeur, hauteur, texte] of [
+  [320, 568, '100%'],
+  [360, 640, '100%'],
+  [375, 667, '100%'],
+  [412, 839, '200%'],
+] as const) {
+  test(`CA4 : à ${String(largeur)} × ${String(hauteur)} et ${texte} de texte, « Revenir au carnet » se voit, fiche ouverte ou lue plus bas`, async ({ page }) => {
+    await page.setViewportSize({ width: largeur, height: hauteur })
+    await attendreSuite(page)
+    await page.addStyleTag({ content: `html { font-size: ${texte} }` })
+    await page.locator('button.ligne').first().click()
+    await page.getByTestId('bouton-favori').click()
+    await versLeCarnet(page)
+    await page.getByTestId('carnet-voir').click()
+    await expect.poll(() => peint(page.getByTestId('revenir-carnet'))).toBe(true)
+    // La ligne n'est pas cachée sous lui.
+    await expect.poll(() => peint(page.locator('li.ouverte .ligne-nom'))).toBe(true)
+    await page.evaluate(() => {
+      window.scrollBy(0, 300)
+    })
+    await expect.poll(() => peint(page.getByTestId('revenir-carnet'))).toBe(true)
+  })
+}
+
+test('CA4 : à 900 px, « Revenir au carnet » amène son titre à l’écran, sans l’aide de l’ancrage du navigateur', async ({ page }) => {
+  await page.setViewportSize({ width: 900, height: 1200 })
+  await attendreSuite(page)
+  await page.addStyleTag({ content: '* { overflow-anchor: none !important }' })
+  await page.locator('button.ligne').first().click()
+  await page.getByTestId('bouton-favori').click()
+  await page.getByTestId('carnet-voir').click()
+  await page.getByTestId('revenir-carnet').click()
+  await expect(page.locator('#titre-carnet')).toBeFocused()
+  await expect(page.locator('#titre-carnet')).toBeInViewport()
 })
 
 for (const [largeur, hauteur] of [
