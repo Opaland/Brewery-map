@@ -20,6 +20,7 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 
 #### Nouveauté feature
 
+- S670 : un favori ou une visite se voit à sa tuile, au bord épaissi ; « Ma note » dit combien de caractères il reste quand elle approche de sa fin.
 - S649 : dans « Ma tournée », l'image et le fichier GPX sont côte à côte ; ce qu'ils contiennent est dans un repli, la réserve sur le départ reste à la vue.
 - S648 : une adresse inconnue du site rend une page en français qui ramène à l'application, au lieu de celle de GitHub, en anglais.
 - S646 : une visite retirée par erreur se remet, à son jour ; le jour se lit sous les actions.

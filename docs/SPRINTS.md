@@ -3795,3 +3795,7 @@ Un lien mort menait à la page 404 de GitHub, en anglais, sans chemin de retour.
 ## S649 — « Ma tournée » : les gestes avant les explications *(27/12)*
 
 Trois boutons étaient séparés par cinq paragraphes. L'image et le fichier GPX tiennent sur une rangée ; le détail passe dans un repli. Ce qui touche à la vie privée reste visible : le départ n'est pas écrit, mais se devine.
+
+## S670 — Le favori se voit et se dit *(27/12, #544, #525)*
+
+Seule l'étoile distinguait un favori : sa tuile, comme celle d'une visite, prend un bord épaissi. Le nom lu commence par le mot affiché, pour qui commande à la voix. La note, limitée à 500 caractères, prévient à 50 de la fin.

@@ -43,7 +43,7 @@ test.describe('à 390 × 844', () => {
       /^Y aller/,
       /^Appeler le /,
       /^Site/,
-      /^Ajouter à mes favoris/,
+      /^Favori : ajouter/,
       /^J’y suis allé·e/,
       /^Partager/,
     ])
@@ -168,6 +168,41 @@ test.describe('S646 : deux rangées', () => {
     await expect(page.getByTestId('visite-retiree')).toHaveCount(0)
   })
 
+  test('S670, CA1 : favorite et visitée, les tuiles ont un bord épaissi, sans bouger', async ({ page }) => {
+    await ouvrir(page, 'georges', NOM)
+    const lu = () =>
+      page.locator('.fiche-tuile').evaluateAll((els) =>
+        els.map((e) => ({ epais: getComputedStyle(e).boxShadow !== 'none', gauche: e.getBoundingClientRect().left, largeur: e.getBoundingClientRect().width })),
+      )
+    const avant = await lu()
+    expect(avant.map((x) => x.epais)).toEqual([false, false, false, false])
+    await page.getByTestId('bouton-favori').click()
+    await page.getByTestId('bouton-visite').click()
+    const apres = await lu()
+    expect(apres.map((x) => x.epais)).toEqual([false, true, true, false])
+    // La tuile du favori n'a changé que de bord.
+    await page.getByTestId('bouton-visite').click()
+    expect((await lu()).map((x) => [x.gauche, x.largeur])).toEqual(avant.map((x) => [x.gauche, x.largeur]))
+  })
+
+  test('S670, CA3 : la note prévient à 50 caractères de sa fin', async ({ page }) => {
+    await ouvrir(page, 'georges', NOM)
+    const note = page.getByTestId('ma-note')
+    const reste = page.getByTestId('note-reste')
+    await note.fill('a'.repeat(449))
+    await expect(reste).toHaveCount(0)
+    await note.press('End')
+    await note.pressSequentially('b')
+    await expect(reste).toHaveText('Encore 50 caractères.')
+    await expect(note).toHaveAccessibleDescription('Encore 50 caractères.')
+    await note.fill('a'.repeat(499))
+    await expect(reste).toHaveText('Encore 1 caractère.')
+    await note.press('End')
+    await note.pressSequentially('bc')
+    await expect(note).toHaveValue(`${'a'.repeat(499)}b`)
+    await expect(reste).toHaveText('Votre note est pleine.')
+  })
+
   test('copiée, la rangée ne rend pas deux fois ses mots', async ({ page }) => {
     await ouvrir(page, 'georges', NOM)
     const copie = await page.getByTestId('fiche-actions').evaluate((e) => {
@@ -177,7 +212,7 @@ test.describe('S646 : deux rangées', () => {
     })
     expect(copie).toContain('04 72 56 54 54')
     expect(copie.split('04 72 56 54 54')).toHaveLength(2)
-    expect(copie).not.toContain('Ajouter à mes favoris')
+    expect(copie).not.toContain('Favori : ajouter')
   })
 
   test('le nom lu contient le mot affiché (WCAG 2.5.3), favori et visite compris', async ({ page }) => {
@@ -185,7 +220,8 @@ test.describe('S646 : deux rangées', () => {
     for (let i = 0; i < 2; i++) {
       const noms = await page.getByTestId('fiche-actions').locator('.lecteur-seul + span[aria-hidden]').evaluateAll((els) => els.map((e) => [e.previousElementSibling?.textContent ?? '', e.textContent]))
       expect(noms.length).toBe(2 + i)
-      for (const [nom, mot] of noms) expect(nom.toLowerCase()).toContain(mot.toLowerCase())
+      // En entier : « favoris » ne contient pas le mot « Favori » pour une commande vocale (S670).
+      for (const [nom, mot] of noms) expect(` ${nom} `.toLowerCase()).toContain(` ${mot.toLowerCase()} `)
       await page.getByTestId('bouton-favori').click()
       await page.getByTestId('bouton-visite').click()
     }
@@ -276,7 +312,7 @@ test('S399 : rien en double, et la provenance dans un repli final', async ({ pag
 test('S399 : sans téléphone ni site, ni « Appeler » ni « Site »', async ({ page }) => {
   await ouvrir(page, 'oullins', "Bulles d'Orge")
   const actions = page.getByTestId('fiche-actions').locator(':scope > a, :scope > button')
-  await expect(actions).toHaveText([/^Y aller/, /^Ajouter à mes favoris/, /^J’y suis allé·e/, /^Partager/])
+  await expect(actions).toHaveText([/^Y aller/, /^Favori : ajouter/, /^J’y suis allé·e/, /^Partager/])
 })
 
 test.describe('en anglais', () => {
@@ -288,7 +324,7 @@ test.describe('en anglais', () => {
       /^Get there/,
       /^Call /,
       /^Website/,
-      /^Add to my favourites/,
+      /^Favourite: add/,
       /^I’ve been/,
       /^Share/,
     ])
