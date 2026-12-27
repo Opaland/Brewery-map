@@ -76,6 +76,8 @@ describe('les workflows', () => {
   it('C9 : la sonde de la page publiée reçoit l’empreinte du build de ce commit', () => {
     const ci = workflows.find((w) => w.f === 'ci.yml')?.texte ?? ''
     const sonde = ci.slice(ci.indexOf('\n  page-publiee:'))
+    // S641 : sans cette adresse, la sonde mesurerait le `dist/` du runner et resterait verte.
+    expect(sonde).toContain('MOUSSE_URL: ${{ needs.deploiement.outputs.page_url }}')
     // Calculée avant la sonde, et jamais vide (revue adverse S334 : vide, la sonde se taisait).
     const calcul = sonde.indexOf('echo "MOUSSE_EMPREINTE=$E"')
     expect(calcul).toBeGreaterThan(-1)
