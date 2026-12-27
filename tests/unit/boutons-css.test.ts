@@ -46,7 +46,7 @@ describe('S463 : les allures de bouton', () => {
       '.lien-bouton',
       // L'en-tête, à part : en voile sur le cuivre.
       '.entete .champ-aide, .entete a, .entete button',
-      '.entete button',
+      '.entete button:not(.lien-bouton)',
       // Le secondaire, son survol.
       SECONDAIRE,
       avec(SECONDAIRE, ':hover', PLEINS),

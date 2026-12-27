@@ -18,6 +18,8 @@ test.describe('le service worker', () => {
     expect(liste.some((f) => /\/assets\/Carte-.*\.js$/.test(f))).toBe(true)
     // La suite des fiches (S294), hors du premier écran : hors ligne aussi.
     expect(liste.some((f) => /\/assets\/breweries-.*\.js$/.test(f))).toBe(true)
+    // L'aide, chargée au premier geste (S610).
+    expect(liste.some((f) => /\/assets\/Aide-.*\.js$/.test(f))).toBe(true)
     expect(empreinte).toBeDefined()
 
     await page.goto('/')

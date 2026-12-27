@@ -61,6 +61,7 @@ import { communeCommencePar, type CommuneIndexee } from './core/communes'
 import { communesDeFrance } from './communesFrance'
 import { lienTournee, ordonnerTournee } from './core/tournee'
 import { distanceKm, formaterDistance } from './core/distance'
+import type { EntreeDAide } from './core/aide'
 import { lienAjout, SANS_COMPTE, SUITE_SIGNALEMENT } from './core/signalement'
 import type { Brasserie, Categorie } from './core/schema'
 import { CarteDifferee } from './CarteDifferee'
@@ -72,6 +73,7 @@ import { Icone } from './Icone'
 import { Liste } from './Liste'
 import { CarnetGarde, MesFavoris } from './MesFavoris'
 import { MonCarnet } from './MonCarnet'
+import { OuvrirAide } from './ouvrirAide'
 import { PointDeDepart } from './PointDeDepart'
 import { Sauvegarde } from './Sauvegarde'
 import { appliquerTheme } from './theme'
@@ -82,6 +84,9 @@ import { rechargerLaPage } from './recharger'
 // L'affichette et son QR (S38) : chargés au premier clic, hors du chemin
 // d'ouverture (revue adverse S38 : ~57 ko de source dans le paquet principal).
 const AffichetteDifferee = lazy(() => import('./Affichette'))
+
+// L'aide (S610) : chargée au premier geste, gardée hors ligne par le précache.
+const AideDifferee = lazy(() => import('./Aide'))
 
 // La carte (MapLibre) pèse l'essentiel du JavaScript : chargée à part, elle ne
 // retarde pas la liste, qui suffit seule à trouver une brasserie.
@@ -413,6 +418,15 @@ export function App({
   // L'affichette à imprimer (S38) : montée le temps de l'impression, avec
   // un numéro pour qu'un second clic sur la même brasserie réimprime.
   const [affichette, setAffichette] = useState<{ brasserie: Brasserie; n: number } | null>(null)
+  // L'aide ouverte, à quelle entrée, et le bouton à qui rendre le focus (S610).
+  const [aide, setAide] = useState<{ entree?: EntreeDAide; bouton: HTMLElement } | null>(null)
+  const boutonAide = useRef<HTMLButtonElement>(null)
+  // L'aide n'a pas pu se charger : dit sous l'en-tête à l'accueil, où la
+  // barre d'annonces est sous le bord de l'écran.
+  const [aideAbsente, setAideAbsente] = useState(false)
+  const ouvrirAide = useCallback((entree: EntreeDAide | undefined, bouton: HTMLElement) => {
+    setAide(entree === undefined ? { bouton } : { entree, bouton })
+  }, [])
   // Mes notes (S36) : une par brasserie, pour soi, sur l'appareil.
   const [notes, setNotes] = useState(ini.notes)
   // Le thème au choix (S45).
@@ -1390,6 +1404,7 @@ export function App({
   return (
     // `data-suite` : l'état de la suite des fiches (S294), lu par les tests
     // qui doivent la savoir arrivée avant de lire la liste.
+    <OuvrirAide.Provider value={ouvrirAide}>
     <div className="page" data-suite={suite.etat} data-ecran={telephone && !accueil ? ecran : undefined}>
       {/* S391 (#338, audit du 02/12) : 24 arrêts de tabulation séparaient le
           haut de la page de la première brasserie. Premier élément
@@ -1424,9 +1439,26 @@ export function App({
         </div>
         <p className="sous-titre">{t('Les brasseries artisanales autour de vous, et ce qu’on peut y faire.')}</p>
         <Installer />
+        <button
+          type="button"
+          ref={boutonAide}
+          className="lien-bouton"
+          aria-haspopup="dialog"
+          onClick={(e) => {
+            ouvrirAide(undefined, e.currentTarget)
+          }}
+          data-testid="bouton-aide"
+        >
+          {t('Aide')}
+        </button>
       </header>
 
       <MiseAJour />
+      {accueil && aideAbsente && (
+        <p className="bandeau-hors-ligne" role="alert">
+          {t('L’aide n’a pas pu se charger (connexion, ou nouvelle version publiée) : rechargez la page.')}
+        </p>
+      )}
       {!enLigne && (
         <p className="bandeau-hors-ligne" role="status" data-testid="hors-ligne">
           {t('Hors connexion : toutes les fiches restent consultables. La carte n’affiche que les zones déjà vues.')}
@@ -2126,6 +2158,29 @@ export function App({
           </Suspense>
         </LimiteDeChargement>
       )}
+      {aide !== null && (
+        <LimiteDeChargement
+          secours={null}
+          onEchec={() => {
+            setAide(null)
+            setAideAbsente(true)
+            setAnnonce(t('L’aide n’a pas pu se charger (connexion, ou nouvelle version publiée) : rechargez la page.'))
+          }}
+        >
+          <Suspense fallback={null}>
+            <AideDifferee
+              {...(aide.entree === undefined ? {} : { entree: aide.entree })}
+              onFermer={() => {
+                setAide(null)
+                // La fiche a pu se refermer dessous (« retour », S435) : son
+                // bouton n'est plus là, le focus va à « Aide ».
+                const cible = aide.bouton.isConnected ? aide.bouton : boutonAide.current
+                cible?.focus()
+              }}
+            />
+          </Suspense>
+        </LimiteDeChargement>
+      )}
       <footer className="pied">
         {/* Le thème au choix (S45) : gardé avec les réglages. */}
         <fieldset className="theme-choix" data-testid="theme">
@@ -2170,9 +2225,6 @@ export function App({
             ? t('Prête pour une utilisation hors connexion sur cet appareil : fiches, liste, recherche de commune et carte déjà vue.')
             : t('Pas encore prête hors connexion : gardez la page ouverte un moment avec du réseau.')}
         </p>
-        <p>
-          {t('Distances à vol d’oiseau, depuis le point de chaque fiche. Sauf adresse vérifiée, ce point n’est pas l’adresse et peut en être à plusieurs kilomètres ; pour les fiches d’OpenStreetMap, c’est le point de la carte.')}
-        </p>
         <p data-testid="sources-fiches">
           {t('Fiches vérifiées : Mousse de Poche, licence ODbL 1.0 ; chaque fiche dit d’où elle vient.')}
         </p>
@@ -2187,9 +2239,6 @@ export function App({
         </p>
         <p data-testid="mention-alcool">
           {t('L’abus d’alcool est dangereux pour la santé, à consommer avec modération.')}
-        </p>
-        <p data-testid="signaler-erreur-aide">
-          {t('Une erreur sur une fiche ? Ouvrez-la dans la liste, puis, tout en bas, « D’où vient cette fiche, la signaler, l’imprimer ».')}
         </p>
         <p data-testid="signaler-absente">
           {t('Une brasserie manque ?')}{' '}
@@ -2207,5 +2256,6 @@ export function App({
         </p>
       </footer>
     </div>
+    </OuvrirAide.Provider>
   )
 }

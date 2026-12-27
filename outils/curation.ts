@@ -57,6 +57,7 @@ import {
   GEOCODEUR,
 } from '../src/core/curation'
 import { normaliser } from '../src/core/recherche'
+import { adresseSurLaPage, arrondi5, positionALAdresse } from '../src/core/positions'
 import { apercuDuNumero } from '../src/apercu'
 import * as React from 'react'
 import { centreConfirme } from '../src/core/candidats'
@@ -129,16 +130,27 @@ function centreRelu(
   }
 }
 
+function jsonOuNull(texte: string | undefined): unknown {
+  try {
+    return JSON.parse(texte ?? 'null')
+  } catch {
+    return null
+  }
+}
+
 async function controler(chemin: string | undefined) {
   const { lot: l } = lot(chemin)
   let echecs = 0
   const page = lirePagesDe(l.propositions.flatMap((p) => p.sources), (url) => lirePage(url, {}))
   for (const [i, p] of l.propositions.entries()) {
     const pages = new Map<string, string>()
+    // Avec ses balises : `adresseSurLaPage` écarte ce qui n'est écrit que dans un script (S509).
+    const brutes = new Map<string, string>()
     for (const url of p.sources) {
       try {
         // S386 : une vérification de l'âge reçoit « +18 » (décision de Cédric du 02/12).
         const r = await page(url)
+        brutes.set(url, r.ok ? r.texte : '')
         pages.set(url, r.ok ? r.texte.replace(/<[^>]*>/g, ' ') : '')
         console.log(`${String(i + 1)}. ${p.n} — ${url} : ${String(r.status)}${r.raison === undefined ? '' : ` (${r.raison})`}`)
         if (!r.ok) echecs++
@@ -198,6 +210,17 @@ async function controler(chemin: string | undefined) {
       })()
       const ok = villes.includes(normaliser(p.changements.c))
       console.log(`${String(i + 1)}. ${p.n} — adresse dans ${p.changements.c} : ${ok ? 'confirmée' : 'ABSENTE'}`)
+      if (!ok) echecs++
+    }
+    // S509 : une position à l'adresse que la fiche a déjà : l'adresse se relit
+    // sur une page citée, et le géocodeur cité rend le même point.
+    if (p.changements.addr === undefined && p.changements.coordPrecision === 'address') {
+      const fiche = donnees().find((b) => b.n === p.n)
+      const requete = p.sources.find((u) => u.startsWith(GEOCODEUR)) ?? ''
+      const relue = fiche !== undefined && p.sources.some((u) => !u.startsWith(GEOCODEUR) && adresseSurLaPage(brutes.get(u) ?? '', fiche))
+      const point = fiche === undefined ? undefined : positionALAdresse(jsonOuNull(pages.get(requete)), fiche)
+      const ok = relue && point?.ok === true && point.lat === arrondi5(p.changements.lat) && point.lon === arrondi5(p.changements.lon)
+      console.log(`${String(i + 1)}. ${p.n} — ${fiche?.addr ?? '?'} : ${ok ? 'relue, et placée par l’IGN' : relue ? 'POINT NON CONFIRMÉ' : 'ADRESSE ABSENTE'}`)
       if (!ok) echecs++
     }
     const tel = p.changements.contact?.tel
@@ -364,7 +387,7 @@ function trier(): void {
     const enEcart = new Set(
       sortie
         .split('\n')
-        .filter((ligne) => /ABSENT|injoignable|: [45]\d\d$/.test(ligne))
+        .filter((ligne) => /ABSENT|NON CONFIRMÉ|injoignable|: [45]\d\d$/.test(ligne))
         .map((ligne) => Number(/^(\d+)\./.exec(ligne)?.[1])),
     )
     acceptees[l.nom] = nums.filter((k) => {

@@ -85,9 +85,10 @@ Ces couleurs ne suivent pas le thème.
 
 | Jeton | Valeur | Usage |
 |---|---|---|
-| `--entete-debut`, `--entete-fin` | `#7a3410` → `#9c4a17` | dégradé de la marque, recopié en dur dans les images de la tournée et de l'aperçu (un test les tient d'accord) ; l'en-tête, uni depuis S454, et la couleur du thème du navigateur (S508) prennent `--entete-fin` (texte blanc : 6,17:1) |
+| `--entete-fin` | `#9c4a17` | aplat de la marque : l'en-tête (S454), la couleur du thème du navigateur (S508), l'image de la tournée et celle d'un lien partagé (S611), où il est recopié en dur (un test les tient d'accord) ; texte blanc : 6,17:1 |
 | `--texte-sur-entete` | `#fff` | texte et focus de l'en-tête |
 | `--entete-voile`, `--entete-voile-bord` | blanc à 14 % et 55 % | boutons de l'en-tête |
+| `--voile-aide` | noir à 50 % | ce qui reste derrière la fenêtre d'aide (S610) |
 | `--carte-encre` | `#241c14` | texte et anneaux sur la carte (l'encre de la v2, gardée : la carte a son propre fond, #364) |
 | `--carte-focus` | `#7a3410` | marqueur choisi |
 | `--marqueur-bord` | `#fff` | bord des marqueurs et des pastilles |

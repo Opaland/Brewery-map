@@ -20,6 +20,10 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 
 #### Nouveauté feature
 
+- S612 : douze brasseries de plus ont leurs horaires, lus sur leur site.
+- S509 : trente-trois brasseries passent du centre de leur commune à leur adresse, dont Ninkasi Brignais.
+- S610 : « Aide », dans l'en-tête, explique les cinq catégories, la fiabilité, les horaires, la vie privée et comment corriger une fiche ; les fiches y mènent.
+- S611 : l'aperçu d'un lien partagé et les images du README montrent l'application d'aujourd'hui.
 - S609 : le filtre « Type de bière » connaît les triples, les pale ales et les saisons, et retrouve les porters et les rousses que la source nomme.
 - S607 : les pages publiques des brasseries et des départements ont la lettre de l'application dans leurs titres.
 - S605 : après une faute de frappe, l'écran propose le nom le plus proche (« ninkazi » → « Chercher « ninkasi » »).

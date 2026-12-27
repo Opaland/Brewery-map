@@ -4,15 +4,15 @@
   "n": "Ninkasi Brignais",
   "c": "Brignais",
   "d": "69",
-  "lat": 45.6747,
-  "lon": 4.75484,
-  "km": 0.0,
+  "lat": 45.67724,
+  "lon": 4.76889,
+  "km": 1.2,
   "cat": 1,
   "conf": "moyenne",
   "note": "Restaurant-bar du réseau Ninkasi ; la page du lieu propose d'emporter les bières en bouteille (« Emportez chez vous nos bières bouteilles, sodas & burgers »). Brassage sur place non dit sur cette page.",
   "addr": "2A route de Lyon, 69530 Brignais",
   "src": "https://www.ninkasi.fr/lieux/ninkasi-brignais/",
-  "coordPrecision": "centre",
+  "coordPrecision": "address",
   "beers": [],
   "verifieLe": "2026-10-20",
   "contact": {
@@ -1022,15 +1022,15 @@
   "n": "Brasserie Dulion",
   "c": "Rillieux-la-Pape",
   "d": "69",
-  "lat": 45.81839,
-  "lon": 4.89282,
-  "km": 19.3,
+  "lat": 45.81713,
+  "lon": 4.87442,
+  "km": 18.4,
   "cat": 1,
   "conf": "moyenne",
   "note": "Bar sur place mer-ven 16h30-22h et sam 16h-22h ; la page regroupe « bar et vente en direct » sur ces horaires. Boutique en ligne par ailleurs.",
   "addr": "130 avenue de l'Industrie, 69140 Rillieux-la-Pape",
   "src": "https://brasseriedulion.com/pages/le-bar-dulion",
-  "coordPrecision": "centre",
+  "coordPrecision": "address",
   "beers": [
    {
     "type": "blonde",
@@ -1054,7 +1054,69 @@
    "site": "https://brasseriedulion.com/",
    "source": "https://brasseriedulion.com/",
    "verifieLe": "2026-10-18"
-  }
+  },
+  "horaires": [
+   {
+    "nature": "accueil",
+    "mer": [
+     [
+      "16:30",
+      "22:00"
+     ]
+    ],
+    "jeu": [
+     [
+      "16:30",
+      "22:00"
+     ]
+    ],
+    "ven": [
+     [
+      "16:30",
+      "22:00"
+     ]
+    ],
+    "sam": [
+     [
+      "16:00",
+      "22:00"
+     ]
+    ],
+    "remarque": "La page « contact » du site dit ces horaires d'été, sans en donner d'hiver.",
+    "source": "https://brasseriedulion.com/pages/le-bar-dulion",
+    "verifieLe": "2026-12-27"
+   },
+   {
+    "nature": "vente",
+    "mer": [
+     [
+      "16:30",
+      "22:00"
+     ]
+    ],
+    "jeu": [
+     [
+      "16:30",
+      "22:00"
+     ]
+    ],
+    "ven": [
+     [
+      "16:30",
+      "22:00"
+     ]
+    ],
+    "sam": [
+     [
+      "16:00",
+      "22:00"
+     ]
+    ],
+    "remarque": "La page « contact » du site dit ces horaires d'été, sans en donner d'hiver.",
+    "source": "https://brasseriedulion.com/pages/le-bar-dulion",
+    "verifieLe": "2026-12-27"
+   }
+  ]
  },
  {
   "id": "69-genas-nomade-brewery",
@@ -1323,15 +1385,15 @@
   "n": "Domaine du Manchot",
   "c": "Lachassagne",
   "d": "69",
-  "lat": 45.92754,
-  "lon": 4.68296,
-  "km": 28.7,
+  "lat": 45.92734,
+  "lon": 4.69194,
+  "km": 28.5,
   "cat": 1,
   "conf": "moyenne",
   "note": "Boutique à la brasserie, dégustation à l'occasion et visites sur demande, d'après son site. Les horaires qu'il publie diffèrent d'une page à l'autre : appeler avant de venir.",
   "addr": "28 chemin de l'Audience, 69480 Lachassagne",
   "src": "https://www.domainedumanchot.com/la-brasserie/",
-  "coordPrecision": "centre",
+  "coordPrecision": "address",
   "beers": [],
   "verifieLe": "2026-12-27"
  },
@@ -1459,15 +1521,15 @@
   "n": "La Farlodoise",
   "c": "Chazelles-sur-Lyon",
   "d": "42",
-  "lat": 45.6261,
-  "lon": 4.37373,
-  "km": 30.1,
+  "lat": 45.63467,
+  "lon": 4.39897,
+  "km": 28.0,
   "cat": 1,
   "conf": "moyenne",
   "note": "Dégustation sur place, épicerie fermière qui vend des bières, bar-restaurant sur le site. Ouvert tous les jours selon la fiche, heures non précisées.",
   "addr": "3 avenue du 8 Mai 1945, 42140 Chazelles-sur-Lyon",
   "src": "https://www.loiretourisme.com/en/get-out-and-move/enjoying-yourself/tastings/brewery-la-farlodoise-chazelles-sur-lyon-en-3621823/",
-  "coordPrecision": "centre",
+  "coordPrecision": "address",
   "beers": [
    {
     "type": "brune",
@@ -2034,15 +2096,15 @@
   "n": "La Margau",
   "c": "Bonson",
   "d": "42",
-  "lat": 45.52311,
-  "lon": 4.22087,
-  "km": 44.8,
+  "lat": 45.52366,
+  "lon": 4.23631,
+  "km": 43.7,
   "cat": 0,
   "conf": "",
   "note": "Ouvert le vendredi 15h-19h ; vente et dégustation non précisées. Fiche à Bonson.",
   "addr": "5b rue du Pré du Clerc, 42160 Bonson",
   "src": "https://www.rendezvousenforez.com/en/degustation/la-margau-brasserie-artisanale-bonson/",
-  "coordPrecision": "centre",
+  "coordPrecision": "address",
   "beers": []
  },
  {
@@ -2050,15 +2112,15 @@
   "n": "Brasserie de la Loire",
   "c": "Saint-Just-Saint-Rambert",
   "d": "42",
-  "lat": 45.49435,
-  "lon": 4.25113,
-  "km": 44.0,
+  "lat": 45.51009,
+  "lon": 4.23679,
+  "km": 44.2,
   "cat": 1,
   "conf": "moyenne",
   "note": "Brew pub (bières à la pression et en bouteilles à consommer sur place) et boutique de vente à emporter à la brasserie, d'après son site. Le site publie des « heures d'ouverture » sans dire si elles valent pour le brew pub ou la boutique : mardi et jeudi 10h-12h et 15h-18h, mercredi et vendredi 10h-12h et 15h-19h, samedi 15h-19h. Installée chemin du Béchet depuis 2015.",
   "addr": "29 chemin du Béchet, 42170 Saint-Just-Saint-Rambert",
   "src": "https://www.brasseriedelaloire.fr/",
-  "coordPrecision": "centre",
+  "coordPrecision": "address",
   "beers": [
    {
     "type": "blonde",
@@ -2162,15 +2224,15 @@
   "n": "La Part des Autres",
   "c": "Saint-Just-la-Pendue",
   "d": "42",
-  "lat": 45.88657,
-  "lon": 4.24353,
-  "km": 46.1,
+  "lat": 45.89398,
+  "lon": 4.24465,
+  "km": 46.5,
   "cat": 1,
   "conf": "moyenne",
   "note": "Fiche : brasserie, bar et restaurant ; vente à la propriété et dégustation. Horaires illisibles sur la fiche.",
   "addr": "153 rue des Écoles, 42540 Saint-Just-la-Pendue",
   "src": "https://www.roannais-tourisme.com/en/degustation-produits-locaux/brasserie-la-part-des-autres/",
-  "coordPrecision": "centre",
+  "coordPrecision": "address",
   "beers": [],
   "contact": {
    "tel": "04 77 66 25 28",
@@ -2305,15 +2367,15 @@
   "n": "Brasserie Amalthée",
   "c": "Belleville-en-Beaujolais",
   "d": "69",
-  "lat": 46.12076,
-  "lon": 4.73203,
-  "km": 49.7,
+  "lat": 46.10712,
+  "lon": 4.73163,
+  "km": 48.1,
   "cat": 2,
   "conf": "moyenne",
   "note": "Bières en vente directe au local ; dégustation non citée. Mer 9h-18h, ven 17h-21h (14/03-31/10/2026).",
   "addr": "12 rue du Bois Baron, bât. 4, 69220 Belleville-en-Beaujolais",
   "src": "https://www.beaujolais-tourisme.com/en/producteurs-du-terroir/brasserie-amalthee-7052739.html",
-  "coordPrecision": "centre",
+  "coordPrecision": "address",
   "beers": [
    {
     "type": "ipa",
@@ -2433,15 +2495,15 @@
   "n": "Bière des Frères Clavel",
   "c": "Biol",
   "d": "38",
-  "lat": 45.4935,
-  "lon": 5.37401,
-  "km": 52.2,
+  "lat": 45.48866,
+  "lon": 5.36054,
+  "km": 51.5,
   "cat": 0,
   "conf": "",
   "note": "Vente à la ferme non précisée ; contacter la brasserie.",
   "addr": "28 chemin du Ferrand, 38690 Biol",
   "src": "https://nosproduits-ishere.fr/producteur/la-biere-des-freres-clavel/",
-  "coordPrecision": "centre",
+  "coordPrecision": "address",
   "beers": []
  },
  {
@@ -2465,15 +2527,15 @@
   "n": "La Poule",
   "c": "Neuville-les-Dames",
   "d": "01",
-  "lat": 46.15885,
-  "lon": 5.01568,
-  "km": 57.5,
+  "lat": 46.16336,
+  "lon": 5.00718,
+  "km": 57.8,
   "cat": 1,
   "conf": "moyenne",
   "note": "Fiche : dégustation sur place et vente à emporter. Pas de bar cité, horaires non renseignés.",
   "addr": "113 route de Bourg, 01400 Neuville-les-Dames",
   "src": "https://www.dombes-tourisme.com/en/offers/brasserie-la-poule-neuville-les-dames-en-2921916/",
-  "coordPrecision": "centre",
+  "coordPrecision": "address",
   "beers": []
  },
  {
@@ -2601,15 +2663,15 @@
   "n": "Brasserie Beauseigne",
   "c": "Saint-Just-Malmont",
   "d": "43",
-  "lat": 45.34331,
-  "lon": 4.32174,
-  "km": 49.9,
+  "lat": 45.33942,
+  "lon": 4.31366,
+  "km": 50.7,
   "cat": 1,
   "conf": "solide",
   "note": "Bar à bière et boutique. Jeu 15h30-19h, ven-sam 9h-12h30 et 15h-19h, dim 9h-12h.",
   "addr": "2 rue du Bas Vernay, 43240 Saint-Just-Malmont",
   "src": "https://brasserie-beauseigne.com/",
-  "coordPrecision": "centre",
+  "coordPrecision": "address",
   "beers": [
    {
     "type": "blonde",
@@ -2639,7 +2701,7 @@
   "km": 60.4,
   "cat": 2,
   "conf": "faible",
-  "note": "Boutique citée ; pas de bar ni dégustation citée. Horaires « 9h-17h non-stop », jours non précisés.",
+  "note": "Boutique citée ; pas de bar ni dégustation citée.",
   "addr": "ZA Pralong, 42260 Saint-Germain-Laval",
   "src": "https://www.brasserie-lagermanoise.fr/",
   "coordPrecision": "centre",
@@ -2669,13 +2731,44 @@
     "libelle": "Triple fermentation (bière triple)"
    }
   ],
-  "verifieLe": "2026-10-17",
+  "verifieLe": "2026-12-27",
   "contact": {
    "tel": "04 77 62 66 73",
    "site": "https://www.brasserie-lagermanoise.fr/",
    "source": "https://www.brasserie-lagermanoise.fr/",
    "verifieLe": "2026-10-17"
-  }
+  },
+  "horaires": [
+   {
+    "nature": "vente",
+    "mer": [
+     [
+      "09:00",
+      "12:00"
+     ]
+    ],
+    "jeu": [
+     [
+      "15:30",
+      "18:00"
+     ]
+    ],
+    "ven": [
+     [
+      "15:30",
+      "18:00"
+     ]
+    ],
+    "sam": [
+     [
+      "09:00",
+      "12:00"
+     ]
+    ],
+    "source": "https://www.brasserie-lagermanoise.fr/la-brasserie/notre-boutique/",
+    "verifieLe": "2026-12-27"
+   }
+  ]
  },
  {
   "id": "38-saint-etienne-de-saint-geoirs-brasserie-de-chambaran",
@@ -2821,15 +2914,15 @@
   "n": "Miellerie Gachet",
   "c": "Chazelles-sur-Lavieu",
   "d": "42",
-  "lat": 45.5381,
-  "lon": 4.00279,
-  "km": 60.4,
+  "lat": 45.54825,
+  "lon": 3.98155,
+  "km": 61.7,
   "cat": 0,
   "conf": "",
   "note": "Vente sur les marchés et points de vente collectifs ; pas de vente sur place citée.",
   "addr": "116 chemin de la miellerie, 42560 Chazelles-sur-Lavieu",
   "src": "https://www.loiretourisme.com/offres/miel-etc-ferme-o-gachet-chazelles-sur-lavieu-fr-3356040/",
-  "coordPrecision": "centre",
+  "coordPrecision": "address",
   "beers": []
  },
  {
@@ -2858,15 +2951,15 @@
   "n": "Rivière d'Ain",
   "c": "Jujurieux",
   "d": "01",
-  "lat": 46.04538,
-  "lon": 5.41295,
-  "km": 65.6,
+  "lat": 46.04963,
+  "lon": 5.38837,
+  "km": 64.4,
   "cat": 2,
   "conf": "moyenne",
   "note": "« Magasin à la brasserie » pour particuliers. Dégustation et bar non cités.",
   "addr": "5 rue Samuel Péry, 01640 Jujurieux",
   "src": "https://rivieredain.fr/",
-  "coordPrecision": "centre",
+  "coordPrecision": "address",
   "beers": [
    {
     "type": "blonde",
@@ -3113,15 +3206,15 @@
   "n": "Brasserie Free Mousse",
   "c": "Saint-Jean-de-Muzols",
   "d": "07",
-  "lat": 45.07754,
-  "lon": 4.79924,
-  "km": 66.5,
+  "lat": 45.07659,
+  "lon": 4.81594,
+  "km": 66.7,
   "cat": 1,
   "conf": "moyenne",
   "note": "Vente à l'unité ou en carton ; dégustation payante sur demande ; bar et boutique ouverts aux mêmes horaires, d'après le site de la brasserie.",
   "addr": "1 chemin des Îles, 07300 Saint-Jean-de-Muzols",
   "src": "https://www.ardeche-hermitage.com/fr/catalogue/detail/saint-jean-de-muzols-2979298/brasserie-free-mousse-602124/",
-  "coordPrecision": "centre",
+  "coordPrecision": "address",
   "beers": [
    {
     "type": "blanche",
@@ -3528,15 +3621,15 @@
   "n": "Les Deux Branches",
   "c": "Maizilly",
   "d": "42",
-  "lat": 46.17626,
-  "lon": 4.24112,
-  "km": 68.5,
+  "lat": 46.18715,
+  "lon": 4.24574,
+  "km": 69.3,
   "cat": 2,
   "conf": "moyenne",
   "note": "Vente à la propriété, sur rendez-vous. Pas de bar ni dégustation cités.",
   "addr": "236 rue de l'Auberge, 42750 Maizilly",
   "src": "https://www.loiretourisme.com/offres/brasserie-les-deux-branches-maizilly-fr-4373877/",
-  "coordPrecision": "centre",
+  "coordPrecision": "address",
   "beers": [
    {
     "type": "stout",
@@ -3689,15 +3782,15 @@
   "n": "Brasserie du Val d'Ainan (La Dauphine)",
   "c": "Saint-Geoire-en-Valdaine",
   "d": "38",
-  "lat": 45.46476,
-  "lon": 5.63479,
-  "km": 72.4,
+  "lat": 45.45989,
+  "lon": 5.64228,
+  "km": 73.1,
   "cat": 1,
   "conf": "moyenne",
   "note": "Boutique et bar de brasserie, visite guidée gratuite avec dégustation le samedi à 15h ; la FAQ de la fiche dit toutefois « pas de vente sur place ». Mar-sam environ 11h-19h, horaires variables selon la saison.",
   "addr": "82 voie de la Martinette, 38620 Saint-Geoire-en-Valdaine",
   "src": "https://tourisme.paysvoironnais.com/en/producteur/brasserie-artisanale-du-val-dainan-la-dauphine/",
-  "coordPrecision": "centre",
+  "coordPrecision": "address",
   "beers": []
  },
  {
@@ -3763,15 +3856,15 @@
   "n": "Brasserie de l'Ours Barbu",
   "c": "Voiron",
   "d": "38",
-  "lat": 45.37805,
-  "lon": 5.58545,
-  "km": 72.6,
+  "lat": 45.36346,
+  "lon": 5.57125,
+  "km": 72.4,
   "cat": 0,
   "conf": "",
   "note": "Boutique en ligne ; taproom et vente sur place non précisés. Contacter la brasserie.",
   "addr": "86 rue du Louvasset, 38500 Voiron",
   "src": "https://www.brasseriedeloursbarbu.fr/en",
-  "coordPrecision": "centre",
+  "coordPrecision": "address",
   "beers": [
    {
     "type": "ipa",
@@ -3839,15 +3932,15 @@
   "n": "Brasserie L'Attract'Yves",
   "c": "Coublevie",
   "d": "38",
-  "lat": 45.3587,
-  "lon": 5.61487,
+  "lat": 45.36091,
+  "lon": 5.61705,
   "km": 75.7,
   "cat": 1,
   "conf": "moyenne",
   "note": "Vente sur place et dégustation sur place. Lun-mar-mer-ven-sam 15h30-19h ; la fiche indique aussi « sur rendez-vous ».",
   "addr": "192 chemin des Verchères, 38500 Coublevie",
   "src": "https://www.chartreuse-tourisme.com/en/touristic_sheet/microbrasserie-lattractyves-coublevie-en-2716846/",
-  "coordPrecision": "centre",
+  "coordPrecision": "address",
   "beers": [],
   "verifieLe": "2026-10-31"
  },
@@ -3856,15 +3949,15 @@
   "n": "L'Écume du Guiers",
   "c": "Domessin",
   "d": "73",
-  "lat": 45.53699,
-  "lon": 5.698,
-  "km": 75.0,
+  "lat": 45.53863,
+  "lon": 5.70884,
+  "km": 75.8,
   "cat": 2,
   "conf": "solide",
   "note": "Boutique sur place ; dégustation non citée. Lun-ven 9h-12h / 14h-18h, fermé le week-end.",
   "addr": "125 rue du Chef Lieu, 73330 Domessin",
   "src": "https://www.lac-aiguebelette.com/sit/micro-brasserie-lecume-du-guiers-5117234/",
-  "coordPrecision": "centre",
+  "coordPrecision": "address",
   "beers": []
  },
  {
@@ -4143,15 +4236,15 @@
   "n": "L'Agrivoise",
   "c": "Saint-Agrève",
   "d": "07",
-  "lat": 44.99805,
-  "lon": 4.40833,
-  "km": 79.9,
+  "lat": 45.01518,
+  "lon": 4.38663,
+  "km": 78.7,
   "cat": 1,
   "conf": "moyenne",
   "note": "Vente à la propriété, boutique et Click & Collect, plus une « taverne » avec concerts ; dégustation non détaillée. Ouvert tous les jours du 6 février au 31 décembre 2026.",
   "addr": "15 chemin de Pontardieu, Saint-Agrève",
   "src": "https://www.pays-lamastre-tourisme.com/fr/catalogue/activite/brasserie-lagrivoise-152816/?page_id=279",
-  "coordPrecision": "centre",
+  "coordPrecision": "address",
   "beers": [],
   "contact": {
    "tel": "04 75 30 70 76",
@@ -4166,15 +4259,15 @@
   "n": "Brasserie de Chartreuse",
   "c": "Miribel-les-Échelles",
   "d": "38",
-  "lat": 45.43577,
-  "lon": 5.70857,
+  "lat": 45.40427,
+  "lon": 5.69178,
   "km": 78.9,
   "cat": 0,
   "conf": "",
   "note": "Adresse lue au répertoire SIRENE (« BRASSERIE COEUR DE CHARTREUSE », établissement actif) et sur l'annuaire lopt.org ; ce qu'on peut y faire n'est pas établi.",
   "addr": "25 chemin du Puits, 38380 Miribel-les-Échelles",
   "src": "",
-  "coordPrecision": "centre",
+  "coordPrecision": "address",
   "beers": [],
   "verifieLe": "2026-10-20"
  },
@@ -4526,15 +4619,15 @@
   "n": "Brasserie du Mont Blanc",
   "c": "La Motte-Servolex",
   "d": "73",
-  "lat": 45.60692,
-  "lon": 5.8656,
-  "km": 86.7,
+  "lat": 45.59182,
+  "lon": 5.88766,
+  "km": 88.6,
   "cat": 1,
   "conf": "solide",
   "note": "Site officiel : « Bar / Restaurant / Vente à emporter », ouvert du lundi au vendredi de 10h à 22h.",
   "addr": "128 avenue René Cassin, 73290 La Motte-Servolex",
   "src": "https://www.brasserie-montblanc.com/nous-contacter/",
-  "coordPrecision": "centre",
+  "coordPrecision": "address",
   "beers": [
    {
     "type": "ambree",
@@ -4780,15 +4873,15 @@
   "n": "Brasserie de la Pleine Lune",
   "c": "Chabeuil",
   "d": "26",
-  "lat": 44.91169,
-  "lon": 5.00024,
-  "km": 87.0,
+  "lat": 44.89937,
+  "lon": 5.00796,
+  "km": 88.4,
   "cat": 1,
   "conf": "moyenne",
   "note": "Bar-boutique à la brasserie : dégustation et achat sur place. Horaires non publiés (tél. 04 75 85 47 19).",
   "addr": "10 rue Gustave Eiffel, ZA La Grue, 26120 Chabeuil",
   "src": "https://www.valence-romans-tourisme.com/en/catalog/detail/la-brasserie-de-la-pleine-lune-5948644/",
-  "coordPrecision": "centre",
+  "coordPrecision": "address",
   "beers": [],
   "verifieLe": "2026-10-31",
   "contact": {
@@ -4868,15 +4961,15 @@
   "n": "Brasserie des Cuves",
   "c": "Sassenage",
   "d": "38",
-  "lat": 45.21414,
-  "lon": 5.66199,
-  "km": 87.4,
+  "lat": 45.20626,
+  "lon": 5.68138,
+  "km": 89.1,
   "cat": 2,
   "conf": "faible",
   "note": "Fiche classée « boutique », trois formats de bouteilles. Lun-ven 9h30-12h30 / 14h-18h, sam matin.",
   "addr": "5 rue de la Maladière, 38360 Sassenage",
   "src": "https://www.grenoble-tourisme.com/en/catalog/detail/brasserie-des-cuves-4805118/",
-  "coordPrecision": "centre",
+  "coordPrecision": "address",
   "beers": [
    {
     "type": "ambree",
@@ -4962,15 +5055,15 @@
   "n": "Brasserie La Furieuse",
   "c": "Sassenage",
   "d": "38",
-  "lat": 45.21414,
-  "lon": 5.66199,
-  "km": 87.4,
+  "lat": 45.20691,
+  "lon": 5.68058,
+  "km": 89.0,
   "cat": 2,
   "conf": "moyenne",
   "note": "Site officiel : vente de bière à emporter et sur livraison, ouvert du lundi au vendredi de 9h à 18h non-stop ; consommation sur place non citée.",
   "addr": "7 rue de la Maladière, 38360 Sassenage",
   "src": "https://lafurieuse.com/contact/",
-  "coordPrecision": "centre",
+  "coordPrecision": "address",
   "beers": [
    {
     "type": "blonde",
@@ -5093,15 +5186,15 @@
   "n": "La Marmotte Masquée",
   "c": "Saint-Pierre-de-Chartreuse",
   "d": "38",
-  "lat": 45.33684,
-  "lon": 5.81293,
-  "km": 90.6,
+  "lat": 45.31715,
+  "lon": 5.78953,
+  "km": 89.9,
   "cat": 0,
   "conf": "",
   "note": "Dégustation gratuite listée ; vente non citée. Lun-ven 9h-17h (horaires non garantis).",
   "addr": "507 chemin du Clot Perrier, 38380 Saint-Pierre-de-Chartreuse",
   "src": "https://www.chartreuse-tourisme.com/en/offers/brasserie-la-marmotte-masquee-saint-pierre-de-chartreuse-en-2715901/",
-  "coordPrecision": "centre",
+  "coordPrecision": "address",
   "beers": [],
   "contact": {
    "site": "https://lamarmottemasquee.fr",
@@ -5114,15 +5207,15 @@
   "n": "Brasserie des Cimes",
   "c": "Aix-les-Bains",
   "d": "73",
-  "lat": 45.6898,
-  "lon": 5.90966,
-  "km": 89.8,
+  "lat": 45.70714,
+  "lon": 5.91514,
+  "km": 90.2,
   "cat": 1,
   "conf": "solide",
   "note": "Vente et dégustations payantes (individuel et groupe), pas de bar cité. Lun-jeu 9h-12h30 / 13h30-17h, ven jusqu'à 16h.",
   "addr": "152 avenue de Saint Simond, 73100 Aix-les-Bains",
   "src": "https://www.aixlesbains-rivieradesalpes.com/en/degustation/brasserie-des-cimes-aix-les-bains/",
-  "coordPrecision": "centre",
+  "coordPrecision": "address",
   "beers": [
    {
     "type": "blonde",
@@ -5535,15 +5628,15 @@
   "n": "Brasserie Archimalt",
   "c": "Saint-Alban-Leysse",
   "d": "73",
-  "lat": 45.58845,
-  "lon": 5.95655,
-  "km": 94.0,
+  "lat": 45.57514,
+  "lon": 5.94968,
+  "km": 93.6,
   "cat": 1,
   "conf": "solide",
   "note": "Bar-brasserie avec pression sur place, restauration légère, bouteilles et fûts à emporter. Fermé le dimanche.",
   "addr": "95 rue de Bolliet, 73230 Saint-Alban-Leysse",
   "src": "https://www.chamberymontagnes.com/que-faire/archimalt-brasserie-artisanale-bar-et-petit-resto-saint-alban-leysse-fr-5784790/",
-  "coordPrecision": "centre",
+  "coordPrecision": "address",
   "beers": [
    {
     "type": "blonde",
@@ -5883,37 +5976,57 @@
   "n": "Brasserie Motueka",
   "c": "Brives-Charensac",
   "d": "43",
-  "lat": 45.0447,
-  "lon": 3.9223,
-  "km": 95.6,
+  "lat": 45.04528,
+  "lon": 3.92498,
+  "km": 95.4,
   "cat": 1,
   "conf": "moyenne",
-  "note": "Le site annonce un « bar/magasin au sein même de la brasserie » avec une page dédiée à la dégustation ; horaires non lus.",
+  "note": "Le site annonce un « bar/magasin au sein même de la brasserie » avec une page dédiée à la dégustation.",
   "addr": "2 route de Coubon, 43700 Brives-Charensac",
   "src": "https://brasseriemotueka.fr/",
-  "coordPrecision": "centre",
+  "coordPrecision": "address",
   "beers": [],
+  "verifieLe": "2026-12-27",
   "contact": {
    "tel": "07 68 86 84 62",
    "site": "https://brasseriemotueka.fr/",
    "source": "https://brasseriemotueka.fr/",
    "verifieLe": "2026-12-27"
-  }
+  },
+  "horaires": [
+   {
+    "nature": "accueil",
+    "jeu": [
+     [
+      "12:00",
+      "22:00"
+     ]
+    ],
+    "ven": [
+     [
+      "16:30",
+      "22:00"
+     ]
+    ],
+    "source": "https://brasseriemotueka.fr/index.php/bar-evenements-brives-charensac/",
+    "verifieLe": "2026-12-27"
+   }
+  ]
  },
  {
   "id": "73-la-ravoire-la-barbue",
   "n": "La Barbue",
   "c": "La Ravoire",
   "d": "73",
-  "lat": 45.55777,
-  "lon": 5.95805,
-  "km": 94.5,
+  "lat": 45.54393,
+  "lon": 5.95949,
+  "km": 94.8,
   "cat": 0,
   "conf": "",
   "note": "Commande par mail ou téléphone, distributeurs ; pas de boutique citée. Lun-mar-jeu-ven 9h-16h.",
   "addr": "330 rue Archimède, 73490 La Ravoire",
   "src": "https://brasserielabarbue.fr/",
-  "coordPrecision": "centre",
+  "coordPrecision": "address",
   "beers": [
    {
     "type": "autre",
@@ -6022,15 +6135,15 @@
   "n": "Brasserie Quardin",
   "c": "Chignin",
   "d": "73",
-  "lat": 45.52221,
-  "lon": 6.00782,
-  "km": 99.0,
+  "lat": 45.52855,
+  "lon": 6.00265,
+  "km": 98.4,
   "cat": 0,
   "conf": "",
   "note": "Le site ne donne ni vente à la brasserie ni horaires ; contacter par téléphone.",
   "addr": "26 chemin de la Tour de Montagny, 73800 Chignin",
   "src": "https://brasseriequardin.fr/",
-  "coordPrecision": "centre",
+  "coordPrecision": "address",
   "beers": [
    {
     "type": "autre",
@@ -6077,15 +6190,15 @@
   "n": "Brasserie Grésiv'ale",
   "c": "Barraux",
   "d": "38",
-  "lat": 45.42946,
-  "lon": 5.98657,
-  "km": 99.7,
+  "lat": 45.42944,
+  "lon": 5.98319,
+  "km": 99.5,
   "cat": 0,
   "conf": "",
   "note": "Fiche sans information de vente ni de dégustation.",
   "addr": "37 chemin des gîtes, 38530 Barraux",
   "src": "https://www.chartreuse-tourisme.com/offres/brasserie-gresivale-barraux-fr-3629997/",
-  "coordPrecision": "centre",
+  "coordPrecision": "address",
   "beers": [
    {
     "type": "ambree",
@@ -6180,7 +6293,7 @@
   "km": 521.4,
   "cat": 2,
   "conf": "faible",
-  "note": "Vente directe aux particuliers à la brasserie, d'après la fiche de Normandie Tourisme ; horaires non publiés.",
+  "note": "Vente directe aux particuliers à la brasserie, d'après la fiche de Normandie Tourisme ; son site donne les heures de la boutique.",
   "addr": "4 rue André Druelle, 14130 Le Breuil-en-Auge",
   "src": "https://en.normandie-tourisme.fr/museums-and-heritage-sites/micro-brasserie-sagesse-immersion-in-an-organic-craft-brewery/",
   "coordPrecision": "address",
@@ -6226,13 +6339,32 @@
     "url": "https://www.brasserie-sagesse.shop/product-page/voyage-au-bout-de-l-enfer"
    }
   ],
-  "verifieLe": "2026-10-19",
+  "verifieLe": "2026-12-27",
   "contact": {
    "tel": "06 30 56 65 89",
    "site": "https://www.brasserie-sagesse.shop/",
    "source": "https://www.brasserie-sagesse.shop/",
    "verifieLe": "2026-12-27"
-  }
+  },
+  "horaires": [
+   {
+    "nature": "vente",
+    "jeu": [
+     [
+      "16:00",
+      "18:00"
+     ]
+    ],
+    "ven": [
+     [
+      "16:00",
+      "18:00"
+     ]
+    ],
+    "source": "https://www.brasserie-sagesse.shop/",
+    "verifieLe": "2026-12-27"
+   }
+  ]
  },
  {
   "id": "14-vire-normandie-mobsby-s",
@@ -9920,15 +10052,15 @@
   "n": "Brasserie de Trévarn",
   "c": "Saint-Urbain",
   "d": "29",
-  "lat": 48.39503,
-  "lon": -4.22509,
-  "km": 744.1,
+  "lat": 48.38205,
+  "lon": -4.24612,
+  "km": 745.1,
   "cat": 1,
   "conf": "moyenne",
   "note": "Vente directe et service au verre à la brasserie tous les vendredis de 17 h à 20 h 30, d'après le site de la brasserie (bières Merlin-Mignonne).",
   "addr": "5 Trévarn, 29800 Saint-Urbain",
   "src": "https://www.ferme-de-trevarn.fr/brasserie/index.php?p=visit",
-  "coordPrecision": "centre",
+  "coordPrecision": "address",
   "beers": [
    {
     "type": "autre",
@@ -18173,7 +18305,38 @@
    "site": "https://www.artmalte.com",
    "source": "https://www.haute-savoie-tourisme.org/index.php/613893-brasserie-art-malte",
    "verifieLe": "2026-10-21"
-  }
+  },
+  "horaires": [
+   {
+    "nature": "accueil",
+    "mar": [
+     [
+      "17:00",
+      "23:00"
+     ]
+    ],
+    "mer": [
+     [
+      "17:00",
+      "23:00"
+     ]
+    ],
+    "jeu": [
+     [
+      "17:00",
+      "23:00"
+     ]
+    ],
+    "ven": [
+     [
+      "17:00",
+      "23:00"
+     ]
+    ],
+    "source": "https://www.artmalte.com/cave-bar-%C3%A0-bi%C3%A8res",
+    "verifieLe": "2026-12-27"
+   }
+  ]
  },
  {
   "id": "74-viuz-en-sallaz-bieres-du-faucigny",
@@ -18901,7 +19064,47 @@
    "site": "https://brasserieducriou.com",
    "source": "https://brasserieducriou.com",
    "verifieLe": "2026-10-21"
-  }
+  },
+  "horaires": [
+   {
+    "nature": "accueil",
+    "jeu": [
+     [
+      "17:30",
+      "21:30"
+     ]
+    ],
+    "ven": [
+     [
+      "17:30",
+      "22:00"
+     ]
+    ],
+    "sam": [],
+    "remarque": "En été, davantage de jours et d'heures ; le samedi, lors des événements. Fermé pendant les vacances scolaires de la Toussaint et de Pâques (zone A).",
+    "source": "https://brasserieducriou.com",
+    "verifieLe": "2026-12-27"
+   },
+   {
+    "nature": "vente",
+    "jeu": [
+     [
+      "17:30",
+      "21:30"
+     ]
+    ],
+    "ven": [
+     [
+      "17:30",
+      "22:00"
+     ]
+    ],
+    "sam": [],
+    "remarque": "En été, davantage de jours et d'heures ; le samedi, lors des événements. Fermé pendant les vacances scolaires de la Toussaint et de Pâques (zone A).",
+    "source": "https://brasserieducriou.com",
+    "verifieLe": "2026-12-27"
+   }
+  ]
  },
  {
   "id": "74-thyez-brasserie-de-l-escargot",
@@ -20825,7 +21028,44 @@
    "site": "https://www.brasserie-larche.fr",
    "source": "https://www.brasserie-larche.fr/contact/",
    "verifieLe": "2026-10-22"
-  }
+  },
+  "horaires": [
+   {
+    "nature": "vente",
+    "lun": [
+     [
+      "09:00",
+      "17:00"
+     ]
+    ],
+    "mar": [
+     [
+      "09:00",
+      "17:00"
+     ]
+    ],
+    "mer": [
+     [
+      "09:00",
+      "17:00"
+     ]
+    ],
+    "jeu": [
+     [
+      "09:00",
+      "17:00"
+     ]
+    ],
+    "ven": [
+     [
+      "09:00",
+      "17:00"
+     ]
+    ],
+    "source": "https://www.brasserie-larche.fr/la-brasserie-2/",
+    "verifieLe": "2026-12-27"
+   }
+  ]
  },
  {
   "id": "89-saint-pere-brasserie-de-vezelay",
@@ -23122,7 +23362,26 @@
    "site": "https://brass-art.fr/",
    "source": "https://brass-art.fr/",
    "verifieLe": "2026-10-27"
-  }
+  },
+  "horaires": [
+   {
+    "nature": "accueil",
+    "jeu": [
+     [
+      "17:00",
+      "22:00"
+     ]
+    ],
+    "ven": [
+     [
+      "17:00",
+      "22:00"
+     ]
+    ],
+    "source": "https://brass-art.fr/",
+    "verifieLe": "2026-12-27"
+   }
+  ]
  },
  {
   "id": "13-aix-en-provence-aquae-maltae",
@@ -29400,18 +29659,130 @@
   "km": 369.7,
   "cat": 1,
   "conf": "solide",
-  "note": "Une boutique et une taproom sont ouvertes dans la brasserie depuis l'été 2023. Aucun horaire sur le site.",
+  "note": "Une boutique et une taproom sont ouvertes dans la brasserie depuis l'été 2023.",
   "addr": "3 rue René Dumont, 77380 Combs-la-Ville",
   "src": "https://brasserie-parisis.com/",
   "coordPrecision": "address",
   "beers": [],
-  "verifieLe": "2026-10-30",
+  "verifieLe": "2026-12-27",
   "contact": {
    "tel": "01 60 46 62 33",
    "site": "https://brasserie-parisis.com/",
    "source": "https://brasserie-parisis.com/",
    "verifieLe": "2026-10-30"
-  }
+  },
+  "horaires": [
+   {
+    "nature": "accueil",
+    "mar": [
+     [
+      "14:30",
+      "16:30"
+     ],
+     [
+      "17:00",
+      "22:00"
+     ]
+    ],
+    "mer": [
+     [
+      "14:30",
+      "16:30"
+     ],
+     [
+      "17:00",
+      "22:00"
+     ]
+    ],
+    "jeu": [
+     [
+      "14:30",
+      "16:30"
+     ],
+     [
+      "17:00",
+      "22:00"
+     ]
+    ],
+    "ven": [
+     [
+      "14:30",
+      "16:30"
+     ],
+     [
+      "17:00",
+      "22:00"
+     ]
+    ],
+    "sam": [
+     [
+      "14:30",
+      "16:30"
+     ],
+     [
+      "17:00",
+      "22:00"
+     ]
+    ],
+    "source": "https://brasserie-parisis.com/parisis/le-bar/",
+    "verifieLe": "2026-12-27"
+   },
+   {
+    "nature": "vente",
+    "mar": [
+     [
+      "14:30",
+      "16:30"
+     ],
+     [
+      "17:00",
+      "22:00"
+     ]
+    ],
+    "mer": [
+     [
+      "14:30",
+      "16:30"
+     ],
+     [
+      "17:00",
+      "22:00"
+     ]
+    ],
+    "jeu": [
+     [
+      "14:30",
+      "16:30"
+     ],
+     [
+      "17:00",
+      "22:00"
+     ]
+    ],
+    "ven": [
+     [
+      "14:30",
+      "16:30"
+     ],
+     [
+      "17:00",
+      "22:00"
+     ]
+    ],
+    "sam": [
+     [
+      "14:30",
+      "16:30"
+     ],
+     [
+      "17:00",
+      "22:00"
+     ]
+    ],
+    "source": "https://brasserie-parisis.com/la-boutique/",
+    "verifieLe": "2026-12-27"
+   }
+  ]
  },
  {
   "id": "77-meaux-brasserie-de-meaux",
@@ -33393,7 +33764,51 @@
    "site": "http://www.brasserie-distillerie-guth-ggc.com",
    "source": "http://www.brasserie-distillerie-guth-ggc.com",
    "verifieLe": "2026-11-03"
-  }
+  },
+  "horaires": [
+   {
+    "nature": "accueil",
+    "ven": [
+     [
+      "17:00",
+      "23:00"
+     ]
+    ],
+    "sam": [
+     [
+      "17:00",
+      "23:00"
+     ]
+    ],
+    "source": "https://www.brasserie-distillerie-guth-ggc.com/contact",
+    "verifieLe": "2026-12-27"
+   },
+   {
+    "nature": "vente",
+    "ven": [
+     [
+      "10:00",
+      "12:00"
+     ],
+     [
+      "17:00",
+      "19:00"
+     ]
+    ],
+    "sam": [
+     [
+      "10:00",
+      "12:00"
+     ],
+     [
+      "17:00",
+      "19:00"
+     ]
+    ],
+    "source": "https://www.brasserie-distillerie-guth-ggc.com/contact",
+    "verifieLe": "2026-12-27"
+   }
+  ]
  },
  {
   "id": "67-bernardswiller-brasserie-bucher-bernardswiller",
@@ -41125,7 +41540,89 @@
    "site": "https://www.brasserieartisanaledebeaucaire.fr/",
    "source": "https://www.brasserieartisanaledebeaucaire.fr/",
    "verifieLe": "2026-11-16"
-  }
+  },
+  "horaires": [
+   {
+    "nature": "vente",
+    "lun": [
+     [
+      "10:00",
+      "18:00"
+     ]
+    ],
+    "mar": [
+     [
+      "10:00",
+      "18:00"
+     ]
+    ],
+    "mer": [
+     [
+      "10:00",
+      "18:00"
+     ]
+    ],
+    "ven": [
+     [
+      "10:00",
+      "18:00"
+     ]
+    ],
+    "remarque": "Fermée le jeudi d'après son site ; l'office de tourisme la dit ouverte ce jour-là.",
+    "periode": {
+     "du": "10-01",
+     "au": "05-31"
+    },
+    "source": "https://www.brasserieartisanaledebeaucaire.fr/ou-nous-trouver-",
+    "verifieLe": "2026-12-27"
+   },
+   {
+    "nature": "vente",
+    "lun": [
+     [
+      "10:00",
+      "19:00"
+     ]
+    ],
+    "mar": [
+     [
+      "10:00",
+      "19:00"
+     ]
+    ],
+    "mer": [
+     [
+      "10:00",
+      "19:00"
+     ]
+    ],
+    "ven": [
+     [
+      "10:00",
+      "19:00"
+     ]
+    ],
+    "sam": [
+     [
+      "10:00",
+      "19:00"
+     ]
+    ],
+    "dim": [
+     [
+      "10:00",
+      "19:00"
+     ]
+    ],
+    "remarque": "Fermée le jeudi d'après son site ; l'office de tourisme la dit ouverte ce jour-là.",
+    "periode": {
+     "du": "06-01",
+     "au": "09-30"
+    },
+    "source": "https://www.brasserieartisanaledebeaucaire.fr/ou-nous-trouver-",
+    "verifieLe": "2026-12-27"
+   }
+  ]
  },
  {
   "id": "30-sommieres-brasserie-des-garrigues",
@@ -44899,7 +45396,31 @@
    "site": "http://www.brasserie-des-pics.fr",
    "source": "http://www.brasserie-des-pics.fr",
    "verifieLe": "2026-11-23"
-  }
+  },
+  "horaires": [
+   {
+    "nature": "accueil",
+    "ven": [
+     [
+      "17:00",
+      "19:00"
+     ]
+    ],
+    "source": "https://www.brasserie-des-pics.fr/localisation-contact/",
+    "verifieLe": "2026-12-27"
+   },
+   {
+    "nature": "vente",
+    "ven": [
+     [
+      "17:00",
+      "19:00"
+     ]
+    ],
+    "source": "https://www.brasserie-des-pics.fr/localisation-contact/",
+    "verifieLe": "2026-12-27"
+   }
+  ]
  },
  {
   "id": "65-argeles-gazost-brasserie-du-pays-des-gaves",

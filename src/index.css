@@ -70,6 +70,8 @@ a { color: inherit; }
   .carte .maplibregl-ctrl-group { background: var(--blanc-carte); box-shadow: 0 0 0 1px var(--gris-vert-clair); }
   .carte .maplibregl-ctrl-group button + button { border-top-color: var(--gris-vert-clair); }
   .carte .maplibregl-ctrl-group .maplibregl-ctrl-icon { filter: invert(1); }
+  /* S611 : le « © » prenait l'encre claire du thème sur le fond blanc de MapLibre. */
+  .carte .maplibregl-ctrl-attrib, .carte .maplibregl-ctrl-attrib a { background: var(--blanc-carte); color: var(--encre); }
 }
 
 .filtres {
@@ -493,6 +495,8 @@ summary { display: list-item; min-height: 44px; padding: var(--espace-6) 0; line
   --attention-bord: #d9a400;
   /* Bord des champs, 3:1 au moins (WCAG 1.4.11, revue S28). */
   --bord-champ: #8c7d6b;
+  /* Ce qui reste derrière la fenêtre d'aide (S610) ; le même dans les deux thèmes. */
+  --voile-aide: rgba(0, 0, 0, 0.5);
   /* Catégories de vente, nommées par l'usage. Les marqueurs de la carte sont
      du HTML et prennent les mêmes classes `cat-N` : une seule source
      (CLAUDE.md §4ter). Jamais seules : chaque pastille a son libellé en
@@ -521,7 +525,6 @@ summary { display: list-item; min-height: 44px; padding: var(--espace-6) 0; line
   --taille-6: 2rem;
   /* S395 (#339) : les couleurs qui ne suivent pas le thème, nommées par leur
      rôle plutôt qu'écrites en dur (mêmes valeurs qu'avant). */
-  --entete-debut: #7a3410;
   --entete-fin: #9c4a17;
   --texte-sur-entete: #fff;
   --entete-voile: rgba(255, 255, 255, 0.14);
@@ -621,7 +624,7 @@ summary { display: list-item; min-height: 44px; padding: var(--espace-6) 0; line
 .entete h1 { font-family: var(--font-titre); font-weight: 700; font-size: var(--taille-6); line-height: 1.1; margin: 0; letter-spacing: -0.01em; }
 .entete .sous-titre { color: var(--texte-sur-entete); opacity: 1; margin-top: var(--espace-4); font-size: var(--taille-3); }
 .entete .champ-aide, .entete a, .entete button { color: var(--texte-sur-entete); }
-.entete button {
+.entete button:not(.lien-bouton) {
   background: var(--entete-voile);
   border: 1px solid var(--entete-voile-bord);
   border-radius: var(--rayon-pilule);
@@ -927,6 +930,38 @@ input[type='search']::-webkit-search-cancel-button {
    y faisait 1,51:1. */
 .entete :focus-visible { outline-color: var(--texte-sur-entete); }
 /* Le texte centré dans ses 44 px : l'anneau de focus ne mord plus le sous-titre. */
+/* L'aide (S610, #345) : une fenêtre ; sur téléphone, presque tout l'écran. */
+.aide {
+  box-sizing: border-box;
+  width: min(40rem, 100vw - 2 * var(--espace-4));
+  max-height: calc(100dvh - 2 * var(--espace-4));
+  padding: 0 var(--espace-7) var(--espace-7);
+  overflow: auto;
+  overscroll-behavior: contain;
+  color: var(--encre);
+  background: var(--papier);
+  border: 1px solid var(--encre);
+}
+.aide::backdrop { background: var(--voile-aide); }
+.aide-tete {
+  position: sticky;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espace-6);
+  padding: var(--espace-4) 0;
+  background: var(--papier);
+}
+.aide h2, .aide h3 { margin: 0; font-family: var(--font-titre); }
+.aide h3 { margin-top: var(--espace-7); scroll-margin-top: 5rem; }
+.aide dl { margin: var(--espace-4) 0 0; }
+.aide dt { font-weight: 700; }
+.aide dd { margin: 0 0 var(--espace-4); }
+.fiche-aides { display: flex; flex-wrap: wrap; gap: 0 var(--espace-6); margin: 0; }
+.fiche-aides .lien-bouton { font: inherit; font-size: var(--taille-1); }
+/* Même allure que « Installer », à côté : l'en-tête tient sur une ligne (S401). */
+.entete .lien-bouton { min-width: 44px; font: inherit; font-size: var(--taille-1); }
 .installer-repli summary { margin-top: var(--espace-2); font-size: var(--taille-1); }
 .entete .installer-repli .champ-aide { color: var(--texte-sur-entete); margin-top: var(--espace-2); }
 
@@ -1170,10 +1205,12 @@ html:has(.retour-carnet) { scroll-padding-top: 4rem; }
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    column-gap: var(--espace-4);
+    column-gap: var(--espace-2);
   }
   .entete .logo { width: 36px; height: 36px; }
-  .entete h1 { font-size: var(--taille-5); }
+  /* « Aide » à côté d'« Installer », sur la même ligne dès 360 px (S610). */
+  .entete h1 { font-size: var(--taille-4); }
+  .entete .marque { gap: var(--espace-4); }
   /* Sur « Par où commencer ? » (S488), elle se voit : sans la liste, rien
      d'autre ne dit à quoi sert l'application (Marie). */
   .entete-accueil .sous-titre { order: 1; flex-basis: 100%; margin: var(--espace-4) 0 0; }
@@ -1301,6 +1338,8 @@ html:has(.retour-carnet) { scroll-padding-top: 4rem; }
 /* Invisible à l'écran ; à l'impression, elle seule est peinte. */
 .affichette { display: none; }
 @media print {
+  /* L'aide ouverte se peignait par-dessus la page imprimée (revue S610). */
+  .aide { display: none; }
   body.imprime-affichette > *:not(.affichette) { display: none !important; }
   body.imprime-affichette { background: var(--impression-fond); }
   .imprime-affichette .affichette {

@@ -3650,3 +3650,19 @@ Lot `curation/s571-horaires.json` : 40 grilles lues sur les sites déjà notés,
 ## S572 — Les bières que la brasserie présente sur son site *(27/12, règles de Cédric du 18/10 et du 21/10 ; `docs/stories/S572.md`)*
 
 Lot `curation/s572-bieres.json` : 305 fiches, de deux à six bières chacune, lues sur les pages « nos bières » de 510 sites. Chaque nom et chaque style est retrouvé dans un extrait de la page par le code (règles de S428). Quand seul le nom dit le style, il compte s'il ouvre ou ferme ce nom (« La Chambord Blonde », « Blonde des Alpilles »), pas au milieu (« La Blanche Neige »). `controler` relit aussi le nom des bières d'un lot de sprint. À l'écran, le style ne se répète plus après un nom qui le dit (« Blonde · Blonde »), et une page d'accueil n'est plus appelée « page des bières ».
+
+## S610 — Une aide en un seul endroit *(27/12, #345)*
+
+« Aide », dans l'en-tête, ouvre une fenêtre de six entrées, chargée au premier geste et gardée hors ligne. « Que veulent dire les catégories ? » et « Peut-on s'y fier ? » y mènent depuis la fiche. Le pied de page perd deux explications. Trois relectures ont corrigé dix phrases qui promettaient plus que le code. Le texte de confidentialité, écrit une seule fois, dit aussi que la carte se cadre sur les brasseries trouvées.
+
+## S611 — Des images à jour *(27/12, #494)*
+
+`public/og.jpg` et les captures du README refaites après la barre du bas, la nouvelle liste et les pictogrammes. L'image de partage montre la carte, en aplat de cuivre.
+
+## S509 — À leur porte *(27/12)*
+
+Trente-trois fiches passent du centre de leur commune à leur adresse (de 0,2 à 3,7 km). L'adresse est relue le jour même sur une page publique, et l'IGN rend le même numéro, la même voie, le même code postal. `controler` relit les deux. Onze adresses que l'IGN place, mais qu'aucune page ne redit, ne bougent pas. P'tit Labo attend : SIRENE lui donne un second établissement depuis août 2026. Liste : `curation/s509-a-l-adresse.md`.
+
+## S612 — Douze grilles de plus *(27/12)*
+
+Suite de S571 : douze grilles lues sur le site de la brasserie, quand la page nomme le bar, la boutique ou le magasin. Dix sites se contredisent et quatre annoncent une fermeture de fin d'année : pas de grille. À relire après le 12 janvier. Lot `curation/s612-horaires.json`.

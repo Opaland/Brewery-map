@@ -1,0 +1,467 @@
+{
+  "lot": "s509-a-l-adresse",
+  "propositions": [
+    {
+      "n": "Ninkasi Brignais",
+      "changements": {
+        "lat": 45.67724,
+        "lon": 4.76889,
+        "coordPrecision": "address"
+      },
+      "verifieLe": "2026-12-27",
+      "sources": [
+        "https://www.ninkasi.fr/lieux/ninkasi-brignais/",
+        "https://data.geopf.fr/geocodage/search?q=2A+route+de+Lyon%2C+69530+Brignais&limit=5"
+      ],
+      "extrait": "« 2A route de Lyon, 69530 Brignais », l'adresse de la fiche, relue sur la page, rendue au même numéro par le géocodeur de l'IGN : 45.67724, 4.76889."
+    },
+    {
+      "n": "Brasserie Dulion",
+      "changements": {
+        "lat": 45.81713,
+        "lon": 4.87442,
+        "coordPrecision": "address"
+      },
+      "verifieLe": "2026-12-27",
+      "sources": [
+        "https://brasseriedulion.com/pages/le-bar-dulion",
+        "https://data.geopf.fr/geocodage/search?q=130+avenue+de+l%27Industrie%2C+69140+Rillieux-la-Pape&limit=5"
+      ],
+      "extrait": "« 130 avenue de l'Industrie, 69140 Rillieux-la-Pape », l'adresse de la fiche, relue sur la page, rendue au même numéro par le géocodeur de l'IGN : 45.81713, 4.87442."
+    },
+    {
+      "n": "Domaine du Manchot",
+      "changements": {
+        "lat": 45.92734,
+        "lon": 4.69194,
+        "coordPrecision": "address"
+      },
+      "verifieLe": "2026-12-27",
+      "sources": [
+        "https://www.domainedumanchot.com/la-brasserie/",
+        "https://data.geopf.fr/geocodage/search?q=28+chemin+de+l%27Audience%2C+69480+Lachassagne&limit=5"
+      ],
+      "extrait": "« 28 chemin de l'Audience, 69480 Lachassagne », l'adresse de la fiche, relue sur la page, rendue au même numéro par le géocodeur de l'IGN : 45.92734, 4.69194."
+    },
+    {
+      "n": "La Farlodoise",
+      "changements": {
+        "lat": 45.63467,
+        "lon": 4.39897,
+        "coordPrecision": "address"
+      },
+      "verifieLe": "2026-12-27",
+      "sources": [
+        "https://www.loiretourisme.com/en/get-out-and-move/enjoying-yourself/tastings/brewery-la-farlodoise-chazelles-sur-lyon-en-3621823/",
+        "https://data.geopf.fr/geocodage/search?q=3+avenue+du+8+Mai+1945%2C+42140+Chazelles-sur-Lyon&limit=5"
+      ],
+      "extrait": "« 3 avenue du 8 Mai 1945, 42140 Chazelles-sur-Lyon », l'adresse de la fiche, relue sur la page, rendue au même numéro par le géocodeur de l'IGN : 45.63467, 4.39897."
+    },
+    {
+      "n": "La Margau",
+      "changements": {
+        "lat": 45.52366,
+        "lon": 4.23631,
+        "coordPrecision": "address"
+      },
+      "verifieLe": "2026-12-27",
+      "sources": [
+        "https://www.rendezvousenforez.com/en/degustation/la-margau-brasserie-artisanale-bonson/",
+        "https://data.geopf.fr/geocodage/search?q=5b+rue+du+Pr%C3%A9+du+Clerc%2C+42160+Bonson&limit=5"
+      ],
+      "extrait": "« 5b rue du Pré du Clerc, 42160 Bonson », l'adresse de la fiche, relue sur la page, rendue au même numéro par le géocodeur de l'IGN : 45.52366, 4.23631."
+    },
+    {
+      "n": "Brasserie de la Loire",
+      "changements": {
+        "lat": 45.51009,
+        "lon": 4.23679,
+        "coordPrecision": "address"
+      },
+      "verifieLe": "2026-12-27",
+      "sources": [
+        "https://www.brasseriedelaloire.fr/où-nous-trouver",
+        "https://data.geopf.fr/geocodage/search?q=29+chemin+du+B%C3%A9chet%2C+42170+Saint-Just-Saint-Rambert&limit=5"
+      ],
+      "extrait": "« 29 chemin du Béchet, 42170 Saint-Just-Saint-Rambert », l'adresse de la fiche, relue sur la page, rendue au même numéro par le géocodeur de l'IGN : 45.51009, 4.23679."
+    },
+    {
+      "n": "La Part des Autres",
+      "changements": {
+        "lat": 45.89398,
+        "lon": 4.24465,
+        "coordPrecision": "address"
+      },
+      "verifieLe": "2026-12-27",
+      "sources": [
+        "https://www.roannais-tourisme.com/en/degustation-produits-locaux/brasserie-la-part-des-autres/",
+        "https://data.geopf.fr/geocodage/search?q=153+rue+des+%C3%89coles%2C+42540+Saint-Just-la-Pendue&limit=5"
+      ],
+      "extrait": "« 153 rue des Écoles, 42540 Saint-Just-la-Pendue », l'adresse de la fiche, relue sur la page, rendue au même numéro par le géocodeur de l'IGN : 45.89398, 4.24465."
+    },
+    {
+      "n": "Brasserie Amalthée",
+      "changements": {
+        "lat": 46.10712,
+        "lon": 4.73163,
+        "coordPrecision": "address"
+      },
+      "verifieLe": "2026-12-27",
+      "sources": [
+        "https://brasserieamalthee.fr",
+        "https://data.geopf.fr/geocodage/search?q=12+rue+du+Bois+Baron%2C+b%C3%A2t.+4%2C+69220+Belleville-en-Beaujolais&limit=5"
+      ],
+      "extrait": "« 12 rue du Bois Baron, bât. 4, 69220 Belleville-en-Beaujolais », l'adresse de la fiche, relue sur la page, rendue au même numéro par le géocodeur de l'IGN : 46.10712, 4.73163."
+    },
+    {
+      "n": "Bière des Frères Clavel",
+      "changements": {
+        "lat": 45.48866,
+        "lon": 5.36054,
+        "coordPrecision": "address"
+      },
+      "verifieLe": "2026-12-27",
+      "sources": [
+        "https://nosproduits-ishere.fr/producteur/la-biere-des-freres-clavel/",
+        "https://data.geopf.fr/geocodage/search?q=28+chemin+du+Ferrand%2C+38690+Biol&limit=5"
+      ],
+      "extrait": "« 28 chemin du Ferrand, 38690 Biol », l'adresse de la fiche, relue sur la page, rendue au même numéro par le géocodeur de l'IGN : 45.48866, 5.36054."
+    },
+    {
+      "n": "La Poule",
+      "changements": {
+        "lat": 46.16336,
+        "lon": 5.00718,
+        "coordPrecision": "address"
+      },
+      "verifieLe": "2026-12-27",
+      "sources": [
+        "https://www.dombes-tourisme.com/en/offers/brasserie-la-poule-neuville-les-dames-en-2921916/",
+        "https://data.geopf.fr/geocodage/search?q=113+route+de+Bourg%2C+01400+Neuville-les-Dames&limit=5"
+      ],
+      "extrait": "« 113 route de Bourg, 01400 Neuville-les-Dames », l'adresse de la fiche, relue sur la page, rendue au même numéro par le géocodeur de l'IGN : 46.16336, 5.00718."
+    },
+    {
+      "n": "Brasserie Beauseigne",
+      "changements": {
+        "lat": 45.33942,
+        "lon": 4.31366,
+        "coordPrecision": "address"
+      },
+      "verifieLe": "2026-12-27",
+      "sources": [
+        "https://brasserie-beauseigne.com/",
+        "https://data.geopf.fr/geocodage/search?q=2+rue+du+Bas+Vernay%2C+43240+Saint-Just-Malmont&limit=5"
+      ],
+      "extrait": "« 2 rue du Bas Vernay, 43240 Saint-Just-Malmont », l'adresse de la fiche, relue sur la page, rendue au même numéro par le géocodeur de l'IGN : 45.33942, 4.31366."
+    },
+    {
+      "n": "Miellerie Gachet",
+      "changements": {
+        "lat": 45.54825,
+        "lon": 3.98155,
+        "coordPrecision": "address"
+      },
+      "verifieLe": "2026-12-27",
+      "sources": [
+        "https://www.loiretourisme.com/offres/miel-etc-ferme-o-gachet-chazelles-sur-lavieu-fr-3356040/",
+        "https://data.geopf.fr/geocodage/search?q=116+chemin+de+la+miellerie%2C+42560+Chazelles-sur-Lavieu&limit=5"
+      ],
+      "extrait": "« 116 chemin de la miellerie, 42560 Chazelles-sur-Lavieu », l'adresse de la fiche, relue sur la page, rendue au même numéro par le géocodeur de l'IGN : 45.54825, 3.98155."
+    },
+    {
+      "n": "Rivière d'Ain",
+      "changements": {
+        "lat": 46.04963,
+        "lon": 5.38837,
+        "coordPrecision": "address"
+      },
+      "verifieLe": "2026-12-27",
+      "sources": [
+        "https://rivieredain.fr/",
+        "https://data.geopf.fr/geocodage/search?q=5+rue+Samuel+P%C3%A9ry%2C+01640+Jujurieux&limit=5"
+      ],
+      "extrait": "« 5 rue Samuel Péry, 01640 Jujurieux », l'adresse de la fiche, relue sur la page, rendue au même numéro par le géocodeur de l'IGN : 46.04963, 5.38837."
+    },
+    {
+      "n": "Brasserie Free Mousse",
+      "changements": {
+        "lat": 45.07659,
+        "lon": 4.81594,
+        "coordPrecision": "address"
+      },
+      "verifieLe": "2026-12-27",
+      "sources": [
+        "https://www.ardeche-hermitage.com/fr/catalogue/detail/saint-jean-de-muzols-2979298/brasserie-free-mousse-602124/",
+        "https://data.geopf.fr/geocodage/search?q=1+chemin+des+%C3%8Eles%2C+07300+Saint-Jean-de-Muzols&limit=5"
+      ],
+      "extrait": "« 1 chemin des Îles, 07300 Saint-Jean-de-Muzols », l'adresse de la fiche, relue sur la page, rendue au même numéro par le géocodeur de l'IGN : 45.07659, 4.81594."
+    },
+    {
+      "n": "Les Deux Branches",
+      "changements": {
+        "lat": 46.18715,
+        "lon": 4.24574,
+        "coordPrecision": "address"
+      },
+      "verifieLe": "2026-12-27",
+      "sources": [
+        "https://www.loiretourisme.com/offres/brasserie-les-deux-branches-maizilly-fr-4373877/",
+        "https://data.geopf.fr/geocodage/search?q=236+rue+de+l%27Auberge%2C+42750+Maizilly&limit=5"
+      ],
+      "extrait": "« 236 rue de l'Auberge, 42750 Maizilly », l'adresse de la fiche, relue sur la page, rendue au même numéro par le géocodeur de l'IGN : 46.18715, 4.24574."
+    },
+    {
+      "n": "Brasserie du Val d'Ainan (La Dauphine)",
+      "changements": {
+        "lat": 45.45989,
+        "lon": 5.64228,
+        "coordPrecision": "address"
+      },
+      "verifieLe": "2026-12-27",
+      "sources": [
+        "https://tourisme.paysvoironnais.com/en/producteur/brasserie-artisanale-du-val-dainan-la-dauphine/",
+        "https://data.geopf.fr/geocodage/search?q=82+voie+de+la+Martinette%2C+38620+Saint-Geoire-en-Valdaine&limit=5"
+      ],
+      "extrait": "« 82 voie de la Martinette, 38620 Saint-Geoire-en-Valdaine », l'adresse de la fiche, relue sur la page, rendue au même numéro par le géocodeur de l'IGN : 45.45989, 5.64228."
+    },
+    {
+      "n": "Brasserie de l'Ours Barbu",
+      "changements": {
+        "lat": 45.36346,
+        "lon": 5.57125,
+        "coordPrecision": "address"
+      },
+      "verifieLe": "2026-12-27",
+      "sources": [
+        "https://tourisme.paysvoironnais.com/producteur/brasserie-de-lours-barbu/",
+        "https://data.geopf.fr/geocodage/search?q=86+rue+du+Louvasset%2C+38500+Voiron&limit=5"
+      ],
+      "extrait": "« 86 rue du Louvasset, 38500 Voiron », l'adresse de la fiche, relue sur la page, rendue au même numéro par le géocodeur de l'IGN : 45.36346, 5.57125."
+    },
+    {
+      "n": "Brasserie L'Attract'Yves",
+      "changements": {
+        "lat": 45.36091,
+        "lon": 5.61705,
+        "coordPrecision": "address"
+      },
+      "verifieLe": "2026-12-27",
+      "sources": [
+        "https://www.chartreuse-tourisme.com/en/touristic_sheet/microbrasserie-lattractyves-coublevie-en-2716846/",
+        "https://data.geopf.fr/geocodage/search?q=192+chemin+des+Verch%C3%A8res%2C+38500+Coublevie&limit=5"
+      ],
+      "extrait": "« 192 chemin des Verchères, 38500 Coublevie », l'adresse de la fiche, relue sur la page, rendue au même numéro par le géocodeur de l'IGN : 45.36091, 5.61705."
+    },
+    {
+      "n": "L'Écume du Guiers",
+      "changements": {
+        "lat": 45.53863,
+        "lon": 5.70884,
+        "coordPrecision": "address"
+      },
+      "verifieLe": "2026-12-27",
+      "sources": [
+        "https://www.lac-aiguebelette.com/sit/micro-brasserie-lecume-du-guiers-5117234/",
+        "https://data.geopf.fr/geocodage/search?q=125+rue+du+Chef+Lieu%2C+73330+Domessin&limit=5"
+      ],
+      "extrait": "« 125 rue du Chef Lieu, 73330 Domessin », l'adresse de la fiche, relue sur la page, rendue au même numéro par le géocodeur de l'IGN : 45.53863, 5.70884."
+    },
+    {
+      "n": "L'Agrivoise",
+      "changements": {
+        "lat": 45.01518,
+        "lon": 4.38663,
+        "coordPrecision": "address"
+      },
+      "verifieLe": "2026-12-27",
+      "sources": [
+        "https://www.pays-lamastre-tourisme.com/fr/catalogue/activite/brasserie-lagrivoise-152816/?page_id=279",
+        "https://data.geopf.fr/geocodage/search?q=15+chemin+de+Pontardieu%2C+Saint-Agr%C3%A8ve&limit=5"
+      ],
+      "extrait": "« 15 chemin de Pontardieu, Saint-Agrève », l'adresse de la fiche, relue sur la page, rendue au même numéro par le géocodeur de l'IGN : 45.01518, 4.38663."
+    },
+    {
+      "n": "Brasserie de Chartreuse",
+      "changements": {
+        "lat": 45.40427,
+        "lon": 5.69178,
+        "coordPrecision": "address"
+      },
+      "verifieLe": "2026-12-27",
+      "sources": [
+        "https://recherche-entreprises.api.gouv.fr/search?q=brasserie+coeur+de+chartreuse",
+        "https://data.geopf.fr/geocodage/search?q=25+chemin+du+Puits%2C+38380+Miribel-les-%C3%89chelles&limit=5"
+      ],
+      "extrait": "« 25 chemin du Puits, 38380 Miribel-les-Échelles », l'adresse de la fiche, relue sur la page, rendue au même numéro par le géocodeur de l'IGN : 45.40427, 5.69178."
+    },
+    {
+      "n": "Brasserie du Mont Blanc",
+      "changements": {
+        "lat": 45.59182,
+        "lon": 5.88766,
+        "coordPrecision": "address"
+      },
+      "verifieLe": "2026-12-27",
+      "sources": [
+        "https://www.brasserie-montblanc.com/nous-contacter/",
+        "https://data.geopf.fr/geocodage/search?q=128+avenue+Ren%C3%A9+Cassin%2C+73290+La+Motte-Servolex&limit=5"
+      ],
+      "extrait": "« 128 avenue René Cassin, 73290 La Motte-Servolex », l'adresse de la fiche, relue sur la page, rendue au même numéro par le géocodeur de l'IGN : 45.59182, 5.88766."
+    },
+    {
+      "n": "Brasserie de la Pleine Lune",
+      "changements": {
+        "lat": 44.89937,
+        "lon": 5.00796,
+        "coordPrecision": "address"
+      },
+      "verifieLe": "2026-12-27",
+      "sources": [
+        "https://www.valence-romans-tourisme.com/en/catalog/detail/la-brasserie-de-la-pleine-lune-5948644/",
+        "https://data.geopf.fr/geocodage/search?q=10+rue+Gustave+Eiffel%2C+ZA+La+Grue%2C+26120+Chabeuil&limit=5"
+      ],
+      "extrait": "« 10 rue Gustave Eiffel, ZA La Grue, 26120 Chabeuil », l'adresse de la fiche, relue sur la page, rendue au même numéro par le géocodeur de l'IGN : 44.89937, 5.00796."
+    },
+    {
+      "n": "Brasserie des Cuves",
+      "changements": {
+        "lat": 45.20626,
+        "lon": 5.68138,
+        "coordPrecision": "address"
+      },
+      "verifieLe": "2026-12-27",
+      "sources": [
+        "https://www.grenoble-tourisme.com/en/catalog/detail/brasserie-des-cuves-4805118/",
+        "https://data.geopf.fr/geocodage/search?q=5+rue+de+la+Maladi%C3%A8re%2C+38360+Sassenage&limit=5"
+      ],
+      "extrait": "« 5 rue de la Maladière, 38360 Sassenage », l'adresse de la fiche, relue sur la page, rendue au même numéro par le géocodeur de l'IGN : 45.20626, 5.68138."
+    },
+    {
+      "n": "Brasserie La Furieuse",
+      "changements": {
+        "lat": 45.20691,
+        "lon": 5.68058,
+        "coordPrecision": "address"
+      },
+      "verifieLe": "2026-12-27",
+      "sources": [
+        "https://lafurieuse.com/contact/",
+        "https://data.geopf.fr/geocodage/search?q=7+rue+de+la+Maladi%C3%A8re%2C+38360+Sassenage&limit=5"
+      ],
+      "extrait": "« 7 rue de la Maladière, 38360 Sassenage », l'adresse de la fiche, relue sur la page, rendue au même numéro par le géocodeur de l'IGN : 45.20691, 5.68058."
+    },
+    {
+      "n": "La Marmotte Masquée",
+      "changements": {
+        "lat": 45.31715,
+        "lon": 5.78953,
+        "coordPrecision": "address"
+      },
+      "verifieLe": "2026-12-27",
+      "sources": [
+        "https://www.chartreuse-tourisme.com/en/offers/brasserie-la-marmotte-masquee-saint-pierre-de-chartreuse-en-2715901/",
+        "https://data.geopf.fr/geocodage/search?q=507+chemin+du+Clot+Perrier%2C+38380+Saint-Pierre-de-Chartreuse&limit=5"
+      ],
+      "extrait": "« 507 chemin du Clot Perrier, 38380 Saint-Pierre-de-Chartreuse », l'adresse de la fiche, relue sur la page, rendue au même numéro par le géocodeur de l'IGN : 45.31715, 5.78953."
+    },
+    {
+      "n": "Brasserie des Cimes",
+      "changements": {
+        "lat": 45.70714,
+        "lon": 5.91514,
+        "coordPrecision": "address"
+      },
+      "verifieLe": "2026-12-27",
+      "sources": [
+        "https://www.aixlesbains-rivieradesalpes.com/en/degustation/brasserie-des-cimes-aix-les-bains/",
+        "https://data.geopf.fr/geocodage/search?q=152+avenue+de+Saint+Simond%2C+73100+Aix-les-Bains&limit=5"
+      ],
+      "extrait": "« 152 avenue de Saint Simond, 73100 Aix-les-Bains », l'adresse de la fiche, relue sur la page, rendue au même numéro par le géocodeur de l'IGN : 45.70714, 5.91514."
+    },
+    {
+      "n": "Brasserie Archimalt",
+      "changements": {
+        "lat": 45.57514,
+        "lon": 5.94968,
+        "coordPrecision": "address"
+      },
+      "verifieLe": "2026-12-27",
+      "sources": [
+        "https://www.chamberymontagnes.com/que-faire/archimalt-brasserie-artisanale-bar-et-petit-resto-saint-alban-leysse-fr-5784790/",
+        "https://data.geopf.fr/geocodage/search?q=95+rue+de+Bolliet%2C+73230+Saint-Alban-Leysse&limit=5"
+      ],
+      "extrait": "« 95 rue de Bolliet, 73230 Saint-Alban-Leysse », l'adresse de la fiche, relue sur la page, rendue au même numéro par le géocodeur de l'IGN : 45.57514, 5.94968."
+    },
+    {
+      "n": "Brasserie Motueka",
+      "changements": {
+        "lat": 45.04528,
+        "lon": 3.92498,
+        "coordPrecision": "address"
+      },
+      "verifieLe": "2026-12-27",
+      "sources": [
+        "https://brasseriemotueka.fr/",
+        "https://data.geopf.fr/geocodage/search?q=2+route+de+Coubon%2C+43700+Brives-Charensac&limit=5"
+      ],
+      "extrait": "« 2 route de Coubon, 43700 Brives-Charensac », l'adresse de la fiche, relue sur la page, rendue au même numéro par le géocodeur de l'IGN : 45.04528, 3.92498."
+    },
+    {
+      "n": "La Barbue",
+      "changements": {
+        "lat": 45.54393,
+        "lon": 5.95949,
+        "coordPrecision": "address"
+      },
+      "verifieLe": "2026-12-27",
+      "sources": [
+        "https://brasserielabarbue.fr/",
+        "https://data.geopf.fr/geocodage/search?q=330+rue+Archim%C3%A8de%2C+73490+La+Ravoire&limit=5"
+      ],
+      "extrait": "« 330 rue Archimède, 73490 La Ravoire », l'adresse de la fiche, relue sur la page, rendue au même numéro par le géocodeur de l'IGN : 45.54393, 5.95949."
+    },
+    {
+      "n": "Brasserie Quardin",
+      "changements": {
+        "lat": 45.52855,
+        "lon": 6.00265,
+        "coordPrecision": "address"
+      },
+      "verifieLe": "2026-12-27",
+      "sources": [
+        "https://brasseriequardin.fr/",
+        "https://data.geopf.fr/geocodage/search?q=26+chemin+de+la+Tour+de+Montagny%2C+73800+Chignin&limit=5"
+      ],
+      "extrait": "« 26 chemin de la Tour de Montagny, 73800 Chignin », l'adresse de la fiche, relue sur la page, rendue au même numéro par le géocodeur de l'IGN : 45.52855, 6.00265."
+    },
+    {
+      "n": "Brasserie Grésiv'ale",
+      "changements": {
+        "lat": 45.42944,
+        "lon": 5.98319,
+        "coordPrecision": "address"
+      },
+      "verifieLe": "2026-12-27",
+      "sources": [
+        "https://www.chartreuse-tourisme.com/offres/brasserie-gresivale-barraux-fr-3629997/",
+        "https://data.geopf.fr/geocodage/search?q=37+chemin+des+g%C3%AEtes%2C+38530+Barraux&limit=5"
+      ],
+      "extrait": "« 37 chemin des gîtes, 38530 Barraux », l'adresse de la fiche, relue sur la page, rendue au même numéro par le géocodeur de l'IGN : 45.42944, 5.98319."
+    },
+    {
+      "n": "Brasserie de Trévarn",
+      "changements": {
+        "lat": 48.38205,
+        "lon": -4.24612,
+        "coordPrecision": "address"
+      },
+      "verifieLe": "2026-12-27",
+      "sources": [
+        "https://www.ferme-de-trevarn.fr/brasserie/index.php?p=visit",
+        "https://data.geopf.fr/geocodage/search?q=5+Tr%C3%A9varn%2C+29800+Saint-Urbain&limit=5"
+      ],
+      "extrait": "« 5 Trévarn, 29800 Saint-Urbain », l'adresse de la fiche, relue sur la page, rendue au même numéro par le géocodeur de l'IGN : 48.38205, -4.24612."
+    }
+  ]
+}

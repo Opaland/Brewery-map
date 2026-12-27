@@ -38,7 +38,7 @@ test('CA2 : avec un départ, la plus proche d’abord, chacune avec sa distance'
   await carnetAvec(page, ['Caribrew', 'Ninkasi Brignais'])
   await versLeCarnet(page)
   expect(await nomsDuCarnet(page)).toEqual(['Ninkasi Brignais', 'Caribrew'])
-  await expect(page.getByTestId('carnet-distance')).toHaveText(['moins de 1 km', '≈ 5 km'])
+  await expect(page.getByTestId('carnet-distance')).toHaveText(['≈ 1 km', '≈ 5 km'])
   await expect(page.getByTestId('carnet-resume')).toHaveText(/^2\sbrasseries · 2\sfavorites\s*La plus proche d’abord, depuis Brignais \(69\)\.$/)
 })
 

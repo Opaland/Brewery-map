@@ -470,3 +470,6 @@ Lu ainsi : jusqu'au 27/12 à 18 h, les décisions de produit, de texte et de des
 | La police des pages publiques (S607, #470) | Fraunces pour les titres seulement (37 ko, déjà ceux de l'application) | Inter aussi (48 ko de plus) | S607 |
 | Chercher une ville (S608, #294) | Dans la commune, le texte commence un mot ; dans un nom, un morceau suffit | Un seuil de lettres, un tri par pertinence | S608 |
 | Les styles de bière (S609, #50) | Triple, Pale ale et Saison dans le filtre, lus dans le libellé de la source ; porter avec les brunes, rousse avec les ambrées | Un lot de cent bières à requalifier ; un type par style rare | S609 |
+| #345 | une fenêtre d'aide chargée au premier geste ; des questions écrites en entier dans la fiche ; le titre du téléphone un peu plus petit pour qu'« Aide » tienne à côté d'« Installer » | une page à part ; un « ? » nu sur chaque ligne ; retirer la confidentialité du départ | S610 |
+| #494 | l'image de partage montre la carte et ses pictogrammes, en aplat | la liste ; garder le dégradé | S611 |
+| Placer une fiche à son adresse | l'IGN doit rendre le même numéro, la même voie et le même code postal, et l'adresse se relire sur une page publique | un seuil sur le score du géocodeur ; accepter la rue sans le numéro | S509 |

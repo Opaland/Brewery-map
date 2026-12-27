@@ -14,21 +14,21 @@ d’accueil. La définition revient à Cédric (`docs/DECISIONS.md`).
 
 | | Fiches | Complètes | Sans source | À confirmer | Sans site | Sans adresse vérifiée | Sans téléphone | Sans horaires | Sans bières |
 |---|---|---|---|---|---|---|---|---|---|
-| **Total** | 981 | 168 (17 %) | 42 | 344 | 298 | 365 | 397 | 598 | 473 |
-| 01 · Ain | 14 | 0 (0 %) | 5 | 8 | 9 | 14 | 10 | 13 | 10 |
+| **Total** | 981 | 181 (18 %) | 42 | 344 | 298 | 332 | 397 | 586 | 473 |
+| 01 · Ain | 14 | 0 (0 %) | 5 | 8 | 9 | 12 | 10 | 13 | 10 |
 | 02 · Aisne | 3 | 0 (0 %) | 0 | 0 | 0 | 1 | 0 | 1 | 1 |
 | 03 · Allier | 4 | 4 (100 %) | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 04 · Alpes-de-Haute-Provence | 8 | 1 (13 %) | 0 | 3 | 3 | 3 | 3 | 5 | 6 |
 | 05 · Hautes-Alpes | 12 | 2 (17 %) | 0 | 3 | 7 | 3 | 5 | 10 | 8 |
 | 06 · Alpes-Maritimes | 10 | 1 (10 %) | 0 | 2 | 1 | 2 | 2 | 6 | 4 |
-| 07 · Ardèche | 9 | 0 (0 %) | 3 | 4 | 4 | 9 | 5 | 5 | 5 |
+| 07 · Ardèche | 9 | 1 (11 %) | 3 | 4 | 4 | 7 | 5 | 5 | 5 |
 | 08 · Ardennes | 8 | 0 (0 %) | 0 | 3 | 3 | 2 | 4 | 5 | 4 |
 | 09 · Ariège | 14 | 1 (7 %) | 0 | 4 | 6 | 7 | 8 | 4 | 5 |
 | 10 · Aube | 6 | 2 (33 %) | 0 | 3 | 2 | 1 | 3 | 3 | 4 |
 | 11 · Aude | 7 | 1 (14 %) | 0 | 1 | 2 | 0 | 4 | 2 | 4 |
 | 12 · Aveyron | 11 | 2 (18 %) | 0 | 3 | 5 | 4 | 7 | 6 | 7 |
-| 13 · Bouches-du-Rhône | 18 | 2 (11 %) | 0 | 7 | 4 | 6 | 8 | 9 | 11 |
-| 14 · Calvados | 10 | 2 (20 %) | 0 | 5 | 3 | 4 | 4 | 7 | 2 |
+| 13 · Bouches-du-Rhône | 18 | 3 (17 %) | 0 | 7 | 4 | 6 | 8 | 8 | 11 |
+| 14 · Calvados | 10 | 3 (30 %) | 0 | 5 | 3 | 4 | 4 | 6 | 2 |
 | 15 · Cantal | 2 | 1 (50 %) | 0 | 0 | 1 | 0 | 1 | 1 | 1 |
 | 16 · Charente | 6 | 2 (33 %) | 0 | 4 | 1 | 1 | 1 | 4 | 1 |
 | 17 · Charente-Maritime | 7 | 0 (0 %) | 0 | 3 | 3 | 3 | 4 | 6 | 5 |
@@ -39,13 +39,13 @@ d’accueil. La définition revient à Cédric (`docs/DECISIONS.md`).
 | 23 · Creuse | 4 | 2 (50 %) | 0 | 1 | 0 | 0 | 1 | 2 | 0 |
 | 24 · Dordogne | 10 | 1 (10 %) | 0 | 2 | 0 | 2 | 2 | 7 | 8 |
 | 25 · Doubs | 19 | 5 (26 %) | 0 | 7 | 5 | 2 | 6 | 10 | 8 |
-| 26 · Drôme | 7 | 0 (0 %) | 3 | 3 | 6 | 7 | 6 | 7 | 7 |
+| 26 · Drôme | 7 | 0 (0 %) | 3 | 3 | 6 | 6 | 6 | 7 | 7 |
 | 27 · Eure | 4 | 1 (25 %) | 0 | 1 | 1 | 1 | 1 | 1 | 1 |
 | 28 · Eure-et-Loir | 4 | 0 (0 %) | 0 | 3 | 2 | 0 | 0 | 2 | 4 |
-| 29 · Finistère | 19 | 5 (26 %) | 0 | 8 | 4 | 8 | 7 | 10 | 2 |
+| 29 · Finistère | 19 | 5 (26 %) | 0 | 8 | 4 | 7 | 7 | 10 | 2 |
 | 2A · Corse-du-Sud | 1 | 0 (0 %) | 0 | 1 | 0 | 1 | 0 | 1 | 1 |
 | 2B · Haute-Corse | 4 | 0 (0 %) | 0 | 0 | 4 | 4 | 4 | 3 | 4 |
-| 30 · Gard | 14 | 4 (29 %) | 0 | 3 | 1 | 5 | 1 | 7 | 5 |
+| 30 · Gard | 14 | 5 (36 %) | 0 | 3 | 1 | 5 | 1 | 6 | 5 |
 | 31 · Haute-Garonne | 14 | 4 (29 %) | 0 | 5 | 3 | 7 | 7 | 9 | 5 |
 | 32 · Gers | 3 | 0 (0 %) | 0 | 0 | 1 | 1 | 1 | 2 | 1 |
 | 33 · Gironde | 16 | 4 (25 %) | 0 | 7 | 0 | 2 | 1 | 10 | 6 |
@@ -53,12 +53,12 @@ d’accueil. La définition revient à Cédric (`docs/DECISIONS.md`).
 | 35 · Ille-et-Vilaine | 17 | 3 (18 %) | 0 | 10 | 5 | 8 | 7 | 11 | 6 |
 | 36 · Indre | 2 | 1 (50 %) | 0 | 0 | 0 | 1 | 1 | 1 | 1 |
 | 37 · Indre-et-Loire | 5 | 0 (0 %) | 0 | 3 | 2 | 0 | 2 | 5 | 1 |
-| 38 · Isère | 32 | 1 (3 %) | 7 | 22 | 17 | 30 | 23 | 28 | 22 |
+| 38 · Isère | 32 | 3 (9 %) | 7 | 22 | 17 | 21 | 23 | 28 | 22 |
 | 39 · Jura | 15 | 1 (7 %) | 0 | 9 | 10 | 2 | 9 | 12 | 12 |
 | 40 · Landes | 9 | 1 (11 %) | 0 | 5 | 2 | 2 | 3 | 8 | 5 |
 | 41 · Loir-et-Cher | 1 | 0 (0 %) | 0 | 0 | 0 | 0 | 1 | 0 | 0 |
-| 42 · Loire | 21 | 1 (5 %) | 4 | 9 | 10 | 16 | 14 | 17 | 13 |
-| 43 · Haute-Loire | 7 | 0 (0 %) | 3 | 3 | 5 | 6 | 5 | 7 | 5 |
+| 42 · Loire | 21 | 1 (5 %) | 4 | 9 | 10 | 10 | 14 | 16 | 13 |
+| 43 · Haute-Loire | 7 | 0 (0 %) | 3 | 3 | 5 | 4 | 5 | 6 | 5 |
 | 44 · Loire-Atlantique | 32 | 6 (19 %) | 0 | 12 | 10 | 9 | 15 | 20 | 10 |
 | 45 · Loiret | 8 | 1 (13 %) | 0 | 2 | 0 | 1 | 3 | 6 | 4 |
 | 46 · Lot | 7 | 1 (14 %) | 0 | 2 | 1 | 3 | 3 | 4 | 4 |
@@ -79,19 +79,19 @@ d’accueil. La définition revient à Cédric (`docs/DECISIONS.md`).
 | 62 · Pas-de-Calais | 15 | 3 (20 %) | 0 | 5 | 4 | 4 | 6 | 11 | 7 |
 | 63 · Puy-de-Dôme | 9 | 2 (22 %) | 0 | 1 | 1 | 4 | 1 | 5 | 2 |
 | 64 · Pyrénées-Atlantiques | 13 | 3 (23 %) | 0 | 3 | 4 | 4 | 3 | 8 | 5 |
-| 65 · Hautes-Pyrénées | 7 | 0 (0 %) | 0 | 2 | 2 | 1 | 2 | 3 | 4 |
+| 65 · Hautes-Pyrénées | 7 | 1 (14 %) | 0 | 2 | 2 | 1 | 2 | 2 | 4 |
 | 66 · Pyrénées-Orientales | 5 | 0 (0 %) | 0 | 2 | 2 | 2 | 2 | 4 | 4 |
-| 67 · Bas-Rhin | 26 | 3 (12 %) | 0 | 6 | 5 | 2 | 10 | 16 | 13 |
+| 67 · Bas-Rhin | 26 | 4 (15 %) | 0 | 6 | 5 | 2 | 10 | 15 | 13 |
 | 68 · Haut-Rhin | 22 | 9 (41 %) | 0 | 6 | 6 | 3 | 7 | 10 | 8 |
-| 69 · Rhône | 43 | 8 (19 %) | 10 | 16 | 24 | 30 | 26 | 30 | 27 |
+| 69 · Rhône | 43 | 9 (21 %) | 10 | 16 | 24 | 26 | 26 | 29 | 27 |
 | 70 · Haute-Saône | 4 | 0 (0 %) | 0 | 3 | 2 | 1 | 2 | 2 | 2 |
 | 71 · Saône-et-Loire | 8 | 0 (0 %) | 4 | 6 | 6 | 7 | 6 | 8 | 5 |
 | 72 · Sarthe | 7 | 2 (29 %) | 0 | 1 | 0 | 3 | 2 | 2 | 2 |
-| 73 · Savoie | 15 | 0 (0 %) | 3 | 6 | 6 | 14 | 6 | 8 | 5 |
-| 74 · Haute-Savoie | 23 | 4 (17 %) | 0 | 4 | 1 | 1 | 7 | 14 | 11 |
+| 73 · Savoie | 15 | 3 (20 %) | 3 | 6 | 6 | 8 | 6 | 8 | 5 |
+| 74 · Haute-Savoie | 23 | 5 (22 %) | 0 | 4 | 1 | 1 | 7 | 12 | 11 |
 | 75 · Paris | 3 | 0 (0 %) | 0 | 2 | 0 | 0 | 0 | 1 | 1 |
 | 76 · Seine-Maritime | 10 | 0 (0 %) | 0 | 5 | 4 | 6 | 7 | 8 | 7 |
-| 77 · Seine-et-Marne | 11 | 2 (18 %) | 0 | 1 | 2 | 0 | 5 | 4 | 6 |
+| 77 · Seine-et-Marne | 11 | 2 (18 %) | 0 | 1 | 2 | 0 | 5 | 3 | 6 |
 | 78 · Yvelines | 9 | 4 (44 %) | 0 | 1 | 0 | 0 | 0 | 2 | 3 |
 | 79 · Deux-Sèvres | 3 | 1 (33 %) | 0 | 1 | 0 | 2 | 0 | 1 | 0 |
 | 80 · Somme | 2 | 1 (50 %) | 0 | 0 | 0 | 1 | 1 | 0 | 0 |
@@ -103,7 +103,7 @@ d’accueil. La définition revient à Cédric (`docs/DECISIONS.md`).
 | 86 · Vienne | 4 | 0 (0 %) | 0 | 1 | 1 | 1 | 1 | 4 | 1 |
 | 87 · Haute-Vienne | 5 | 0 (0 %) | 0 | 1 | 4 | 2 | 3 | 5 | 4 |
 | 88 · Vosges | 10 | 4 (40 %) | 0 | 2 | 1 | 0 | 1 | 6 | 2 |
-| 89 · Yonne | 9 | 2 (22 %) | 0 | 4 | 1 | 2 | 1 | 5 | 3 |
+| 89 · Yonne | 9 | 2 (22 %) | 0 | 4 | 1 | 2 | 1 | 4 | 3 |
 | 91 · Essonne | 4 | 1 (25 %) | 0 | 2 | 0 | 1 | 1 | 2 | 2 |
 | 92 · Hauts-de-Seine | 3 | 0 (0 %) | 0 | 1 | 1 | 2 | 2 | 1 | 1 |
 | 93 · Seine-Saint-Denis | 4 | 1 (25 %) | 0 | 2 | 0 | 0 | 2 | 3 | 2 |
@@ -343,14 +343,14 @@ d’accueil. La définition revient à Cédric (`docs/DECISIONS.md`).
 
 ### 38 · Isère
 
-- Brasserie de Chartreuse (Miribel-les-Échelles) : sans source, sans site, sans adresse vérifiée, sans téléphone, sans horaires, sans bières
+- Brasserie de Chartreuse (Miribel-les-Échelles) : sans source, sans site, sans téléphone, sans horaires, sans bières
 - Brasserie de la Sanne (Saint-Romain-de-Surieu) : sans source, sans site, sans adresse vérifiée, sans téléphone, sans horaires, sans bières
 - Brasserie Dr D. Brewpub (Grenoble) : sans source, sans site, sans adresse vérifiée, sans téléphone, sans horaires, sans bières
 - Brasserie du Marrel (Grenoble) : sans source, sans site, sans adresse vérifiée, sans téléphone, sans horaires, sans bières
 - Brasserie du Vercors (Biercors) (Villard-de-Lans) : sans source, sans site, sans adresse vérifiée, sans téléphone, sans horaires, sans bières
 - Brasserie Peteukrane (Saint-Bueil) : sans source, sans site, sans adresse vérifiée, sans téléphone, sans horaires, sans bières
 - Les Ateliers du Dauphiné (Saint-Bueil) : sans source, sans site, sans adresse vérifiée, sans téléphone, sans horaires, sans bières
-- Bière des Frères Clavel (Biol) : sans site, sans adresse vérifiée, sans téléphone, sans horaires, sans bières
+- Bière des Frères Clavel (Biol) : sans site, sans téléphone, sans horaires, sans bières
 - Brasserie des Faux Semblables (La Bâtie-Montgascon) : sans site, sans adresse vérifiée, sans téléphone, sans horaires, sans bières
 - Brasserie Kiltin' (Grenoble) : sans site, sans adresse vérifiée, sans téléphone, sans horaires, sans bières
 - Brasserie Les Dameuses (Claix) : sans site, sans adresse vérifiée, sans téléphone, sans horaires, sans bières
@@ -358,13 +358,13 @@ d’accueil. La définition revient à Cédric (`docs/DECISIONS.md`).
 - Domaine du Bélier Rouge (Saint-Sauveur) : sans site, sans adresse vérifiée, sans téléphone, sans horaires, sans bières
 - La Bonne Fabrique (Le Sappey-en-Chartreuse) : sans site, sans adresse vérifiée, sans téléphone, sans horaires, sans bières
 - Une Petite Mousse (Échirolles) : sans site, sans adresse vérifiée, sans téléphone, sans horaires, sans bières
-- Brasserie de l'Ours Barbu (Voiron) : sans adresse vérifiée, sans horaires
 - Brasserie des Roches (Chonas-l'Amballan) : sans adresse vérifiée, sans téléphone, sans horaires
-- Brasserie Grésiv'ale (Barraux) : sans adresse vérifiée, sans horaires
 - Brasserie La Dourbie (Fontaine) : sans adresse vérifiée, sans téléphone, sans horaires
 - Brasserie Maltobar (Grenoble) : sans adresse vérifiée, sans téléphone, sans horaires, sans bières
 - La Dame de Malt (Villette-d'Anthon) : sans adresse vérifiée, sans horaires
-- La Marmotte Masquée (Saint-Pierre-de-Chartreuse) : sans adresse vérifiée, sans téléphone, sans horaires, sans bières
+- La Marmotte Masquée (Saint-Pierre-de-Chartreuse) : sans téléphone, sans horaires, sans bières
+- Brasserie de l'Ours Barbu (Voiron) : sans horaires
+- Brasserie Grésiv'ale (Barraux) : sans horaires
 
 ### 39 · Jura
 
@@ -393,9 +393,9 @@ d’accueil. La définition revient à Cédric (`docs/DECISIONS.md`).
 - La Gaudine (Brasserie de la Semène) (Marlhes) : sans source, sans site, sans téléphone, sans horaires, sans bières
 - Les Cuves de la Madeleine (Ambierle) : sans source, sans site, sans adresse vérifiée, sans téléphone, sans horaires, sans bières
 - Brasserie du Casino de Montrond (Montrond-les-Bains) : sans site, sans adresse vérifiée, sans téléphone, sans horaires, sans bières
-- La Margau (Bonson) : sans site, sans adresse vérifiée, sans téléphone, sans horaires, sans bières
+- La Margau (Bonson) : sans site, sans téléphone, sans horaires, sans bières
 - Les Roches Précieuses (Chazelles-sur-Lyon) : sans site, sans adresse vérifiée, sans téléphone, sans horaires, sans bières
-- Miellerie Gachet (Chazelles-sur-Lavieu) : sans site, sans adresse vérifiée, sans téléphone, sans horaires, sans bières
+- Miellerie Gachet (Chazelles-sur-Lavieu) : sans site, sans téléphone, sans horaires, sans bières
 - Les Brasseurs du Sornin (Pouilly-sous-Charlieu) : sans adresse vérifiée, sans horaires
 
 ### 43 · Haute-Loire
@@ -600,8 +600,8 @@ d’accueil. La définition revient à Cédric (`docs/DECISIONS.md`).
 - La Montagnarde (Saint-Alban-Leysse) : sans source, sans site, sans adresse vérifiée, sans téléphone, sans horaires, sans bières
 - Les Croqueurs de Lune (Serrières-en-Chautagne) : sans source, sans site, sans téléphone, sans horaires, sans bières
 - Brasserie Caquot (Entrelacs) : sans adresse vérifiée, sans horaires
-- Brasserie Quardin (Chignin) : sans adresse vérifiée, sans horaires
-- La Barbue (La Ravoire) : sans adresse vérifiée, sans horaires
+- Brasserie Quardin (Chignin) : sans horaires
+- La Barbue (La Ravoire) : sans horaires
 
 ### 74 · Haute-Savoie
 
