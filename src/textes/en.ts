@@ -618,4 +618,6 @@ export const EN: Readonly<Record<string, string>> = {
   "Voir toute la liste": "See the whole list",
   "Une seule fiche, ouverte depuis votre carnet.": "One brewery, opened from your logbook.",
   "« Mon carnet » dit si chaque brasserie est ouverte et à quelle distance, la plus proche en premier.": "“My logbook” tells whether each brewery is open and how far it is, nearest first.",
+  "Tout effacer de cet appareil ? Sans sauvegarde, rien ne pourra être retrouvé.": "Erase everything from this device? Without a backup, nothing can be recovered.",
+  "filtres : {noms}": "filters: {noms}",
 }

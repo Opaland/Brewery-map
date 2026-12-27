@@ -44,7 +44,7 @@ import {
   type Quand,
 } from './core/recherche'
 import { departementTape, libelleDepartement, departementDuLien } from './core/departements'
-import { filtresActifs, phraseCarnetCacheParOsm, phraseOuvertesAuMoment, phraseToutesFermeesAuMoment, resumeDesFiltres, type EtatFiltres } from './core/filtres'
+import { filtresActifs, filtresTus, phraseCarnetCacheParOsm, phraseOuvertesAuMoment, phraseToutesFermeesAuMoment, resumeDesFiltres, type EtatFiltres } from './core/filtres'
 import { libelleVerification } from './core/fiche'
 import { DONNEES, NOUVEAUTES } from './core/nouveautes'
 import motDuMois from 'virtual:mot-du-mois'
@@ -538,6 +538,15 @@ export function App({
   const setAnnonce = useCallback((texte: string, criteres?: string) => {
     setAnnonceCompte((a) => ({ texte, n: a.n + 1, ...(criteres === undefined ? {} : { criteres }) }))
   }, [])
+  // Dire « ajoutée à vos favoris » n'a de sens que sur l'écran du geste (S563).
+  const oublierLeGeste = useCallback(() => {
+    setAnnonceCompte((a) => (a.criteres === undefined ? a : { texte: '', n: a.n }))
+  }, [])
+  const ecranDuGeste = useRef(ecran)
+  useEffect(() => {
+    if (ecranDuGeste.current !== ecran) oublierLeGeste()
+    ecranDuGeste.current = ecran
+  }, [ecran, oublierLeGeste])
   const compte = useRef<HTMLParagraphElement>(null)
   const recherche = useRef<HTMLInputElement>(null)
   /**
@@ -1010,6 +1019,12 @@ export function App({
       </div>
     </div>
   )
+  // L'historique du navigateur et le lecteur d'écran nomment la page par son titre (S563).
+  useEffect(() => {
+    const base = t('Mousse de Poche — brasseries artisanales')
+    const nom = !telephone || accueil || ecran === 'liste' ? undefined : ecran === 'carte' ? t('Carte') : t('Mon carnet')
+    document.title = nom === undefined ? base : `${nom} · Mousse de Poche`
+  }, [telephone, accueil, ecran])
   const etatFiltres: EtatFiltres = {
     categories,
     favorisSeulement,
@@ -1989,6 +2004,10 @@ export function App({
           {quand !== 'tout' && resultats.length > 0 && <span data-testid="compte-moment">, {phraseOuvertesAuMoment(auMoment.ouvertes, quand, { aConfirmer: auMoment.aConfirmer, accueilSeul })}</span>}
           {carnetSeulement && resultats.length > 0 ? ` ${phraseCarnetCacheParOsm(nbCarnetCacheParOsm)}` : ''}
           {pasVisitees && resultats.length > 0 ? ` ${t('(pas encore visitées)')}` : ''}
+          {/* Sur l'écran de la carte, les filtres ne se voient plus : ceux que le compte ne dit pas (S563). */}
+          {telephone && ecran === 'carte' && filtresTus(etatFiltres).length > 0 && (
+            <span data-testid="compte-filtres"> · {t('filtres : {noms}', { noms: filtresTus(etatFiltres).join(', ') })}</span>
+          )}
           </>}
           </span>
         </p>

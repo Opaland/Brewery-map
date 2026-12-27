@@ -604,6 +604,8 @@ export default function Carte({
                   <span className="lecteur-seul">{t(' : choisir l’application pour {nom}', { nom: vue.brasserie.n })}</span>
                 </button>
               )}
+            </div>
+            <div className="depart-actions apercu-fermer">
               <button type="button" onClick={fermerApercu} data-testid="apercu-fermer">
                 {t('Fermer')}
               </button>

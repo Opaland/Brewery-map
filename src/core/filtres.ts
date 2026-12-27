@@ -104,6 +104,11 @@ export function filtresActifs(f: EtatFiltres): string[] {
   return actifs
 }
 
+/** Les filtres actifs que le compte ne dit pas déjà (département, favoris, moment, visites y sont). */
+export function filtresTus(f: EtatFiltres): string[] {
+  return filtresActifs({ categories: f.categories, ...(f.type === undefined ? {} : { type: f.type }), sansOsm: f.sansOsm, favorisSeulement: false })
+}
+
 /** Seuil de présentation seulement (AGENTS.md §2) : au-delà, « et n autres ». */
 const NOMS_AU_PLUS = 3
 

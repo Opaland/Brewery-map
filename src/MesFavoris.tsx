@@ -1,6 +1,7 @@
 import { t } from './i18n'
 import { LienExterne } from './LienExterne'
-import { useState, type ReactNode } from 'react'
+import { useRef, useState, type ReactNode } from 'react'
+import { flushSync } from 'react-dom'
 import { PHRASE_DU_RETOUR } from './core/itineraire'
 import type { EtapeImage } from './core/image-tournee'
 import { ImageTournee } from './ImageTournee'
@@ -175,6 +176,8 @@ export function CarnetGarde({
   // Effacer se confirme : un toucher de travers ne doit pas coûter tous les
   // favoris (revue Marie S9).
   const [confirmer, setConfirmer] = useState(false)
+  const boutonEffacer = useRef<HTMLButtonElement>(null)
+  const boutonAnnuler = useRef<HTMLButtonElement>(null)
   return (
     <div className="carnet-garde" data-testid="carnet-garde">
       {/* Les favoris en texte (S482) : adresses et liens, ce que l'image de
@@ -272,6 +275,25 @@ export function CarnetGarde({
           <div className="depart-actions carnet-effacer">
             {confirmer ? (
               <>
+                <p className="champ-aide" id="effacer-consequence">
+                  {t('Tout effacer de cet appareil ? Sans sauvegarde, rien ne pourra être retrouvé.')}
+                </p>
+                {/* « Annuler » d'abord, avec le focus (S563) : un double
+                    toucher ou deux « Entrée » n'effacent rien. */}
+                <button
+                  type="button"
+                  ref={boutonAnnuler}
+                  aria-describedby="effacer-consequence"
+                  onClick={() => {
+                    flushSync(() => {
+                      setConfirmer(false)
+                    })
+                    boutonEffacer.current?.focus()
+                  }}
+                  data-testid="annuler-effacer"
+                >
+                  {t('Annuler')}
+                </button>
                 <button
                   type="button"
                   onClick={() => {
@@ -282,20 +304,20 @@ export function CarnetGarde({
                 >
                   {t('Oui, tout effacer')}
                 </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setConfirmer(false)
-                  }}
-                >
-                  {t('Annuler')}
-                </button>
               </>
             ) : (
               <button
                 type="button"
-                onClick={() => {
-                  setConfirmer(true)
+                ref={boutonEffacer}
+                onClick={(e) => {
+                  // Au doigt (`detail` > 0), la page ne défile pas : « Oui, tout
+                  // effacer » venait sous le second toucher. Au clavier, le
+                  // bouton qui a le focus se montre.
+                  const auDoigt = e.detail > 0
+                  flushSync(() => {
+                    setConfirmer(true)
+                  })
+                  boutonAnnuler.current?.focus({ preventScroll: auDoigt })
                 }}
                 data-testid="tout-effacer"
               >
