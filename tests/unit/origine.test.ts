@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { BRIGNAIS } from '../../src/core/distance'
-import { communeExacte, communesConnues, libelleOrigine, origineDeCommune } from '../../src/core/origine'
+import { communeExacte, communesConnues, DEPART_BRIGNAIS, libelleOrigine, ORIGINE_DEFAUT, origineDeCommune, pointDeDepart, sansDepart } from '../../src/core/origine'
 import type { Brasserie } from '../../src/core/schema'
 import { LIGNES_REELLES } from './lignes-reelles'
 
@@ -75,5 +75,25 @@ describe('la commune au nom exact (S441, Chloé)', () => {
   it('deux communes de même nom : aucune, sauf si le département tapé les départage', () => {
     expect(communeExacte(communes, 'Château')).toBeUndefined()
     expect(communeExacte(communes, 'Château 71')?.cle).toBe('Château|71')
+  })
+})
+
+describe('S488 : aucun départ choisi', () => {
+  it('l’état par défaut n’est pas un départ : ni point, ni distance à en tirer', () => {
+    expect(sansDepart(ORIGINE_DEFAUT)).toBe(true)
+    expect(pointDeDepart(ORIGINE_DEFAUT)).toBeUndefined()
+  })
+
+  it('CA3 : Brignais proposé est une commune comme une autre', () => {
+    expect(DEPART_BRIGNAIS.type).toBe('commune')
+    expect(sansDepart(DEPART_BRIGNAIS)).toBe(false)
+    expect(pointDeDepart(DEPART_BRIGNAIS)).toEqual(BRIGNAIS)
+    expect(libelleOrigine(DEPART_BRIGNAIS)).toBe('Brignais (69)')
+  })
+
+  it('une position est un départ', () => {
+    const o = { type: 'position' as const, point: { lat: 50.6, lon: 3.06 } }
+    expect(sansDepart(o)).toBe(false)
+    expect(pointDeDepart(o)).toEqual(o.point)
   })
 })

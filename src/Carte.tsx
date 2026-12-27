@@ -31,7 +31,8 @@ setWorkerUrl(urlDuWorker)
 
 interface Props {
   resultats: readonly Resultat[]
-  origine: Point
+  /** Absent : aucun départ n'est choisi (S488) ; ni repère, ni rayon. */
+  origine: Point | undefined
   /** Pour le nom accessible du repère de départ. */
   libelleOrigine: string
   rayonKm: number
@@ -126,8 +127,19 @@ function versGeoJSON(resultats: readonly Resultat[]): FeatureCollection {
   }
 }
 
+/**
+ * Sans départ ni brasserie à cadrer (S488) : la France métropolitaine, Corse
+ * comprise. Cadre de présentation, tranché au jugé (§2) : il ne change aucun
+ * calcul.
+ */
+const FRANCE: [[number, number], [number, number]] = [
+  [-5.3, 41.2],
+  [9.7, 51.2],
+]
+
 /** Le rectangle qui contient le cercle du rayon (approximation équirectangulaire). */
-function emprise(origine: Point, rayonKm: number): [[number, number], [number, number]] {
+function emprise(origine: Point | undefined, rayonKm: number): [[number, number], [number, number]] {
+  if (origine === undefined) return FRANCE
   const dLat = rayonKm / 111.32
   const dLon = rayonKm / (111.32 * Math.cos((origine.lat * Math.PI) / 180))
   return [
@@ -263,8 +275,9 @@ export default function Carte({
     origineEl.className = 'marqueur-origine'
     origineEl.setAttribute('role', 'img')
     origineEl.dataset['testid'] = 'repere-depart'
+    origineEl.hidden = origine === undefined
     repere.current = new Marker({ element: origineEl })
-      .setLngLat([origine.lon, origine.lat])
+      .setLngLat(origine === undefined ? [0, 0] : [origine.lon, origine.lat])
       .addTo(map)
 
     /**
@@ -443,8 +456,11 @@ export default function Carte({
   // Le repère et le cadre suivent le point de départ et le rayon — ou, avec
   // un nom tapé, les brasseries trouvées.
   useEffect(() => {
-    repere.current?.setLngLat([origine.lon, origine.lat])
-    repere.current?.getElement().setAttribute('aria-label', t('Point de départ : {origine}', { origine: libelleOrigine }))
+    // Sans départ (S488), le repère n'est ni peint ni lu.
+    const el = repere.current?.getElement()
+    if (el !== undefined) el.hidden = origine === undefined
+    if (origine !== undefined) repere.current?.setLngLat([origine.lon, origine.lat])
+    el?.setAttribute('aria-label', t('Point de départ : {origine}', { origine: libelleOrigine }))
     if (!prete) return
     const cadre = cadreDesResultats ?? emprise(origine, rayonKm)
     cadrage.current = cadre
@@ -540,7 +556,8 @@ export default function Carte({
               {vue.brasserie.n}
             </h3>
             <p>
-              {vue.brasserie.c} ({vue.brasserie.d}) · {formaterDistance(vue.distanceKm)}
+              {vue.brasserie.c} ({vue.brasserie.d})
+              {vue.distanceKm !== undefined && ` · ${formaterDistance(vue.distanceKm)}`}
             </p>
             {/* La même phrase que la ligne de liste (S434) : rien pour une
                 fiche sans horaires ni pour une fermée, qui dit « Fermée »

@@ -7,7 +7,12 @@ import { ceSoir, dateEnMots, nomDuJour, ouvertLe, ouvertLeSoir, ouvertMaintenant
 import type { Brasserie, Categorie } from './schema'
 
 export interface Criteres {
-  origine: Point
+  /**
+   * D'où compter les distances. Absent : aucun départ n'est choisi (S488) ;
+   * aucune distance n'est alors calculée ni dite, le rayon ne s'applique
+   * pas, et la liste se range par nom.
+   */
+  origine: Point | undefined
   rayonKm: number
   /** Mots à trouver dans le nom ou la commune ; vide = tout. */
   texte: string
@@ -59,9 +64,23 @@ export function momentDemande(quand: Quand, instant: Date): Moment | undefined {
 export const GROUPES = ['ouvertes', 'inconnus', 'a-confirmer', 'fermees'] as const
 export type Groupe = (typeof GROUPES)[number]
 
+/**
+ * Sans départ choisi ni rien de cherché (S488, choix de Cédric du 26/12) :
+ * l'écran ne montre que « Par où commencer ? », et `rechercher` ne rend
+ * rien. Une seule fonction, lue par les deux (§4). « Cherché » : un mot, un
+ * département, le carnet seul (`rechercherPartout`), ou les favoris seuls.
+ */
+export function sansDepartNiRecherche(criteres: Pick<Criteres, 'origine' | 'texte' | 'departement' | 'carnet' | 'seulement'>): boolean {
+  return criteres.origine === undefined && !rechercherPartout(criteres) && criteres.seulement === undefined
+}
+
+/** Un résultat dont la distance est connue : il y a un départ. */
+export type ResultatSitue = Resultat & { distanceKm: number }
+
 export interface Resultat {
   brasserie: Brasserie
-  distanceKm: number
+  /** Depuis le départ ; absente tant qu'aucun départ n'est choisi (S488). */
+  distanceKm?: number
   /** Avec un moment seulement (S487). */
   groupe?: Groupe
 }
@@ -148,8 +167,8 @@ function motsCherches(texte: string): string[] {
  * nommait une brasserie que la liste ne pouvait pas montrer (revue globale
  * du 19/10, A6).
  */
-export function plusProche(brasseries: readonly Brasserie[], origine: Point, filtres: Filtres): Resultat | undefined {
-  let meilleure: Resultat | undefined
+export function plusProche(brasseries: readonly Brasserie[], origine: Point, filtres: Filtres): ResultatSitue | undefined {
+  let meilleure: ResultatSitue | undefined
   for (const brasserie of brasseries) {
     if (!enActivite(brasserie) || !passeLesFiltres(brasserie, filtres)) continue
     const d = distanceKm(origine, brasserie)
@@ -341,8 +360,11 @@ function raisonsAvecMots(brasserie: Brasserie, criteres: Criteres, mots: readonl
     const texte = cible(brasserie)
     if (!mots.every((mot) => trouve(texte, mot))) raisons.push({ type: 'texte' })
   }
-  const d = distanceKm(criteres.origine, brasserie)
-  if (!rechercherPartout(criteres) && d > criteres.rayonKm) raisons.push({ type: 'distance', km: d, rayonKm: criteres.rayonKm })
+  // Sans départ (S488), aucun rayon : il n'y a rien d'où le compter.
+  if (criteres.origine !== undefined && !rechercherPartout(criteres)) {
+    const d = distanceKm(criteres.origine, brasserie)
+    if (d > criteres.rayonKm) raisons.push({ type: 'distance', km: d, rayonKm: criteres.rayonKm })
+  }
   return raisons
 }
 
@@ -373,6 +395,8 @@ export function videParLeTexte(brasseries: readonly Brasserie[], criteres: Crite
 }
 
 export function rechercher(brasseries: readonly Brasserie[], criteres: Criteres): Resultat[] {
+  if (sansDepartNiRecherche(criteres)) return []
+  const { origine } = criteres
   const mots = motsCherches(criteres.texte)
   const resultats: Resultat[] = []
   for (const brasserie of brasseries) {
@@ -380,14 +404,22 @@ export function rechercher(brasseries: readonly Brasserie[], criteres: Criteres)
     const { moment } = criteres
     resultats.push({
       brasserie,
-      distanceKm: distanceKm(criteres.origine, brasserie),
+      ...(origine === undefined ? {} : { distanceKm: distanceKm(origine, brasserie) }),
       ...(moment === undefined ? {} : { groupe: groupeAuMoment(brasserie, moment, criteres.categories) }),
     })
   }
   // Avec un moment (S487) : par groupe, puis de la plus proche à la plus
   // lointaine dans chacun. Sans moment, aucun groupe : la distance seule.
+  // Sans départ (S488) : par nom. Écarté : par département puis par nom,
+  // qui sépare les établissements d'une même enseigne cherchée par son nom.
   const rang = (r: Resultat) => (r.groupe === undefined ? 0 : GROUPES.indexOf(r.groupe))
-  return resultats.sort((a, b) => rang(a) - rang(b) || a.distanceKm - b.distanceKm)
+  return resultats.sort(
+    (a, b) =>
+      rang(a) - rang(b) ||
+      (a.distanceKm !== undefined && b.distanceKm !== undefined
+        ? a.distanceKm - b.distanceKm
+        : a.brasserie.n.localeCompare(b.brasserie.n, 'fr')),
+  )
 }
 
 /**

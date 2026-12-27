@@ -13,7 +13,7 @@ const premiere = (origine: { lat: number; lon: number }) =>
   rechercher(DONNEES, { origine, rayonKm: 30, texte: "", categories: [...ORDRE_CATEGORIES] }).at(0)?.brasserie.n
 
 test.describe('« autour de moi » (Léa)', () => {
-  test.use({ geolocation: ANSE, permissions: ['geolocation'] })
+  test.use({ geolocation: ANSE, permissions: ['geolocation'], depart: 'aucun' })
 
   test.beforeEach(async ({ page }) => {
     await sansTuiles(page)
@@ -74,7 +74,10 @@ test.describe('« autour de moi » (Léa)', () => {
     // Une commune choisie fait aussi charger les images de sa zone (revue Léa S21).
     await expect(texte).toContainText('votre position ou la commune choisie')
     await expect(texte).toContainText('voit donc cette zone, à quelques kilomètres près')
+    // Ce que l'appareil garde se lit avec la liste, une fois un départ choisi (S488).
+    await page.getByTestId('partir-de-brignais').click()
     await expect(page.getByTestId('stockage-texte')).not.toContainText('jamais gardé')
+    await page.getByTestId('autre-depart').click()
     // Replié, le texte s'annonce par une phrase visible avant le bouton (revue globale S22).
     await expect(page.locator('[data-testid="depart"] .confidentialite summary')).toHaveText(
       'Votre position reste dans cet appareil. Voir ce qui part sur le réseau',
@@ -93,16 +96,18 @@ test.describe('« autour de moi » (Léa)', () => {
     expect(avant).toBe(true)
   })
 
-  test('revenir à Brignais', async ({ page }) => {
+  test('« Effacer ce départ » oublie la position', async ({ page }) => {
     await page.goto('/')
     await page.getByTestId('autour-de-moi').click()
-    await page.getByTestId('revenir-brignais').click()
+    await expect(page.getByTestId('compte')).toContainText('de votre position')
+    await page.getByTestId('autre-depart').click()
     await expect(page.getByTestId('depart').locator('legend')).toHaveText('Par où commencer ?')
+    await expect(page.getByTestId('liste')).toHaveCount(0)
   })
 })
 
 test.describe('localisation refusée', () => {
-  test.use({ permissions: [] })
+  test.use({ permissions: [], depart: 'aucun' })
 
   test('le dit, et l’application reste utilisable depuis Brignais', async ({ page }) => {
     await sansTuiles(page)
@@ -112,7 +117,10 @@ test.describe('localisation refusée', () => {
     // Comment réautoriser, dit tout de suite (retour de Cédric du 16/10).
     await expect(page.getByTestId('localisation-erreur')).toContainText('réglages du navigateur')
     await expect(page.getByTestId('depart').locator('legend')).toHaveText('Par où commencer ?')
+    // Un autre geste reste à portée (S488) : la liste vient.
+    await page.getByTestId('partir-de-brignais').click()
     await expect(page.getByTestId('liste').getByRole('listitem').first()).toBeVisible()
+    await expect(page.getByTestId('localisation-erreur')).toHaveCount(0)
   })
 })
 
@@ -131,15 +139,18 @@ test('partir d’une commune, plus loin que Brignais', async ({ page }) => {
 // S433 (parcours de la nouvelle venue du 26/12) : sans départ choisi, la
 // recherche de commune ne part pas de Brignais. « Nantes » ne proposait que
 // « Nantes-en-Ratier (38) », à moins de 100 km du départ par défaut.
-test('S433 : première visite, « Nantes » propose Nantes (44) d’abord, et Entrée la choisit', async ({ page }) => {
-  await sansTuiles(page)
-  await page.goto('/')
-  await page.getByTestId('depart-une-commune').click()
-  const champ = page.getByTestId('commune-depart')
-  await champ.pressSequentially('Nantes', { delay: 30 })
-  const options = page.getByTestId('depart-commune').getByRole('option')
-  await expect(options.first()).toHaveText('Nantes (44)')
-  await expect(options.first()).toHaveAttribute('aria-selected', 'true')
-  await champ.press('Enter')
-  await expect(page.getByTestId('depart').locator('legend')).toHaveText('Point de départ : Nantes (44)')
+test.describe('sans départ choisi (S488)', () => {
+  test.use({ depart: 'aucun' })
+  test('S433 : première visite, « Nantes » propose Nantes (44) d’abord, et Entrée la choisit', async ({ page }) => {
+    await sansTuiles(page)
+    await page.goto('/')
+    // Le champ est ouvert d'office, sans bouton à toucher (S488).
+    const champ = page.getByTestId('commune-depart')
+    await champ.pressSequentially('Nantes', { delay: 30 })
+    const options = page.getByTestId('depart-commune').getByRole('option')
+    await expect(options.first()).toHaveText('Nantes (44)')
+    await expect(options.first()).toHaveAttribute('aria-selected', 'true')
+    await champ.press('Enter')
+    await expect(page.getByTestId('depart').locator('legend')).toHaveText('Point de départ : Nantes (44)')
+  })
 })

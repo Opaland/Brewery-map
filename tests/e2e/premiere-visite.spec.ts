@@ -3,17 +3,14 @@ import { lireGarde } from './garde'
 import { sansTuiles } from './reseau'
 
 /**
- * S441, Chloé (Lille, géolocalisation refusée) : Brignais n'est que le
- * départ par défaut, et sa commune se choisit là où elle la tape, le champ
- * de recherche.
+ * S441, Chloé (Lille, géolocalisation refusée) : sa commune se choisit là
+ * où elle la tape, le champ de recherche. Ce que l'écran montre avant tout
+ * geste est tenu par `sans-depart.spec.ts` (S488).
  */
+test.use({ depart: 'aucun' })
+
 test.beforeEach(async ({ page }) => {
   await sansTuiles(page)
-})
-
-test('sans départ choisi, la barre du compte dit que Brignais est le départ par défaut (CA1)', async ({ page }) => {
-  await page.goto('/')
-  await expect(page.getByTestId('compte')).toContainText('de Brignais (départ par défaut)')
 })
 
 test('« Lille » tapé dans la recherche : un geste pour en partir (CA2, CA5)', async ({ page }) => {
@@ -99,15 +96,14 @@ test('la réponse tardive du fichier des communes n’écrase pas un geste fait 
   await page.getByTestId('partir-de').click()
   // Le départ change au geste, sans attendre le fichier.
   await expect(page.getByTestId('depart').locator('legend')).toContainText('Point de départ : Lille (59)')
-  await page.getByTestId('revenir-brignais').click()
-  await expect(page.getByTestId('compte')).toContainText('de Brignais')
+  await page.getByTestId('autre-depart').click()
+  await expect(page.getByTestId('depart').locator('legend')).toHaveText('Par où commencer ?')
   const reponse = page.waitForResponse('**/communes/59.json')
   lacher()
   await reponse
   // Laisser à la réponse le temps d'être lue, puis regarder ce qui est gardé et affiché.
   await expect.poll(() => lireGarde(page)).toMatchObject({ depart: { type: 'brignais' } })
-  await expect(page.getByTestId('compte')).toContainText('de Brignais')
-  await expect(page.getByTestId('depart').locator('legend')).not.toContainText('Lille')
+  await expect(page.getByTestId('depart').locator('legend')).toHaveText('Par où commencer ?')
 })
 
 test.describe('position refusée', () => {

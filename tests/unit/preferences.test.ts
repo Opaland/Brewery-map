@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { communesConnues, ORIGINE_DEFAUT } from '../../src/core/origine'
+import { communesConnues, DEPART_BRIGNAIS, ORIGINE_DEFAUT, sansDepart } from '../../src/core/origine'
 import {
   basculerFavori,
   basculerVisite,
@@ -103,6 +103,19 @@ describe('retrouver le point de départ gardé', () => {
     expect(p.depart).toEqual({ type: 'commune', cle: 'Brest|29', nom: 'Brest', lat: 48.39, lon: -4.486 })
     expect(lirePreferences(p).depart).toEqual(p.depart)
     expect(origineDesPreferences(p.depart, COMMUNES)).toEqual(brest)
+  })
+
+  it('S488 CA3 : Brignais choisi se garde comme une commune, et reste un départ au retour', () => {
+    const p = versStockage({ ...PREFERENCES_DEFAUT, depart: DEPART_BRIGNAIS })
+    expect(p.depart.type).toBe('commune')
+    const relu = origineDesPreferences(lirePreferences(p).depart, COMMUNES)
+    expect(relu).toEqual(DEPART_BRIGNAIS)
+    expect(sansDepart(relu)).toBe(false)
+  })
+
+  it('S488 CA3 : rien de gardé, ou « brignais » gardé avant S488 : aucun départ choisi', () => {
+    expect(sansDepart(origineDesPreferences(lirePreferences(undefined).depart, COMMUNES))).toBe(true)
+    expect(sansDepart(origineDesPreferences(lirePreferences({ ...PREFERENCES_DEFAUT, depart: { type: 'brignais' } }).depart, COMMUNES))).toBe(true)
   })
 
   it('un point de commune hors de la Terre est refusé', () => {
