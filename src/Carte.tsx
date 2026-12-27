@@ -363,11 +363,25 @@ export default function Carte({
         }
         actifs.set(cle, new Marker({ element: el }).setLngLat([lon, lat]).addTo(map))
       }
+      // Un marqueur retiré avec le focus (un groupe qu'on vient d'ouvrir) le
+      // rendait à `body`, en haut de la page (Inès, #474) : il passe au plus
+      // proche, ou à la carte s'il n'en reste aucun (S647).
+      let perdu: { x: number; y: number } | undefined
       for (const [cle, marqueur] of actifs) {
         if (!vus.has(cle)) {
+          if (marqueur.getElement() === document.activeElement) perdu = map.project(marqueur.getLngLat())
           marqueur.remove()
           actifs.delete(cle)
         }
+      }
+      if (perdu !== undefined) {
+        const { x, y } = perdu
+        const ecart = (m: Marker) => {
+          const p = map.project(m.getLngLat())
+          return Math.hypot(p.x - x, p.y - y)
+        }
+        const proche = [...actifs.values()].sort((a, b) => ecart(a) - ecart(b))[0]
+        ;(proche?.getElement() ?? map.getCanvas()).focus({ preventScroll: true })
       }
       marquerGroupes.current()
     }

@@ -101,12 +101,11 @@ test.describe('S646 : deux rangées', () => {
       await page.setViewportSize({ width: largeur, height: 844 })
       await ouvrir(page, 'georges', NOM)
       await page.addStyleTag({ content: `html { font-size: ${taille} !important }` })
-      const cadre = await page.getByTestId('fiche-actions').boundingBox()
-      if (cadre === null) throw new Error('rangée absente')
       const b = await boites(page)
       for (const [i, x] of b.entries()) {
         expect(x.deborde, String(i)).toBe(false)
-        expect(x.droite, String(i)).toBeLessThanOrEqual(Math.ceil(cadre.x + cadre.width))
+        // À la largeur posée : la rangée, elle, s'élargit avec ce qui déborde (§1bis).
+        expect(x.droite, String(i)).toBeLessThanOrEqual(largeur)
         expect(Math.min(x.droite - x.gauche, x.bas - x.haut), String(i)).toBeGreaterThanOrEqual(44)
         const avant = b[i - 1]
         if (i > 0) expect(x.haut >= avant.bas || (x.haut === avant.haut && x.gauche >= avant.droite), String(i)).toBe(true)

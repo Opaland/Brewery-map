@@ -3634,3 +3634,7 @@ Le crochet criait « EN ÉCHEC » dès qu'un des trois derniers runs de `main` �
 ## S646 — Les actions de la fiche sur deux rangées *(27/12, #473)*
 
 À 390 px, cinq actions prenaient quatre rangées, 200 px avant la première information. « Y aller » et « Appeler » restent des boutons larges ; site, favori, visite et partage deviennent des tuiles, l'icône au-dessus du mot : 145 px. Dernier reste de l'audit design sur les boutons.
+
+## S647 — Au clavier, ouvrir un groupe de la carte garde le focus *(27/12, #474)*
+
+Entrée sur un groupe zoomait, le marqueur disparaissait et le focus retombait en haut de la page. Il passe maintenant au marqueur le plus proche.
