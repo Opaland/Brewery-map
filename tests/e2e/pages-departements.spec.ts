@@ -271,3 +271,17 @@ test('S617 (#49) : « Quoi de neuf ? » mène aux nouveautés du mois ; axe, 320
   await page.locator('main .liste a').first().click()
   await expect(page).toHaveURL(/brasseries\/[^/]+\/$/)
 })
+
+test('S660 : l’index par région, et les voisins d’un département ; axe, sans débordement', async ({ page }) => {
+  await page.goto('/departements/')
+  await expect(page.getByRole('heading', { level: 2, name: /^Bretagne/ })).toBeVisible()
+  for (const adresse of ['/departements/', '/departements/29/']) {
+    await page.goto(adresse)
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(page.viewportSize()?.width ?? 0)
+    const r = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze()
+    expect(r.violations.map((v) => v.id)).toEqual([])
+  }
+  await expect(page.getByRole('heading', { level: 2, name: 'Ailleurs en région Bretagne' })).toBeVisible()
+  await page.getByRole('link', { name: 'Morbihan (56)' }).click()
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Brasseries artisanales : Morbihan (56)')
+})

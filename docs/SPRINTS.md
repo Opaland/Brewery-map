@@ -3764,6 +3764,14 @@ Le bloc du départ passe de 234 à 76 px au plus une fois le choix fait. « Auto
 
 `nouveautes/` liste les arrivées, les fermetures, les déménagements et les catégories établies ou corrigées, par région puis par commune ; une page par mois depuis octobre. Tout vient des lots et de leurs accords, lus au build : aucune saisie à tenir à jour. Écarté : un écran dans l'application, qui pèserait sur le premier chargement.
 
+## S618 — « Ouvert », « Boire sur place », « Acheter » *(27/12, #465, #347)*
+
+Les deux questions de qui sort étaient dans un repli fermé. Trois pastilles au-dessus de la liste y répondent, dans la place gagnée par S642. Les deux raccourcis de S400 quittent le repli ; les cases et « Quand ? » y restent.
+
 ## S619 — Une porte trop longue refuse le commit *(27/12)*
 
 La porte dépasse dix minutes, le délai du crochet : Claude Code laissait alors passer le commit, sans verdict. S617 est parti ainsi avec cinq tests rouges (un lien haut de 36 px au lieu de 44), corrigés ici. Le crochet se coupe maintenant de lui-même avant ce délai, et refuse.
+
+## S660 — Les départements, région par région *(27/12, #466)*
+
+La liste des 94 départements est rangée par région, avec le nombre de brasseries de chacune ; la page d'un département finit par les autres de sa région.

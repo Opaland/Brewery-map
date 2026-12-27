@@ -11,6 +11,7 @@ import { dateDesDonnees, DOSSIER_DES_DONNEES } from '../src/core/donnees-ouverte
 import { formaterCreneaux, JOURS, libellePeriode, phraseFermeture, type Bloc } from '../src/core/horaires.ts'
 import { ADRESSE_PUBLIQUE, cheminDeBrasserie, gabaritDePage, identifiantDAdresse, pastilleDeCategorie } from '../src/core/pages.ts'
 import { lienDeFiche } from '../src/core/partage.ts'
+import { regionDe } from '../src/core/regions.ts'
 import type { Brasserie } from '../src/core/schema.ts'
 
 /**
@@ -169,7 +170,19 @@ function sommaireDesCommunes(communes: ReadonlyMap<string, readonly Brasserie[]>
   return `<details class="sommaire" id="${ANCRE_DU_SOMMAIRE}">\n<summary>Aller à une commune (${String(communes.size)})</summary>\n<ul class="colonnes">\n${liens.join('\n')}\n</ul>\n</details>`
 }
 
-function pageDuDepartement(code: string, fiches: readonly Brasserie[]): Page {
+/** Une liste de départements, chacun avec son nombre de brasseries ; `vers` précède le code dans l'adresse. */
+function listeDesDepartements(groupes: readonly (readonly [string, readonly Brasserie[]])[], vers: string): string {
+  const lignes = groupes.map(([code, g]) => `<li><a href="${vers}${code}/">${echapper(nomDuDepartement(code))}</a> <span class="douce">· ${String(g.length)}</span></li>`)
+  return `<ul class="colonnes">\n${lignes.join('\n')}\n</ul>`
+}
+
+/** Les autres départements de la région (S660) ; rien quand il n'y en a pas. */
+function ailleursEnRegion(code: string, groupes: ReadonlyMap<string, readonly Brasserie[]>): string {
+  const autres = [...groupes].filter(([c]) => c !== code && regionDe(c) === regionDe(code))
+  return autres.length === 0 ? '' : `<h2>Ailleurs en région ${echapper(regionDe(code))}</h2>\n${listeDesDepartements(autres, '../')}`
+}
+
+function pageDuDepartement(code: string, fiches: readonly Brasserie[], groupes: ReadonlyMap<string, readonly Brasserie[]>): Page {
   const nom = nomDuDepartement(code)
   const communes = new Map<string, Brasserie[]>()
   for (const b of fiches) communes.set(b.c, [...(communes.get(b.c) ?? []), b])
@@ -189,6 +202,7 @@ function pageDuDepartement(code: string, fiches: readonly Brasserie[]): Page {
           communes.size < SEUIL_DU_SOMMAIRE ? '' : `\n<p class="douce"><a href="#${ANCRE_DU_SOMMAIRE}">Revenir à la liste des communes</a></p>`
         }\n</section>`,
     ),
+    ailleursEnRegion(code, groupes),
   ]
     .filter((l) => l !== '')
     .join('\n')
@@ -222,14 +236,17 @@ function pageDuDepartement(code: string, fiches: readonly Brasserie[]): Page {
 
 function pageIndex(groupes: ReadonlyMap<string, readonly Brasserie[]>): Page {
   const total = [...groupes.values()].reduce((s, g) => s + g.length, 0)
-  const lignes = [...groupes.entries()].map(
-    ([code, fiches]) => `<li><a href="${code}/">${echapper(nomDuDepartement(code))}</a> <span class="douce">· ${String(fiches.length)}</span></li>`,
-  )
+  // Par région (S660, #466) : 94 lignes d'affilée ne se parcouraient pas.
+  const regions = new Map<string, [string, readonly Brasserie[]][]>()
+  for (const [code, fiches] of groupes) regions.set(regionDe(code), [...(regions.get(regionDe(code)) ?? []), [code, fiches]])
+  const parRegion = [...regions]
+    .sort(([a], [b]) => a.localeCompare(b, 'fr'))
+    .map(([nom, liste]) => `<h2>${echapper(nom)} <span class="douce">· ${String(liste.reduce((n, [, g]) => n + g.length, 0))}</span></h2>\n${listeDesDepartements(liste, '')}`)
   const corps = [
     '<h1>Les brasseries artisanales, département par département</h1>',
     `<p>${String(total)} brasseries dans ${String(groupes.size)} départements. Pour chacune, Mousse de Poche dit si l’on peut y acheter, y boire sur place, ou si ce n’est pas encore établi.</p>`,
     '<p><a class="bouton" href="../">Voir la carte et ce qui est ouvert maintenant</a></p>',
-    `<ul class="colonnes">\n${lignes.join('\n')}\n</ul>`,
+    ...parRegion,
     `<p class="douce"><a href="../${DOSSIER_DE_LA_COUVERTURE}/">Ce que la carte sait, département par département</a> : pour combien de brasseries les horaires, le téléphone et les bières sont connus.</p>`,
   ].join('\n')
   return {
@@ -252,7 +269,7 @@ function derniereVerification(fiches: readonly Brasserie[]): string | undefined 
 /** Les pages et le plan du site, d'après les fiches : une fonction pure, que les tests lisent sans build. */
 export function pagesDepartements(fiches: readonly Brasserie[], nouveautes: readonly { loc: string }[] = []): Page[] {
   const groupes = parDepartement(fiches)
-  const pages = [pageIndex(groupes), ...[...groupes.entries()].map(([code, g]) => pageDuDepartement(code, g))]
+  const pages = [pageIndex(groupes), ...[...groupes.entries()].map(([code, g]) => pageDuDepartement(code, g, groupes))]
   const adresses = [
     { loc: ORIGINE_PUBLIEE, date: derniereVerification(fiches) },
     { loc: `${ORIGINE_PUBLIEE}${DOSSIER}/`, date: derniereVerification(fiches) },

@@ -82,9 +82,9 @@ test('CA5 : « Quand ? » est un groupe de boutons radio, « Peu importe » par 
     await page.getByTestId('moment').evaluate((m) => {
       const avant = (e: Element | null) => e !== null && (m.compareDocumentPosition(e) & Node.DOCUMENT_POSITION_PRECEDING) !== 0
       const apres = (e: Element | null) => e !== null && (m.compareDocumentPosition(e) & Node.DOCUMENT_POSITION_FOLLOWING) !== 0
-      return [avant(document.querySelector('[data-testid="departement"]')), apres(document.querySelector('[data-testid="raccourci-surPlace"]')), apres(document.querySelector('[data-testid="categorie-1"]'))]
+      return [avant(document.querySelector('[data-testid="departement"]')), apres(document.querySelector('[data-testid="categorie-1"]'))]
     }),
-  ).toEqual([true, true, true])
+  ).toEqual([true, true])
   // Sans moment : la liste d'avant, sans titre de groupe.
   await expect(page.getByTestId('liste').getByRole('heading')).toHaveCount(0)
   await expect(page.getByTestId('compte-moment')).toHaveCount(0)

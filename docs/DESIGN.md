@@ -178,6 +178,9 @@ Six pas : marges, retraits et écarts n'écrivent pas de longueur en dur, sauf
   liste), « Favori », « Visitée le… », la note en entier. « Voir la fiche »
   à côté du nom, en bas de l'entrée quand la place manque ; en dernier dans
   l'ordre de lecture. Fermées définitivement en dernier. Dessous : partage, tournée, ce qui est gardé.
+- **Filtres rapides** (S618) : « Ouvert », « Boire sur place », « Acheter »,
+  hors du repli, sur une rangée dès 360 px ; plein à l'encre quand actif.
+  « Ouvert » est le « Maintenant » de « Quand ? », pas un second réglage.
 - **Quand ?** (S487) : en tête de « Plus de filtres », les mêmes puces, en
   ligne qui se replie ; ce sont de vrais boutons radio, le choix se dit par
   le bord à l'encre. Avec un moment, la liste porte un titre par groupe

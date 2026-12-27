@@ -272,3 +272,35 @@ describe('S490 (#511) : « Pas de vente » sur la page d’un département', () 
   })
 })
 
+
+describe('S660 : région par région', () => {
+  const index = PAGES.find((p) => p.chemin === 'departements/index.html')?.contenu ?? ''
+  const page = (code: string) => PAGES.find((p) => p.chemin === `departements/${code}/index.html`)?.contenu ?? ''
+
+  it('CA1 : un titre par région, dans l’ordre, avec son compte ; chaque département une fois, sous la sienne', () => {
+    const regions = [...index.matchAll(/<h2>([^<]+) <span class="douce">· (\d+)<\/span><\/h2>\n<ul class="colonnes">\n(.*?)\n<\/ul>/gs)]
+    const noms = regions.map((r) => r[1])
+    expect(noms.length).toBeGreaterThan(10)
+    expect(noms).toEqual([...noms].sort((a, b) => a.localeCompare(b, 'fr')))
+    for (const [, nom, n, liste = ''] of regions) {
+      const comptes = [...liste.matchAll(/· (\d+)<\/span>/g)].map((m) => Number(m[1]))
+      expect(Number(n), nom).toBe(comptes.reduce((s, x) => s + x, 0))
+    }
+    const codes = regions.flatMap((r) => [...r[3].matchAll(/<a href="([^/]+)\/">/g)].map((m) => m[1]))
+    expect([...codes].sort()).toEqual(PAGES.map((p) => /^departements\/([^/]+)\/index/.exec(p.chemin)?.[1]).filter((c) => c !== undefined).sort())
+    expect(regions.find((r) => r[1] === 'Bretagne')?.[3]).toContain('Finistère (29)')
+  })
+
+  it('CA2 : un département mène aux autres de sa région, pas à lui-même ni ailleurs', () => {
+    const bloc = (code: string) => /<h2>Ailleurs en région [^<]+<\/h2>\n<ul class="colonnes">.*?<\/ul>/s.exec(page(code))?.[0] ?? ''
+    expect(bloc('29')).toContain('<h2>Ailleurs en région Bretagne</h2>')
+    expect([...bloc('29').matchAll(/href="\.\.\/([^/]+)\/"/g)].map((m) => m[1])).toEqual(['22', '35', '56'])
+  })
+
+  it('CA2 : seul de sa région, pas de titre sans liste', () => {
+    const rhone = FICHES.filter((b) => b.d === '69')
+    const seule = pagesDepartements(rhone).find((p) => p.chemin === 'departements/69/index.html')?.contenu ?? ''
+    expect(seule).toContain('<h1>')
+    expect(seule).not.toContain('Ailleurs en région')
+  })
+})
