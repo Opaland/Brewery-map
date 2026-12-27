@@ -46,7 +46,8 @@ Application 100 % côté client : pas de serveur, pas de compte, pas de
 télémétrie. La position sert à calculer les distances dans le navigateur, et
 ce site ne l'envoie à personne. Ce qui part sur le réseau : les images de la
 carte (OpenStreetMap voit la zone affichée), et la liste des communes de la
-région du point de départ (de toute la France avec « Autour de moi »),
+région du point de départ (de toute la France avec « Autour de moi », ou tant qu'aucun départ
+n'est choisi),
 demandée à ce site (GitHub Pages, qui voit l'adresse IP comme tout site). Le détail est dans
 l'application, sous « Votre position reste dans cet appareil ».
 

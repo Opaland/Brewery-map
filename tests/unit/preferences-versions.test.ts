@@ -11,7 +11,7 @@ const lu = (f: string) => JSON.parse(readFileSync(`tests/unit/fixtures/${f}`, 'u
 
 describe('les formes gardées restent lues (S238)', () => {
   it('v1 actuelle : relue à l’identique', () => {
-    // Le témoin date d'avant S350 : « seulement visitées ou notées » y manque, et
+    // Le témoin date d'avant S350 : « seulement visitées ou avec ma note » y manque, et
     // prend son défaut sans rien perdre du reste.
     // Gardé en v1 : relu en version courante. Ses catégories ([1, 2, 3])
     // n'étaient pas toutes cochées : la 4 (S368) n'est pas ajoutée.

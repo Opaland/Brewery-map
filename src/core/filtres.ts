@@ -20,7 +20,7 @@ export interface EtatFiltres {
   sansOsm: boolean
   /** « Seulement les pas encore visitées » (S35). */
   pasVisitees?: boolean
-  /** « Seulement les brasseries visitées ou notées » (S350). */
+  /** « Seulement les brasseries visitées ou avec ma note » (S350). */
   carnetSeulement?: boolean
   /** « Quand ? » (S487) : le moment choisi ; absent = peu importe. */
   quand?: Moment['quand']
@@ -99,7 +99,7 @@ export function filtresActifs(f: EtatFiltres): string[] {
   if (f.favorisSeulement) actifs.push(t('seulement mes favoris'))
   if (f.sansOsm) actifs.push(t('sans OpenStreetMap'))
   if (f.pasVisitees === true) actifs.push(t('pas encore visitées'))
-  if (f.carnetSeulement === true) actifs.push(t('seulement visitées ou notées'))
+  if (f.carnetSeulement === true) actifs.push(t('seulement visitées ou avec ma note'))
   if (f.quand !== undefined) actifs.push(t('quand : {moment}', { moment: nomDuMoment(f.quand) }))
   return actifs
 }
@@ -126,12 +126,12 @@ export function resumeDesFiltres(f: EtatFiltres, nbFavoris: number): string {
 /**
  * Ce que la case OpenStreetMap décochée cache du carnet, quand une partie
  * seulement en est cachée (S385, Bernard : on croyait les autres perdues).
- * Dit à la place de « (visitées ou notées) », avec le geste qui les rend
+ * Dit à la place de « (visitées ou avec ma note) », avec le geste qui les rend
  * (revue de Bernard). Le carnet entièrement caché a sa propre phrase (S357).
  */
 export function phraseCarnetCacheParOsm(n: number): string {
-  if (n <= 0) return t('(visitées ou notées)')
+  if (n <= 0) return t('(visitées ou avec ma note)')
   return n === 1
-    ? t('(visitées ou notées, plus 1 cachée : cochez OpenStreetMap dans « Plus de filtres »)')
-    : t('(visitées ou notées, plus {n} cachées : cochez OpenStreetMap dans « Plus de filtres »)', { n })
+    ? t('(visitées ou avec ma note, plus 1 cachée : cochez OpenStreetMap dans « Plus de filtres »)')
+    : t('(visitées ou avec ma note, plus {n} cachées : cochez OpenStreetMap dans « Plus de filtres »)', { n })
 }

@@ -1,6 +1,6 @@
 import type { Page } from '@playwright/test'
 import { expect, test } from './position'
-import { attendreSuite, choisirCommune, sansTuiles, versLaListe, versLeCarnet } from './reseau'
+import { attendreSuite, sansTuiles, versLeCarnet } from './reseau'
 
 /**
  * S502 (#523) — « Mon carnet » aide à choisir où retourner : l'état du
@@ -34,19 +34,24 @@ test('CA1 : l’entrée dit l’état du moment, avec les mots de la liste', asy
   await expect(page.getByTestId('carnet-etat')).toHaveText(dit)
 })
 
-test('CA2, CA3 : sans départ choisi, par nom et sans distance ; avec un départ, la plus proche d’abord', async ({ page }) => {
+test('CA2 : avec un départ, la plus proche d’abord, chacune avec sa distance', async ({ page }) => {
   await carnetAvec(page, ['Caribrew', 'Ninkasi Brignais'])
-  await versLeCarnet(page)
-  expect(await nomsDuCarnet(page)).toEqual(['Caribrew', 'Ninkasi Brignais'])
-  await expect(page.getByTestId('carnet-distance')).toHaveCount(0)
-  await expect(page.getByTestId('carnet-resume')).toHaveText('2 brasseries · 2 favorites · par ordre alphabétique')
-
-  await versLaListe(page)
-  await choisirCommune(page, 'Brignais', 'Brignais (69)')
   await versLeCarnet(page)
   expect(await nomsDuCarnet(page)).toEqual(['Ninkasi Brignais', 'Caribrew'])
   await expect(page.getByTestId('carnet-distance')).toHaveText(['moins de 1 km', '≈ 5 km'])
   await expect(page.getByTestId('carnet-resume')).toHaveText('2 brasseries · 2 favorites · la plus proche d’abord, depuis Brignais (69)')
+})
+
+test.describe('sans départ choisi', () => {
+  test.use({ depart: 'aucun' })
+  test('CA3 : par nom, sans aucune distance', async ({ page }) => {
+    await carnetAvec(page, ['Ninkasi Brignais', 'Caribrew'])
+    // Le carnet est replié sous « Par où commencer ? » (S488).
+    await page.getByTestId('accueil-carnet').locator('summary').first().click()
+    expect(await nomsDuCarnet(page)).toEqual(['Caribrew', 'Ninkasi Brignais'])
+    await expect(page.getByTestId('carnet-distance')).toHaveCount(0)
+    await expect(page.getByTestId('carnet-resume')).toHaveText('2 brasseries · 2 favorites · par ordre alphabétique')
+  })
 })
 
 test('CA5 : « Voir la fiche » à côté du nom à 390 px, dessous à 320 px et 200 % ; rien ne déborde', async ({ page }) => {

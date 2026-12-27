@@ -71,7 +71,7 @@ const CHAMPS = {
   avecOsm: z.boolean(),
   /** « Seulement les pas encore visitées » (S35). */
   pasVisitees: z.boolean(),
-  /** « Seulement les brasseries visitées ou notées » (S350, A26). */
+  /** « Seulement les brasseries visitées ou avec ma note » (S350, A26). */
   carnetSeulement: z.boolean(),
   /** Le thème au choix (S45) : celui du système, ou forcé. */
   theme: z.enum(['auto', 'clair', 'sombre']),
@@ -197,7 +197,7 @@ export function lirePreferences(brut: unknown): Preferences {
 }
 
 /**
- * Le carnet (S350) : les brasseries visitées ou notées, chacune une fois.
+ * Le carnet (S350) : les brasseries visitées ou avec ma note, chacune une fois.
  * Une seule définition, pour le filtre et pour les orphelins (CLAUDE.md §4).
  */
 export function nomsDuCarnet(visites: readonly Visite[], notes: readonly Note[]): Set<string> {

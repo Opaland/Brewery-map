@@ -111,19 +111,19 @@ describe('pas encore visitées (S35)', () => {
   })
 })
 
-describe('seulement visitées ou notées (S350)', () => {
+describe('seulement visitées ou avec ma note (S350)', () => {
   it('se nomme parmi les filtres actifs', () => {
     expect(
       filtresActifs({ categories: [...ORDRE_CATEGORIES], favorisSeulement: false, sansOsm: false, carnetSeulement: true }),
-    ).toEqual(['seulement visitées ou notées'])
+    ).toEqual(['seulement visitées ou avec ma note'])
   })
 })
 
 describe('carnet en partie caché par la couche OSM (S385, Bernard)', () => {
   it('dit combien de brasseries du carnet la case OSM décochée cache, et rien quand aucune', () => {
-    expect(phraseCarnetCacheParOsm(0)).toBe('(visitées ou notées)')
-    expect(phraseCarnetCacheParOsm(1)).toBe('(visitées ou notées, plus 1 cachée : cochez OpenStreetMap dans « Plus de filtres »)')
-    expect(phraseCarnetCacheParOsm(3)).toBe('(visitées ou notées, plus 3 cachées : cochez OpenStreetMap dans « Plus de filtres »)')
+    expect(phraseCarnetCacheParOsm(0)).toBe('(visitées ou avec ma note)')
+    expect(phraseCarnetCacheParOsm(1)).toBe('(visitées ou avec ma note, plus 1 cachée : cochez OpenStreetMap dans « Plus de filtres »)')
+    expect(phraseCarnetCacheParOsm(3)).toBe('(visitées ou avec ma note, plus 3 cachées : cochez OpenStreetMap dans « Plus de filtres »)')
   })
   it('en anglais', () => {
     choisirLangue('en')

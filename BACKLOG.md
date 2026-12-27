@@ -161,7 +161,7 @@ Demande de Cédric du 06/11 : chaque matin, la routine « Région du jour » (7 
 
 ## Revue du 22/10 (S350, persona Bernard)
 
-- **La case « Seulement les brasseries visitées ou notées » (S501 ; « Seulement mon carnet » avant) ne se découvre pas** : elle est
+- **La case « Seulement les brasseries visitées ou avec ma note » (S501 ; « Seulement mon carnet » avant) ne se découvre pas** : elle est
   repliée sous « Plus de filtres » sur téléphone, et rien dans la fiche
   (après « J'y suis allé·e » ou la note) n'y renvoie. Un indice dans la
   fiche serait le complément minimal ; Cédric a choisi la case, pas un
@@ -595,6 +595,17 @@ Le détail et les preuves sont dans `docs/REVUE-ENSEMBLE.md`.
 - **Question à Cédric** (Bernard) : une fiche fermée montre encore « À confirmer » et « Rien n'établit encore ce qu'on peut y faire », qui laissent croire que la fermeture n'est pas sûre : (a) les masquer sur une fiche fermée, (b) retirer seulement la phrase, (c) ne rien changer.
 - La partie « Y aller » d'une fiche fermée ne rappelle pas la fermeture (Bernard).
 - Texte à 130 % sur 320 px : la ligne « Fermée » fait défiler l'aperçu de la carte de l'intérieur (234 px pour 224), mesuré dans un Chromium émulé (Bernard).
+
+## Restes de S488 (sans départ choisi)
+
+- **Fiches d'Auvergne-Rhône-Alpes embarquées dans le premier écran** (S294) : la première visite ne les montre plus. À retirer ou à garder pour qui revient à Lyon ; les textes « Chargement des fiches des autres régions… » en dépendent. Mesure : `docs/PREMIER-ECRAN.md`, S488.
+- **« près de Lyon » ne trouve rien** (Marie) : la recherche prend « près » et « de » pour des mots de nom. Proposer « Partir de Lyon », ou ignorer ces mots.
+- **Un mot trop large sans départ** (Marie) : « Brasserie » rend 849 lignes par ordre alphabétique, sans inviter à choisir un départ.
+- À 320 px, une recherche sans départ laisse le bloc « Par où commencer ? » au-dessus de la liste : seule la barre du compte se voit (Marie).
+- **Le lendemain, un département parcouru est oublié** : l'écran redevient « Par où commencer ? » (Marie).
+- « Brasserie 767 » (Lyon) : sa note dit « établissement fermé », sans statut fermé ; à relire avec sa source (Marie).
+- Le GIF du README (`parcours.gif`) montre encore l'ancien accueil : l'enregistrement vidéo demande un `ffmpeg` de Playwright absent du conteneur cloud (#494) ; les autres captures sont refaites.
+- Non sondé : lecteur d'écran réel, deux onglets sur l'écran d'accueil.
 
 ## Restes de S487 (#468, sélecteur de moment)
 

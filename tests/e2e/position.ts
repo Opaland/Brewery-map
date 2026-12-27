@@ -17,7 +17,39 @@ function ecritures(x: number): string[] {
   return [...new Set([x.toFixed(3), tronque.toFixed(3)])]
 }
 
-export const test = base.extend<{ gardePosition: undefined }>({
+/**
+ * Le départ que la fixture pose avant chaque test (S488). Depuis S488, sans
+ * départ choisi, l'écran ne montre que « Par où commencer ? » : les tests
+ * qui regardent la liste, la carte ou les filtres partent de Brignais,
+ * **choisi** comme une commune, ce que fait le bouton « Partir de Brignais
+ * (69) ». Mêmes valeurs que `DEPART_BRIGNAIS` (`src/core/origine.ts`),
+ * tenues d'accord par `tests/unit/e2e-fixture.test.ts` (§4ter).
+ */
+export const DEPART_DES_TESTS = { type: 'commune', cle: 'Brignais|69', nom: 'Brignais', lat: 45.6745, lon: 4.7545 } as const
+
+export const test = base.extend<{ gardePosition: undefined; depart: 'brignais' | 'aucun'; departPose: undefined }>({
+  /** `test.use({ depart: 'aucun' })` : la première visite, sans départ choisi. */
+  depart: ['brignais', { option: true }],
+  departPose: [
+    async ({ page, depart }, use) => {
+      if (depart === 'brignais') {
+        // Posé à la création de la base seulement, dans sa transaction de
+        // création : avant que la page ne l'ouvre, et jamais par-dessus ce
+        // qu'un test a gardé ensuite (un rechargement ne le réécrit pas).
+        await page.addInitScript((garde) => {
+          const req = indexedDB.open('mousse-de-poche', 1)
+          req.onupgradeneeded = () => {
+            req.result.createObjectStore('reglages').put(garde, 'preferences')
+          }
+          req.onsuccess = () => {
+            req.result.close()
+          }
+        }, { version: 2, depart: DEPART_DES_TESTS })
+      }
+      await use(undefined)
+    },
+    { auto: true },
+  ],
   gardePosition: [
     async ({ page, geolocation }, use) => {
       const positions: Coordonnees[] = geolocation === undefined ? [] : [geolocation]

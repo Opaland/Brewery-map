@@ -21,6 +21,8 @@ const VIDEO = join(SORTIE, 'video-brute')
 
 async function attendreListe(page: Page): Promise<void> {
   await page.goto(URL_APP)
+  // Sans départ choisi, l'écran ne montre que « Par où commencer ? » (S488).
+  await page.getByTestId('partir-de-brignais').click()
   await page.getByTestId('liste').getByRole('listitem').first().waitFor()
 }
 
@@ -86,10 +88,10 @@ async function parcours(navigateur: Browser): Promise<void> {
     recordVideo: { dir: VIDEO, size: { width: 412, height: 839 } },
   })
   const page = await contexte.newPage()
-  await attendreListe(page)
+  // La première visite, telle quelle : « Par où commencer ? » seul (S488).
+  await page.goto(URL_APP)
+  await page.getByTestId('partir-de-brignais').waitFor()
   await page.waitForTimeout(800)
-  // Le champ de la commune est replié derrière « Une commune » (S401).
-  await page.getByTestId('depart-une-commune').click()
   const champ = page.getByTestId('commune-depart')
   await champ.scrollIntoViewIfNeeded()
   await champ.pressSequentially('villefranche', { delay: 90 })

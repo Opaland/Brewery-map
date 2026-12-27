@@ -10,6 +10,7 @@ import {
   plusProche,
   rechercher,
   rechercherPartout,
+  sansDepartNiRecherche,
   videAussiSans,
   videParLeTexte,
   raisonsDEcart,
@@ -380,7 +381,7 @@ describe('S487 CA4 : les autres, en trois groupes, puis par distance', () => {
   it('sans moment : l’ordre d’avant, par la distance seule, et aucun groupe', () => {
     const rendus = rechercher(fiches, base)
     expect(rendus.map((r) => r.brasserie.n).slice(0, 3)).toEqual(expect.arrayContaining(['Inconnue proche', 'Fermée samedi', 'À confirmer fermée']))
-    expect(rendus.map((r) => r.distanceKm)).toEqual([...rendus.map((r) => r.distanceKm)].sort((x, y) => x - y))
+    expect(rendus.map((r) => r.distanceKm)).toEqual([...rendus.map((r) => r.distanceKm ?? NaN)].sort((x, y) => x - y))
     expect(rendus).toHaveLength(fiches.length)
     expect(rendus.every((r) => !('groupe' in r))).toBe(true)
   })
@@ -446,7 +447,7 @@ describe('S301, revue adverse', () => {
   })
 
   it('S350 : un favori hors du carnet le dit', () => {
-    expect(libelleRaison({ type: 'hors-carnet' })).toBe('ni visitée ni notée')
+    expect(libelleRaison({ type: 'hors-carnet' })).toBe('sans visite ni note')
   })
 
   it('hors du mode « seulement », le texte tapé et le département choisi ne sont pas signalés seuls', () => {
@@ -565,7 +566,7 @@ describe('parcourir par département (S27, idée vue sur biere-tourisme.fr)', ()
     })
     expect(r.length).toBeGreaterThan(0)
     expect(r.every((x) => x.brasserie.d === '73')).toBe(true)
-    expect(r.some((x) => x.distanceKm > 5)).toBe(true)
+    expect(r.some((x) => (x.distanceKm ?? 0) > 5)).toBe(true)
     expect(rechercherPartout({ texte: '', departement: '73' })).toBe(true)
   })
 
@@ -797,5 +798,58 @@ describe('videParLeTexte', () => {
   })
   it('un département sans aucune fiche : rien à dire du texte', () => {
     expect(videParLeTexte(TOUTES, { ...base, departement: 'ZZ', texte: 'zzzzqx' })).toBe(false)
+  })
+})
+
+describe('S488 : sans départ choisi', () => {
+  const sans = { ...base, origine: undefined, rayonKm: 5 }
+
+  it('CA1 : « sans départ ni rien de cherché » se dit par une seule fonction', () => {
+    expect(sansDepartNiRecherche(sans)).toBe(true)
+    // Une ponctuation seule ne cherche rien (revue globale S22).
+    expect(sansDepartNiRecherche({ ...sans, texte: ' - ' })).toBe(true)
+    expect(sansDepartNiRecherche({ ...sans, texte: 'ninkasi' })).toBe(false)
+    expect(sansDepartNiRecherche({ ...sans, departement: '69' })).toBe(false)
+    expect(sansDepartNiRecherche({ ...sans, seulement: new Set<string>() })).toBe(false)
+    expect(sansDepartNiRecherche({ ...sans, carnet: new Set<string>() })).toBe(false)
+    expect(sansDepartNiRecherche(base)).toBe(false)
+  })
+
+  it('CA2 : sans départ ni rien de cherché, la recherche ne rend rien', () => {
+    expect(rechercher(TOUTES, sans)).toEqual([])
+  })
+
+  it('CA2 : un département sans départ : par nom, sans distance, sans rayon', () => {
+    const dep = TOUTES[0]?.d ?? ''
+    const r = rechercher(TOUTES, { ...sans, departement: dep })
+    const attendus = fichesEnActivite(TOUTES)
+      .filter((b) => b.d === dep)
+      .map((b) => b.n)
+      .sort((a, b) => a.localeCompare(b, 'fr'))
+    expect(attendus.length).toBeGreaterThan(1)
+    expect(r.map((x) => x.brasserie.n)).toEqual(attendus)
+    expect(r.every((x) => x.distanceKm === undefined)).toBe(true)
+    // L'ordre par nom n'est pas celui des distances : sinon ce test ne prouverait rien (§1).
+    const parDistance = rechercher(TOUTES, { ...base, departement: dep }).map((x) => x.brasserie.n)
+    expect(parDistance).not.toEqual(attendus)
+  })
+
+  it('CA2 : les favoris seuls, sans départ, viennent tous, à toute distance', () => {
+    const noms = new Set(fichesEnActivite(TOUTES).map((b) => b.n))
+    expect(rechercher(TOUTES, { ...sans, seulement: noms })).toHaveLength(noms.size)
+  })
+
+  it('CA2 : sans départ, aucune raison d’écart ne parle de distance', () => {
+    for (const b of TOUTES) expect(raisonsDEcart(b, sans).map((r) => r.type)).not.toContain('distance')
+  })
+
+  it('CA2 : avec un moment, par nom dans chaque groupe', () => {
+    const moment: Moment = { quand: 'sam', jour: { cle: 'sam', mmjj: '10-24', annee: 2026 } }
+    const r = rechercher(TOUTES, { ...sans, departement: TOUTES[0]?.d ?? '', moment })
+    const rangs = r.map((x) => x.groupe)
+    for (const g of new Set(rangs)) {
+      const noms = r.filter((x) => x.groupe === g).map((x) => x.brasserie.n)
+      expect(noms).toEqual([...noms].sort((a, b) => a.localeCompare(b, 'fr')))
+    }
   })
 })

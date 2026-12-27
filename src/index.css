@@ -263,6 +263,9 @@ a { color: inherit; }
   font: 600 var(--taille-1) var(--font-sans);
 }
 
+/* Sans départ choisi (S488), le repère n'est pas peint. */
+.marqueur-origine[hidden] { display: none; }
+
 .marqueur-origine {
   width: 14px;
   height: 14px;
@@ -571,6 +574,11 @@ summary { display: list-item; min-height: 44px; padding: var(--espace-6) 0; line
 /* Rien de choisi : le bloc s'annonce comme la première étape (S21). */
 /* À l'encre : au cuivre, il avait le dessin d'un champ au focus (S454). */
 .depart-a-choisir { border: 1px solid var(--encre); }
+/* « Par où commencer ? » seul (S488) : une colonne, pas les trois des filtres. */
+.page .filtres-accueil { columns: auto; max-width: 42rem; }
+.annonce-accueil { margin: 0; }
+/* Ce qui vient d'être fait (« tout effacer ») se lit sans défiler (S495). */
+.annonce-accueil:not(:empty) { position: sticky; bottom: 0; z-index: 2; padding: var(--espace-4) 0; font-weight: 600; background: var(--papier); border-top: 1px solid var(--gris-vert-clair); }
 .depart-a-choisir legend { font-size: var(--taille-4); }
 
 /* Boutons (S463, #473) : trois allures, chacune écrite une fois.
@@ -1034,14 +1042,14 @@ input[type='search']::-webkit-search-cancel-button {
 .page[data-ecran='carte'] .carte-fond-absent { order: 1; }
 .page[data-ecran='carte'] .legende-carte { order: 2; }
 /* Sur la carte, le compte en une ligne plus fine : il prenait 97 px. */
-/* De même avec « Revenir au carnet » à côté (#522) : à la taille des titres,
-   la barre passait le quart de l'écran et se décollait, bouton hors de vue. */
-.barre-compte[data-detour] .compte,
 .page[data-ecran='carte'] .compte { font-family: inherit; font-size: var(--taille-1); font-weight: 600; padding: var(--espace-2); line-height: 1.25; }
 
-/* `nowrap` : sur deux lignes, le bouton prenait la hauteur gagnée. */
-.barre-compte .depart-actions { flex: none; margin: 0; }
-.barre-compte .depart-actions button { white-space: nowrap; }
+/* Une fiche vue depuis le carnet (#522) : le chemin du retour reste en haut
+   de l'écran pendant qu'on la lit ; la fiche se cale dessous. */
+.retour-carnet { position: sticky; top: 0; z-index: 3; margin: 0 0 var(--espace-4); padding: var(--espace-2) 0; background: var(--papier); }
+html:has(.retour-carnet) { scroll-padding-top: 4rem; }
+/* Un écran très bas (téléphone couché) : il défile avec le reste. */
+@media (max-height: 25rem) { .retour-carnet { position: static; } }
 
 /* Mon carnet (S495) : une entrée par brasserie gardée, séparées d'un filet. */
 .carnet { margin: var(--espace-7) 0; max-width: 42rem; }
@@ -1082,7 +1090,10 @@ input[type='search']::-webkit-search-cancel-button {
   }
   .entete .logo { width: 36px; height: 36px; }
   .entete h1 { font-size: var(--taille-5); }
-  .entete .sous-titre {
+  /* Sur « Par où commencer ? » (S488), elle se voit : sans la liste, rien
+     d'autre ne dit à quoi sert l'application (Marie). */
+  .entete-accueil .sous-titre { order: 1; flex-basis: 100%; margin: var(--espace-4) 0 0; }
+  .entete:not(.entete-accueil) .sous-titre {
     position: absolute;
     width: 1px;
     height: 1px;

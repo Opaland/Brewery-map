@@ -23,7 +23,9 @@ export interface Nouveaute {
 
 /** Les plus récentes d'abord. */
 export const NOUVEAUTES: readonly Nouveaute[] = [
+  { date: '2026-12-27', texte: '« Mon carnet » dit si chaque brasserie est ouverte et à quelle distance, la plus proche en premier.' },
   { date: '2026-12-27', texte: 'Sur téléphone, une barre en bas de l’écran : la liste, la carte et « Mon carnet » en un geste. Le carnet a son écran : favoris, visites, notes, tournée, sauvegarde.' },
+  { date: '2026-12-27', texte: 'À la première visite, l’application demande « Par où commencer ? » au lieu de partir de Brignais. Sans point de départ, une recherche range les brasseries par nom.' },
   { date: '2026-12-26', texte: 'Un choix « Quand ? » (maintenant, ce soir, samedi, dimanche) remplace les filtres « Ouvertes maintenant » et « Ouvertes ce week-end » : la liste se range en ouvertes, horaires inconnus et à confirmer.' },
   { date: '2026-12-26', texte: 'Le filtre « Ouvertes maintenant », d’après les horaires publiés ; il dit combien de brasseries il peut juger.' },
   { date: '2026-12-26', texte: '3 brasseries de plus dans le Haut-Rhin, d’après leur site.' },
@@ -71,7 +73,7 @@ export const NOUVEAUTES: readonly Nouveaute[] = [
   { date: '2026-10-27', texte: '22 brasseries ajoutées dans les Alpes-de-Haute-Provence, les Hautes-Alpes et en Corse, d’après leur site ou un office de tourisme.' },
   { date: '2026-10-26', texte: '15 brasseries de plus en Bourgogne-Franche-Comté (Doubs, Jura, Haute-Saône, Yonne), relues avec de nouvelles recherches, d’après leur site, un office de tourisme ou leur commune.' },
   { date: '2026-10-22', texte: '46 brasseries ajoutées en Bourgogne-Franche-Comté (Côte-d’Or, Doubs, Jura, Nièvre, Haute-Saône, Yonne), d’après leur site, un office de tourisme ou Untappd.' },
-  { date: '2026-10-22', texte: 'Dans « Plus de filtres », la case « Seulement les brasseries visitées ou notées » montre les brasseries que vous avez visitées ou sur lesquelles vous avez écrit une note.' },
+  { date: '2026-10-22', texte: 'Dans « Plus de filtres », la case « Seulement les brasseries visitées ou avec ma note » montre les brasseries que vous avez visitées ou sur lesquelles vous avez écrit une note.' },
   { date: '2026-10-21', texte: '37 brasseries ajoutées dans l’Allier, le Cantal, le Puy-de-Dôme et la Haute-Savoie, d’après leur site, un office de tourisme ou Untappd.' },
   { date: '2026-10-21', texte: 'Deux brasseries de plus marquées fermées, La Valentinoise et Plouc, d’après l’annuaire officiel des entreprises ; trois brasseries qui ont déménagé sont à leur nouvelle adresse : Animus à Grigny-sur-Rhône, Paille à Lournand, Vellavia à Saint-Germain-Laprade.' },
   { date: '2026-10-21', texte: '11 brasseries gagnent une adresse, un téléphone, un site, des horaires ou des bières, lus sur leur site ou une page publique : la Divatte (bar et boutique, horaires, huit bières), Trip-Hop, Nomade Brewery, Grésiv’ale, Kan Mêm, La Couleuvre, Chartreuse, Manev’Ale, la Brasserie de Chanaz, RUN’HARD et 3B ; 7 autres, une note sur ce que disent leurs sources.' },
@@ -101,7 +103,7 @@ export const NOUVEAUTES: readonly Nouveaute[] = [
   { date: '2026-10-17', texte: 'Une affichette avec QR code, à imprimer depuis chaque fiche, pour le comptoir des brasseries.' },
   { date: '2026-10-17', texte: 'Sauvegarder favoris, visites et notes dans un fichier, pour changer d’appareil.' },
   { date: '2026-10-17', texte: 'Une note personnelle par brasserie, gardée sur l’appareil.' },
-  { date: '2026-10-17', texte: 'Mon carnet : « J’y suis allé·e », et le filtre « pas encore visitées ».' },
+  { date: '2026-10-17', texte: '« J’y suis allé·e », et le filtre « pas encore visitées ».' },
   { date: '2026-10-17', texte: 'Partager sa tournée en image.' },
   { date: '2026-10-17', texte: 'Sur téléphone, toucher un marqueur montre un aperçu dans la carte.' },
   { date: '2026-10-17', texte: 'Sur téléphone, la liste vient d’abord ; les filtres moins utilisés sont repliés.' },

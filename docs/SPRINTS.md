@@ -3491,6 +3491,10 @@ Décision de Cédric du 04/12 : ODbL partout, avec l'attribution OpenStreetMap. 
 
 Une page statique `couverture/`, écrite au build (`src/core/couverture.ts`) : par département, les brasseries en activité, celles dont la catégorie est établie, celles qui ont une grille d'horaires, un téléphone, des bières, et les jours de la plus ancienne et de la plus récente lecture. Mêmes définitions que les outils (`CHAMPS_COMPLETUDE`). Des nombres, pas de pourcentages par département ; pas de « date moyenne ». Liée depuis le sommaire des départements, le pied des pages statiques et la page des données.
 
+## S488 — Sans départ choisi, « Par où commencer ? » seul *(27/12)*
+
+Choix de Cédric du 26/12. La première visite ne montre plus 45 brasseries comptées depuis Brignais : ni liste, ni carte (son fichier n'est pas demandé), ni compte, mais « Autour de moi », le champ de commune déjà ouvert, un département, la recherche par nom et « Partir de Brignais (69) », devenue une commune comme une autre. Une recherche ou un département sans départ rend les brasseries par nom, sans aucune distance ; la carte se cadre sur ce qui est trouvé, sans repère. « Revenir à Brignais » devient « Effacer ce départ ». Les favoris, le carnet et la sauvegarde restent à portée, repliés. Relecture adverse : la barre du compte n'était plus mesurée après la première visite (crochets attachés une seule fois), corrigé. Aucune migration : le stockage gardait déjà « rien choisi ». Les tests de bout en bout partent d'un départ explicite, posé par une fixture. Premier écran mesuré (`docs/PREMIER-ECRAN.md`). Story : `docs/stories/S488.md`.
+
 ## S492 — Un identifiant figé dans chaque fiche *(26/12, #192)*
 
 Réponse de Cédric du 26/12, « Oui, `id` figé ». Chaque fiche de `data/` porte un `id` (département, commune, nom : « 69-brignais-ninkasi-brignais »), donné aux 978 fiches par le lot `curation/s490-identifiants.json` et son accord, que la garde rejoue ; une fiche nouvelle reçoit le sien en entrant (`appliquerLot`, suffixe si l'`id` est pris) ; une proposition qui change un `id` existant est refusée, et un lot d'identifiants ne compte pas ses fiches comme revues. Le schéma le laisse facultatif (le fichier du 15/10 n'en a pas), le build l'exige. La page d'une brasserie passe de `brasseries/<nom>/` à `brasseries/<id>/` : les adresses publiées le 26/12 changent une fois. Les données ouvertes (S408) le publient (`id`), et leur page dit qu'il ne change pas. L'application ne le lit pas encore : le découpage ne le lui envoie pas, le premier écran ne grossit pas. Suite : le carnet et le lien d'une fiche par l'`id` (S491), puis le renommage par lot. Story : `docs/stories/S492.md`.
@@ -3502,3 +3506,7 @@ Sur téléphone (moins de 900 px), trois écrans, un à la fois, par une barre f
 ## S501 — « Carnet » n'a plus qu'un sens *(27/12, #524)*
 
 L'écran « Mon carnet » (S495) réunit favoris, visites et notes ; ailleurs, « carnet » voulait encore dire visites et notes seulement : avec un favori et aucune visite, l'écran montrait une brasserie et la case disait « Votre carnet est vide ». Les textes disent maintenant « visitées ou notées » ou « visites », en français et en anglais, tenus par `tests/unit/un-seul-carnet.test.ts`. Les noms internes et les clés du stockage ne changent pas.
+
+## S502 — Le carnet aide à choisir où retourner *(27/12, #523)*
+
+Chaque entrée de « Mon carnet » dit l'état du moment, avec les mots de la liste, et sa distance ; la plus proche du départ vient en premier. Sans départ choisi, aucune distance et l'ordre par nom, comme la liste (S488). Un résumé en tête compte brasseries, favorites, visites et notes, et dit l'ordre. Écarté : un choix d'ordre, un réglage de plus pour un carnet de quelques entrées.

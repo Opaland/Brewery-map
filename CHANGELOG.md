@@ -14,6 +14,20 @@ Demande de Cédric du 26/12 : quatre rubriques, et l'application à part du mote
 
 Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/SPRINTS.md`.
 
+## 2026-12-27
+
+### Application
+
+#### Nouveauté feature
+
+- S488 : à la première visite, l'écran demande « Par où commencer ? » (autour de moi, une commune, un département, un nom) au lieu de compter les distances depuis Brignais ; sans départ choisi, la liste d'une recherche se range par nom, sans distance.
+
+### Moteur
+
+#### Nouveauté technical enabler
+
+- S488 : les tests de bout en bout partent d'un départ explicite, posé par la fixture commune.
+
 ## 2026-12-26
 
 ### Application
@@ -29,7 +43,8 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 - S434 : la ligne de la liste dit jusqu'à quand c'est ouvert, ou quand ça rouvre.
 - S436 : la case « Ouvertes maintenant ».
 - S454 : une nouvelle peinture, « L'étiquette » : un filtre coché se voit à son bord à l'encre, un filet remplace les ombres, l'en-tête est d'un cuivre uni, « À confirmer » est un anneau creux.
-- S501 : « carnet » n'a plus qu'un sens, l'écran qui réunit favoris, visites et notes ; la case s'appelle « Seulement les brasseries visitées ou notées », et l'effacement, la sauvegarde et la confidentialité disent « visites ».
+- S502 : « Mon carnet » dit l'état du moment et la distance de chaque brasserie, la plus proche du départ en premier, avec un résumé en tête ; « Voir la fiche » tient à côté du nom.
+- S501 : « carnet » n'a plus qu'un sens, l'écran qui réunit favoris, visites et notes ; la case s'appelle « Seulement les brasseries visitées ou avec ma note », et l'effacement, la sauvegarde et la confidentialité disent « visites ».
 - S495 : sur téléphone, une barre en bas de l'écran mène à la liste, à la carte et à « Mon carnet » en un geste ; le carnet a son écran (favoris, visites, notes en entier, tournée, sauvegarde, effacement), et « Plus de filtres » ne contient plus que des filtres.
 - S487 : « Quand ? » remplace « Ouvertes maintenant » et « Ouvertes ce week-end » : Maintenant, Ce soir (dès 18 h), Samedi ou Dimanche. La liste se range alors en groupes (ouvertes à ce moment, horaires inconnus, à confirmer), chaque ligne dit ses heures de ce moment, et seules les brasseries dites fermées sont écartées.
 - S486 : les lignes de la liste sont plus courtes (108 à 153 px sur un téléphone, 153 à 279 avant) : « Ce que dit la source » se lit dans la fiche ; une brasserie « À confirmer » garde sa raison sur une ligne, et une brasserie sans grille dont la source cite des heures dit « Horaires à lire dans la fiche ». Toucher un filtre amène la première brasserie à l'écran.

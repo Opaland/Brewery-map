@@ -70,7 +70,7 @@ test('S401 : « Une commune » ouvre le champ, y met le focus, et le replie au c
   await expect(bouton).toHaveAttribute('aria-expanded', 'false')
   await expect(bouton).toBeFocused()
   // Un départ choisi : le bloc tient sur sa légende et une rangée.
-  await expect(page.getByTestId('revenir-brignais')).toBeVisible()
+  await expect(page.getByTestId('autre-depart')).toBeVisible()
   // Rouvrir pour changer.
   await ouvrirDepart(page)
   await expect(page.getByTestId('commune-depart')).toBeVisible()

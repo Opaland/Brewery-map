@@ -52,7 +52,7 @@ accords, sans imposer sa revue (sa décision du 31/10, #209).
     `FiltreType`, `Sauvegarde`, `Affichette`, `ImageTournee`, `Installer`,
     `MiseAJour` ; les crochets dans `crochets.ts`.
 - **`src/stockage.ts`** : IndexedDB (`mousse-de-poche`, magasin
-  `reglages`). Il garde les réglages, les favoris, le carnet des visites et
+  `reglages`). Il garde les réglages, les favoris, les visites et
   les notes ; jamais la position, seulement le choix « autour de moi ». Ils
   passent d'un onglet à l'autre par `BroadcastChannel`. Le thème a un
   miroir dans `localStorage` (`src/theme.ts`), lu avant le premier rendu.
@@ -90,7 +90,7 @@ pas une requête `/donnees/69.json`. Le découpage se fait **au build**
 (AR8) : `data/breweries.json` reste la source relue et gardée.
 
 **Fait en S294 (20/10)** : deux parts seulement. Le premier écran porte la
-région du départ par défaut (Auvergne-Rhône-Alpes) ; la suite, tout le
+région de Brignais (Auvergne-Rhône-Alpes) ; la suite, tout le
 reste, est **un seul fichier, le même pour tous, toujours demandé** juste
 après le premier rendu. La condition est tenue par construction, et
 `tests/e2e/fiches-en-deux.spec.ts` compare les requêtes depuis Lyon et
