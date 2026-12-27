@@ -219,7 +219,7 @@ s'affiche qui ne soit établi.
 | S96 | Lecteur d'écran : protocole d'essai TalkBack et VoiceOver **[H]** |
 | S97 | Contrôle vocal et navigation par commutateur : cibles et noms |
 | S121 | 400 % de zoom et orientation paysage |
-| S122 | Contraste élevé (forced-colors) |
+| S122 | Contraste élevé (forced-colors) : fait en S505 |
 | S123 | Revue de persona Inès sur E11 |
 
 ## E12 — Méthode, qualité, livraison

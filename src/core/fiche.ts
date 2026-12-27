@@ -29,7 +29,7 @@ export function avertissementHoraires(b: Pick<Brasserie, 'note' | 'contact'>): s
 }
 
 /**
- * Où mènent le point de la carte et l'itinéraire, en une phrase (S308) ;
+ * Où mènent le point de la carte et l'itinéraire, en peu de mots (S308) ;
  * vide quand le point est à l'adresse vérifiée. Sans adresse de rue,
  * l'itinéraire va au point (`core/itineraire.ts`) : la phrase le dit.
  */
@@ -37,9 +37,13 @@ export function phrasePosition(b: Pick<Brasserie, 'coordPrecision' | 'c' | 'addr
   if (b.coordPrecision === 'osm') return t('L’itinéraire mène au point placé sur OpenStreetMap, non vérifié sur place.')
   if (b.coordPrecision === 'address') return ''
   if (adresseDeRue(b)) {
-    return b.coordPrecision === 'centre'
-      ? t('Sur la carte, le point est le centre {deCommune}, pas la brasserie.', { deCommune: deLaCommune(b.c) })
-      : t('Sur la carte, le point est approximatif, parfois à plusieurs kilomètres de la brasserie.')
+    const point =
+      b.coordPrecision === 'centre'
+        ? t('Sur la carte, le point est le centre {deCommune}, pas la brasserie.', { deCommune: deLaCommune(b.c) })
+        : t('Sur la carte, le point est approximatif, parfois à plusieurs kilomètres de la brasserie.')
+    // Le lien part vers l'adresse écrite (`destination`), un lieu-dit ou une
+    // route entière parfois, dont le point de la fiche ne dit rien (S508, #298).
+    return `${point} ${t('L’itinéraire cherche l’adresse écrite, que cette carte ne situe pas : vérifiez dans l’application choisie où il mène avant de partir.')}`
   }
   return b.coordPrecision === 'centre'
     ? t('L’itinéraire mène au centre {deCommune}, pas à la brasserie.', { deCommune: deLaCommune(b.c) })

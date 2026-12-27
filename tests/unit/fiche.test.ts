@@ -191,7 +191,9 @@ describe('ceQuiManque et phraseDuManque', () => {
 describe('phrasePosition et phraseConfiance', () => {
   it('dit où mène l’itinéraire sans adresse, et le point avec ; rien à l’adresse vérifiée', () => {
     expect(phrasePosition({ coordPrecision: 'centre', c: 'Brignais', addr: 'Brignais' })).toBe('L’itinéraire mène au centre de Brignais, pas à la brasserie.')
-    expect(phrasePosition({ coordPrecision: 'centre', c: 'Brignais', addr: '2A route de Lyon, 69530 Brignais' })).toBe('Sur la carte, le point est le centre de Brignais, pas la brasserie.')
+    expect(phrasePosition({ coordPrecision: 'centre', c: 'Brignais', addr: '2A route de Lyon, 69530 Brignais' })).toBe('Sur la carte, le point est le centre de Brignais, pas la brasserie. L’itinéraire cherche l’adresse écrite, que cette carte ne situe pas : vérifiez dans l’application choisie où il mène avant de partir.')
+    expect(phrasePosition({ coordPrecision: 'commune', c: 'Brignais', addr: '2A route de Lyon, 69530 Brignais' })).toBe('Sur la carte, le point est approximatif, parfois à plusieurs kilomètres de la brasserie. L’itinéraire cherche l’adresse écrite, que cette carte ne situe pas : vérifiez dans l’application choisie où il mène avant de partir.')
+    expect(phrasePosition({ coordPrecision: 'osm', c: 'Brignais', addr: '2A route de Lyon' })).toBe('L’itinéraire mène au point placé sur OpenStreetMap, non vérifié sur place.')
     expect(phrasePosition({ coordPrecision: 'address', c: 'Brignais', addr: '2A route de Lyon' })).toBe('')
   })
   it('« appelez » seulement si un numéro est connu (revue métier S17)', () => {

@@ -3574,3 +3574,19 @@ Une PR lançait deux fois la même suite (`push` et `pull_request`), huit jobs a
 ## S560 — « À confirmer » sans se contredire, et d'où vient le numéro *(27/12, #292, #257 ; `docs/stories/S560.md`)*
 
 La phrase des « À confirmer » ne nie plus ce que la note décrit ; 44 numéros disent où ils ont été lus, faute d'être sur un site connu comme celui de la brasserie (11 sur un office alors que son site est connu, 33 sans site renseigné) ; le signalement invite la brasserie à corriger aussi la page lue.
+
+## S505 — Contraste élevé et couleurs forcées *(27/12, #276)*
+
+Sous « Augmenter le contraste », chaque texte fait 7:1 au moins, clair et sombre, page et pages statiques : jetons calculés par `tests/unit/contraste-eleve.test.ts`, rendu mesuré par axe. En couleurs forcées (Windows), les pastilles et les marqueurs gardent la couleur de leur catégorie, un raccourci actif se distingue, les boutons de zoom se voient.
+
+## S506 — Un build qui échoue dit pourquoi *(27/12, #442)*
+
+Vite appelle `closeBundle` même après un échec : deux plugins y lisaient un `dist/` absent, et leur erreur remplaçait le message de la garde. Ils se taisent quand rien n'a été écrit. En développement, un mot du mois modifié recharge la page.
+
+## S507 — Quitter un département *(27/12, #501)*
+
+Dans un département, choisir un départ, commune ou « Autour de moi », en fait sortir : la liste compte depuis ce départ. Un « Autour de moi » gardé et repris à l'ouverture laisse le département du lien. Le bouton qui lève les filtres nomme le département qu'il quitte.
+
+## S508 — L'itinéraire dit ce qu'il ne sait pas *(27/12, #298 point 2, #491)*
+
+Quand l'adresse est écrite mais que le point n'y est pas, « Y aller » prévient : l'itinéraire cherche une adresse qui n'est pas placée sur la carte. La tournée nomme les étapes concernées avant son lien Google Maps. La barre du navigateur prend la couleur de l'en-tête, uni depuis S454.

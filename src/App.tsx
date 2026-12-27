@@ -634,6 +634,13 @@ export function App({
   const communesDesFiches = useMemo(() => communesConnues(fiches), [fiches])
   // « Lille 59 » aussi : le département tapé départage, même si aucune commune ne commence par ce texte.
   const exacte = sansDep && normaliser(texte).length >= 3 ? communeExacte(communesDesFiches, texte) : undefined
+  // Un départ choisi lève le département : le dernier geste dit où l'on
+  // cherche (S507, #501). Gardé, il laissait une liste à 585 km sous
+  // « Distance maximale depuis Lyon : 30 km ».
+  const partirDeLa = (o: Origine) => {
+    setDepartement(undefined)
+    choisirOrigine(o)
+  }
   const partirDe = (c: NonNullable<typeof exacte>) => {
     const [nom = c.nom, dep = ''] = c.cle.split('|')
     setTexte('')
@@ -642,7 +649,7 @@ export function App({
     // comme « Une commune », si son fichier vient ET si ce départ est encore
     // celui-là : une réponse tardive n'écrase pas un geste fait entre-temps
     // (revue adverse S441 ; même règle que la localisation, S21).
-    choisirOrigine(origineDeCommune(c))
+    partirDeLa(origineDeCommune(c))
     focusApresGeste(recherche.current)
     void communeDuDepartement(nom, dep).then((trouvee) => {
       if (trouvee === undefined) return
@@ -1139,13 +1146,15 @@ export function App({
         </h2>
         <PointDeDepart
           origine={origine}
-          onChange={(o) => {
+          onChange={(o, parGeste) => {
             // La ville tapée dans la recherche vient d'être prise pour
             // départ : la garder dans la recherche laissait la liste vide
             // (« Vannes ») ou réduite à une ligne (revue adverse S437).
             if (suggestion !== undefined && !sansDepart(o) && texte.trim() === suggestion.texte) setTexte('')
-            choisirOrigine(o)
+            if (parGeste && !sansDepart(o)) partirDeLa(o)
+            else choisirOrigine(o)
           }}
+          departement={departementChoisi}
           relocaliser={ini.depart.type === 'autour'}
           demander={raccourci === 'autour'}
           suggestion={suggestion}
@@ -1333,7 +1342,12 @@ export function App({
         )}
 
         {/* Sans départ, pas de réglette : il n'y a rien d'où compter (S488). */}
-        {!sansDep && (
+        {/* Dans un département, elle ne filtre rien (S27) : « 30 km » au-dessus
+            d'une liste à 585 km perdait Marie (S507). */}
+        {!sansDep && departement !== undefined && (
+          <p className="champ-aide" data-testid="sans-rayon">{t('Tout le département, sans limite de distance.')}</p>
+        )}
+        {!sansDep && departement === undefined && (
         <label className="champ">
           <span>
             {t('Distance maximale depuis {origine} :', { origine: libelleOrigine(origine) })} <strong>{rayonKm} km</strong>
@@ -1499,7 +1513,11 @@ export function App({
             }}
             data-testid="tout-afficher"
           >
-            {t('Tout afficher')}
+            {departement === undefined
+              ? t('Tout afficher')
+              : filtresActifs(etatFiltres).length === 1
+                ? t('Quitter le département {dep}', { dep: libelleDepartement(departement) })
+                : t('Quitter le département {dep} et lever les filtres', { dep: libelleDepartement(departement) })}
           </button>
         )}
       </section>

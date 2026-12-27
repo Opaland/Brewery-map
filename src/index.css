@@ -532,6 +532,51 @@ summary { display: list-item; min-height: 44px; padding: var(--espace-6) 0; line
   }
 }
 
+/* « Augmenter le contraste » (S505, #276) : chaque texte à 7:1 au moins
+   (WCAG 1.4.6), chaque bord à 3:1 (WCAG 1.4.11), calculés par
+   tests/unit/contraste-eleve.test.ts. Seuls les jetons trop faibles changent. */
+@media (prefers-contrast: more) {
+  :root {
+    --encre-douce: #453c32;
+    --gris-vert-clair: #6b5d4c;
+    --bord-champ: #6b5d4c;
+    --cuivre: #7a3410;
+    --cuivre-vif: #7a3410;
+    --cuivre-appuye: #5a2409;
+    --entete-fin: #7a3410;
+    --entete-voile: transparent;
+    --entete-voile-bord: #fff;
+  }
+  /* Sur les tuiles, claires dans les deux thèmes : l'anneau sombre de la carte. */
+  .carte .maplibregl-ctrl-group button:focus:focus-visible { outline-color: var(--carte-focus); box-shadow: 0 0 0 2px var(--marqueur-bord); }
+}
+@media (prefers-contrast: more) and (prefers-color-scheme: dark) {
+  :root {
+    --encre-douce: #dacfbf;
+    --gris-vert-clair: #a89a88;
+    --bord-champ: #a89a88;
+    --cuivre: #f5b98a;
+    --cuivre-vif: #f5b98a;
+  }
+}
+/* Couleurs forcées (Windows, « Thèmes de contraste ») : le navigateur ôte
+   tous les fonds, donc la couleur des catégories. Elle porte un sens : elle
+   reste, cernée d'un trait à la couleur du texte. */
+@media (forced-colors: active) {
+  .pastille, .marqueur, .marqueur-origine { forced-color-adjust: none; }
+  .pastille { outline: 1px solid CanvasText; }
+  /* Le raccourci actif ne se disait que par son fond (Inès). */
+  .raccourci-categorie[aria-pressed='true'] { forced-color-adjust: none; }
+  /* Le marqueur choisi ou focalisé garde un halo clair : son anneau sombre se
+     perdait sur une carte sans tuiles, au fond noir. */
+  .marqueur[aria-pressed='true'], .marqueur:focus-visible { box-shadow: 0 0 0 7px var(--marqueur-bord); }
+  .marqueur[aria-pressed='true']:focus-visible { box-shadow: 0 0 0 7px var(--carte-encre), 0 0 0 9px var(--marqueur-bord); }
+  /* MapLibre fournit déjà des icônes à la bonne couleur : les inverser, comme
+     en thème sombre, les rendait noires sur noir. `!important` : le double
+     « sombre choisi ici », fabriqué au build (build/theme.ts), pèse plus. */
+  .carte .maplibregl-ctrl-group .maplibregl-ctrl-icon { filter: none !important; }
+}
+
 :focus-visible { outline: 3px solid var(--cuivre-vif); outline-offset: 2px; }
 
 /* L'en-tête : une bande cuivrée, la marque, la promesse. */
