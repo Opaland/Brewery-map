@@ -2,7 +2,7 @@ import { t } from './i18n'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { ChoixCommune } from './ChoixCommune'
 import { communeLaPlusProche } from './core/communes'
-import { libelleOrigine, ORIGINE_DEFAUT, type Origine } from './core/origine'
+import { libelleOrigine, ORIGINE_DEFAUT, sansDepart, type Origine } from './core/origine'
 import { communesDeFrance } from './communesFrance'
 import { avertissementPrecision, localiser } from './localisation'
 
@@ -28,7 +28,8 @@ interface Props {
 /**
  * Le point de départ (S8, refait en S21). Tant que la personne n'a rien
  * choisi, le bloc propose d'abord « Autour de moi » ou sa commune (demande
- * de Cédric du 16/10). « Autour de moi » ne demande la position qu'au
+ * de Cédric du 16/10) ; depuis S488, il est alors seul à l'écran (« Par où
+ * commencer ? », choix de Cédric du 26/12), le champ de la commune ouvert. « Autour de moi » ne demande la position qu'au
  * toucher du bouton, jamais au chargement. La position sert à calculer les
  * distances **dans le téléphone** et n'est envoyée nulle part ; ce qui part
  * sur le réseau est dit tel quel (les images de la carte).
@@ -45,7 +46,10 @@ export function PointDeDepart({ origine, onChange, relocaliser = false, demander
   // même rendu : le champ y prend le focus, il ne peut pas être caché à ce
   // moment-là. Refermer note le numéro de la dernière proposition vue.
   const [propositionVue, setPropositionVue] = useState(0)
-  const ouverte = communeOuverte || (suggestion !== undefined && suggestion.n > propositionVue)
+  const rienChoisi = sansDepart(origine)
+  // Sans départ (S488), le champ est ouvert d'office : il n'y a pas de liste
+  // à garder dans le premier écran, et un toucher de moins.
+  const ouverte = rienChoisi || communeOuverte || (suggestion !== undefined && suggestion.n > propositionVue)
   const replier = useCallback(() => {
     setCommuneOuverte(false)
     setPropositionVue(suggestion?.n ?? 0)
@@ -58,6 +62,18 @@ export function PointDeDepart({ origine, onChange, relocaliser = false, demander
     focusAOuvrir.current = false
     champCommune.current?.querySelector('input')?.focus()
   }, [ouverte])
+  // Le focus après un geste qui change le bloc (S488) : le bouton « Une
+  // commune » n'existe qu'une fois le départ choisi, et « Choisir un autre
+  // départ » disparaît avec lui. Posé après le rendu qui suit le geste.
+  const bloc = useRef<HTMLFieldSetElement>(null)
+  const focusApres = useRef<'commune' | 'bloc' | null>(null)
+  useEffect(() => {
+    const cible = focusApres.current
+    if (cible === null) return
+    focusApres.current = null
+    if (cible === 'commune') boutonCommune.current?.focus()
+    else bloc.current?.focus()
+  }, [origine])
   const dejaRelocalise = useRef(false)
   // Chaque geste prend un numéro ; une réponse de localisation qui arrive
   // après un autre geste (une commune choisie entre-temps) est ignorée : le
@@ -162,10 +178,10 @@ export function PointDeDepart({ origine, onChange, relocaliser = false, demander
       })
   }, [relocaliser, autourDeMoi])
 
-  const rienChoisi = origine.type === 'brignais'
-
   return (
-    <fieldset className={rienChoisi ? 'depart depart-a-choisir' : 'depart'} data-testid="depart">
+    // Focalisable par le code seulement : le focus y vient quand l'écran
+    // redevient « Par où commencer ? » ; sa légende est alors lue.
+    <fieldset className={rienChoisi ? 'depart depart-a-choisir' : 'depart'} data-testid="depart" ref={bloc} tabIndex={-1}>
       <legend>
         {rienChoisi ? t('Par où commencer ?') : t('Point de départ : {origine}', { origine: libelleOrigine(origine) })}
       </legend>
@@ -199,6 +215,7 @@ export function PointDeDepart({ origine, onChange, relocaliser = false, demander
         >
           {enCours ? t('Localisation…') : t('Autour de moi')}
         </button>
+        {!rienChoisi && (
         <button
           type="button"
           ref={boutonCommune}
@@ -216,15 +233,22 @@ export function PointDeDepart({ origine, onChange, relocaliser = false, demander
         >
           {t('Une commune')}
         </button>
+        )}
+        {/* S488 : « Revenir à Brignais » ramenait à un départ que personne
+            n'avait choisi. Ce bouton oublie le départ : l'écran redevient
+            « Par où commencer ? ». Écarté : « Choisir un autre départ », que
+            Marie ne distinguait pas de « Une commune ». */}
         {!rienChoisi && (
           <button
             type="button"
             onClick={() => {
+              focusApres.current = 'bloc'
+              setCommuneOuverte(false)
               changer(ORIGINE_DEFAUT)
             }}
-            data-testid="revenir-brignais"
+            data-testid="autre-depart"
           >
-            {t('Revenir à Brignais')}
+            {t('Effacer ce départ')}
           </button>
         )}
       </div>
@@ -245,14 +269,14 @@ export function PointDeDepart({ origine, onChange, relocaliser = false, demander
           key={`${String(origine.point.lat)},${String(origine.point.lon)}`}
           depuis={origine.point}
           depuisPosition={origine.type === 'position'}
-          sansDepart={origine.type === 'brignais'}
+          sansDepart={rienChoisi}
           suggestion={suggestion}
           onChoisir={([nom, dep, lat, lon]) => {
             changer({ type: 'commune', cle: `${nom}|${dep}`, nom, point: { lat, lon } })
-            // Le champ se replie ; le focus revient au bouton qui l'ouvrait,
+            // Le champ se replie ; le focus revient au bouton qui l'ouvre,
             // plutôt que de tomber en haut de la page.
             replier()
-            boutonCommune.current?.focus()
+            focusApres.current = 'commune'
           }}
         />
       </div>
