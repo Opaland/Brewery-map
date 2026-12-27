@@ -20,6 +20,7 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 
 #### Nouveauté feature
 
+- S615 : cinq brasseries étaient mal classées : on boit sur place chez Burdigala, Amalthée, La Mer à Boire et Captain James, et Irvoy vend à la brasserie.
 - S613 : Brasserie Sagesse suit son déménagement à Dives-sur-Mer.
 - S612 : douze brasseries de plus ont leurs horaires, lus sur leur site.
 - S509 : trente-trois brasseries passent du centre de leur commune à leur adresse, dont Ninkasi Brignais.

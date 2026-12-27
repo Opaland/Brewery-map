@@ -474,3 +474,4 @@ Lu ainsi : jusqu'au 27/12 à 18 h, les décisions de produit, de texte et de des
 | #494 | l'image de partage montre la carte et ses pictogrammes, en aplat | la liste ; garder le dégradé | S611 |
 | Placer une fiche à son adresse | l'IGN doit rendre le même numéro, la même voie et le même code postal, et l'adresse se relire sur une page publique | un seuil sur le score du géocodeur ; accepter la rue sans le numéro | S509 |
 | CI | un seul run par envoi sur une PR ; Safari et Firefox, informatifs, sur `main` et à la main seulement | garder deux runs par PR ; retirer `pull_request` plutôt que `push` (plus de CI pour un fork) ; retirer ces deux navigateurs | S621 |
+| Un bar ouvert une partie de l'année | « Boire sur place », et la note dit la saison, comme les fiches déjà classées ainsi | rester à « Acheter seulement » hors saison | S615 |

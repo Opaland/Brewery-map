@@ -169,6 +169,7 @@ règle (`curation/s297-completer-1.md` à `s297-completer-9.md`). Restent :
 | Brasserie de la Divatte, Trip-Hop | site injoignable ; téléphone et horaires absents de la page | à relancer (lot 7, n° 6 et 15) |
 | Draenek | le site donne une autre adresse (ZA Château Gaillard) | procédure de déménagement (S82) |
 | Brasserie Sagesse, Dam Bière | deux fiches à la même adresse de Dives-sur-Mer depuis S613 | en garder deux, ou retirer l'une |
+| La Beer Fabrique (Lyon) | son site donne deux adresses : 44 avenue Paul Kruger, Villeurbanne, et 10 rue Saint-Polycarpe, Lyon 1er | à vérifier par téléphone |
 | Beer Workshop | site d'une chaîne, sans page propre aux Achards | accepter la section de l'établissement ? |
 | L'Écume des Falaises | deux horaires contradictoires sur la page (jeudi, vendredi après-midi) | à vérifier par téléphone |
 | Baya | lun.–ven. 9h-18h sur l'accueil, 14h-18h sur la page contact, sans nature | dire lequel, et « accueil » ou « vente » |

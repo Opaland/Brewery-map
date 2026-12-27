@@ -3711,3 +3711,7 @@ Son site et SIRENE la disent partie du Breuil-en-Auge ; la fiche suit. Dam Bièr
 ## S614 — La suite refuse le serveur d'un autre build *(27/12)*
 
 Playwright réutilise un serveur déjà lancé sur 4317 : celui d'un autre worktree a servi 9 minutes de tests sur le mauvais `dist/`. `tests/e2e/dist-a-jour.ts` compare maintenant ce que le serveur donne au disque.
+
+## S615 — Des bars oubliés *(27/12)*
+
+Les sites des 283 fiches « Acheter seulement » et des 13 « Pas de vente » relus, à la recherche d'un bar ou d'une vente. Quatre ont un bar (Burdigala, Amalthée, La Mer à Boire, Captain James) et Irvoy vend sur place. Un bar de saison compte comme un bar, la note le dit. Lots `curation/s615-irvoy-vend-sur-place.json` et `curation/s616-des-bars-oublies.json`.

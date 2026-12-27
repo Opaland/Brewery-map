@@ -2370,11 +2370,11 @@
   "lat": 46.10712,
   "lon": 4.73163,
   "km": 48.1,
-  "cat": 2,
+  "cat": 1,
   "conf": "moyenne",
-  "note": "Bières en vente directe au local ; dégustation non citée. Mer 9h-18h, ven 17h-21h (14/03-31/10/2026).",
+  "note": "Le bar de la brasserie (« Brewpub ») ouvre le jeudi et le vendredi à partir de 17 h ; il est fermé l'hiver, réouverture annoncée le 5 février. La boutique est ouverte presque tous les jours, à des heures qui changent chaque semaine, d'après son site.",
   "addr": "12 rue du Bois Baron, bât. 4, 69220 Belleville-en-Beaujolais",
-  "src": "https://www.beaujolais-tourisme.com/en/producteurs-du-terroir/brasserie-amalthee-7052739.html",
+  "src": "https://brasserieamalthee.fr/la-brasserie/",
   "coordPrecision": "address",
   "beers": [
    {
@@ -2390,7 +2390,7 @@
     "libelle": "Solaire"
    }
   ],
-  "verifieLe": "2026-10-31",
+  "verifieLe": "2026-12-27",
   "contact": {
    "tel": "07 88 73 45 00",
    "site": "https://brasserieamalthee.fr",
@@ -5509,16 +5509,17 @@
   "n": "Brasserie Irvoy",
   "c": "Grenoble",
   "d": "38",
-  "lat": 45.18283,
-  "lon": 5.7243,
-  "km": 93.4,
-  "cat": 3,
-  "conf": "faible",
-  "note": "La fiche précise que la brasserie ne se visite pas ; bières vendues via des points de vente. Aucune boutique citée.",
-  "addr": "14 rue Claude Genin, 38000 Grenoble",
-  "src": "https://www.alpes-isere.com/en/sit/brasserie-irvoy-5250264/",
-  "coordPrecision": "centre",
+  "lat": 45.18217,
+  "lon": 5.74631,
+  "km": 94.8,
+  "cat": 2,
+  "conf": "moyenne",
+  "note": "On y achète ses bières et on y retire ses commandes, d'après son site, sans heures : appeler avant. L'office de tourisme dit qu'elle ne se visite pas.",
+  "addr": "14 rue Claude Genin, 38100 Grenoble",
+  "src": "http://www.brasserie-irvoy.fr/nous-contacter",
+  "coordPrecision": "address",
   "beers": [],
+  "verifieLe": "2026-12-27",
   "contact": {
    "tel": "06 51 54 42 61",
    "site": "http://www.brasserie-irvoy.fr/",
@@ -7373,11 +7374,11 @@
   "lat": 49.03803,
   "lon": -1.59427,
   "km": 606.8,
-  "cat": 2,
+  "cat": 1,
   "conf": "moyenne",
-  "note": "Vente directe à la brasserie (jeudi, vendredi, samedi 17h-19h de septembre à juin ; du mardi au samedi 15h-19h en juillet et août), d'après son site ; dégustation lors des visites seulement.",
+  "note": "Bar et terrasse à la brasserie l'été, avec food truck du jeudi au samedi soir ; le reste de l'année, vente directe. D'après son site.",
   "addr": "26 avenue du Passous, 50230 Agon-Coutainville",
-  "src": "https://captain-james.fr",
+  "src": "https://www.captain-james.fr/post/l-%C3%A9t%C3%A9-%C3%A0-la-brasserie-captain-james",
   "coordPrecision": "address",
   "beers": [
    {
@@ -7397,7 +7398,7 @@
     "type": "ipa"
    }
   ],
-  "verifieLe": "2026-10-17",
+  "verifieLe": "2026-12-27",
   "contact": {
    "tel": "06 17 24 94 73",
    "site": "https://captain-james.fr",
@@ -37883,11 +37884,11 @@
   "lat": 44.78222,
   "lon": -0.63077,
   "km": 433.2,
-  "cat": 2,
-  "conf": "moyenne",
-  "note": "Vente de bières sur place au tarif producteur, d'après la page points de vente du site de la brasserie ; la brasserie propose aussi des visites avec dégustation et un bar à la même adresse (page « Bar » du site), non retenu en catégorie 1 faute de passage exact.",
+  "cat": 1,
+  "conf": "solide",
+  "note": "Le BurdigaBar, dans la brasserie : bières à la pression et petite restauration, d'après son site, qui publie ses heures. Vente à emporter au tarif producteur, visites avec dégustation.",
   "addr": "9 rue Eugène Buhan, 33170 Gradignan",
-  "src": "https://www.bieredebordeaux.com/points-de-vente/",
+  "src": "https://www.bieredebordeaux.com/points-de-vente-copy/",
   "coordPrecision": "address",
   "beers": [
    {
@@ -37918,7 +37919,73 @@
    "untappd": "https://untappd.com/BrasserieBurdigala",
    "source": "https://bieredebordeaux.com",
    "verifieLe": "2026-11-06"
-  }
+  },
+  "horaires": [
+   {
+    "nature": "accueil",
+    "mar": [
+     [
+      "11:00",
+      "20:30"
+     ]
+    ],
+    "mer": [
+     [
+      "11:00",
+      "22:00"
+     ]
+    ],
+    "jeu": [
+     [
+      "11:00",
+      "22:00"
+     ]
+    ],
+    "ven": [
+     [
+      "11:00",
+      "22:00"
+     ]
+    ],
+    "source": "https://www.bieredebordeaux.com/points-de-vente-copy/",
+    "verifieLe": "2026-12-27"
+   },
+   {
+    "nature": "vente",
+    "lun": [
+     [
+      "09:30",
+      "17:00"
+     ]
+    ],
+    "mar": [
+     [
+      "09:30",
+      "20:30"
+     ]
+    ],
+    "mer": [
+     [
+      "09:30",
+      "22:00"
+     ]
+    ],
+    "jeu": [
+     [
+      "09:30",
+      "22:00"
+     ]
+    ],
+    "ven": [
+     [
+      "09:30",
+      "22:00"
+     ]
+    ],
+    "source": "https://www.bieredebordeaux.com/points-de-vente/",
+    "verifieLe": "2026-12-27"
+   }
+  ]
  },
  {
   "id": "33-saint-laurent-medoc-nauera",
@@ -40786,11 +40853,11 @@
   "lat": 43.10249,
   "lon": 3.111,
   "km": 314.4,
-  "cat": 2,
+  "cat": 1,
   "conf": "moyenne",
-  "note": "Microbrasserie familiale de Gruissan : boutique ouverte du mercredi au samedi ; on peut aussi visiter la brasserie et y déguster, sans horaire de bar publié.",
+  "note": "Le bar de la brasserie sert à la pression d'avril à octobre, aux heures de la boutique ; la boutique et la dégustation sont ouvertes toute l'année. Visite sur réservation, d'après son site.",
   "addr": "21 Rue de l'Hippocampe, 11430 Gruissan",
-  "src": "https://brasserielameraboire.com/",
+  "src": "https://brasserielameraboire.com/visite-et-bar-de-la-brasserie/",
   "coordPrecision": "address",
   "beers": [
    {
@@ -40806,7 +40873,7 @@
     "libelle": "Barberousse"
    }
   ],
-  "verifieLe": "2026-11-12",
+  "verifieLe": "2026-12-27",
   "contact": {
    "tel": "06 63 09 88 12",
    "site": "https://brasserielameraboire.com/",
