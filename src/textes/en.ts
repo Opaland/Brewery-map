@@ -595,4 +595,5 @@ export const EN: Readonly<Record<string, string>> = {
   "Partager mes favoris": "Share my favourites",
   "Voir mon carnet": "See my logbook",
   "Aller à la liste": "Go to the list",
+  "Revenir au carnet": "Back to my logbook",
 }

@@ -87,7 +87,9 @@ export function Liste({
     if (ligne === null || ligne === undefined) return
     const tropHaute = ligne.getBoundingClientRect().height > window.innerHeight
     ligne.scrollIntoView({ block: tropHaute ? 'start' : 'nearest', behavior: mouvementReduit() ? 'auto' : 'smooth' })
-  }, [selection, selectionPresente])
+    // `focaliser` : la fiche déjà ouverte, demandée de nouveau depuis la carte
+    // ou le carnet, restait hors de l’écran, focus compris (S495).
+  }, [selection, selectionPresente, focaliser])
 
   useEffect(() => {
     if (focaliser === 0) return

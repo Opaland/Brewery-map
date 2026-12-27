@@ -1041,13 +1041,46 @@ export function App({
   // comprise, une fois toutes les fiches arrivées.
   const entreesCarnet = useMemo(() => entreesDuCarnet(favoris, visites, notes, toutes), [favoris, visites, notes, toutes])
   /**
+   * La liste telle qu'elle était avant « Voir la fiche » (#522) : y aller met
+   * le nom dans la recherche et peut lever les filtres ; « Revenir au
+   * carnet » rend tout, tant que la recherche porte encore ce nom. Le
+   * défilement de la liste, le navigateur le rend avec son entrée.
+   */
+  const [avantLaFiche, setAvantLaFiche] = useState<{ nom: string; rendre: () => void } | null>(null)
+  const detour = avantLaFiche !== null && texte === avantLaFiche.nom && !(telephone && ecran === 'carnet')
+  const revenirAuCarnet = () => {
+    const rendre = avantLaFiche?.rendre
+    setAvantLaFiche(null)
+    setSelection(null)
+    allerA('titre-carnet')
+    rendre?.()
+  }
+  /**
    * « Voir la fiche » depuis le carnet : son nom va dans la recherche, ce qui
    * lève le rayon (`rechercherPartout`) et dit à l'écran pourquoi la liste
    * est courte. Si un filtre la cache encore, les filtres sont levés, et dits.
    */
   const voirDepuisLeCarnet = (nom: string) => {
+    // Une fiche vue après l'autre : c'est la première liste qu'on rend.
+    const dejaDetournee = avantLaFiche !== null && texte === avantLaFiche.nom
+    const rendre = dejaDetournee
+      ? avantLaFiche.rendre
+      : () => {
+          setTexte(texte)
+          setLienPartage(lienPartage)
+          setDepartement(departement)
+          setCategories(categories)
+          setType(type)
+          setFavorisSeulement(favorisSeulement)
+          setFavorisParRaccourci(favorisParRaccourci)
+          setAvecOsm(avecOsm)
+          setPasVisitees(pasVisitees)
+          setCarnetSeulement(carnetSeulement)
+          setQuand(quand)
+        }
     const fiche = toutes.find((b) => b.n === nom)
     if (fiche === undefined) return
+    setAvantLaFiche({ nom, rendre })
     const cachee = raisonsDEcart(fiche, { ...criteres, texte: nom }).length > 0 || !cherchees.includes(fiche)
     if (cachee) {
       leverLesFiltres()
@@ -1697,7 +1730,7 @@ export function App({
           la carte ou en revient. En fin de zone principale, elle colle
           pendant toute la lecture, filtres, liste et carte : placée avant la
           liste, elle partait avec le défilement (revue adverse S29). */}
-      <div className="barre-compte" ref={barre} data-annonce={annonce.texte !== '' && annonceVisible ? '' : undefined}>
+      <div className="barre-compte" ref={barre} data-annonce={annonce.texte !== '' && annonceVisible ? '' : undefined} data-detour={detour ? '' : undefined}>
         <p className="compte" role="status" data-testid="compte" ref={compte} tabIndex={-1}>
           {annonce.texte !== '' && annonceVisible && <span key={annonce.n} data-testid="annonce">{annonce.texte} </span>}
           {/* Le compte de la liste, à part de l'annonce : sur « Mon carnet », seule l'annonce se montre (S495). */}
@@ -1732,6 +1765,14 @@ export function App({
           {pasVisitees && resultats.length > 0 ? ` ${t('(pas encore visitées)')}` : ''}
           </span>
         </p>
+        {/* Ici et non au-dessus de la liste : la fiche ouverte se cale en haut de l'écran, il y serait hors de vue. */}
+        {detour && (
+          <div className="depart-actions">
+            <button type="button" onClick={revenirAuCarnet} data-testid="revenir-carnet">
+              {t('Revenir au carnet')}
+            </button>
+          </div>
+        )}
       </div>
       </main>
 
