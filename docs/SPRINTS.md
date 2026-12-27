@@ -3627,6 +3627,34 @@ Dans un département, choisir un départ, commune ou « Autour de moi », en fai
 
 Quand l'adresse est écrite mais que le point n'y est pas, « Y aller » prévient : l'itinéraire cherche une adresse qui n'est pas placée sur la carte. La tournée nomme les étapes concernées avant son lien Google Maps. La barre du navigateur prend la couleur de l'en-tête, uni depuis S454.
 
+## S600 — Une fiche fermée ne dit plus « À confirmer » *(27/12, #292, #288, restes de S467)*
+
+« Fermée » remplace la catégorie sur la ligne, l'aperçu et le nom du marqueur ; la réserve sur « ce qu'on peut y faire » disparaît, « Y aller » rappelle la fermeture. « Acheter seulement » n'exclut plus une visite.
+
+## S601 — La prochaine ouverture connue *(27/12, #286)*
+
+Beaucoup de sources ne citent que leurs jours d'ouverture : les autres jours, la fiche disait seulement qu'elle ne savait pas, et la ligne rien. Mesuré : 1 042 couples fiche-jour sur 2 380. Les deux donnent maintenant la prochaine ouverture connue, sans jamais dire « fermé ». La vente ouverte passe devant un accueil inconnu.
+
+## S602 — Les brasseries que le registre dit fermées *(27/12)*
+
+Le registre SIRENE relu pour toutes les fiches en activité : 11 brasseries cessées passent « fermées » par la règle du 20/10 ; 12 autres restent ouvertes, un repreneur, un site en service ou un doute à l'appui. Les entreprises parties de leur adresse sont au BACKLOG.
+
+## S605 — Une faute de frappe propose le nom *(27/12, #465)*
+
+« ninkazi » propose « Chercher « ninkasi » » ; jamais le nom d'une commune, jamais un nom que les filtres cacheraient. S603, S604 et S606, codées le même jour, sont retirées : #530 (S620), #520 (S564) et #528 (S560) faisaient la même chose, mieux.
+
+## S607 — Les pages publiques avec la lettre de l'application *(27/12, #470)*
+
+Fraunces dans les titres des pages que lisent les moteurs de recherche : le fichier même de l'application, nommé par une feuille écrite au build. Aucun script, aucun hôte tiers.
+
+## S608 — « Nice » ne ramène plus Denicé *(27/12, #294)*
+
+Dans une commune, le texte tapé commence un mot. Douze villes ramenaient des intrus, dont Rennes et Nice.
+
+## S609 — Trouver les triples, les pale ales et les saisons *(27/12, #50)*
+
+Le filtre lit le style que le libellé d'une bière « autre » nomme : « Autre » passe de 210 bières à 86. `data/` et les fiches ne changent pas.
+
 ## S570 — Le téléphone que la brasserie publie sur son site *(27/12, règle de Cédric du 21/10 ; `docs/stories/S570.md`)*
 
 `outils/contacts-du-site.ts` lit le site déjà noté de chaque fiche sans téléphone, et ne propose que s'il n'y trouve qu'un numéro. Étalon : 275 fois sur 280, celui de la fiche. Lot `curation/s561-telephones.json` : 112 lignes. `controler` lit maintenant douze sites à la fois.
@@ -3672,7 +3700,7 @@ Treize points OpenStreetMap citaient un nom de domaine abandonné par la brasser
 
 ## S575 — Le site de la brasserie, quand la fiche ne le citait pas *(27/12, règles de Cédric du 18/10 et du 21/10 ; `docs/stories/S575.md`)*
 
-Lot `curation/s575-sites.json`, 34 lignes : 33 sites, 17 téléphones, dix fiches avec leurs horaires, 25 avec leurs bières, huit de moins « À confirmer » (317 → 309). Quatre brasseries avaient déménagé : la fiche change ensemble de commune, d'adresse et de point. Écartés : un site qui est celui d'une autre brasserie (Nico), un âge ou une commune non établis (Opé). La relecture adverse a retiré neuf bières éphémères ou au style douteux et daté trois fermetures de fin d'année.
+Lot `curation/s575-sites.json`, 34 lignes : 33 sites, 17 téléphones, dix fiches avec leurs horaires, 25 avec leurs bières, huit de moins « À confirmer » (317 → 309). Trois brasseries avaient déménagé, et la commune de Cabule ne suivait pas son adresse : la fiche change ensemble de commune, d'adresse et de point. Écartés : un site qui est celui d'une autre brasserie (Nico), un âge ou une commune non établis (Opé). La relecture adverse a retiré neuf bières éphémères ou au style douteux et daté trois fermetures de fin d'année.
 
 ## S577 — Les fermetures de fin d'année, avec leur date *(27/12, règles de Cédric du 18/10 et du 21/10 ; `docs/stories/S577.md`)*
 
@@ -3686,10 +3714,6 @@ Lot `curation/s577-fetes.json`, trois lignes : Vézère, VOL 56, Kamris. Une fer
 
 Raté du 27/12 : la barre du bas (#520) a déplacé la carte dans son écran ; la sonde la cherchait encore dans la liste. Elle ne tournait qu'après publication, donc la porte était verte et `main` a rougi. Elle tourne maintenant aussi contre le `dist/` local. Deux tests au doigt, faits par un outil propre à Chromium, ne rougissent plus Firefox et WebKit.
 
-## S642 — Un départ choisi tient sur une ligne *(27/12, #341)*
-
-Le bloc du départ passe de 234 à 76 px au plus une fois le choix fait. « Autour de moi » demande alors deux touchers au lieu d'un ; la première visite et le retour d'une position ne changent pas.
-
 ## S624 — Un jour ouvert sans heures se dit ouvert *(27/12, #484)*
 
 Quand la source dit un jour ouvert sans donner d'heures, puis un créneau plus tard, la fiche annonçait « les jours d'avant ne sont pas précisés ». Elle dit maintenant le jour ouvert, puis la prochaine heure connue. Une fiche concernée aujourd'hui, 1989 Brewing ; les grilles d'horaires en apporteront d'autres.
@@ -3701,3 +3725,49 @@ Les quatre échecs fixes de Safari sont expliqués, sans défaut de l'applicatio
 ## S626 — L'alerte de démarrage ne crie plus après la réparation *(27/12)*
 
 Le crochet criait « EN ÉCHEC » dès qu'un des trois derniers runs de `main` était rouge ou annulé, même réparé depuis. Le dernier run terminé fait foi.
+
+Après #520, `main` est devenu rouge sur une page saine : la sonde faisait défiler jusqu'à la carte, passée derrière la barre du bas. Elle ne tournait qu'après le déploiement, donc rien ne pouvait le dire avant. Elle passe par le geste partagé des tests (`versLaCarte`) et tourne aussi dans la porte, contre `dist/`, en trois secondes ; seule l'empreinte publiée ne se lit que sur Pages.
+
+## S610 — Une aide en un seul endroit *(27/12, #345)*
+
+Écrite en même temps que S640 par une autre session, sans que l'une voie l'autre. S640, plus complète, est gardée ; celle-ci n'a jamais été publiée.
+
+## S611 — Des images à jour *(27/12, #494)*
+
+`public/og.jpg` et les captures du README refaites après la barre du bas, la nouvelle liste et les pictogrammes. L'image de partage montre la carte, en aplat de cuivre.
+
+## S509 — À leur porte *(27/12)*
+
+Trente-trois fiches passent du centre de leur commune à leur adresse (de 0,2 à 3,7 km). L'adresse est relue le jour même sur une page publique, et l'IGN rend le même numéro, la même voie, le même code postal. `controler` relit les deux. Onze adresses que l'IGN place, mais qu'aucune page ne redit, ne bougent pas. P'tit Labo attend : SIRENE lui donne un second établissement depuis août 2026. Liste : `curation/s509-a-l-adresse.md`.
+
+## S612 — Douze grilles de plus *(27/12)*
+
+Suite de S571 : douze grilles lues sur le site de la brasserie, quand la page nomme le bar, la boutique ou le magasin. Dix sites se contredisent et quatre annoncent une fermeture de fin d'année : pas de grille. À relire après le 12 janvier. Lot `curation/s612-horaires.json`.
+
+## S613 — Sagesse est à Dives-sur-Mer *(27/12)*
+
+Son site et SIRENE la disent partie du Breuil-en-Auge ; la fiche suit. Dam Bière est à la même adresse : les deux fiches restent, un retrait appartient à Cédric (`curation/A-MONTRER.md`). Lot `curation/s613-sagesse-a-dives.json`.
+
+## S614 — La suite refuse le serveur d'un autre build *(27/12)*
+
+Playwright réutilise un serveur déjà lancé sur 4317 : celui d'un autre worktree a servi 9 minutes de tests sur le mauvais `dist/`. `tests/e2e/dist-a-jour.ts` compare maintenant ce que le serveur donne au disque.
+
+## S615 — Des bars oubliés *(27/12)*
+
+Les sites des 283 fiches « Acheter seulement » et des 13 « Pas de vente » relus, à la recherche d'un bar ou d'une vente. Quatre ont un bar (Burdigala, Amalthée, La Mer à Boire, Captain James) et Irvoy vend sur place. Un bar de saison compte comme un bar, la note le dit. Lots `curation/s615-irvoy-vend-sur-place.json` et `curation/s616-des-bars-oublies.json`.
+
+## S642 — Un départ choisi tient sur une ligne *(27/12, #341)*
+
+Le bloc du départ passe de 234 à 76 px au plus une fois le choix fait. « Autour de moi » demande alors deux touchers au lieu d'un ; la première visite et le retour d'une position ne changent pas.
+
+## S616 — Vendredi saint, premier samedi du mois *(27/12, #448, #450, #538)*
+
+« Ouvert maintenant » suit deux cas que les sources écrivent et qu'il ignorait. L'aide de S640 renonce à s'ouvrir si la personne écrit déjà dans un champ. S'y ajoutent les restes de la relecture adverse de S610 à S615 : trois notes de fiches (Irvoy, Sagesse, Captain James, lot `curation/s617-relecture-de-s615.json`) et une garde du serveur de tests qui compare aussi les pages écrites au build. Reste : le bar de La Mer à Boire suit les heures de la boutique d'avril à octobre, mais `controler` ne les retrouve pas comme heures de bar ; la note seule le dit.
+
+## S617 — Les nouveautés du mois, par région *(27/12, #49)*
+
+`nouveautes/` liste les arrivées, les fermetures, les déménagements et les catégories établies ou corrigées, par région puis par commune ; une page par mois depuis octobre. Tout vient des lots et de leurs accords, lus au build : aucune saisie à tenir à jour. Écarté : un écran dans l'application, qui pèserait sur le premier chargement.
+
+## S619 — Une porte trop longue refuse le commit *(27/12)*
+
+La porte dépasse dix minutes, le délai du crochet : Claude Code laissait alors passer le commit, sans verdict. S617 est parti ainsi avec cinq tests rouges (un lien haut de 36 px au lieu de 44), corrigés ici. Le crochet se coupe maintenant de lui-même avant ce délai, et refuse.

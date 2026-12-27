@@ -1,0 +1,56 @@
+import type { Brasserie } from './schema'
+import type { TypeCherche, TypeDeBiere } from './bieres'
+
+/**
+ * Les mots de style d'un texte sans accents ni majuscules. Mêmes familles que
+ * `typeDuStyleUntappd` (S53) : le porter avec les brunes, le witbier avec les
+ * blanches. Lus par la relecture des bières (S428, `bieres-ia.ts`) et par le
+ * filtre par type (S609) : une seule table (§4ter).
+ */
+export const STYLES_NOMMES: readonly (readonly [RegExp, Exclude<TypeDeBiere, 'autre' | 'sans-alcool'>])[] = [
+  [/\b(ipa|neipa|indian? pale ale)s?\b/, 'ipa'],
+  [/\b(stout|stouts)\b/, 'stout'],
+  [/\b(sour|sours|gose|berliner|lambic|kriek)\b/, 'sour'],
+  [/\b(blanches?|witbier|weizen|weissbier|hefeweizen|wheat)\b/, 'blanche'],
+  [/\b(ambrees?|amber|red ale|rousses?)\b/, 'ambree'],
+  // « porter » est aussi le verbe : le style seulement après un article ou un
+  // qualificatif (persona Karim, S428 : « une bière à porter en soirée »).
+  [/\b(brunes?|brown ale|porters|(?:un|le|notre|du|ce|imperial|baltic|robust) porter)\b/, 'brune'],
+  [/\b(lagers?|pils|pilsner|pilsners|helles)\b/, 'lager'],
+  [/\b(blondes?|golden ale)\b/, 'blonde'],
+]
+
+/**
+ * Les trois styles que seul le filtre connaît (S609, #50), les plus fréquents
+ * des bières « autre ». Ils passent avant la couleur : une « blonde (pale
+ * ale) » est une pale ale. Écartés parce qu'ils ne disent pas une triple :
+ * « triple fermentation », « triple hops », « triple épices », et le nom de
+ * bière « Triple Salto ».
+ */
+const STYLES_DU_FILTRE: readonly (readonly [RegExp, Exclude<TypeCherche, TypeDeBiere>])[] = [
+  [/\b(triples?|tripels?|trippels?)\b(?! (?:fermentation|hop|epice|salto|n?e?ipa|.*\bstout))/, 'triple'],
+  [/\b(?<!indian? )(?:pale ales?|apa)\b/, 'pale-ale'],
+  // « Bière de saison » dit le moment de l'année, pas le style.
+  [/\b(?<!de )saisons?\b/, 'saison'],
+]
+
+/** « Tête d'or » → « tete d'or ». */
+const sansAccent = (texte: string) => texte.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+
+/**
+ * Le type sous lequel une bière se cherche (S609, #50). Celui que la source
+ * donne ; pour une « autre », le style que son libellé nomme. Aucun, ou
+ * plusieurs (« blonde-ambrée ») : elle reste « autre ». Ne sert qu'au filtre :
+ * `data/` et la fiche gardent le libellé de la source.
+ */
+export function typeCherche(biere: Brasserie['beers'][number]): TypeCherche {
+  if (biere.type !== 'autre') return biere.type
+  // Dans un libellé, « porter » est un nom, jamais le verbe.
+  const texte = sansAccent(biere.libelle ?? '')
+    .replace(/\bporter\b/g, 'porters')
+    .replace(/\bi\.p\.a\b/g, 'ipa')
+  const duFiltre = STYLES_DU_FILTRE.find(([motif]) => motif.test(texte))
+  if (duFiltre !== undefined) return duFiltre[1]
+  const types = new Set(STYLES_NOMMES.filter(([motif]) => motif.test(texte)).map(([, type]) => type))
+  return types.size === 1 ? ([...types][0] ?? 'autre') : 'autre'
+}

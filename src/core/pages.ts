@@ -199,6 +199,7 @@ export function gabaritDePage({ chemin, racine, titre, description, corps, donne
 <meta property="og:image" content="${ADRESSE_PUBLIQUE}og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="${racine}icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="${racine}polices.css">
 <link rel="stylesheet" href="${racine}pages.css">
 ${donnees === undefined ? '' : `<script type="application/ld+json">${jsonPourScript(donnees)}</script>\n`}</head>
 <body>

@@ -13,6 +13,7 @@ import { extraitSurLaPage, lireLot, lotSchema, texteComparable, type Proposition
 import { EXTRAIT_MAX, EXTRAIT_MIN, hotesPartages, liensDeLaFiche, pageLue, sourceRecevable, hoteDe, hotesDeLaFiche, ordreDeRelecture, refusRetenus } from './relecture-ia'
 import { biereSchema, type Brasserie } from './schema'
 import type { TypeDeBiere } from './bieres'
+import { STYLES_NOMMES } from './styles-de-biere'
 
 /**
  * Fiches relues par lancement. Même seuil de présentation que S403 (§2) : huit
@@ -50,25 +51,8 @@ export function fichesSansBieres<F extends FicheSansBieres>(fiches: readonly F[]
     .slice(0, max)
 }
 
-/*
- * Les mots de style, lus sur le texte normalisé (sans accents ni casse). Mêmes
- * familles que `typeDuStyleUntappd` (S53) : le porter avec les brunes, le
- * witbier avec les blanches. « Sans alcool » l'emporte : une « blonde sans
- * alcool » est une sans-alcool.
- */
+/** « Sans alcool » l'emporte : une « blonde sans alcool » est une sans-alcool. */
 const SANS_ALCOOL = /\b(sans alcool|alcohol free|non alcoolisee?s?)\b/
-const STYLES: readonly (readonly [RegExp, Exclude<TypeDeBiere, 'autre' | 'sans-alcool'>])[] = [
-  [/\b(ipa|neipa|india pale ale)s?\b/, 'ipa'],
-  [/\b(stout|stouts)\b/, 'stout'],
-  [/\b(sour|sours|gose|berliner|lambic|kriek)\b/, 'sour'],
-  [/\b(blanches?|witbier|weizen|weissbier|hefeweizen|wheat)\b/, 'blanche'],
-  [/\b(ambrees?|amber|red ale|rousses?)\b/, 'ambree'],
-  // « porter » est aussi le verbe : le style seulement après un article ou un
-  // qualificatif (persona Karim, S428 : « une bière à porter en soirée »).
-  [/\b(brunes?|brown ale|porters|(?:un|le|notre|du|ce|imperial|baltic|robust) porter)\b/, 'brune'],
-  [/\b(lagers?|pils|pilsner|pilsners|helles)\b/, 'lager'],
-  [/\b(blondes?|golden ale)\b/, 'blonde'],
-]
 
 const COULEUR_DECRITE = /\b(mousse|robe|col|couleur|reflets?|teinte|ecume)( \w+)? (blanches?|blondes?|brunes?|ambrees?|rousses?)\b/g
 
@@ -82,7 +66,7 @@ export function typeDuPassage(passage: string): TypeDeBiere | null {
   // cuivrée, mousse blanche » n'est pas une blanche (persona Karim, S428).
   const t = texteComparable(passage).replace(COULEUR_DECRITE, ' ')
   if (SANS_ALCOOL.test(t)) return 'sans-alcool'
-  const types = new Set(STYLES.filter(([motif]) => motif.test(t)).map(([, type]) => type))
+  const types = new Set(STYLES_NOMMES.filter(([motif]) => motif.test(t)).map(([, type]) => type))
   if (types.size > 1) return null
   return [...types][0] ?? 'autre'
 }

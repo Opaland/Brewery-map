@@ -3,7 +3,7 @@ import { AideDifferee } from './AideDifferee'
 import { flushSync } from 'react-dom'
 import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { useCarnetEntreOnglets, useConnexion, useHauteurBarre, useHauteurEcrans, useListeApresFiltre, useMinute } from './crochets'
-import { compterTypes, type TypeDeBiere } from './core/bieres'
+import { compterTypes, type TypeCherche } from './core/bieres'
 import { CATEGORIES, ORDRE_CATEGORIES, RACCOURCIS_CATEGORIES, raccourciActif, seulementSurPlace, type Raccourci } from './core/categories'
 import { chargerSuite, FICHES_PREMIER_ECRAN } from './core/donnees'
 import { communeExacte, communesConnues, DEPART_BRIGNAIS, libelleOrigine, origineDeCommune, pointDeDepart, sansDepart, type Origine } from './core/origine'
@@ -56,6 +56,7 @@ import { t } from './i18n'
 import { LienExterne } from './LienExterne'
 import { favorisSuivis, notesSuivies, visitesSuivies, type NomsDevenus } from './core/noms-devenus'
 import { ficheDuLien } from './core/partage'
+import { texteProche } from './core/proches'
 import { ecranDeLEtat, etatDEcran, etatDeFiche, ficheDeLEtat, gesteDEcran, gesteHistorique, type Ecran } from './core/retour'
 import { entreesDuCarnet } from './core/carnet'
 import { communeCommencePar, type CommuneIndexee } from './core/communes'
@@ -83,6 +84,8 @@ import { rechargerLaPage } from './recharger'
 // L'affichette et son QR (S38) : chargés au premier clic, hors du chemin
 // d'ouverture (revue adverse S38 : ~57 ko de source dans le paquet principal).
 const AffichetteDifferee = lazy(() => import('./Affichette'))
+
+
 
 // La carte (MapLibre) pèse l'essentiel du JavaScript : chargée à part, elle ne
 // retarde pas la liste, qui suffit seule à trouver une brasserie.
@@ -371,7 +374,7 @@ export function App({
       window.removeEventListener('hashchange', suivre)
     }
   }, [])
-  const [type, setType] = useState<TypeDeBiere | undefined>(ini.type)
+  const [type, setType] = useState<TypeCherche | undefined>(ini.type)
   const [favoris, setFavoris] = useState<readonly string[]>(ini.favoris)
   // Un raccourci de l'application installée (S46), lu une fois puis retiré
   // de l'adresse : un lien partagé ensuite ne le porte pas.
@@ -836,6 +839,16 @@ export function App({
   // Tant que les fiches ou la couche arrivent, la liste n'est pas encore
   // « vide » : un nom de brasserie d'une autre région faisait lire le
   // fichier sur une connexion lente (revue adverse S437).
+  // Une faute de frappe (S605, #465) : le texte le plus proche qui mène à une
+  // brasserie, filtres compris : proposer un nom que la liste ne montrerait
+  // pas ne sert à rien (revue adverse).
+  const candidatProche = useMemo(() => {
+    if (resultats.length > 0 || suite.etat === 'attente' || osm.etat === 'attente') return undefined
+    if (departementNomme !== undefined || !videParLeTexte(cherchees, criteres)) return undefined
+    const lieu = criteres.departement === undefined ? cherchees : cherchees.filter((b) => b.d === criteres.departement)
+    const corrige = texteProche(lieu, texte)
+    return corrige !== undefined && rechercher(cherchees, { ...criteres, texte: corrige }).length > 0 ? corrige : undefined
+  }, [resultats, suite.etat, osm.etat, cherchees, criteres, texte, departementNomme])
   const chercherEnFrance =
     peutProposerUnDepart &&
     !communeDUneBrasserie &&
@@ -844,7 +857,7 @@ export function App({
     osm.etat !== 'attente'
   const [communesFrance, setCommunesFrance] = useState<readonly CommuneIndexee[]>()
   useEffect(() => {
-    if (!chercherEnFrance || communesFrance !== undefined) return
+    if ((!chercherEnFrance && candidatProche === undefined) || communesFrance !== undefined) return
     let attendu = true
     communesDeFrance().then(
       (index) => {
@@ -856,12 +869,19 @@ export function App({
     return () => {
       attendu = false
     }
-  }, [chercherEnFrance, communesFrance])
+  }, [chercherEnFrance, candidatProche, communesFrance])
   const communeDeFrance = useMemo(
     () => chercherEnFrance && communesFrance !== undefined && communeCommencePar(communesFrance, texte),
     [chercherEnFrance, communesFrance, texte],
   )
   const communeTapee = communeDUneBrasserie || communeDeFrance
+  // « Calais » n'est pas « palais » mal tapé : un texte qui commence le nom
+  // d'une commune de France n'est jamais corrigé. Sans le fichier des
+  // communes, rien ne se propose (revue adverse S605).
+  const proche =
+    candidatProche !== undefined && !communeTapee && exacte === undefined && communesFrance !== undefined && !communeCommencePar(communesFrance, texte)
+      ? candidatProche
+      : undefined
   // Pas `criteres` en entier : marquer une visite change `exclure`, mettre
   // en favori change `seulement`, et l'annonce de ce geste s'effaçait aussitôt.
   const signatureCriteres = JSON.stringify([origine, rayonKm, texte, categories, type, favorisSeulement, pasVisitees, carnetSeulement, departement, quand, avecOsm, vueDuCarnet?.nom])
@@ -1562,6 +1582,23 @@ export function App({
               </div>
             </div>
           )}
+          {proche !== undefined && (
+            <div className="champ-aide">
+              <div className="depart-actions">
+                <button
+                  type="button"
+                  className="bouton-principal"
+                  onClick={() => {
+                    setTexte(proche)
+                    focusApresGeste(recherche.current)
+                  }}
+                  data-testid="texte-proche"
+                >
+                  {t('Chercher « {texte} »', { texte: proche })}
+                </button>
+              </div>
+            </div>
+          )}
           {departementRetape !== undefined && (
             <div className="champ-aide" data-testid="departement-retape">
               <p>{t('Vous voyez déjà le département {dep}.', { dep: libelleDepartement(departementRetape) })}</p>
@@ -2153,6 +2190,10 @@ export function App({
               </li>
             ))}
           </ul>
+          {/* Page écrite au build (S617, #49) : rien de plus au premier chargement. */}
+          <p>
+            <a className="lien-haut" href="nouveautes/" data-testid="nouveautes-du-mois">{t('Brasseries arrivées, fermées ou déménagées, mois par mois et par région')}</a>
+          </p>
           {/* S381 : après la liste, séparé d'un filet (Emma). */}
           <MotDuMois mot={motDuMois} />
         </details>

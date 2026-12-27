@@ -1,0 +1,26 @@
+{
+  "lot": "s613-sagesse-a-dives",
+  "propositions": [
+    {
+      "n": "Brasserie Sagesse",
+      "changements": {
+        "c": "Dives-sur-Mer",
+        "d": "14",
+        "lat": 49.28337,
+        "lon": -0.08897,
+        "addr": "avenue François Mitterrand, 14160 Dives-sur-Mer",
+        "coordPrecision": "centre",
+        "src": "https://www.brasserie-sagesse.shop/",
+        "note": "La brasserie est passée du Breuil-en-Auge à Dives-sur-Mer, à la même adresse que Dam Bière, d'après son site ; il donne les heures de la boutique."
+      },
+      "verifieLe": "2026-12-27",
+      "sources": [
+        "https://www.brasserie-sagesse.shop/",
+        "https://recherche-entreprises.api.gouv.fr/search?q=797401650",
+        "https://data.geopf.fr/geocodage/search?q=Dives-sur-Mer&postcode=14160&type=municipality&limit=1"
+      ],
+      "extrait": "Site : « Bière SAGESSE / DAM Bière Av. Fr. Mitterrand 14160 Dives Sur Mer », « Horaires Boutique : Jeudi & Vendredi de 16h à 18h ». SIRENE : siège 4 RUE ANDRE DRUELLE 14130 LE BREUIL-EN-AUGE, etat_administratif \"F\", date_fermeture \"2026-01-05\".",
+      "choix": "Déménagement, règle du 21/10. L'avenue n'a pas de numéro sur le site : position au centre de la commune, comme Dam Bière. Les deux fiches restent : un retrait appartient à Cédric."
+    }
+  ]
+}

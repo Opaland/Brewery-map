@@ -16,9 +16,9 @@ function luminance(hex: string): number {
 }
 
 describe('les pictogrammes de la carte', () => {
-  it('chaque catégorie a le sien, différent des autres', () => {
-    expect(Object.keys(PICTOS)).toHaveLength(ORDRE_CATEGORIES.length)
-    expect(new Set(Object.values(PICTOS).map((p) => `${p.plein ?? ''}|${p.trait}`)).size).toBe(ORDRE_CATEGORIES.length)
+  it('chaque catégorie a le sien, et « Fermée », différents des autres', () => {
+    expect(Object.keys(PICTOS)).toHaveLength(ORDRE_CATEGORIES.length + 1)
+    expect(new Set(Object.values(PICTOS).map((p) => `${p.plein ?? ''}|${p.trait}`)).size).toBe(ORDRE_CATEGORIES.length + 1)
   })
 
   it('blancs, ils tiennent 4,5:1 sur chaque couleur de la carte', () => {

@@ -589,9 +589,7 @@ Le détail et les preuves sont dans `docs/REVUE-ENSEMBLE.md`.
 
 ## Restes de S467 (26/12)
 
-- Le marqueur d'une brasserie fermée s'annonce « nom — À confirmer », sans « fermée » (`src/Carte.tsx`, nom accessible du bouton ; relecture adverse).
-- **Question à Cédric** (Bernard) : une fiche fermée montre encore « À confirmer » et « Ce qu'on peut y faire reste à confirmer », qui laissent croire que la fermeture n'est pas sûre : (a) les masquer sur une fiche fermée, (b) retirer seulement la phrase, (c) ne rien changer.
-- La partie « Y aller » d'une fiche fermée ne rappelle pas la fermeture (Bernard).
+- Faits en S600 : le marqueur, la ligne et l'aperçu disent « Fermée », sans « À confirmer » ; « Y aller » rappelle la fermeture.
 - Texte à 130 % sur 320 px : la ligne « Fermée » fait défiler l'aperçu de la carte de l'intérieur (234 px pour 224), mesuré dans un Chromium émulé (Bernard).
 
 ## Restes de S488 (sans départ choisi)
@@ -641,6 +639,16 @@ Le détail et les preuves sont dans `docs/REVUE-ENSEMBLE.md`.
 ## Restes de S490 (26/12)
 
 - **Données, à Cédric** : La Beer Fabrique (Lyon 1er) est en « Pas de vente » alors que sa note dit « aucune vente de bière citée » : `docs/DONNEES.md` définit cette catégorie par « une source dit que rien n'est vendu sur place ». La Sun Microbrasserie (Montauban) : « fermé au public » et « ouvert sur réservation » dans la même note. À relire par un lot.
+
+## Restes de S601 (27/12)
+
+- Une remarque d'horaires peut contredire la date annoncée : « fermé en janvier » (Brasserie de Rhuys), « seulement le premier samedi de chaque mois » (Blüeme), « pendant les vacances, tous les jours » (La Banne). La ligne dit « à vérifier dans la fiche » ou « sous réserve » ; les lire demanderait un champ du schéma (Hugo).
+
+## Restes de S602 (27/12) : parties de l'adresse de leur fiche, d'après SIRENE
+
+Entreprises actives, dont l'établissement à l'adresse de la fiche est fermé. Un siège peut bouger sans la brasserie : à confirmer sur une source publique avant de déménager la fiche.
+- Vers une autre adresse : Hoodo (Tarare, 69 ; restauration), Brasserie Longue Vie (Saint-Félicien, 07), Brasserie de Cluny (Bergesserin, 71), Brasserie du Marrel (Saint-Julien-Molin-Molette, 42), Brasserie Solstice (Sassenage, 38 ; marchand de vin), Une Petite Mousse (Grenoble ; vente à distance), Brasserie L'Olifant (Ancenis-Saint-Géréon, 44), Brasserie du Pays Flamand (Merville, 59), L'Once Troy (Géraudot, 10), Brasserie Cheval (Chaudeney-sur-Moselle, 54), La Brasserie du Pépère (Condom, 32), Brasserie L'Excentrique (Verniolle et Varilhes, 09).
+- Aucun établissement ouvert, entreprise pas encore cessée : Malt Emoi, Brasserie du Vercors (Biercors), Fabrik2Bulles, La Clé de Voûte, La Bistraille, Brasserie Lub', La Petite Landaise, Brasserie Baltringue. Sans doute fermées ; la règle du 20/10 attend que l'entreprise soit cessée. À relire dans quelques mois.
 
 ## Restes de S550 et S551 (27/12, sources relues)
 

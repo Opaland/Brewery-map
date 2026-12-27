@@ -55,7 +55,17 @@ for (const colorScheme of ['light', 'dark'] as const) {
     expect(new Set(pastilles).size).toBe(4)
     expect(pastilles).not.toContain(page0)
     const cerne = await page.locator('.categories .cat-1 .pastille').first().evaluate((e) => getComputedStyle(e).outlineColor)
-    expect(cerne).toBe(await page.evaluate(() => getComputedStyle(document.body).color))
+    // La couleur système, pas celle du texte : WebKit répond à `forced-colors`
+    // sans remplacer les couleurs de la page.
+    const encreSysteme = await page.evaluate(() => {
+      const sonde = document.createElement('span')
+      sonde.style.color = 'CanvasText'
+      document.body.append(sonde)
+      const couleur = getComputedStyle(sonde).color
+      sonde.remove()
+      return couleur
+    })
+    expect(cerne).toBe(encreSysteme)
     await versLaCarte(page)
     await expect.poll(() => page.locator('.marqueur:not(.marqueur-groupe)').count()).toBeGreaterThan(1)
     const marqueurs = await fonds('.marqueur:not(.marqueur-groupe)')

@@ -87,6 +87,11 @@ Le style affiché par Untappd décide du type, jamais le nom de la bière
 (`typeDuStyleUntappd`, `src/core/bieres.ts`, revue adverse S53). Un style
 sans règle tombe en « autre », et son libellé recopie le style.
 
+Le filtre va plus loin (S609, #50) : une bière « autre » dont le libellé nomme
+un style se cherche sous ce style (`typeCherche`, `src/core/styles-de-biere.ts`),
+dont trois que `data/` n'a pas : triple, pale ale, saison. Le type écrit dans
+`data/` et le libellé de la fiche restent ceux de la source.
+
 ## Identifiant (`id`, figé)
 
 Réponse de Cédric du 26/12 (#192, S492) : « Oui, `id` figé ». Chaque fiche

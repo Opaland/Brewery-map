@@ -253,3 +253,21 @@ test('S406 : la couverture passe axe dans les deux thèmes, et n’est pas préc
   }
   expect(await (await request.get('sw.js')).text()).not.toContain('couverture/index')
 })
+
+test('S617 (#49) : « Quoi de neuf ? » mène aux nouveautés du mois ; axe, 320 px, mois précédent', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 })
+  await page.goto('/')
+  await page.getByTestId('quoi-de-neuf').locator('summary').click()
+  await page.getByTestId('nouveautes-du-mois').click()
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(/^Les nouveautés de \S+ 20\d\d$/)
+  for (const schema of ['light', 'dark'] as const) {
+    await page.emulateMedia({ colorScheme: schema })
+    const { violations } = await new AxeBuilder({ page }).analyze()
+    expect(violations.map((v) => `${schema} ${v.id} : ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`)).toEqual([])
+  }
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320)
+  await page.getByRole('link', { name: 'novembre 2026' }).click()
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Les nouveautés de novembre 2026')
+  await page.locator('main .liste a').first().click()
+  await expect(page).toHaveURL(/brasseries\/[^/]+\/$/)
+})

@@ -11,9 +11,9 @@ import {
   natureEnTete,
   ouvertMaintenant,
   phraseProchaine,
-  phraseInconnu,
   grillesAMontrer,
   phraseJusquau,
+  phraseEtatInconnu,
   phraseFermeture,
   phraseFerme,
   phraseSousReserve,
@@ -50,7 +50,7 @@ function Maintenant({ blocs, bloc, maintenant, departement }: { blocs: Blocs; bl
     ouvert: t('ouvert{jusqua}, d’après les horaires publiés.', { jusqua }),
     'sous-reserve': phraseSousReserve(m),
     ferme: `${phraseFerme(m)} ${phraseProchaine(blocs, bloc.nature, maintenant, departement)}`,
-    inconnu: phraseInconnu(m),
+    inconnu: phraseEtatInconnu(m, blocs, bloc.nature, maintenant, departement),
   }[m.etat]
   return (
     <p className="horaires-maintenant" data-testid="horaires-maintenant">
@@ -132,7 +132,7 @@ export function Horaires({
   if (toutes === undefined || !enActivite(brasserie)) return null
   // Le calcul lit toutes les grilles ; l'écran ne montre pas une fermeture passée (S578).
   const blocs = grillesAMontrer(toutes, instant)
-  const enTete = natureEnTete(toutes, instant)
+  const enTete = natureEnTete(toutes, instant, brasserie.d)
   return (
     <div className="fiche-horaires" data-testid="fiche-horaires">
       <Titre partie className="fiche-titre">{t('Horaires')}</Titre>

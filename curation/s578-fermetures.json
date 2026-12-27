@@ -1786,6 +1786,23 @@
             "verifieLe": "2026-12-27"
           },
           {
+            "nature": "vente",
+            "lun": [],
+            "mar": [],
+            "mer": [],
+            "jeu": [],
+            "ven": [],
+            "sam": [],
+            "dim": [],
+            "periode": {
+              "du": "01-01",
+              "au": "01-01"
+            },
+            "jusquau": "2027-01-01",
+            "source": "http://www.brasserie-des-pics.fr",
+            "verifieLe": "2026-12-27"
+          },
+          {
             "nature": "accueil",
             "ven": [
               [
@@ -1793,15 +1810,26 @@
                 "19:00"
               ]
             ],
-            "remarque": "Vente directe et bar.",
-            "source": "http://www.brasserie-des-pics.fr",
+            "source": "https://www.brasserie-des-pics.fr/localisation-contact/",
+            "verifieLe": "2026-12-27"
+          },
+          {
+            "nature": "vente",
+            "ven": [
+              [
+                "17:00",
+                "19:00"
+              ]
+            ],
+            "source": "https://www.brasserie-des-pics.fr/localisation-contact/",
             "verifieLe": "2026-12-27"
           }
         ]
       },
       "verifieLe": "2026-12-27",
       "sources": [
-        "http://www.brasserie-des-pics.fr"
+        "http://www.brasserie-des-pics.fr",
+        "https://www.brasserie-des-pics.fr/localisation-contact/"
       ],
       "extrait": "FERMETURE DU 21 AU 25 INCLUS AINSI QUE LE 1er JANVIER"
     },

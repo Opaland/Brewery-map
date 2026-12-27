@@ -11,8 +11,12 @@ export function PanneauAide({ onFermer, children }: { onFermer: () => void; chil
   const appuiDehors = useRef(false)
   useEffect(() => {
     const d = panneau.current
-    if (d !== null && !d.open) d.showModal()
-  }, [])
+    if (d === null || d.open) return
+    // Arrivée trop tard sur un réseau lent : la personne écrit déjà ailleurs.
+    // Lui prendre le clavier serait pire que de ne pas s'ouvrir (S616, #538).
+    if (document.activeElement?.matches('input, select, textarea') === true) onFermer()
+    else d.showModal()
+  }, [onFermer])
   return (
     <dialog
       ref={panneau}

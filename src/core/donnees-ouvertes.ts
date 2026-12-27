@@ -1,8 +1,7 @@
 import { fermetureDatee } from './fermetures'
-import { TYPES_BIERE } from './bieres'
 import { CATEGORIES } from './categories'
 import { ADRESSE_PUBLIQUE, cheminDeBrasserie, echapper, gabaritDePage, identifiantPublie, type PageEcrite } from './pages'
-import type { Brasserie } from './schema'
+import { typeDeBiereSchema, type Brasserie } from './schema'
 
 /**
  * S408 (#377) — Les données ouvertes : les fiches de `data/` en JSON, CSV et
@@ -210,7 +209,7 @@ const CHAMPS: readonly (readonly [string, string])[] = [
   ['source', 'la page retenue pour dire ce qu’on peut faire sur place ; vide quand aucune ne l’est'],
   ['verifie_le', 'le jour de la dernière lecture de la fiche ; vide quand il n’a pas été noté. L’un peut être rempli sans l’autre : une source lue sans date, ou une lecture datée qui n’a retenu aucune source'],
   ['site, untappd, contact_source, contact_verifie_le', 'les liens de la brasserie, puis la page où ils ont été lus et le jour'],
-  ['bieres', `les bières citées par une source. JSON : type, libelle, url ; CSV : les types, séparés par « ; ». Types : ${TYPES_BIERE.map((ty) => ty.type).join(', ')}`],
+  ['bieres', `les bières citées par une source. JSON : type, libelle, url ; CSV : les types, séparés par « ; ». Types : ${typeDeBiereSchema.options.join(', ')}`],
   ['horaires', 'JSON et GeoJSON seulement ; CSV : « horaires_connus », oui ou non. Voir « Lire les horaires » plus bas'],
   ['fermee', 'la source et la date d’une fermeture ; vide pour une brasserie en activité'],
   ['page', 'la page de la brasserie, à l’adresse de son identifiant'],

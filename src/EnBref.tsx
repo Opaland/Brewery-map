@@ -1,7 +1,7 @@
 import { enActivite } from './core/activite'
 import { CATEGORIES } from './core/categories'
 import { adresseDeRue } from './core/fiche'
-import { formaterHeure, heureDeParis, natureEnTete, ouvertMaintenant, phraseFerme, phraseInconnu, phraseProchaine, phraseSousReserve, type Bloc } from './core/horaires'
+import { formaterHeure, heureDeParis, natureEnTete, ouvertMaintenant, phraseEtatInconnu, phraseFerme, phraseProchaine, phraseSousReserve, type Bloc } from './core/horaires'
 import type { Brasserie } from './core/schema'
 import { useMinute } from './crochets'
 import { t } from './i18n'
@@ -66,7 +66,7 @@ export function EnBref({
  */
 function blocPrincipal(b: Brasserie, instant: Date): Bloc | undefined {
   if (!enActivite(b)) return undefined
-  const nature = natureEnTete(b.horaires, instant)
+  const nature = natureEnTete(b.horaires, instant, b.d)
   return b.horaires?.find((x) => x.nature === nature)
 }
 
@@ -87,6 +87,6 @@ function etat(b: Brasserie, bloc: Bloc, instant: Date): string {
   if (m.etat === 'ouvert') return debut + t('ouvert{jusqua}, d’après les horaires publiés.', { jusqua })
   if (m.etat === 'sous-reserve') return debut + phraseSousReserve(m)
   if (m.etat === 'inconnu')
-    return debut + phraseInconnu(m)
+    return debut + phraseEtatInconnu(m, b.horaires ?? [bloc], bloc.nature, instant, b.d)
   return `${debut}${phraseFerme(m)} ${phraseProchaine(b.horaires ?? [bloc], bloc.nature, instant, b.d)}`
 }

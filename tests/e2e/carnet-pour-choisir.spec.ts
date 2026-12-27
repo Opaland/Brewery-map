@@ -38,7 +38,7 @@ test('CA2 : avec un départ, la plus proche d’abord, chacune avec sa distance'
   await carnetAvec(page, ['Caribrew', 'Ninkasi Brignais'])
   await versLeCarnet(page)
   expect(await nomsDuCarnet(page)).toEqual(['Ninkasi Brignais', 'Caribrew'])
-  await expect(page.getByTestId('carnet-distance')).toHaveText(['moins de 1 km', '≈ 5 km'])
+  await expect(page.getByTestId('carnet-distance')).toHaveText(['≈ 1 km', '≈ 5 km'])
   await expect(page.getByTestId('carnet-resume')).toHaveText(/^2\sbrasseries · 2\sfavorites\s*La plus proche d’abord, depuis Brignais \(69\)\.$/)
 })
 
@@ -80,7 +80,7 @@ test('CA1 : la même réserve que la liste sur une fiche de confiance faible ; f
   expect(await nomsDuCarnet(page)).toEqual(['Ferme de la Quintillière', 'La Voie Maltée'])
   const [ferme, voie] = [page.getByTestId('carnet-entree').nth(0), page.getByTestId('carnet-entree').nth(1)]
   await expect(ferme.getByTestId('badge-verifier')).toBeVisible()
-  await expect(voie.getByTestId('badge-fermee')).toContainText('fermée définitivement')
+  await expect(voie.getByTestId('badge-fermee')).toContainText('Fermée définitivement')
   await expect(voie.getByTestId('carnet-etat')).toHaveCount(0)
 })
 

@@ -70,6 +70,8 @@ a { color: inherit; }
   .carte .maplibregl-ctrl-group { background: var(--blanc-carte); box-shadow: 0 0 0 1px var(--gris-vert-clair); }
   .carte .maplibregl-ctrl-group button + button { border-top-color: var(--gris-vert-clair); }
   .carte .maplibregl-ctrl-group .maplibregl-ctrl-icon { filter: invert(1); }
+  /* S611 : le « © » prenait l'encre claire du thème sur le fond blanc de MapLibre. */
+  .carte .maplibregl-ctrl-attrib, .carte .maplibregl-ctrl-attrib a { background: var(--blanc-carte); color: var(--encre); }
 }
 
 .filtres {
@@ -121,6 +123,8 @@ a { color: inherit; }
 .cat-2 .pastille { background: var(--cat-2); }
 .cat-3 .pastille { background: var(--cat-3); }
 .cat-4 .pastille { background: var(--cat-4); }
+/* Fermée : ni l'orange ni les rayures d'« À confirmer » (S600). */
+.cat-fermee .pastille { background: var(--encre-douce); }
 
 .vues { display: grid; gap: var(--espace-7); }
 
@@ -318,6 +322,7 @@ a { color: inherit; }
 .marqueur.cat-2 { background: var(--cat-2); }
 .marqueur.cat-3 { background: var(--cat-3); }
 .marqueur.cat-4 { background: var(--cat-4); }
+.marqueur.cat-fermee, .legende-carte .cat-fermee .pastille { background: var(--carte-encre); }
 .marqueur[aria-pressed='true'] { outline: 3px solid var(--carte-encre); outline-offset: 2px; }
 /* Le focus d'un marqueur, lisible sur les tuiles ; choisi et focalisé, les
    deux se voient : le choix (0,2,0) battait `:focus-visible` (0,1,0), et
@@ -485,6 +490,8 @@ summary { display: list-item; min-height: 44px; padding: var(--espace-6) 0; line
   text-decoration: underline;
   cursor: pointer;
 }
+/* Un lien seul sur sa ligne : la cible fait 44 px, comme un bouton (S619). */
+.lien-haut { display: inline-flex; align-items: center; min-height: 44px; }
 .depart-actions { display: flex; flex-wrap: wrap; gap: var(--espace-4); }
 
 /* Couleur du texte : l'or d'alors (--attention-bord) mesurait 2,27:1 sur blanc, sous les 3:1 de WCAG 1.4.11 (revue S9). */
@@ -598,7 +605,6 @@ summary { display: list-item; min-height: 44px; padding: var(--espace-6) 0; line
   --taille-6: clamp(1.5rem, 3vw, 2rem);
   /* S395 (#339) : les couleurs qui ne suivent pas le thème, nommées par leur
      rôle plutôt qu'écrites en dur (mêmes valeurs qu'avant). */
-  --entete-debut: #7a3410;
   --entete-fin: #9c4a17;
   --texte-sur-entete: #fff;
   --entete-voile: rgba(255, 255, 255, 0.14);
@@ -1044,6 +1050,7 @@ input[type='search']::-webkit-search-cancel-button {
 }
 .ligne.cat-1 { --bande: var(--cat-1); border-left-color: var(--gris-vert-clair); }
 .ligne.cat-2 { --bande: var(--cat-2); border-left-color: var(--gris-vert-clair); }
+.ligne.cat-fermee { --bande: var(--encre-douce); border-left-color: var(--gris-vert-clair); }
 .ligne.cat-3 { --bande: var(--cat-3); border-left-color: var(--gris-vert-clair); }
 .ligne.cat-4 { --bande: var(--cat-4); border-left-color: var(--gris-vert-clair); }
 /* La ligne ouverte : bord à l'encre (S454 : la sélection n'est plus au
@@ -1257,7 +1264,7 @@ html:has(.retour-carnet) { scroll-padding-top: 4rem; }
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    column-gap: var(--espace-4);
+    column-gap: var(--espace-2);
   }
   .entete .marque { gap: var(--espace-4); margin-right: auto; }
   /* Logo, nom, « Aide » et « Installer » sur une rangée dès 360 px (S640).

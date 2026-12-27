@@ -62,7 +62,8 @@ body {
   font: 1rem/1.55 system-ui, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
   overflow-wrap: anywhere;
 }
-h1, h2 { font-family: Georgia, 'Times New Roman', serif; line-height: 1.2; }
+/* Fraunces vient de polices.css, écrite au build (S607). */
+h1, h2 { font-family: 'Fraunces Variable', Georgia, 'Times New Roman', serif; line-height: 1.2; }
 h1 { font-size: 1.75rem; margin: 1.25rem 0 0.25rem; }
 h2 { font-size: 1.25rem; margin: 1.75rem 0 0.25rem; }
 a { color: var(--cuivre); }
@@ -74,7 +75,7 @@ header { display: flex; flex-wrap: wrap; align-items: center; justify-content: s
 @media (prefers-contrast: more) { header { background: #7a3410; box-shadow: 0 0 0 100vmax #7a3410; } }
 header a { display: inline-flex; align-items: center; min-height: 44px; color: #fff; }
 header :focus-visible { outline-color: #fff; }
-header .marque { gap: 0.5rem; font-family: Georgia, serif; font-size: 1.25rem; font-weight: 700; text-decoration: none; }
+header .marque { gap: 0.5rem; font-family: 'Fraunces Variable', Georgia, serif; font-size: 1.25rem; font-weight: 700; text-decoration: none; }
 .lieu { margin: 0; color: var(--encre-douce); }
 .etat { font-size: 1.1rem; }
 .aide, footer { color: var(--encre-douce); font-size: 0.9rem; }

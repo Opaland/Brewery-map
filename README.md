@@ -34,7 +34,7 @@ Rien n'est inventé : sans source, une fiche dit « À confirmer » et pourquoi.
 Depuis le 18/10, par la règle de Cédric (`docs/DECISIONS.md`) : 44 des 166
 fiches d'origine ont été complétées d'après leur propre site (19
 téléphones, 10 horaires, 17 listes de bières, 14 positions à l'adresse) ;
-260 sont aujourd'hui placées au centre de leur commune selon l'IGN et 90 sur
+227 sont aujourd'hui placées au centre de leur commune selon l'IGN et 90 sur
 leur point OpenStreetMap, faute d'adresse vérifiée ; 36 brasseries de Normandie, 81 de Bretagne et 75 des Pays de la Loire et
 d'Indre-et-Loire sont ajoutées, puis 22 du Centre-Val de Loire et de
 Bretagne (S327, S328), 37 de l'Allier, du Cantal, du Puy-de-Dôme et de la
@@ -56,7 +56,7 @@ l'application, sous « Votre position reste dans cet appareil ».
 
 | Téléphone | Fiche | Carte, thème sombre |
 | --- | --- | --- |
-| <img src="docs/captures/telephone-accueil.png" alt="Accueil sur téléphone : par où commencer, recherche, filtres" width="240"> | <img src="docs/captures/telephone-fiche.png" alt="Une fiche détaillée : ce qui manque dit une fois, Y aller, source, confiance" width="240"> | <img src="docs/captures/telephone-carte-sombre.png" alt="La carte en thème sombre, avec le compte des brasseries à moins de 30 km" width="240"> |
+| <img src="docs/captures/telephone-accueil.png" alt="La liste sur téléphone : le départ, la recherche, la brasserie la plus proche, la barre du bas" width="240"> | <img src="docs/captures/telephone-fiche.png" alt="Une fiche : ce qu'on peut y faire, si c'est ouvert, Y aller, Appeler, l'adresse" width="240"> | <img src="docs/captures/telephone-carte-sombre.png" alt="La carte en thème sombre : un dessin par catégorie, la légende, le compte des brasseries" width="240"> |
 
 Sur ordinateur, les filtres, la liste et la carte côte à côte :
 

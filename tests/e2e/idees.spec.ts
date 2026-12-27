@@ -20,7 +20,14 @@ test('parcourir un département : ses brasseries, à toute distance', async ({ p
 
 test('ma tournée : deux favoris, un lien Google Maps sans le départ', async ({ page }) => {
   await page.goto('/')
-  for (const rang of [0, 1]) {
+  // La plus proche, et la première dont la carte ne situe pas l'adresse (CA4
+  // de S508) : les deux premières y sont toutes deux depuis S509.
+  const lues = JSON.parse(readFileSync('data/breweries.json', 'utf8')) as { n: string; coordPrecision: string }[]
+  await page.locator('button.ligne').first().waitFor()
+  const lignes = await page.locator('button.ligne .ligne-nom').allTextContents()
+  const sansAdresse = lignes.findIndex((l) => lues.some((f) => l.trim() === f.n && f.coordPrecision !== 'address'))
+  expect(sansAdresse).toBeGreaterThan(0)
+  for (const rang of [0, sansAdresse]) {
     await page.locator('button.ligne').nth(rang).click()
     await page.getByTestId('bouton-favori').click()
     await page.locator('button.ligne').nth(rang).click()
