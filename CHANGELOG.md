@@ -23,6 +23,10 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 - S493 : onze brasseries quittent « À confirmer » : neuf où l'on boit sur place (Déferle, Entre 2 Mondes, Brass.Art, Aurignac Ale, La Singulière, Toria, La Vacqueroise, Baudille, Les Brasseurs de l'Adour) et deux où l'on boit et achète (Uncle, Jumie).
 - S488 : à la première visite, l'écran demande « Par où commencer ? » (autour de moi, une commune, un département, un nom) au lieu de compter les distances depuis Brignais ; sans départ choisi, la liste d'une recherche se range par nom, sans distance.
 
+#### Nouveauté bug
+
+- S551 : onze fiches dont la source ne répondait plus en citent une qui répond : Co-Hop, Kamris, La Boussole, Les Trois Clochers, L'Orge Folle, Baya, L'Escource, Brasserie du Pilat, AERoFAB, Domaine du Manchot, La Stour.
+
 ### Moteur
 
 #### Nouveauté bug
@@ -32,6 +36,7 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 #### Nouveauté technical enabler
 
 - S488 : les tests de bout en bout partent d'un départ explicite, posé par la fixture commune.
+- S550 : les sources déjà notées se relisent sans agent (`outils/recontrole.ts`) ; premier rapport, `curation/RECONTROLE.md` : sur 935 fiches, 16 sources introuvables, 3 sites muets, 8 pages qui ne nomment plus la brasserie.
 
 ## 2026-12-26
 

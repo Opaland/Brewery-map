@@ -644,3 +644,9 @@ Le détail et les preuves sont dans `docs/REVUE-ENSEMBLE.md`.
 
 - **Données, à Cédric** : La Beer Fabrique (Lyon 1er) est en « Pas de vente » alors que sa note dit « aucune vente de bière citée » : `docs/DONNEES.md` définit cette catégorie par « une source dit que rien n'est vendu sur place ». La Sun Microbrasserie (Montauban) : « fermé au public » et « ouvert sur réservation » dans la même note. À relire par un lot.
 
+## Restes de S550 et S551 (27/12, sources relues)
+
+- `outils/recontrole.ts` ne relit que `src` : quatre fiches de l'Ariège (Co-Hop, Kamris, Les Trois Clochers, L'Orge Folle) et une de Loire-Atlantique (AERoFAB) gardent des horaires dont la page ne répond plus. Le relevé doit lire aussi les sources des horaires et du contact.
+- L'Orge Folle : l'office dit la boutique ouverte de 15 h à 19 h, la fiche 16 h à 19 h ; Kamris : son site se contredit sur les heures du bar. À relire avec les horaires.
+- L'Escource : la page `tourismelandes.com` écrit les heures à la française ; une grille (jeudi 10 h-12 h, 14 h-19 h 30) devient possible, et la note sur « l'écriture anglaise » est à réécrire.
+- Sans source qui réponde : Two Hats Brewing (à vérifier dans SIRENE), La Grange du Seigneur, La Dinardaise, La Val Heureuse, Fabrik2Bulles, Delbeke, Blüeme, Mozel'âne.

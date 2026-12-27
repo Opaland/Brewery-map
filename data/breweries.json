@@ -1128,11 +1128,12 @@
   "km": 28.7,
   "cat": 1,
   "conf": "moyenne",
-  "note": "Boutique sur place et dégustation à 8 € par adulte ; pas de bar cité. Horaires non publiés : prévenir par SMS ou téléphone.",
+  "note": "Boutique à la brasserie, dégustation à l'occasion et visites sur demande, d'après son site. Les horaires qu'il publie diffèrent d'une page à l'autre : appeler avant de venir.",
   "addr": "28 chemin de l'Audience, 69480 Lachassagne",
-  "src": "https://www.inauvergnerhonealpes.com/en/files/domaine-du-manchot/",
+  "src": "https://www.domainedumanchot.com/la-brasserie/",
   "coordPrecision": "centre",
-  "beers": []
+  "beers": [],
+  "verifieLe": "2026-12-27"
  },
  {
   "id": "69-neuville-sur-saone-brasserie-nepo",
@@ -1956,9 +1957,10 @@
   "conf": "solide",
   "note": "Boutique, dégustation individuelle payante, visite gratuite. Ven-sam 15h-22h, dim 15h-20h (saison).",
   "addr": "56 ZA du Grand Pré 2, 42220 Saint-Julien-Molin-Molette",
-  "src": "https://www.viafluvia.fr/produits-regionaux/la-brasserie-du-pilat/",
+  "src": "https://www.brasseriedupilat.com/",
   "coordPrecision": "centre",
   "beers": [],
+  "verifieLe": "2026-12-27",
   "contact": {
    "tel": "04 77 51 56 17",
    "site": "https://www.brasseriedupilat.com/",
@@ -6068,7 +6070,7 @@
   "conf": "faible",
   "note": "Vente directe sur place et visite sur réservation, d'après la fiche de Calvados Attractivité ; le site de la brasserie n'en parle pas.",
   "addr": "47 avenue de la Drôme, 14400 Vaucelles",
-  "src": "https://www.explore-calvados.com/?p=33029",
+  "src": "https://www.normandie-tourisme.fr/patrimoine-culturel/baya-brasserie-artisanale-de-bayeux/",
   "coordPrecision": "address",
   "beers": [
    {
@@ -6122,7 +6124,7 @@
     "url": "https://www.brasseriebaya.fr/la-ruse"
    }
   ],
-  "verifieLe": "2026-10-19",
+  "verifieLe": "2026-12-27",
   "contact": {
    "tel": "09 77 79 43 48",
    "site": "https://www.brasseriebaya.fr/",
@@ -11731,7 +11733,7 @@
   "conf": "moyenne",
   "note": "Bar et boutique à la brasserie, avec les bières brassées sur place, du jeudi au samedi ; un taproom aussi à Nantes.",
   "addr": "18 rue du Moulin, 44880 Sautron",
-  "src": "https://www.aerofab.fr/bar-sautron",
+  "src": "https://aerofab.fr/bar-sautron",
   "coordPrecision": "address",
   "beers": [
    {
@@ -11744,7 +11746,7 @@
     "type": "sour"
    }
   ],
-  "verifieLe": "2026-10-17",
+  "verifieLe": "2026-12-27",
   "contact": {
    "site": "https://www.aerofab.fr/",
    "source": "https://www.aerofab.fr/bar-sautron",
@@ -30209,12 +30211,12 @@
   "km": 282.0,
   "cat": 2,
   "conf": "moyenne",
-  "note": "Microbrasserie ; boutique sur place avec bières en bouteille et location de tireuses. Source : fiche d'un office de tourisme seul (hors SIRENE) ; horaires non publiés (« non sécurisés »).",
+  "note": "Microbrasserie familiale ; vente sur place en convenant par téléphone, d'après le site de la brasserie. Horaires non publiés.",
   "addr": "15 route de Nexon, 87800 Rilhac-Lastours",
-  "src": "https://en.visitlimousin.com/touristic_sheet/brasserie-la-stour-rilhac-lastours-en-6004130/",
+  "src": "https://www.brasserie-la-stour.fr/la-brasserie/",
   "coordPrecision": "address",
   "beers": [],
-  "verifieLe": "2026-11-06",
+  "verifieLe": "2026-12-27",
   "contact": {
    "tel": "09 54 42 75 23",
    "source": "https://en.visitlimousin.com/touristic_sheet/brasserie-la-stour-rilhac-lastours-en-6004130/",
@@ -30868,10 +30870,10 @@
   "conf": "",
   "note": "Brasserie d'Escource, ouverte au public le jeudi d'après le site du tourisme des Landes, sans dire ce qu'on peut y faire. L'office écrit les heures à l'anglaise (le jeudi de 10 h à 12 h et de 14 h à 19 h 30) ; le contrôle ne relit pas cette écriture, elles restent dans cette note.",
   "addr": "7 zone artisanale Moulin de Haut, 40210 Escource",
-  "src": "https://www.landes-holidays.com/?p=355324",
+  "src": "https://www.tourismelandes.com/degustation/brasserie-lescource-degaqu000v505smu/",
   "coordPrecision": "address",
   "beers": [],
-  "verifieLe": "2026-11-06"
+  "verifieLe": "2026-12-27"
  },
  {
   "id": "40-seignosse-rosny-beer",
@@ -31946,10 +31948,10 @@
   "conf": "moyenne",
   "note": "Brasserie coopérative bio. Le magasin est ouvert le vendredi ; de mi-mai à fin août, magasin, bar, terrasse et food truck le vendredi soir, avec dégustation sur place.",
   "addr": "Camps de Bonin - Marbama, 09190 Taurignan-Vieux",
-  "src": "https://www.ariegepyrenees.com/?p=134157",
+  "src": "https://www.brasserie-laboussole.fr/fr/",
   "coordPrecision": "centre",
   "beers": [],
-  "verifieLe": "2026-11-12",
+  "verifieLe": "2026-12-27",
   "contact": {
    "tel": "09 53 18 98 32",
    "site": "https://www.brasserie-laboussole.fr/fr/",
@@ -32107,10 +32109,10 @@
   "conf": "moyenne",
   "note": "Brasserie coopérative bio (SCOP) : visites, dégustations et vente à la brasserie du lundi au vendredi, d'après l'agence de tourisme de l'Ariège. Pendant les vacances scolaires, appeler avant de venir.",
   "addr": "Lieu dit Darré Loustal, 09130 Pailhès",
-  "src": "https://www.ariegepyrenees.com/?p=74730",
+  "src": "https://www.tourisme-occitanie.com/fr/fiche/degustation/brasserie-co-hop-pailhes_TFOSITRA2_DEG_6249698/",
   "coordPrecision": "centre",
   "beers": [],
-  "verifieLe": "2026-11-12",
+  "verifieLe": "2026-12-27",
   "contact": {
    "tel": "06 22 34 71 29",
    "site": "https://www.brasserieco-hop.fr/accueil/",
@@ -32220,10 +32222,10 @@
   "conf": "moyenne",
   "note": "Microbrasserie de Rimont : visites, dégustations et vente à la brasserie du mardi au samedi en fin de journée, d'après l'agence de tourisme de l'Ariège.",
   "addr": "15 Avenue de la Résistance, 09420 Rimont",
-  "src": "https://www.ariegepyrenees.com/?p=74730",
+  "src": "https://www.ariegepyrenees.com/commerces-et-services/brasserie-lorge-folle/",
   "coordPrecision": "address",
   "beers": [],
-  "verifieLe": "2026-11-12",
+  "verifieLe": "2026-12-27",
   "horaires": [
    {
     "nature": "vente",
@@ -32274,7 +32276,7 @@
   "conf": "moyenne",
   "note": "Brasserie du centre de Pamiers, ouverte en 2023 : visites, dégustations et vente à la brasserie le jeudi, le vendredi et le samedi en fin d'après-midi, d'après l'agence de tourisme de l'Ariège. Ses bières se vendent aussi au marché de Pamiers le samedi matin.",
   "addr": "1 place des Victimes de la Gestapo, 09100 Pamiers",
-  "src": "https://www.ariegepyrenees.com/?p=74730",
+  "src": "https://www.ariegepyrenees.com/commerces-et-services/brasserie-les-trois-clochers/",
   "coordPrecision": "address",
   "beers": [
    {
@@ -32294,7 +32296,7 @@
     "libelle": "L’Arrogante"
    }
   ],
-  "verifieLe": "2026-11-12",
+  "verifieLe": "2026-12-27",
   "horaires": [
    {
     "nature": "vente",
@@ -32384,7 +32386,7 @@
   "conf": "moyenne",
   "note": "Brewpub ouvert en février 2024 : on y boit les bières de la maison, avec des plats, sur place ou à emporter ; concerts au moins une fois par mois. D'après l'agence de tourisme de l'Ariège. Vente à emporter aussi le jeudi dès 10 h.",
   "addr": "09240 La Bastide-de-Sérou",
-  "src": "https://www.ariegepyrenees.com/?p=74730",
+  "src": "https://www.brasseriekamris.fr/",
   "coordPrecision": "centre",
   "beers": [
    {
@@ -32404,7 +32406,7 @@
     "libelle": "Le Brame (Triple)"
    }
   ],
-  "verifieLe": "2026-11-12",
+  "verifieLe": "2026-12-27",
   "horaires": [
    {
     "nature": "accueil",

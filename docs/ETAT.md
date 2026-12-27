@@ -21,6 +21,7 @@ chaque déploiement, `tests/e2e/page-deployee.spec.ts`).
 `curation/A-CHERCHER.md`, écrit par `outils/completude.ts` et tenu à jour
 par un test. Au 15/12 :
 **26 fiches complètes sur 978** ; 345 « À confirmer » ; 778 sans bières, 509 sans téléphone, 638 sans horaires.
+`curation/RECONTROLE.md`, écrit par `outils/recontrole.ts` (S550), dit quelles sources ne répondent plus.
 Le 19/10, 10 fiches sans aucune trace ont été retirées (S298, méthode de Cédric).
 Le 19/10, les 348 fiches ont été cherchées au registre des entreprises :
 `curation/registre-2026-10-19.md` (une fermée sur Untappd, six à décider,

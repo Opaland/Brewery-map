@@ -25,6 +25,12 @@ une PR qui propose quelque chose, fermer une issue sans y répondre
    `npx tsx outils/decouverte.ts --lot veille-AAAA-MM-osm` — l'outil refuse
    d'écraser un lot existant (le lot S14 attend peut-être encore Cédric).
 
+6. **Les sources mortes** (S550) : `npx tsx outils/recontrole.ts --ecrire`
+   relit chaque source déjà notée (une requête par source, sans agent) et
+   réécrit `curation/RECONTROLE.md`. Les fiches « introuvable » et
+   « injoignable » deux veilles de suite passent en tête de la liste 2 ou 3 ;
+   le rapport seul ne change aucune fiche.
+
 **Une étape qui échoue** (réseau, outil) se dit dans la PR, et la veille
 **continue les autres** : un échec d'OSM ne doit pas coûter les
 signalements.
