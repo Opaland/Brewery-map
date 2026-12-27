@@ -150,19 +150,6 @@ export function AideAchatSeulement({ brasserie }: { brasserie: Brasserie }) {
   )
 }
 
-/** Le numéro du bouton « Appeler » vient d'un site de tourisme (S606, #257). */
-export function NumeroDuTourisme({ brasserie }: { brasserie: Brasserie }) {
-  const contact = brasserie.contact
-  if (contact?.tel === undefined || !enActivite(brasserie)) return null
-  const hote = hoteDeSource(contact.source)
-  if (hote === null || !estSiteDeTourisme(hote)) return null
-  return (
-    <p className="fiche-aide" data-testid="fiche-numero-tourisme">
-      {t('Numéro lu sur un site de tourisme, {hote}.', { hote })}
-    </p>
-  )
-}
-
 /** L'erreur corrigée chez nous restait chez l'office, qui la republie (S600, #292). */
 export function PrevenirLOffice({ brasserie }: { brasserie: Brasserie }) {
   const hote = hoteDeSource(brasserie.src)
@@ -389,7 +376,6 @@ export function Fiche({
         </button>
         <BoutonPartager nom={brasserie.n} />
       </div>
-      <NumeroDuTourisme brasserie={brasserie} />
       <EnBref brasserie={brasserie} sansCategorie />
       <CeQuiManque brasserie={brasserie} />
       {/* S486 (#472, choix de Cédric du 26/12) : la citation a quitté la ligne

@@ -70,8 +70,6 @@ exceptions, connues : sur autoroute et voie rapide, les catégories tombent à
 2,2 à 3,2:1 (`tests/unit/couleurs-carte.test.ts`, BACKLOG) ; dans la légende
 en thème sombre, la couleur seule descend à 2,46:1 (`--cat-4`), et c'est son
 bord blanc de 2 px (`--marqueur-bord`) qui la détache du fond.
-Un signe blanc de 14 px dit la catégorie sans la couleur, dans le marqueur et
-dans la légende (`src/pictogrammes.ts`, S604).
 
 | Jeton | Clair | Sombre | Catégorie |
 |---|---|---|---|

@@ -8,7 +8,6 @@ import { JOURS, type Bloc, type CleJour } from './horaires'
 import { MENTION_SANITAIRE } from './registre-evin'
 import { estLienWeb } from './lien'
 import type { Brasserie } from './schema'
-import { estSiteDeTourisme } from './site-de-tourisme'
 
 /**
  * Les pages de brasserie (S411, #380) : une par fiche, écrites au build
@@ -263,9 +262,6 @@ export function pageDeBrasserie(b: Brasserie, id: string): string {
   else if (!actif) parties.push('<h2>Ce que dit la fiche</h2>', `<p>${echapper(b.note)}</p>`)
   if (adresseDeRue(b)) parties.push('<h2>Adresse</h2>', `<p>${echapper(b.addr)}</p>`)
   if (actif && b.contact?.tel !== undefined) parties.push('<h2>Téléphone</h2>', `<p>${lien(lienTelephone(b.contact.tel), b.contact.tel)}</p>`)
-  // D'où vient le numéro, comme dans la fiche (S606).
-  const hoteDuNumero = actif && b.contact?.tel !== undefined ? hoteDeSource(b.contact.source) : null
-  if (hoteDuNumero !== null && estSiteDeTourisme(hoteDuNumero)) parties.push(`<p class="aide">Numéro lu sur un site de tourisme, ${echapper(hoteDuNumero)}.</p>`)
   if (b.contact?.site !== undefined) parties.push('<h2>Site</h2>', `<p>${lienSortant(b.contact.site, hoteDeSource(b.contact.site) ?? b.contact.site)}</p>`)
   if (actif && b.horaires !== undefined) parties.push('<h2>Horaires</h2>', ...b.horaires.map(blocEnHtml))
   if (b.beers.length > 0) parties.push('<h2>Bières</h2>', `<ul>${b.beers.map(biereEnHtml).join('')}</ul>`)

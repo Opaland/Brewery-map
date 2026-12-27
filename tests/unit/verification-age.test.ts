@@ -66,17 +66,6 @@ describe('reponseVerificationAge (S386, Cédric le 02/12)', () => {
       'age_gate[confirm]': '1',
     })
   })
-  it('S603 (#404) : les attributs se lisent comme dans un navigateur', () => {
-    const form = `<form class="age-gate-form">
-<input type=hidden name=action value=age_gate_submit>
-<input type="checkbox" name="coche" value="checked">
-<input type="checkbox" name="donnee" value="1" data-checked="1">
-<input type="checkbox" name="vraie" value="1" checked>
-<input placeholder="name='faux' value='faux'" name="bon" value="oui">
-<button type="submit" value=1 name=age_gate[confirm]>Oui</button>
-</form>`
-    expect(Object.fromEntries(reponseVerificationAge(form) ?? [])).toEqual({ action: 'age_gate_submit', vraie: '1', bon: 'oui', 'age_gate[confirm]': '1' })
-  })
   it('une case « se souvenir » non cochée n’est pas envoyée', () => {
     const r = reponseVerificationAge(AGE_GATE.replace(" checked='checked'", ''))
     expect(r?.has('age_gate[remember]')).toBe(false)

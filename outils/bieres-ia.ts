@@ -15,7 +15,6 @@
  * Le lot (`curation/ia-bieres-AAAA-MM-JJ.json`) se relit ensuite par
  * `outils/curation.ts controler`, sur la page source de chaque proposition.
  */
-import { dateDuLot } from './date-du-lot'
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { fichesSansBieres, nomDuLotDeBieres, type FichierDeBieres } from '../src/core/bieres-ia'
 import { hotesPartages } from '../src/core/relecture-ia'
@@ -86,7 +85,7 @@ if (fiches.length === 0) {
   process.exit(0)
 }
 
-const date = dateDuLot()
+const date = new Date().toISOString().slice(0, 10)
 if (existsSync(`curation/ia/bieres-${date}.json`)) {
   console.error(`curation/ia/bieres-${date}.json existe déjà : rien n’est demandé ni écrasé.`)
   process.exit(1)

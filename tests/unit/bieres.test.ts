@@ -1,9 +1,10 @@
 import { ORDRE_CATEGORIES } from '../../src/core/categories'
 import { describe, expect, it } from 'vitest'
 import { compterTypes, lienDeBiere, TYPES_BIERE } from '../../src/core/bieres'
+import { typeCherche } from '../../src/core/styles-de-biere'
 import { BRIGNAIS } from '../../src/core/distance'
 import { rechercher } from '../../src/core/recherche'
-import { typeDeBiereSchema, type Brasserie } from '../../src/core/schema'
+import { typeChercheSchema, type Brasserie } from '../../src/core/schema'
 import { LIGNES_REELLES } from './lignes-reelles'
 
 const base = LIGNES_REELLES[0] as unknown as Brasserie
@@ -47,7 +48,7 @@ describe('lienDeBiere', () => {
 
 describe('les types', () => {
   it('la liste affichée et le schéma disent les mêmes types, dans le même ordre (§4ter)', () => {
-    expect(TYPES_BIERE.map((t) => t.type)).toEqual(typeDeBiereSchema.options)
+    expect(TYPES_BIERE.map((t) => t.type)).toEqual(typeChercheSchema.options)
   })
 
   it('chaque type du schéma a un libellé et une explication en mots simples', () => {
@@ -84,5 +85,52 @@ describe('rechercher par type', () => {
 
   it('un type choisi ne garde que les brasseries qui le proposent', () => {
     expect(rechercher(lot, { ...base2, type: 'ipa' }).map((r) => r.brasserie.n)).toEqual(['A'])
+  })
+})
+
+describe('S609 (#50) : le style que le libellé d’une bière « autre » nomme', () => {
+  const de = (libelle: string) => typeCherche({ type: 'autre', libelle })
+  it.each([
+    ['Triple', 'triple'],
+    ['La Belgian Tripel', 'triple'],
+    ['Libertane Ambrune Triple', 'triple'],
+    ['Tête d’or (American Pale Ale)', 'pale-ale'],
+    ['Blonde (Pale Ale)', 'pale-ale'],
+    ['ECUME APA', 'pale-ale'],
+    ['Pin Pon (Farmhouse Ale - Saison)', 'saison'],
+    ['Saison Saint Médard Ambrée (Farmhouse Ale, Saison)', 'saison'],
+    ['India Pale Ale', 'ipa'],
+    ['Indian Pale Ale', 'ipa'],
+    ['Triple IPA', 'ipa'],
+    ['Triple NEIPA', 'ipa'],
+    ['ZEF Black I.P.A.', 'ipa'],
+    ['Triple Chocolate Stout', 'stout'],
+    ['Blonde de saison', 'blonde'],
+    ['Free-Son (Bière Blonde Triple de fermentation haute)', 'triple'],
+    ['English Porter', 'brune'],
+    ['Guibs Noire – Porter', 'brune'],
+    ['Ebrel (bière rousse)', 'ambree'],
+    ['La Vermillonne (Red Ale)', 'ambree'],
+    ['Weissbier', 'blanche'],
+    ['Rose Berliner Weisse', 'sour'],
+  ])('« %s » → %s', (libelle, type) => {
+    expect(de(libelle)).toBe(type)
+  })
+
+  it.each(['Triple fermentation', 'Bière de saison', 'Bière du Triple Salto', 'Duchesse Anne Triple Hops', 'Triple Épices (bière épicée)', 'Harvest (Blonde-ambrée au seigle)', 'Where is Bryan?', 'Triplette'])(
+    '« %s » reste « autre »',
+    (libelle) => {
+      expect(de(libelle)).toBe('autre')
+    },
+  )
+
+  it('le type dit par la source l’emporte sur le libellé', () => {
+    expect(typeCherche({ type: 'blonde', libelle: 'Triple' })).toBe('blonde')
+  })
+
+  it('le compte du filtre et la recherche lisent la même règle', () => {
+    const b = avecBieres('A', [{ type: 'autre', libelle: 'La Triple' }])
+    expect(compterTypes([b]).get('triple')).toBe(1)
+    expect(compterTypes([b]).get('autre')).toBe(0)
   })
 })

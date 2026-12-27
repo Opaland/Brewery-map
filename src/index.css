@@ -230,8 +230,6 @@ a { color: inherit; }
   padding: 0;
   cursor: pointer;
 }
-/* Le signe de la catégorie, en plus de la couleur (S604, #364). */
-.pictogramme { display: block; width: 14px; height: 14px; margin: auto; color: var(--marqueur-bord); fill: currentColor; }
 .marqueur.cat-0 { background: var(--cat-0); }
 .marqueur.cat-1 { background: var(--cat-1); }
 .marqueur.cat-2 { background: var(--cat-2); }
@@ -433,7 +431,6 @@ summary { display: list-item; min-height: 44px; padding: var(--espace-6) 0; line
   gap: var(--espace-2) var(--espace-6);
   font-size: var(--taille-1);
 }
-.legende-carte [class^='cat-'] .pastille { display: inline-flex; width: 20px; height: 20px; }
 .legende-carte li { display: inline-flex; align-items: center; gap: var(--espace-2); }
 /* Bord blanc comme le marqueur : visible aussi en thème sombre (audit S26, m2 : 1,17:1). */
 .pastille-groupe { background: var(--groupe-fond); border: 2px solid var(--marqueur-bord); box-sizing: border-box; }

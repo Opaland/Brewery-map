@@ -1,12 +1,16 @@
-import type { Brasserie } from './schema'
+import type { z } from './zod'
+import type { Brasserie, typeChercheSchema } from './schema'
+import { typeCherche } from './styles-de-biere'
 
 type Biere = Brasserie['beers'][number]
 export type TypeDeBiere = Biere['type']
+/** Un type du filtre (S609) : ceux des fiches, plus triple, pale ale et saison. */
+export type TypeCherche = z.infer<typeof typeChercheSchema>
 
 /**
  * Les types de bière, avec une explication pour qui ne connaît pas le mot
  * (persona Marie). Descriptions générales des styles, pas des affirmations
- * sur une brasserie donnée. Même ordre et mêmes clés que `typeDeBiereSchema`
+ * sur une brasserie donnée. Même ordre et mêmes clés que `typeChercheSchema`
  * — `satisfies` le fait vérifier par le typage (§4ter).
  */
 export const TYPES_BIERE = [
@@ -23,8 +27,12 @@ export const TYPES_BIERE = [
   // Pas de seuil chiffré : il varie selon les pays et les époques (revue
   // métier S5). L'étiquette fait foi.
   { type: 'sans-alcool', libelle: 'Sans alcool', explication: 'pas ou très peu d’alcool' },
+  // Le filtre seul (S609, #50) : la fiche garde le libellé de la source.
+  { type: 'triple', libelle: 'Triple', explication: 'forte, de tradition belge' },
+  { type: 'pale-ale', libelle: 'Pale ale', explication: 'blonde ou ambrée, houblonnée' },
+  { type: 'saison', libelle: 'Saison', explication: 'de tradition belge, sèche et rafraîchissante' },
   { type: 'autre', libelle: 'Autre', explication: 'un style précisé sur la fiche' },
-] as const satisfies readonly { type: TypeDeBiere; libelle: string; explication: string }[]
+] as const satisfies readonly { type: TypeCherche; libelle: string; explication: string }[]
 
 /**
  * Le lien d'une bière, dans l'ordre du cahier des charges (§1.4) : la page
@@ -46,11 +54,11 @@ export function lienDeBiere(
   return null
 }
 
-/** Nombre de brasseries qui proposent chaque type (une fois par brasserie). */
-export function compterTypes(brasseries: readonly Brasserie[]): Map<TypeDeBiere, number> {
-  const n = new Map<TypeDeBiere, number>(TYPES_BIERE.map((t) => [t.type, 0]))
+/** Nombre de brasseries qui proposent chaque type du filtre (une fois par brasserie). */
+export function compterTypes(brasseries: readonly Brasserie[]): Map<TypeCherche, number> {
+  const n = new Map<TypeCherche, number>(TYPES_BIERE.map((t) => [t.type, 0]))
   for (const b of brasseries) {
-    for (const t of new Set(b.beers.map((x) => x.type))) n.set(t, (n.get(t) ?? 0) + 1)
+    for (const t of new Set(b.beers.map(typeCherche))) n.set(t, (n.get(t) ?? 0) + 1)
   }
   return n
 }

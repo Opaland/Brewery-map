@@ -13,7 +13,6 @@
  * Le lot (`curation/ia-grilles-AAAA-MM-JJ.json`) se relit ensuite par
  * `outils/curation.ts controler`, sur la page source de chaque bloc.
  */
-import { dateDuLot } from './date-du-lot'
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { fichesAGriller, nomDuLotDeGrilles, type FichierDeGrilles } from '../src/core/grilles-ia'
 import { validerBrasseries } from '../src/core/schema'
@@ -76,7 +75,7 @@ if (fiches.length === 0) {
   process.exit(0)
 }
 
-const date = dateDuLot()
+const date = new Date().toISOString().slice(0, 10)
 if (existsSync(`curation/ia/grilles-horaires-${date}.json`)) {
   console.error(`curation/ia/grilles-horaires-${date}.json existe déjà : rien n’est demandé ni écrasé.`)
   process.exit(1)

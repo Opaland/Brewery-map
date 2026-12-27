@@ -1,6 +1,6 @@
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useCarnetEntreOnglets, useCarteEnVue, useConnexion, useHauteurBarre, useListeApresFiltre, useMinute } from './crochets'
-import { compterTypes, type TypeDeBiere } from './core/bieres'
+import { compterTypes, type TypeCherche } from './core/bieres'
 import { CATEGORIES, ORDRE_CATEGORIES, RACCOURCIS_CATEGORIES, raccourciActif, seulementSurPlace, type Raccourci } from './core/categories'
 import { chargerSuite, FICHES_PREMIER_ECRAN } from './core/donnees'
 import { communeExacte, communesConnues, DEPART_BRIGNAIS, libelleOrigine, origineDeCommune, pointDeDepart, sansDepart, type Origine } from './core/origine'
@@ -346,7 +346,7 @@ export function App({
       window.removeEventListener('hashchange', suivre)
     }
   }, [])
-  const [type, setType] = useState<TypeDeBiere | undefined>(ini.type)
+  const [type, setType] = useState<TypeCherche | undefined>(ini.type)
   const [favoris, setFavoris] = useState<readonly string[]>(ini.favoris)
   // Un raccourci de l'application installée (S46), lu une fois puis retiré
   // de l'adresse : un lien partagé ensuite ne le porte pas.

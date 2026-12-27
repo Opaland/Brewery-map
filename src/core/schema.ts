@@ -76,6 +76,12 @@ export const typeDeBiereSchema = z.enum([
 ])
 
 /**
+ * Les types du filtre (S609, #50) : ceux de `data/`, et trois styles que les
+ * libellés nomment souvent (`typeCherche`, `styles-de-biere.ts`).
+ */
+export const typeChercheSchema = z.enum([...typeDeBiereSchema.exclude(['autre']).options, 'triple', 'pale-ale', 'saison', 'autre'])
+
+/**
  * Une URL qui part dans un `href`. Seuls `http:` et `https:` passent.
  *
  * Une regex sans ancre accepte `javascript:alert(1)#https://x` — trouvé par

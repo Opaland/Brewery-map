@@ -93,7 +93,6 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: |
           DATE="$(date -u +%Y-%m-%d)"
-          export DATE_DU_LOT="$DATE"
           echo "date=$DATE" >> "$GITHUB_OUTPUT"
           npx tsx outils/grilles-ia.ts
           if [ -f "curation/ia/grilles-horaires-$DATE.json" ]; then

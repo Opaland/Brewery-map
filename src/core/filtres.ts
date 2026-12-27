@@ -1,5 +1,5 @@
 import { t } from '../i18n'
-import { TYPES_BIERE, type TypeDeBiere } from './bieres'
+import { TYPES_BIERE, type TypeCherche } from './bieres'
 import { ORDRE_CATEGORIES } from './categories'
 import { libelleDepartement } from './departements'
 import type { Moment } from './recherche'
@@ -14,7 +14,7 @@ import type { Categorie } from './schema'
 export interface EtatFiltres {
   departement?: string
   categories: readonly Categorie[]
-  type?: TypeDeBiere
+  type?: TypeCherche
   favorisSeulement: boolean
   /** La couche OpenStreetMap décochée alors qu'elle est là. */
   sansOsm: boolean

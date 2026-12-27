@@ -3551,17 +3551,13 @@ Quand l'adresse est écrite mais que le point n'y est pas, « Y aller » prévie
 
 Beaucoup de sources ne citent que leurs jours d'ouverture : les autres jours, la fiche disait seulement qu'elle ne savait pas, et la ligne rien. Mesuré : 1 042 couples fiche-jour sur 2 380. Les deux donnent maintenant la prochaine ouverture connue, sans jamais dire « fermé ». La vente ouverte passe devant un accueil inconnu.
 
-## S603 — Petits restes des relectures, côté outils *(27/12, #404, #410, #427)*
-
-Le formulaire « Age Gate » se lit attribut par attribut, comme dans un navigateur. « Vente à la ferme » et « fermeture à 19 h » ne ferment plus un jour. Le jour d'un lot de Claude se compte une fois, dans le workflow.
-
 ## S602 — Les brasseries que le registre dit fermées *(27/12)*
 
 Le registre SIRENE relu pour toutes les fiches en activité : 11 brasseries cessées passent « fermées » par la règle du 20/10 ; 12 autres restent ouvertes, un repreneur, un site en service ou un doute à l'appui. Les entreprises parties de leur adresse sont au BACKLOG.
 
-## S604 à S606 — Un signe sur la carte, une faute de frappe, un numéro *(27/12, #364, #465, #257)*
+## S605 — Une faute de frappe propose le nom *(27/12, #465)*
 
-Un verre, une bouteille, les deux, « ? », un tiret ou une croix dans chaque marqueur : la catégorie se lit sans la couleur. Une recherche mal tapée propose le nom le plus proche, sans l'appliquer. Un numéro lu sur un site de tourisme est dit tel.
+« ninkazi » propose « Chercher « ninkasi » » ; jamais le nom d'une commune, jamais un nom que les filtres cacheraient. S603, S604 et S606, codées le même jour, sont retirées : #530 (S620), #520 (S564) et #528 (S560) faisaient la même chose, mieux.
 
 ## S607 — Les pages publiques avec la lettre de l'application *(27/12, #470)*
 
@@ -3570,3 +3566,7 @@ Fraunces dans les titres des pages que lisent les moteurs de recherche : le fich
 ## S608 — « Nice » ne ramène plus Denicé *(27/12, #294)*
 
 Dans une commune, le texte tapé commence un mot. Douze villes ramenaient des intrus, dont Rennes et Nice.
+
+## S609 — Trouver les triples, les pale ales et les saisons *(27/12, #50)*
+
+Le filtre lit le style que le libellé d'une bière « autre » nomme : « Autre » passe de 210 bières à 86. `data/` et les fiches ne changent pas.

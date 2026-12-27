@@ -1,8 +1,8 @@
 import { z } from './zod'
 import { ORDRE_CATEGORIES } from './categories'
 import { ORIGINE_DEFAUT, origineDeCommune, type CommuneConnue, type Origine } from './origine'
-import type { TypeDeBiere } from './bieres'
-import { categorieSchema, typeDeBiereSchema, type Categorie } from './schema'
+import type { TypeCherche } from './bieres'
+import { categorieSchema, typeChercheSchema, type Categorie } from './schema'
 
 /**
  * Ce que l'application garde sur l'appareil (S9) : réglages de recherche et
@@ -62,7 +62,7 @@ const CHAMPS = {
     .max(RAYON.max)
     .refine((r) => r % RAYON.pas === 0),
   categories: z.array(categorieSchema).refine(sansDoublon),
-  type: typeDeBiereSchema.optional(),
+  type: typeChercheSchema.optional(),
   depart: departSchema,
   /** Par nom : les noms sont uniques (`brasseriesSchema`). */
   favoris: z.array(z.string().min(1)).refine(sansDoublon),
@@ -125,7 +125,7 @@ export interface Preferences {
   version: typeof VERSION_PREFERENCES
   rayonKm: number
   categories: Categorie[]
-  type?: TypeDeBiere
+  type?: TypeCherche
   depart: DepartGarde
   favoris: string[]
   favorisSeulement: boolean

@@ -457,8 +457,7 @@ Lu ainsi : jusqu'au 27/12 à 18 h, les décisions de produit, de texte et de des
 | #491 | la couleur du thème du navigateur prend celle de l'en-tête | garder la marche de couleur ; attendre un vrai téléphone | S508 |
 | #292, #288 (1), S467 | une fiche fermée dit « Fermée » à la place de la catégorie, sans la raison de l'« À confirmer » ; « Acheter seulement » garde son nom, avec une phrase sur la fiche ; l'office de tourisme est nommé pour y corriger aussi | renommer la catégorie 2 ; garder « À confirmer » sur une fiche fermée | S600 |
 | #286 | un jour que la source ne cite pas reste « non précisé », jamais « fermé » ; la prochaine ouverture connue se dit quand même | lire « du jeudi au dimanche » comme « fermé les autres jours » ; un mot « sur demande » par jour | S601 |
-| Le signe des marqueurs (S604, #364) | Un verre, une bouteille, les deux, « ? », un tiret, une croix | Une lettre (elle change avec la langue) ; une forme par catégorie | S604 |
 | Une faute de frappe (S605, #465) | Le nom le plus proche se propose, il ne s'applique pas | Une recherche tolérante partout (« ours » trouverait « tours ») | S605 |
-| Un numéro lu sur un office (S606, #257) | Une phrase près du bouton « Appeler » | Un mot dans la provenance, repliée ; rien | S606 |
 | La police des pages publiques (S607, #470) | Fraunces pour les titres seulement (37 ko, déjà ceux de l'application) | Inter aussi (48 ko de plus) | S607 |
 | Chercher une ville (S608, #294) | Dans la commune, le texte commence un mot ; dans un nom, un morceau suffit | Un seuil de lettres, un tri par pertinence | S608 |
+| Les styles de bière (S609, #50) | Triple, Pale ale et Saison dans le filtre, lus dans le libellé de la source ; porter avec les brunes, rousse avec les ambrées | Un lot de cent bières à requalifier ; un type par style rare | S609 |

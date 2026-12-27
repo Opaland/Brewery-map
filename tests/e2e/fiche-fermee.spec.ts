@@ -35,7 +35,7 @@ test('l’aperçu de la carte dit « Fermée », comme la liste', async ({ page 
   // Fermée, elle n'est plus « À confirmer » (S600), sur le point non plus.
   await expect(apercu).not.toContainText('À confirmer')
   await expect(point).toHaveClass(/cat-fermee/)
-  // La croix du marqueur est expliquée (S604).
+  // La couleur du marqueur est expliquée.
   await expect(page.getByTestId('legende-carte').getByRole('listitem').filter({ hasText: 'Fermée' })).toHaveCount(1)
   await expect(point).toHaveAttribute('aria-label', `${NOM} — Fermée`)
   // Aucun état d'ouverture ni itinéraire depuis l'aperçu (S424, S461).

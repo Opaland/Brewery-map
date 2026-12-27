@@ -59,7 +59,7 @@
     "src/invitationInstallation.ts",
     "src/nouvelleVersion.ts",
     "src/i18n.ts",
-    "src/textes", "src/pictogrammes.ts",
+    "src/textes",
     "tests"
   ]
 }

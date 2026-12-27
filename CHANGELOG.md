@@ -20,10 +20,9 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 
 #### Nouveauté feature
 
+- S609 : le filtre « Type de bière » connaît les triples, les pale ales et les saisons, et retrouve les porters et les rousses que la source nomme.
 - S607 : les pages publiques des brasseries et des départements ont la lettre de l'application dans leurs titres.
-- S606 : quand le numéro d'une brasserie a été lu sur un site de tourisme, la fiche le dit.
 - S605 : après une faute de frappe, l'écran propose le nom le plus proche (« ninkazi » → « Chercher « ninkasi » »).
-- S604 : sur la carte et dans sa légende, chaque catégorie a son signe (un verre, une bouteille, les deux, « ? »), en plus de la couleur.
 - S601 : quand la source ne dit rien du jour, la liste et la fiche donnent la prochaine ouverture connue ; « En bref » parle de la vente quand elle seule est ouverte.
 - S600 : une fiche dont la source est un site de tourisme invite à le prévenir aussi ; « Acheter seulement » précise qu'une visite ou une dégustation peut exister.
 - Trois brasseries de plus dans les Vosges : La Brass’Potes (Laveline-devant-Bruyères), La Bonlohi (Gérardmer), Pays des Lacs (Celles-sur-Plaine).
@@ -40,7 +39,6 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 
 #### Nouveauté bug
 
-- S603 : `controler` répond mieux au formulaire « Age Gate » ; « à la ferme » n'est plus lu comme « fermé » ; un lancement de l'IA à minuit garde son fichier.
 
 #### Nouveauté technical enabler
 

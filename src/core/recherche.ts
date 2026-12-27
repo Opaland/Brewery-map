@@ -1,6 +1,7 @@
 import { t } from '../i18n'
 import { distanceKm, formaterDistance, type Point } from './distance'
-import type { TypeDeBiere } from './bieres'
+import type { TypeCherche } from './bieres'
+import { typeCherche } from './styles-de-biere'
 import { enActivite } from './activite'
 import { seulementSurPlace } from './categories'
 import { ceSoir, dateEnMots, nomDuJour, ouvertLe, ouvertLeSoir, ouvertMaintenant, prochainJour, type MomentDuJour, type Ouverture } from './horaires'
@@ -18,7 +19,7 @@ export interface Criteres {
   texte: string
   categories: readonly Categorie[]
   /** Un type de bière proposé ; absent = tous. */
-  type?: TypeDeBiere
+  type?: TypeCherche
   /** Ne garder que ces noms (« mes favoris seulement », S9) ; absent = tous. */
   seulement?: ReadonlySet<string>
   /** Écarter ces noms (« pas encore visitées », S35) ; absent = aucun. */
@@ -215,7 +216,7 @@ function raisonsDesFiltres(brasserie: Brasserie, f: Filtres): Raison[] {
   if (f.seulement !== undefined && !f.seulement.has(brasserie.n)) raisons.push({ type: 'pas-favori' })
   if (f.exclure?.has(brasserie.n) === true) raisons.push({ type: 'visitee' })
   if (f.carnet !== undefined && !f.carnet.has(brasserie.n)) raisons.push({ type: 'hors-carnet' })
-  if (f.type !== undefined && !brasserie.beers.some((b) => b.type === f.type)) raisons.push({ type: 'type' })
+  if (f.type !== undefined && !brasserie.beers.some((b) => typeCherche(b) === f.type)) raisons.push({ type: 'type' })
   // Une fiche fermée définitivement n'est pas écartée par le moment : la
   // décision #35 la montre à qui la cherche par son nom, et le compte disait
   // d'elle « dite fermée samedi par ses horaires publiés », ce qui est faux
