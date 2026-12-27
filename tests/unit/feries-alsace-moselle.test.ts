@@ -62,7 +62,7 @@ describe('S429 (#448) : le 26 décembre en Alsace-Moselle', () => {
     expect(phraseProchaine(b.horaires ?? [], 'vente', NOEL_SOIR, '75')).toBe('Prochaine ouverture : demain à 9 h.')
   })
 
-  it('CA5 : « ouvertes ce week-end » la compte, sous réserve', () => {
+  it('CA5 : « samedi » la compte, sous réserve', () => {
     const b = fiche('57')
     expect(ouvertLe(b.horaires, { cle: 'sam', mmjj: '12-26', annee: 2026 }, 'vente', b.d)).toBe('sous-reserve')
     expect(ouvertLe(b.horaires, { cle: 'sam', mmjj: '12-26', annee: 2026 }, 'vente', '75')).toBe('oui')

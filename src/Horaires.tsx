@@ -1,4 +1,5 @@
 import { enActivite } from './core/activite'
+import { Titre } from './Titre'
 import {
   blocDuJour,
   dateDeParis,
@@ -121,7 +122,7 @@ export function Horaires({
   const enTete = natureEnTete(blocs, instant)
   return (
     <div className="fiche-horaires" data-testid="fiche-horaires">
-      <h4 className="fiche-titre">{t('Horaires')}</h4>
+      <Titre partie className="fiche-titre">{t('Horaires')}</Titre>
       {blocs.map((b, i) => {
         // L'état du moment, une fois par nature : sur le bloc de la saison
         // du jour, ou sur le premier de la nature hors de toute période (S299).

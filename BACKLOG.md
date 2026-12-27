@@ -580,7 +580,7 @@ Le détail et les preuves sont dans `docs/REVUE-ENSEMBLE.md`.
 - **La liste vide du filtre** (Hugo) : elle ne propose ni d'élargir le rayon ni la prochaine ouverture la plus proche ; « ces brasseries » ne désigne rien à l'écran.
 - **L'aide du filtre compte la France entière**, points OpenStreetMap compris, alors que la personne regarde son rayon (Hugo) ; vrai aussi de l'aide du week-end.
 - **L'aperçu de la carte au tic de la minute** (revue adverse) : filtre coché et aucune fiche ouverte, l'aperçu d'une brasserie qui ferme se referme, et la carte peut se recadrer en recherche « partout ».
-- **« Ouvertes ce week-end » et une fiche fermée définitivement** (revue adverse) : cherchée par son nom avec d'anciens horaires, elle passerait ce filtre ; aucune fiche fermée n'a d'horaires aujourd'hui. Corrigé pour « maintenant » seulement.
+- ~~« Ouvertes ce week-end » et une fiche fermée définitivement~~ : réglé par S487 (un seul juge, `jugeAuMoment` ; une fiche fermée a son groupe).
 - **« Sous réserve » sur la ligne** (Hugo) : une remarque qui demande de téléphoner ou de réserver ne se lit que dans la fiche.
 
 ## Restes de S453 (26/12)
@@ -595,6 +595,19 @@ Le détail et les preuves sont dans `docs/REVUE-ENSEMBLE.md`.
 - **Question à Cédric** (Bernard) : une fiche fermée montre encore « À confirmer » et « Rien n'établit encore ce qu'on peut y faire », qui laissent croire que la fermeture n'est pas sûre : (a) les masquer sur une fiche fermée, (b) retirer seulement la phrase, (c) ne rien changer.
 - La partie « Y aller » d'une fiche fermée ne rappelle pas la fermeture (Bernard).
 - Texte à 130 % sur 320 px : la ligne « Fermée » fait défiler l'aperçu de la carte de l'intérieur (234 px pour 224), mesuré dans un Chromium émulé (Bernard).
+
+## Restes de S487 (#468, sélecteur de moment)
+
+- **« Quand ? » hors de « Plus de filtres »** (Hugo) : il est en tête du repli, pas sur le premier écran ; à sortir avec la barre du bas (#342), dans le budget de hauteur du premier écran (S401).
+- **Une fiche ouverte qui change de groupe est remontée par React** (revue adverse) : La Rochoise, « Samedi », fiche ouverte, puis « Boire sur place » ; ce que la fiche perd n'a pas été mesuré.
+- **Fiche ouverte, « Maintenant »** (Inès) : l'instant jugé est figé tant qu'une fiche est ouverte (S436), la ligne suit l'horloge ; le titre « Ouvertes maintenant » peut alors dater de quelques minutes.
+- **Changer de moment fiche ouverte, au clavier** (Inès, lu dans le code) : la fiche qui revient dans la liste peut faire défiler jusqu'à elle, loin du bouton radio.
+- **Toucher un moment quand la première ligne affleure la barre** fait défiler de 133 px (mesuré à 412 × 1100) : le titre de groupe pousse la ligne, le crochet de S486 la ramène, et les puces « Quand ? » sortent de l'écran.
+- **`lignes-compactes.spec.ts`, « Une ligne sans grille… »** lisait l'heure réelle : rouge du dimanche au mercredi ; horloge figée dans S487.
+- **« Samedi » choisi le samedi à 23 h** range parmi les ouvertes des lieux déjà fermés : le jour entier se juge (CA1).
+- **À minuit et demi**, « Ce soir » désigne le soir suivant ; le titre du groupe porte la date (Hugo).
+- Les aides « Seules N brasseries sur M disent… » ont disparu avec les deux cases : les groupes le montrent pour la liste affichée.
+- Non essayé : lecteur d'écran réel (annonce du retour à « Peu importe », liste reconstruite sous le curseur), Safari, Firefox.
 
 ## Restes de S486 (#472, lignes compactes)
 
