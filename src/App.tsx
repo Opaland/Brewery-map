@@ -4,14 +4,13 @@ import { compterApercu } from './core/apercu'
 import { AideDifferee } from './AideDifferee'
 import { flushSync } from 'react-dom'
 import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
-import { useCarnetEntreOnglets, useConnexion, useHauteurBarre, useHauteurEcrans, useListeApresFiltre, useMinute } from './crochets'
+import { useCarnetEntreOnglets, useConnexion, useEcranLarge, useHauteurBarre, useHauteurEcrans, useListeApresFiltre, useMinute } from './crochets'
 import { compterTypes, type TypeCherche } from './core/bieres'
 import { CATEGORIES, ORDRE_CATEGORIES, RACCOURCIS_CATEGORIES, raccourciActif, seulementSurPlace, type Raccourci } from './core/categories'
 import { chargerSuite, FICHES_PREMIER_ECRAN } from './core/donnees'
 import type { LieuTape } from './core/tournures'
 import { communeExacte, communesConnues, DEPART_BRIGNAIS, libelleOrigine, origineDeCommune, origineDeCommuneFrance, libellePartirDe, pointDeDepart, sansDepart, type Origine } from './core/origine'
 import { communeDuDepartement } from './communesFrance'
-import { ECRAN_LARGE } from './core/ecran'
 import { aDesDonneesPersonnelles } from './core/persistance'
 import {
   basculerFavori,
@@ -438,9 +437,11 @@ export function App({
   // brasserie était à 2,1 écrans). Ouverts sur ordinateur, où ils tiennent
   // à côté du départ, et à l'ouverture si l'un d'eux est actif : un filtre
   // réglé ne se cache pas dès l'arrivée.
-  const [filtresOuverts, setFiltresOuverts] = useState(
-    () =>
-      window.matchMedia(ECRAN_LARGE).matches ||
+  const large = useEcranLarge()
+  const [repli, setRepli] = useState(() => ({
+    large,
+    ouvert:
+      large ||
       ini.favorisSeulement ||
       raccourci === 'favoris' ||
       ini.pasVisitees ||
@@ -448,33 +449,15 @@ export function App({
       ini.type !== undefined ||
       ini.categories.length < ORDRE_CATEGORIES.length ||
       (couche !== null && !ini.avecOsm),
-  )
+  }))
   // Passé à 900 px de large (tablette tournée), le repli s'ouvre : les
-  // filtres y tiennent à côté du départ (revue adverse S29).
-  useEffect(() => {
-    const large = window.matchMedia(ECRAN_LARGE)
-    const suivre = () => {
-      if (large.matches) setFiltresOuverts(true)
-    }
-    large.addEventListener('change', suivre)
-    return () => {
-      large.removeEventListener('change', suivre)
-    }
-  }, [])
+  // filtres y tiennent à côté du départ (revue adverse S29). Déduit, pas posé
+  // pendant le rendu : React gardait alors une largeur périmée (S629).
+  const filtresOuverts = repli.ouvert || (large && !repli.large)
   // Les écrans du téléphone (S495, #342) : la liste, la carte ou le carnet,
   // un à la fois sous 900 px ; au-delà, tout est montré et la barre n'existe
   // pas. L'écran n'est pas gardé d'une visite à l'autre.
-  const [telephone, setTelephone] = useState(() => !window.matchMedia(ECRAN_LARGE).matches)
-  useEffect(() => {
-    const large = window.matchMedia(ECRAN_LARGE)
-    const suivre = () => {
-      setTelephone(!large.matches)
-    }
-    large.addEventListener('change', suivre)
-    return () => {
-      large.removeEventListener('change', suivre)
-    }
-  }, [])
+  const telephone = !large
   // Page rechargée sur la carte ou le carnet : l'entrée d'historique le dit,
   // l'écran revient, et « retour » ramène toujours à la liste.
   const [ecran, setEcran] = useState<Ecran>(() => ecranDeLEtat(window.history.state) ?? 'liste')
@@ -1831,7 +1814,7 @@ export function App({
           className="plus-de-filtres"
           open={filtresOuverts}
           onToggle={(e) => {
-            setFiltresOuverts(e.currentTarget.open)
+            setRepli({ large, ouvert: e.currentTarget.open })
           }}
           data-testid="plus-de-filtres"
         >

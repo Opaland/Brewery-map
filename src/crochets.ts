@@ -1,10 +1,27 @@
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type RefObject, type SyntheticEvent } from 'react'
+import { ECRAN_LARGE } from './core/ecran'
 import { lirePreferences, type Note, type Visite } from './core/preferences'
 
 /*
   Les crochets sortis d'`App.tsx` (S237, revue d'architecture) : ce qui ne
   dépend pas du reste de l'écran, testé à l'étage « composants ».
 */
+
+const ecranLarge = () => window.matchMedia(ECRAN_LARGE).matches
+const suivreLaLargeur = (dire: () => void) => {
+  const requete = window.matchMedia(ECRAN_LARGE)
+  requete.addEventListener('change', dire)
+  // Safari, sur la CI, n'annonçait pas toujours le changement de la requête (S629, #250).
+  window.addEventListener('resize', dire)
+  return () => {
+    requete.removeEventListener('change', dire)
+    window.removeEventListener('resize', dire)
+  }
+}
+/** L'écran a-t-il la largeur d'un ordinateur ? Relu à l'abonnement : un changement survenu entre-temps n'est pas perdu (S629). */
+export function useEcranLarge(): boolean {
+  return useSyncExternalStore(suivreLaLargeur, ecranLarge)
+}
 
 /** En ligne, et prête hors ligne (un service worker actif : précache complet, public/sw.js). */
 export function useConnexion(): { enLigne: boolean; pretHorsLigne: boolean } {
