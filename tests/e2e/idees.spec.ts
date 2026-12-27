@@ -40,6 +40,23 @@ test('ma tournée : deux favoris, un lien Google Maps sans le départ', async ({
   expect(url.searchParams.get('destination')).not.toBeNull()
   expect(url.searchParams.get('waypoints')).not.toBeNull()
   await expect(lien).toHaveAttribute('rel', 'noopener noreferrer')
+
+  // S407 (#376) : la même tournée en GPX, fabriquée ici, sans aucune requête.
+  await expect(page.getByTestId('tournee-jours')).toContainText(/toutes sont annoncées ouvertes|non précisé|aucun jour/)
+  const etapes = ((await page.getByTestId('tournee').locator('p').first().textContent()) ?? '').replace(/^Ma tournée :\s*/, '').replace(/\.$/, '').split(' → ')
+  expect(etapes).toHaveLength(2)
+  const requetes: string[] = []
+  page.on('request', (r) => requetes.push(r.url()))
+  const [fichier] = await Promise.all([page.waitForEvent('download'), page.getByTestId('tournee-gpx').click()])
+  expect(fichier.suggestedFilename()).toBe('mousse-de-poche-tournee.gpx')
+  const gpx = readFileSync(await fichier.path(), 'utf8')
+  const noms = [...gpx.matchAll(/<wpt [^>]+>\s*<name>([^<]*)<\/name>/g)].map((m) => m[1].replace(/&amp;/g, '&'))
+  expect(noms).toEqual(etapes)
+  // Deux points, deux fois (point et route) : rien du départ.
+  expect([...gpx.matchAll(/ lat="/g)]).toHaveLength(4)
+  expect(gpx).not.toContain('<time>')
+  await expect(page.getByTestId('tournee-gpx-etat')).toContainText('enregistrée dans vos téléchargements')
+  expect(requetes.filter((u) => !u.startsWith('blob:'))).toEqual([])
 })
 
 test('la carte a sa légende, visible', async ({ page }) => {

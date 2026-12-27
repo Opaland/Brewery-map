@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { destination, liensItineraire, plateformeDe } from '../../src/core/itineraire'
+import { destination, liensItineraire, plateformeDe, TRAJETS, type Trajet } from '../../src/core/itineraire'
 import type { Brasserie } from '../../src/core/schema'
 import { LIGNES_REELLES } from './lignes-reelles'
 
@@ -48,8 +48,8 @@ describe('la destination', () => {
  * choisit).
  */
 const PERMIS: Record<string, readonly string[]> = {
-  'www.google.com': ['api', 'destination'],
-  'maps.apple.com': ['daddr'],
+  'www.google.com': ['api', 'destination', 'travelmode'],
+  'maps.apple.com': ['daddr', 'dirflg'],
   'waze.com': ['q', 'll', 'navigate'],
 }
 
@@ -85,7 +85,8 @@ describe('les liens « Y aller »', () => {
 
   it('ne portent que la destination, pour chaque fiche réelle', () => {
     for (const b of [...TOUTES, avecAdresse, communeSeule]) {
-      for (const { url } of liensItineraire(b)) {
+      const tous = [undefined, ...TRAJETS.map((x) => x.trajet)].flatMap((trajet) => liensItineraire(b, 'autre', trajet))
+      for (const { url } of tous) {
         const u = new URL(url)
         if (u.protocol === 'geo:') {
           expect([...u.searchParams.keys()]).toEqual(['q'])
@@ -137,5 +138,41 @@ describe('une fiche OpenStreetMap (revue persona S25)', () => {
     expect(destination(osm)).toEqual({ mode: 'osm', lat: 45.649, lon: 4.73051 })
     const google = liensItineraire(osm, 'android').find((l) => l.appli === 'Google Maps')
     expect(google?.url).toContain('destination=45.649,4.73051')
+  })
+})
+
+describe('S405 (#374) : le mode de trajet', () => {
+  const params = (trajet?: Trajet) =>
+    Object.fromEntries(
+      liensItineraire(avecAdresse, 'autre', trajet).map((l) => {
+        const u = new URL(l.url)
+        return [l.appli, u.searchParams.get('travelmode') ?? u.searchParams.get('dirflg')]
+      }),
+    )
+
+  it('CA1 : sans choix, les liens d’avant, sans mode', () => {
+    expect(liensItineraire(avecAdresse).map((l) => l.url)).toEqual([
+      `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(avecAdresse.addr)}`,
+      `https://maps.apple.com/?daddr=${encodeURIComponent(avecAdresse.addr)}`,
+      `https://waze.com/ul?q=${encodeURIComponent(avecAdresse.addr)}&navigate=yes`,
+      `geo:0,0?q=${encodeURIComponent(avecAdresse.addr)}`,
+    ])
+    expect(liensItineraire(avecAdresse).some((l) => l.sansTrajet === true)).toBe(false)
+  })
+
+  it('CA2, CA3 : les valeurs documentées ; Waze en voiture seulement', () => {
+    const autre = 'Autre application (Android)'
+    expect(params('pied')).toEqual({ 'Google Maps': 'walking', 'Plans (Apple)': 'w', [autre]: null })
+    expect(params('velo')).toEqual({ 'Google Maps': 'bicycling', 'Plans (Apple)': null, [autre]: null })
+    expect(params('transports')).toEqual({ 'Google Maps': 'transit', 'Plans (Apple)': 'r', [autre]: null })
+    expect(params('voiture')).toEqual({ 'Google Maps': 'driving', 'Plans (Apple)': 'd', Waze: null, [autre]: null })
+  })
+
+  it('CA4 : un lien qui ne porte pas le mode choisi le dit ; Waze n’a pas à le dire, il ne guide qu’en voiture', () => {
+    const muets = (p: 'ios' | 'android', trajet: Trajet) => liensItineraire(avecAdresse, p, trajet).filter((l) => l.sansTrajet).map((l) => l.appli)
+    expect(muets('ios', 'velo')).toEqual(['Plans (Apple)'])
+    expect(muets('ios', 'pied')).toEqual([])
+    expect(muets('android', 'pied')).toEqual(['Autre application'])
+    expect(muets('android', 'voiture')).toEqual(['Autre application'])
   })
 })
