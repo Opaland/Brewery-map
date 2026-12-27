@@ -20,6 +20,7 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 
 #### Nouveauté feature
 
+- Trois brasseries de plus dans les Vosges : La Brass’Potes (Laveline-devant-Bruyères), La Bonlohi (Gérardmer), Pays des Lacs (Celles-sur-Plaine).
 - S507 : dans un département, choisir un départ en fait sortir ; un bouton dit « Quitter le département … ».
 - S488 : à la première visite, l'écran demande « Par où commencer ? » (autour de moi, une commune, un département, un nom) au lieu de compter les distances depuis Brignais ; sans départ choisi, la liste d'une recherche se range par nom, sans distance.
 
