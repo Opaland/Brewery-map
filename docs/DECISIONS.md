@@ -442,4 +442,4 @@ Lu ainsi : jusqu'au 27/12 à 18 h, les décisions de produit, de texte et de des
 | Sujet | Décision prise | Écarté | Par |
 |---|---|---|---|
 | #511 | « Pas de vente » et confiance « moyenne » : « La source n'indique pas de vente sur place, avec des réserves ou des manques. » | changer la phrase des autres catégories ; taire la phrase | S490 |
-
+| #379 | le texte : « Pensez au retour : prévoyez qui conduit, ou prenez les transports. » ; pas sur une fiche fermée | un lien vers Alcool Info Service ; une version qui cite le vélo | S410 |

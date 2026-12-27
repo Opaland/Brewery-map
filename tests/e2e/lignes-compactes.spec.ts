@@ -12,6 +12,10 @@ import { ouvrirFiltres, sansTuiles } from './reseau'
 test.beforeEach(async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await sansTuiles(page)
+  // Samedi 17/10, 17 h à Paris : Caribrew accueille. Sans heure figée, le test
+  // de la ligne « avec grille » rougissait du dimanche au mercredi, jours que
+  // sa source ne dit pas (vu le 27/12 à 0 h 15, porte locale ; S349).
+  await page.clock.setFixedTime(new Date('2026-10-17T15:00:00Z'))
   await page.goto('/')
   await expect(page.locator('button.ligne').first()).toBeVisible()
 })
