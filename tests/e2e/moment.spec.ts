@@ -82,9 +82,9 @@ test('CA5 : « Quand ? » est un groupe de boutons radio, « Peu importe » par 
     await page.getByTestId('moment').evaluate((m) => {
       const avant = (e: Element | null) => e !== null && (m.compareDocumentPosition(e) & Node.DOCUMENT_POSITION_PRECEDING) !== 0
       const apres = (e: Element | null) => e !== null && (m.compareDocumentPosition(e) & Node.DOCUMENT_POSITION_FOLLOWING) !== 0
-      return [avant(document.querySelector('[data-testid="departement"]')), apres(document.querySelector('[data-testid="raccourci-surPlace"]')), apres(document.querySelector('[data-testid="categorie-1"]'))]
+      return [avant(document.querySelector('[data-testid="departement"]')), apres(document.querySelector('[data-testid="categorie-1"]'))]
     }),
-  ).toEqual([true, true, true])
+  ).toEqual([true, true])
   // Sans moment : la liste d'avant, sans titre de groupe.
   await expect(page.getByTestId('liste').getByRole('heading')).toHaveCount(0)
   await expect(page.getByTestId('compte-moment')).toHaveCount(0)
@@ -357,7 +357,7 @@ test('une brasserie fermée à cette heure sort de la liste ; une liste vide pou
   await expect(page.locator('button.ligne', { hasText: 'Brasserie Stéphanoise' })).toHaveCount(1)
   await page.getByTestId('moment-maintenant').check()
   await expect(page.locator('button.ligne')).toHaveCount(0)
-  await expect(page.getByTestId('compte')).toContainText('Toutes ces brasseries sont dites fermées maintenant par leurs horaires publiés. Choisissez « Peu importe » sous « Quand ? » pour les revoir.')
+  await expect(page.getByTestId('compte')).toContainText('Toutes ces brasseries sont dites fermées maintenant par leurs horaires publiés. Touchez de nouveau « Ouvert » pour les revoir.')
   // « Ce soir », passé 18 h, commence à l'heure qu'il est : fermée à 18 h 30, elle n'est plus « ouverte ce soir ».
   await page.getByTestId('moment-soir').check()
   await expect(page.locator('button.ligne')).toHaveCount(0)

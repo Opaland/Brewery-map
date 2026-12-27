@@ -929,9 +929,12 @@ input[type='search']::-webkit-search-cancel-button {
    en sombre (1,71 à 1,79). Le bord épaissit sans
    déplacer le texte : `box-shadow` intérieur, pas `border-width`. */
 .categories .case:has(input:checked) { border-color: var(--encre); background: var(--blanc-carte); box-shadow: inset 0 0 0 1px var(--encre); font-weight: 650; }
-/* Les deux raccourcis : une ligne à eux, des pilules ; plein quand actif. */
+/* Les filtres à un toucher (S618) : une ligne à eux, des pilules ; plein quand
+   actif. Moins de marge que les autres boutons : les trois tiennent sur une
+   rangée dans la colonne de 320 px de l'ordinateur. */
 .raccourcis-categories { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: var(--espace-4); }
 .raccourci-note { grid-column: 1 / -1; }
+.raccourcis-categories .raccourci-categorie { padding: 0 var(--espace-6); }
 .raccourci-categorie[aria-pressed='true'] { background: var(--encre); border-color: var(--encre); color: var(--papier); }
 .categories .case input { width: 18px; height: 18px; }
 /* Les cases au texte long (la couche OSM) prennent la ligne entière. Une classe, pas `:last-child` : S70 a

@@ -58,6 +58,7 @@ import {
 } from '../src/core/curation'
 import { normaliser } from '../src/core/recherche'
 import { adresseSurLaPage, arrondi5, positionALAdresse } from '../src/core/positions'
+import { accesSurLaPage, type Acces } from '../src/core/acces'
 import { apercuDuNumero } from '../src/apercu'
 import * as React from 'react'
 import { centreConfirme } from '../src/core/candidats'
@@ -136,6 +137,13 @@ function jsonOuNull(texte: string | undefined): unknown {
   } catch {
     return null
   }
+}
+
+/** L'accès relu sur sa page (S701), pour une proposition comme pour une fiche nouvelle. */
+function relireAcces(n: string, acces: Acces, page: string): number {
+  const defauts = accesSurLaPage(acces, page)
+  console.log(`${n} — accès sur ${acces.source} : ${defauts.length === 0 ? 'trouvé' : `ÉCART (${defauts.join(', ')})`}`)
+  return defauts.length
 }
 
 async function controler(chemin: string | undefined) {
@@ -241,6 +249,11 @@ async function controler(chemin: string | undefined) {
       console.log(`${String(i + 1)}. ${p.n} — bières sur ${p.sources[0] ?? '?'} : ${d}`)
       echecs++
     }
+    // S701 : l'entrée et les toilettes, sur la page d'acceslibre.
+    const acces = p.changements.acces
+    if (acces !== undefined) {
+      echecs += relireAcces(`${String(i + 1)}. ${p.n}`, acces, pages.get(acces.source) ?? '')
+    }
     // S63 : les horaires proposés pour une fiche existante se relisent aussi
     // sur la page de leur bloc ; seuls ceux des fiches nouvelles l'étaient (S262).
     for (const bloc of p.changements.horaires ?? []) {
@@ -276,6 +289,7 @@ async function controler(chemin: string | undefined) {
             console.log(`${n} — contact sur ${url} : ${absents.length === 0 ? 'trouvé' : `ABSENT (${absents.join(', ')})`}${meme}`)
             echecs += absents.length
           }
+          if (a.fiche.acces?.source === url) echecs += relireAcces(n, a.fiche.acces, page)
           // S262 : chaque heure d'un bloc d'horaires se relit sur la page du bloc.
           for (const bloc of (a.fiche.horaires ?? []).filter((b) => b.source === url)) {
             const absentes = horairesSurLaPage(bloc, page, a.fiche.horaires)

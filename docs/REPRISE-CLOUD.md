@@ -36,7 +36,8 @@ branche de travail est la seule où pousser.
 - **Merger** quand toutes ces lignes sont vertes et que la branche n'est pas
   en retard (`gh api repos/Opaland/Brewery-map/compare/main...<branche> --jq .behind_by`
   rend 0) :
-  `gh api -X PUT repos/Opaland/Brewery-map/pulls/<n>/merge -f merge_method=squash -f sha=<sha>`.
+  `gh api -X PUT repos/Opaland/Brewery-map/pulls/<n>/merge -f merge_method=squash -f sha=<sha> -f commit_message="…"`
+  (écrit à la main : un « [skip ci] » recopié couperait la CI de `main`).
 - **Vérifier le déploiement** du commit mergé : attendre que tous les runs de
   `actions/runs?head_sha=<sha>` soient terminés, puis lire la conclusion de
   « CI et déploiement » et des jobs `page-publiee` et `deploiement`.

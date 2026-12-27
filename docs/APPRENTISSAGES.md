@@ -472,3 +472,8 @@ pourquoi.
   refusé en 405, `main` ayant avancé, puis reset de la branche ; le commit a
   dû être rejoué). Parade : lier chaque étape par `&&`, et compter le retard
   sur `main` juste avant le merge, d'autres sessions fusionnant en parallèle.
+
+- **Un « [skip ci] » repris par le squash coupe la CI de `main`** (27/12, #534 :
+  GitHub recopie les messages des commits ; ni porte, ni déploiement, ni sonde
+  n'ont démarré, sans erreur). Parade : donner `commit_message` au merge, et
+  vérifier qu'un run existe sur le commit de `main`.

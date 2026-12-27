@@ -1,7 +1,7 @@
 import { enActivite } from './core/activite'
 import { CATEGORIES } from './core/categories'
 import { adresseDeRue } from './core/fiche'
-import { formaterHeure, heureDeParis, natureEnTete, ouvertMaintenant, phraseEtatInconnu, phraseFerme, phraseProchaine, phraseSousReserve, type Bloc } from './core/horaires'
+import { formaterHeure, heureDeParis, natureEnTete, ouvertMaintenant, phraseEtatInconnu, phraseFerme, phraseFinProche, phraseProchaine, phraseSousReserve, type Bloc } from './core/horaires'
 import type { Brasserie } from './core/schema'
 import { useMinute } from './crochets'
 import { t } from './i18n'
@@ -47,7 +47,7 @@ export function EnBref({
       {bloc !== undefined && (
         <>
           <dt>{t('Maintenant')}</dt>
-          <dd data-testid="en-bref-maintenant">{etat(brasserie, bloc, instant)}</dd>
+          <dd data-testid="en-bref-maintenant">{[etat(brasserie, bloc, instant), phraseFinProche(brasserie.horaires, bloc.nature, instant)].filter((x) => x !== undefined).join(' ')}</dd>
         </>
       )}
       {adresseDeRue(brasserie) && (

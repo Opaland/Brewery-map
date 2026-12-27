@@ -1,7 +1,6 @@
 import { readFile } from 'node:fs/promises'
 import path from 'node:path'
 import liste from '@etalab/decoupage-administratif/data/departements.json'
-import regions from '@etalab/decoupage-administratif/data/regions.json'
 import type { Plugin } from 'vite'
 import { nouveautesDuDepot } from './nouveautes.ts'
 import { enActivite } from '../src/core/activite.ts'
@@ -12,6 +11,7 @@ import { dateDesDonnees, DOSSIER_DES_DONNEES } from '../src/core/donnees-ouverte
 import { formaterCreneaux, grillesAMontrer, JOURS, libellePeriode, phraseFermeture, type Bloc } from '../src/core/horaires.ts'
 import { ADRESSE_PUBLIQUE, cheminDeBrasserie, gabaritDePage, identifiantDAdresse, pastilleDeCategorie } from '../src/core/pages.ts'
 import { lienDeFiche } from '../src/core/partage.ts'
+import { regionConnue } from '../src/core/regions.ts'
 import type { Brasserie } from '../src/core/schema.ts'
 
 /**
@@ -38,10 +38,6 @@ export const DOSSIER = 'departements'
 
 const NOMS: ReadonlyMap<string, string> = new Map((liste as readonly { code: string; nom: string }[]).map((d) => [d.code, d.nom]))
 
-const NOMS_DES_REGIONS: ReadonlyMap<string, string> = new Map((regions as readonly { code: string; nom: string }[]).map((r) => [r.code, r.nom]))
-const REGION_DU_DEPARTEMENT: ReadonlyMap<string, string> = new Map(
-  (liste as readonly { code: string; region: string }[]).map((d) => [d.code, NOMS_DES_REGIONS.get(d.region) ?? '']),
-)
 /** Un code que le Code officiel géographique ne connaît pas reste au sommaire, en dernier. */
 const SANS_REGION = 'Autres'
 
@@ -49,8 +45,7 @@ const SANS_REGION = 'Autres'
 export function parRegion(codes: readonly string[]): Map<string, string[]> {
   const groupes = new Map<string, string[]>()
   for (const code of codes) {
-    const nom = REGION_DU_DEPARTEMENT.get(code)
-    const region = nom === undefined || nom === '' ? SANS_REGION : nom
+    const region = regionConnue(code) ?? SANS_REGION
     groupes.set(region, [...(groupes.get(region) ?? []), code])
   }
   const rang = (region: string) => (region === SANS_REGION ? 1 : 0)
@@ -189,7 +184,20 @@ function sommaireDesCommunes(communes: ReadonlyMap<string, readonly Brasserie[]>
   return `<details class="sommaire" id="${ANCRE_DU_SOMMAIRE}">\n<summary>Aller à une commune (${String(communes.size)})</summary>\n<ul class="colonnes">\n${liens.join('\n')}\n</ul>\n</details>`
 }
 
-function pageDuDepartement(code: string, fiches: readonly Brasserie[]): Page {
+/** Une liste de départements, chacun avec son nombre de brasseries ; `vers` précède le code dans l'adresse. */
+function listeDesDepartements(groupes: readonly (readonly [string, readonly Brasserie[]])[], vers: string): string {
+  const lignes = groupes.map(([code, g]) => `<li><a href="${vers}${code}/">${echapper(nomDuDepartement(code))}</a> <span class="douce">· ${String(g.length)}</span></li>`)
+  return `<ul class="colonnes">\n${lignes.join('\n')}\n</ul>`
+}
+
+/** Les autres départements de la région (S700) ; rien quand il n'y en a pas. */
+function ailleursEnRegion(code: string, groupes: ReadonlyMap<string, readonly Brasserie[]>): string {
+  const region = regionConnue(code)
+  const autres = [...groupes].filter(([c]) => c !== code && region !== undefined && regionConnue(c) === region)
+  return region === undefined || autres.length === 0 ? '' : `<h2>Ailleurs en région ${echapper(region)}</h2>\n${listeDesDepartements(autres, '../')}`
+}
+
+function pageDuDepartement(code: string, fiches: readonly Brasserie[], groupes: ReadonlyMap<string, readonly Brasserie[]>): Page {
   const nom = nomDuDepartement(code)
   const communes = new Map<string, Brasserie[]>()
   for (const b of fiches) communes.set(b.c, [...(communes.get(b.c) ?? []), b])
@@ -209,6 +217,7 @@ function pageDuDepartement(code: string, fiches: readonly Brasserie[]): Page {
           communes.size < SEUIL_DU_SOMMAIRE ? '' : `\n<p class="douce"><a href="#${ANCRE_DU_SOMMAIRE}">Revenir à la liste des communes</a></p>`
         }\n</section>`,
     ),
+    ailleursEnRegion(code, groupes),
   ]
     .filter((l) => l !== '')
     .join('\n')
@@ -280,7 +289,7 @@ function derniereVerification(fiches: readonly Brasserie[]): string | undefined 
 /** Les pages et le plan du site, d'après les fiches : une fonction pure, que les tests lisent sans build. */
 export function pagesDepartements(fiches: readonly Brasserie[], nouveautes: readonly { loc: string }[] = []): Page[] {
   const groupes = parDepartement(fiches)
-  const pages = [pageIndex(groupes), ...[...groupes.entries()].map(([code, g]) => pageDuDepartement(code, g))]
+  const pages = [pageIndex(groupes), ...[...groupes.entries()].map(([code, g]) => pageDuDepartement(code, g, groupes))]
   const adresses = [
     { loc: ORIGINE_PUBLIEE, date: derniereVerification(fiches) },
     { loc: `${ORIGINE_PUBLIEE}${DOSSIER}/`, date: derniereVerification(fiches) },

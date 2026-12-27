@@ -376,6 +376,26 @@ export function dateDeParis(instant: Date): string {
   return dateDecalee(instant, 0)
 }
 
+/** Les jours avant la fin d'une grille où « En bref » le dit (S702) : l'horizon de « Samedi » et « Dimanche ». */
+const JOURS_AVANT_LA_FIN = 7
+
+/**
+ * « Ces horaires s'arrêtent le 31 décembre 2026. » (S702, #432, Hugo), quand
+ * la grille du jour finit dans la semaine et que la source n'en donne pas
+ * d'autre pour le lendemain.
+ */
+export function phraseFinProche(horaires: Horaires | undefined, nature: Bloc['nature'], instant: Date): string | undefined {
+  const { bloc } = blocDuJour(horaires, nature, dateDeParis(instant))
+  const fin = bloc?.jusquau
+  if (bloc === undefined || fin === undefined || phraseFermeture(bloc) !== undefined) return undefined
+  for (let n = 0; n <= JOURS_AVANT_LA_FIN; n++) {
+    if (dateDecalee(instant, n) !== fin) continue
+    if (blocDuJour(horaires, nature, dateDecalee(instant, n + 1)).bloc !== undefined) return undefined
+    return t('Ces horaires s’arrêtent le {date}.', { date: dateLongue(fin) })
+  }
+  return undefined
+}
+
 /** « HH:MM » à Paris, pour dire l'heure à laquelle l'état a été calculé. */
 export function heureDeParis(instant: Date): string {
   return aParis(instant).hhmm

@@ -78,8 +78,13 @@ export interface FicheOuverte {
   contact_verifie_le: string | null
   bieres: { type: string; libelle: string | null; url: string | null }[]
   horaires: (Omit<NonNullable<Brasserie['horaires']>[number], 'verifieLe'> & { verifie_le: string })[] | null
+  acces: (Omit<NonNullable<Brasserie['acces']>, 'verifieLe'> & { verifie_le: string }) | null
   fermee: { source: string; verifie_le: string } | null
   page: string
+}
+
+function accesOuvert({ verifieLe, ...reste }: NonNullable<Brasserie['acces']>): FicheOuverte['acces'] {
+  return { ...reste, verifie_le: verifieLe }
 }
 
 export function ficheOuverte(b: Brasserie): FicheOuverte {
@@ -111,6 +116,7 @@ export function ficheOuverte(b: Brasserie): FicheOuverte {
             ...(remarque === undefined ? {} : { remarque: sansNumero(remarque) }),
             verifie_le: verifieLe,
           })),
+    acces: b.acces === undefined ? null : accesOuvert(b.acces),
     fermee: b.fermee === undefined ? null : { source: b.fermee.source, verifie_le: b.fermee.verifieLe },
     page: `${ADRESSE_PUBLIQUE}${cheminDeBrasserie(b)}`,
   }
@@ -119,7 +125,7 @@ export function ficheOuverte(b: Brasserie): FicheOuverte {
 /** La lecture la plus récente, toutes lectures confondues ; rien si aucune n'est datée. */
 export function dateDesDonnees(fiches: readonly Brasserie[]): string | undefined {
   return fiches
-    .flatMap((b) => [b.verifieLe, b.contact?.verifieLe, b.fermee?.verifieLe, ...(b.horaires ?? []).map((h) => h.verifieLe)])
+    .flatMap((b) => [b.verifieLe, b.contact?.verifieLe, b.fermee?.verifieLe, b.acces?.verifieLe, ...(b.horaires ?? []).map((h) => h.verifieLe)])
     .filter((d): d is string => d !== undefined)
     .sort()
     .at(-1)
@@ -185,6 +191,10 @@ const COLONNES: readonly { nom: string; de: (f: FicheOuverte) => string | number
   { nom: 'contact_verifie_le', de: (f) => f.contact_verifie_le },
   { nom: 'bieres', de: (f) => [...new Set(f.bieres.map((x) => x.type))].join(';') },
   { nom: 'horaires_connus', de: (f) => (f.horaires?.some((bloc) => fermetureDatee(bloc) === undefined) === true ? 'oui' : 'non') },
+  { nom: 'acces_entree', de: (f) => f.acces?.entree ?? null },
+  { nom: 'acces_toilettes', de: (f) => f.acces?.toilettes ?? null },
+  { nom: 'acces_source', de: (f) => f.acces?.source ?? null },
+  { nom: 'acces_verifie_le', de: (f) => f.acces?.verifie_le ?? null },
   { nom: 'fermee_source', de: (f) => f.fermee?.source ?? null },
   { nom: 'fermee_verifie_le', de: (f) => f.fermee?.verifie_le ?? null },
   { nom: 'page', de: (f) => f.page },
@@ -211,6 +221,7 @@ const CHAMPS: readonly (readonly [string, string])[] = [
   ['site, untappd, contact_source, contact_verifie_le', 'les liens de la brasserie, puis la page où ils ont été lus et le jour'],
   ['bieres', `les bières citées par une source. JSON : type, libelle, url ; CSV : les types, séparés par « ; ». Types : ${typeDeBiereSchema.options.join(', ')}`],
   ['horaires', 'JSON et GeoJSON seulement ; CSV : « horaires_connus », oui ou non. Voir « Lire les horaires » plus bas'],
+  ['acces', 'l’entrée (« plain-pied » ou « marches »), et quand la source le dit le nombre de marches, une rampe (« fixe » ou « amovible »), les toilettes (« adaptees », « classiques », « aucune ») ; puis la page et le jour de la lecture. Vide : aucune source lue. Un détail absent n’est pas un « non ». CSV : « acces_entree », « acces_toilettes », « acces_source », « acces_verifie_le ». Source : acceslibre (Licence Ouverte 2.0) ; rien n’a été vérifié sur place'],
   ['fermee', 'la source et la date d’une fermeture ; vide pour une brasserie en activité'],
   ['page', 'la page de la brasserie, à l’adresse de son identifiant'],
 ]

@@ -6,7 +6,7 @@ import { flushSync } from 'react-dom'
 import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { useCarnetEntreOnglets, useConnexion, useHauteurBarre, useHauteurEcrans, useListeApresFiltre, useMinute } from './crochets'
 import { compterTypes, type TypeCherche } from './core/bieres'
-import { CATEGORIES, ORDRE_CATEGORIES, RACCOURCIS_CATEGORIES, raccourciActif, seulementSurPlace, type Raccourci } from './core/categories'
+import { CATEGORIES, ORDRE_CATEGORIES, RACCOURCIS, RACCOURCIS_CATEGORIES, raccourciActif, seulementSurPlace, type Raccourci } from './core/categories'
 import { chargerSuite, FICHES_PREMIER_ECRAN } from './core/donnees'
 import type { LieuTape } from './core/tournures'
 import { communeExacte, communesConnues, DEPART_BRIGNAIS, libelleOrigine, origineDeCommune, origineDeCommuneFrance, libellePartirDe, pointDeDepart, sansDepart, type Origine } from './core/origine'
@@ -445,7 +445,8 @@ export function App({
       ini.pasVisitees ||
       ini.carnetSeulement ||
       ini.type !== undefined ||
-      ini.categories.length < ORDRE_CATEGORIES.length ||
+      // Un raccourci se voit déjà, pressé, au-dessus du repli (S618, revue adverse).
+      (ini.categories.length < ORDRE_CATEGORIES.length && !RACCOURCIS.some((r) => raccourciActif(r, ini.categories))) ||
       (couche !== null && !ini.avecOsm),
   )
   // Passé à 900 px de large (tablette tournée), le repli s'ouvre : les
@@ -1829,6 +1830,55 @@ export function App({
         </label>
         )}
 
+        {/* À un toucher, hors du repli (S618, #465) : les deux questions de qui
+            sort. Les deux raccourcis de catégories (S400, #347) remplacent
+            trois cases à décocher ; leur contenu vient des catégories. */}
+        {!accueil && (
+          <div className="raccourcis-categories" role="group" aria-label={t('Filtres rapides')}>
+            <button
+              type="button"
+              className="raccourci-categorie"
+              aria-pressed={quand === 'maintenant'}
+              // Le libellé court tient sur la rangée à 360 px ; le nom entier commence par lui (WCAG 2.5.3).
+              aria-label={t('Ouvert maintenant')}
+              onClick={() => {
+                setInstantJuge(minute)
+                setQuand(quand === 'maintenant' ? 'tout' : 'maintenant')
+              }}
+              data-testid="raccourci-ouvert"
+            >
+              {t('Ouvert')}
+            </button>
+            {(['surPlace', 'acheter'] as const satisfies readonly Raccourci[]).map((r) => (
+              <button
+                key={r}
+                type="button"
+                className="raccourci-categorie"
+                aria-pressed={raccourciActif(r, categories)}
+                onClick={() => {
+                  // Un second appui défait le raccourci : toutes les
+                  // catégories reviennent (revue adverse S400 : un bouton
+                  // « pressé » doit pouvoir se relâcher).
+                  setCategories(
+                    raccourciActif(r, categories) ? [...ORDRE_CATEGORIES] : [...RACCOURCIS_CATEGORIES[r]],
+                  )
+                }}
+                data-testid={`raccourci-${r}`}
+              >
+                {r === 'surPlace' ? t('Boire sur place') : t('Acheter')}
+              </button>
+            ))}
+          </div>
+        )}
+        {!accueil && !categories.includes(0) && (
+          /* Ce que le raccourci laisse de côté se dit (persona Cédric, S400) :
+             les fiches « À confirmer », dont tous les points OpenStreetMap, ne
+             disent pas encore ce qu'on peut y faire. */
+          <p className="champ-aide raccourci-note" data-testid="categories-sans-a-confirmer">
+            {t('Les fiches « À confirmer », dont celles d’OpenStreetMap, ne sont pas montrées.')}
+          </p>
+        )}
+
         {!accueil && (
         <details
           className="plus-de-filtres"
@@ -1887,37 +1937,6 @@ export function App({
               >
                 {t('Que veulent dire ces mots ?')}
               </button>
-              {/* Deux raccourcis (S400, #347) : un geste au lieu de décocher
-                  trois cases. Leur contenu vient des noms des catégories. */}
-              <div className="raccourcis-categories">
-                {(['surPlace', 'acheter'] as const satisfies readonly Raccourci[]).map((r) => (
-                  <button
-                    key={r}
-                    type="button"
-                    className="raccourci-categorie"
-                    aria-pressed={raccourciActif(r, categories)}
-                    onClick={() => {
-                      // Un second appui défait le raccourci : toutes les
-                      // catégories reviennent (revue adverse S400 : un bouton
-                      // « pressé » doit pouvoir se relâcher).
-                      setCategories(
-                        raccourciActif(r, categories) ? [...ORDRE_CATEGORIES] : [...RACCOURCIS_CATEGORIES[r]],
-                      )
-                    }}
-                    data-testid={`raccourci-${r}`}
-                  >
-                    {r === 'surPlace' ? t('Boire sur place') : t('Acheter')}
-                  </button>
-                ))}
-              </div>
-              {/* Ce que le raccourci laisse de côté se dit (persona Cédric,
-                  S400) : les fiches « À confirmer », dont tous les points
-                  OpenStreetMap, ne disent pas encore ce qu'on peut y faire. */}
-              {!categories.includes(0) && (
-                <p className="champ-aide raccourci-note" data-testid="categories-sans-a-confirmer">
-                  {t('Les fiches « À confirmer », dont celles d’OpenStreetMap, ne sont pas montrées.')}
-                </p>
-              )}
               {ORDRE_CATEGORIES.map((cat) => (
                 <label key={cat} className={`case cat-${String(cat)}`}>
                   <input
