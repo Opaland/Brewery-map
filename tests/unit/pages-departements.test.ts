@@ -129,6 +129,11 @@ describe('S432 : les pages par département', () => {
     expect(readFileSync('index.html', 'utf8')).toContain(`<meta property="og:url" content="${ORIGINE_PUBLIEE}" />`)
   })
 
+  it('S617 : les pages de nouveautés entrent au plan du site', () => {
+    const plan = pagesDepartements(FICHES, [{ loc: 'nouveautes/' }]).find((p) => p.chemin === 'sitemap.xml')?.contenu
+    expect(plan).toContain(`<url><loc>${ORIGINE_PUBLIEE}nouveautes/</loc></url>`)
+  })
+
   // S442 : un seul habillage pour toutes les pages statiques.
   it('S442 : même en-tête, même pied et même feuille que la page d’une brasserie, sans style en ligne', () => {
     const entete = (html: string, racine: string) => (/<header>.*?<\/header>/s.exec(html)?.[0] ?? 'absent').split(racine).join('@/')

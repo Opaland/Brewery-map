@@ -3759,3 +3759,7 @@ Le bloc du départ passe de 234 à 76 px au plus une fois le choix fait. « Auto
 ## S616 — Vendredi saint, premier samedi du mois *(27/12, #448, #450, #538)*
 
 « Ouvert maintenant » suit deux cas que les sources écrivent et qu'il ignorait. L'aide de S640 renonce à s'ouvrir si la personne écrit déjà dans un champ. S'y ajoutent les restes de la relecture adverse de S610 à S615 : trois notes de fiches (Irvoy, Sagesse, Captain James, lot `curation/s617-relecture-de-s615.json`) et une garde du serveur de tests qui compare aussi les pages écrites au build. Reste : le bar de La Mer à Boire suit les heures de la boutique d'avril à octobre, mais `controler` ne les retrouve pas comme heures de bar ; la note seule le dit.
+
+## S617 — Les nouveautés du mois, par région *(27/12, #49)*
+
+`nouveautes/` liste les arrivées, les fermetures, les déménagements et les catégories établies ou corrigées, par région puis par commune ; une page par mois depuis octobre. Tout vient des lots et de leurs accords, lus au build : aucune saisie à tenir à jour. Écarté : un écran dans l'application, qui pèserait sur le premier chargement.

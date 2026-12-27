@@ -124,6 +124,7 @@ export const EN: Readonly<Record<string, string>> = {
   "Comme l’appareil": "Same as the device",
   "Claire": "Light",
   "Sombre": "Dark",
+  "Brasseries arrivées, fermées ou déménagées, mois par mois et par région": "Breweries added, closed or moved, by month and region (in French)",
   "Quoi de neuf ?": "What’s new?",
   "Le mot du mois, {mois}": "Monthly note, {mois}",
   "Rédigé le {date} par une IA (Claude). Ses chiffres, vérifiés, sont ceux de ce jour-là.": "Written by an AI (Claude) on {date}. Its figures were checked and are as of that date.",
@@ -727,5 +728,6 @@ export const EN: Readonly<Record<string, string>> = {
   "Comment les fiches sont vérifiées": "How pages are checked",
   "Que veulent dire ces mots ?": "What do these words mean?",
   "« Aide », en haut de l’écran : ce que veulent dire les catégories, ce que vaut une fiche, les horaires, votre vie privée, et comment corriger.": "“Help”, at the top of the screen: what the categories mean, what a page is worth, opening hours, your privacy, and how to correct a page.",
+  "Une page dit, mois par mois et par région, les brasseries arrivées, fermées ou déménagées : le lien est ici, sous la liste.": "A page lists, by month and region, the breweries added, closed or moved: the link is here, under the list (in French).",
   "Le point de départ choisi tient sur une ligne, avec « Changer » : on voit plus de brasseries dès l’ouverture.": "The starting point you chose fits on one line, with “Change”: more breweries show as soon as you open the app.",
 }

@@ -23,6 +23,7 @@ export interface Nouveaute {
 
 /** Les plus récentes d'abord. */
 export const NOUVEAUTES: readonly Nouveaute[] = [
+  { date: '2026-12-27', texte: 'Une page dit, mois par mois et par région, les brasseries arrivées, fermées ou déménagées : le lien est ici, sous la liste.' },
   { date: '2026-12-27', texte: 'Le point de départ choisi tient sur une ligne, avec « Changer » : on voit plus de brasseries dès l’ouverture.' },
   { date: '2026-12-27', texte: '« Aide », en haut de l’écran : ce que veulent dire les catégories, ce que vaut une fiche, les horaires, votre vie privée, et comment corriger.' },
   { date: '2026-12-27', texte: 'Sur ordinateur, les filtres, la liste et la carte se voient ensemble : un filtre se règle en regardant ce qui reste.' },
