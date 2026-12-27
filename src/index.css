@@ -288,7 +288,8 @@ a { color: inherit; }
   /* Rien à montrer : la phrase qui le dit en tête, pas sous un grand vide. */
   .zones .contenu-vide .barre-compte { align-self: start; position: static; margin: 0; border-top: 0; }
 }
-@container page (min-width: 60em) {
+/* 70 em : en dessous, les choix et l'encart se serrent. */
+@container page (min-width: 70em) {
   .accueil { display: grid; grid-template-columns: minmax(0, 42rem) minmax(0, 1fr); column-gap: var(--espace-8); align-items: start; }
   .accueil > * { grid-column: 1; }
   .accueil > .accueil-apercu { display: grid; justify-items: start; gap: var(--espace-6); grid-column: 2; grid-row: 1 / span 3; margin-top: var(--espace-7); padding: var(--espace-7); border-left: 1px solid var(--gris-vert-clair); }

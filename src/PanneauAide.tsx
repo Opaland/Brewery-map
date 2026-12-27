@@ -1,15 +1,15 @@
-import { useEffect, useRef, type ReactNode } from 'react'
+import { useLayoutEffect, useRef, type ReactNode } from 'react'
 import { t } from './i18n'
 
 /**
- * Le panneau modal de l'aide (S640), partagé avec le message qui la remplace
- * quand elle n'a pas pu se charger. Le navigateur tient le focus dedans,
+ * Le panneau modal de l'aide (S640), ouvert avant que son contenu n'arrive. Le navigateur tient le focus dedans,
  * referme sur Échap et rend le focus au bouton d'où l'on vient.
  */
 export function PanneauAide({ onFermer, children }: { onFermer: () => void; children: ReactNode }) {
   const panneau = useRef<HTMLDialogElement>(null)
   const appuiDehors = useRef(false)
-  useEffect(() => {
+  // Avant les effets du contenu : ouvrir après eux reprenait le focus posé sur l'entrée demandée.
+  useLayoutEffect(() => {
     const d = panneau.current
     if (d !== null && !d.open) d.showModal()
   }, [])

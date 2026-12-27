@@ -174,3 +174,29 @@ for (const theme of ['light', 'dark'] as const) {
     expect(violations.map((v) => v.id)).toEqual([])
   })
 }
+
+test.describe('S644 (#538) : l’aide lente à arriver', () => {
+  // Le service worker répondrait à la place du réseau.
+  test.use({ serviceWorkers: 'block' })
+  test('CA1, CA2 : le panneau s’ouvre tout de suite, et ne prend plus le focus d’un champ', async ({ page }) => {
+    let livrer: () => void = () => undefined
+    const attente = new Promise<void>((r) => { livrer = r })
+    await page.route(/\/assets\/Aide-[^/]+\.js$/, async (route) => {
+      await attente
+      await route.continue()
+    })
+    const bouton = page.getByTestId('ouvrir-aide')
+    await bouton.click()
+    await expect(page.getByTestId('aide')).toContainText('Ouverture de l’aide…')
+    await page.getByTestId('fermer-aide').click()
+    await expect(bouton).toBeFocused()
+    // Rouverte sur une entrée précise, le contenu arrive panneau ouvert.
+    await ouvrirDepart(page)
+    await page.getByTestId('voir-vie-privee').click()
+    await expect(page.getByTestId('aide')).toContainText('Ouverture de l’aide…')
+    livrer()
+    await expect.poll(() => entree(page)).toBe('vie-privee')
+    await page.keyboard.press('Escape')
+    await expect(page.getByTestId('voir-vie-privee')).toBeFocused()
+  })
+})

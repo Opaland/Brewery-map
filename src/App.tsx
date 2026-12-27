@@ -796,6 +796,7 @@ export function App({
   const resultatsDesFiltres = useMemo(() => rechercher(cherchees, criteres), [cherchees, criteres])
   const ficheDuCarnet = vueDuCarnet === null ? undefined : toutes.find((b) => b.n === vueDuCarnet.nom)
   const enVue = ficheDuCarnet !== undefined
+  const nomEnVue = ficheDuCarnet?.n
   const resultats = useMemo(
     () => (ficheDuCarnet === undefined ? resultatsDesFiltres : [{ brasserie: ficheDuCarnet, ...(depart === undefined ? {} : { distanceKm: distanceKm(depart, ficheDuCarnet) }) }]),
     [ficheDuCarnet, resultatsDesFiltres, depart],
@@ -1039,8 +1040,10 @@ export function App({
   useEffect(() => {
     const base = t('Mousse de Poche — brasseries artisanales')
     const nom = !telephone || accueil || ecran === 'liste' ? undefined : ecran === 'carte' ? t('Carte') : t('Mon carnet')
-    document.title = nom === undefined ? base : `${nom} · Mousse de Poche`
-  }, [telephone, accueil, ecran])
+    // Une fiche vue depuis le carnet est seule à l'écran : c'est elle que l'on lit (#525).
+    const montre = nomEnVue ?? nom
+    document.title = montre === undefined ? base : `${montre} · Mousse de Poche`
+  }, [telephone, accueil, ecran, nomEnVue])
   const etatFiltres: EtatFiltres = {
     categories,
     favorisSeulement,

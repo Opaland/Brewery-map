@@ -3610,3 +3610,7 @@ Le bloc du départ passe de 234 à 76 px au plus une fois le choix fait. « Auto
 ## S643 — Sur ordinateur, l'accueil dit ce qu'on va trouver *(27/12, #536)*
 
 La moitié droite de l'écran de première visite était vide : elle porte le nombre de brasseries, de départements, et le compte par catégorie, calculés sur les fiches chargées. Rien ne change sur téléphone.
+
+## S644 — Restes de l'aide et du carnet *(27/12, #538, #525)*
+
+Le panneau de l'aide s'ouvre avant son contenu : en retard de quelques secondes, il prenait le focus d'un champ entamé. L'onglet nomme la fiche ouverte depuis le carnet.

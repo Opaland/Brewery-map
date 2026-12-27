@@ -32,10 +32,10 @@ test('CA3 : « Comment les fiches sont vérifiées » ouvre l’aide à cette en
   await expect(page.getByTestId('aide').getByText('Une phrase dit ce que vaut la source', { exact: false })).toBeVisible()
 })
 
-test('CA4 : ni sur téléphone, ni à 950 px, ni à 200 % de texte', async ({ page }) => {
+test('CA4 : ni sur téléphone, ni à 1000 px, ni à 200 % de texte', async ({ page }) => {
   const encart = page.getByTestId('accueil-apercu')
   await expect(encart).toBeVisible()
-  for (const width of [390, 950]) {
+  for (const width of [390, 1000]) {
     await page.setViewportSize({ width, height: 800 })
     await expect(encart).toBeHidden()
   }
