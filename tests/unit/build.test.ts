@@ -50,20 +50,29 @@ afterEach(() => {
   for (const d of dossiers.splice(0)) rmSync(d, { recursive: true, force: true })
 })
 
+/** Les lignes du 15/10 avec l'`id` que le build exige d'une fiche publiée (S492). */
+const PUBLIEES = LIGNES_REELLES.map((b, i) => ({ id: `69-commune-fiche-${String(i + 1)}`, ...b }))
+
 describe('vite build et les données', () => {
   it('construit avec les lignes réelles', async () => {
-    await expect(construire(projet(LIGNES_REELLES))).resolves.toBeUndefined()
+    await expect(construire(projet(PUBLIEES))).resolves.toBeUndefined()
+  })
+
+  // S492 (CA5) : le schéma laisse l'`id` facultatif pour que la garde rejoue
+  // le fichier du 15/10 ; c'est le build qui l'exige.
+  it('échoue sur une fiche sans identifiant, en la nommant', async () => {
+    await expect(construire(projet(LIGNES_REELLES))).rejects.toThrow(/4 fiche\(s\) sans identifiant \(« Caribrew »/)
   })
 
   it('échoue sur une ligne invalide, en la nommant', async () => {
-    const invalide = [...LIGNES_REELLES, { ...LIGNES_REELLES[0], cat: 7 }]
+    const invalide = [...PUBLIEES, { ...LIGNES_REELLES[0], cat: 7 }]
     await expect(construire(projet(invalide))).rejects.toThrow(/4\.cat/)
   })
 
   // S294 : la ligne invalide est dans la suite (Finistère), que le premier
   // écran n'importe pas ; le build échoue quand même.
   it('échoue sur une ligne invalide de la suite', async () => {
-    const invalide = [...LIGNES_REELLES, { ...LIGNES_REELLES[0], d: '29', cat: 7 }]
+    const invalide = [...PUBLIEES, { ...LIGNES_REELLES[0], d: '29', cat: 7 }]
     await expect(construire(projet(invalide))).rejects.toThrow(/cat/)
   })
 

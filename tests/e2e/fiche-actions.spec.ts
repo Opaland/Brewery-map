@@ -73,14 +73,13 @@ test('S399 : « Y aller » mène à la partie Y aller, qui garde le choix de l�
   const retour = page.getByTestId('y-aller-retour')
   await expect(retour).toHaveText('Pensez au retour : prévoyez qui conduit, ou prenez les transports.')
   await expect(retour).toBeInViewport()
-  // Les deux positions lues dans la même image : prises l'une après l'autre
-  // pendant le défilement, elles s'inversaient (vu le 27/12, deux fois).
-  const avantLesLiens = await page.getByTestId('fiche-y-aller').evaluate((bloc) => {
-    const phrase = bloc.ownerDocument.querySelector('[data-testid="y-aller-retour"]')
-    const lien = bloc.querySelector('a')
-    return phrase !== null && lien !== null && phrase.getBoundingClientRect().top < lien.getBoundingClientRect().top
+  // Les deux positions dans la même image : lues l'une après l'autre pendant le
+  // défilement animé, elles se croisaient (6 échecs sur 8, vu le 27/12).
+  const ecart = await page.getByTestId('fiche-y-aller').evaluate((partie) => {
+    const haut = (e: Element | null | undefined) => e?.getBoundingClientRect().top ?? NaN
+    return haut(partie.querySelector('a')) - haut(document.querySelector('[data-testid="y-aller-retour"]'))
   })
-  expect(avantLesLiens).toBe(true)
+  expect(ecart).toBeGreaterThan(0)
   const apres = await page.getByTestId('fiche-y-aller').locator('a').evaluateAll((as) => as.map((a) => a.getAttribute('href')))
   expect(apres).toEqual(avant)
   expect(apres.length).toBeGreaterThan(1)

@@ -8,7 +8,6 @@ import {
   donneesStructurees,
   echapper,
   identifiantDAdresse,
-  identifiants,
   jsonPourScript,
   pageDeBrasserie,
   pastilleDeCategorie,
@@ -67,18 +66,13 @@ describe('identifiant d’adresse (CA1, CA2)', () => {
     expect(identifiantDAdresse('Cœur & Malt')).toBe('coeur-et-malt')
   })
 
-  it('deux noms qui donnent la même adresse arrêtent le build, nommés', () => {
-    expect(() => identifiants([{ n: 'La Canaille' }, { n: 'La Cânaille' }])).toThrow(/La Canaille.*La Cânaille/)
-    expect(() => identifiants([{ n: '???' }])).toThrow(/aucune adresse/)
+  // S492 : l'adresse d'une page est l'`id` figé de sa fiche, plus son nom.
+  it('une fiche sans identifiant arrête le build, nommée', () => {
+    expect(() => cheminDeBrasserie({ n: 'Sans Nom Fixe' })).toThrow(/Sans Nom Fixe.*identifiant/)
+    expect(() => pagesDeBrasseries([{ ...donnees()[0], id: undefined }])).toThrow(/identifiant/)
   })
 
-  it('les fiches de data/ ont chacune la leur, au bon format', () => {
-    const ids = identifiants(donnees())
-    expect(ids.size).toBe(donnees().length)
-    for (const id of ids.values()) expect(id).toMatch(/^[a-z0-9]+(-[a-z0-9]+)*$/)
-  })
-
-  it('un lot ne peut pas renommer une fiche : l’adresse publiée tient au nom', () => {
+  it('un lot ne peut pas renommer une fiche ; l’adresse publiée tient à l’identifiant (S492)', () => {
     const proposition = (changements: object) => ({ n: 'Ninkasi Brignais', verifieLe: '2026-12-26', sources: ['https://www.exemple.fr/'], extrait: 'x', changements })
     // Témoin : la même proposition passe quand elle change autre chose (revue adverse S411).
     expect(propositionSchema.safeParse(proposition({ note: 'Autre note.' })).success).toBe(true)
@@ -237,8 +231,9 @@ describe('l’ensemble des pages (CA7)', () => {
     const pages = pagesDeBrasseries(fiches)
     expect(pages).toHaveLength(fiches.length)
     expect(new Set(pages.map((p) => p.chemin)).size).toBe(fiches.length)
-    expect(pages.map((p) => p.chemin)).toContain(`${cheminDeBrasserie('Ninkasi Brignais')}index.html`)
-    expect(cheminDeBrasserie('Ninkasi Brignais')).toBe('brasseries/ninkasi-brignais/')
+    expect(pages.map((p) => p.chemin)).toContain('brasseries/69-brignais-ninkasi-brignais/index.html')
+    // L'adresse ne suit ni le nom ni la commune (S492, #192) : elle tient à l'`id`.
+    expect(cheminDeBrasserie({ id: '69-brignais-ninkasi-brignais', n: 'Ninkasi, nouveau nom' })).toBe('brasseries/69-brignais-ninkasi-brignais/')
   })
 
   // §4ter : le plan du site et les pages par département (S432) nomment ces pages ; ils doivent les nommer toutes, à leur adresse.
@@ -248,8 +243,8 @@ describe('l’ensemble des pages (CA7)', () => {
     const plan = ecrites.find((p) => p.chemin === 'sitemap.xml')?.contenu ?? ''
     for (const p of pagesDeBrasseries(fiches)) expect(plan).toContain(`<loc>${ADRESSE_PUBLIQUE}${p.chemin.replace(/index\.html$/, '')}</loc>`)
     const rhone = ecrites.find((p) => p.chemin === 'departements/69/index.html')?.contenu ?? ''
-    expect(rhone).toContain('<a href="../../brasseries/ninkasi-brignais/">Sa page</a>')
-    expect(rhone).toContain(`"url":"${ADRESSE_PUBLIQUE}brasseries/ninkasi-brignais/"`)
+    expect(rhone).toContain('<a href="../../brasseries/69-brignais-ninkasi-brignais/">Sa page</a>')
+    expect(rhone).toContain(`"url":"${ADRESSE_PUBLIQUE}brasseries/69-brignais-ninkasi-brignais/"`)
   })
 
   it('l’adresse publique est celle qu’index.html annonce', () => {

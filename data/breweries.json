@@ -1,5 +1,6 @@
 [
  {
+  "id": "69-brignais-ninkasi-brignais",
   "n": "Ninkasi Brignais",
   "c": "Brignais",
   "d": "69",
@@ -70,6 +71,7 @@
   ]
  },
  {
+  "id": "69-soucieu-en-jarrest-caribrew",
   "n": "Caribrew",
   "c": "Soucieu-en-Jarrest",
   "d": "69",
@@ -117,6 +119,7 @@
   ]
  },
  {
+  "id": "69-taluyers-autour-de-la-biere-taluyers",
   "n": "Autour de la Bière (Taluyers)",
   "c": "Taluyers",
   "d": "69",
@@ -169,6 +172,7 @@
   }
  },
  {
+  "id": "69-pierre-benite-la-canute-lyonnaise",
   "n": "La Canute Lyonnaise",
   "c": "Pierre-Bénite",
   "d": "69",
@@ -216,6 +220,7 @@
   }
  },
  {
+  "id": "69-oullins-bulles-d-orge",
   "n": "Bulles d'Orge",
   "c": "Oullins",
   "d": "69",
@@ -231,6 +236,7 @@
   "beers": []
  },
  {
+  "id": "69-saint-laurent-d-agny-la-chenou",
   "n": "La Chénou",
   "c": "Saint-Laurent-d'Agny",
   "d": "69",
@@ -287,6 +293,7 @@
   ]
  },
  {
+  "id": "69-solaize-brasserie-kruger",
   "n": "Brasserie Krüger",
   "c": "Solaize",
   "d": "69",
@@ -302,6 +309,7 @@
   "beers": []
  },
  {
+  "id": "69-montagny-dwyn-brewing",
   "n": "DWYN Brewing",
   "c": "Montagny",
   "d": "69",
@@ -317,6 +325,7 @@
   "beers": []
  },
  {
+  "id": "69-lyon-7e-coldie-brewery",
   "n": "Coldie Brewery",
   "c": "Lyon 7e",
   "d": "69",
@@ -332,6 +341,7 @@
   "beers": []
  },
  {
+  "id": "69-lyon-7e-malting-pot",
   "n": "Malting Pot",
   "c": "Lyon 7e",
   "d": "69",
@@ -422,6 +432,7 @@
   ]
  },
  {
+  "id": "69-tassin-la-demi-lune-brasserie-demi-lune",
   "n": "Brasserie Demi-Lune",
   "c": "Tassin-la-Demi-Lune",
   "d": "69",
@@ -437,6 +448,7 @@
   "beers": []
  },
  {
+  "id": "69-grigny-sur-rhone-brasserie-animus",
   "n": "Brasserie Animus",
   "c": "Grigny-sur-Rhône",
   "d": "69",
@@ -484,6 +496,7 @@
   }
  },
  {
+  "id": "69-lyon-2e-brasserie-georges",
   "n": "Brasserie Georges",
   "c": "Lyon 2e",
   "d": "69",
@@ -572,6 +585,7 @@
   ]
  },
  {
+  "id": "69-venissieux-la-fabrique-du-faubourg",
   "n": "La Fabrique du Faubourg",
   "c": "Vénissieux",
   "d": "69",
@@ -588,6 +602,7 @@
   "verifieLe": "2026-10-20"
  },
  {
+  "id": "69-venissieux-maltazar",
   "n": "Maltazar",
   "c": "Vénissieux",
   "d": "69",
@@ -603,6 +618,7 @@
   "beers": []
  },
  {
+  "id": "69-chaussan-autour-de-la-biere",
   "n": "Autour de la Bière",
   "c": "Chaussan",
   "d": "69",
@@ -618,6 +634,7 @@
   "beers": []
  },
  {
+  "id": "69-chabaniere-ferme-de-la-quintilliere",
   "n": "Ferme de la Quintillière",
   "c": "Chabanière",
   "d": "69",
@@ -673,6 +690,7 @@
   ]
  },
  {
+  "id": "69-chaussan-la-biere-des-loups",
   "n": "La Bière des Loups",
   "c": "Chaussan",
   "d": "69",
@@ -689,6 +707,7 @@
   "verifieLe": "2026-10-31"
  },
  {
+  "id": "69-lyon-2e-platypus-brewpub",
   "n": "Platypus Brewpub",
   "c": "Lyon 2e",
   "d": "69",
@@ -704,6 +723,7 @@
   "beers": []
  },
  {
+  "id": "69-lyon-1er-la-beer-fabrique",
   "n": "La Beer Fabrique",
   "c": "Lyon 1er",
   "d": "69",
@@ -725,6 +745,7 @@
   }
  },
  {
+  "id": "69-lyon-1er-tom-et-co",
   "n": "Tom & Co",
   "c": "Lyon 1er",
   "d": "69",
@@ -740,6 +761,7 @@
   "beers": []
  },
  {
+  "id": "69-lyon-3e-microbrasserie-de-montchat",
   "n": "Microbrasserie de Montchat",
   "c": "Lyon 3e",
   "d": "69",
@@ -755,6 +777,7 @@
   "beers": []
  },
  {
+  "id": "69-rontalon-la-soyeuse",
   "n": "La Soyeuse",
   "c": "Rontalon",
   "d": "69",
@@ -806,6 +829,7 @@
   ]
  },
  {
+  "id": "69-saint-genis-l-argentiere-la-loupiote",
   "n": "La Loupiote",
   "c": "Saint-Genis-l'Argentière",
   "d": "69",
@@ -821,6 +845,7 @@
   "beers": []
  },
  {
+  "id": "38-chonas-l-amballan-brasserie-des-roches",
   "n": "Brasserie des Roches",
   "c": "Chonas-l'Amballan",
   "d": "38",
@@ -868,6 +893,7 @@
   }
  },
  {
+  "id": "69-fontaines-sur-saone-le-brass-in",
   "n": "Le Brass'in",
   "c": "Fontaines-sur-Saône",
   "d": "69",
@@ -889,6 +915,7 @@
   }
  },
  {
+  "id": "69-rillieux-la-pape-brasserie-dulion",
   "n": "Brasserie Dulion",
   "c": "Rillieux-la-Pape",
   "d": "69",
@@ -927,6 +954,7 @@
   }
  },
  {
+  "id": "69-genas-nomade-brewery",
   "n": "Nomade Brewery",
   "c": "Genas",
   "d": "69",
@@ -987,6 +1015,7 @@
   ]
  },
  {
+  "id": "69-fontaines-sur-saone-single-track",
   "n": "Single Track",
   "c": "Fontaines-sur-Saône",
   "d": "69",
@@ -1002,6 +1031,7 @@
   "beers": []
  },
  {
+  "id": "69-civrieux-d-azergues-gredam",
   "n": "GreDam",
   "c": "Civrieux-d'Azergues",
   "d": "69",
@@ -1035,6 +1065,7 @@
   }
  },
  {
+  "id": "69-civrieux-d-azergues-misso",
   "n": "Misso",
   "c": "Civrieux-d'Azergues",
   "d": "69",
@@ -1050,6 +1081,7 @@
   "beers": []
  },
  {
+  "id": "69-curis-au-mont-d-or-biere-bio-des-monts-d-or",
   "n": "Bière bio des Monts d'Or",
   "c": "Curis-au-Mont-d'Or",
   "d": "69",
@@ -1087,6 +1119,7 @@
   }
  },
  {
+  "id": "69-lachassagne-domaine-du-manchot",
   "n": "Domaine du Manchot",
   "c": "Lachassagne",
   "d": "69",
@@ -1102,6 +1135,7 @@
   "beers": []
  },
  {
+  "id": "69-neuville-sur-saone-brasserie-nepo",
   "n": "Brasserie Nepo",
   "c": "Neuville-sur-Saône",
   "d": "69",
@@ -1117,6 +1151,7 @@
   "beers": []
  },
  {
+  "id": "69-saint-forgeux-brasserie-du-mont-popey",
   "n": "Brasserie du Mont Popey",
   "c": "Saint-Forgeux",
   "d": "69",
@@ -1132,6 +1167,7 @@
   "beers": []
  },
  {
+  "id": "69-saint-forgeux-hoodo",
   "n": "Hoodo",
   "c": "Saint-Forgeux",
   "d": "69",
@@ -1147,6 +1183,7 @@
   "beers": []
  },
  {
+  "id": "38-villette-d-anthon-la-dame-de-malt",
   "n": "La Dame de Malt",
   "c": "Villette-d'Anthon",
   "d": "38",
@@ -1194,6 +1231,7 @@
   }
  },
  {
+  "id": "42-chazelles-sur-lyon-brasserie-767",
   "n": "Brasserie 767",
   "c": "Chazelles-sur-Lyon",
   "d": "42",
@@ -1210,6 +1248,7 @@
   "verifieLe": "2026-10-20"
  },
  {
+  "id": "42-chazelles-sur-lyon-la-farlodoise",
   "n": "La Farlodoise",
   "c": "Chazelles-sur-Lyon",
   "d": "42",
@@ -1230,6 +1269,7 @@
   }
  },
  {
+  "id": "42-chazelles-sur-lyon-les-roches-precieuses",
   "n": "Les Roches Précieuses",
   "c": "Chazelles-sur-Lyon",
   "d": "42",
@@ -1245,6 +1285,7 @@
   "beers": []
  },
  {
+  "id": "69-anse-brasserie-kachmar",
   "n": "Brasserie Kachmar",
   "c": "Anse",
   "d": "69",
@@ -1273,6 +1314,7 @@
   ]
  },
  {
+  "id": "01-saint-jean-de-thurigneux-la-voie-maltee",
   "n": "La Voie Maltée",
   "c": "Saint-Jean-de-Thurigneux",
   "d": "01",
@@ -1293,6 +1335,7 @@
   }
  },
  {
+  "id": "42-panissieres-l-agarithe",
   "n": "L'Agarithe",
   "c": "Panissières",
   "d": "42",
@@ -1313,6 +1356,7 @@
   }
  },
  {
+  "id": "69-tarare-ninkasi-fabriques",
   "n": "Ninkasi Fabriques",
   "c": "Tarare",
   "d": "69",
@@ -1328,6 +1372,7 @@
   "beers": []
  },
  {
+  "id": "69-villefranche-sur-saone-terre-de-bieres",
   "n": "Terre de Bières",
   "c": "Villefranche-sur-Saône",
   "d": "69",
@@ -1363,6 +1408,7 @@
   }
  },
  {
+  "id": "69-denice-l-affoleuse",
   "n": "L'Affoleuse",
   "c": "Denicé",
   "d": "69",
@@ -1399,6 +1445,7 @@
   ]
  },
  {
+  "id": "42-saint-etienne-brasserie-stephanoise",
   "n": "Brasserie Stéphanoise",
   "c": "Saint-Étienne",
   "d": "42",
@@ -1482,6 +1529,7 @@
   ]
  },
  {
+  "id": "42-saint-etienne-l-ours-qui-brasse",
   "n": "L'Ours qui brasse",
   "c": "Saint-Étienne",
   "d": "42",
@@ -1497,6 +1545,7 @@
   "beers": []
  },
  {
+  "id": "42-saint-etienne-ninkasi-saint-etienne",
   "n": "Ninkasi Saint-Étienne",
   "c": "Saint-Étienne",
   "d": "42",
@@ -1569,6 +1618,7 @@
   ]
  },
  {
+  "id": "38-cremieu-brasserie-des-ursulines",
   "n": "Brasserie des Ursulines",
   "c": "Crémieu",
   "d": "38",
@@ -1657,6 +1707,7 @@
   ]
  },
  {
+  "id": "42-montrond-les-bains-brasserie-du-casino-de-montrond",
   "n": "Brasserie du Casino de Montrond",
   "c": "Montrond-les-Bains",
   "d": "42",
@@ -1672,6 +1723,7 @@
   "beers": []
  },
  {
+  "id": "01-meximieux-malt-emoi",
   "n": "Malt Emoi",
   "c": "Meximieux",
   "d": "01",
@@ -1688,6 +1740,7 @@
   "verifieLe": "2026-10-20"
  },
  {
+  "id": "42-bonson-la-margau",
   "n": "La Margau",
   "c": "Bonson",
   "d": "42",
@@ -1703,6 +1756,7 @@
   "beers": []
  },
  {
+  "id": "42-saint-just-saint-rambert-brasserie-de-la-loire",
   "n": "Brasserie de la Loire",
   "c": "Saint-Just-Saint-Rambert",
   "d": "42",
@@ -1776,6 +1830,7 @@
   }
  },
  {
+  "id": "38-saint-romain-de-surieu-brasserie-de-la-sanne",
   "n": "Brasserie de la Sanne",
   "c": "Saint-Romain-de-Surieu",
   "d": "38",
@@ -1796,6 +1851,7 @@
   }
  },
  {
+  "id": "42-marlhes-la-gaudine-brasserie-de-la-semene",
   "n": "La Gaudine (Brasserie de la Semène)",
   "c": "Marlhes",
   "d": "42",
@@ -1812,6 +1868,7 @@
   "verifieLe": "2026-10-20"
  },
  {
+  "id": "42-saint-just-la-pendue-la-part-des-autres",
   "n": "La Part des Autres",
   "c": "Saint-Just-la-Pendue",
   "d": "42",
@@ -1833,6 +1890,7 @@
   }
  },
  {
+  "id": "38-champier-les-bieres-du-temps",
   "n": "Les Bières du Temps",
   "c": "Champier",
   "d": "38",
@@ -1887,6 +1945,7 @@
   ]
  },
  {
+  "id": "42-saint-julien-molin-molette-brasserie-du-pilat",
   "n": "Brasserie du Pilat",
   "c": "Saint-Julien-Molin-Molette",
   "d": "42",
@@ -1908,6 +1967,7 @@
   }
  },
  {
+  "id": "07-davezieux-brasserie-graine-2-bulles",
   "n": "Brasserie Graine 2 Bulles",
   "c": "Davézieux",
   "d": "07",
@@ -1923,6 +1983,7 @@
   "beers": []
  },
  {
+  "id": "69-belleville-en-beaujolais-brasserie-amalthee",
   "n": "Brasserie Amalthée",
   "c": "Belleville-en-Beaujolais",
   "d": "69",
@@ -1958,6 +2019,7 @@
   }
  },
  {
+  "id": "69-villie-morgon-la-cadole",
   "n": "La Cadole",
   "c": "Villié-Morgon",
   "d": "69",
@@ -2000,6 +2062,7 @@
   }
  },
  {
+  "id": "69-thizy-les-bourgs-mozel-ane",
   "n": "Mozel'âne",
   "c": "Thizy-les-Bourgs",
   "d": "69",
@@ -2015,6 +2078,7 @@
   "beers": []
  },
  {
+  "id": "26-le-grand-serre-brasserie-cabule",
   "n": "Brasserie Cabule",
   "c": "Le Grand-Serre",
   "d": "26",
@@ -2030,6 +2094,7 @@
   "beers": []
  },
  {
+  "id": "07-talencieux-brasserie-des-sarments",
   "n": "Brasserie des Sarments",
   "c": "Talencieux",
   "d": "07",
@@ -2045,6 +2110,7 @@
   "beers": []
  },
  {
+  "id": "38-biol-biere-des-freres-clavel",
   "n": "Bière des Frères Clavel",
   "c": "Biol",
   "d": "38",
@@ -2060,6 +2126,7 @@
   "beers": []
  },
  {
+  "id": "42-montbrison-bim-brasserie-independante-montbrisonnaise",
   "n": "BIM Brasserie Indépendante Montbrisonnaise",
   "c": "Montbrison",
   "d": "42",
@@ -2075,6 +2142,7 @@
   "beers": []
  },
  {
+  "id": "01-neuville-les-dames-la-poule",
   "n": "La Poule",
   "c": "Neuville-les-Dames",
   "d": "01",
@@ -2090,6 +2158,7 @@
   "beers": []
  },
  {
+  "id": "38-la-batie-montgascon-brasserie-des-faux-semblables",
   "n": "Brasserie des Faux Semblables",
   "c": "La Bâtie-Montgascon",
   "d": "38",
@@ -2105,6 +2174,7 @@
   "beers": []
  },
  {
+  "id": "07-saint-victor-brasserie-longue-vie",
   "n": "Brasserie Longue Vie",
   "c": "Saint-Victor",
   "d": "07",
@@ -2207,6 +2277,7 @@
   }
  },
  {
+  "id": "43-saint-just-malmont-brasserie-beauseigne",
   "n": "Brasserie Beauseigne",
   "c": "Saint-Just-Malmont",
   "d": "43",
@@ -2239,6 +2310,7 @@
   "verifieLe": "2026-12-25"
  },
  {
+  "id": "42-saint-germain-laval-la-germanoise",
   "n": "La Germanoise",
   "c": "Saint-Germain-Laval",
   "d": "42",
@@ -2286,6 +2358,7 @@
   }
  },
  {
+  "id": "38-saint-etienne-de-saint-geoirs-brasserie-de-chambaran",
   "n": "Brasserie de Chambaran",
   "c": "Saint-Étienne-de-Saint-Geoirs",
   "d": "38",
@@ -2307,6 +2380,7 @@
   }
  },
  {
+  "id": "42-sail-sous-couzan-la-canaille",
   "n": "La Canaille",
   "c": "Sail-sous-Couzan",
   "d": "42",
@@ -2423,6 +2497,7 @@
   ]
  },
  {
+  "id": "42-chazelles-sur-lavieu-miellerie-gachet",
   "n": "Miellerie Gachet",
   "c": "Chazelles-sur-Lavieu",
   "d": "42",
@@ -2438,6 +2513,7 @@
   "beers": []
  },
  {
+  "id": "43-monistrol-sur-loire-la-strol",
   "n": "La Strol",
   "c": "Monistrol-sur-Loire",
   "d": "43",
@@ -2458,6 +2534,7 @@
   }
  },
  {
+  "id": "01-jujurieux-riviere-d-ain",
   "n": "Rivière d'Ain",
   "c": "Jujurieux",
   "d": "01",
@@ -2480,6 +2557,7 @@
   }
  },
  {
+  "id": "42-lentigny-brasserie-challit",
   "n": "Brasserie Challit",
   "c": "Lentigny",
   "d": "42",
@@ -2548,6 +2626,7 @@
   ]
  },
  {
+  "id": "73-saint-genix-les-villages-la-mousse-du-guiers",
   "n": "La Mousse du Guiers",
   "c": "Saint-Genix-les-Villages",
   "d": "73",
@@ -2664,6 +2743,7 @@
   ]
  },
  {
+  "id": "01-montagnat-brasserie-saint-clair-la-bressane",
   "n": "Brasserie Saint-Clair (La Bressane)",
   "c": "Montagnat",
   "d": "01",
@@ -2686,6 +2766,7 @@
   }
  },
  {
+  "id": "07-saint-jean-de-muzols-brasserie-free-mousse",
   "n": "Brasserie Free Mousse",
   "c": "Saint-Jean-de-Muzols",
   "d": "07",
@@ -2823,6 +2904,7 @@
   ]
  },
  {
+  "id": "26-chanos-curson-brasserie-ccb",
   "n": "Brasserie CCB",
   "c": "Chanos-Curson",
   "d": "26",
@@ -2838,6 +2920,7 @@
   "beers": []
  },
  {
+  "id": "01-poncin-brasserie-grange-noire",
   "n": "Brasserie Grange Noire",
   "c": "Poncin",
   "d": "01",
@@ -2901,6 +2984,7 @@
   }
  },
  {
+  "id": "38-saint-bueil-les-ateliers-du-dauphine",
   "n": "Les Ateliers du Dauphiné",
   "c": "Saint-Bueil",
   "d": "38",
@@ -2916,6 +3000,7 @@
   "beers": []
  },
  {
+  "id": "38-saint-bueil-brasserie-peteukrane",
   "n": "Brasserie Peteukrane",
   "c": "Saint-Bueil",
   "d": "38",
@@ -2931,6 +3016,7 @@
   "beers": []
  },
  {
+  "id": "71-vergisson-brasserie-des-2-roches",
   "n": "Brasserie des 2 Roches",
   "c": "Vergisson",
   "d": "71",
@@ -2946,6 +3032,7 @@
   "beers": []
  },
  {
+  "id": "42-pouilly-sous-charlieu-les-brasseurs-du-sornin",
   "n": "Les Brasseurs du Sornin",
   "c": "Pouilly-sous-Charlieu",
   "d": "42",
@@ -3089,6 +3176,7 @@
   }
  },
  {
+  "id": "42-maizilly-les-deux-branches",
   "n": "Les Deux Branches",
   "c": "Maizilly",
   "d": "42",
@@ -3110,6 +3198,7 @@
   }
  },
  {
+  "id": "01-bage-dommartin-brasserie-de-la-perouze",
   "n": "Brasserie de la Pérouze",
   "c": "Bâgé-Dommartin",
   "d": "01",
@@ -3125,6 +3214,7 @@
   "beers": []
  },
  {
+  "id": "01-curtafond-la-poulette-des-ebaudis",
   "n": "La Poulette des Ebaudis",
   "c": "Curtafond",
   "d": "01",
@@ -3140,6 +3230,7 @@
   "beers": []
  },
  {
+  "id": "01-peyrieu-two-hats-brewing",
   "n": "Two Hats Brewing",
   "c": "Peyrieu",
   "d": "01",
@@ -3155,6 +3246,7 @@
   "beers": []
  },
  {
+  "id": "71-dompierre-les-ormes-brasserie-la-couleuvre",
   "n": "Brasserie La Couleuvre",
   "c": "Dompierre-les-Ormes",
   "d": "71",
@@ -3171,6 +3263,7 @@
   "verifieLe": "2026-10-20"
  },
  {
+  "id": "71-dompierre-les-ormes-terre-de-possibles",
   "n": "Terre de Possibles",
   "c": "Dompierre-les-Ormes",
   "d": "71",
@@ -3186,6 +3279,7 @@
   "beers": []
  },
  {
+  "id": "07-colombier-le-jeune-brasserie-kan-mem",
   "n": "Brasserie Kan Mêm",
   "c": "Colombier-le-Jeune",
   "d": "07",
@@ -3216,6 +3310,7 @@
   ]
  },
  {
+  "id": "38-saint-geoire-en-valdaine-brasserie-du-val-d-ainan-la-dauphine",
   "n": "Brasserie du Val d'Ainan (La Dauphine)",
   "c": "Saint-Geoire-en-Valdaine",
   "d": "38",
@@ -3231,6 +3326,7 @@
   "beers": []
  },
  {
+  "id": "01-hauteville-lompnes-brasserie-du-bugey",
   "n": "Brasserie du Bugey",
   "c": "Hauteville-Lompnes",
   "d": "01",
@@ -3288,6 +3384,7 @@
   }
  },
  {
+  "id": "38-voiron-brasserie-de-l-ours-barbu",
   "n": "Brasserie de l'Ours Barbu",
   "c": "Voiron",
   "d": "38",
@@ -3331,6 +3428,7 @@
   }
  },
  {
+  "id": "38-saint-sauveur-domaine-du-belier-rouge",
   "n": "Domaine du Bélier Rouge",
   "c": "Saint-Sauveur",
   "d": "38",
@@ -3346,6 +3444,7 @@
   "beers": []
  },
  {
+  "id": "26-romans-sur-isere-brasserie-romanaise-biere-jacquemart",
   "n": "Brasserie Romanaise (Bière Jacquemart)",
   "c": "Romans-sur-Isère",
   "d": "26",
@@ -3361,6 +3460,7 @@
   "beers": []
  },
  {
+  "id": "38-coublevie-brasserie-l-attract-yves",
   "n": "Brasserie L'Attract'Yves",
   "c": "Coublevie",
   "d": "38",
@@ -3377,6 +3477,7 @@
   "verifieLe": "2026-10-31"
  },
  {
+  "id": "73-domessin-l-ecume-du-guiers",
   "n": "L'Écume du Guiers",
   "c": "Domessin",
   "d": "73",
@@ -3392,6 +3493,7 @@
   "beers": []
  },
  {
+  "id": "07-alboussiere-brasserie-haarddrech",
   "n": "Brasserie Haarddrëch",
   "c": "Alboussière",
   "d": "07",
@@ -3412,6 +3514,7 @@
   }
  },
  {
+  "id": "07-champis-la-grange-du-seigneur",
   "n": "La Grange du Seigneur",
   "c": "Champis",
   "d": "07",
@@ -3568,6 +3671,7 @@
   ]
  },
  {
+  "id": "07-desaignes-brasserie-kokine",
   "n": "Brasserie Kokine",
   "c": "Désaignes",
   "d": "07",
@@ -3638,6 +3742,7 @@
   ]
  },
  {
+  "id": "42-ambierle-les-cuves-de-la-madeleine",
   "n": "Les Cuves de la Madeleine",
   "c": "Ambierle",
   "d": "42",
@@ -3658,6 +3763,7 @@
   }
  },
  {
+  "id": "07-saint-agreve-l-agrivoise",
   "n": "L'Agrivoise",
   "c": "Saint-Agrève",
   "d": "07",
@@ -3680,6 +3786,7 @@
   }
  },
  {
+  "id": "38-miribel-les-echelles-brasserie-de-chartreuse",
   "n": "Brasserie de Chartreuse",
   "c": "Miribel-les-Échelles",
   "d": "38",
@@ -3696,6 +3803,7 @@
   "verifieLe": "2026-10-20"
  },
  {
+  "id": "43-le-mazet-saint-voy-manev-ale",
   "n": "Manev'Ale",
   "c": "Le Mazet-Saint-Voy",
   "d": "43",
@@ -3732,6 +3840,7 @@
   }
  },
  {
+  "id": "43-le-mazet-saint-voy-brasserie-rohner",
   "n": "Brasserie Rohner",
   "c": "Le Mazet-Saint-Voy",
   "d": "43",
@@ -3752,6 +3861,7 @@
   }
  },
  {
+  "id": "73-chanaz-brasserie-de-chanaz",
   "n": "Brasserie de Chanaz",
   "c": "Chanaz",
   "d": "73",
@@ -3846,6 +3956,7 @@
   ]
  },
  {
+  "id": "73-serrieres-en-chautagne-les-croqueurs-de-lune",
   "n": "Les Croqueurs de Lune",
   "c": "Serrières-en-Chautagne",
   "d": "73",
@@ -3862,6 +3973,7 @@
   "verifieLe": "2026-10-20"
  },
  {
+  "id": "01-culoz-les-bieres-hoffmann-brasseurs-du-grand-colombier",
   "n": "Les Bières Hoffmann (Brasseurs du Grand Colombier)",
   "c": "Culoz",
   "d": "01",
@@ -3878,6 +3990,7 @@
   "verifieLe": "2026-10-20"
  },
  {
+  "id": "38-villard-de-lans-brasserie-du-vercors-biercors",
   "n": "Brasserie du Vercors (Biercors)",
   "c": "Villard-de-Lans",
   "d": "38",
@@ -3894,6 +4007,7 @@
   "verifieLe": "2026-10-20"
  },
  {
+  "id": "71-chateau-brasserie-de-cluny",
   "n": "Brasserie de Cluny",
   "c": "Château",
   "d": "71",
@@ -3945,6 +4059,7 @@
   }
  },
  {
+  "id": "71-lournand-brasserie-paille",
   "n": "Brasserie Paille",
   "c": "Lournand",
   "d": "71",
@@ -3961,6 +4076,7 @@
   "verifieLe": "2026-10-20"
  },
  {
+  "id": "26-valence-brasserie-de-roche-colombe",
   "n": "Brasserie de Roche Colombe",
   "c": "Valence",
   "d": "26",
@@ -3976,6 +4092,7 @@
   "beers": []
  },
  {
+  "id": "26-valence-la-valentinoise",
   "n": "La Valentinoise",
   "c": "Valence",
   "d": "26",
@@ -3996,6 +4113,7 @@
   }
  },
  {
+  "id": "01-maillat-mac-never-s-and-co",
   "n": "Mac Never's and Co.",
   "c": "Maillat",
   "d": "01",
@@ -4012,6 +4130,7 @@
   "verifieLe": "2026-10-20"
  },
  {
+  "id": "43-vorey-brasserie-de-l-emblavez",
   "n": "Brasserie de l'Emblavez",
   "c": "Vorey",
   "d": "43",
@@ -4027,6 +4146,7 @@
   "beers": []
  },
  {
+  "id": "73-la-motte-servolex-brasserie-du-mont-blanc",
   "n": "Brasserie du Mont Blanc",
   "c": "La Motte-Servolex",
   "d": "73",
@@ -4173,6 +4293,7 @@
   ]
  },
  {
+  "id": "73-voglans-brasserie-b-a-s-sabaudia",
   "n": "Brasserie B.A.S. (Sabaudia)",
   "c": "Voglans",
   "d": "73",
@@ -4279,6 +4400,7 @@
   ]
  },
  {
+  "id": "26-chabeuil-brasserie-de-la-pleine-lune",
   "n": "Brasserie de la Pleine Lune",
   "c": "Chabeuil",
   "d": "26",
@@ -4301,6 +4423,7 @@
   }
  },
  {
+  "id": "26-chabeuil-ferme-brasserie-deluge",
   "n": "Ferme-brasserie Déluge",
   "c": "Chabeuil",
   "d": "26",
@@ -4316,6 +4439,7 @@
   "beers": []
  },
  {
+  "id": "71-varennes-sous-dun-brasserie-kura",
   "n": "Brasserie Kura",
   "c": "Varennes-sous-Dun",
   "d": "71",
@@ -4336,6 +4460,7 @@
   }
  },
  {
+  "id": "38-sassenage-brasserie-des-cuves",
   "n": "Brasserie des Cuves",
   "c": "Sassenage",
   "d": "38",
@@ -4429,6 +4554,7 @@
   ]
  },
  {
+  "id": "38-sassenage-brasserie-la-furieuse",
   "n": "Brasserie La Furieuse",
   "c": "Sassenage",
   "d": "38",
@@ -4559,6 +4685,7 @@
   ]
  },
  {
+  "id": "38-saint-pierre-de-chartreuse-la-marmotte-masquee",
   "n": "La Marmotte Masquée",
   "c": "Saint-Pierre-de-Chartreuse",
   "d": "38",
@@ -4579,6 +4706,7 @@
   }
  },
  {
+  "id": "73-aix-les-bains-brasserie-des-cimes",
   "n": "Brasserie des Cimes",
   "c": "Aix-les-Bains",
   "d": "73",
@@ -4657,6 +4785,7 @@
   ]
  },
  {
+  "id": "38-fontaine-brasserie-la-dourbie",
   "n": "Brasserie La Dourbie",
   "c": "Fontaine",
   "d": "38",
@@ -4714,6 +4843,7 @@
   }
  },
  {
+  "id": "73-chambery-brasserie-coup-de-mousse",
   "n": "Brasserie Coup de Mousse",
   "c": "Chambéry",
   "d": "73",
@@ -4729,6 +4859,7 @@
   "beers": []
  },
  {
+  "id": "73-chambery-run-hard",
   "n": "RUN'HARD",
   "c": "Chambéry",
   "d": "73",
@@ -4745,6 +4876,7 @@
   "verifieLe": "2026-10-20"
  },
  {
+  "id": "73-entrelacs-brasserie-caquot",
   "n": "Brasserie Caquot",
   "c": "Entrelacs",
   "d": "73",
@@ -4791,6 +4923,7 @@
   }
  },
  {
+  "id": "71-pressy-sous-dondin-brasserie-teddy-beer",
   "n": "Brasserie Teddy Beer",
   "c": "Pressy-sous-Dondin",
   "d": "71",
@@ -4814,6 +4947,7 @@
   "verifieLe": "2026-10-19"
  },
  {
+  "id": "38-grenoble-brasserie-dr-d-brewpub",
   "n": "Brasserie Dr D. Brewpub",
   "c": "Grenoble",
   "d": "38",
@@ -4830,6 +4964,7 @@
   "verifieLe": "2026-10-20"
  },
  {
+  "id": "38-grenoble-brasserie-du-marrel",
   "n": "Brasserie du Marrel",
   "c": "Grenoble",
   "d": "38",
@@ -4845,6 +4980,7 @@
   "beers": []
  },
  {
+  "id": "38-grenoble-brasserie-irvoy",
   "n": "Brasserie Irvoy",
   "c": "Grenoble",
   "d": "38",
@@ -4865,6 +5001,7 @@
   }
  },
  {
+  "id": "38-grenoble-brasserie-maltobar",
   "n": "Brasserie Maltobar",
   "c": "Grenoble",
   "d": "38",
@@ -4886,6 +5023,7 @@
   }
  },
  {
+  "id": "38-grenoble-p-tit-labo-brasserie-de-grenoble",
   "n": "P'tit Labo (Brasserie de Grenoble)",
   "c": "Grenoble",
   "d": "38",
@@ -4907,6 +5045,7 @@
   }
  },
  {
+  "id": "38-grenoble-brasserie-solstice",
   "n": "Brasserie Solstice",
   "c": "Grenoble",
   "d": "38",
@@ -4922,6 +5061,7 @@
   "beers": []
  },
  {
+  "id": "38-grenoble-brasserie-kiltin",
   "n": "Brasserie Kiltin'",
   "c": "Grenoble",
   "d": "38",
@@ -4937,6 +5077,7 @@
   "beers": []
  },
  {
+  "id": "38-le-sappey-en-chartreuse-la-bonne-fabrique",
   "n": "La Bonne Fabrique",
   "c": "Le Sappey-en-Chartreuse",
   "d": "38",
@@ -4952,6 +5093,7 @@
   "beers": []
  },
  {
+  "id": "73-saint-alban-leysse-brasserie-archimalt",
   "n": "Brasserie Archimalt",
   "c": "Saint-Alban-Leysse",
   "d": "73",
@@ -5060,6 +5202,7 @@
   ]
  },
  {
+  "id": "73-saint-alban-leysse-la-montagnarde",
   "n": "La Montagnarde",
   "c": "Saint-Alban-Leysse",
   "d": "73",
@@ -5075,6 +5218,7 @@
   "beers": []
  },
  {
+  "id": "01-belleydoux-l-etincelle",
   "n": "L'Etincelle",
   "c": "Belleydoux",
   "d": "01",
@@ -5158,6 +5302,7 @@
   ]
  },
  {
+  "id": "01-billiat-brasserie-3b-bassin-bellegardien",
   "n": "Brasserie 3B (Bassin Bellegardien)",
   "c": "Billiat",
   "d": "01",
@@ -5174,6 +5319,7 @@
   "verifieLe": "2026-10-20"
  },
  {
+  "id": "38-claix-brasserie-les-dameuses",
   "n": "Brasserie Les Dameuses",
   "c": "Claix",
   "d": "38",
@@ -5189,6 +5335,7 @@
   "beers": []
  },
  {
+  "id": "38-echirolles-une-petite-mousse",
   "n": "Une Petite Mousse",
   "c": "Échirolles",
   "d": "38",
@@ -5204,6 +5351,7 @@
   "beers": []
  },
  {
+  "id": "38-saint-martin-d-heres-brasserie-du-dauphine",
   "n": "Brasserie du Dauphiné",
   "c": "Saint-Martin-d'Hères",
   "d": "38",
@@ -5257,6 +5405,7 @@
   }
  },
  {
+  "id": "43-saint-germain-laprade-brasserie-vellavia",
   "n": "Brasserie Vellavia",
   "c": "Saint-Germain-Laprade",
   "d": "43",
@@ -5273,6 +5422,7 @@
   "verifieLe": "2026-10-20"
  },
  {
+  "id": "43-brives-charensac-brasserie-motueka",
   "n": "Brasserie Motueka",
   "c": "Brives-Charensac",
   "d": "43",
@@ -5293,6 +5443,7 @@
   }
  },
  {
+  "id": "73-la-ravoire-la-barbue",
   "n": "La Barbue",
   "c": "La Ravoire",
   "d": "73",
@@ -5340,6 +5491,7 @@
   }
  },
  {
+  "id": "73-puygros-brasserie-du-merle",
   "n": "Brasserie du Merle",
   "c": "Puygros",
   "d": "73",
@@ -5381,6 +5533,7 @@
   ]
  },
  {
+  "id": "73-chignin-brasserie-quardin",
   "n": "Brasserie Quardin",
   "c": "Chignin",
   "d": "73",
@@ -5435,6 +5588,7 @@
   }
  },
  {
+  "id": "38-barraux-brasserie-gresiv-ale",
   "n": "Brasserie Grésiv'ale",
   "c": "Barraux",
   "d": "38",
@@ -5455,6 +5609,7 @@
   }
  },
  {
+  "id": "71-tournus-brasserie-two-dudes",
   "n": "Brasserie Two Dudes",
   "c": "Tournus",
   "d": "71",
@@ -5470,6 +5625,7 @@
   "beers": []
  },
  {
+  "id": "69-sainte-consorce-la-mousse-du-herisson",
   "n": "La Mousse du Hérisson",
   "c": "Sainte-Consorce",
   "d": "69",
@@ -5485,6 +5641,7 @@
   "beers": []
  },
  {
+  "id": "14-saint-arnoult-brasserie-paillette",
   "n": "Brasserie Paillette",
   "c": "Saint-Arnoult",
   "d": "14",
@@ -5501,6 +5658,7 @@
   "verifieLe": "2026-10-17"
  },
  {
+  "id": "14-le-breuil-en-auge-brasserie-sagesse",
   "n": "Brasserie Sagesse",
   "c": "Le Breuil-en-Auge",
   "d": "14",
@@ -5563,6 +5721,7 @@
   }
  },
  {
+  "id": "14-vire-normandie-mobsby-s",
   "n": "Mobsby's",
   "c": "Vire Normandie",
   "d": "14",
@@ -5592,6 +5751,7 @@
   "verifieLe": "2026-10-17"
  },
  {
+  "id": "14-saint-remy-brasserie-la-lie",
   "n": "Brasserie La Lie",
   "c": "Saint-Rémy",
   "d": "14",
@@ -5701,6 +5861,7 @@
   ]
  },
  {
+  "id": "14-les-monts-d-aunay-brasserie-de-l-odon",
   "n": "Brasserie de l'Odon",
   "c": "Les Monts d'Aunay",
   "d": "14",
@@ -5777,6 +5938,7 @@
   ]
  },
  {
+  "id": "14-caen-la-jjap-les-2-terres",
   "n": "La JJAP – Les 2 Terres",
   "c": "Caen",
   "d": "14",
@@ -5815,6 +5977,7 @@
   }
  },
  {
+  "id": "14-ranville-brasserie-des-9-mondes",
   "n": "Brasserie des 9 Mondes",
   "c": "Ranville",
   "d": "14",
@@ -5851,6 +6014,7 @@
   }
  },
  {
+  "id": "14-lisieux-trip-hop",
   "n": "Trip-Hop",
   "c": "Lisieux",
   "d": "14",
@@ -5893,6 +6057,7 @@
   }
  },
  {
+  "id": "14-vaucelles-baya",
   "n": "Baya",
   "c": "Vaucelles",
   "d": "14",
@@ -5966,6 +6131,7 @@
   }
  },
  {
+  "id": "14-dives-sur-mer-dam-biere",
   "n": "Dam Bière",
   "c": "Dives-sur-Mer",
   "d": "14",
@@ -5982,6 +6148,7 @@
   "verifieLe": "2026-10-17"
  },
  {
+  "id": "27-gisors-brasserie-de-sutter",
   "n": "Brasserie de Sutter",
   "c": "Gisors",
   "d": "27",
@@ -6084,6 +6251,7 @@
   ]
  },
  {
+  "id": "27-charleval-brasserie-insulaire",
   "n": "Brasserie Insulaire",
   "c": "Charleval",
   "d": "27",
@@ -6151,6 +6319,7 @@
   ]
  },
  {
+  "id": "27-val-de-reuil-les-deux-amants",
   "n": "Les Deux Amants",
   "c": "Val-de-Reuil",
   "d": "27",
@@ -6181,6 +6350,7 @@
   "verifieLe": "2026-10-17"
  },
  {
+  "id": "27-gravigny-spore",
   "n": "Spore",
   "c": "Gravigny",
   "d": "27",
@@ -6228,6 +6398,7 @@
   ]
  },
  {
+  "id": "50-barneville-carteret-brasserie-cotentine",
   "n": "Brasserie Cotentine",
   "c": "Barneville-Carteret",
   "d": "50",
@@ -6244,6 +6415,7 @@
   "verifieLe": "2026-10-17"
  },
  {
+  "id": "50-saint-vaast-la-hougue-brasserie-pinte-de-saire",
   "n": "Brasserie Pinte de Saire",
   "c": "Saint-Vaast-la-Hougue",
   "d": "50",
@@ -6351,6 +6523,7 @@
   ]
  },
  {
+  "id": "50-les-pieux-les-travailleurs-de-la-mer",
   "n": "Les Travailleurs de la Mer",
   "c": "Les Pieux",
   "d": "50",
@@ -6448,6 +6621,7 @@
   ]
  },
  {
+  "id": "50-hauteville-sur-mer-la-moussette",
   "n": "La Moussette",
   "c": "Hauteville-sur-Mer",
   "d": "50",
@@ -6464,6 +6638,7 @@
   "verifieLe": "2026-10-17"
  },
  {
+  "id": "50-agon-coutainville-captain-james",
   "n": "Captain James",
   "c": "Agon-Coutainville",
   "d": "50",
@@ -6528,6 +6703,7 @@
   ]
  },
  {
+  "id": "50-brehal-fee-d-orge",
   "n": "Fée d'Orge",
   "c": "Bréhal",
   "d": "50",
@@ -6544,6 +6720,7 @@
   "verifieLe": "2026-10-17"
  },
  {
+  "id": "50-saint-lo-brasserie-bifrost",
   "n": "Brasserie Bifrost",
   "c": "Saint-Lô",
   "d": "50",
@@ -6560,6 +6737,7 @@
   "verifieLe": "2026-10-17"
  },
  {
+  "id": "50-avranches-brasserie-leopard",
   "n": "Brasserie Léopard",
   "c": "Avranches",
   "d": "50",
@@ -6585,6 +6763,7 @@
   }
  },
  {
+  "id": "50-jullouville-l-ecume-des-falaises",
   "n": "L'Écume des Falaises",
   "c": "Jullouville",
   "d": "50",
@@ -6657,6 +6836,7 @@
   }
  },
  {
+  "id": "61-alencon-le-bercail",
   "n": "Le Bercail",
   "c": "Alençon",
   "d": "61",
@@ -6673,6 +6853,7 @@
   "verifieLe": "2026-10-17"
  },
  {
+  "id": "61-lonlay-l-abbaye-chateau-de-la-biere",
   "n": "Château de la Bière",
   "c": "Lonlay-l'Abbaye",
   "d": "61",
@@ -6689,6 +6870,7 @@
   "verifieLe": "2026-10-17"
  },
  {
+  "id": "61-l-home-chamondot-brasserie-du-perche",
   "n": "Brasserie du Perche",
   "c": "L'Home-Chamondot",
   "d": "61",
@@ -6711,6 +6893,7 @@
   }
  },
  {
+  "id": "76-le-havre-brasserie-saint-joseph",
   "n": "Brasserie Saint Joseph",
   "c": "Le Havre",
   "d": "76",
@@ -6727,6 +6910,7 @@
   "verifieLe": "2026-10-17"
  },
  {
+  "id": "76-malaunay-union-b",
   "n": "Union-B",
   "c": "Malaunay",
   "d": "76",
@@ -6764,6 +6948,7 @@
   }
  },
  {
+  "id": "76-le-caule-sainte-beuve-brasserie-sainte-beuve",
   "n": "Brasserie Sainte Beuve",
   "c": "Le Caule-Sainte-Beuve",
   "d": "76",
@@ -6785,6 +6970,7 @@
   }
  },
  {
+  "id": "76-oissel-sur-seine-brasserie-ragnar",
   "n": "Brasserie Ragnar",
   "c": "Oissel-sur-Seine",
   "d": "76",
@@ -6806,6 +6992,7 @@
   }
  },
  {
+  "id": "76-amfreville-les-champs-fabrik2bulles",
   "n": "Fabrik2Bulles",
   "c": "Amfreville-les-Champs",
   "d": "76",
@@ -6822,6 +7009,7 @@
   "verifieLe": "2026-10-17"
  },
  {
+  "id": "76-saint-etienne-du-rouvray-1989-brewing",
   "n": "1989 Brewing",
   "c": "Saint-Étienne-du-Rouvray",
   "d": "76",
@@ -6897,6 +7085,7 @@
   ]
  },
  {
+  "id": "76-les-authieux-sur-le-port-saint-ouen-brasserie-bakbuk",
   "n": "Brasserie Bakbuk",
   "c": "Les Authieux-sur-le-Port-Saint-Ouen",
   "d": "76",
@@ -6918,6 +7107,7 @@
   }
  },
  {
+  "id": "76-saint-saens-brasserie-bakpaker",
   "n": "Brasserie BakPaker",
   "c": "Saint-Saëns",
   "d": "76",
@@ -6954,6 +7144,7 @@
   ]
  },
  {
+  "id": "76-martin-eglise-brasserie-dieppoise",
   "n": "Brasserie Dieppoise",
   "c": "Martin-Église",
   "d": "76",
@@ -6970,6 +7161,7 @@
   "verifieLe": "2026-10-17"
  },
  {
+  "id": "76-lillebonne-brasserie-yata",
   "n": "Brasserie Yata",
   "c": "Lillebonne",
   "d": "76",
@@ -6986,6 +7178,7 @@
   "verifieLe": "2026-10-17"
  },
  {
+  "id": "22-guerledan-brasserie-de-guerledan",
   "n": "Brasserie de Guerlédan",
   "c": "Guerlédan",
   "d": "22",
@@ -7028,6 +7221,7 @@
   ]
  },
  {
+  "id": "22-la-roche-jaudy-l-armateur",
   "n": "L'Armateur",
   "c": "La Roche-Jaudy",
   "d": "22",
@@ -7059,6 +7253,7 @@
   }
  },
  {
+  "id": "22-perros-guirec-brasstillerie-kanarfoll",
   "n": "Brasstillerie KanArFoll",
   "c": "Perros-Guirec",
   "d": "22",
@@ -7080,6 +7275,7 @@
   }
  },
  {
+  "id": "22-plerin-brasserie-artisanale-la-guernouillette",
   "n": "Brasserie Artisanale la Guernouillette",
   "c": "Plérin",
   "d": "22",
@@ -7197,6 +7393,7 @@
   }
  },
  {
+  "id": "22-tremeur-les-brassins-du-lion-d-or",
   "n": "Les Brassins du Lion d'Or",
   "c": "Trémeur",
   "d": "22",
@@ -7228,6 +7425,7 @@
   }
  },
  {
+  "id": "22-lamballe-armor-brasserie-de-launay",
   "n": "Brasserie de Launay",
   "c": "Lamballe-Armor",
   "d": "22",
@@ -7244,6 +7442,7 @@
   "verifieLe": "2026-10-17"
  },
  {
+  "id": "22-treguier-brasserie-philomenn",
   "n": "Brasserie Philomenn",
   "c": "Tréguier",
   "d": "22",
@@ -7321,6 +7520,7 @@
   ]
  },
  {
+  "id": "22-mellionnec-la-grobul-factory",
   "n": "La Grobul' Factory",
   "c": "Mellionnec",
   "d": "22",
@@ -7337,6 +7537,7 @@
   "verifieLe": "2026-10-17"
  },
  {
+  "id": "22-lannion-brasserie-kerampont",
   "n": "Brasserie Kerampont",
   "c": "Lannion",
   "d": "22",
@@ -7415,6 +7616,7 @@
   ]
  },
  {
+  "id": "22-tonquedec-brasserie-regionale-de-l-ouest",
   "n": "Brasserie Régionale de l'Ouest",
   "c": "Tonquédec",
   "d": "22",
@@ -7431,6 +7633,7 @@
   "verifieLe": "2026-10-17"
  },
  {
+  "id": "22-binic-etables-sur-mer-brasserie-uncle",
   "n": "Brasserie Uncle",
   "c": "Binic-Étables-sur-Mer",
   "d": "22",
@@ -7475,6 +7678,7 @@
   }
  },
  {
+  "id": "22-frehel-la-freheloise",
   "n": "La Fréheloise",
   "c": "Fréhel",
   "d": "22",
@@ -7570,6 +7774,7 @@
   ]
  },
  {
+  "id": "22-quessoy-brasserie-dimezell",
   "n": "Brasserie Dimezell",
   "c": "Quessoy",
   "d": "22",
@@ -7631,6 +7836,7 @@
   ]
  },
  {
+  "id": "22-paimpol-la-bonne-humeur-brasserie-artisanale-de-paimpol",
   "n": "La Bonne Humeur - Brasserie Artisanale de Paimpol",
   "c": "Paimpol",
   "d": "22",
@@ -7688,6 +7894,7 @@
   ]
  },
  {
+  "id": "22-tregastel-brasserie-des-7-iles",
   "n": "Brasserie des 7 Îles",
   "c": "Trégastel",
   "d": "22",
@@ -7734,6 +7941,7 @@
   }
  },
  {
+  "id": "22-plouasne-tiens-bon-la-barre",
   "n": "Tiens bon la Barre",
   "c": "Plouasne",
   "d": "22",
@@ -7757,6 +7965,7 @@
   "verifieLe": "2026-10-17"
  },
  {
+  "id": "22-plouvara-brasserie-de-la-ville-porte-amour",
   "n": "Brasserie de La Ville Porte Amour",
   "c": "Plouvara",
   "d": "22",
@@ -7778,6 +7987,7 @@
   }
  },
  {
+  "id": "22-plouasne-brasserie-nautica",
   "n": "Brasserie Nautica",
   "c": "Plouasne",
   "d": "22",
@@ -7809,6 +8019,7 @@
   }
  },
  {
+  "id": "22-chatelaudren-plouagat-la-riposte",
   "n": "La Riposte",
   "c": "Châtelaudren-Plouagat",
   "d": "22",
@@ -7882,6 +8093,7 @@
   ]
  },
  {
+  "id": "22-saint-judoce-brasserie-carabo",
   "n": "Brasserie Carabo",
   "c": "Saint-Judoce",
   "d": "22",
@@ -7912,6 +8124,7 @@
   ]
  },
  {
+  "id": "22-hemonstoir-mille-goules",
   "n": "Mille Goules",
   "c": "Hémonstoir",
   "d": "22",
@@ -7954,6 +8167,7 @@
   }
  },
  {
+  "id": "22-broons-brasserie-les-alchimistes-ivres",
   "n": "Brasserie Les Alchimistes Ivres",
   "c": "Broons",
   "d": "22",
@@ -7985,6 +8199,7 @@
   }
  },
  {
+  "id": "29-la-feuillee-brasserie-an-alarc-h",
   "n": "Brasserie An Alarc'h",
   "c": "La Feuillée",
   "d": "29",
@@ -8005,6 +8220,7 @@
   "verifieLe": "2026-10-17"
  },
  {
+  "id": "29-carhaix-plouguer-brasserie-coreff",
   "n": "Brasserie Coreff",
   "c": "Carhaix-Plouguer",
   "d": "29",
@@ -8107,6 +8323,7 @@
   ]
  },
  {
+  "id": "29-concarneau-brasserie-de-bretagne",
   "n": "Brasserie de Bretagne",
   "c": "Concarneau",
   "d": "29",
@@ -8256,6 +8473,7 @@
   ]
  },
  {
+  "id": "29-concarneau-brasserie-tri-martolod",
   "n": "Brasserie Tri Martolod",
   "c": "Concarneau",
   "d": "29",
@@ -8272,6 +8490,7 @@
   "verifieLe": "2026-10-17"
  },
  {
+  "id": "29-plouider-brasserie-d-istribilh",
   "n": "Brasserie D'Istribilh",
   "c": "Plouider",
   "d": "29",
@@ -8293,6 +8512,7 @@
   }
  },
  {
+  "id": "29-rosnoen-la-brasserie-du-bout-du-monde",
   "n": "La Brasserie du Bout du Monde",
   "c": "Rosnoën",
   "d": "29",
@@ -8309,6 +8529,7 @@
   "verifieLe": "2026-10-17"
  },
  {
+  "id": "29-ploumoguer-brasserie-arvarus",
   "n": "Brasserie Arvarus",
   "c": "Ploumoguer",
   "d": "29",
@@ -8356,6 +8577,7 @@
   ]
  },
  {
+  "id": "29-brest-en-bieres-inconnues",
   "n": "En Bières Inconnues",
   "c": "Brest",
   "d": "29",
@@ -8393,6 +8615,7 @@
   }
  },
  {
+  "id": "29-penmarch-merlin-brasserie-artisanale",
   "n": "Merlin Brasserie artisanale",
   "c": "Penmarch",
   "d": "29",
@@ -8531,6 +8754,7 @@
   }
  },
  {
+  "id": "29-riec-sur-belon-le-grain-du-ponant",
   "n": "Le Grain du Ponant",
   "c": "Riec-sur-Bélon",
   "d": "29",
@@ -8575,6 +8799,7 @@
   }
  },
  {
+  "id": "29-landerneau-sklent",
   "n": "Sklent",
   "c": "Landerneau",
   "d": "29",
@@ -8622,6 +8847,7 @@
   ]
  },
  {
+  "id": "29-le-juch-brasserie-diaoul",
   "n": "Brasserie Diaoul",
   "c": "Le Juch",
   "d": "29",
@@ -8692,6 +8918,7 @@
   ]
  },
  {
+  "id": "29-carantec-la-brasserie-graphique",
   "n": "La Brasserie Graphique",
   "c": "Carantec",
   "d": "29",
@@ -8718,6 +8945,7 @@
   "verifieLe": "2026-10-17"
  },
  {
+  "id": "29-ile-de-batz-microbrasserie-pab",
   "n": "Microbrasserie PAB",
   "c": "Île-de-Batz",
   "d": "29",
@@ -8739,6 +8967,7 @@
   }
  },
  {
+  "id": "29-plovan-kauri-brewery",
   "n": "Kauri Brewery",
   "c": "Plovan",
   "d": "29",
@@ -8813,6 +9042,7 @@
   }
  },
  {
+  "id": "29-saint-urbain-brasserie-de-trevarn",
   "n": "Brasserie de Trévarn",
   "c": "Saint-Urbain",
   "d": "29",
@@ -8861,6 +9091,7 @@
   ]
  },
  {
+  "id": "29-plouguin-brasserie-sibin",
   "n": "Brasserie Síbín",
   "c": "Plouguin",
   "d": "29",
@@ -9023,6 +9254,7 @@
   ]
  },
  {
+  "id": "29-santec-microbrasserie-distillerie-soavenn",
   "n": "MicroBrasserie-Distillerie sOavenn",
   "c": "Santec",
   "d": "29",
@@ -9121,6 +9353,7 @@
   ]
  },
  {
+  "id": "29-roscoff-brasserie-kerav-ale",
   "n": "Brasserie Kerav'ale",
   "c": "Roscoff",
   "d": "29",
@@ -9147,6 +9380,7 @@
   }
  },
  {
+  "id": "35-pleugueneuc-le-brasseur-bavarois",
   "n": "Le Brasseur Bavarois",
   "c": "Pleugueneuc",
   "d": "35",
@@ -9175,6 +9409,7 @@
   }
  },
  {
+  "id": "35-fougeres-brasserie-l-embardee",
   "n": "Brasserie l'Embardée",
   "c": "Fougères",
   "d": "35",
@@ -9209,6 +9444,7 @@
   }
  },
  {
+  "id": "35-plerguer-brasserie-plouc",
   "n": "Brasserie Plouc",
   "c": "Plerguer",
   "d": "35",
@@ -9229,6 +9465,7 @@
   }
  },
  {
+  "id": "35-corps-nuds-brasserie-sainte-colombe",
   "n": "Brasserie Sainte Colombe",
   "c": "Corps-Nuds",
   "d": "35",
@@ -9294,6 +9531,7 @@
   ]
  },
  {
+  "id": "35-cesson-sevigne-skumenn",
   "n": "Skumenn",
   "c": "Cesson-Sévigné",
   "d": "35",
@@ -9375,6 +9613,7 @@
   ]
  },
  {
+  "id": "35-le-rheu-brasserie-de-la-bizhhh",
   "n": "Brasserie de la Bizhhh",
   "c": "Le Rheu",
   "d": "35",
@@ -9391,6 +9630,7 @@
   "verifieLe": "2026-10-17"
  },
  {
+  "id": "35-saint-jacques-de-la-lande-brasserie-du-vieux-singe",
   "n": "Brasserie du Vieux Singe",
   "c": "Saint-Jacques-de-la-Lande",
   "d": "35",
@@ -9441,6 +9681,7 @@
   ]
  },
  {
+  "id": "35-rennes-brasserie-beltane",
   "n": "Brasserie Beltane",
   "c": "Rennes",
   "d": "35",
@@ -9457,6 +9698,7 @@
   "verifieLe": "2026-10-17"
  },
  {
+  "id": "35-bain-de-bretagne-draenek",
   "n": "Draenek",
   "c": "Bain-de-Bretagne",
   "d": "35",
@@ -9534,6 +9776,7 @@
   ]
  },
  {
+  "id": "35-montreuil-sur-ille-brasserie-minimum",
   "n": "Brasserie Minimum",
   "c": "Montreuil-sur-Ille",
   "d": "35",
@@ -9571,6 +9814,7 @@
   }
  },
  {
+  "id": "35-rennes-brasserie-smash",
   "n": "Brasserie Smash",
   "c": "Rennes",
   "d": "35",
@@ -9601,6 +9845,7 @@
   }
  },
  {
+  "id": "35-montfort-sur-meu-brasserie-louarn",
   "n": "Brasserie Louarn",
   "c": "Montfort-sur-Meu",
   "d": "35",
@@ -9653,6 +9898,7 @@
   }
  },
  {
+  "id": "35-guichen-choque-microbrasserie",
   "n": "Choque microbrasserie",
   "c": "Guichen",
   "d": "35",
@@ -9749,6 +9995,7 @@
   ]
  },
  {
+  "id": "35-bourgbarre-brasserie-fusion",
   "n": "Brasserie Fusion",
   "c": "Bourgbarré",
   "d": "35",
@@ -9765,6 +10012,7 @@
   "verifieLe": "2026-10-17"
  },
  {
+  "id": "35-dinard-la-dinardaise-brasserie",
   "n": "La Dinardaise Brasserie",
   "c": "Dinard",
   "d": "35",
@@ -9788,6 +10036,7 @@
   "verifieLe": "2026-10-17"
  },
  {
+  "id": "35-melesse-ferme-brasserie-drao",
   "n": "Ferme-Brasserie Drao",
   "c": "Melesse",
   "d": "35",
@@ -9843,6 +10092,7 @@
   ]
  },
  {
+  "id": "35-bains-sur-oust-la-brasserie-des-marais",
   "n": "La brasserie des Marais",
   "c": "Bains-sur-Oust",
   "d": "35",
@@ -9864,6 +10114,7 @@
   }
  },
  {
+  "id": "56-etel-brasserie-de-l-estran-grand-coeff",
   "n": "Brasserie de l'Estran (Grand Coeff)",
   "c": "Étel",
   "d": "56",
@@ -9949,6 +10200,7 @@
   ]
  },
  {
+  "id": "56-plouhinec-deferle-micro-brasserie",
   "n": "Déferle Micro-brasserie",
   "c": "Plouhinec",
   "d": "56",
@@ -9965,6 +10217,7 @@
   "verifieLe": "2026-10-17"
  },
  {
+  "id": "56-sarzeau-microbrasserie-vol-56",
   "n": "Microbrasserie VOL 56",
   "c": "Sarzeau",
   "d": "56",
@@ -9986,6 +10239,7 @@
   }
  },
  {
+  "id": "56-saint-grave-brasserie-la-bambelle",
   "n": "Brasserie La Bambelle",
   "c": "Saint-Gravé",
   "d": "56",
@@ -10007,6 +10261,7 @@
   }
  },
  {
+  "id": "56-guern-malterie-brasserie-saint-georges",
   "n": "Malterie-Brasserie Saint-Georges",
   "c": "Guern",
   "d": "56",
@@ -10041,6 +10296,7 @@
   ]
  },
  {
+  "id": "56-saint-aignan-l-ane-brasseur",
   "n": "L'âne Brasseur",
   "c": "Saint-Aignan",
   "d": "56",
@@ -10063,6 +10319,7 @@
   }
  },
  {
+  "id": "56-surzur-brasserie-de-rhuys-p-tite-mamm",
   "n": "Brasserie de Rhuys (P'tite Mamm)",
   "c": "Surzur",
   "d": "56",
@@ -10144,6 +10401,7 @@
   ]
  },
  {
+  "id": "56-saint-lery-brasserie-akene",
   "n": "Brasserie Akène",
   "c": "Saint-Léry",
   "d": "56",
@@ -10160,6 +10418,7 @@
   "verifieLe": "2026-10-17"
  },
  {
+  "id": "56-locoal-mendon-brasserie-gwennili",
   "n": "Brasserie Gwennili",
   "c": "Locoal-Mendon",
   "d": "56",
@@ -10192,6 +10451,7 @@
   }
  },
  {
+  "id": "56-belz-brasserie-de-l-hermine",
   "n": "Brasserie de l'Hermine",
   "c": "Belz",
   "d": "56",
@@ -10208,6 +10468,7 @@
   "verifieLe": "2026-10-17"
  },
  {
+  "id": "56-locmiquelic-yermat-bier",
   "n": "Yermat Bier",
   "c": "Locmiquélic",
   "d": "56",
@@ -10242,6 +10503,7 @@
   }
  },
  {
+  "id": "56-hennebont-la-belle-joie",
   "n": "La Belle Joie",
   "c": "Hennebont",
   "d": "56",
@@ -10342,6 +10604,7 @@
   ]
  },
  {
+  "id": "56-loyat-brasserie-kerpiton",
   "n": "Brasserie Kerpiton",
   "c": "Loyat",
   "d": "56",
@@ -10369,6 +10632,7 @@
   }
  },
  {
+  "id": "56-languidic-brasserie-artisanale-l-ane-dore",
   "n": "Brasserie artisanale L'Âne Doré",
   "c": "Languidic",
   "d": "56",
@@ -10385,6 +10649,7 @@
   "verifieLe": "2026-10-17"
  },
  {
+  "id": "56-groix-la-biere-de-groix",
   "n": "La Bière de Groix",
   "c": "Groix",
   "d": "56",
@@ -10401,6 +10666,7 @@
   "verifieLe": "2026-10-17"
  },
  {
+  "id": "56-malestroit-microbrasserie-barque",
   "n": "Microbrasserie Barque",
   "c": "Malestroit",
   "d": "56",
@@ -10423,6 +10689,7 @@
   }
  },
  {
+  "id": "56-locmariaquer-bar-brasserie-artisanale-l-etrille",
   "n": "Bar Brasserie Artisanale l'Etrille",
   "c": "Locmariaquer",
   "d": "56",
@@ -10439,6 +10706,7 @@
   "verifieLe": "2026-10-17"
  },
  {
+  "id": "56-theix-noyalo-brasserie-domani",
   "n": "Brasserie Domani",
   "c": "Theix-Noyalo",
   "d": "56",
@@ -10481,6 +10749,7 @@
   ]
  },
  {
+  "id": "56-questembert-brasserie-brume",
   "n": "Brasserie Brume",
   "c": "Questembert",
   "d": "56",
@@ -10540,6 +10809,7 @@
   ]
  },
  {
+  "id": "56-grand-champ-horla",
   "n": "Horla",
   "c": "Grand-Champ",
   "d": "56",
@@ -10568,6 +10838,7 @@
   }
  },
  {
+  "id": "56-kernascleden-microbrasserie-l-esk-ale",
   "n": "Microbrasserie l'Esk'ale",
   "c": "Kernascléden",
   "d": "56",
@@ -10610,6 +10881,7 @@
   }
  },
  {
+  "id": "56-damgan-brasserie-casse-grain",
   "n": "Brasserie Casse-Grain",
   "c": "Damgan",
   "d": "56",
@@ -10626,6 +10898,7 @@
   "verifieLe": "2026-10-17"
  },
  {
+  "id": "56-val-d-oust-brasserie-lancelot",
   "n": "Brasserie Lancelot",
   "c": "Val d'Oust",
   "d": "56",
@@ -10791,6 +11064,7 @@
   ]
  },
  {
+  "id": "44-joue-sur-erdre-brasserie-de-l-ouche",
   "n": "Brasserie de l'Ouche",
   "c": "Joué-sur-Erdre",
   "d": "44",
@@ -10807,6 +11081,7 @@
   "verifieLe": "2026-10-17"
  },
  {
+  "id": "44-jans-brasserie-san-roce",
   "n": "Brasserie San Roce",
   "c": "Jans",
   "d": "44",
@@ -10845,6 +11120,7 @@
   }
  },
  {
+  "id": "44-sautron-brasserie-la-hulotte",
   "n": "Brasserie La Hulotte",
   "c": "Sautron",
   "d": "44",
@@ -10866,6 +11142,7 @@
   }
  },
  {
+  "id": "44-saint-hilaire-de-chaleons-brasserie-d-ici-l-aurore",
   "n": "Brasserie D'ici l'Aurore",
   "c": "Saint-Hilaire-de-Chaléons",
   "d": "44",
@@ -10898,6 +11175,7 @@
   "verifieLe": "2026-10-17"
  },
  {
+  "id": "44-carquefou-brasserie-du-bouffay",
   "n": "Brasserie du Bouffay",
   "c": "Carquefou",
   "d": "44",
@@ -10966,6 +11244,7 @@
   }
  },
  {
+  "id": "44-divatte-sur-loire-brasserie-de-la-divatte",
   "n": "Brasserie de la Divatte",
   "c": "Divatte-sur-Loire",
   "d": "44",
@@ -11055,6 +11334,7 @@
   ]
  },
  {
+  "id": "44-pornic-brasserie-de-la-cote-de-jade",
   "n": "Brasserie de la Côte de Jade",
   "c": "Pornic",
   "d": "44",
@@ -11151,6 +11431,7 @@
   ]
  },
  {
+  "id": "44-vieillevigne-brasserie-plormel",
   "n": "Brasserie Plormel",
   "c": "Vieillevigne",
   "d": "44",
@@ -11189,6 +11470,7 @@
   }
  },
  {
+  "id": "44-batz-sur-mer-baca-brasserie-artisanale-de-la-cote-d-amour",
   "n": "BACA - Brasserie Artisanale de la Côte d'Amour",
   "c": "Batz-sur-Mer",
   "d": "44",
@@ -11209,6 +11491,7 @@
   "verifieLe": "2026-10-17"
  },
  {
+  "id": "44-nantes-bubar",
   "n": "BUBAR",
   "c": "Nantes",
   "d": "44",
@@ -11225,6 +11508,7 @@
   "verifieLe": "2026-10-17"
  },
  {
+  "id": "44-la-chapelle-sur-erdre-brasserie-artisanale-philmore",
   "n": "Brasserie artisanale Philmore",
   "c": "La Chapelle-sur-Erdre",
   "d": "44",
@@ -11241,6 +11525,7 @@
   "verifieLe": "2026-10-17"
  },
  {
+  "id": "44-nantes-les-brasses",
   "n": "Les Brassés",
   "c": "Nantes",
   "d": "44",
@@ -11272,6 +11557,7 @@
   }
  },
  {
+  "id": "44-nantes-little-atlantique-brewery",
   "n": "Little Atlantique Brewery",
   "c": "Nantes",
   "d": "44",
@@ -11379,6 +11665,7 @@
   ]
  },
  {
+  "id": "44-reze-brasserie-nautile",
   "n": "Brasserie Nautile",
   "c": "Rezé",
   "d": "44",
@@ -11401,6 +11688,7 @@
   }
  },
  {
+  "id": "44-mesquer-brasserie-vestibule",
   "n": "Brasserie Vestibule",
   "c": "Mesquer",
   "d": "44",
@@ -11432,6 +11720,7 @@
   }
  },
  {
+  "id": "44-sautron-aerofab",
   "n": "AERoFAB",
   "c": "Sautron",
   "d": "44",
@@ -11493,6 +11782,7 @@
   ]
  },
  {
+  "id": "44-le-cellier-brasserie-tete-haute",
   "n": "Brasserie Tête Haute",
   "c": "Le Cellier",
   "d": "44",
@@ -11515,6 +11805,7 @@
   }
  },
  {
+  "id": "44-grandchamp-des-fontaines-brasserie-l-olifant",
   "n": "Brasserie L'Olifant",
   "c": "Grandchamp-des-Fontaines",
   "d": "44",
@@ -11531,6 +11822,7 @@
   "verifieLe": "2026-10-17"
  },
  {
+  "id": "44-joue-sur-erdre-brasserie-cali",
   "n": "Brasserie Cali",
   "c": "Joué-sur-Erdre",
   "d": "44",
@@ -11579,6 +11871,7 @@
   ]
  },
  {
+  "id": "44-saint-hilaire-de-clisson-les-papas-brasseurs",
   "n": "Les Papas Brasseurs",
   "c": "Saint-Hilaire-de-Clisson",
   "d": "44",
@@ -11684,6 +11977,7 @@
   ]
  },
  {
+  "id": "44-saint-brevin-les-pins-microbrasserie-brewen",
   "n": "Microbrasserie Brewen",
   "c": "Saint-Brevin-les-Pins",
   "d": "44",
@@ -11700,6 +11994,7 @@
   "verifieLe": "2026-10-17"
  },
  {
+  "id": "44-cheix-en-retz-ouest-coast-brewery",
   "n": "Ouest Coast Brewery",
   "c": "Cheix-en-Retz",
   "d": "44",
@@ -11788,6 +12083,7 @@
   ]
  },
  {
+  "id": "44-herbignac-damraz",
   "n": "Damraz",
   "c": "Herbignac",
   "d": "44",
@@ -11846,6 +12142,7 @@
   }
  },
  {
+  "id": "44-machecoul-saint-meme-brasserie-la-maison-blanche",
   "n": "Brasserie La Maison Blanche",
   "c": "Machecoul-Saint-Même",
   "d": "44",
@@ -11883,6 +12180,7 @@
   }
  },
  {
+  "id": "44-saint-philbert-de-grand-lieu-x-pression",
   "n": "X'Pression",
   "c": "Saint-Philbert-de-Grand-Lieu",
   "d": "44",
@@ -11941,6 +12239,7 @@
   }
  },
  {
+  "id": "44-basse-goulaine-brasserie-deux-beliers",
   "n": "Brasserie Deux Béliers",
   "c": "Basse-Goulaine",
   "d": "44",
@@ -12014,6 +12313,7 @@
   ]
  },
  {
+  "id": "44-nozay-brasserie-lorc-h",
   "n": "Brasserie Lorc'h",
   "c": "Nozay",
   "d": "44",
@@ -12030,6 +12330,7 @@
   "verifieLe": "2026-10-17"
  },
  {
+  "id": "44-riaille-brasserie-la-deviation",
   "n": "Brasserie La Déviation",
   "c": "Riaillé",
   "d": "44",
@@ -12061,6 +12362,7 @@
   }
  },
  {
+  "id": "44-le-loroux-bottereau-brasserie-soma",
   "n": "Brasserie Soma",
   "c": "Le Loroux-Bottereau",
   "d": "44",
@@ -12122,6 +12424,7 @@
   ]
  },
  {
+  "id": "44-sainte-pazanne-l-ours-jack-brasse",
   "n": "L'Ours Jack Brasse",
   "c": "Sainte-Pazanne",
   "d": "44",
@@ -12171,6 +12474,7 @@
   ]
  },
  {
+  "id": "44-la-turballe-la-turbulente",
   "n": "La Turbulente",
   "c": "La Turballe",
   "d": "44",
@@ -12194,6 +12498,7 @@
   "verifieLe": "2026-10-17"
  },
  {
+  "id": "44-saint-sebastien-sur-loire-3-brasseurs-saint-sebastien-sur-loire",
   "n": "3 Brasseurs Saint-Sébastien-sur-Loire",
   "c": "Saint-Sébastien-sur-Loire",
   "d": "44",
@@ -12266,6 +12571,7 @@
   ]
  },
  {
+  "id": "49-bouchemaine-la-belle-de-maine",
   "n": "La Belle de Maine",
   "c": "Bouchemaine",
   "d": "49",
@@ -12308,6 +12614,7 @@
   }
  },
  {
+  "id": "49-la-menitre-la-piautre",
   "n": "La Piautre",
   "c": "La Ménitré",
   "d": "49",
@@ -12385,6 +12692,7 @@
   ]
  },
  {
+  "id": "49-beaupreau-en-mauges-la-rombiere",
   "n": "La Rombière",
   "c": "Beaupréau-en-Mauges",
   "d": "49",
@@ -12423,6 +12731,7 @@
   }
  },
  {
+  "id": "49-rochefort-sur-loire-sterne-et-mousse",
   "n": "Sterne & Mousse",
   "c": "Rochefort-sur-Loire",
   "d": "49",
@@ -12483,6 +12792,7 @@
   ]
  },
  {
+  "id": "49-brissac-loire-aubance-nuage-craft-beer",
   "n": "Nuage Craft Beer",
   "c": "Brissac Loire Aubance",
   "d": "49",
@@ -12499,6 +12809,7 @@
   "verifieLe": "2026-10-17"
  },
  {
+  "id": "49-becon-les-granits-la-coale",
   "n": "La Côale",
   "c": "Bécon-les-Granits",
   "d": "49",
@@ -12542,6 +12853,7 @@
   ]
  },
  {
+  "id": "49-angers-brasserie-penrose",
   "n": "Brasserie Penrose",
   "c": "Angers",
   "d": "49",
@@ -12567,6 +12879,7 @@
   }
  },
  {
+  "id": "49-saint-georges-sur-loire-brasserie-la-papposilene",
   "n": "Brasserie La Papposilène",
   "c": "Saint-Georges-sur-Loire",
   "d": "49",
@@ -12583,6 +12896,7 @@
   "verifieLe": "2026-10-17"
  },
  {
+  "id": "49-saint-barthelemy-d-anjou-brasserie-la-bestiole",
   "n": "Brasserie La Bestiole",
   "c": "Saint-Barthélemy-d'Anjou",
   "d": "49",
@@ -12616,6 +12930,7 @@
   }
  },
  {
+  "id": "49-montreuil-bellay-brasserie-les-deux-brunes",
   "n": "Brasserie Les Deux Brunes",
   "c": "Montreuil-Bellay",
   "d": "49",
@@ -12632,6 +12947,7 @@
   "verifieLe": "2026-10-17"
  },
  {
+  "id": "49-segre-en-anjou-bleu-brasserie-alpaca",
   "n": "Brasserie Alpaca",
   "c": "Segré-en-Anjou Bleu",
   "d": "49",
@@ -12662,6 +12978,7 @@
   ]
  },
  {
+  "id": "53-pre-en-pail-saint-samson-brasserie-cousin",
   "n": "Brasserie Cousin",
   "c": "Pré-en-Pail-Saint-Samson",
   "d": "53",
@@ -12678,6 +12995,7 @@
   "verifieLe": "2026-10-17"
  },
  {
+  "id": "53-montflours-brasserie-associative-de-montflours-bam",
   "n": "Brasserie associative de Montflours (BAM)",
   "c": "Montflours",
   "d": "53",
@@ -12694,6 +13012,7 @@
   "verifieLe": "2026-10-17"
  },
  {
+  "id": "53-mayenne-guibs-beer",
   "n": "Guibs Beer",
   "c": "Mayenne",
   "d": "53",
@@ -12778,6 +13097,7 @@
   ]
  },
  {
+  "id": "53-lassay-les-chateaux-brasserie-des-nico",
   "n": "Brasserie des Nico",
   "c": "Lassay-les-Châteaux",
   "d": "53",
@@ -12807,6 +13127,7 @@
   "verifieLe": "2026-10-17"
  },
  {
+  "id": "72-mamers-mage-malte",
   "n": "Mage Malte",
   "c": "Mamers",
   "d": "72",
@@ -12875,6 +13196,7 @@
   ]
  },
  {
+  "id": "72-le-mans-brasserie-septante-deux",
   "n": "Brasserie Septante-Deux",
   "c": "Le Mans",
   "d": "72",
@@ -12897,6 +13219,7 @@
   }
  },
  {
+  "id": "72-montmirail-brasserie-de-montmirail",
   "n": "Brasserie de Montmirail",
   "c": "Montmirail",
   "d": "72",
@@ -12977,6 +13300,7 @@
   ]
  },
  {
+  "id": "72-vance-la-feuille-rouge",
   "n": "La Feuille Rouge",
   "c": "Vancé",
   "d": "72",
@@ -13014,6 +13338,7 @@
   }
  },
  {
+  "id": "72-saint-pavace-brasserie-bizarre",
   "n": "Brasserie Bizarre",
   "c": "Saint-Pavace",
   "d": "72",
@@ -13035,6 +13360,7 @@
   }
  },
  {
+  "id": "72-le-mans-la-chaloupe-brasserie",
   "n": "La Chaloupe Brasserie",
   "c": "Le Mans",
   "d": "72",
@@ -13080,6 +13406,7 @@
   ]
  },
  {
+  "id": "72-laigne-saint-gervais-brasserie-jolicoeur",
   "n": "Brasserie Jolicoeur",
   "c": "Laigné-Saint-Gervais",
   "d": "72",
@@ -13120,6 +13447,7 @@
   ]
  },
  {
+  "id": "85-saint-gilles-croix-de-vie-les-brasseurs-de-la-vie",
   "n": "Les Brasseurs de la Vie",
   "c": "Saint-Gilles-Croix-de-Vie",
   "d": "85",
@@ -13178,6 +13506,7 @@
   ]
  },
  {
+  "id": "85-maille-brasserie-la-cibulle",
   "n": "Brasserie La Cibulle",
   "c": "Maillé",
   "d": "85",
@@ -13213,6 +13542,7 @@
   }
  },
  {
+  "id": "85-la-gueriniere-brasserie-la-n-o",
   "n": "Brasserie La N'O",
   "c": "La Guérinière",
   "d": "85",
@@ -13318,6 +13648,7 @@
   ]
  },
  {
+  "id": "85-mortagne-sur-sevre-brasserie-mortania",
   "n": "Brasserie Mortania",
   "c": "Mortagne-sur-Sèvre",
   "d": "85",
@@ -13334,6 +13665,7 @@
   "verifieLe": "2026-10-17"
  },
  {
+  "id": "85-chanverrie-brasserie-melusine",
   "n": "Brasserie Mélusine",
   "c": "Chanverrie",
   "d": "85",
@@ -13593,6 +13925,7 @@
   ]
  },
  {
+  "id": "85-bazoges-en-pareds-ferme-brasserie-la-muette",
   "n": "Ferme-brasserie La Muette",
   "c": "Bazoges-en-Pareds",
   "d": "85",
@@ -13633,6 +13966,7 @@
   }
  },
  {
+  "id": "85-vaire-brasserie-garatelle",
   "n": "Brasserie Garatelle",
   "c": "Vairé",
   "d": "85",
@@ -13688,6 +14022,7 @@
   }
  },
  {
+  "id": "85-apremont-oiseau-de-nuit-fabrique-de-bieres",
   "n": "Oiseau de Nuit, Fabrique de bières",
   "c": "Apremont",
   "d": "85",
@@ -13704,6 +14039,7 @@
   "verifieLe": "2026-10-17"
  },
  {
+  "id": "85-les-sables-d-olonne-ope-brewery",
   "n": "Opé Brewery",
   "c": "Les Sables-d'Olonne",
   "d": "85",
@@ -13720,6 +14056,7 @@
   "verifieLe": "2026-10-17"
  },
  {
+  "id": "85-bretignolles-sur-mer-brasserie-du-marsouin",
   "n": "Brasserie du Marsouin",
   "c": "Brétignolles-sur-Mer",
   "d": "85",
@@ -13766,6 +14103,7 @@
   ]
  },
  {
+  "id": "85-l-ile-d-yeu-les-fous-brassant",
   "n": "Les Fous Brassant",
   "c": "L'Île-d'Yeu",
   "d": "85",
@@ -13788,6 +14126,7 @@
   }
  },
  {
+  "id": "85-lucon-smeele-fabrique-de-biere",
   "n": "Smeele, Fabrique de bière",
   "c": "Luçon",
   "d": "85",
@@ -13849,6 +14188,7 @@
   ]
  },
  {
+  "id": "85-chateauneuf-brasserie-plume",
   "n": "Brasserie Plume",
   "c": "Châteauneuf",
   "d": "85",
@@ -13865,6 +14205,7 @@
   "verifieLe": "2026-10-17"
  },
  {
+  "id": "85-bournezeau-l-eco-pain",
   "n": "L'Éco-Pain",
   "c": "Bournezeau",
   "d": "85",
@@ -13902,6 +14243,7 @@
   }
  },
  {
+  "id": "85-l-ile-d-yeu-tabernaude-brew",
   "n": "Tabernaude Brew",
   "c": "L'Île-d'Yeu",
   "d": "85",
@@ -13918,6 +14260,7 @@
   "verifieLe": "2026-10-17"
  },
  {
+  "id": "85-la-roche-sur-yon-3-brasseurs-la-roche-sur-yon",
   "n": "3 Brasseurs La Roche-sur-Yon",
   "c": "La Roche-sur-Yon",
   "d": "85",
@@ -14000,6 +14343,7 @@
   ]
  },
  {
+  "id": "85-les-achards-beer-workshop",
   "n": "Beer Workshop",
   "c": "Les Achards",
   "d": "85",
@@ -14060,6 +14404,7 @@
   ]
  },
  {
+  "id": "37-cere-la-ronde-brasserie-de-la-pigeonnelle",
   "n": "Brasserie de la Pigeonnelle",
   "c": "Céré-la-Ronde",
   "d": "37",
@@ -14095,6 +14440,7 @@
   }
  },
  {
+  "id": "37-amboise-art-is-an-ale-brewing",
   "n": "Art Is An Ale Brewing",
   "c": "Amboise",
   "d": "37",
@@ -14118,6 +14464,7 @@
   }
  },
  {
+  "id": "37-montlouis-sur-loire-une-gabare-a-husseau",
   "n": "Une Gabare à Husseau",
   "c": "Montlouis-sur-Loire",
   "d": "37",
@@ -14141,6 +14488,7 @@
   "verifieLe": "2026-10-17"
  },
  {
+  "id": "37-rochecorbon-brasserie-des-canailles",
   "n": "Brasserie des Canailles",
   "c": "Rochecorbon",
   "d": "37",
@@ -14173,6 +14521,7 @@
   }
  },
  {
+  "id": "45-mardie-brasserie-du-vauret",
   "n": "Brasserie du Vauret",
   "c": "Mardié",
   "d": "45",
@@ -14194,6 +14543,7 @@
   }
  },
  {
+  "id": "45-saint-hilaire-saint-mesmin-la-brasserie-des-ecluses",
   "n": "La Brasserie des Écluses",
   "c": "Saint-Hilaire-Saint-Mesmin",
   "d": "45",
@@ -14216,6 +14566,7 @@
   }
  },
  {
+  "id": "45-chaingy-mouss-bat",
   "n": "Mouss'bat",
   "c": "Chaingy",
   "d": "45",
@@ -14262,6 +14613,7 @@
   ]
  },
  {
+  "id": "45-saint-pryve-saint-mesmin-la-riff",
   "n": "La Riff",
   "c": "Saint-Pryvé-Saint-Mesmin",
   "d": "45",
@@ -14283,6 +14635,7 @@
   }
  },
  {
+  "id": "45-donnery-labdd",
   "n": "LABDD",
   "c": "Donnery",
   "d": "45",
@@ -14323,6 +14676,7 @@
   ]
  },
  {
+  "id": "45-la-ferte-saint-aubin-la-riole",
   "n": "La Riole",
   "c": "La Ferté-Saint-Aubin",
   "d": "45",
@@ -14344,6 +14698,7 @@
   }
  },
  {
+  "id": "45-saint-pryve-saint-mesmin-la-brasserie-du-four-a-briques",
   "n": "La Brasserie du Four à Briques",
   "c": "Saint-Pryvé-Saint-Mesmin",
   "d": "45",
@@ -14365,6 +14720,7 @@
   }
  },
  {
+  "id": "45-checy-hoprock",
   "n": "HopRock",
   "c": "Chécy",
   "d": "45",
@@ -14386,6 +14742,7 @@
   }
  },
  {
+  "id": "41-saint-gervais-la-foret-brasserie-de-chambord",
   "n": "Brasserie de Chambord",
   "c": "Saint-Gervais-la-Forêt",
   "d": "41",
@@ -14451,6 +14808,7 @@
   ]
  },
  {
+  "id": "18-ourouer-les-bourdelins-ouche-nanon",
   "n": "Ouche Nanon",
   "c": "Ourouer-les-Bourdelins",
   "d": "18",
@@ -14517,6 +14875,7 @@
   ]
  },
  {
+  "id": "18-bourges-brasserie-bos",
   "n": "Brasserie Bos",
   "c": "Bourges",
   "d": "18",
@@ -14551,6 +14910,7 @@
   ]
  },
  {
+  "id": "18-loye-sur-arnon-brasserie-de-l-arnon",
   "n": "Brasserie de l'Arnon",
   "c": "Loye-sur-Arnon",
   "d": "18",
@@ -14572,6 +14932,7 @@
   }
  },
  {
+  "id": "18-brinon-sur-sauldre-brasserie-artisanale-du-contrevent",
   "n": "Brasserie artisanale du Contrevent",
   "c": "Brinon-sur-Sauldre",
   "d": "18",
@@ -14624,6 +14985,7 @@
   ]
  },
  {
+  "id": "36-nuret-le-ferron-brasserie-la-palisse",
   "n": "Brasserie La Palisse",
   "c": "Nuret-le-Ferron",
   "d": "36",
@@ -14645,6 +15007,7 @@
   }
  },
  {
+  "id": "36-deols-beer-berry",
   "n": "Beer'Berry",
   "c": "Déols",
   "d": "36",
@@ -14707,6 +15070,7 @@
   ]
  },
  {
+  "id": "28-sours-brasserie-de-chandres-l-eurelienne",
   "n": "Brasserie de Chandres (L'Eurélienne)",
   "c": "Sours",
   "d": "28",
@@ -14777,6 +15141,7 @@
   ]
  },
  {
+  "id": "28-pierres-brasserie-bacquet-et-cie",
   "n": "Brasserie Bacquet et Cie",
   "c": "Pierres",
   "d": "28",
@@ -14798,6 +15163,7 @@
   }
  },
  {
+  "id": "28-gellainville-brasserie-delabonne",
   "n": "Brasserie delabonne",
   "c": "Gellainville",
   "d": "28",
@@ -14820,6 +15186,7 @@
   }
  },
  {
+  "id": "28-bouglainval-micro-brasserie-funk",
   "n": "Micro Brasserie Funk",
   "c": "Bouglainval",
   "d": "28",
@@ -14855,6 +15222,7 @@
   ]
  },
  {
+  "id": "37-chambray-les-tours-brasserie-kapsyl",
   "n": "Brasserie Kapsyl",
   "c": "Chambray-lès-Tours",
   "d": "37",
@@ -14876,6 +15244,7 @@
   }
  },
  {
+  "id": "56-baden-micro-brasserie-kerblei",
   "n": "Micro-brasserie Kerblei",
   "c": "Baden",
   "d": "56",
@@ -14897,6 +15266,7 @@
   }
  },
  {
+  "id": "56-auray-microbrasserie-loch-ale",
   "n": "Microbrasserie Loch'Ale",
   "c": "Auray",
   "d": "56",
@@ -14918,6 +15288,7 @@
   }
  },
  {
+  "id": "03-diou-brasserie-du-pere-saint-oy",
   "n": "Brasserie du Père Saint'Oy",
   "c": "Diou",
   "d": "03",
@@ -14940,6 +15311,7 @@
   }
  },
  {
+  "id": "03-varennes-sur-allier-back-in-malt",
   "n": "Back in Malt",
   "c": "Varennes-sur-Allier",
   "d": "03",
@@ -14976,6 +15348,7 @@
   ]
  },
  {
+  "id": "03-mazerier-brasserie-du-jugement-dernier",
   "n": "Brasserie du Jugement Dernier",
   "c": "Mazerier",
   "d": "03",
@@ -14998,6 +15371,7 @@
   }
  },
  {
+  "id": "03-brout-vernet-brew-vernet",
   "n": "Brew-Vernet",
   "c": "Broût-Vernet",
   "d": "03",
@@ -15064,6 +15438,7 @@
   ]
  },
  {
+  "id": "15-allanche-brasserie-des-estives",
   "n": "Brasserie des Estives",
   "c": "Allanche",
   "d": "15",
@@ -15080,6 +15455,7 @@
   "verifieLe": "2026-10-21"
  },
  {
+  "id": "15-saint-martin-valmeroux-brasserie-360",
   "n": "Brasserie 360",
   "c": "Saint-Martin-Valmeroux",
   "d": "15",
@@ -15102,6 +15478,7 @@
   }
  },
  {
+  "id": "63-gelles-brasserie-des-montagnes",
   "n": "Brasserie des Montagnes",
   "c": "Gelles",
   "d": "63",
@@ -15124,6 +15501,7 @@
   }
  },
  {
+  "id": "63-murat-le-quaire-la-banne",
   "n": "La Banne",
   "c": "Murat-le-Quaire",
   "d": "63",
@@ -15184,6 +15562,7 @@
   ]
  },
  {
+  "id": "63-teilhede-brasserie-nk",
   "n": "Brasserie NK",
   "c": "Teilhède",
   "d": "63",
@@ -15206,6 +15585,7 @@
   }
  },
  {
+  "id": "63-besse-et-saint-anastaise-brasserie-du-sancy",
   "n": "Brasserie du Sancy",
   "c": "Besse-et-Saint-Anastaise",
   "d": "63",
@@ -15286,6 +15666,7 @@
   ]
  },
  {
+  "id": "63-saint-ours-dark-lab-brewing",
   "n": "Dark Lab Brewing",
   "c": "Saint-Ours",
   "d": "63",
@@ -15308,6 +15689,7 @@
   }
  },
  {
+  "id": "63-picherande-gaia-biere-du-sancy",
   "n": "Gaïa Bière du Sancy",
   "c": "Picherande",
   "d": "63",
@@ -15350,6 +15732,7 @@
   ]
  },
  {
+  "id": "63-clermont-ferrand-potinga",
   "n": "Potinga",
   "c": "Clermont-Ferrand",
   "d": "63",
@@ -15371,6 +15754,7 @@
   }
  },
  {
+  "id": "63-pontaumur-brasserie-du-valhalla",
   "n": "Brasserie du Valhalla",
   "c": "Pontaumur",
   "d": "63",
@@ -15393,6 +15777,7 @@
   }
  },
  {
+  "id": "63-clermont-ferrand-brasserie-des-puys",
   "n": "Brasserie des Puys",
   "c": "Clermont-Ferrand",
   "d": "63",
@@ -15429,6 +15814,7 @@
   ]
  },
  {
+  "id": "74-chamonix-mont-blanc-micro-brasserie-de-chamonix",
   "n": "Micro Brasserie de Chamonix",
   "c": "Chamonix-Mont-Blanc",
   "d": "74",
@@ -15451,6 +15837,7 @@
   }
  },
  {
+  "id": "74-la-balme-de-sillingy-brasserie-maelstrom",
   "n": "Brasserie Maelström",
   "c": "La Balme-de-Sillingy",
   "d": "74",
@@ -15473,6 +15860,7 @@
   }
  },
  {
+  "id": "74-montriond-ibex-brewery",
   "n": "Ibex Brewery",
   "c": "Montriond",
   "d": "74",
@@ -15495,6 +15883,7 @@
   }
  },
  {
+  "id": "74-verchaix-brasserie-de-la-vallee-du-giffre",
   "n": "Brasserie de la Vallée du Giffre",
   "c": "Verchaix",
   "d": "74",
@@ -15554,6 +15943,7 @@
   ]
  },
  {
+  "id": "74-annecy-art-malte",
   "n": "Art Malté",
   "c": "Annecy",
   "d": "74",
@@ -15575,6 +15965,7 @@
   }
  },
  {
+  "id": "74-viuz-en-sallaz-bieres-du-faucigny",
   "n": "Bières du Faucigny",
   "c": "Viuz-en-Sallaz",
   "d": "74",
@@ -15627,6 +16018,7 @@
   ]
  },
  {
+  "id": "74-alby-sur-cheran-les-brasseurs-savoyards",
   "n": "Les Brasseurs Savoyards",
   "c": "Alby-sur-Chéran",
   "d": "74",
@@ -15649,6 +16041,7 @@
   }
  },
  {
+  "id": "74-annecy-brasserie-bombardos",
   "n": "Brasserie Bombardos",
   "c": "Annecy",
   "d": "74",
@@ -15670,6 +16063,7 @@
   }
  },
  {
+  "id": "74-amancy-brasserie-la-rochoise",
   "n": "Brasserie La Rochoise",
   "c": "Amancy",
   "d": "74",
@@ -15802,6 +16196,7 @@
   ]
  },
  {
+  "id": "74-marcellaz-albanais-brasserie-distillerie-veyrat",
   "n": "Brasserie Distillerie Veyrat",
   "c": "Marcellaz-Albanais",
   "d": "74",
@@ -15823,6 +16218,7 @@
   }
  },
  {
+  "id": "74-saint-julien-en-genevois-brasserie-adennes",
   "n": "Brasserie Adennes",
   "c": "Saint-Julien-en-Genevois",
   "d": "74",
@@ -15865,6 +16261,7 @@
   ]
  },
  {
+  "id": "74-cluses-big-mountain-brewing-company",
   "n": "Big Mountain Brewing Company",
   "c": "Cluses",
   "d": "74",
@@ -15886,6 +16283,7 @@
   }
  },
  {
+  "id": "74-saint-gervais-les-bains-marmotte-beer",
   "n": "Marmotte Beer",
   "c": "Saint-Gervais-les-Bains",
   "d": "74",
@@ -15908,6 +16306,7 @@
   }
  },
  {
+  "id": "74-la-tour-la-brasserie-744",
   "n": "La Brasserie 744",
   "c": "La Tour",
   "d": "74",
@@ -15929,6 +16328,7 @@
   }
  },
  {
+  "id": "74-mieussy-micro-brasserie-k-et-g",
   "n": "Micro-brasserie K&G",
   "c": "Mieussy",
   "d": "74",
@@ -15951,6 +16351,7 @@
   }
  },
  {
+  "id": "74-neydens-brasserie-du-mont-saleve",
   "n": "Brasserie du Mont Salève",
   "c": "Neydens",
   "d": "74",
@@ -15986,6 +16387,7 @@
   ]
  },
  {
+  "id": "74-faverges-seythenex-alchimie-brewery",
   "n": "Alchimie Brewery",
   "c": "Faverges-Seythenex",
   "d": "74",
@@ -16045,6 +16447,7 @@
   ]
  },
  {
+  "id": "74-burdignin-brasserie-du-bruant",
   "n": "Brasserie du Bruant",
   "c": "Burdignin",
   "d": "74",
@@ -16067,6 +16470,7 @@
   }
  },
  {
+  "id": "74-bellevaux-brasserie-la-vardaf",
   "n": "Brasserie La Vardaf",
   "c": "Bellevaux",
   "d": "74",
@@ -16088,6 +16492,7 @@
   }
  },
  {
+  "id": "74-verchaix-brasserie-du-criou",
   "n": "Brasserie du Criou",
   "c": "Verchaix",
   "d": "74",
@@ -16110,6 +16515,7 @@
   }
  },
  {
+  "id": "74-thyez-brasserie-de-l-escargot",
   "n": "Brasserie de l'Escargot",
   "c": "Thyez",
   "d": "74",
@@ -16126,6 +16532,7 @@
   "verifieLe": "2026-10-21"
  },
  {
+  "id": "74-sallanches-outer-range-brewing-alps",
   "n": "Outer Range Brewing Alps",
   "c": "Sallanches",
   "d": "74",
@@ -16197,6 +16604,7 @@
   ]
  },
  {
+  "id": "21-lusigny-sur-ouche-brasserie-des-sources-de-l-ouche",
   "n": "Brasserie des sources de l'Ouche",
   "c": "Lusigny-sur-Ouche",
   "d": "21",
@@ -16218,6 +16626,7 @@
   }
  },
  {
+  "id": "21-fleurey-sur-ouche-brasserie-bouillant",
   "n": "Brasserie Bouillant",
   "c": "Fleurey-sur-Ouche",
   "d": "21",
@@ -16239,6 +16648,7 @@
   }
  },
  {
+  "id": "21-malain-brasserie-de-la-roche-aigue",
   "n": "Brasserie de la Roche Aigüe",
   "c": "Mâlain",
   "d": "21",
@@ -16280,6 +16690,7 @@
   ]
  },
  {
+  "id": "21-vitteaux-brasserie-burgonde",
   "n": "Brasserie Burgonde",
   "c": "Vitteaux",
   "d": "21",
@@ -16301,6 +16712,7 @@
   }
  },
  {
+  "id": "21-beaune-belenium",
   "n": "Belenium",
   "c": "Beaune",
   "d": "21",
@@ -16322,6 +16734,7 @@
   }
  },
  {
+  "id": "21-gemeaux-la-luxoise",
   "n": "La Luxoise",
   "c": "Gémeaux",
   "d": "21",
@@ -16358,6 +16771,7 @@
   ]
  },
  {
+  "id": "21-quetigny-brasserie-elixkir",
   "n": "Brasserie Elixkir",
   "c": "Quetigny",
   "d": "21",
@@ -16416,6 +16830,7 @@
   ]
  },
  {
+  "id": "21-sainte-marie-sur-ouche-brasserie-la-kanopee",
   "n": "Brasserie La Kanopée",
   "c": "Sainte-Marie-sur-Ouche",
   "d": "21",
@@ -16457,6 +16872,7 @@
   ]
  },
  {
+  "id": "21-pouilly-en-auxois-microbrasserie-la-cle-de-voute",
   "n": "Microbrasserie La Clé de Voûte",
   "c": "Pouilly-en-Auxois",
   "d": "21",
@@ -16499,6 +16915,7 @@
   ]
  },
  {
+  "id": "21-ahuy-90-bpm-brewing-co",
   "n": "90 BPM Brewing Co.",
   "c": "Ahuy",
   "d": "21",
@@ -16565,6 +16982,7 @@
   ]
  },
  {
+  "id": "21-flavigny-sur-ozerain-brasserie-de-flavigny",
   "n": "Brasserie de Flavigny",
   "c": "Flavigny-sur-Ozerain",
   "d": "21",
@@ -16586,6 +17004,7 @@
   }
  },
  {
+  "id": "21-beaune-vif",
   "n": "VIF",
   "c": "Beaune",
   "d": "21",
@@ -16608,6 +17027,7 @@
   }
  },
  {
+  "id": "21-beaune-brasserie-de-france",
   "n": "Brasserie de France",
   "c": "Beaune",
   "d": "21",
@@ -16630,6 +17050,7 @@
   }
  },
  {
+  "id": "21-saint-julien-les-brassages-du-meix",
   "n": "Les Brassages du Meix",
   "c": "Saint-Julien",
   "d": "21",
@@ -16646,6 +17067,7 @@
   "verifieLe": "2026-10-22"
  },
  {
+  "id": "25-dampierre-les-bois-helie-microbrasserie-solaire",
   "n": "Hélie, microbrasserie solaire",
   "c": "Dampierre-les-Bois",
   "d": "25",
@@ -16668,6 +17090,7 @@
   }
  },
  {
+  "id": "25-epenoy-brasserie-d-epenoy",
   "n": "Brasserie d'Épenoy",
   "c": "Épenoy",
   "d": "25",
@@ -16714,6 +17137,7 @@
   ]
  },
  {
+  "id": "25-serre-les-sapins-brasserie-cuc",
   "n": "Brasserie Cuc",
   "c": "Serre-les-Sapins",
   "d": "25",
@@ -16735,6 +17159,7 @@
   }
  },
  {
+  "id": "25-mamirolle-terra-comtix",
   "n": "Terra Comtix",
   "c": "Mamirolle",
   "d": "25",
@@ -16757,6 +17182,7 @@
   }
  },
  {
+  "id": "25-nancray-biere-du-doubs",
   "n": "Bière du Doubs",
   "c": "Nancray",
   "d": "25",
@@ -16779,6 +17205,7 @@
   }
  },
  {
+  "id": "25-pontarlier-brasserie-la-bonne-bouille",
   "n": "Brasserie La Bonne Bouille",
   "c": "Pontarlier",
   "d": "25",
@@ -16814,6 +17241,7 @@
   ]
  },
  {
+  "id": "25-besancon-brasserie-gangloff",
   "n": "Brasserie Gangloff",
   "c": "Besançon",
   "d": "25",
@@ -16836,6 +17264,7 @@
   }
  },
  {
+  "id": "25-besancon-les-2-futs",
   "n": "Les 2 Fûts",
   "c": "Besançon",
   "d": "25",
@@ -16889,6 +17318,7 @@
   ]
  },
  {
+  "id": "25-bart-brasserie-backporte",
   "n": "Brasserie Backporte",
   "c": "Bart",
   "d": "25",
@@ -16955,6 +17385,7 @@
   ]
  },
  {
+  "id": "25-etalans-brasserie-de-la-quiotte",
   "n": "Brasserie de la Quiotte",
   "c": "Étalans",
   "d": "25",
@@ -16977,6 +17408,7 @@
   }
  },
  {
+  "id": "25-villers-le-lac-la-chauffouillarde",
   "n": "La Chauffouillarde",
   "c": "Villers-le-Lac",
   "d": "25",
@@ -16993,6 +17425,7 @@
   "verifieLe": "2026-10-22"
  },
  {
+  "id": "25-besancon-brasserie-levain",
   "n": "Brasserie Levain",
   "c": "Besançon",
   "d": "25",
@@ -17009,6 +17442,7 @@
   "verifieLe": "2026-10-22"
  },
  {
+  "id": "25-pays-de-montbenoit-brasserie-sadje",
   "n": "Brasserie Sâdjé",
   "c": "Pays-de-Montbenoît",
   "d": "25",
@@ -17055,6 +17489,7 @@
   ]
  },
  {
+  "id": "25-quingey-brasserie-barlou",
   "n": "Brasserie Barlou",
   "c": "Quingey",
   "d": "25",
@@ -17091,6 +17526,7 @@
   ]
  },
  {
+  "id": "39-bletterans-la-rouget-de-lisle",
   "n": "La Rouget de Lisle",
   "c": "Bletterans",
   "d": "39",
@@ -17112,6 +17548,7 @@
   }
  },
  {
+  "id": "39-la-ferte-la-franche",
   "n": "La Franche",
   "c": "La Ferté",
   "d": "39",
@@ -17247,6 +17684,7 @@
   ]
  },
  {
+  "id": "39-poligny-the-baboon-brasserie-des-babouins-jurassiens",
   "n": "The Baboon (Brasserie des Babouins Jurassiens)",
   "c": "Poligny",
   "d": "39",
@@ -17306,6 +17744,7 @@
   ]
  },
  {
+  "id": "39-ivrey-brasserie-vachement-jura",
   "n": "Brasserie Vachement Jura",
   "c": "Ivrey",
   "d": "39",
@@ -17328,6 +17767,7 @@
   }
  },
  {
+  "id": "39-arinthod-la-bistraille",
   "n": "La Bistraille",
   "c": "Arinthod",
   "d": "39",
@@ -17349,6 +17789,7 @@
   }
  },
  {
+  "id": "39-jouhe-brasserie-doloise",
   "n": "Brasserie Doloise",
   "c": "Jouhe",
   "d": "39",
@@ -17365,6 +17806,7 @@
   "verifieLe": "2026-10-22"
  },
  {
+  "id": "58-courcelles-hexagone-et-ales",
   "n": "Hexagone & Ales",
   "c": "Courcelles",
   "d": "58",
@@ -17390,6 +17832,7 @@
   }
  },
  {
+  "id": "70-plancher-les-mines-brasserie-frizon",
   "n": "Brasserie Frizon",
   "c": "Plancher-les-Mines",
   "d": "70",
@@ -17412,6 +17855,7 @@
   }
  },
  {
+  "id": "70-ronchamp-le-franc-brasseur",
   "n": "Le Franc Brasseur",
   "c": "Ronchamp",
   "d": "70",
@@ -17428,6 +17872,7 @@
   "verifieLe": "2026-10-22"
  },
  {
+  "id": "70-chargey-les-gray-brasserie-artisanale-de-la-rente-rouge",
   "n": "Brasserie artisanale de la Rente Rouge",
   "c": "Chargey-lès-Gray",
   "d": "70",
@@ -17469,6 +17914,7 @@
   ]
  },
  {
+  "id": "89-vezelay-bieres-de-la-colline",
   "n": "Bières de la Colline",
   "c": "Vézelay",
   "d": "89",
@@ -17517,6 +17963,7 @@
   ]
  },
  {
+  "id": "89-sens-brasserie-larche",
   "n": "Brasserie Larché",
   "c": "Sens",
   "d": "89",
@@ -17539,6 +17986,7 @@
   }
  },
  {
+  "id": "89-saint-pere-brasserie-de-vezelay",
   "n": "Brasserie de Vézelay",
   "c": "Saint-Père",
   "d": "89",
@@ -17623,6 +18071,7 @@
   ]
  },
  {
+  "id": "89-vaumort-brasserie-popihn",
   "n": "Brasserie Popihn",
   "c": "Vaumort",
   "d": "89",
@@ -17644,6 +18093,7 @@
   }
  },
  {
+  "id": "89-chablis-brasserie-de-chablis-maddam",
   "n": "Brasserie de Chablis (Maddam)",
   "c": "Chablis",
   "d": "89",
@@ -17666,6 +18116,7 @@
   }
  },
  {
+  "id": "89-sormery-grand-duc-microbrasserie",
   "n": "Grand Duc Microbrasserie",
   "c": "Sormery",
   "d": "89",
@@ -17688,6 +18139,7 @@
   }
  },
  {
+  "id": "89-saint-bris-le-vineux-fayyar",
   "n": "Fayyar",
   "c": "Saint-Bris-le-Vineux",
   "d": "89",
@@ -17753,6 +18205,7 @@
   ]
  },
  {
+  "id": "89-avallon-tipsip-brewing",
   "n": "Tipsip Brewing",
   "c": "Avallon",
   "d": "89",
@@ -17793,6 +18246,7 @@
   }
  },
  {
+  "id": "25-loray-brasserie-les-petites-bulles",
   "n": "Brasserie Les Petites Bulles",
   "c": "Loray",
   "d": "25",
@@ -17814,6 +18268,7 @@
   }
  },
  {
+  "id": "25-cubrial-biere-a-bichu",
   "n": "Bière à Bichu",
   "c": "Cubrial",
   "d": "25",
@@ -17856,6 +18311,7 @@
   ]
  },
  {
+  "id": "25-mouthier-haute-pierre-brasserie-entre-2-mondes",
   "n": "Brasserie Entre 2 Mondes",
   "c": "Mouthier-Haute-Pierre",
   "d": "25",
@@ -17877,6 +18333,7 @@
   }
  },
  {
+  "id": "25-les-fins-brasserie-la-brelok",
   "n": "Brasserie La Brelok'",
   "c": "Les Fins",
   "d": "25",
@@ -17930,6 +18387,7 @@
   ]
  },
  {
+  "id": "25-sauvagney-la-brailleuse",
   "n": "La Brailleuse",
   "c": "Sauvagney",
   "d": "25",
@@ -17946,6 +18404,7 @@
   "verifieLe": "2026-10-26"
  },
  {
+  "id": "39-pupillin-la-jurassique",
   "n": "La Jurassique",
   "c": "Pupillin",
   "d": "39",
@@ -17962,6 +18421,7 @@
   "verifieLe": "2026-10-26"
  },
  {
+  "id": "39-lavans-les-saint-claude-brasserie-du-lizon",
   "n": "Brasserie du Lizon",
   "c": "Lavans-lès-Saint-Claude",
   "d": "39",
@@ -17983,6 +18443,7 @@
   }
  },
  {
+  "id": "39-clairvaux-les-lacs-brasserie-hoptimalt",
   "n": "Brasserie Hoptimalt",
   "c": "Clairvaux-les-Lacs",
   "d": "39",
@@ -18105,6 +18566,7 @@
   ]
  },
  {
+  "id": "39-orgelet-brasserie-l-origine-du-monde",
   "n": "Brasserie l’Origine du Monde",
   "c": "Orgelet",
   "d": "39",
@@ -18121,6 +18583,7 @@
   "verifieLe": "2026-10-26"
  },
  {
+  "id": "39-brainans-brasserie-la-nocturne",
   "n": "Brasserie La Nocturne",
   "c": "Brainans",
   "d": "39",
@@ -18137,6 +18600,7 @@
   "verifieLe": "2026-10-26"
  },
  {
+  "id": "39-les-rousses-brasserie-la-cascade",
   "n": "Brasserie La Cascade",
   "c": "Les Rousses",
   "d": "39",
@@ -18159,6 +18623,7 @@
   }
  },
  {
+  "id": "39-orgelet-brasserie-des-trois-epis",
   "n": "Brasserie des Trois Épis",
   "c": "Orgelet",
   "d": "39",
@@ -18175,6 +18640,7 @@
   "verifieLe": "2026-10-26"
  },
  {
+  "id": "39-cramans-brasserie-plume-jurassienne",
   "n": "Brasserie Plume Jurassienne",
   "c": "Cramans",
   "d": "39",
@@ -18191,6 +18657,7 @@
   "verifieLe": "2026-10-26"
  },
  {
+  "id": "70-charcenne-brasserie-1551",
   "n": "Brasserie 1551",
   "c": "Charcenne",
   "d": "70",
@@ -18227,6 +18694,7 @@
   ]
  },
  {
+  "id": "89-saint-cyr-les-colons-la-vaugermaine",
   "n": "La Vaugermaine",
   "c": "Saint-Cyr-les-Colons",
   "d": "89",
@@ -18249,6 +18717,7 @@
   }
  },
  {
+  "id": "04-saint-paul-sur-ubaye-la-sauvage-brasserie-des-hautes-vallees",
   "n": "La Sauvage (Brasserie des Hautes Vallées)",
   "c": "Saint-Paul-sur-Ubaye",
   "d": "04",
@@ -18335,6 +18804,7 @@
   ]
  },
  {
+  "id": "04-thorame-basse-brasserie-cordoeil",
   "n": "Brasserie Cordoeil",
   "c": "Thorame-Basse",
   "d": "04",
@@ -18357,6 +18827,7 @@
   }
  },
  {
+  "id": "04-selonnet-brasserie-de-l-aubree",
   "n": "Brasserie de l'Aubrée",
   "c": "Selonnet",
   "d": "04",
@@ -18373,6 +18844,7 @@
   "verifieLe": "2026-10-27"
  },
  {
+  "id": "04-sisteron-biere-de-la-durance",
   "n": "Bière de la Durance",
   "c": "Sisteron",
   "d": "04",
@@ -18473,6 +18945,7 @@
   ]
  },
  {
+  "id": "04-cereste-en-luberon-la-serpentine",
   "n": "La Serpentine",
   "c": "Céreste-en-Luberon",
   "d": "04",
@@ -18495,6 +18968,7 @@
   }
  },
  {
+  "id": "04-esparron-de-verdon-brasseur-du-verdon",
   "n": "Brasseur du Verdon",
   "c": "Esparron-de-Verdon",
   "d": "04",
@@ -18511,6 +18985,7 @@
   "verifieLe": "2026-10-27"
  },
  {
+  "id": "04-le-chaffaut-saint-jurson-brasserie-bevedis",
   "n": "Brasserie Bevedis",
   "c": "Le Chaffaut-Saint-Jurson",
   "d": "04",
@@ -18533,6 +19008,7 @@
   }
  },
  {
+  "id": "04-uvernet-fours-brasserie-de-pra-loup",
   "n": "Brasserie de Pra Loup",
   "c": "Uvernet-Fours",
   "d": "04",
@@ -18549,6 +19025,7 @@
   "verifieLe": "2026-10-27"
  },
  {
+  "id": "05-briancon-b3-brasserie-bio-de-briancon",
   "n": "B3 Brasserie Bio de Briançon",
   "c": "Briançon",
   "d": "05",
@@ -18565,6 +19042,7 @@
   "verifieLe": "2026-10-27"
  },
  {
+  "id": "05-devoluy-brasserie-interstellaire-du-devoluy",
   "n": "Brasserie Interstellaire du Dévoluy",
   "c": "Dévoluy",
   "d": "05",
@@ -18581,6 +19059,7 @@
   "verifieLe": "2026-10-27"
  },
  {
+  "id": "05-briancon-brasserie-tourmente",
   "n": "Brasserie Tourmente",
   "c": "Briançon",
   "d": "05",
@@ -18603,6 +19082,7 @@
   }
  },
  {
+  "id": "05-avancon-piolit-nanobrasserie",
   "n": "Piolit Nanobrasserie",
   "c": "Avançon",
   "d": "05",
@@ -18619,6 +19099,7 @@
   "verifieLe": "2026-10-27"
  },
  {
+  "id": "05-ancelle-brasserie-d-ancelle",
   "n": "Brasserie d'Ancelle",
   "c": "Ancelle",
   "d": "05",
@@ -18640,6 +19121,7 @@
   }
  },
  {
+  "id": "05-aubessagne-brasserie-des-gaillards",
   "n": "Brasserie des Gaillards",
   "c": "Aubessagne",
   "d": "05",
@@ -18700,6 +19182,7 @@
   ]
  },
  {
+  "id": "05-l-argentiere-la-bessee-le-monde-d-apres-brewpub",
   "n": "Le Monde d'Après - Brewpub",
   "c": "L'Argentière-la-Bessée",
   "d": "05",
@@ -18716,6 +19199,7 @@
   "verifieLe": "2026-10-27"
  },
  {
+  "id": "05-guillestre-brasserie-butcher-s",
   "n": "Brasserie Butcher's",
   "c": "Guillestre",
   "d": "05",
@@ -18738,6 +19222,7 @@
   }
  },
  {
+  "id": "05-chorges-brasserie-artisanale-de-serre-poncon",
   "n": "Brasserie Artisanale de Serre-Ponçon",
   "c": "Chorges",
   "d": "05",
@@ -18798,6 +19283,7 @@
   ]
  },
  {
+  "id": "2a-sollacaro-filitosa-a-biera-corsa",
   "n": "Filitosa A Biera Corsa",
   "c": "Sollacaro",
   "d": "2A",
@@ -18820,6 +19306,7 @@
   }
  },
  {
+  "id": "2b-furiani-brasserie-pietra",
   "n": "Brasserie Pietra",
   "c": "Furiani",
   "d": "2B",
@@ -18836,6 +19323,7 @@
   "verifieLe": "2026-10-27"
  },
  {
+  "id": "2b-calvi-brasserie-gloria",
   "n": "Brasserie Gloria",
   "c": "Calvi",
   "d": "2B",
@@ -18852,6 +19340,7 @@
   "verifieLe": "2026-10-27"
  },
  {
+  "id": "2b-ghisoni-brasserie-du-monte-kyrie-eleison",
   "n": "Brasserie du Monte Kyrie Eleison",
   "c": "Ghisoni",
   "d": "2B",
@@ -18868,6 +19357,7 @@
   "verifieLe": "2026-10-27"
  },
  {
+  "id": "2b-prunelli-di-fiumorbo-ty-corsa",
   "n": "Ty Corsa",
   "c": "Prunelli-di-Fiumorbo",
   "d": "2B",
@@ -18884,6 +19374,7 @@
   "verifieLe": "2026-10-27"
  },
  {
+  "id": "06-saint-martin-vesubie-brasserie-du-comte",
   "n": "Brasserie du Comté",
   "c": "Saint-Martin-Vésubie",
   "d": "06",
@@ -18973,6 +19464,7 @@
   ]
  },
  {
+  "id": "06-grasse-brasserie-l-azureenne",
   "n": "Brasserie l'Azuréenne",
   "c": "Grasse",
   "d": "06",
@@ -19043,6 +19535,7 @@
   ]
  },
  {
+  "id": "06-nice-brasserie-bleue",
   "n": "Brasserie Bleue",
   "c": "Nice",
   "d": "06",
@@ -19066,6 +19559,7 @@
   }
  },
  {
+  "id": "06-antibes-b06",
   "n": "B06",
   "c": "Antibes",
   "d": "06",
@@ -19087,6 +19581,7 @@
   }
  },
  {
+  "id": "06-nice-blue-coast-brewing-company",
   "n": "Blue Coast Brewing Company",
   "c": "Nice",
   "d": "06",
@@ -19109,6 +19604,7 @@
   }
  },
  {
+  "id": "06-peille-brasserie-des-ligures",
   "n": "Brasserie des Ligures",
   "c": "Peille",
   "d": "06",
@@ -19131,6 +19627,7 @@
   }
  },
  {
+  "id": "06-berre-les-alpes-la-brasserie-berroise",
   "n": "La Brasserie Berroise",
   "c": "Berre-les-Alpes",
   "d": "06",
@@ -19153,6 +19650,7 @@
   }
  },
  {
+  "id": "06-antibes-craftazur",
   "n": "Craftazur",
   "c": "Antibes",
   "d": "06",
@@ -19212,6 +19710,7 @@
   ]
  },
  {
+  "id": "06-mouans-sartoux-a-la-fut",
   "n": "À la Fût",
   "c": "Mouans-Sartoux",
   "d": "06",
@@ -19271,6 +19770,7 @@
   ]
  },
  {
+  "id": "13-velaux-brass-art",
   "n": "Brass.Art",
   "c": "Velaux",
   "d": "13",
@@ -19293,6 +19793,7 @@
   }
  },
  {
+  "id": "13-aix-en-provence-aquae-maltae",
   "n": "Aquae Maltae",
   "c": "Aix-en-Provence",
   "d": "13",
@@ -19359,6 +19860,7 @@
   ]
  },
  {
+  "id": "13-istres-microbrasserie-de-la-crau",
   "n": "Microbrasserie de la Crau",
   "c": "Istres",
   "d": "13",
@@ -19381,6 +19883,7 @@
   }
  },
  {
+  "id": "13-la-ciotat-le-craft",
   "n": "Le Craft",
   "c": "La Ciotat",
   "d": "13",
@@ -19397,6 +19900,7 @@
   "verifieLe": "2026-10-27"
  },
  {
+  "id": "13-marseille-brasserie-de-la-plaine",
   "n": "Brasserie de la Plaine",
   "c": "Marseille",
   "d": "13",
@@ -19450,6 +19954,7 @@
   ]
  },
  {
+  "id": "13-rousset-brasserie-artisanale-de-provence",
   "n": "Brasserie Artisanale de Provence",
   "c": "Rousset",
   "d": "13",
@@ -19503,6 +20008,7 @@
   ]
  },
  {
+  "id": "13-saint-cannat-la-petite-aixoise",
   "n": "La Petite Aixoise",
   "c": "Saint-Cannat",
   "d": "13",
@@ -19524,6 +20030,7 @@
   }
  },
  {
+  "id": "13-aix-en-provence-bulles-de-provence",
   "n": "Bulles de Provence",
   "c": "Aix-en-Provence",
   "d": "13",
@@ -19545,6 +20052,7 @@
   }
  },
  {
+  "id": "13-marseille-brasserie-zoumai",
   "n": "Brasserie Zoumaï",
   "c": "Marseille",
   "d": "13",
@@ -19609,6 +20117,7 @@
   ]
  },
  {
+  "id": "13-marseille-keg-et-can-brewpub",
   "n": "Keg & Can Brewpub",
   "c": "Marseille",
   "d": "13",
@@ -19668,6 +20177,7 @@
   ]
  },
  {
+  "id": "13-eygalieres-brasserie-artisanale-des-alpilles",
   "n": "Brasserie Artisanale des Alpilles",
   "c": "Eygalières",
   "d": "13",
@@ -19690,6 +20200,7 @@
   }
  },
  {
+  "id": "13-noves-brasserie-l-amista",
   "n": "Brasserie l'Amista",
   "c": "Noves",
   "d": "13",
@@ -19726,6 +20237,7 @@
   ]
  },
  {
+  "id": "13-arles-cap-marca",
   "n": "Cap Marca",
   "c": "Arles",
   "d": "13",
@@ -19748,6 +20260,7 @@
   }
  },
  {
+  "id": "13-la-ciotat-micro-brasserie-transitions",
   "n": "Micro brasserie Transitions",
   "c": "La Ciotat",
   "d": "13",
@@ -19769,6 +20282,7 @@
   }
  },
  {
+  "id": "13-aix-en-provence-brasserie-la-baroude",
   "n": "Brasserie La Baroude",
   "c": "Aix-en-Provence",
   "d": "13",
@@ -19791,6 +20305,7 @@
   }
  },
  {
+  "id": "13-marseille-la-camaraderie",
   "n": "La Camaraderie",
   "c": "Marseille",
   "d": "13",
@@ -19812,6 +20327,7 @@
   }
  },
  {
+  "id": "13-saint-remy-de-provence-brasserie-artisanale-soif-de-provence",
   "n": "Brasserie Artisanale Soif de Provence",
   "c": "Saint-Rémy-de-Provence",
   "d": "13",
@@ -19841,6 +20357,7 @@
   ]
  },
  {
+  "id": "83-esparron-de-pallieres-la-snook",
   "n": "La Snook",
   "c": "Esparron-de-Pallières",
   "d": "83",
@@ -19863,6 +20380,7 @@
   }
  },
  {
+  "id": "83-hyeres-la-biere-des-iles-d-or",
   "n": "La Bière des Îles d'Or",
   "c": "Hyères",
   "d": "83",
@@ -19942,6 +20460,7 @@
   ]
  },
  {
+  "id": "83-saint-raphael-les-brasseurs-de-l-esterel",
   "n": "Les Brasseurs de l'Estérel",
   "c": "Saint-Raphaël",
   "d": "83",
@@ -19958,6 +20477,7 @@
   "verifieLe": "2026-10-27"
  },
  {
+  "id": "83-toulon-biere-de-la-rade",
   "n": "Bière de la Rade",
   "c": "Toulon",
   "d": "83",
@@ -20017,6 +20537,7 @@
   ]
  },
  {
+  "id": "83-neoules-brasserie-artisanale-la-blonde-et-la-brune",
   "n": "Brasserie artisanale La Blonde et la Brune",
   "c": "Néoules",
   "d": "83",
@@ -20039,6 +20560,7 @@
   }
  },
  {
+  "id": "83-le-beausset-la-brasserie-d-a-cote-madame-dusse",
   "n": "La Brasserie d'à côté (Madame Dusse)",
   "c": "Le Beausset",
   "d": "83",
@@ -20099,6 +20621,7 @@
   ]
  },
  {
+  "id": "83-bormes-les-mimosas-brasserie-des-maures",
   "n": "Brasserie des Maures",
   "c": "Bormes-les-Mimosas",
   "d": "83",
@@ -20165,6 +20688,7 @@
   ]
  },
  {
+  "id": "83-carces-le-brasseur-varois",
   "n": "Le Brasseur Varois",
   "c": "Carcès",
   "d": "83",
@@ -20244,6 +20768,7 @@
   ]
  },
  {
+  "id": "83-cotignac-la-tuf-le-tailleur-de-bieres",
   "n": "La Tuf (Le Tailleur de Bières)",
   "c": "Cotignac",
   "d": "83",
@@ -20266,6 +20791,7 @@
   }
  },
  {
+  "id": "83-saint-mandrier-sur-mer-brasserie-neuja",
   "n": "Brasserie Neuja",
   "c": "Saint-Mandrier-sur-Mer",
   "d": "83",
@@ -20282,6 +20808,7 @@
   "verifieLe": "2026-10-27"
  },
  {
+  "id": "83-la-seyne-sur-mer-brasserie-la-cig",
   "n": "Brasserie La Cig'",
   "c": "La Seyne-sur-Mer",
   "d": "83",
@@ -20341,6 +20868,7 @@
   ]
  },
  {
+  "id": "83-callian-le-brassitorium",
   "n": "Le Brassitorium",
   "c": "Callian",
   "d": "83",
@@ -20362,6 +20890,7 @@
   }
  },
  {
+  "id": "83-collobrieres-la-tchouc",
   "n": "La Tchouc",
   "c": "Collobrières",
   "d": "83",
@@ -20461,6 +20990,7 @@
   ]
  },
  {
+  "id": "83-pourrieres-am-beers",
   "n": "AM Beers",
   "c": "Pourrières",
   "d": "83",
@@ -20482,6 +21012,7 @@
   }
  },
  {
+  "id": "84-pertuis-brasserie-artisanale-du-luberon",
   "n": "Brasserie Artisanale du Luberon",
   "c": "Pertuis",
   "d": "84",
@@ -20523,6 +21054,7 @@
   ]
  },
  {
+  "id": "84-carpentras-brasserie-artisanale-du-mont-ventoux",
   "n": "Brasserie Artisanale du Mont Ventoux",
   "c": "Carpentras",
   "d": "84",
@@ -20599,6 +21131,7 @@
   ]
  },
  {
+  "id": "84-l-isle-sur-la-sorgue-la-dejantee",
   "n": "La Déjantée",
   "c": "L'Isle-sur-la-Sorgue",
   "d": "84",
@@ -20615,6 +21148,7 @@
   "verifieLe": "2026-10-27"
  },
  {
+  "id": "84-avignon-la-comedienne",
   "n": "La Comédienne",
   "c": "Avignon",
   "d": "84",
@@ -20636,6 +21170,7 @@
   }
  },
  {
+  "id": "84-brantes-la-geante-de-provence",
   "n": "La Géante de Provence",
   "c": "Brantes",
   "d": "84",
@@ -20652,6 +21187,7 @@
   "verifieLe": "2026-10-27"
  },
  {
+  "id": "84-vaison-la-romaine-brasserie-chante-grenouille",
   "n": "Brasserie Chante Grenouille",
   "c": "Vaison-la-Romaine",
   "d": "84",
@@ -20668,6 +21204,7 @@
   "verifieLe": "2026-10-27"
  },
  {
+  "id": "84-monieux-brasserie-josseline",
   "n": "Brasserie Josseline",
   "c": "Monieux",
   "d": "84",
@@ -20684,6 +21221,7 @@
   "verifieLe": "2026-10-27"
  },
  {
+  "id": "84-carpentras-agora-brasseurs",
   "n": "Agora Brasseurs",
   "c": "Carpentras",
   "d": "84",
@@ -20700,6 +21238,7 @@
   "verifieLe": "2026-10-27"
  },
  {
+  "id": "84-vaison-la-romaine-malt-brothers",
   "n": "Malt Brothers",
   "c": "Vaison-la-Romaine",
   "d": "84",
@@ -20721,6 +21260,7 @@
   }
  },
  {
+  "id": "84-camaret-sur-aigues-ameno",
   "n": "Améno",
   "c": "Camaret-sur-Aigues",
   "d": "84",
@@ -20774,6 +21314,7 @@
   ]
  },
  {
+  "id": "84-villes-sur-auzon-ventopp",
   "n": "Ventopp",
   "c": "Villes-sur-Auzon",
   "d": "84",
@@ -20796,6 +21337,7 @@
   }
  },
  {
+  "id": "84-chateauneuf-du-pape-les-brasseurs-bran-chais",
   "n": "Les Brasseurs Bran'chais",
   "c": "Châteauneuf-du-Pape",
   "d": "84",
@@ -20817,6 +21359,7 @@
   }
  },
  {
+  "id": "84-cavaillon-miss-isle",
   "n": "Miss'Isle",
   "c": "Cavaillon",
   "d": "84",
@@ -20839,6 +21382,7 @@
   }
  },
  {
+  "id": "84-cheval-blanc-les-ouailles-du-luberon",
   "n": "Les Ouailles du Luberon",
   "c": "Cheval-Blanc",
   "d": "84",
@@ -20897,6 +21441,7 @@
   ]
  },
  {
+  "id": "84-l-isle-sur-la-sorgue-brasseur-de-l-isle-sur-la-sorgue",
   "n": "Brasseur de l'Isle-sur-la-Sorgue",
   "c": "L'Isle-sur-la-Sorgue",
   "d": "84",
@@ -20972,6 +21517,7 @@
   ]
  },
  {
+  "id": "84-pertuis-brasserie-epicentre",
   "n": "Brasserie Epicentre",
   "c": "Pertuis",
   "d": "84",
@@ -20994,6 +21540,7 @@
   }
  },
  {
+  "id": "84-vaison-la-romaine-les-dyades",
   "n": "Les Dÿades",
   "c": "Vaison-la-Romaine",
   "d": "84",
@@ -21016,6 +21563,7 @@
   }
  },
  {
+  "id": "84-courthezon-fatch-brasserie-provencale",
   "n": "Fatch Brasserie Provençale",
   "c": "Courthézon",
   "d": "84",
@@ -21032,6 +21580,7 @@
   "verifieLe": "2026-10-27"
  },
  {
+  "id": "84-taillades-brasserie-lub",
   "n": "Brasserie Lub'",
   "c": "Taillades",
   "d": "84",
@@ -21111,6 +21660,7 @@
   ]
  },
  {
+  "id": "05-vallouise-pelvoux-brasserie-l-et-l-alphand",
   "n": "Brasserie L&L Alphand",
   "c": "Vallouise-Pelvoux",
   "d": "05",
@@ -21132,6 +21682,7 @@
   }
  },
  {
+  "id": "05-saint-jean-saint-nicolas-walpine",
   "n": "Walpine",
   "c": "Saint-Jean-Saint-Nicolas",
   "d": "05",
@@ -21154,6 +21705,7 @@
   }
  },
  {
+  "id": "05-nevache-brasseurs-en-claree",
   "n": "Brasseurs en Clarée",
   "c": "Névache",
   "d": "05",
@@ -21170,6 +21722,7 @@
   "verifieLe": "2026-10-27"
  },
  {
+  "id": "06-nice-la-brasserie-artisanale-de-nice",
   "n": "La Brasserie Artisanale de Nice",
   "c": "Nice",
   "d": "06",
@@ -21193,6 +21746,7 @@
   }
  },
  {
+  "id": "13-miramas-brasserie-de-sulauze",
   "n": "Brasserie de Sulauze",
   "c": "Miramas",
   "d": "13",
@@ -21239,6 +21793,7 @@
   ]
  },
  {
+  "id": "83-signes-brasserie-du-castellet",
   "n": "Brasserie du Castellet",
   "c": "Signes",
   "d": "83",
@@ -21317,6 +21872,7 @@
   ]
  },
  {
+  "id": "84-pertuis-la-brasserie-interdite",
   "n": "La Brasserie Interdite",
   "c": "Pertuis",
   "d": "84",
@@ -21338,6 +21894,7 @@
   }
  },
  {
+  "id": "84-cucuron-la-totoche-du-luberon",
   "n": "La Totoche du Luberon",
   "c": "Cucuron",
   "d": "84",
@@ -21354,6 +21911,7 @@
   "verifieLe": "2026-10-27"
  },
  {
+  "id": "02-germaine-bulle-s-not-dead-la-germoise",
   "n": "Bulle's Not Dead (La Germoise)",
   "c": "Germaine",
   "d": "02",
@@ -21376,6 +21934,7 @@
   }
  },
  {
+  "id": "02-trelou-sur-marne-brasserie-les-3-loups",
   "n": "Brasserie Les 3 Loups",
   "c": "Trélou-sur-Marne",
   "d": "02",
@@ -21457,6 +22016,7 @@
   ]
  },
  {
+  "id": "02-laon-brasserie-de-la-montagne-couronnee",
   "n": "Brasserie de la Montagne Couronnée",
   "c": "Laon",
   "d": "02",
@@ -21479,6 +22039,7 @@
   }
  },
  {
+  "id": "60-montagny-sainte-felicite-brasserie-felicite",
   "n": "Brasserie Félicité",
   "c": "Montagny-Sainte-Félicité",
   "d": "60",
@@ -21501,6 +22062,7 @@
   }
  },
  {
+  "id": "60-senlis-brasserie-de-senlis",
   "n": "Brasserie de Senlis",
   "c": "Senlis",
   "d": "60",
@@ -21554,6 +22116,7 @@
   ]
  },
  {
+  "id": "62-benifontaine-brasserie-castelain",
   "n": "Brasserie Castelain",
   "c": "Bénifontaine",
   "d": "62",
@@ -21576,6 +22139,7 @@
   }
  },
  {
+  "id": "62-aix-noulette-brasserie-saint-germain-page-24",
   "n": "Brasserie Saint-Germain (Page 24)",
   "c": "Aix-Noulette",
   "d": "62",
@@ -21630,6 +22194,7 @@
   ]
  },
  {
+  "id": "62-arques-brasserie-goudale",
   "n": "Brasserie Goudale",
   "c": "Arques",
   "d": "62",
@@ -21652,6 +22217,7 @@
   }
  },
  {
+  "id": "62-escoeuilles-brasserie-du-funquet",
   "n": "Brasserie du Funquet",
   "c": "Escœuilles",
   "d": "62",
@@ -21668,6 +22234,7 @@
   "verifieLe": "2026-10-28"
  },
  {
+  "id": "62-beaurainville-brasserie-quentovic",
   "n": "Brasserie Quentovic",
   "c": "Beaurainville",
   "d": "62",
@@ -21730,6 +22297,7 @@
   ]
  },
  {
+  "id": "62-carvin-brasserie-de-mai",
   "n": "Brasserie de Mai",
   "c": "Carvin",
   "d": "62",
@@ -21794,6 +22362,7 @@
   ]
  },
  {
+  "id": "62-carvin-wattbeer-la-drache",
   "n": "Wattbeer (La Drache)",
   "c": "Carvin",
   "d": "62",
@@ -21815,6 +22384,7 @@
   }
  },
  {
+  "id": "62-clairmarais-brasserie-de-l-abbaye-de-clairmarais",
   "n": "Brasserie de l'Abbaye de Clairmarais",
   "c": "Clairmarais",
   "d": "62",
@@ -21831,6 +22401,7 @@
   "verifieLe": "2026-10-28"
  },
  {
+  "id": "62-lorgies-brasserie-delbeke",
   "n": "Brasserie Delbeke",
   "c": "Lorgies",
   "d": "62",
@@ -21853,6 +22424,7 @@
   }
  },
  {
+  "id": "62-outreau-brasserie-chromatique",
   "n": "Brasserie Chromatique",
   "c": "Outreau",
   "d": "62",
@@ -21874,6 +22446,7 @@
   }
  },
  {
+  "id": "80-amiens-bears-tavern",
   "n": "Bears' Tavern",
   "c": "Amiens",
   "d": "80",
@@ -21921,6 +22494,7 @@
   ]
  },
  {
+  "id": "80-domart-en-ponthieu-brasserie-de-la-somme",
   "n": "Brasserie de la Somme",
   "c": "Domart-en-Ponthieu",
   "d": "80",
@@ -21979,6 +22553,7 @@
   ]
  },
  {
+  "id": "59-bailleul-brasserie-hommelpap",
   "n": "Brasserie Hommelpap",
   "c": "Bailleul",
   "d": "59",
@@ -22001,6 +22576,7 @@
   }
  },
  {
+  "id": "59-blaringhem-brasserie-du-pays-flamand",
   "n": "Brasserie du Pays Flamand",
   "c": "Blaringhem",
   "d": "59",
@@ -22103,6 +22679,7 @@
   ]
  },
  {
+  "id": "59-lille-monsieur-paon",
   "n": "Monsieur Paon",
   "c": "Lille",
   "d": "59",
@@ -22143,6 +22720,7 @@
   ]
  },
  {
+  "id": "59-saint-sylvestre-cappel-brasserie-de-saint-sylvestre-3-monts",
   "n": "Brasserie de Saint-Sylvestre (3 Monts)",
   "c": "Saint-Sylvestre-Cappel",
   "d": "59",
@@ -22225,6 +22803,7 @@
   ]
  },
  {
+  "id": "59-hordain-brasserie-la-choulette",
   "n": "Brasserie La Choulette",
   "c": "Hordain",
   "d": "59",
@@ -22247,6 +22826,7 @@
   }
  },
  {
+  "id": "59-esquelbecq-brasserie-thiriez",
   "n": "Brasserie Thiriez",
   "c": "Esquelbecq",
   "d": "59",
@@ -22337,6 +22917,7 @@
   ]
  },
  {
+  "id": "59-villeneuve-d-ascq-moulins-d-ascq",
   "n": "Moulins d'Ascq",
   "c": "Villeneuve-d'Ascq",
   "d": "59",
@@ -22397,6 +22978,7 @@
   ]
  },
  {
+  "id": "59-gussignies-brasserie-au-baron",
   "n": "Brasserie au Baron",
   "c": "Gussignies",
   "d": "59",
@@ -22529,6 +23111,7 @@
   ]
  },
  {
+  "id": "59-herlies-brasserie-breweppes",
   "n": "Brasserie Breweppes",
   "c": "Herlies",
   "d": "59",
@@ -22551,6 +23134,7 @@
   }
  },
  {
+  "id": "59-saint-amand-les-eaux-brasserie-des-sources",
   "n": "Brasserie des Sources",
   "c": "Saint-Amand-les-Eaux",
   "d": "59",
@@ -22572,6 +23156,7 @@
   }
  },
  {
+  "id": "59-merville-brasserie-du-pays-flamand-merville",
   "n": "Brasserie du Pays Flamand (Merville)",
   "c": "Merville",
   "d": "59",
@@ -22638,6 +23223,7 @@
   ]
  },
  {
+  "id": "59-ennevelin-brasserie-du-pave",
   "n": "Brasserie du Pavé",
   "c": "Ennevelin",
   "d": "59",
@@ -22660,6 +23246,7 @@
   }
  },
  {
+  "id": "59-lille-celestin-la-micro-brasserie-du-vieux-lille",
   "n": "Célestin - La Micro-Brasserie du Vieux-Lille",
   "c": "Lille",
   "d": "59",
@@ -22683,6 +23270,7 @@
   }
  },
  {
+  "id": "59-croix-brasserie-cambier",
   "n": "Brasserie Cambier",
   "c": "Croix",
   "d": "59",
@@ -22736,6 +23324,7 @@
   ]
  },
  {
+  "id": "59-quesnoy-sur-deule-micro-brasserie-hardy",
   "n": "Micro Brasserie Hardy",
   "c": "Quesnoy-sur-Deûle",
   "d": "59",
@@ -22758,6 +23347,7 @@
   }
  },
  {
+  "id": "59-cassel-brasserie-du-mont-cassel",
   "n": "Brasserie du Mont Cassel",
   "c": "Cassel",
   "d": "59",
@@ -22805,6 +23395,7 @@
   }
  },
  {
+  "id": "59-lille-le-singe-savant",
   "n": "Le Singe Savant",
   "c": "Lille",
   "d": "59",
@@ -22826,6 +23417,7 @@
   }
  },
  {
+  "id": "59-bray-dunes-brasserie-des-dunes-de-flandre",
   "n": "Brasserie des Dunes de Flandre",
   "c": "Bray-Dunes",
   "d": "59",
@@ -22848,6 +23440,7 @@
   }
  },
  {
+  "id": "59-roncq-brasserie-lilloise",
   "n": "Brasserie Lilloise",
   "c": "Roncq",
   "d": "59",
@@ -22870,6 +23463,7 @@
   }
  },
  {
+  "id": "59-wasquehal-waale",
   "n": "Waale",
   "c": "Wasquehal",
   "d": "59",
@@ -22891,6 +23485,7 @@
   }
  },
  {
+  "id": "59-raches-la-fabriq",
   "n": "La Fabriq'",
   "c": "Râches",
   "d": "59",
@@ -22933,6 +23528,7 @@
   ]
  },
  {
+  "id": "59-armentieres-brasserie-motte-cordonnier",
   "n": "Brasserie Motte Cordonnier",
   "c": "Armentières",
   "d": "59",
@@ -22954,6 +23550,7 @@
   }
  },
  {
+  "id": "59-wambrechies-brasserie-tandem",
   "n": "Brasserie Tandem",
   "c": "Wambrechies",
   "d": "59",
@@ -23071,6 +23668,7 @@
   ]
  },
  {
+  "id": "59-saint-andre-lez-lille-brique-land-brique-house",
   "n": "Brique Land (Brique House)",
   "c": "Saint-André-lez-Lille",
   "d": "59",
@@ -23142,6 +23740,7 @@
   ]
  },
  {
+  "id": "59-roubaix-brasserie-des-lys",
   "n": "Brasserie des Lys",
   "c": "Roubaix",
   "d": "59",
@@ -23182,6 +23781,7 @@
   ]
  },
  {
+  "id": "59-saultain-brasserie-de-la-villette",
   "n": "Brasserie de la Villette",
   "c": "Saultain",
   "d": "59",
@@ -23261,6 +23861,7 @@
   ]
  },
  {
+  "id": "59-herin-brasserie-bonne-biere-bb",
   "n": "Brasserie Bonne Bière BB",
   "c": "Hérin",
   "d": "59",
@@ -23308,6 +23909,7 @@
   ]
  },
  {
+  "id": "59-roncq-brasserie-des-lions",
   "n": "Brasserie des Lions",
   "c": "Roncq",
   "d": "59",
@@ -23354,6 +23956,7 @@
   ]
  },
  {
+  "id": "59-moncheaux-brasserie-du-gorguechon",
   "n": "Brasserie du Gorguechon",
   "c": "Moncheaux",
   "d": "59",
@@ -23400,6 +24003,7 @@
   ]
  },
  {
+  "id": "59-les-rues-des-vignes-brasserie-de-vaucelles",
   "n": "Brasserie de Vaucelles",
   "c": "Les Rues-des-Vignes",
   "d": "59",
@@ -23421,6 +24025,7 @@
   }
  },
  {
+  "id": "59-crespin-brasserie-d-amblise",
   "n": "Brasserie d'Amblise",
   "c": "Crespin",
   "d": "59",
@@ -23463,6 +24068,7 @@
   ]
  },
  {
+  "id": "59-lille-brasserie-fives-cail",
   "n": "Brasserie Fives Cail",
   "c": "Lille",
   "d": "59",
@@ -23534,6 +24140,7 @@
   ]
  },
  {
+  "id": "59-roubaix-brasserie-brewbaix",
   "n": "Brasserie Brewbaix",
   "c": "Roubaix",
   "d": "59",
@@ -23581,6 +24188,7 @@
   ]
  },
  {
+  "id": "59-marquette-lez-lille-aux-enfants-terribles",
   "n": "Aux Enfants Terribles",
   "c": "Marquette-lez-Lille",
   "d": "59",
@@ -23602,6 +24210,7 @@
   }
  },
  {
+  "id": "62-wailly-brasserie-l-intemporelle",
   "n": "Brasserie L'Intemporelle",
   "c": "Wailly",
   "d": "62",
@@ -23618,6 +24227,7 @@
   "verifieLe": "2026-10-29"
  },
  {
+  "id": "75-paris-soquee-brewing",
   "n": "Soquee Brewing",
   "c": "Paris",
   "d": "75",
@@ -23665,6 +24275,7 @@
   ]
  },
  {
+  "id": "75-paris-brasserie-la-baleine",
   "n": "Brasserie La Baleine",
   "c": "Paris",
   "d": "75",
@@ -23713,6 +24324,7 @@
   ]
  },
  {
+  "id": "75-paris-brasserie-de-l-etre",
   "n": "Brasserie de l'Être",
   "c": "Paris",
   "d": "75",
@@ -23735,6 +24347,7 @@
   }
  },
  {
+  "id": "92-suresnes-suresnes-beer-factory",
   "n": "Suresnes Beer Factory",
   "c": "Suresnes",
   "d": "92",
@@ -23751,6 +24364,7 @@
   "verifieLe": "2026-10-29"
  },
  {
+  "id": "92-chatillon-boneless-brewing-company",
   "n": "Boneless Brewing Company",
   "c": "Châtillon",
   "d": "92",
@@ -23819,6 +24433,7 @@
   ]
  },
  {
+  "id": "92-nanterre-brasserie-nemeto",
   "n": "Brasserie Nemeto",
   "c": "Nanterre",
   "d": "92",
@@ -23879,6 +24494,7 @@
   ]
  },
  {
+  "id": "93-pantin-brasserie-gallia",
   "n": "Brasserie Gallia",
   "c": "Pantin",
   "d": "93",
@@ -23961,6 +24577,7 @@
   ]
  },
  {
+  "id": "93-saint-denis-brasserie-du-grand-paris",
   "n": "Brasserie du Grand Paris",
   "c": "Saint-Denis",
   "d": "93",
@@ -23983,6 +24600,7 @@
   }
  },
  {
+  "id": "93-saint-denis-frogbeer",
   "n": "Frogbeer",
   "c": "Saint-Denis",
   "d": "93",
@@ -24004,6 +24622,7 @@
   }
  },
  {
+  "id": "94-fontenay-sous-bois-brasserie-outland",
   "n": "Brasserie Outland",
   "c": "Fontenay-sous-Bois",
   "d": "94",
@@ -24065,6 +24684,7 @@
   ]
  },
  {
+  "id": "94-alfortville-l-alfortvillaise",
   "n": "L'Alfortvillaise",
   "c": "Alfortville",
   "d": "94",
@@ -24124,6 +24744,7 @@
   ]
  },
  {
+  "id": "77-mondreville-la-gatine",
   "n": "La Gâtine",
   "c": "Mondreville",
   "d": "77",
@@ -24140,6 +24761,7 @@
   "verifieLe": "2026-10-30"
  },
  {
+  "id": "77-combs-la-ville-brasserie-parisis",
   "n": "Brasserie Parisis",
   "c": "Combs-la-Ville",
   "d": "77",
@@ -24162,6 +24784,7 @@
   }
  },
  {
+  "id": "77-meaux-brasserie-de-meaux",
   "n": "Brasserie de Meaux",
   "c": "Meaux",
   "d": "77",
@@ -24203,6 +24826,7 @@
   ]
  },
  {
+  "id": "77-pontault-combault-l-instant",
   "n": "L'Instant",
   "c": "Pontault-Combault",
   "d": "77",
@@ -24225,6 +24849,7 @@
   }
  },
  {
+  "id": "77-courpalay-brasserie-rabourdin",
   "n": "Brasserie Rabourdin",
   "c": "Courpalay",
   "d": "77",
@@ -24283,6 +24908,7 @@
   ]
  },
  {
+  "id": "77-boissise-la-bertrand-brasserie-des-grottes",
   "n": "Brasserie des Grottes",
   "c": "Boissise-la-Bertrand",
   "d": "77",
@@ -24318,6 +24944,7 @@
   ]
  },
  {
+  "id": "77-provins-la-biere-de-provins",
   "n": "La Bière de Provins",
   "c": "Provins",
   "d": "77",
@@ -24377,6 +25004,7 @@
   ]
  },
  {
+  "id": "77-moret-loing-et-orvanne-les-bieres-de-papa",
   "n": "Les Bières de Papa",
   "c": "Moret-Loing-et-Orvanne",
   "d": "77",
@@ -24423,6 +25051,7 @@
   ]
  },
  {
+  "id": "77-la-houssaye-en-brie-la-magicienne",
   "n": "La Magicienne",
   "c": "La Houssaye-en-Brie",
   "d": "77",
@@ -24456,6 +25085,7 @@
   ]
  },
  {
+  "id": "78-le-perray-en-yvelines-brasserie-volcelest",
   "n": "Brasserie Volcelest",
   "c": "Le Perray-en-Yvelines",
   "d": "78",
@@ -24510,6 +25140,7 @@
   ]
  },
  {
+  "id": "78-sartrouville-la-p-tite-soeur",
   "n": "La P'tite Sœur",
   "c": "Sartrouville",
   "d": "78",
@@ -24557,6 +25188,7 @@
   ]
  },
  {
+  "id": "78-bois-d-arcy-brasserie-o-clock-brewing",
   "n": "Brasserie O'Clock Brewing",
   "c": "Bois-d'Arcy",
   "d": "78",
@@ -24579,6 +25211,7 @@
   }
  },
  {
+  "id": "78-noisy-le-roi-brasserie-toussaint",
   "n": "Brasserie Toussaint",
   "c": "Noisy-le-Roi",
   "d": "78",
@@ -24632,6 +25265,7 @@
   ]
  },
  {
+  "id": "78-bonnelles-brasserie-2-l-equipage",
   "n": "Brasserie 2 L'Équipage",
   "c": "Bonnelles",
   "d": "78",
@@ -24697,6 +25331,7 @@
   ]
  },
  {
+  "id": "78-saint-cyr-l-ecole-brasserie-du-roi",
   "n": "Brasserie du Roi",
   "c": "Saint-Cyr-l'École",
   "d": "78",
@@ -24719,6 +25354,7 @@
   }
  },
  {
+  "id": "78-villiers-saint-frederic-brasserie-la-voisine",
   "n": "Brasserie La Voisine",
   "c": "Villiers-Saint-Frédéric",
   "d": "78",
@@ -24766,6 +25402,7 @@
   ]
  },
  {
+  "id": "91-villebon-sur-yvette-la-bouledogue",
   "n": "La Bouledogue",
   "c": "Villebon-sur-Yvette",
   "d": "91",
@@ -24787,6 +25424,7 @@
   }
  },
  {
+  "id": "91-marcoussis-brasserie-artisanale-de-marcoussis-ox",
   "n": "Brasserie artisanale de Marcoussis (OX)",
   "c": "Marcoussis",
   "d": "91",
@@ -24850,6 +25488,7 @@
   ]
  },
  {
+  "id": "91-ballancourt-sur-essonne-brasserie-de-la-juine",
   "n": "Brasserie de la Juine",
   "c": "Ballancourt-sur-Essonne",
   "d": "91",
@@ -24925,6 +25564,7 @@
   ]
  },
  {
+  "id": "91-etampes-kings-of-nawak-brewery",
   "n": "Kings of Nawak Brewery",
   "c": "Étampes",
   "d": "91",
@@ -24947,6 +25587,7 @@
   }
  },
  {
+  "id": "95-louvres-brasserie-d-orville",
   "n": "Brasserie d'Orville",
   "c": "Louvres",
   "d": "95",
@@ -25016,6 +25657,7 @@
   ]
  },
  {
+  "id": "95-themericourt-ferme-brasserie-du-vexin",
   "n": "Ferme Brasserie du Vexin",
   "c": "Théméricourt",
   "d": "95",
@@ -25066,6 +25708,7 @@
   ]
  },
  {
+  "id": "95-deuil-la-barre-terrabiere",
   "n": "Terrabière",
   "c": "Deuil-la-Barre",
   "d": "95",
@@ -25125,6 +25768,7 @@
   ]
  },
  {
+  "id": "08-launois-sur-vence-ardwen",
   "n": "Ardwen",
   "c": "Launois-sur-Vence",
   "d": "08",
@@ -25147,6 +25791,7 @@
   }
  },
  {
+  "id": "08-charleville-mezieres-brasserie-d-arthur",
   "n": "Brasserie d'Arthur",
   "c": "Charleville-Mézières",
   "d": "08",
@@ -25169,6 +25814,7 @@
   }
  },
  {
+  "id": "08-montherme-brasserie-de-montherme",
   "n": "Brasserie de Monthermé",
   "c": "Monthermé",
   "d": "08",
@@ -25185,6 +25831,7 @@
   "verifieLe": "2026-10-31"
  },
  {
+  "id": "08-neuflize-brasserie-chinco",
   "n": "Brasserie Chinco",
   "c": "Neuflize",
   "d": "08",
@@ -25206,6 +25853,7 @@
   }
  },
  {
+  "id": "08-givet-micro-brasserie-forge",
   "n": "Micro-Brasserie Forge",
   "c": "Givet",
   "d": "08",
@@ -25265,6 +25913,7 @@
   ]
  },
  {
+  "id": "08-messincourt-brasserie-les-coulous",
   "n": "Brasserie Les Coulous",
   "c": "Messincourt",
   "d": "08",
@@ -25281,6 +25930,7 @@
   "verifieLe": "2026-10-31"
  },
  {
+  "id": "10-saint-germain-l-once-troy",
   "n": "L'Once Troy",
   "c": "Saint-Germain",
   "d": "10",
@@ -25340,6 +25990,7 @@
   ]
  },
  {
+  "id": "10-foucheres-brasserie-la-roof",
   "n": "Brasserie La Roof",
   "c": "Fouchères",
   "d": "10",
@@ -25361,6 +26012,7 @@
   }
  },
  {
+  "id": "10-aix-villemaur-palis-brasserie-thibord",
   "n": "Brasserie Thibord",
   "c": "Aix-Villemaur-Pâlis",
   "d": "10",
@@ -25402,6 +26054,7 @@
   ]
  },
  {
+  "id": "10-villenauxe-la-grande-les-anges-dechus",
   "n": "Les Anges Déchus",
   "c": "Villenauxe-la-Grande",
   "d": "10",
@@ -25418,6 +26071,7 @@
   "verifieLe": "2026-10-31"
  },
  {
+  "id": "10-charmont-sous-barbuise-la-branche",
   "n": "La Branche",
   "c": "Charmont-sous-Barbuise",
   "d": "10",
@@ -25440,6 +26094,7 @@
   }
  },
  {
+  "id": "10-bucheres-brasserie-jumie",
   "n": "Brasserie Jumie",
   "c": "Buchères",
   "d": "10",
@@ -25488,6 +26143,7 @@
   ]
  },
  {
+  "id": "51-reims-senses-brewing",
   "n": "Senses Brewing",
   "c": "Reims",
   "d": "51",
@@ -25509,6 +26165,7 @@
   }
  },
  {
+  "id": "51-juvigny-bieres-et-tentations",
   "n": "Bières et Tentations",
   "c": "Juvigny",
   "d": "51",
@@ -25545,6 +26202,7 @@
   ]
  },
  {
+  "id": "51-epernay-brasserie-tete-de-chou",
   "n": "Brasserie Tête de Chou",
   "c": "Épernay",
   "d": "51",
@@ -25586,6 +26244,7 @@
   ]
  },
  {
+  "id": "52-giey-sur-aujon-brasserie-distillerie-de-vauclair",
   "n": "Brasserie Distillerie de Vauclair",
   "c": "Giey-sur-Aujon",
   "d": "52",
@@ -25742,6 +26401,7 @@
   ]
  },
  {
+  "id": "52-la-porte-du-der-brasserie-artisanale-du-der",
   "n": "Brasserie artisanale du Der",
   "c": "La Porte du Der",
   "d": "52",
@@ -25789,6 +26449,7 @@
   ]
  },
  {
+  "id": "54-benney-brasserie-barnei",
   "n": "Brasserie Barnei",
   "c": "Benney",
   "d": "54",
@@ -25833,6 +26494,7 @@
   ]
  },
  {
+  "id": "54-vezelise-la-lorraine-perdue",
   "n": "La Lorraine Perdue",
   "c": "Vézelise",
   "d": "54",
@@ -25849,6 +26511,7 @@
   "verifieLe": "2026-10-31"
  },
  {
+  "id": "54-toul-brasserie-cheval",
   "n": "Brasserie Cheval",
   "c": "Toul",
   "d": "54",
@@ -25890,6 +26553,7 @@
   ]
  },
  {
+  "id": "54-liverdun-the-piggy-brewing-company",
   "n": "The Piggy Brewing Company",
   "c": "Liverdun",
   "d": "54",
@@ -25949,6 +26613,7 @@
   ]
  },
  {
+  "id": "54-maxeville-hoppy-road",
   "n": "Hoppy Road",
   "c": "Maxéville",
   "d": "54",
@@ -26007,6 +26672,7 @@
   ]
  },
  {
+  "id": "54-anthelupt-brasserie-des-papi-lles",
   "n": "Brasserie des Papi'lles",
   "c": "Anthelupt",
   "d": "54",
@@ -26023,6 +26689,7 @@
   "verifieLe": "2026-10-31"
  },
  {
+  "id": "54-saizerais-la-chaouette",
   "n": "La Châouette",
   "c": "Saizerais",
   "d": "54",
@@ -26045,6 +26712,7 @@
   }
  },
  {
+  "id": "54-magnieres-brasserie-tumulte",
   "n": "Brasserie Tumulte",
   "c": "Magnières",
   "d": "54",
@@ -26087,6 +26755,7 @@
   ]
  },
  {
+  "id": "54-doncourt-les-longuyon-zythomaniacs-la-doncourt",
   "n": "Zythomaniacs La Doncourt",
   "c": "Doncourt-lès-Longuyon",
   "d": "54",
@@ -26108,6 +26777,7 @@
   }
  },
  {
+  "id": "54-vandoeuvre-les-nancy-brasserie-d-austrasie",
   "n": "Brasserie d'Austrasie",
   "c": "Vandœuvre-lès-Nancy",
   "d": "54",
@@ -26156,6 +26826,7 @@
   ]
  },
  {
+  "id": "54-maxeville-la-fabrique-des-gro",
   "n": "La Fabrique des GrÔ",
   "c": "Maxéville",
   "d": "54",
@@ -26238,6 +26909,7 @@
   ]
  },
  {
+  "id": "54-lesmenils-brasserie-de-clemery",
   "n": "Brasserie de Clémery",
   "c": "Lesménils",
   "d": "54",
@@ -26284,6 +26956,7 @@
   ]
  },
  {
+  "id": "54-menil-la-tour-brasserie-coincoin",
   "n": "Brasserie Coincoin",
   "c": "Ménil-la-Tour",
   "d": "54",
@@ -26306,6 +26979,7 @@
   }
  },
  {
+  "id": "54-rosieres-aux-salines-brasserie-grenaille",
   "n": "Brasserie Grenaille",
   "c": "Rosières-aux-Salines",
   "d": "54",
@@ -26340,6 +27014,7 @@
   ]
  },
  {
+  "id": "54-praye-okabeer",
   "n": "Okabeer",
   "c": "Praye",
   "d": "54",
@@ -26361,6 +27036,7 @@
   }
  },
  {
+  "id": "55-morley-brasserie-de-la-saulx",
   "n": "Brasserie de la Saulx",
   "c": "Morley",
   "d": "55",
@@ -26404,6 +27080,7 @@
   }
  },
  {
+  "id": "55-grimaucourt-pres-sampigny-hop-farmer",
   "n": "Hop Farmer",
   "c": "Grimaucourt-près-Sampigny",
   "d": "55",
@@ -26483,6 +27160,7 @@
   ]
  },
  {
+  "id": "57-jury-la-biere-de-metz",
   "n": "La Bière de Metz",
   "c": "Jury",
   "d": "57",
@@ -26552,6 +27230,7 @@
   ]
  },
  {
+  "id": "57-vahl-les-benestroff-la-grenouille-assoiffee",
   "n": "La Grenouille Assoiffée",
   "c": "Vahl-lès-Bénestroff",
   "d": "57",
@@ -26574,6 +27253,7 @@
   }
  },
  {
+  "id": "57-ay-sur-moselle-brasserie-des-200-brasses",
   "n": "Brasserie des 200 Brasses",
   "c": "Ay-sur-Moselle",
   "d": "57",
@@ -26590,6 +27270,7 @@
   "verifieLe": "2026-10-31"
  },
  {
+  "id": "57-metz-brasserie-bon-poison",
   "n": "Brasserie Bon Poison",
   "c": "Metz",
   "d": "57",
@@ -26646,6 +27327,7 @@
   ]
  },
  {
+  "id": "57-augny-brasserie-la-tuilerie",
   "n": "Brasserie La Tuilerie",
   "c": "Augny",
   "d": "57",
@@ -26668,6 +27350,7 @@
   }
  },
  {
+  "id": "57-sierck-les-bains-brasserie-papyllon",
   "n": "Brasserie Papyllon",
   "c": "Sierck-les-Bains",
   "d": "57",
@@ -26716,6 +27399,7 @@
   ]
  },
  {
+  "id": "57-forbach-brasserie-galibot",
   "n": "Brasserie Galibot",
   "c": "Forbach",
   "d": "57",
@@ -26757,6 +27441,7 @@
   ]
  },
  {
+  "id": "57-bibiche-brasserie-regal-potes",
   "n": "Brasserie Régal Potes",
   "c": "Bibiche",
   "d": "57",
@@ -26779,6 +27464,7 @@
   }
  },
  {
+  "id": "67-val-de-moder-brasserie-uberach",
   "n": "Brasserie Uberach",
   "c": "Val-de-Moder",
   "d": "67",
@@ -26859,6 +27545,7 @@
   ]
  },
  {
+  "id": "67-dossenheim-sur-zinsel-brasserie-la-pastel",
   "n": "Brasserie La Pastel",
   "c": "Dossenheim-sur-Zinsel",
   "d": "67",
@@ -26881,6 +27568,7 @@
   }
  },
  {
+  "id": "67-dorlisheim-l-altenbiere",
   "n": "L'Altenbière",
   "c": "Dorlisheim",
   "d": "67",
@@ -26897,6 +27585,7 @@
   "verifieLe": "2026-11-03"
  },
  {
+  "id": "67-saverne-brasserie-licorne",
   "n": "Brasserie Licorne",
   "c": "Saverne",
   "d": "67",
@@ -26919,6 +27608,7 @@
   }
  },
  {
+  "id": "67-breitenbach-brasserie-l-abreuvoir",
   "n": "Brasserie l'Abreuvoir",
   "c": "Breitenbach",
   "d": "67",
@@ -26940,6 +27630,7 @@
   }
  },
  {
+  "id": "67-strasbourg-brasserie-perle",
   "n": "Brasserie Perle",
   "c": "Strasbourg",
   "d": "67",
@@ -26993,6 +27684,7 @@
   ]
  },
  {
+  "id": "67-matzenheim-matten",
   "n": "Matten",
   "c": "Matzenheim",
   "d": "67",
@@ -27009,6 +27701,7 @@
   "verifieLe": "2026-11-03"
  },
  {
+  "id": "67-cosswiller-brasserie-la-merciere",
   "n": "Brasserie La Mercière",
   "c": "Cosswiller",
   "d": "67",
@@ -27030,6 +27723,7 @@
   }
  },
  {
+  "id": "67-muttersholtz-les-brasseurs-du-ried",
   "n": "Les Brasseurs du Ried",
   "c": "Muttersholtz",
   "d": "67",
@@ -27052,6 +27746,7 @@
   }
  },
  {
+  "id": "67-grandfontaine-brasserie-de-framont",
   "n": "Brasserie de Framont",
   "c": "Grandfontaine",
   "d": "67",
@@ -27068,6 +27763,7 @@
   "verifieLe": "2026-11-03"
  },
  {
+  "id": "67-saint-maurice-microbrasserie-guth",
   "n": "Microbrasserie Guth",
   "c": "Saint-Maurice",
   "d": "67",
@@ -27090,6 +27786,7 @@
   }
  },
  {
+  "id": "67-bernardswiller-brasserie-bucher-bernardswiller",
   "n": "Brasserie Bucher Bernardswiller",
   "c": "Bernardswiller",
   "d": "67",
@@ -27131,6 +27828,7 @@
   ]
  },
  {
+  "id": "67-alteckendorf-brasserie-blueme",
   "n": "Brasserie Blüeme",
   "c": "Alteckendorf",
   "d": "67",
@@ -27166,6 +27864,7 @@
   ]
  },
  {
+  "id": "67-plobsheim-brassin-des-frangins",
   "n": "Brassin des Frangins",
   "c": "Plobsheim",
   "d": "67",
@@ -27188,6 +27887,7 @@
   }
  },
  {
+  "id": "67-altwiller-brasserie-le-centieme-singe",
   "n": "Brasserie Le Centième Singe",
   "c": "Altwiller",
   "d": "67",
@@ -27229,6 +27929,7 @@
   ]
  },
  {
+  "id": "67-rosheim-les-intenables",
   "n": "Les Intenables",
   "c": "Rosheim",
   "d": "67",
@@ -27289,6 +27990,7 @@
   ]
  },
  {
+  "id": "67-blienschwiller-brasserie-guilheon",
   "n": "Brasserie Guilhéon",
   "c": "Blienschwiller",
   "d": "67",
@@ -27311,6 +28013,7 @@
   }
  },
  {
+  "id": "67-strasbourg-brasserie-bendorf",
   "n": "Brasserie Bendorf",
   "c": "Strasbourg",
   "d": "67",
@@ -27333,6 +28036,7 @@
   }
  },
  {
+  "id": "67-russ-brobrew",
   "n": "BroBrew",
   "c": "Russ",
   "d": "67",
@@ -27355,6 +28059,7 @@
   }
  },
  {
+  "id": "67-mietesheim-brasserie-les-semblables",
   "n": "Brasserie Les Semblables",
   "c": "Mietesheim",
   "d": "67",
@@ -27376,6 +28081,7 @@
   }
  },
  {
+  "id": "67-mundolsheim-mogwai-beer-company",
   "n": "Mogwaï Beer Company",
   "c": "Mundolsheim",
   "d": "67",
@@ -27397,6 +28103,7 @@
   }
  },
  {
+  "id": "67-niedermodern-microbrasserie-du-septenaire",
   "n": "Microbrasserie du Septénaire",
   "c": "Niedermodern",
   "d": "67",
@@ -27419,6 +28126,7 @@
   }
  },
  {
+  "id": "67-val-de-moder-microbrasserie-chop-la",
   "n": "Microbrasserie Chop'la",
   "c": "Val-de-Moder",
   "d": "67",
@@ -27441,6 +28149,7 @@
   }
  },
  {
+  "id": "67-geispolsheim-brasserie-la-fondation",
   "n": "Brasserie La Fondation",
   "c": "Geispolsheim",
   "d": "67",
@@ -27463,6 +28172,7 @@
   }
  },
  {
+  "id": "68-eguisheim-timothy-s-le-brasseur-du-pape",
   "n": "Timothy's Le Brasseur du Pape",
   "c": "Eguisheim",
   "d": "68",
@@ -27521,6 +28231,7 @@
   ]
  },
  {
+  "id": "68-lapoutroie-brasserie-du-pays-welche",
   "n": "Brasserie du Pays Welche",
   "c": "Lapoutroie",
   "d": "68",
@@ -27621,6 +28332,7 @@
   ]
  },
  {
+  "id": "68-lutterbach-brasserie-de-lutterbach",
   "n": "Brasserie de Lutterbach",
   "c": "Lutterbach",
   "d": "68",
@@ -27643,6 +28355,7 @@
   }
  },
  {
+  "id": "68-fellering-cabrio",
   "n": "Cabrio",
   "c": "Fellering",
   "d": "68",
@@ -27664,6 +28377,7 @@
   }
  },
  {
+  "id": "68-soultz-haut-rhin-micro-brasserie-la-b-ric",
   "n": "Micro-brasserie La B'ric",
   "c": "Soultz-Haut-Rhin",
   "d": "68",
@@ -27680,6 +28394,7 @@
   "verifieLe": "2026-11-03"
  },
  {
+  "id": "68-saint-louis-brasserie-de-saint-louis",
   "n": "Brasserie de Saint-Louis",
   "c": "Saint-Louis",
   "d": "68",
@@ -27738,6 +28453,7 @@
   ]
  },
  {
+  "id": "68-colmar-brasserie-sainte-cru",
   "n": "Brasserie Sainte Cru",
   "c": "Colmar",
   "d": "68",
@@ -27841,6 +28557,7 @@
   ]
  },
  {
+  "id": "68-vogelgrun-brasserie-saint-alphonse",
   "n": "Brasserie Saint Alphonse",
   "c": "Vogelgrun",
   "d": "68",
@@ -27863,6 +28580,7 @@
   }
  },
  {
+  "id": "68-morschwiller-le-bas-brasserie-du-rhin",
   "n": "Brasserie du Rhin",
   "c": "Morschwiller-le-Bas",
   "d": "68",
@@ -27885,6 +28603,7 @@
   }
  },
  {
+  "id": "68-muhlbach-sur-munster-brasserie-du-marcaire",
   "n": "Brasserie du Marcaire",
   "c": "Muhlbach-sur-Munster",
   "d": "68",
@@ -27901,6 +28620,7 @@
   "verifieLe": "2026-11-03"
  },
  {
+  "id": "68-ribeauville-brasserie-du-vignoble",
   "n": "Brasserie du Vignoble",
   "c": "Ribeauvillé",
   "d": "68",
@@ -27923,6 +28643,7 @@
   }
  },
  {
+  "id": "68-hirtzbach-brasserie-artisanale-des-quatre-pays",
   "n": "Brasserie artisanale des Quatre Pays",
   "c": "Hirtzbach",
   "d": "68",
@@ -27939,6 +28660,7 @@
   "verifieLe": "2026-11-03"
  },
  {
+  "id": "68-lautenbach-s-humpaloch",
   "n": "S'Humpaloch",
   "c": "Lautenbach",
   "d": "68",
@@ -27961,6 +28683,7 @@
   }
  },
  {
+  "id": "68-kaysersberg-vignoble-brasserie-bisaigue",
   "n": "Brasserie Bisaiguë",
   "c": "Kaysersberg Vignoble",
   "d": "68",
@@ -27977,6 +28700,7 @@
   "verifieLe": "2026-11-03"
  },
  {
+  "id": "68-wihr-au-val-brasserie-taal",
   "n": "Brasserie TAAL",
   "c": "Wihr-au-Val",
   "d": "68",
@@ -28037,6 +28761,7 @@
   ]
  },
  {
+  "id": "68-colmar-brasserie-du-grillen",
   "n": "Brasserie du Grillen",
   "c": "Colmar",
   "d": "68",
@@ -28102,6 +28827,7 @@
   ]
  },
  {
+  "id": "68-blotzheim-la-bicephale",
   "n": "La Bicéphale",
   "c": "Blotzheim",
   "d": "68",
@@ -28148,6 +28874,7 @@
   ]
  },
  {
+  "id": "68-obersaasheim-brasserie-suff-bier",
   "n": "Brasserie Suff'Bier",
   "c": "Obersaasheim",
   "d": "68",
@@ -28196,6 +28923,7 @@
   ]
  },
  {
+  "id": "68-lautenbach-banz",
   "n": "Banz",
   "c": "Lautenbach",
   "d": "68",
@@ -28212,6 +28940,7 @@
   "verifieLe": "2026-11-03"
  },
  {
+  "id": "88-rupt-sur-moselle-la-brasserie-des-buissons",
   "n": "La Brasserie des Buissons",
   "c": "Rupt-sur-Moselle",
   "d": "88",
@@ -28254,6 +28983,7 @@
   ]
  },
  {
+  "id": "88-gerardmer-brasserie-la-geromoise",
   "n": "Brasserie La Gérômoise",
   "c": "Gérardmer",
   "d": "88",
@@ -28276,6 +29006,7 @@
   }
  },
  {
+  "id": "88-xertigny-la-golaye",
   "n": "La Golaye",
   "c": "Xertigny",
   "d": "88",
@@ -28298,6 +29029,7 @@
   }
  },
  {
+  "id": "88-epinal-brasserie-la-fouillotte",
   "n": "Brasserie La Fouillotte",
   "c": "Épinal",
   "d": "88",
@@ -28357,6 +29089,7 @@
   ]
  },
  {
+  "id": "88-senones-l-opercule",
   "n": "L'Opercule",
   "c": "Senones",
   "d": "88",
@@ -28415,6 +29148,7 @@
   ]
  },
  {
+  "id": "88-bertrimoutier-brasserie-la-bourlingueuse",
   "n": "Brasserie La Bourlingueuse",
   "c": "Bertrimoutier",
   "d": "88",
@@ -28437,6 +29171,7 @@
   }
  },
  {
+  "id": "88-le-val-d-ajol-la-val-heureuse",
   "n": "La Val Heureuse",
   "c": "Le Val-d'Ajol",
   "d": "88",
@@ -28459,6 +29194,7 @@
   }
  },
  {
+  "id": "16-foussignac-la-goule",
   "n": "La Goule",
   "c": "Foussignac",
   "d": "16",
@@ -28475,6 +29211,7 @@
   "verifieLe": "2026-11-06"
  },
  {
+  "id": "16-angouleme-brasserie-la-debauche",
   "n": "Brasserie La Débauche",
   "c": "Angoulême",
   "d": "16",
@@ -28534,6 +29271,7 @@
   ]
  },
  {
+  "id": "16-paizay-naudouin-embourie-charentales",
   "n": "CharentAles",
   "c": "Paizay-Naudouin-Embourie",
   "d": "16",
@@ -28555,6 +29293,7 @@
   }
  },
  {
+  "id": "16-cognac-brasserie-jukebox",
   "n": "Brasserie Jukebox",
   "c": "Cognac",
   "d": "16",
@@ -28630,6 +29369,7 @@
   ]
  },
  {
+  "id": "16-salles-lavalette-la-nouge",
   "n": "La Nouge",
   "c": "Salles-Lavalette",
   "d": "16",
@@ -28652,6 +29392,7 @@
   }
  },
  {
+  "id": "16-rouillac-brasserie-des-gabariers",
   "n": "Brasserie des Gabariers",
   "c": "Rouillac",
   "d": "16",
@@ -28674,6 +29415,7 @@
   }
  },
  {
+  "id": "17-sainte-marie-de-re-bieres-de-re",
   "n": "Bières de Ré",
   "c": "Sainte-Marie-de-Ré",
   "d": "17",
@@ -28696,6 +29438,7 @@
   }
  },
  {
+  "id": "17-aytre-la-beun-aise",
   "n": "La Beun'aise",
   "c": "Aytré",
   "d": "17",
@@ -28718,6 +29461,7 @@
   }
  },
  {
+  "id": "17-landrais-les-brasseurs-cueilleurs",
   "n": "Les Brasseurs Cueilleurs",
   "c": "Landrais",
   "d": "17",
@@ -28739,6 +29483,7 @@
   }
  },
  {
+  "id": "17-surgeres-la-chafouineuse",
   "n": "La Chafouineuse",
   "c": "Surgères",
   "d": "17",
@@ -28761,6 +29506,7 @@
   }
  },
  {
+  "id": "17-ile-d-aix-la-brasserie-de-l-ile-d-aix",
   "n": "La Brasserie de l'Île d'Aix",
   "c": "Île-d'Aix",
   "d": "17",
@@ -28777,6 +29523,7 @@
   "verifieLe": "2026-11-06"
  },
  {
+  "id": "17-royan-brasserie-des-3-phares",
   "n": "Brasserie des 3 Phares",
   "c": "Royan",
   "d": "17",
@@ -28793,6 +29540,7 @@
   "verifieLe": "2026-11-06"
  },
  {
+  "id": "17-arvert-brasserie-de-la-presqu-ile-d-arvert",
   "n": "Brasserie de la Presqu'île d'Arvert",
   "c": "Arvert",
   "d": "17",
@@ -28809,6 +29557,7 @@
   "verifieLe": "2026-11-06"
  },
  {
+  "id": "19-uzerche-brasserie-de-la-vezere",
   "n": "Brasserie de la Vézère",
   "c": "Uzerche",
   "d": "19",
@@ -28831,6 +29580,7 @@
   }
  },
  {
+  "id": "19-chamboulive-brasserie-des-anges",
   "n": "Brasserie des Anges",
   "c": "Chamboulive",
   "d": "19",
@@ -28853,6 +29603,7 @@
   }
  },
  {
+  "id": "19-marcillac-la-croze-brasserie-correzienne",
   "n": "Brasserie Corrézienne",
   "c": "Marcillac-la-Croze",
   "d": "19",
@@ -28869,6 +29620,7 @@
   "verifieLe": "2026-11-06"
  },
  {
+  "id": "19-larche-brasserie-du-causse",
   "n": "Brasserie du Causse",
   "c": "Larche",
   "d": "19",
@@ -28891,6 +29643,7 @@
   }
  },
  {
+  "id": "19-brive-la-gaillarde-brasserie-tnt",
   "n": "Brasserie TNT",
   "c": "Brive-la-Gaillarde",
   "d": "19",
@@ -28912,6 +29665,7 @@
   }
  },
  {
+  "id": "23-anzeme-brasserie-la-kreuze",
   "n": "Brasserie La Kreuze",
   "c": "Anzême",
   "d": "23",
@@ -28960,6 +29714,7 @@
   ]
  },
  {
+  "id": "23-la-souterraine-brasserie-sostra",
   "n": "Brasserie Sostra",
   "c": "La Souterraine",
   "d": "23",
@@ -28981,6 +29736,7 @@
   }
  },
  {
+  "id": "23-aubusson-brasserie-du-plateau",
   "n": "Brasserie du Plateau",
   "c": "Aubusson",
   "d": "23",
@@ -29003,6 +29759,7 @@
   }
  },
  {
+  "id": "23-gueret-brasserie-des-monts-de-gueret",
   "n": "Brasserie des Monts de Guéret",
   "c": "Guéret",
   "d": "23",
@@ -29025,6 +29782,7 @@
   }
  },
  {
+  "id": "24-thiviers-brasserie-le-pere-l-amer",
   "n": "Brasserie Le Père l'Amer",
   "c": "Thiviers",
   "d": "24",
@@ -29089,6 +29847,7 @@
   ]
  },
  {
+  "id": "24-limeuil-la-lutine-de-limeuil",
   "n": "La Lutine de Limeuil",
   "c": "Limeuil",
   "d": "24",
@@ -29111,6 +29870,7 @@
   }
  },
  {
+  "id": "24-perigueux-bam-brasserie-artisanale-du-perigord",
   "n": "BAM Brasserie Artisanale du Périgord",
   "c": "Périgueux",
   "d": "24",
@@ -29205,6 +29965,7 @@
   ]
  },
  {
+  "id": "24-saint-saud-lacoussiere-la-brasserie-artisanale-de-saint-saud-perigord-beers",
   "n": "La Brasserie Artisanale de Saint Saud (Périgord Beers)",
   "c": "Saint-Saud-Lacoussière",
   "d": "24",
@@ -29227,6 +29988,7 @@
   }
  },
  {
+  "id": "24-saint-medard-de-mussidan-brasserie-les-2-ours",
   "n": "Brasserie Les 2 Ours",
   "c": "Saint-Médard-de-Mussidan",
   "d": "24",
@@ -29248,6 +30010,7 @@
   }
  },
  {
+  "id": "24-servanches-brasserie-dobla",
   "n": "Brasserie Dobla",
   "c": "Servanches",
   "d": "24",
@@ -29270,6 +30033,7 @@
   }
  },
  {
+  "id": "24-bergerac-la-nove",
   "n": "La NÒVÉ",
   "c": "Bergerac",
   "d": "24",
@@ -29292,6 +30056,7 @@
   }
  },
  {
+  "id": "24-bergerac-brasserie-la-libellule",
   "n": "Brasserie La Libellule",
   "c": "Bergerac",
   "d": "24",
@@ -29314,6 +30079,7 @@
   }
  },
  {
+  "id": "24-boulazac-isle-manoire-atelier-epic",
   "n": "Atelier Epic",
   "c": "Boulazac Isle Manoire",
   "d": "24",
@@ -29336,6 +30102,7 @@
   }
  },
  {
+  "id": "24-grignols-la-plume-et-l-epi",
   "n": "La Plume et l'Épi",
   "c": "Grignols",
   "d": "24",
@@ -29372,6 +30139,7 @@
   ]
  },
  {
+  "id": "87-razes-brasserie-artisanale-lemovice",
   "n": "Brasserie artisanale Lémovice",
   "c": "Razès",
   "d": "87",
@@ -29388,6 +30156,7 @@
   "verifieLe": "2026-11-06"
  },
  {
+  "id": "87-saint-bonnet-de-bellac-brasserie-de-bel-air-la-bergere",
   "n": "Brasserie de Bel Air (La Bergère)",
   "c": "Saint-Bonnet-de-Bellac",
   "d": "87",
@@ -29409,6 +30178,7 @@
   }
  },
  {
+  "id": "87-saint-laurent-les-eglises-brasserie-bram",
   "n": "Brasserie BRÂM",
   "c": "Saint-Laurent-les-Églises",
   "d": "87",
@@ -29430,6 +30200,7 @@
   }
  },
  {
+  "id": "87-rilhac-lastours-brasserie-la-stour",
   "n": "Brasserie La Stour",
   "c": "Rilhac-Lastours",
   "d": "87",
@@ -29451,6 +30222,7 @@
   }
  },
  {
+  "id": "87-compreignac-brasserie-l-obrador",
   "n": "Brasserie L'Obrador",
   "c": "Compreignac",
   "d": "87",
@@ -29467,6 +30239,7 @@
   "verifieLe": "2026-11-06"
  },
  {
+  "id": "33-genissac-km5-biere",
   "n": "KM5 Bière",
   "c": "Génissac",
   "d": "33",
@@ -29489,6 +30262,7 @@
   }
  },
  {
+  "id": "33-pessac-brasserie-gasconha",
   "n": "Brasserie Gasconha",
   "c": "Pessac",
   "d": "33",
@@ -29549,6 +30323,7 @@
   ]
  },
  {
+  "id": "33-le-bouscat-brasserie-mascaret",
   "n": "Brasserie Mascaret",
   "c": "Le Bouscat",
   "d": "33",
@@ -29570,6 +30345,7 @@
   }
  },
  {
+  "id": "33-auriolles-ici-on-brasse",
   "n": "Ici On Brasse",
   "c": "Auriolles",
   "d": "33",
@@ -29592,6 +30368,7 @@
   }
  },
  {
+  "id": "33-saint-medard-en-jalles-brasserie-garona",
   "n": "Brasserie Garona",
   "c": "Saint-Médard-en-Jalles",
   "d": "33",
@@ -29614,6 +30391,7 @@
   }
  },
  {
+  "id": "33-bordeaux-brasserie-lalune",
   "n": "Brasserie Lalune",
   "c": "Bordeaux",
   "d": "33",
@@ -29636,6 +30414,7 @@
   }
  },
  {
+  "id": "33-gradignan-brasserie-burdigala",
   "n": "Brasserie Burdigala",
   "c": "Gradignan",
   "d": "33",
@@ -29659,6 +30438,7 @@
   }
  },
  {
+  "id": "33-saint-laurent-medoc-nauera",
   "n": "Naùera",
   "c": "Saint-Laurent-Médoc",
   "d": "33",
@@ -29707,6 +30487,7 @@
   ]
  },
  {
+  "id": "33-begles-maison-pip",
   "n": "Maison PIP",
   "c": "Bègles",
   "d": "33",
@@ -29729,6 +30510,7 @@
   }
  },
  {
+  "id": "33-merignac-brasserie-effet-papillon",
   "n": "Brasserie Effet Papillon",
   "c": "Mérignac",
   "d": "33",
@@ -29795,6 +30577,7 @@
   ]
  },
  {
+  "id": "33-villenave-d-ornon-brasserie-winterholer",
   "n": "Brasserie Winterholer",
   "c": "Villenave-d'Ornon",
   "d": "33",
@@ -29855,6 +30638,7 @@
   ]
  },
  {
+  "id": "33-vensac-la-plagiste",
   "n": "La Plagiste",
   "c": "Vensac",
   "d": "33",
@@ -29876,6 +30660,7 @@
   }
  },
  {
+  "id": "33-villenave-d-ornon-brasserie-du-sabot",
   "n": "Brasserie du Sabot",
   "c": "Villenave-d'Ornon",
   "d": "33",
@@ -29898,6 +30683,7 @@
   }
  },
  {
+  "id": "33-tauriac-brasserie-rainon",
   "n": "Brasserie Rainon",
   "c": "Tauriac",
   "d": "33",
@@ -29939,6 +30725,7 @@
   ]
  },
  {
+  "id": "33-la-teste-de-buch-laca-boiates",
   "n": "Laca Boiates",
   "c": "La Teste-de-Buch",
   "d": "33",
@@ -29961,6 +30748,7 @@
   }
  },
  {
+  "id": "33-preignac-brasserie-zebra",
   "n": "Brasserie Zebra",
   "c": "Preignac",
   "d": "33",
@@ -29983,6 +30771,7 @@
   }
  },
  {
+  "id": "40-saint-julien-en-born-la-petite-landaise",
   "n": "La Petite Landaise",
   "c": "Saint-Julien-en-Born",
   "d": "40",
@@ -29999,6 +30788,7 @@
   "verifieLe": "2026-11-06"
  },
  {
+  "id": "40-vielle-soubiran-brasserie-de-lugazaut",
   "n": "Brasserie de Lugazaut",
   "c": "Vielle-Soubiran",
   "d": "40",
@@ -30021,6 +30811,7 @@
   }
  },
  {
+  "id": "40-labenne-brasserie-cath",
   "n": "Brasserie Cath'",
   "c": "Labenne",
   "d": "40",
@@ -30043,6 +30834,7 @@
   }
  },
  {
+  "id": "40-seignosse-brasserie-la-sequere",
   "n": "Brasserie La Séquère",
   "c": "Seignosse",
   "d": "40",
@@ -30065,6 +30857,7 @@
   }
  },
  {
+  "id": "40-escource-l-escource",
   "n": "L'Escource",
   "c": "Escource",
   "d": "40",
@@ -30081,6 +30874,7 @@
   "verifieLe": "2026-11-06"
  },
  {
+  "id": "40-seignosse-rosny-beer",
   "n": "Rosny Beer",
   "c": "Seignosse",
   "d": "40",
@@ -30141,6 +30935,7 @@
   ]
  },
  {
+  "id": "40-biscarrosse-kanaha-beer",
   "n": "Kanaha Beer",
   "c": "Biscarrosse",
   "d": "40",
@@ -30163,6 +30958,7 @@
   }
  },
  {
+  "id": "40-tarnos-brasserie-bruel",
   "n": "Brasserie Bruel",
   "c": "Tarnos",
   "d": "40",
@@ -30185,6 +30981,7 @@
   }
  },
  {
+  "id": "40-biscarrosse-la-gang",
   "n": "La Gang",
   "c": "Biscarrosse",
   "d": "40",
@@ -30206,6 +31003,7 @@
   }
  },
  {
+  "id": "64-salies-de-bearn-la-clouque",
   "n": "La Clouque",
   "c": "Salies-de-Béarn",
   "d": "64",
@@ -30228,6 +31026,7 @@
   }
  },
  {
+  "id": "64-lescar-les-3-brasseurs-lescar",
   "n": "Les 3 Brasseurs Lescar",
   "c": "Lescar",
   "d": "64",
@@ -30249,6 +31048,7 @@
   }
  },
  {
+  "id": "64-lay-lamidou-brasserie-shakespeare",
   "n": "Brasserie Shakespeare",
   "c": "Lay-Lamidou",
   "d": "64",
@@ -30270,6 +31070,7 @@
   }
  },
  {
+  "id": "64-ascain-brasserie-akerbeltz",
   "n": "Brasserie Akerbeltz",
   "c": "Ascain",
   "d": "64",
@@ -30330,6 +31131,7 @@
   ]
  },
  {
+  "id": "64-pau-brasserie-bearnaise",
   "n": "Brasserie Béarnaise",
   "c": "Pau",
   "d": "64",
@@ -30352,6 +31154,7 @@
   }
  },
  {
+  "id": "64-bardos-la-brasserie-du-pays-basque",
   "n": "La Brasserie du Pays Basque",
   "c": "Bardos",
   "d": "64",
@@ -30495,6 +31298,7 @@
   ]
  },
  {
+  "id": "64-pau-brasserie-aussau",
   "n": "Brasserie Aussau",
   "c": "Pau",
   "d": "64",
@@ -30517,6 +31321,7 @@
   }
  },
  {
+  "id": "64-nousty-la-grange",
   "n": "La Grange",
   "c": "Nousty",
   "d": "64",
@@ -30538,6 +31343,7 @@
   }
  },
  {
+  "id": "64-saint-palais-brasserie-luma",
   "n": "Brasserie Luma",
   "c": "Saint-Palais",
   "d": "64",
@@ -30580,6 +31386,7 @@
   ]
  },
  {
+  "id": "64-pontacq-brasserie-pontacus",
   "n": "Brasserie Pontacus",
   "c": "Pontacq",
   "d": "64",
@@ -30637,6 +31444,7 @@
   ]
  },
  {
+  "id": "64-higueres-souye-brasserie-les-tetes-blanches",
   "n": "Brasserie Les Têtes Blanches",
   "c": "Higuères-Souye",
   "d": "64",
@@ -30653,6 +31461,7 @@
   "verifieLe": "2026-11-09"
  },
  {
+  "id": "64-monein-brasserie-clave",
   "n": "Brasserie Clavé",
   "c": "Monein",
   "d": "64",
@@ -30675,6 +31484,7 @@
   }
  },
  {
+  "id": "64-estialescq-brasserie-de-l-arrec",
   "n": "Brasserie de l'Arrec",
   "c": "Estialescq",
   "d": "64",
@@ -30710,6 +31520,7 @@
   ]
  },
  {
+  "id": "79-melle-la-brasserie-pelboise",
   "n": "La Brasserie Pelboise",
   "c": "Melle",
   "d": "79",
@@ -30746,6 +31557,7 @@
   ]
  },
  {
+  "id": "79-coulon-brasserie-tete-de-mule",
   "n": "Brasserie Tête de Mule",
   "c": "Coulon",
   "d": "79",
@@ -30884,6 +31696,7 @@
   ]
  },
  {
+  "id": "79-clesse-la-gabarde",
   "n": "La Gabarde",
   "c": "Clessé",
   "d": "79",
@@ -30906,6 +31719,7 @@
   }
  },
  {
+  "id": "86-neuville-de-poitou-la-brasserie-de-bellefois",
   "n": "La Brasserie de Bellefois",
   "c": "Neuville-de-Poitou",
   "d": "86",
@@ -30928,6 +31742,7 @@
   }
  },
  {
+  "id": "86-liguge-pirates-du-clain",
   "n": "Pirates du Clain",
   "c": "Ligugé",
   "d": "86",
@@ -30944,6 +31759,7 @@
   "verifieLe": "2026-11-11"
  },
  {
+  "id": "86-poitiers-la-manufacture-de-bieres",
   "n": "La Manufacture de Bières",
   "c": "Poitiers",
   "d": "86",
@@ -30966,6 +31782,7 @@
   }
  },
  {
+  "id": "86-vivonne-brasserie-la-moujasse",
   "n": "Brasserie La Moujasse",
   "c": "Vivonne",
   "d": "86",
@@ -31021,6 +31838,7 @@
   }
  },
  {
+  "id": "09-pamiers-globe-trotter-brasserie",
   "n": "Globe Trotter Brasserie",
   "c": "Pamiers",
   "d": "09",
@@ -31037,6 +31855,7 @@
   "verifieLe": "2026-11-12"
  },
  {
+  "id": "09-lavelanet-le-grand-bison",
   "n": "Le Grand Bison",
   "c": "Lavelanet",
   "d": "09",
@@ -31116,6 +31935,7 @@
   ]
  },
  {
+  "id": "09-taurignan-vieux-brasserie-la-boussole",
   "n": "Brasserie La Boussole",
   "c": "Taurignan-Vieux",
   "d": "09",
@@ -31152,6 +31972,7 @@
   ]
  },
  {
+  "id": "09-foix-brasserie-de-la-fourche",
   "n": "Brasserie de la Fourche",
   "c": "Foix",
   "d": "09",
@@ -31217,6 +32038,7 @@
   ]
  },
  {
+  "id": "09-saint-girons-la-brouche",
   "n": "La Brouche",
   "c": "Saint-Girons",
   "d": "09",
@@ -31274,6 +32096,7 @@
   ]
  },
  {
+  "id": "09-pailhes-brasserie-co-hop",
   "n": "Brasserie Co-Hop",
   "c": "Pailhès",
   "d": "09",
@@ -31334,6 +32157,7 @@
   ]
  },
  {
+  "id": "09-tarascon-sur-ariege-destral",
   "n": "Destral",
   "c": "Tarascon-sur-Ariège",
   "d": "09",
@@ -31350,6 +32174,7 @@
   "verifieLe": "2026-11-12"
  },
  {
+  "id": "09-auzat-sos-biere",
   "n": "SOS Bière",
   "c": "Auzat",
   "d": "09",
@@ -31384,6 +32209,7 @@
   ]
  },
  {
+  "id": "09-rimont-l-orge-folle",
   "n": "L'Orge Folle",
   "c": "Rimont",
   "d": "09",
@@ -31437,6 +32263,7 @@
   ]
  },
  {
+  "id": "09-pamiers-brasserie-les-trois-clochers",
   "n": "Brasserie Les Trois Clochers",
   "c": "Pamiers",
   "d": "09",
@@ -31495,6 +32322,7 @@
   ]
  },
  {
+  "id": "09-verniolle-brasserie-l-excentrique",
   "n": "Brasserie L'Excentrique",
   "c": "Verniolle",
   "d": "09",
@@ -31522,6 +32350,7 @@
   "verifieLe": "2026-11-12"
  },
  {
+  "id": "09-massat-brasserie-de-l-ephemere-bim",
   "n": "Brasserie de l'Éphémère (BIM)",
   "c": "Massat",
   "d": "09",
@@ -31544,6 +32373,7 @@
   }
  },
  {
+  "id": "09-la-bastide-de-serou-brasserie-kamris",
   "n": "Brasserie Kamris",
   "c": "La Bastide-de-Sérou",
   "d": "09",
@@ -31639,6 +32469,7 @@
   ]
  },
  {
+  "id": "09-foix-la-bonne-foix",
   "n": "La Bonne Foix",
   "c": "Foix",
   "d": "09",
@@ -31688,6 +32519,7 @@
   ]
  },
  {
+  "id": "11-peyriac-minervois-dona-carcas",
   "n": "Dona Carcas",
   "c": "Peyriac-Minervois",
   "d": "11",
@@ -31759,6 +32591,7 @@
   ]
  },
  {
+  "id": "11-carcassonne-les-brasseurs-de-la-cite",
   "n": "Les Brasseurs de la Cité",
   "c": "Carcassonne",
   "d": "11",
@@ -31828,6 +32661,7 @@
   ]
  },
  {
+  "id": "11-gruissan-brasserie-la-mer-a-boire",
   "n": "Brasserie La Mer à Boire",
   "c": "Gruissan",
   "d": "11",
@@ -31893,6 +32727,7 @@
   ]
  },
  {
+  "id": "11-la-palme-brasserie-du-5-bis",
   "n": "Brasserie du 5 bis",
   "c": "La Palme",
   "d": "11",
@@ -31951,6 +32786,7 @@
   }
  },
  {
+  "id": "11-roubia-brasserie-du-vertige",
   "n": "Brasserie du Vertige",
   "c": "Roubia",
   "d": "11",
@@ -31975,6 +32811,7 @@
   ]
  },
  {
+  "id": "11-puivert-bdq-taproom-et-kitchen",
   "n": "BDQ Taproom & Kitchen",
   "c": "Puivert",
   "d": "11",
@@ -32035,6 +32872,7 @@
   ]
  },
  {
+  "id": "11-chalabre-bdq-beer-co",
   "n": "BDQ Beer Co.",
   "c": "Chalabre",
   "d": "11",
@@ -32056,6 +32894,7 @@
   }
  },
  {
+  "id": "12-arvieu-la-calmettoise",
   "n": "La Calmettoise",
   "c": "Arvieu",
   "d": "12",
@@ -32077,6 +32916,7 @@
   }
  },
  {
+  "id": "12-castelnau-pegayrols-brasserie-de-la-muze",
   "n": "Brasserie de la Muze",
   "c": "Castelnau-Pégayrols",
   "d": "12",
@@ -32112,6 +32952,7 @@
   }
  },
  {
+  "id": "12-saint-geniez-d-olt-et-d-aubrac-brasserie-d-olt",
   "n": "Brasserie d'Olt",
   "c": "Saint-Geniez-d'Olt-et-d'Aubrac",
   "d": "12",
@@ -32134,6 +32975,7 @@
   }
  },
  {
+  "id": "12-decazeville-les-mousses-du-rouergue",
   "n": "Les Mousses du Rouergue",
   "c": "Decazeville",
   "d": "12",
@@ -32194,6 +33036,7 @@
   ]
  },
  {
+  "id": "12-la-fouillade-ferme-de-la-rousse-brasserie-bel-avey",
   "n": "Ferme de la Rousse – Brasserie Bel'Avey",
   "c": "La Fouillade",
   "d": "12",
@@ -32210,6 +33053,7 @@
   "verifieLe": "2026-11-13"
  },
  {
+  "id": "12-saint-affrique-brasserie-l-astrolabe",
   "n": "Brasserie L'Astrolabe",
   "c": "Saint-Affrique",
   "d": "12",
@@ -32245,6 +33089,7 @@
   ]
  },
  {
+  "id": "12-millau-la-brasserie-du-larzac",
   "n": "La Brasserie du Larzac",
   "c": "Millau",
   "d": "12",
@@ -32332,6 +33177,7 @@
   ]
  },
  {
+  "id": "12-gabriac-microbrasserie-bibemus",
   "n": "Microbrasserie Bibemus",
   "c": "Gabriac",
   "d": "12",
@@ -32353,6 +33199,7 @@
   }
  },
  {
+  "id": "12-baraqueville-microbrasserie-origine",
   "n": "Microbrasserie Origine",
   "c": "Baraqueville",
   "d": "12",
@@ -32369,6 +33216,7 @@
   "verifieLe": "2026-11-13"
  },
  {
+  "id": "12-saint-beaulize-ferme-brasserie-la-caussenarde",
   "n": "Ferme Brasserie La Caussenarde",
   "c": "Saint-Beaulize",
   "d": "12",
@@ -32385,6 +33233,7 @@
   "verifieLe": "2026-11-13"
  },
  {
+  "id": "12-curieres-brasserie-du-cantou",
   "n": "Brasserie du Cantou",
   "c": "Curières",
   "d": "12",
@@ -32407,6 +33256,7 @@
   }
  },
  {
+  "id": "30-cornillon-la-grande-casserole",
   "n": "La Grande Casserole",
   "c": "Cornillon",
   "d": "30",
@@ -32460,6 +33310,7 @@
   ]
  },
  {
+  "id": "30-beaucaire-brasserie-artisanale-de-beaucaire",
   "n": "Brasserie Artisanale de Beaucaire",
   "c": "Beaucaire",
   "d": "30",
@@ -32482,6 +33333,7 @@
   }
  },
  {
+  "id": "30-sommieres-brasserie-des-garrigues",
   "n": "Brasserie des Garrigues",
   "c": "Sommières",
   "d": "30",
@@ -32583,6 +33435,7 @@
   ]
  },
  {
+  "id": "30-bouillargues-la-barbaude",
   "n": "La Barbaude",
   "c": "Bouillargues",
   "d": "30",
@@ -32618,6 +33471,7 @@
   ]
  },
  {
+  "id": "30-mejannes-les-ales-brasserie-artisanale-meduz",
   "n": "Brasserie artisanale Meduz",
   "c": "Méjannes-lès-Alès",
   "d": "30",
@@ -32677,6 +33531,7 @@
   ]
  },
  {
+  "id": "30-ribaute-les-tavernes-brasserie-triple-a",
   "n": "Brasserie Triple A",
   "c": "Ribaute-les-Tavernes",
   "d": "30",
@@ -32699,6 +33554,7 @@
   }
  },
  {
+  "id": "30-saint-gervais-brasserie-etienne",
   "n": "Brasserie Étienne",
   "c": "Saint-Gervais",
   "d": "30",
@@ -32720,6 +33576,7 @@
   }
  },
  {
+  "id": "30-besseges-la-casa-bieres",
   "n": "La Casa'Bières",
   "c": "Bessèges",
   "d": "30",
@@ -32741,6 +33598,7 @@
   }
  },
  {
+  "id": "30-aveze-brasserie-artisanale-d-aveze",
   "n": "Brasserie artisanale d'Avèze",
   "c": "Avèze",
   "d": "30",
@@ -32782,6 +33640,7 @@
   ]
  },
  {
+  "id": "30-ales-brasserie-nova-celeste",
   "n": "Brasserie Nova Céleste",
   "c": "Alès",
   "d": "30",
@@ -32816,6 +33675,7 @@
   ]
  },
  {
+  "id": "30-domazan-brasserie-chimanta",
   "n": "Brasserie Chimantá",
   "c": "Domazan",
   "d": "30",
@@ -32876,6 +33736,7 @@
   ]
  },
  {
+  "id": "30-la-grand-combe-brasserie-la-frenetik",
   "n": "Brasserie La Frénétik'",
   "c": "La Grand-Combe",
   "d": "30",
@@ -32892,6 +33753,7 @@
   "verifieLe": "2026-11-16"
  },
  {
+  "id": "30-saint-jean-du-gard-brasserie-borgne",
   "n": "Brasserie Borgne",
   "c": "Saint-Jean-du-Gard",
   "d": "30",
@@ -32914,6 +33776,7 @@
   }
  },
  {
+  "id": "30-sabran-brasserie-basty",
   "n": "Brasserie Basty",
   "c": "Sabran",
   "d": "30",
@@ -32936,6 +33799,7 @@
   }
  },
  {
+  "id": "31-plaisance-du-touch-hoppycampe",
   "n": "Hoppycampe",
   "c": "Plaisance-du-Touch",
   "d": "31",
@@ -32958,6 +33822,7 @@
   }
  },
  {
+  "id": "31-bagneres-de-luchon-brasserie-du-venasque",
   "n": "Brasserie du Vénasque",
   "c": "Bagnères-de-Luchon",
   "d": "31",
@@ -32980,6 +33845,7 @@
   }
  },
  {
+  "id": "31-muret-le-veilleur-de-bieres",
   "n": "Le Veilleur de bières",
   "c": "Muret",
   "d": "31",
@@ -33001,6 +33867,7 @@
   }
  },
  {
+  "id": "31-castagnede-microbrasserie-casthis",
   "n": "Microbrasserie Casthis",
   "c": "Castagnède",
   "d": "31",
@@ -33022,6 +33889,7 @@
   }
  },
  {
+  "id": "31-montrabe-brasserie-du-midi",
   "n": "Brasserie du Midi",
   "c": "Montrabé",
   "d": "31",
@@ -33075,6 +33943,7 @@
   ]
  },
  {
+  "id": "31-pointis-inard-brasserie-moehau",
   "n": "Brasserie Moehau",
   "c": "Pointis-Inard",
   "d": "31",
@@ -33096,6 +33965,7 @@
   }
  },
  {
+  "id": "31-toulouse-brasserie-caporal",
   "n": "Brasserie Caporal",
   "c": "Toulouse",
   "d": "31",
@@ -33206,6 +34076,7 @@
   ]
  },
  {
+  "id": "31-aurignac-aurignac-ale",
   "n": "Aurignac Ale",
   "c": "Aurignac",
   "d": "31",
@@ -33222,6 +34093,7 @@
   "verifieLe": "2026-11-18"
  },
  {
+  "id": "31-launac-brasserie-ticat",
   "n": "Brasserie Ticat",
   "c": "Launac",
   "d": "31",
@@ -33253,6 +34125,7 @@
   }
  },
  {
+  "id": "31-lahage-brasserie-du-court-circuit",
   "n": "Brasserie du Court-Circuit",
   "c": "Lahage",
   "d": "31",
@@ -33274,6 +34147,7 @@
   }
  },
  {
+  "id": "31-puydaniel-brasserie-du-sechoir",
   "n": "Brasserie du Séchoir",
   "c": "Puydaniel",
   "d": "31",
@@ -33311,6 +34185,7 @@
   }
  },
  {
+  "id": "31-toulouse-la-brasserie-du-levant",
   "n": "La Brasserie du Levant",
   "c": "Toulouse",
   "d": "31",
@@ -33363,6 +34238,7 @@
   ]
  },
  {
+  "id": "31-boulogne-sur-gesse-brasserie-la-binette",
   "n": "Brasserie La Binette",
   "c": "Boulogne-sur-Gesse",
   "d": "31",
@@ -33379,6 +34255,7 @@
   "verifieLe": "2026-11-18"
  },
  {
+  "id": "31-berat-la-bierataise",
   "n": "La Bierataise",
   "c": "Bérat",
   "d": "31",
@@ -33432,6 +34309,7 @@
   ]
  },
  {
+  "id": "32-auch-brasserie-d-augusta",
   "n": "Brasserie d'Augusta",
   "c": "Auch",
   "d": "32",
@@ -33448,6 +34326,7 @@
   "verifieLe": "2026-11-19"
  },
  {
+  "id": "32-pujaudran-la-braxeenne",
   "n": "La Braxéenne",
   "c": "Pujaudran",
   "d": "32",
@@ -33470,6 +34349,7 @@
   }
  },
  {
+  "id": "32-gimont-jean-brasse",
   "n": "Jean Brasse",
   "c": "Gimont",
   "d": "32",
@@ -33492,6 +34372,7 @@
   }
  },
  {
+  "id": "34-vendargues-fauve-craft-biere",
   "n": "Fauve Craft Bière",
   "c": "Vendargues",
   "d": "34",
@@ -33550,6 +34431,7 @@
   ]
  },
  {
+  "id": "34-montpellier-la-matce",
   "n": "La MatCé",
   "c": "Montpellier",
   "d": "34",
@@ -33571,6 +34453,7 @@
   }
  },
  {
+  "id": "34-beziers-la-gorge-fraiche",
   "n": "La Gorge Fraîche",
   "c": "Béziers",
   "d": "34",
@@ -33593,6 +34476,7 @@
   }
  },
  {
+  "id": "34-montpellier-brasserie-le-detour",
   "n": "Brasserie Le Détour",
   "c": "Montpellier",
   "d": "34",
@@ -33614,6 +34498,7 @@
   }
  },
  {
+  "id": "34-montblanc-brasserie-kiss-wing",
   "n": "Brasserie Kiss'Wing",
   "c": "Montblanc",
   "d": "34",
@@ -33636,6 +34521,7 @@
   }
  },
  {
+  "id": "34-agde-brasserie-brescou",
   "n": "Brasserie Brescou",
   "c": "Agde",
   "d": "34",
@@ -33658,6 +34544,7 @@
   }
  },
  {
+  "id": "34-castelnau-le-lez-zoobrew",
   "n": "ZooBrew",
   "c": "Castelnau-le-Lez",
   "d": "34",
@@ -33680,6 +34567,7 @@
   }
  },
  {
+  "id": "34-sete-brasserie-la-singuliere",
   "n": "Brasserie La Singulière",
   "c": "Sète",
   "d": "34",
@@ -33738,6 +34626,7 @@
   ]
  },
  {
+  "id": "34-entre-vignes-brasserie-du-petit-caboulot",
   "n": "Brasserie du Petit Caboulot",
   "c": "Entre-Vignes",
   "d": "34",
@@ -33789,6 +34678,7 @@
   ]
  },
  {
+  "id": "34-saint-vincent-d-olargues-brasserie-de-raspailhac",
   "n": "Brasserie de Raspailhac",
   "c": "Saint-Vincent-d'Olargues",
   "d": "34",
@@ -33810,6 +34700,7 @@
   }
  },
  {
+  "id": "34-saint-clement-de-riviere-la-brasserie-du-lez",
   "n": "La Brasserie du Lez",
   "c": "Saint-Clément-de-Rivière",
   "d": "34",
@@ -33832,6 +34723,7 @@
   }
  },
  {
+  "id": "34-bedarieux-la-brasserie-des-aucels",
   "n": "La Brasserie des Aucels",
   "c": "Bédarieux",
   "d": "34",
@@ -33854,6 +34746,7 @@
   }
  },
  {
+  "id": "34-laverune-brasserie-la-malpolon",
   "n": "Brasserie La Malpolon",
   "c": "Lavérune",
   "d": "34",
@@ -33942,6 +34835,7 @@
   ]
  },
  {
+  "id": "34-beziers-toria",
   "n": "Toria",
   "c": "Béziers",
   "d": "34",
@@ -33964,6 +34858,7 @@
   }
  },
  {
+  "id": "34-la-vacquerie-et-saint-martin-de-castries-brasserie-la-vacqueroise",
   "n": "Brasserie La Vacqueroise",
   "c": "La Vacquerie-et-Saint-Martin-de-Castries",
   "d": "34",
@@ -33980,6 +34875,7 @@
   "verifieLe": "2026-11-20"
  },
  {
+  "id": "34-vendemian-la-biere-du-docteur",
   "n": "La Bière du Docteur",
   "c": "Vendémian",
   "d": "34",
@@ -34002,6 +34898,7 @@
   }
  },
  {
+  "id": "34-brissac-brasserie-de-la-seranne",
   "n": "Brasserie de la Séranne",
   "c": "Brissac",
   "d": "34",
@@ -34024,6 +34921,7 @@
   }
  },
  {
+  "id": "34-montpeyroux-brasserie-baudille",
   "n": "Brasserie Baudille",
   "c": "Montpeyroux",
   "d": "34",
@@ -34040,6 +34938,7 @@
   "verifieLe": "2026-11-20"
  },
  {
+  "id": "34-capestang-brasserie-oppidum",
   "n": "Brasserie Oppidum",
   "c": "Capestang",
   "d": "34",
@@ -34056,6 +34955,7 @@
   "verifieLe": "2026-11-20"
  },
  {
+  "id": "34-lodeve-brasserie-lodeva",
   "n": "Brasserie Lodèva",
   "c": "Lodève",
   "d": "34",
@@ -34072,6 +34972,7 @@
   "verifieLe": "2026-11-20"
  },
  {
+  "id": "34-montpellier-somi",
   "n": "SOMI",
   "c": "Montpellier",
   "d": "34",
@@ -34168,6 +35069,7 @@
   ]
  },
  {
+  "id": "34-saint-guilhem-le-desert-brasserie-lasarde",
   "n": "Brasserie Làsarde",
   "c": "Saint-Guilhem-le-Désert",
   "d": "34",
@@ -34184,6 +35086,7 @@
   "verifieLe": "2026-11-20"
  },
  {
+  "id": "34-beziers-brasserie-alaryk",
   "n": "Brasserie Alaryk",
   "c": "Béziers",
   "d": "34",
@@ -34206,6 +35109,7 @@
   }
  },
  {
+  "id": "34-le-puech-brasserie-des-ruffes",
   "n": "Brasserie des Ruffes",
   "c": "Le Puech",
   "d": "34",
@@ -34228,6 +35132,7 @@
   }
  },
  {
+  "id": "46-fontanes-brasserie-artisanale-ratz",
   "n": "Brasserie Artisanale Ratz",
   "c": "Fontanes",
   "d": "46",
@@ -34344,6 +35249,7 @@
   ]
  },
  {
+  "id": "46-cahors-zymotik",
   "n": "Zymotik",
   "c": "Cahors",
   "d": "46",
@@ -34378,6 +35284,7 @@
   ]
  },
  {
+  "id": "46-martel-les-bieres-de-julien",
   "n": "Les Bières de Julien",
   "c": "Martel",
   "d": "46",
@@ -34414,6 +35321,7 @@
   ]
  },
  {
+  "id": "46-luzech-brasserie-les-acolytes",
   "n": "Brasserie Les Acolytes",
   "c": "Luzech",
   "d": "46",
@@ -34435,6 +35343,7 @@
   }
  },
  {
+  "id": "46-concores-brasserie-malt-o-vadrouille",
   "n": "Brasserie Malt'O'Vadrouille",
   "c": "Concorès",
   "d": "46",
@@ -34457,6 +35366,7 @@
   }
  },
  {
+  "id": "46-cajarc-biere-kos-mas-du-verdier",
   "n": "Bière KOS – Mas du Verdier",
   "c": "Cajarc",
   "d": "46",
@@ -34479,6 +35389,7 @@
   }
  },
  {
+  "id": "46-assier-buvett",
   "n": "Buvett",
   "c": "Assier",
   "d": "46",
@@ -34495,6 +35406,7 @@
   "verifieLe": "2026-11-22"
  },
  {
+  "id": "48-cans-et-cevennes-brasserie-du-tarnon",
   "n": "Brasserie du Tarnon",
   "c": "Cans et Cévennes",
   "d": "48",
@@ -34528,6 +35440,7 @@
   "verifieLe": "2026-11-23"
  },
  {
+  "id": "48-mende-brasserie-de-lozere-la-48",
   "n": "Brasserie de Lozère - La 48",
   "c": "Mende",
   "d": "48",
@@ -34549,6 +35462,7 @@
   }
  },
  {
+  "id": "48-gatuzieres-les-brasseurs-de-la-jonte",
   "n": "Les Brasseurs de la Jonte",
   "c": "Gatuzières",
   "d": "48",
@@ -34700,6 +35614,7 @@
   ]
  },
  {
+  "id": "48-saint-chely-d-apcher-brasserie-de-la-naine",
   "n": "Brasserie de la Naine",
   "c": "Saint-Chély-d'Apcher",
   "d": "48",
@@ -34779,6 +35694,7 @@
   ]
  },
  {
+  "id": "48-saint-julien-des-points-brasserie-cevenole-pbc",
   "n": "Brasserie Cévenole PBC",
   "c": "Saint-Julien-des-Points",
   "d": "48",
@@ -34800,6 +35716,7 @@
   }
  },
  {
+  "id": "48-langogne-brasserie-de-rocles",
   "n": "Brasserie de Rocles",
   "c": "Langogne",
   "d": "48",
@@ -34871,6 +35788,7 @@
   ]
  },
  {
+  "id": "48-nasbinals-brasserie-de-nasbinals",
   "n": "Brasserie de Nasbinals",
   "c": "Nasbinals",
   "d": "48",
@@ -34887,6 +35805,7 @@
   "verifieLe": "2026-11-23"
  },
  {
+  "id": "65-semeac-la-brasserie-du-pepere",
   "n": "La Brasserie du Pépère",
   "c": "Séméac",
   "d": "65",
@@ -34903,6 +35822,7 @@
   "verifieLe": "2026-11-23"
  },
  {
+  "id": "65-arreau-brasserie-l-aoucataise",
   "n": "Brasserie L'Aoucataise",
   "c": "Arreau",
   "d": "65",
@@ -34976,6 +35896,7 @@
   ]
  },
  {
+  "id": "65-saint-laurent-de-neste-brasserie-des-pics",
   "n": "Brasserie des Pics",
   "c": "Saint-Laurent-de-Neste",
   "d": "65",
@@ -35019,6 +35940,7 @@
   }
  },
  {
+  "id": "65-argeles-gazost-brasserie-du-pays-des-gaves",
   "n": "Brasserie du Pays des Gaves",
   "c": "Argelès-Gazost",
   "d": "65",
@@ -35090,6 +36012,7 @@
   ]
  },
  {
+  "id": "65-ibos-la-meridienne",
   "n": "La Méridienne",
   "c": "Ibos",
   "d": "65",
@@ -35124,6 +36047,7 @@
   }
  },
  {
+  "id": "65-sassis-brasserie-du-pays-toy",
   "n": "Brasserie du Pays Toy",
   "c": "Sassis",
   "d": "65",
@@ -35206,6 +36130,7 @@
   ]
  },
  {
+  "id": "65-bagneres-de-bigorre-les-brasseurs-de-l-adour",
   "n": "Les Brasseurs de l'Adour",
   "c": "Bagnères-de-Bigorre",
   "d": "65",
@@ -35270,6 +36195,7 @@
   ]
  },
  {
+  "id": "66-ceret-cap-d-ona",
   "n": "Cap d'Ona",
   "c": "Céret",
   "d": "66",
@@ -35361,6 +36287,7 @@
   ]
  },
  {
+  "id": "66-bages-l-atelier-gabriel",
   "n": "L'Atelier Gabriel",
   "c": "Bages",
   "d": "66",
@@ -35377,6 +36304,7 @@
   "verifieLe": "2026-11-24"
  },
  {
+  "id": "66-le-soler-brasserie-rull-la-biere-du-canigou",
   "n": "Brasserie Rull (La Bière du Canigou)",
   "c": "Le Soler",
   "d": "66",
@@ -35399,6 +36327,7 @@
   }
  },
  {
+  "id": "66-saint-andre-brasserie-la-canya",
   "n": "Brasserie La Canya",
   "c": "Saint-André",
   "d": "66",
@@ -35415,6 +36344,7 @@
   "verifieLe": "2026-11-24"
  },
  {
+  "id": "66-palau-de-cerdagne-brasserie-pyreneiste",
   "n": "Brasserie Pyrénéiste",
   "c": "Palau-de-Cerdagne",
   "d": "66",
@@ -35437,6 +36367,7 @@
   }
  },
  {
+  "id": "81-garrigues-brasserie-tanis",
   "n": "Brasserie Tanis",
   "c": "Garrigues",
   "d": "81",
@@ -35475,6 +36406,7 @@
   }
  },
  {
+  "id": "81-le-bez-brasserie-du-sidobre",
   "n": "Brasserie du Sidobre",
   "c": "Le Bez",
   "d": "81",
@@ -35491,6 +36423,7 @@
   "verifieLe": "2026-11-25"
  },
  {
+  "id": "81-beauvais-sur-tescou-brasserie-oxit",
   "n": "Brasserie Oxit",
   "c": "Beauvais-sur-Tescou",
   "d": "81",
@@ -35512,6 +36445,7 @@
   }
  },
  {
+  "id": "81-albi-brasserie-margot",
   "n": "Brasserie Margot",
   "c": "Albi",
   "d": "81",
@@ -35533,6 +36467,7 @@
   }
  },
  {
+  "id": "81-soual-eighty-one-brewing",
   "n": "Eighty One Brewing",
   "c": "Soual",
   "d": "81",
@@ -35568,6 +36503,7 @@
   }
  },
  {
+  "id": "81-peyregoux-sabotage",
   "n": "Sabotage",
   "c": "Peyregoux",
   "d": "81",
@@ -35589,6 +36525,7 @@
   }
  },
  {
+  "id": "81-castres-burtonian-beers",
   "n": "Burtonian Beers",
   "c": "Castres",
   "d": "81",
@@ -35614,6 +36551,7 @@
   "verifieLe": "2026-11-25"
  },
  {
+  "id": "81-livers-cazelles-brasserie-auros",
   "n": "Brasserie Auros",
   "c": "Livers-Cazelles",
   "d": "81",
@@ -35636,6 +36574,7 @@
   }
  },
  {
+  "id": "81-gaillac-la-berlue",
   "n": "La Berlue",
   "c": "Gaillac",
   "d": "81",
@@ -35695,6 +36634,7 @@
   ]
  },
  {
+  "id": "81-montredon-labessonnie-microbrasserie-la-planque",
   "n": "Microbrasserie La Planque",
   "c": "Montredon-Labessonnié",
   "d": "81",
@@ -35711,6 +36651,7 @@
   "verifieLe": "2026-11-25"
  },
  {
+  "id": "81-albi-la-travee",
   "n": "La Travée",
   "c": "Albi",
   "d": "81",
@@ -35733,6 +36674,7 @@
   }
  },
  {
+  "id": "82-montauban-la-sun-microbrasserie",
   "n": "La Sun Microbrasserie",
   "c": "Montauban",
   "d": "82",
@@ -35749,6 +36691,7 @@
   "verifieLe": "2026-11-27"
  },
  {
+  "id": "82-montauban-iron",
   "n": "Iron",
   "c": "Montauban",
   "d": "82",
@@ -35808,6 +36751,7 @@
   ]
  },
  {
+  "id": "82-bressols-brasserie-oc-ale",
   "n": "Brasserie Oc'Ale",
   "c": "Bressols",
   "d": "82",
@@ -35839,6 +36783,7 @@
   }
  },
  {
+  "id": "82-montauban-abracada-brasserie",
   "n": "Abracada'Brasserie",
   "c": "Montauban",
   "d": "82",
@@ -35855,6 +36800,7 @@
   "verifieLe": "2026-11-27"
  },
  {
+  "id": "82-parisot-brasserie-baltringue",
   "n": "Brasserie Baltringue",
   "c": "Parisot",
   "d": "82",
@@ -35876,6 +36822,7 @@
   }
  },
  {
+  "id": "82-caylus-la-cabane",
   "n": "La Cabane",
   "c": "Caylus",
   "d": "82",
@@ -35898,6 +36845,7 @@
   }
  },
  {
+  "id": "82-bouillac-brasserie-escumosa-domaine-de-la-tucayne",
   "n": "Brasserie Escumosa (Domaine de la Tucayne)",
   "c": "Bouillac",
   "d": "82",
@@ -35948,6 +36896,7 @@
   ]
  },
  {
+  "id": "82-grisolles-brasserie-barbarossa",
   "n": "Brasserie Barbarossa",
   "c": "Grisolles",
   "d": "82",
@@ -36006,6 +36955,7 @@
   ]
  },
  {
+  "id": "82-campsas-hopduck-brewery",
   "n": "HopDuck Brewery",
   "c": "Campsas",
   "d": "82",
@@ -36048,6 +36998,7 @@
   }
  },
  {
+  "id": "39-balanod-brasserie-la-perle-noire",
   "n": "Brasserie la Perle Noire",
   "c": "Balanod",
   "d": "39",
@@ -36069,6 +37020,7 @@
   }
  },
  {
+  "id": "74-allinges-brasserie-artisanale-du-leman",
   "n": "Brasserie Artisanale du Léman",
   "c": "Allinges",
   "d": "74",
@@ -36151,6 +37103,7 @@
   ]
  },
  {
+  "id": "59-hem-brasserie-les-tours-du-malt",
   "n": "Brasserie Les Tours du Malt",
   "c": "Hem",
   "d": "59",
@@ -36192,6 +37145,7 @@
   ]
  },
  {
+  "id": "93-saint-denis-demory-paris",
   "n": "Demory Paris",
   "c": "Saint-Denis",
   "d": "93",
@@ -36213,6 +37167,7 @@
   }
  },
  {
+  "id": "94-champigny-sur-marne-brasserie-925",
   "n": "Brasserie 925",
   "c": "Champigny-sur-Marne",
   "d": "94",
@@ -36234,6 +37189,7 @@
   }
  },
  {
+  "id": "78-maule-brasserie-distrikt",
   "n": "Brasserie Distrikt",
   "c": "Maule",
   "d": "78",
@@ -36332,6 +37288,7 @@
   ]
  },
  {
+  "id": "78-acheres-brasserie-respekt",
   "n": "Brasserie Respekt",
   "c": "Achères",
   "d": "78",
@@ -36373,6 +37330,7 @@
   ]
  },
  {
+  "id": "77-vaux-sur-lunain-crazy-hops",
   "n": "Crazy Hops",
   "c": "Vaux-sur-Lunain",
   "d": "77",
@@ -36396,6 +37354,7 @@
   }
  },
  {
+  "id": "77-magny-le-hongre-microbrasserie-second-degre",
   "n": "Microbrasserie Second Degré",
   "c": "Magny-le-Hongre",
   "d": "77",
@@ -36465,6 +37424,7 @@
   ]
  },
  {
+  "id": "62-tardinghen-brasserie-des-2-caps",
   "n": "Brasserie des 2 Caps",
   "c": "Tardinghen",
   "d": "62",
@@ -36487,6 +37447,7 @@
   }
  },
  {
+  "id": "62-haisnes-brasserie-artesienne",
   "n": "Brasserie Artésienne",
   "c": "Haisnes",
   "d": "62",
@@ -36509,6 +37470,7 @@
   }
  },
  {
+  "id": "62-wimereux-la-brasserie-du-goulot",
   "n": "La Brasserie du Goulot",
   "c": "Wimereux",
   "d": "62",
@@ -36566,6 +37528,7 @@
   ]
  },
  {
+  "id": "62-gavrelle-brasserie-paysanne-de-l-artois",
   "n": "Brasserie Paysanne de l'Artois",
   "c": "Gavrelle",
   "d": "62",
@@ -36582,6 +37545,7 @@
   "verifieLe": "2026-12-12"
  },
  {
+  "id": "60-trumilly-brasserie-st-rieul",
   "n": "Brasserie St Rieul",
   "c": "Trumilly",
   "d": "60",
@@ -36628,6 +37592,7 @@
   ]
  },
  {
+  "id": "08-signy-l-abbaye-signy-biere-d-abbaye",
   "n": "Signy Bière d'Abbaye",
   "c": "Signy-l'Abbaye",
   "d": "08",
@@ -36678,6 +37643,7 @@
   ]
  },
  {
+  "id": "08-bergnicourt-la-margoulette",
   "n": "La Margoulette",
   "c": "Bergnicourt",
   "d": "08",
@@ -36733,6 +37699,7 @@
   ]
  },
  {
+  "id": "51-cormontreuil-la-bouquine",
   "n": "La Bouquine",
   "c": "Cormontreuil",
   "d": "51",
@@ -36784,6 +37751,7 @@
   ]
  },
  {
+  "id": "54-pont-a-mousson-les-brasseurs-de-lorraine",
   "n": "Les Brasseurs de Lorraine",
   "c": "Pont-à-Mousson",
   "d": "54",
@@ -36805,6 +37773,7 @@
   }
  },
  {
+  "id": "54-nomeny-micro-brasserie-mathur",
   "n": "Micro Brasserie Mathur",
   "c": "Nomeny",
   "d": "54",
@@ -36821,6 +37790,7 @@
   "verifieLe": "2026-12-21"
  },
  {
+  "id": "55-milly-sur-bradon-brasserie-la-dunoise",
   "n": "Brasserie La Dunoise",
   "c": "Milly-sur-Bradon",
   "d": "55",
@@ -36874,6 +37844,7 @@
   }
  },
  {
+  "id": "57-rodemack-brasserie-artisanale-de-rodemack",
   "n": "Brasserie Artisanale de Rodemack",
   "c": "Rodemack",
   "d": "57",
@@ -36911,6 +37882,7 @@
   }
  },
  {
+  "id": "57-vatimont-brasserie-artisanale-yook-beer",
   "n": "Brasserie artisanale Yook Beer",
   "c": "Vatimont",
   "d": "57",
@@ -36927,6 +37899,7 @@
   "verifieLe": "2026-12-24"
  },
  {
+  "id": "57-norroy-le-veneur-brasserie-rich-mousse",
   "n": "Brasserie Rich'Mousse",
   "c": "Norroy-le-Veneur",
   "d": "57",
@@ -37000,6 +37973,7 @@
   }
  },
  {
+  "id": "67-hochfelden-brasserie-meteor",
   "n": "Brasserie Meteor",
   "c": "Hochfelden",
   "d": "67",
@@ -37067,6 +38041,7 @@
   }
  },
  {
+  "id": "67-wingersheim-les-quatre-bans-brasserie-la-houblonniere",
   "n": "Brasserie La Houblonnière",
   "c": "Wingersheim les Quatre Bans",
   "d": "67",
@@ -37153,6 +38128,7 @@
   ]
  },
  {
+  "id": "68-oltingue-brasserie-du-reservoir",
   "n": "Brasserie du Réservoir",
   "c": "Oltingue",
   "d": "68",
@@ -37221,6 +38197,7 @@
   ]
  },
  {
+  "id": "68-bourbach-le-bas-brasserie-nagala",
   "n": "Brasserie Nagala",
   "c": "Bourbach-le-Bas",
   "d": "68",
@@ -37312,6 +38289,7 @@
   ]
  },
  {
+  "id": "68-bollwiller-brasserie-du-vallon",
   "n": "Brasserie du Vallon",
   "c": "Bollwiller",
   "d": "68",

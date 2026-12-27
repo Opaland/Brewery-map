@@ -99,7 +99,7 @@ function article(b: Brasserie): string {
     `<p><strong>${titreNote} :</strong> ${echapper(b.note)}</p>`,
     `<p class="douce">${b.verifieLe === undefined ? 'Date de vérification non renseignée' : `Vérifiée le ${echapper(libelleVerification(b.verifieLe))}`}${
       b.src === '' ? '' : ` · <a href="${echapper(b.src)}" rel="noopener nofollow">Source</a>`
-    } · <a href="../../${echapper(cheminDeBrasserie(b.n))}">Sa page</a></p>`,
+    } · <a href="../../${echapper(cheminDeBrasserie(b))}">Sa page</a></p>`,
   ]
   return `<article>\n${lignes.filter((l) => l !== '').join('\n')}\n</article>`
 }
@@ -209,7 +209,7 @@ function pageDuDepartement(code: string, fiches: readonly Brasserie[]): Page {
               itemListElement: etablies.map((b, i) => ({
                 '@type': 'ListItem',
                 position: i + 1,
-                item: { '@type': 'Brewery', name: b.n, address: b.addr, url: `${ORIGINE_PUBLIEE}${cheminDeBrasserie(b.n)}` },
+                item: { '@type': 'Brewery', name: b.n, address: b.addr, url: `${ORIGINE_PUBLIEE}${cheminDeBrasserie(b)}` },
               })),
             },
           }),
@@ -259,7 +259,7 @@ export function pagesDepartements(fiches: readonly Brasserie[]): Page[] {
     // Les données ouvertes (S408).
     { loc: `${ORIGINE_PUBLIEE}${DOSSIER_DES_DONNEES}/`, date: dateDesDonnees(fiches) },
     // Une page par fiche (S411), fermées comprises : leur page le dit.
-    ...fiches.map((b) => ({ loc: `${ORIGINE_PUBLIEE}${cheminDeBrasserie(b.n)}`, date: b.verifieLe })),
+    ...fiches.map((b) => ({ loc: `${ORIGINE_PUBLIEE}${cheminDeBrasserie(b)}`, date: b.verifieLe })),
   ]
   const plan = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
