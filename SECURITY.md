@@ -22,3 +22,23 @@ page piégée dans une issue ou une PR.
   (0 requête sur 215, géolocalisation simulée).
 - Les liens qui partent dans la page sont filtrés par leur protocole
   (`lienSchema`, `src/core/schema.ts`) : `tests/unit/schema.test.ts`.
+
+## Vérifier que la page publiée vient de ce dépôt
+
+À chaque publication, la CI pose à côté de la page :
+
+- `SHA256SUMS`, l'empreinte de chaque fichier servi ;
+- `build.json`, le commit, la date, le run et l'empreinte de `SHA256SUMS`.
+
+Depuis un dossier vide :
+
+```bash
+base=https://opaland.github.io/Brewery-map
+curl -sO $base/build.json -sO $base/SHA256SUMS
+curl -sO $base/index.html && grep ' index.html$' SHA256SUMS | sha256sum -c -
+```
+
+On peut aussi construire le commit nommé (`npm ci && npm run build`) et
+comparer. Ce ne sont pas des signatures : qui publierait une autre page
+publierait aussi ses empreintes. L'attestation de provenance reste à faire
+(issue #277).

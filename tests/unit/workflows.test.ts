@@ -370,3 +370,12 @@ describe.each(REFUS_DE_PR)('S388 (#322) : quand GitHub refuse la PR de $fichier,
     expect(resume).toContain(`compare/main...${branche}?expand=1`)
   })
 })
+
+describe('S722 (#277) : les empreintes partent avec la page', () => {
+  it('la porte les écrit avant de publier dist/', () => {
+    const ci = readFileSync('.github/workflows/ci.yml', 'utf8')
+    const ecrites = ci.indexOf('npx tsx outils/empreintes.ts dist')
+    expect(ecrites).toBeGreaterThan(-1)
+    expect(ecrites).toBeLessThan(ci.indexOf('actions/upload-pages-artifact'))
+  })
+})

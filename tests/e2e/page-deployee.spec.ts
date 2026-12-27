@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { POLITIQUE } from '../../build/csp'
+import { sha256 } from '../../outils/empreintes'
 import { expect, test } from './position'
 import { absentsDuCache, promessePrecache } from './precache'
 import { ouvrirRepliFinal, sansTuiles, versLaCarte } from './reseau'
@@ -41,6 +42,27 @@ test.describe('la page publiée', () => {
         { timeout: 120_000, intervals: [5_000] },
       )
       .toBe(empreinte)
+  })
+
+  // S722 (#277) : ce qui est servi est ce que la CI a mesuré.
+  test('porte son commit, et les empreintes de ce qu’elle sert', async ({ request }) => {
+    test.skip(!PUBLIEE, 'MOUSSE_URL non défini : aucune page publiée à comparer')
+    const lire = async (chemin: string) => {
+      const r = await request.get(new URL(`${chemin}?v=${String(Date.now())}`, URL_SONDEE).toString())
+      expect(r.status(), chemin).toBe(200)
+      return r.body()
+    }
+    const build = JSON.parse((await lire('build.json')).toString()) as { commit: string; sha256sums: string }
+    const commit = process.env['GITHUB_SHA'] ?? ''
+    if (process.env['CI'] !== undefined) expect(commit).not.toBe('')
+    if (commit !== '') expect(build.commit).toBe(commit)
+    const sommes = await lire('SHA256SUMS')
+    expect(sha256(sommes)).toBe(build.sha256sums)
+    const parFichier = new Map(sommes.toString().trim().split('\n').map((l) => l.split('  ').reverse() as [string, string]))
+    const accueil = (await lire('index.html')).toString()
+    const scripts = [...accueil.matchAll(/(?:src|href)="\.\/(assets\/[^"]+\.(?:js|css))"/g)].map((m) => m[1])
+    expect(scripts.length).toBeGreaterThan(1)
+    for (const chemin of ['index.html', 'sw.js', ...scripts]) expect(sha256(await lire(chemin)), chemin).toBe(parFichier.get(chemin))
   })
 
   test('répond, monte, et ne perd aucun asset', async ({ page }) => {
