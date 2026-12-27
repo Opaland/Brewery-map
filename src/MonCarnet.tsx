@@ -1,14 +1,20 @@
 import type { ReactNode, RefObject } from 'react'
-import type { EntreeDuCarnet } from './core/carnet'
+import { resumeDuCarnet, type EntreeDuCarnet } from './core/carnet'
 import { t } from './i18n'
 import { Icone } from './Icone'
-import { libelleVerification } from './core/fiche'
+import { formaterDistance } from './core/distance'
+import { horairesALireEnFiche, libelleVerification } from './core/fiche'
+import { etatDeLaLigne } from './core/horaires'
+import { useMinute } from './crochets'
 import { CATEGORIES } from './core/categories'
+import type { Brasserie } from './core/schema'
 
 interface Props {
   entrees: readonly EntreeDuCarnet[]
   /** Faux tant que toutes les fiches ne sont pas arrivées : le carnet ne se dit pas vide trop tôt. */
   pret: boolean
+  /** Le départ choisi, en mots ; absent, aucune distance n'est dite (S502). */
+  depart?: string | undefined
   /** Ouvre la fiche dans la liste. */
   onVoir: (nom: string) => void
   titre: RefObject<HTMLHeadingElement>
@@ -18,11 +24,23 @@ interface Props {
   children: ReactNode
 }
 
+/** L'état du moment, avec les mots de la liste (S502) ; rien quand la fiche n'en dit rien. */
+function Etat({ fiche, instant }: { fiche: Brasserie; instant: Date }) {
+  const etat = etatDeLaLigne(fiche, instant) ?? (horairesALireEnFiche(fiche) ? t('Horaires à lire dans la fiche') : undefined)
+  if (etat === undefined) return null
+  return (
+    <p className="ligne-ouvert" data-testid="carnet-etat">
+      {etat}
+    </p>
+  )
+}
+
 /**
  * L'écran « Mon carnet » (S495, #342) : ce que la personne a gardé, relu d'un
  * coup, sans rouvrir chaque fiche. Tout vient de l'appareil ; rien ne part.
  */
-export function MonCarnet({ entrees, pret, onVoir, titre, onListe, children }: Props) {
+export function MonCarnet({ entrees, pret, depart, onVoir, titre, onListe, children }: Props) {
+  const instant = useMinute()
   return (
     <section className="carnet" aria-labelledby="titre-carnet" data-testid="mon-carnet">
       <h2 id="titre-carnet" tabIndex={-1} ref={titre}>
@@ -42,19 +60,46 @@ export function MonCarnet({ entrees, pret, onVoir, titre, onListe, children }: P
           )}
         </p>
       ) : (
+        <>
+        <p className="champ-aide carnet-resume" data-testid="carnet-resume">
+          {resumeDuCarnet(entrees, depart)}
+        </p>
         <ul className="carnet-liste" data-testid="carnet-liste" aria-labelledby="titre-carnet">
           {entrees.map((e) => (
-            <li key={e.nom} className="carnet-entree" data-testid="carnet-entree">
-              <h3>{e.nom}</h3>
-              <p className="ligne-lieu">
-                {e.commune} ({e.departement})
-              </p>
+            <li key={e.fiche.n} className="carnet-entree" data-testid="carnet-entree">
+              <div className="carnet-tete">
+                <div className="carnet-qui">
+                  <h3>{e.fiche.n}</h3>
+                  <p className="ligne-lieu">
+                    {e.fiche.c} ({e.fiche.d})
+                    {e.km !== undefined && (
+                      <>
+                        {' '}
+                        · <span className="ligne-distance" data-testid="carnet-distance">{formaterDistance(e.km)}</span>
+                      </>
+                    )}
+                  </p>
+                </div>
+                <div className="depart-actions">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      onVoir(e.fiche.n)
+                    }}
+                    data-testid="carnet-voir"
+                    aria-label={t('Voir la fiche de {nom}', { nom: e.fiche.n })}
+                  >
+                    {t('Voir la fiche')}
+                  </button>
+                </div>
+              </div>
+              <Etat fiche={e.fiche} instant={instant} />
               <p className="carnet-accueil" data-testid="carnet-accueil">
-                <span className={`badge cat-${String(e.categorie)}`}>
+                <span className={`badge cat-${String(e.fiche.cat)}`}>
                   <span className="pastille" aria-hidden="true" />
-                  {t(CATEGORIES[e.categorie])}
+                  {t(CATEGORIES[e.fiche.cat])}
                 </span>
-                {e.fermee && <span className="badge-fermee">{t('Fermée')}</span>}
+                {e.fiche.fermee !== undefined && <span className="badge-fermee">{t('Fermée')}</span>}
               </p>
               {(e.favori || e.visite !== undefined) && (
                 <p className="carnet-marques">
@@ -76,21 +121,10 @@ export function MonCarnet({ entrees, pret, onVoir, titre, onListe, children }: P
                   {e.note}
                 </p>
               )}
-              <div className="depart-actions">
-                <button
-                  type="button"
-                  onClick={() => {
-                    onVoir(e.nom)
-                  }}
-                  data-testid="carnet-voir"
-                  aria-label={t('Voir la fiche de {nom}', { nom: e.nom })}
-                >
-                  {t('Voir la fiche')}
-                </button>
-              </div>
             </li>
           ))}
         </ul>
+        </>
       )}
       {children}
     </section>

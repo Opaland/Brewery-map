@@ -1039,7 +1039,10 @@ export function App({
   }
   // L'écran « Mon carnet » (S495) : tout ce qui est gardé, couche OSM
   // comprise, une fois toutes les fiches arrivées.
-  const entreesCarnet = useMemo(() => entreesDuCarnet(favoris, visites, notes, toutes), [favoris, visites, notes, toutes])
+  // Le départ par défaut n'est pas un choix : le carnet n'en tire ni distance
+  // ni ordre (S502, même règle que S488).
+  const departDuCarnet = origine.type === 'brignais' ? undefined : origine.point
+  const entreesCarnet = useMemo(() => entreesDuCarnet(favoris, visites, notes, toutes, departDuCarnet), [favoris, visites, notes, toutes, departDuCarnet])
   /**
    * La liste telle qu'elle était avant « Voir la fiche » (#522) : y aller met
    * le nom dans la recherche et peut lever les filtres ; « Revenir au
@@ -1694,6 +1697,7 @@ export function App({
       <div hidden={cache('carnet')}>
         <MonCarnet
           entrees={entreesCarnet}
+          depart={departDuCarnet === undefined ? undefined : libelleOrigine(origine)}
           // Un chargement en échec n'attend plus rien : sinon « Votre carnet arrive… » restait pour toujours.
           pret={suite.etat !== 'attente' && osm.etat !== 'attente'}
           titre={titreCarnet}

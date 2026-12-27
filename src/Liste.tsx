@@ -5,7 +5,7 @@ import { useEffect, useMemo, useRef } from 'react'
 import { CATEGORIES } from './core/categories'
 import { formaterDistance } from './core/distance'
 import { etatDeLaLigne } from './core/horaires'
-import { citeDesHoraires, idFiche, libelleVerification } from './core/fiche'
+import { horairesALireEnFiche, idFiche, libelleVerification } from './core/fiche'
 import { estDeOsm, noteCitee, noteDeLigne } from './core/osm-france'
 import { GROUPES, titreDuGroupe, type Groupe, type Moment, type Resultat } from './core/recherche'
 import type { Brasserie } from './core/schema'
@@ -192,21 +192,14 @@ export function Liste({
               </span>
             </>
           )}
-          {/* Sans grille, mais la citation dit des heures : la ligne ne les
-              porte plus, elle dit où les lire, sans rien promettre de
-              l'ouverture (Hugo, revue S486 ; `citeDesHoraires`, S383). */}
-          {etats.get(brasserie.n) === undefined &&
-            brasserie.cat !== 0 &&
-            brasserie.horaires === undefined &&
-            brasserie.fermee === undefined &&
-            citeDesHoraires(brasserie.note) && (
-              <>
-                <span className="lecteur-seul">, </span>
-                <span className="ligne-ouvert" data-testid="ligne-horaires-en-fiche">
-                  {t('Horaires à lire dans la fiche')}
-                </span>
-              </>
-            )}
+          {etats.get(brasserie.n) === undefined && horairesALireEnFiche(brasserie) && (
+            <>
+              <span className="lecteur-seul">, </span>
+              <span className="ligne-ouvert" data-testid="ligne-horaires-en-fiche">
+                {t('Horaires à lire dans la fiche')}
+              </span>
+            </>
+          )}
           <span className="lecteur-seul">, </span>
           <span className={`badge cat-${String(brasserie.cat)}`}>
             <span className="pastille" aria-hidden="true" />

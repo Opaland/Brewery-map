@@ -1059,7 +1059,11 @@ input[type='search']::-webkit-search-cancel-button {
 .carnet-accueil { display: flex; flex-wrap: wrap; align-items: center; gap: var(--espace-1) var(--espace-4); }
 .carnet-marques { display: flex; flex-wrap: wrap; gap: var(--espace-1) var(--espace-4); color: var(--encre-douce); }
 .carnet-note { white-space: pre-wrap; overflow-wrap: anywhere; }
-.carnet-entree .depart-actions { margin-top: var(--espace-2); }
+/* « Voir la fiche » à côté du nom ; dessous quand le nom n'a plus 9rem (S502). */
+.carnet-tete { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--espace-2) var(--espace-4); }
+.carnet-qui { flex: 1 1 9rem; min-width: 0; }
+.carnet-tete .depart-actions { flex: none; margin: 0; }
+.carnet-resume { margin: 0 0 var(--espace-4); }
 .carnet-garde { border-top: 1px solid var(--gris-vert-clair); padding-top: var(--espace-4); }
 
 /* Sur téléphone, l'en-tête plus serré : chaque pixel gagné rapproche la
