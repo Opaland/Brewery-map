@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs'
+import { attendreGarde } from './garde'
 import { expect, test } from './position'
 import { derniereCopie, ouvrirFiltres, ouvrirRepliFinal, releverCopies, sansTuiles, versLaCarte, versLeCarnet } from './reseau'
 
@@ -107,8 +108,11 @@ test('la provenance dit quoi faire avant de partir, selon la confiance', async (
 })
 
 test('un lien partagé ouvre la fiche, même hors du rayon', async ({ page }) => {
-  await page.goto('/#fiche=Tom%20%26%20Co')
+  // Le rayon d'abord : le lien cherche partout, et la réglette disparaît alors (S671).
+  await page.goto('/')
   await page.getByTestId('rayon').fill('5')
+  await attendreGarde(page, { rayonKm: 5 })
+  await page.goto('/?v=1#fiche=Tom%20%26%20Co')
   await expect(page.locator('button.ligne[data-nom="Tom & Co"]')).toHaveAttribute('aria-expanded', 'true')
   await expect(page.getByTestId('fiche')).toBeVisible()
 })

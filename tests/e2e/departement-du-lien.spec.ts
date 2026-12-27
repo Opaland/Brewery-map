@@ -142,6 +142,13 @@ test('S671 (CA3) : pendant une recherche, la réglette laisse la place à une ph
   await expect(page.getByTestId('rayon')).toHaveCount(0)
   await page.getByTestId('recherche').fill('')
   await expect(page.getByTestId('rayon')).toBeVisible()
+  // Une ponctuation seule ne cherche rien : la distance s'applique encore.
+  await page.getByTestId('recherche').fill('?')
+  await expect(page.getByTestId('recherche')).toHaveValue('?')
+  await expect(page.getByTestId('compte')).toContainText('à moins de 30 km')
+  await expect(page.getByTestId('rayon')).toBeVisible()
+  await page.getByTestId('recherche').fill('')
+  await expect(page.getByTestId('rayon')).toBeVisible()
   await expect(page.getByTestId('sans-rayon')).toHaveCount(0)
 })
 
@@ -185,5 +192,29 @@ test.describe('avec une position', () => {
     await attendreGarde(page, { depart: { type: 'autour' } })
     await page.goto('./?dep=56')
     await expect(page.getByTestId('compte')).toContainText('dans le département 56 · Morbihan, distances depuis votre position')
+  })
+
+  test('S671 (CA2) : repris tout seul, l’échec ne déplie rien et ne pousse pas la liste', async ({ page }) => {
+    await page.goto('./')
+    await ouvrirDepart(page)
+    await page.getByRole('button', { name: 'Autour de moi' }).click()
+    await expect(page.getByTestId('compte')).toContainText('de votre position')
+    await attendreGarde(page, { depart: { type: 'autour' } })
+    // La permission reste donnée ; la position, elle, ne vient plus.
+    await page.addInitScript(() => {
+      navigator.geolocation.getCurrentPosition = (_, echec) => {
+        window.setTimeout(() => {
+          echec?.({ code: 2, message: '' } as GeolocationPositionError)
+          ;(window as unknown as { echouee: boolean }).echouee = true
+        }, 300)
+      }
+    })
+    await page.goto('./?dep=56')
+    await page.waitForFunction(() => (window as unknown as { echouee?: boolean }).echouee === true)
+    await expect(page.locator('button.ligne').first()).toBeVisible()
+    await page.getByRole('button', { name: 'Choisir un point de départ' }).click()
+    // Un seul toucher l'ouvre : il était donc fermé. La phrase y attend avec son bouton.
+    await expect(page.getByTestId('depart-reprendre')).toBeVisible()
+    await expect(page.getByTestId('autour-de-moi')).toBeVisible()
   })
 })

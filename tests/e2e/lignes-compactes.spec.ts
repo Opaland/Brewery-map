@@ -198,6 +198,8 @@ test.describe('un filtre touché amène la première ligne à l’écran', () =>
     await page.getByTestId('recherche').fill('bra')
     // Attente fixe : on prouve une absence (aucun défilement), rien à guetter ; le défilement fautif suivrait le rendu.
     await page.waitForTimeout(300)
+    // La recherche vidée, la réglette revient (S671).
+    await page.getByTestId('recherche').fill('')
     await page.getByTestId('rayon').fill('80')
     // Attente fixe : on prouve une absence (aucun défilement), rien à guetter ; le défilement fautif suivrait le rendu.
     await page.waitForTimeout(300)
