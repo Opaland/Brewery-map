@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { ceSoir, etatAuMoment, formaterCreneaux, JOURS, ouvertLe, ouvertLeSoir, prochainJour, ouvertMaintenant, etatPourLaListe, etatDeLaLigne, natureEnTete, phraseEtatInconnu, phraseFerme, phraseInconnu, phraseProchaine, prochaineOuverture, type Horaires } from '../../src/core/horaires'
+import { grillesAMontrer, ceSoir, etatAuMoment, formaterCreneaux, JOURS, ouvertLe, ouvertLeSoir, prochainJour, ouvertMaintenant, etatPourLaListe, etatDeLaLigne, natureEnTete, phraseEtatInconnu, phraseFerme, phraseInconnu, phraseProchaine, prochaineOuverture, type Horaires } from '../../src/core/horaires'
 import { validerBrasseries, type Brasserie } from '../../src/core/schema'
 import { choisirLangue } from '../../src/i18n'
 import brutes from '../../data/breweries.json'
@@ -310,7 +310,7 @@ describe('phraseProchaine', () => {
         'Next known opening: next Friday at 14:00, subject to the note; the source does not say anything about the days before.',
       )
       expect(phraseProchaine([noel], 'vente', new Date('2026-12-23T18:00:00Z'))).toMatch(
-        /^Next known opening: Friday at 14:00, to be confirmed \(.+, public holiday\); the source does not say anything about the days before\.$/,
+        /^Next known opening: Friday at 14:00, subject to change \(.+, public holiday\); the source does not say anything about the days before\.$/,
       )
     } finally {
       choisirLangue('fr')
@@ -513,6 +513,39 @@ describe('S91 : les jours fériés', () => {
     const avecMercredi = [{ ...accueil, mer: [] }] as unknown as H
     expect(prochaineOuverture(avecMercredi, veille)).toEqual({ etat: 'connue', jour: 'jeu', heure: '18:00', dansJours: 1, sousReserve: true, ferie: 'Ascension' })
     expect(phraseProchaine(avecMercredi, 'accueil', veille)).toBe('Prochaine ouverture : demain à 18 h, sous réserve (Ascension, jour férié).')
+  })
+})
+
+describe('S578 : une grille datée passe devant l’ordinaire', () => {
+  const a = (iso: string) => new Date(iso)
+  const JOURS_FERMES = { lun: [], mar: [], mer: [], jeu: [], ven: [], sam: [], dim: [] }
+  const fetes = { ...accueil, ...JOURS_FERMES, periode: { du: '12-24', au: '01-03' }, jusquau: '2027-01-03' }
+
+  it('CA1 : elle peut recouvrir une grille ordinaire, pas une autre grille datée', () => {
+    expect(erreurs(avec([fetes, accueil]))).toEqual([])
+    expect(erreurs(avec([accueil, fetes]))).toEqual([])
+    expect(erreurs(avec([accueil, fetes, { ...fetes, periode: { du: '01-02', au: '01-10' }, jusquau: '2027-01-10' }]))).not.toEqual([])
+    expect(erreurs(avec([accueil, accueil]))).not.toEqual([])
+    // Une période sans date de fin, ou l'inverse, n'est pas une grille datée.
+    expect(erreurs(avec([accueil, { ...fetes, jusquau: undefined }]))).not.toEqual([])
+    expect(erreurs(avec([accueil, { ...fetes, periode: undefined }]))).not.toEqual([])
+  })
+
+  it('CA2 : elle décide pendant sa période, où qu’elle soit ; puis l’ordinaire revient, l’année suivante aussi', () => {
+    for (const h of [[fetes, accueil], [accueil, fetes]] as unknown as Horaires[]) {
+      // Samedi 02/01/2027, 16 h : ouvert d'ordinaire.
+      expect(ouvertMaintenant(h, a('2027-01-02T15:00:00Z')).etat).toBe('ferme')
+      expect(ouvertMaintenant(h, a('2027-01-09T15:00:00Z')).etat).toBe('ouvert')
+      // Samedi 01/01/2028 est férié ; le 26/12/2027 un dimanche : le lundi 27, rien d'autre que l'ordinaire.
+      expect(ouvertMaintenant(h, a('2027-12-27T12:00:00Z'))).toEqual(ouvertMaintenant([accueil] as unknown as Horaires, a('2027-12-27T12:00:00Z')))
+    }
+  })
+
+  it('CA3 : passée, elle ne se montre plus, sauf si elle est seule de sa nature', () => {
+    const h = [fetes, accueil] as unknown as Horaires
+    expect(grillesAMontrer(h, a('2027-01-03T12:00:00Z'))).toHaveLength(2)
+    expect(grillesAMontrer(h, a('2027-01-04T12:00:00Z'))).toEqual([accueil])
+    expect(grillesAMontrer([fetes] as unknown as Horaires, a('2027-01-04T12:00:00Z'))).toEqual([fetes])
   })
 })
 

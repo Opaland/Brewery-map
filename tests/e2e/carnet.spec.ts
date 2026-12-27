@@ -76,6 +76,9 @@ test('« seulement visitées ou avec ma note » montre les visitées et les not�
   await page.getByTestId('ma-note').fill('À revoir')
   await expect(caseCarnet).toHaveAccessibleName(/\(2\)$/)
   await caseCarnet.check()
+  // Le carnet lève la distance : la réglette ne dit plus « 30 km » (S671).
+  await expect(page.getByTestId('sans-rayon')).toHaveText('Toutes distances pour vos visites et vos notes.')
+  await expect(page.getByTestId('rayon')).toHaveCount(0)
   await expect(lignes).toHaveCount(2)
   await expect(page.locator(`button.ligne[data-nom="${visitee}"]`)).toHaveCount(1)
   await expect(page.locator(`button.ligne[data-nom="${notee}"]`)).toHaveCount(1)

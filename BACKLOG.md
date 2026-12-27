@@ -3,6 +3,12 @@
 Ce qui n'est pas dans le sprint actif. Rien d'ici ne se développe sans sa story
 (`docs/stories/`, CLAUDE.md §10bis). Une ligne livrée est barrée, avec sa preuve.
 
+## Position rendue au retour du carnet *(27/12, S629)*
+
+- `barre-du-bas.spec.ts`, CA4 « Revenir au carnet » : sur la CI (Chromium), la liste revient parfois à 682 ou 691 px au lieu de 700, et y reste. Le test est exigeant à dessein et repasse à la relance ; la porte rougit quand même (test instable).
+  - Écarté, mesuré : page trop courte (3 139 px de marge) ; couche OpenStreetMap livrée pendant le défilement, le carnet, la fiche ou le retour (700 à chaque fois) ; processeur ralenti de 4 à 12 fois (15 essais, 700 à chaque fois) ; position lue trop tôt par le test (lue au geste : 700).
+  - Piste : un texte au-dessus de la liste qui raccourcit après le retour, que le navigateur compense. Garder la trace du premier échec, pas de la relance (`trace: 'retain-on-failure'` le temps de le voir).
+
 ## Demande de Cédric du 16/10 — « dans un prochain sprint »
 
 Ce qu'il a écrit, découpé ; rien n'est commencé, chaque sprint attend son go.

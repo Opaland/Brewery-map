@@ -537,10 +537,10 @@ async function listeInchangee(page: Page, lignes: number): Promise<void> {
 }
 
 /**
- * Défile loin dans la liste, puis va au carnet, et rend la position
- * **réellement quittée** : lue au moment du geste, celle que l'application
- * doit rendre. Lue avant, le navigateur la recalait encore de quelques pixels
- * (682, puis 691 au lieu de 700, deux runs de CI du 27/12).
+ * Défile loin dans la liste, puis va au carnet, et rend la position quittée,
+ * lue au moment du geste : celle que l'application doit rendre. Sur la CI du
+ * 27/12, elle revient parfois 9 ou 18 px plus haut ; cause non trouvée, voir
+ * le BACKLOG (« Position rendue au retour du carnet »).
  */
 async function quitterLoin(page: Page): Promise<number> {
   await page.evaluate(() => {

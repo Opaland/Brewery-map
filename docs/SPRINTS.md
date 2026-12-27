@@ -3706,6 +3706,10 @@ Lot `curation/s575-sites.json`, 34 lignes : 33 sites, 17 téléphones, dix fiche
 
 Lot `curation/s577-fetes.json`, trois lignes : Vézère, VOL 56, Kamris. Une fermeture datée est une grille vide bornée par `jusquau`, à côté des heures ordinaires, qui reviennent seules en janvier. Dark Lab, Kura et les Brasseurs du Ried restent sans heures : leur page ne les donne pas, ou pas sûrement.
 
+## S578 — Une fermeture de fêtes passe devant les horaires ordinaires *(27/12, règles de Cédric du 18/10 et du 21/10 ; `docs/stories/S578.md`)*
+
+926 pages de brasseries relues : une trentaine annoncent une fermeture que leur fiche taisait. Une grille datée (`periode` et `jusquau`) peut maintenant recouvrir une grille ordinaire de même nature, passe devant elle, puis disparaît de la fiche et, au build suivant, des pages statiques. Lot `curation/s578-fermetures.json`, 27 lignes ; `controler` a trouvé deux heures périmées chez les 3 Loups. Écartés : Oc'Ale (« samedi 20 décembre », une annonce de 2025), Walpine (heures sous « printemps/été »), Les 2 Caps (deux grilles qui se contredisent).
+
 ## S641 — La sonde de la page publiée tourne aussi avant *(27/12)*
 
 Raté du 27/12 : la barre du bas (#520) a déplacé la carte dans son écran ; la sonde la cherchait encore dans la liste. Elle ne tournait qu'après publication, donc la porte était verte et `main` a rougi. Elle tourne maintenant aussi contre le `dist/` local. Deux tests au doigt, faits par un outil propre à Chromium, ne rougissent plus Firefox et WebKit.
@@ -3803,6 +3807,14 @@ Quand une recherche ne trouve rien et qu'elle nomme un lieu, dans une phrase ou 
 ## S627 — « Trois zones » sous Firefox *(27/12, #250)*
 
 Les tests de l'écran à trois zones attendaient une carte que le Firefox de la CI ne sait pas dessiner. Aucun défaut de l'application.
+
+## S670 — Le favori se voit et se dit *(27/12, #544, #525)*
+
+Seule l'étoile distinguait un favori : sa tuile, comme celle d'une visite, prend un bord épaissi. Le nom lu commence par le mot affiché, pour qui commande à la voix. La note, limitée à 500 caractères, prévient à 50 de la fin.
+
+## S671 — Après les fusions du 27/12 *(27/12)*
+
+Une revue d'ensemble de `main`, six personas, a cherché ce que les travaux de quatre sessions se faisaient entre eux : un défaut haut, quatre moyens, cinq bas. Le haut : sur ordinateur, l'annonce d'un favori restait collée sur les derniers boutons du carnet. Corrigés avec lui, trois moyens (le bloc du départ dans un département, la réglette pendant une recherche, un mot anglais à deux sens) et un bas (« Fermée » partout). Le quatrième moyen, chercher par style, est en issue.
 
 ## S628 — Sur iPhone, les titres des cadres restent dans leur cadre *(27/12, #250)*
 

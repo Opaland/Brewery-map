@@ -105,6 +105,14 @@ test('un département choisi dans « Par où commencer ? » : ses brasseries par
   await expect(page.getByTestId('compte')).not.toContainText('Brignais')
   await expect(page.locator('button.ligne').first()).toContainText('(59)')
   await expect(page.locator('.ligne-distance')).toHaveCount(0)
+  // S671 : le bloc du départ tient sur une ligne, et se déplie au geste.
+  const depart = page.getByTestId('depart')
+  await expect(depart.locator('.groupe-titre')).toHaveText('Aucun point de départ')
+  await expect(page.getByTestId('depart-choix')).toBeHidden()
+  await page.getByRole('button', { name: 'Choisir un point de départ' }).click()
+  await expect(page.getByTestId('autour-de-moi')).toBeVisible()
+  await page.getByRole('button', { name: 'Choisir un point de départ' }).click()
+  await expect(page.getByTestId('depart-choix')).toBeHidden()
   // Le choix reste lisible et défaisable, dans « Plus de filtres » cette fois.
   await expect(page.getByTestId('departement')).toHaveCount(1)
   await expect(page.getByTestId('departement')).toHaveValue('59')

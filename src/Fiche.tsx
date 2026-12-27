@@ -43,6 +43,9 @@ import { YAller } from './YAller'
 const aideSignalement = () =>
   `${t('Ouvre GitHub dans un nouvel onglet, avec la fiche déjà recopiée. Il faut un compte GitHub (gratuit).')} ${t(SANS_COMPTE)} ${t('Votre signalement sera public, sous votre nom de compte. Seule la fiche est transmise : ni votre position, ni vos favoris.')} ${t(SUITE_SIGNALEMENT)}`
 
+/** À combien de caractères de la fin la note prévient (S670) : une demi-phrase, au jugé. */
+const NOTE_PREVIENT = 50
+
 /**
  * Un bouton au libellé court pour l'œil, au nom complet pour qui écoute
  * (S646) : à quatre par rangée, « Visitée le 27 décembre 2026 — retirer cette
@@ -301,6 +304,7 @@ export function Fiche({
   const titre = `${idFiche(brasserie.n)}-titre`
   const origine = enActivite(brasserie) ? origineDuNumero(brasserie) : undefined
   const idYAller = `${idFiche(brasserie.n)}-y-aller`
+  const reste = NOTE_MAX - note.length
   const boutonVisite = useRef<HTMLButtonElement>(null)
   return (
     <section className="fiche" id={idFiche(brasserie.n)} aria-labelledby={titre} data-testid="fiche">
@@ -375,12 +379,13 @@ export function Fiche({
           Le libellé dit l'action, sans `aria-pressed` : les deux ensemble
           s'annonçaient « Retirer…, activé », contradictoire (revue code S9).
         */}
-        <button type="button" className="fiche-tuile" onClick={onBasculerFavori} data-testid="bouton-favori">
+        <button type="button" className="fiche-tuile" data-fait={favori || undefined} onClick={onBasculerFavori} data-testid="bouton-favori">
           <Icone nom={favori ? 'favori' : 'favori-vide'} />
-          <Court nom={`${favori ? t('Retirer de mes favoris') : t('Ajouter à mes favoris')} ${brasserie.n}`}>{t('Favori')}</Court>
+          <Court nom={favori ? t('Favori : retirer {nom}', { nom: brasserie.n }) : t('Favori : ajouter {nom}', { nom: brasserie.n })}>{t('Favori')}</Court>
         </button>
         {/* Mon carnet (S35) : le jour seulement, gardé sur l'appareil. */}
         <button type="button" className="fiche-tuile"
+          data-fait={visite !== undefined || undefined}
           ref={boutonVisite}
           onClick={() => {
             onBasculerVisite()
@@ -519,8 +524,19 @@ export function Fiche({
           }}
           placeholder={t('ex. la blanche était excellente')}
           data-testid="ma-note"
+          aria-describedby={reste <= NOTE_PREVIENT ? `${titre}-reste` : undefined}
         />
       </label>
+      {/* Dit une fois à qui écoute, au seuil puis à la fin : le compte exact,
+          lu à chaque frappe, couvrirait ce qu'on écrit (Inès, S670). */}
+      <span className="lecteur-seul" role="status" data-testid="note-annonce">
+        {reste === 0 ? t('Votre note est pleine : la suite n’est pas gardée.') : reste <= NOTE_PREVIENT ? t('Votre note approche de sa fin.') : ''}
+      </span>
+      {reste <= NOTE_PREVIENT && (
+        <p className="fiche-aide" id={`${titre}-reste`} data-testid="note-reste">
+          {reste === 0 ? t('Votre note est pleine : la suite n’est pas gardée.') : reste === 1 ? t('Encore 1 caractère.') : t('Encore {n} caractères.', { n: reste })}
+        </p>
+      )}
       {/* Ce qui sert rarement, replié en fin de fiche (S399, #343) : d'où
           vient la fiche, la signaler, la corriger sur OpenStreetMap,
           l'affichette. L'avertissement sur les horaires et « Fermée » restent

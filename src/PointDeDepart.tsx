@@ -53,7 +53,10 @@ export function PointDeDepart({ origine, onChange, departement, relocaliser = fa
   const rienChoisi = sansDepart(origine)
   // Sans départ (S488), tout est ouvert d'office : il n'y a pas de liste à
   // garder dans le premier écran, et un toucher de moins.
-  const ouverte = rienChoisi || deplie || (suggestion !== undefined && suggestion.n > propositionVue)
+  // Sauf dans un département (S671) : il y a une liste, et le bloc la
+  // repoussait à 559 px sur 844.
+  const uneLigne = !rienChoisi || departement !== undefined
+  const ouverte = !uneLigne || deplie || (suggestion !== undefined && suggestion.n > propositionVue)
   const derniereSuggestion = useRef(0)
   useEffect(() => {
     derniereSuggestion.current = suggestion?.n ?? 0
@@ -61,6 +64,8 @@ export function PointDeDepart({ origine, onChange, departement, relocaliser = fa
   const replier = useCallback(() => {
     setDeplie(false)
     setPropositionVue(derniereSuggestion.current)
+    // Replié, le message n'a plus de sens : il revenait au bloc suivant (S671).
+    setMessage(null)
   }, [])
   const boutonChanger = useRef<HTMLButtonElement>(null)
   // Le focus après un geste qui change le bloc (S488) : « Changer » n'existe
@@ -82,8 +87,10 @@ export function PointDeDepart({ origine, onChange, departement, relocaliser = fa
   const geste = useRef(0)
   const departementVu = useRef(departement)
   useEffect(() => {
+    // On entre dans un département : sa liste d'abord, bloc sur une ligne (S671).
+    if (departementVu.current === undefined && departement !== undefined) replier()
     departementVu.current = departement
-  }, [departement])
+  }, [departement, replier])
   // Le départ que ce composant vient de demander. Un départ changé ailleurs
   // (« Partir de Lille » dans la recherche, S441) est un geste aussi : il
   // annule la localisation en cours et efface son message (revue adverse).
@@ -159,6 +166,12 @@ export function PointDeDepart({ origine, onChange, departement, relocaliser = fa
       (e: unknown) => {
         if (geste.current !== moi) return
         setEnCours(false)
+        // Personne n'a rien touché, et une liste est là : ne pas la pousser
+        // sous le doigt (S671). La phrase attend dans le bloc.
+        if (!parGeste && departementVu.current !== undefined) {
+          setReprendre(true)
+          return
+        }
         setMessage(e instanceof Error ? t(e.message) : String(e))
         // Le message, et de quoi réessayer ou choisir une commune.
         setDeplie(true)
@@ -199,34 +212,34 @@ export function PointDeDepart({ origine, onChange, departement, relocaliser = fa
   return (
     // Focalisable par le code seulement : le focus y vient quand l'écran
     // redevient « Par où commencer ? » ; sa légende est alors lue.
-    <div role="group" aria-labelledby="depart-titre" className={rienChoisi ? 'depart depart-a-choisir' : 'depart depart-choisi'} data-testid="depart" ref={bloc} tabIndex={-1}>
+    <div role="group" aria-labelledby="depart-titre" className={uneLigne ? 'depart depart-choisi' : 'depart depart-a-choisir'} data-testid="depart" ref={bloc} tabIndex={-1}>
       <p id="depart-titre" className="groupe-titre">
-        {rienChoisi ? t('Par où commencer ?') : t('Point de départ : {origine}', { origine: libelleOrigine(origine) }).replace(' :', '\u00a0:')}
+        {!uneLigne ? t('Par où commencer ?') : rienChoisi ? t('Aucun point de départ') : t('Point de départ : {origine}', { origine: libelleOrigine(origine) }).replace(' :', '\u00a0:')}
       </p>
-      {!rienChoisi && (
+      {uneLigne && (
         <div className="depart-actions depart-changer">
           <button
             type="button"
             ref={boutonChanger}
             aria-expanded={ouverte}
             aria-controls="depart-choix"
-            aria-label={t('Changer le point de départ')}
+            aria-label={rienChoisi ? t('Choisir un point de départ') : t('Changer le point de départ')}
             onClick={() => {
               if (ouverte) replier()
               else setDeplie(true)
             }}
             data-testid="changer-depart"
           >
-            {t('Changer')}
+            {rienChoisi ? t('Choisir') : t('Changer')}
           </button>
         </div>
       )}
-      {rienChoisi && reprendre && (
-        <p className="champ-aide" data-testid="depart-reprendre">
-          {t('La dernière fois, vous partiez de votre position : touchez « Autour de moi » pour la reprendre.')}
-        </p>
-      )}
       <div id="depart-choix" className="depart-choix" hidden={!ouverte} data-testid="depart-choix">
+        {rienChoisi && reprendre && (
+          <p className="champ-aide" data-testid="depart-reprendre">
+            {t('La dernière fois, vous partiez de votre position : touchez « Autour de moi » pour la reprendre.')}
+          </p>
+        )}
         {/*
           Avant le bouton, pour être lu avant le geste (revue Léa S8). Exact sur
           ce qui part : pas les coordonnées, mais les images de la carte, qui
