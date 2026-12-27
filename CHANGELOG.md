@@ -20,6 +20,7 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 
 #### Nouveauté feature
 
+- S622 : « une brasserie près de Lyon », « Quimpr » ou « brasseries Ardèche » ne laissent plus une liste vide : l'écran propose de partir de Lyon, de Quimper, ou d'ouvrir l'Ardèche.
 - S617 : une page dit, mois par mois et par région, les brasseries arrivées, fermées ou déménagées ; « Quoi de neuf ? » y mène.
 - S616 : le Vendredi saint se dit « sous réserve » en Moselle et en Alsace, où il est férié selon la commune ; « seulement le premier samedi du mois » n'ouvre plus les autres samedis ; l'aide lente à charger ne prend plus le clavier à qui tape.
 - S615 : cinq brasseries étaient mal classées : on boit sur place chez Burdigala, Amalthée, La Mer à Boire et Captain James, et Irvoy vend à la brasserie.
@@ -70,6 +71,7 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 - S625 : quatre tests qui échouaient sous Safari, sans défaut de l'application, sont corrigés ou sautés avec leur raison.
 
 - S552 : `controler` relit l'extrait d'une proposition sur les pages de ses sources ; il ne le faisait que pour les fiches nouvelles, et un extrait reformulé passait « sans écart ».
+- S627 : les tests de l'écran à trois zones ne rougissent plus Firefox, sans défaut de l'application.
 
 #### Nouveauté technical enabler
 

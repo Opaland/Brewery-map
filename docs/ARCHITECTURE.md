@@ -73,7 +73,8 @@ Ce qui part sur le réseau (vérifié par `tests/e2e/securite.spec.ts` et
 - **les tuiles** `tile.openstreetmap.org`, au zoom 14 au plus : la zone,
   à quelques kilomètres près ;
 - **la liste des communes de la région du point de départ**, demandée à ce
-  site ; avec « Autour de moi », le fichier de toute la France, le même
+  site ; avec « Autour de moi », sans départ choisi ou quand une recherche ne
+  trouve rien, le fichier de toute la France, le même
   pour tous (`src/communesFrance.ts`) ;
 - **les liens sortants** que la personne touche (Y aller, signaler,
   partager) : ils ne portent que la fiche.

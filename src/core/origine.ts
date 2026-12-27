@@ -1,6 +1,6 @@
 import { BRIGNAIS, type Point } from './distance'
-import { t } from '../i18n'
-import { nomExact } from './communes'
+import { langueCourante, t } from '../i18n'
+import { nomExact, type CommuneFrance } from './communes'
 import type { Brasserie } from './schema'
 
 /**
@@ -74,6 +74,11 @@ export function origineDeCommune(c: CommuneConnue): Origine {
   return { type: 'commune', cle: c.cle, nom: c.nom, point: c.point }
 }
 
+/** Une commune du fichier de France, prise comme départ. */
+export function origineDeCommuneFrance([nom, dep, lat, lon]: CommuneFrance): Origine & { type: 'commune' } {
+  return { type: 'commune', cle: `${nom}|${dep}`, nom, point: { lat, lon } }
+}
+
 export function libelleOrigine(o: Origine): string {
   switch (o.type) {
     case 'brignais':
@@ -96,4 +101,19 @@ export function communeExacte(communes: readonly CommuneConnue[], texte: string)
   // casse, tirets et apostrophes ne comptent pas ; « Paris 75 » passe.
   const memes = communes.filter((c) => nomExact([c.nom, c.cle.split('|')[1] ?? '', c.point.lat, c.point.lon], texte))
   return memes.length === 1 ? memes[0] : undefined
+}
+
+/**
+ * « Partir de Lyon (69) », « d'Annecy », « du Mans », « des Sables »
+ * (Marie, S622). Un nom en H garde « de » : rien dans la liste ne dit si
+ * le h est aspiré.
+ */
+export function libellePartirDe(o: Origine): string {
+  const commune = libelleOrigine(o)
+  if (langueCourante() === 'fr') {
+    if (/^[aeiouyàâäéèêëîïôöùûüœæ]/iu.test(commune)) return `Partir d’${commune}`
+    if (commune.startsWith('Le ')) return `Partir du ${commune.slice(3)}`
+    if (commune.startsWith('Les ')) return `Partir des ${commune.slice(4)}`
+  }
+  return t('Partir de {commune}', { commune })
 }

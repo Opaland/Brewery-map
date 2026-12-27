@@ -11,7 +11,7 @@ export type CommuneFrance = readonly [nom: string, dep: string, lat: number, lon
 
 
 /** Ce qui est tapé, séparé en mots du nom et en indice de département. */
-function lire(texte: string): { mots: string[]; dep: string | undefined } {
+export function lire(texte: string): { mots: string[]; dep: string | undefined } {
   const mots: string[] = []
   let dep: string | undefined
   for (const mot of normaliser(texte.replace(APOSTROPHES, '')).split(' ')) {
