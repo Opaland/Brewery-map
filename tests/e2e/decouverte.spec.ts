@@ -6,7 +6,7 @@ import { BRIGNAIS } from '../../src/core/distance'
 import { brasseriesDepuisFichierOsm, type FichierOsm } from '../../src/core/osm-france'
 import { rechercher } from '../../src/core/recherche'
 import type { Brasserie } from '../../src/core/schema'
-import { ouvrirFiltres, sansTuiles, versLaCarte } from './reseau'
+import { ouvrirFiltres, sansTuiles, versLaCarte, versLaListe } from './reseau'
 
 const FICHIER = JSON.parse(readFileSync('data/breweries.json', 'utf8')) as Brasserie[]
 // Toute la France (S25) : la couche OpenStreetMap s'ajoute au fichier, par
@@ -175,6 +175,8 @@ test.describe('sans carte', () => {
     await page.goto('/')
     await versLaCarte(page, { sansWebGLAttendu: true })
     await expect(page.getByTestId('carte-absente')).toContainText('La liste contient toutes les brasseries')
+    // La liste, sur son écran (S495), est entière.
+    await versLaListe(page)
     await expect(lignes(page)).toHaveCount(attendus(30))
   })
 
@@ -212,28 +214,39 @@ test.describe('la carte (marqueurs groupés)', () => {
     await page.goto('/')
     await versLaCarte(page)
     await expect.poll(() => totalSurLaCarte(page)).toBe(attendus(30))
+    // Le rayon se règle dans l'écran de la liste (S495) ; puis retour à la carte.
+    await versLaListe(page)
     await regler(page, 10)
+    await versLaCarte(page)
     await expect.poll(() => totalSurLaCarte(page)).toBe(attendus(10))
   })
 
   test('deux brasseries au même endroit restent un groupe « 2 »', async ({ page }) => {
     await page.goto('/')
     await versLaCarte(page)
+    // S495 : la recherche et la liste sont un écran, la carte un autre.
+    await versLaListe(page)
     await page.getByTestId('recherche').fill('sassenage')
     await expect(lignes(page)).toHaveCount(2)
+    await versLaCarte(page)
     const groupe = page.getByTestId('carte').locator('.marqueur-groupe')
     await expect(groupe).toHaveText('2')
     await expect(page.getByTestId('carte').locator('.marqueur:not(.marqueur-groupe)')).toHaveCount(0)
     // Zoomer ne les sépare pas : le clic choisit la première, la liste montre l'autre.
-    // Un groupe va droit à la liste, même sur téléphone (revue adverse S32).
+    // Un groupe va droit à la liste, même sur téléphone (revue adverse S32) :
+    // l'écran de la liste est montré (S495).
     await groupe.click()
+    await expect(page.getByTestId('ecran-liste')).toHaveAttribute('aria-current', 'page')
     await expect(lignes(page).getByRole('button', { expanded: true })).toHaveCount(1)
   })
 
   test('choisir un marqueur choisit la ligne de la liste', async ({ page }) => {
     await page.goto('/')
     await versLaCarte(page)
+    // S495 : la recherche et la liste sont un écran, la carte un autre.
+    await versLaListe(page)
     await page.getByTestId('recherche').fill('oullins')
+    await versLaCarte(page)
     const point = page.getByTestId('carte').locator('.marqueur:not(.marqueur-groupe)')
     await expect(point).toHaveCount(1)
     await point.click()

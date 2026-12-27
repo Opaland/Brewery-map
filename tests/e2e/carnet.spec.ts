@@ -1,6 +1,6 @@
 import { attendreGarde } from './garde'
 import { expect, test } from './position'
-import { choisirCommune, communeSeulementOsm, derniereCopie, ouvrirFiltres, ouvrirRepliFinal, releverCopies, sansTuiles } from './reseau'
+import { choisirCommune, communeSeulementOsm, derniereCopie, ouvrirFiltres, ouvrirGardes, ouvrirRepliFinal, releverCopies, sansTuiles, versLaListe, versLeCarnet } from './reseau'
 
 /** S35 — mon carnet : les brasseries visitées, sur l'appareil. */
 test.beforeEach(async ({ page }) => {
@@ -17,7 +17,7 @@ test('« J’y suis allé·e » note la visite du jour ; la ligne le dit ; un se
   // Le nom de la brasserie suit, pour un lecteur d'écran seulement (S295).
   await expect(bouton).toHaveText(/^J’y suis allé·e /)
   await bouton.click()
-  await expect(bouton).toHaveText(/^Visitée le 17 octobre 2026 — retirer du carnet /)
+  await expect(bouton).toHaveText(/^Visitée le 17 octobre 2026 — retirer cette visite /)
   // Lu par le lecteur d'écran, pas seulement une coche.
   await expect(page.locator(`button.ligne[data-nom="${nom}"]`)).toHaveAccessibleName(
     /\(visitée le 17 octobre 2026\)/,
@@ -54,7 +54,7 @@ test('« pas encore visitées » écarte les visitées ; le compte et le résum�
   await expect(page.getByTestId('plus-de-filtres-resume')).toContainText('1 filtre actif')
 })
 
-test('« seulement mon carnet » montre les visitées et les notées, et rien d’autre (S350, A26)', async ({ page }) => {
+test('« seulement visitées ou avec ma note » montre les visitées et les notées, et rien d’autre (S350, A26)', async ({ page }) => {
   const lignes = page.locator('button.ligne')
   // Les fiches arrivent en deux temps (S294) : un compte lu tout de suite
   // était trop petit sur un runner lent (main rouge du 22/10, S355). On
@@ -65,7 +65,7 @@ test('« seulement mon carnet » montre les visitées et les notées, et rien d�
   // Carnet vide : le compte dit pourquoi la liste l'est, et comment le remplir.
   await caseCarnet.check()
   await expect(lignes).toHaveCount(0)
-  await expect(page.getByTestId('compte')).toContainText('Votre carnet est vide')
+  await expect(page.getByTestId('compte')).toContainText('Aucune visite ni note pour l’instant')
   await caseCarnet.uncheck()
   await expect.poll(() => lignes.count()).toBeGreaterThan(3)
   const visitee = (await lignes.nth(0).getAttribute('data-nom')) ?? ''
@@ -79,7 +79,7 @@ test('« seulement mon carnet » montre les visitées et les notées, et rien d�
   await expect(lignes).toHaveCount(2)
   await expect(page.locator(`button.ligne[data-nom="${visitee}"]`)).toHaveCount(1)
   await expect(page.locator(`button.ligne[data-nom="${notee}"]`)).toHaveCount(1)
-  await expect(page.getByTestId('compte')).toContainText('(de votre carnet)')
+  await expect(page.getByTestId('compte')).toContainText('(visitées ou avec ma note)')
   await expect(page.getByTestId('plus-de-filtres-resume')).toContainText('1 filtre actif')
   // Avec « pas encore visitées » : la notée seule.
   await page.getByTestId('pas-visitees').check()
@@ -103,10 +103,9 @@ test('« seulement mon carnet » montre les visitées et les notées, et rien d�
 test('« tout effacer » efface aussi le carnet', async ({ page }) => {
   await page.locator('button.ligne').first().click()
   await page.getByTestId('bouton-visite').click()
-  await ouvrirFiltres(page)
-  await page.getByTestId('stockage-details').locator('summary').click()
+  await ouvrirGardes(page)
   await expect(page.getByTestId('stockage-texte')).toContainText(
-    'carnet de visites (le nom et le jour, rien d’autre)',
+    'vos visites (le nom et le jour, rien d’autre)',
   )
   // Une tuile gardée, comme le service worker l'aurait fait (S295, Léa).
   await page.evaluate(async () => {
@@ -170,7 +169,7 @@ test('tout visité : le compte dit que c’est le filtre « pas encore visitées
   await page.getByTestId('bouton-visite').click()
   await ouvrirFiltres(page)
   await page.getByTestId('pas-visitees').check()
-  await expect(page.getByTestId('compte')).toContainText('Toutes celles qui correspondent sont dans votre carnet.')
+  await expect(page.getByTestId('compte')).toContainText('Vous avez déjà visité toutes celles qui correspondent.')
 })
 
 // S315 : le carnet n'est accusé que s'il vide la liste.
@@ -195,7 +194,7 @@ test('tout le rayon visité : le carnet est la cause, et la plus proche est dite
     await expect(lignes).toHaveCount(avant - 1)
   }
   await expect(lignes).toHaveCount(0)
-  await expect(page.getByTestId('compte')).toContainText('Toutes celles qui correspondent sont dans votre carnet.')
+  await expect(page.getByTestId('compte')).toContainText('Vous avez déjà visité toutes celles qui correspondent.')
   await expect(page.getByTestId('plus-proche')).toContainText('La plus proche pas encore visitée : ')
 })
 
@@ -239,8 +238,7 @@ test.describe('mes notes (S36)', () => {
     const ligne = page.locator('button.ligne').first()
     await ligne.click()
     await page.getByTestId('ma-note').fill('à effacer')
-    await ouvrirFiltres(page)
-    await page.getByTestId('stockage-details').locator('summary').click()
+    await ouvrirGardes(page)
     await expect(page.getByTestId('stockage-texte')).toContainText('vos notes')
     await page.getByTestId('tout-effacer').click()
     await page.getByTestId('confirmer-effacer').click()
@@ -265,8 +263,7 @@ test.describe('sauvegarder et transférer (S37)', () => {
     await page.getByTestId('bouton-favori').click()
     await page.getByTestId('bouton-visite').click()
     await page.getByTestId('ma-note').fill('à reprendre')
-    await ouvrirFiltres(page)
-    await page.getByTestId('stockage-details').locator('summary').click()
+    await ouvrirGardes(page)
     const requetes: string[] = []
     const noter = (r: { url: () => string }) => {
       if (!/^(blob|data):/.test(r.url())) requetes.push(r.url())
@@ -290,12 +287,12 @@ test.describe('sauvegarder et transférer (S37)', () => {
     await p2.goto('/')
     // Une première visite : la sauvegarde s'ouvre une fois un départ choisi (S488).
     await p2.getByTestId('partir-de-brignais').click()
-    await ouvrirFiltres(p2)
-    await p2.getByTestId('stockage-details').locator('summary').click()
+    await ouvrirGardes(p2)
     // L'ouverture non plus ne demande rien au réseau (revue adverse S37).
     p2.on('request', noter)
     await p2.getByTestId('fichier-sauvegarde').setInputFiles(chemin)
     await expect(p2.getByTestId('sauvegarde-etat')).toContainText('1 favori(s), 1 visite(s) et 1 note(s) en plus')
+    await versLaListe(p2)
     const ligne2 = p2.locator(`button.ligne[data-nom="${nom}"]`)
     await expect(ligne2.getByTestId('marque-favori')).toHaveCount(1)
     await expect(ligne2.getByTestId('marque-visite')).toHaveCount(1)
@@ -306,8 +303,7 @@ test.describe('sauvegarder et transférer (S37)', () => {
   })
 
   test('un fichier qui n’est pas une sauvegarde est refusé, avec la raison, sans rien changer', async ({ page }) => {
-    await ouvrirFiltres(page)
-    await page.getByTestId('stockage-details').locator('summary').click()
+    await ouvrirGardes(page)
     await page.getByTestId('fichier-sauvegarde').setInputFiles({
       name: 'autre.json',
       mimeType: 'application/json',
@@ -333,7 +329,7 @@ test('carnet caché par la couche OSM : le compte ne le dit pas vide (S357)', as
   await page.getByTestId('carnet-seulement').check()
   const compte = page.getByTestId('compte')
   await expect(compte).toContainText(/sont cachées : elles viennent d’OpenStreetMap, et la case « Inclure les \d+ brasseries repérées sur OpenStreetMap \(non vérifiées\) » est décochée/)
-  await expect(compte).not.toContainText('Votre carnet est vide')
+  await expect(compte).not.toContainText('Aucune visite ni note pour l’instant')
 })
 
 // S385 (reste de S357, Bernard) : un carnet que la couche OSM décochée cache
@@ -355,14 +351,29 @@ test('carnet en partie caché par la couche OSM : le compte dit combien (S385)',
   await ouvrirFiltres(page)
   await page.getByTestId('carnet-seulement').check()
   const compte = page.getByTestId('compte')
-  await expect(compte).toContainText(/\(de votre carnet\)$/)
+  await expect(compte).toContainText(/\(visitées ou avec ma note\)$/)
   await page.getByTestId('avec-osm').uncheck()
-  await expect(compte).toContainText(/\(de votre carnet, plus 1 cachée : cochez OpenStreetMap dans « Plus de filtres »\)$/)
+  await expect(compte).toContainText(/\(visitées ou avec ma note, plus 1 cachée : cochez OpenStreetMap dans « Plus de filtres »\)$/)
   // Un nom tapé qui écarte la brasserie OSM : la case n'en cache rien de plus (revue adverse S385).
   await page.getByTestId('recherche').fill('caribrew')
-  await expect(compte).toContainText(/\(de votre carnet\)$/)
+  await expect(compte).toContainText(/\(visitées ou avec ma note\)$/)
   await page.getByTestId('recherche').fill('')
   await expect(compte).toContainText(/plus 1 cachée/)
   await page.getByTestId('avec-osm').check()
-  await expect(compte).toContainText(/\(de votre carnet\)$/)
+  await expect(compte).toContainText(/\(visitées ou avec ma note\)$/)
+})
+
+test('S561 (CA3) : un favori sans visite ne fait pas dire « votre carnet est vide »', async ({ page }) => {
+  await page.locator('button.ligne').first().click()
+  await page.getByTestId('bouton-favori').click()
+  // L'écran « Mon carnet » en montre une…
+  await versLeCarnet(page)
+  await expect(page.getByTestId('carnet-entree')).toHaveCount(1)
+  // … et la case, qui ne compte que visites et notes, ne le contredit pas.
+  await versLaListe(page)
+  await ouvrirFiltres(page)
+  await expect(page.getByText('Seulement les brasseries visitées ou avec ma note (0)')).toBeVisible()
+  await page.getByTestId('carnet-seulement').check()
+  await expect(page.getByTestId('compte')).toContainText('Aucune visite ni note pour l’instant')
+  await expect(page.getByTestId('compte')).not.toContainText('carnet')
 })

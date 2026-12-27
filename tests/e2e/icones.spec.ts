@@ -1,6 +1,6 @@
 import { type Page } from '@playwright/test'
 import { expect, test } from './position'
-import { sansTuiles } from './reseau'
+import { sansTuiles, versLeCarnet } from './reseau'
 
 /**
  * S398 (#348, D9) : sur des fiches réelles, chaque icône est cachée au lecteur
@@ -11,7 +11,7 @@ import { sansTuiles } from './reseau'
 async function relever(page: Page, vues: Set<string>) {
   const icones = await page.locator('svg.icone').evaluateAll((svgs) =>
     svgs.map((svg) => {
-      const porteur = svg.closest('a, button, .ligne-favori, .ligne-visite')
+      const porteur = svg.closest('a, button, .ligne-favori, .ligne-visite, .carnet-marques > span')
       const copie = porteur?.cloneNode(true) as HTMLElement | undefined
       copie?.querySelectorAll('svg').forEach((s) => {
         s.remove()
@@ -52,9 +52,15 @@ test('S398 : aucune icône sans libellé, sur des fiches réelles', async ({ pag
     }
     await page.getByTestId('refermer-fiche').click()
   }
+  // L'écran « Mon carnet » (S495) : l'étoile et la coche de l'entrée, chacune
+  // avec son mot ; et les trois icônes de la barre des écrans.
+  await versLeCarnet(page)
+  await expect(page.getByTestId('carnet-favori')).toHaveText('Favori')
+  await expect(page.getByTestId('carnet-visite')).toHaveText(/^\s*Visitée le /)
+  await relever(page, vues)
   // Le test ne vaut que s'il a vu ces icônes. `bieres` (Untappd) dépend des
   // fiches lues : le test de composant la tient dans tous les cas.
-  for (const nom of ['favori-vide', 'favori', 'visite', 'note', 'partager', 'refermer', 'itineraire', 'appeler', 'site']) {
+  for (const nom of ['favori-vide', 'favori', 'visite', 'note', 'partager', 'refermer', 'itineraire', 'appeler', 'site', 'liste', 'carte', 'carnet']) {
     expect([...vues], nom).toContain(nom)
   }
 })

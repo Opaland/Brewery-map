@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { expect, test } from './position'
 import { absentsDuCache, promessePrecache } from './precache'
-import { ouvrirDepart, sansTuiles, versLaCarte } from './reseau'
+import { ouvrirDepart, sansTuiles, versLaCarte, versLaListe } from './reseau'
 
 /**
  * Hors ligne (Bernard). `context.setOffline` ne s'applique pas aux requêtes
@@ -45,6 +45,8 @@ test.describe('sans réseau, l’interface le dit', () => {
     await expect(page.getByTestId('fond-absent')).toContainText(
       'Fond de carte incomplet ou indisponible',
     )
+    // La liste reste, sur son écran (S495).
+    await versLaListe(page)
     await expect(page.getByTestId('liste').getByRole('listitem').first()).toBeVisible()
   })
 

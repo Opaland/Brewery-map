@@ -43,36 +43,6 @@ export function useConnexion(): { enLigne: boolean; pretHorsLigne: boolean } {
 }
 
 /**
- * La carte à l'écran : le bouton de la barre ramène alors à la liste.
- * `montree` : la carte et la barre existent (S488 : « Par où commencer ? » ne
- * les a pas). Un effet lancé une seule fois, au montage, ne les voyait pas à
- * la première visite, et gardait des nœuds détachés ensuite.
- */
-export function useCarteEnVue(montree: boolean): { titreCarte: RefObject<HTMLHeadingElement>; carteEnVue: boolean } {
-  const titreCarte = useRef<HTMLHeadingElement>(null)
-  const [carteEnVue, setCarteEnVue] = useState(false)
-  useEffect(() => {
-    const zone = titreCarte.current?.parentElement ?? null
-    if (zone === null || typeof IntersectionObserver === 'undefined') return
-    // « À l'écran » : dans la moitié haute. Seuil de présentation, au jugé
-    // (§2) : plus bas, le bouton changeait alors que la liste remplissait
-    // encore l'écran.
-    const obs = new IntersectionObserver(
-      (entrees) => {
-        setCarteEnVue(entrees.some((e) => e.isIntersecting))
-      },
-      { rootMargin: '0px 0px -50% 0px' },
-    )
-    obs.observe(zone)
-    return () => {
-      obs.disconnect()
-      setCarteEnVue(false)
-    }
-  }, [montree])
-  return { titreCarte, carteEnVue }
-}
-
-/**
  * Au-delà de cette part de l'écran, la barre collée se décolle (revue
  * globale du 19/10, A7 : à 200 % de texte, elle prenait jusqu'à 81 % de
  * l'écran et cachait le bouton qu'on venait d'activer). Seuil de
@@ -95,22 +65,30 @@ export const PART_RECOLLE_BARRE = 0.2
  * revue adverse UI/UX : une case sur Pixel 7, cinq contrôles à 320 px). Sa
  * hauteur, qui varie avec le retour à la ligne, devient la marge de
  * défilement du bas : le navigateur amène le focus au-dessus. Trop haute,
- * elle se décolle, et la marge retombe à 0. `montree` : voir `useCarteEnVue`.
+ * elle se décolle, et la marge retombe à 0. `montree` : la
+ * barre existe (S488 : « Par où commencer ? » ne l'a pas) ; un effet lancé
+ * une seule fois, au montage, ne la voyait pas à la première visite.
  */
-export function useHauteurBarre(montree: boolean): RefObject<HTMLDivElement> {
+export function useHauteurBarre(montree: boolean, avecEcrans = false): RefObject<HTMLDivElement> {
   const barre = useRef<HTMLDivElement>(null)
   useEffect(() => {
     const p = barre.current
     if (p === null || typeof ResizeObserver === 'undefined') return
     const racine = document.documentElement
     const mesurer = () => {
-      const part = p.offsetHeight / window.innerHeight
+      // Avec la barre des écrans dessous (S495), c'est la part des deux qui
+      // compte : à 320 px et 200 % de texte, le compte seul restait sous le
+      // seuil (22 %) quand les deux couvraient 40 % de l'écran.
+      const ecrans = document.querySelector<HTMLElement>('.barre-ecrans')
+      const part = (p.offsetHeight + (ecrans?.offsetHeight ?? 0)) / window.innerHeight
       const decollee = p.hasAttribute('data-decollee') ? part >= PART_RECOLLE_BARRE : part > PART_MAX_BARRE
       p.toggleAttribute('data-decollee', decollee)
       racine.style.setProperty('--hauteur-compte', `${String(decollee ? 0 : p.offsetHeight)}px`)
     }
     const suivre = new ResizeObserver(mesurer)
     suivre.observe(p)
+    const ecrans = document.querySelector('.barre-ecrans')
+    if (ecrans !== null) suivre.observe(ecrans)
     window.addEventListener('resize', mesurer)
     // S379 : Firefox ne défile pas vers un élément déjà en partie visible, et
     // laissait une ligne sous la barre. Seule la touche Tab demande ce
@@ -138,7 +116,7 @@ export function useHauteurBarre(montree: boolean): RefObject<HTMLDivElement> {
       document.removeEventListener('pointerdown', noterPointeur, true)
       document.removeEventListener('focusin', montrerFocus)
     }
-  }, [montree])
+  }, [montree, avecEcrans])
   return barre
 }
 
@@ -272,6 +250,35 @@ function abonnerALaMinute(prevenir: () => void): () => void {
     abonnes.delete(prevenir)
     if (abonnes.size === 0) window.clearInterval(minuterie)
   }
+}
+
+/**
+ * La hauteur de la barre des écrans (S495), fixée au bas du téléphone : elle
+ * devient la marge basse de la page et le pied de la barre du compte, pour
+ * que rien ne passe dessous (WCAG 2.4.11). Mesurée, pas supposée : elle
+ * grandit avec la taille du texte.
+ */
+export function useHauteurEcrans(presente: boolean): RefObject<HTMLElement> {
+  const nav = useRef<HTMLElement>(null)
+  useEffect(() => {
+    const racine = document.documentElement
+    const p = nav.current
+    if (!presente || p === null || typeof ResizeObserver === 'undefined') {
+      racine.style.setProperty('--hauteur-ecrans', '0px')
+      return
+    }
+    const mesurer = () => {
+      racine.style.setProperty('--hauteur-ecrans', `${String(p.offsetHeight)}px`)
+    }
+    const suivre = new ResizeObserver(mesurer)
+    suivre.observe(p)
+    mesurer()
+    return () => {
+      suivre.disconnect()
+      racine.style.setProperty('--hauteur-ecrans', '0px')
+    }
+  }, [presente])
+  return nav
 }
 
 /**

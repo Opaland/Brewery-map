@@ -17,7 +17,9 @@
 
 /* Le bas de l'écran est pris par le compte collant (voir `.compte`) : le
    focus et les défilements automatiques s'arrêtent au-dessus. */
-html { scroll-padding-bottom: var(--hauteur-compte, 0px); }
+/* Un écran caché l'est vraiment, quelle que soit sa règle d'affichage (S495). */
+[hidden] { display: none !important; }
+html { scroll-padding-bottom: calc(var(--hauteur-compte, 0px) + var(--hauteur-ecrans, 0px)); }
 
 body {
   margin: 0;
@@ -220,14 +222,22 @@ a { color: inherit; }
 
 /* Marqueurs de la carte : des boutons HTML (voir `Carte.tsx`, en-tête). */
 .marqueur {
-  width: 24px;
-  height: 24px;
+  /* Au-dessus du repère de départ (0), sous les contrôles (2). */
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
   border-radius: 50%;
   border: 2px solid var(--marqueur-bord);
   box-shadow: var(--ombre-marqueur);
   padding: 0;
   cursor: pointer;
 }
+/* Le pictogramme de la catégorie (S564, #364), en blanc sur sa couleur :
+   il tient 5:1 au moins, comme le texte d'un groupe. */
+.picto { display: block; width: 16px; height: 16px; fill: none; stroke: var(--marqueur-bord); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.picto-plein { fill: var(--marqueur-bord); }
 .marqueur.cat-0 { background: var(--cat-0); }
 .marqueur.cat-1 { background: var(--cat-1); }
 .marqueur.cat-2 { background: var(--cat-2); }
@@ -251,16 +261,20 @@ a { color: inherit; }
    La légende garde le bord blanc des marqueurs : sur le fond sombre de la
    page, c'est lui qui la détache. */
 .carte, .legende-carte { --cat-0: #a35200; --cat-1: #2e7d32; --cat-2: #1d5f9a; --cat-3: #5f6368; --cat-4: #6a3d9a; --carte-encre: #241c14; --carte-focus: #7a3410; }
-/* Sur la carte, le marqueur « À confirmer » reste plein (la forme des
-   marqueurs est une autre story, #364) : sa légende et son aperçu aussi. */
+/* Sur la carte, « À confirmer » est plein, avec son point d'interrogation
+   (S564) : sa légende et son aperçu aussi. */
 .legende-carte .cat-0 .pastille, .apercu-carte .cat-0 .pastille { background: var(--cat-0); border: 0; }
 @media (prefers-color-scheme: dark) {
-  .legende-carte [class^='cat-'] .pastille { border: 2px solid var(--marqueur-bord); box-sizing: border-box; }
+  /* Le bord autour, pas dedans : il mangeait le bas du sac (S564). */
+  .legende-carte [class^='cat-'] .pastille { box-shadow: 0 0 0 2px var(--marqueur-bord); }
 }
 
 .marqueur-groupe {
   width: 34px;
   height: 34px;
+  /* Un carré arrondi : un groupe se distingue d'une brasserie par la forme,
+     pas par la seule teinte (1,62:1 avec « À confirmer », #471). */
+  border-radius: var(--rayon-md);
   background: var(--groupe-fond);
   color: var(--texte-sur-groupe);
   font: 600 var(--taille-1) var(--font-sans);
@@ -270,17 +284,20 @@ a { color: inherit; }
 .marqueur-origine[hidden] { display: none; }
 
 .marqueur-origine {
-  width: 14px;
-  height: 14px;
+  /* Un anneau autour du point, pas un disque dessus (S564) : à Montbrison
+     ou à La Palme, la brasserie est au centre de la commune, et le disque
+     cachait son pictogramme. 38 px : le marqueur (26 px) et son anneau
+     « choisi » tiennent dedans. */
+  width: 38px;
+  height: 38px;
+  box-sizing: border-box;
   border-radius: 50%;
-  background: var(--depart-fond);
   border: 3px solid var(--depart-bord);
-  /* Au-dessus des marqueurs : un marqueur de la commune de départ le
-     recouvrait en zoomant (S39). Il ne capte pas le toucher, pour que le
-     marqueur dessous reste choisissable. 1 et pas plus : les contrôles de
-     zoom, l'attribution d'OpenStreetMap et la barre collée sont à 2 (revue
-     adverse S39 : à 3, il se peignait sur eux). */
-  z-index: 1;
+  box-shadow: 0 0 0 2px var(--depart-fond), inset 0 0 0 2px var(--depart-fond);
+  /* Sous les marqueurs, qu'il déborde de 6 px : il se voit (S39) sans
+     couper le chiffre d'un groupe décalé. Les contrôles de zoom,
+     l'attribution d'OpenStreetMap et la barre collée sont à 2. */
+  z-index: 0;
   pointer-events: none;
 }
 
@@ -429,9 +446,13 @@ summary { display: list-item; min-height: 44px; padding: var(--espace-6) 0; line
   font-size: var(--taille-1);
 }
 .legende-carte li { display: inline-flex; align-items: center; gap: var(--espace-2); }
+/* Le marqueur en plus petit, avec son pictogramme (S564). */
+.legende-carte .pastille, .apercu-carte .pastille { display: inline-grid; place-items: center; width: 1.125rem; height: 1.125rem; }
+.legende-carte .picto, .apercu-carte .picto { width: 0.75rem; height: 0.75rem; }
+.legende-carte .pastille-groupe { border-radius: var(--rayon-sm); }
 /* Bord blanc comme le marqueur : visible aussi en thème sombre (audit S26, m2 : 1,17:1). */
 .pastille-groupe { background: var(--groupe-fond); border: 2px solid var(--marqueur-bord); box-sizing: border-box; }
-.pastille-depart { background: var(--depart-fond); border: 3px solid var(--depart-bord); box-sizing: border-box; }
+.pastille-depart { background: transparent; border: 3px solid var(--depart-bord); box-shadow: 0 0 0 1px var(--depart-fond), inset 0 0 0 1px var(--depart-fond); box-sizing: border-box; }
 
 /* ════════════════════════════════════════════════════════════════════════
    Design system v2 « cuivre et houblon » (S28, demande de Cédric du 16/10 :
@@ -455,6 +476,7 @@ summary { display: list-item; min-height: 44px; padding: var(--espace-6) 0; line
   --texte-sur-cuivre: #fff;
   --ombre: 0 1px 2px rgba(60, 40, 20, 0.06), 0 6px 18px rgba(60, 40, 20, 0.08);
   --ombre-forte: 0 2px 4px rgba(60, 40, 20, 0.08), 0 12px 32px rgba(60, 40, 20, 0.14);
+  --rayon-sm: 4px;
   --rayon-md: 10px;
   --rayon-lg: 14px;
   --rayon-pilule: 999px;
@@ -479,6 +501,8 @@ summary { display: list-item; min-height: 44px; padding: var(--espace-6) 0; line
   --cat-0: #a35200; /* à confirmer */
   --cat-4: #6a3d9a; /* consommer sur place seulement (S368) */
   /* Espacements : six pas. */
+  /* La hauteur de la barre des écrans (S495) : 0 sans barre ; `useHauteurEcrans` y pose la hauteur mesurée. */
+  --hauteur-ecrans: 0px;
   --espace-1: 2px;
   --espace-2: 4px;
   --espace-4: 8px;
@@ -624,6 +648,8 @@ summary { display: list-item; min-height: 44px; padding: var(--espace-6) 0; line
 /* « Par où commencer ? » seul (S488) : une colonne, pas les trois des filtres. */
 .page .filtres-accueil { columns: auto; max-width: 42rem; }
 .annonce-accueil { margin: 0; }
+/* Ce qui vient d'être fait (« tout effacer ») se lit sans défiler (S495). */
+.annonce-accueil:not(:empty) { position: sticky; bottom: 0; z-index: 2; padding: var(--espace-4) 0; font-weight: 600; background: var(--papier); border-top: 1px solid var(--gris-vert-clair); }
 .depart-a-choisir legend { font-size: var(--taille-4); }
 
 /* Boutons (S463, #473) : trois allures, chacune écrite une fois.
@@ -636,7 +662,7 @@ summary { display: list-item; min-height: 44px; padding: var(--espace-6) 0; line
    L'audit du 26/12 en comptait neuf ; `tests/unit/boutons-css.test.ts`
    tient la liste des règles qui peignent un bouton, et
    `tests/e2e/boutons.spec.ts` compare ce qui est peint. */
-.depart-actions button, .depart-actions .bouton-action, .bandeau-mise-a-jour button, .carte-absente button, .raccourci-categorie, .tout-afficher, .aller-vers, .bouton-lien, .bouton-appeler {
+.depart-actions button, .depart-actions .bouton-action, .bandeau-mise-a-jour button, .carte-absente button, .raccourci-categorie, .tout-afficher, .bouton-lien, .bouton-appeler {
   font: inherit;
   font-weight: 600;
   min-height: 44px;
@@ -651,10 +677,10 @@ summary { display: list-item; min-height: 44px; padding: var(--espace-6) 0; line
 /* Survols seulement là où le survol existe : au doigt, la couleur restait
    après le toucher (revue globale du 19/10, A27). */
 @media (hover: hover) {
-  .depart-actions button:hover, .depart-actions .bouton-action:hover, .bandeau-mise-a-jour button:hover, .carte-absente button:hover, .raccourci-categorie:hover, .tout-afficher:hover, .aller-vers:hover { background: var(--cuivre-pale); }
+  .depart-actions button:hover, .depart-actions .bouton-action:hover, .bandeau-mise-a-jour button:hover, .carte-absente button:hover, .raccourci-categorie:hover, .tout-afficher:hover { background: var(--cuivre-pale); }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .depart-actions button:active, .depart-actions .bouton-action:active, .bandeau-mise-a-jour button:active, .carte-absente button:active, .raccourci-categorie:active, .tout-afficher:active, .aller-vers:active { transform: scale(0.98); }
+  .depart-actions button:active, .depart-actions .bouton-action:active, .bandeau-mise-a-jour button:active, .carte-absente button:active, .raccourci-categorie:active, .tout-afficher:active { transform: scale(0.98); }
 }
 /* Désactivé : un bord en tirets, et une opacité qui garde le texte lisible (0,55 faisait 3,79:1, revue Inès S332). */
 button:disabled { opacity: 0.75; border-style: dashed; cursor: not-allowed; }
@@ -979,10 +1005,7 @@ input[type='search']::-webkit-search-cancel-button {
 /* S393 (#335) : « Tout afficher », sous le repli, visible replié. */
 .tout-afficher { margin-top: var(--espace-4); }
 
-/* Aller de la liste à la carte et retour : sur téléphone seulement. */
-.aller-vers { margin: 0 0 var(--espace-6); }
 @media (min-width: 900px) {
-  .aller-vers { display: none; }
   /* La carte reste collée en haut pendant qu'on lit la liste : son
      conteneur prend toute la hauteur de la rangée. */
   .carte-conteneur { align-self: stretch; }
@@ -992,7 +1015,8 @@ input[type='search']::-webkit-search-cancel-button {
    « Carte » ; le compte, dedans, reste la zone annoncée. */
 .barre-compte {
   position: sticky;
-  bottom: 0;
+  /* Au-dessus de la barre des écrans, quand elle existe (S495). */
+  bottom: var(--hauteur-ecrans, 0px);
   z-index: 2;
   display: flex;
   align-items: center;
@@ -1007,7 +1031,128 @@ input[type='search']::-webkit-search-cancel-button {
 /* Trop haute (texte agrandi, annonce longue), elle se décolle : voir
    `useHauteurBarre` (revue globale du 19/10, A7). */
 .barre-compte[data-decollee] { position: static; }
-.barre-compte .aller-vers { margin: 0; flex: none; }
+
+/* La barre des écrans (S495, #342) : Liste · Carte · Mon carnet, fixée au
+   bas du téléphone. Trois parts égales, l'icône sur le libellé ; l'écran
+   montré se dit à l'encre, avec un filet au-dessus (pas par la couleur
+   seule : WCAG 1.4.1). Elle n'existe pas à 900 px et plus. */
+.barre-ecrans {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 3;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  background: var(--blanc-carte);
+  border-top: 1px solid var(--gris-vert-clair);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.barre-ecrans button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  /* En haut : à 200 % de texte, « Mon carnet » passe sur deux lignes et son
+     icône montait de 20 px au-dessus des autres (S563). */
+  justify-content: flex-start;
+  gap: var(--espace-1);
+  min-height: 3.5rem;
+  padding: var(--espace-2) var(--espace-1);
+  border: 0;
+  border-top: 3px solid transparent;
+  border-radius: 0;
+  background: transparent;
+  color: var(--encre-douce);
+  font: inherit;
+  font-size: var(--taille-1);
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+  text-align: center;
+  cursor: pointer;
+}
+.barre-ecrans button[aria-current='page'] {
+  color: var(--encre);
+  border-top-color: var(--encre);
+  font-weight: 650;
+}
+.barre-ecrans button:focus-visible { outline-offset: -3px; }
+/* 22 px : à 15 px, les icônes se lisaient comme des puces (revue de design S495). */
+.barre-ecrans button svg { width: 1.375rem; height: 1.375rem; }
+/* La page laisse la place de la barre : son pied ne passe pas dessous. */
+.page[data-ecran] { padding-bottom: var(--hauteur-ecrans); }
+/* Un écran à la fois : sur la carte et le carnet, le compte de la liste se
+   tait à l'œil (il reste annoncé), et la carte prend la hauteur libre. */
+/* Sur « Mon carnet », le compte de la liste ne se montre pas, mais sa
+   région reste dans l'arbre d'accessibilité : en `display: none`, « effacés
+   de cet appareil » et « L'effacement a échoué » n'étaient ni peints ni lus
+   (revue adverse S495). Une annonce la fait reparaître, sans le compte. */
+.page[data-ecran='carnet'] .barre-compte:not([data-annonce]) { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.page[data-ecran='carnet'] .compte-nombre { display: none; }
+/* Le pied clôt la liste ; ailleurs il pesait plus que l'écran (revue de design S495). */
+.page[data-ecran='carte'] .pied,
+.page[data-ecran='carnet'] .pied { display: none; }
+/* La carte et sa légende tiennent ensemble dans la hauteur libre : la
+   légende passait sous le compte (revue de design S495). 6.5rem : l'en-tête,
+   au jugé (§2) ; trop court, la page défile un peu, rien ne se perd. */
+.page[data-ecran='carte'] .carte-conteneur:not([hidden]) {
+  display: flex;
+  flex-direction: column;
+  /* Une hauteur minimale, pas une hauteur : à 200 % de texte, la légende
+     (432 px) débordait du cadre et passait sous le compte. */
+  min-height: calc(100dvh - var(--hauteur-ecrans, 0px) - var(--hauteur-compte, 0px) - 6.5rem);
+}
+/* 12.5rem (200 px) au moins de carte, au jugé (§2) : à 320 × 568, 260 px
+   poussaient la légende sous le compte. En rem : à 200 % de texte, l'aperçu
+   d'une brasserie n'avait plus la place d'être lu. */
+.page[data-ecran='carte'] .carte-cadre { flex: 1 1 auto; display: flex; flex-direction: column; }
+.page[data-ecran='carte'] .carte-zone { flex: 1 1 auto; min-height: 12.5rem; display: flex; flex-direction: column; }
+.page[data-ecran='carte'] .carte { flex: 1 1 auto; height: auto; min-height: 0; }
+/* Fond de carte absent : le message prenait la hauteur de la carte, et
+   l'aperçu d'une brasserie y était coupé (172 px pour 198, mesuré à 360 px).
+   La carte garde 260 px, comme ailleurs ; le message passe avant la légende,
+   qui se lit en défilant. */
+.page[data-ecran='carte'] .carte-cadre:has(.carte-fond-absent) .carte-zone { min-height: 16.25rem; }
+.page[data-ecran='carte'] .carte-fond-absent { order: 1; }
+.page[data-ecran='carte'] .legende-carte { order: 2; }
+/* Sur la carte, le compte en une ligne plus fine : il prenait 97 px. */
+.page[data-ecran='carte'] .compte { font-family: inherit; font-size: var(--taille-1); font-weight: 600; padding: var(--espace-2); line-height: 1.25; }
+
+/* Une fiche vue depuis le carnet (#522) : le chemin du retour reste en haut
+   de l'écran pendant qu'on la lit ; la fiche se cale dessous. */
+.retour-carnet { position: sticky; top: 0; z-index: 3; margin: 0 0 var(--espace-4); padding: var(--espace-2) 0; background: var(--papier); }
+html:has(.retour-carnet) { scroll-padding-top: 4rem; }
+/* Un écran très bas (téléphone couché) : il défile avec le reste. */
+@media (max-height: 25rem) { .retour-carnet { position: static; } }
+
+/* Mon carnet (S495) : une entrée par brasserie gardée, séparées d'un filet. */
+.carnet { margin: var(--espace-7) 0; max-width: 42rem; }
+.carnet-bloc { margin-top: var(--espace-7); }
+.carnet-bloc h3 { flex-basis: 100%; margin: 0 0 var(--espace-2); font-family: var(--font-titre); font-weight: 650; font-size: var(--taille-3); }
+.carnet .tournee .bouton-lien { width: fit-content; }
+/* L'effacement vient en dernier, à l'écart des sauvegardes. */
+.carnet-effacer { margin-top: var(--espace-7); padding-top: var(--espace-4); border-top: 1px solid var(--gris-vert-clair); }
+.carnet-vide .depart-actions { display: flex; margin-top: var(--espace-4); }
+.carnet > h2 { margin: 0 0 var(--espace-4); font-family: var(--font-titre); font-weight: 650; font-size: var(--taille-4); }
+.carnet-liste { container-type: inline-size; list-style: none; margin: 0 0 var(--espace-6); padding: 0; }
+.carnet-entree { padding: var(--espace-4) 0; border-top: 1px solid var(--gris-vert-clair); }
+.carnet-entree h3 { margin: 0; overflow-wrap: anywhere; font-family: var(--font-titre); font-weight: 650; font-size: var(--taille-3); }
+.carnet-entree p { margin: var(--espace-1) 0 0; }
+.carnet-accueil { display: flex; flex-wrap: wrap; align-items: center; gap: var(--espace-1) var(--espace-4); }
+.carnet-marques { display: flex; flex-wrap: wrap; gap: var(--espace-1) var(--espace-4); color: var(--encre-douce); }
+.carnet-note { white-space: pre-wrap; overflow-wrap: anywhere; }
+/* « Voir la fiche » à côté du nom ; en bas de l'entrée quand la largeur
+   manque (texte à 200 %) : jamais entre la distance et l'état (S562). En
+   `em` : la limite suit la taille du texte. */
+.carnet-entree .depart-actions { margin: var(--espace-2) 0 0; }
+@container (min-width: 16em) {
+  .carnet-entree { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--espace-4); }
+  .carnet-entree > * { grid-column: 1 / -1; }
+  .carnet-entree > .carnet-qui { grid-area: 1 / 1; }
+  .carnet-entree > .carnet-voir { grid-area: 1 / 2; align-self: start; margin: 0; }
+}
+.carnet-resume { margin: 0 0 var(--espace-4); }
+.carnet-resume > span { display: block; }
+.carnet-garde { border-top: 1px solid var(--gris-vert-clair); padding-top: var(--espace-4); }
 
 /* Sur téléphone, l'en-tête plus serré : chaque pixel gagné rapproche la
    première brasserie (S29). Titre à 28 px, toujours le plus grand texte. */
@@ -1071,7 +1216,7 @@ input[type='search']::-webkit-search-cancel-button {
 /* S32 : l'aperçu d'une brasserie touchée sur la carte, sur téléphone.
    Posé au-dessus du bas de la carte, sans couvrir l'attribution
    d'OpenStreetMap (ODbL), qui reste lisible dessous. */
-.carte-zone { position: relative; }
+.carte-zone { container-type: inline-size; position: relative; }
 .apercu-carte {
   position: absolute;
   left: var(--espace-4);
@@ -1089,14 +1234,19 @@ input[type='search']::-webkit-search-cancel-button {
   max-height: calc(100% - 36px);
   overflow-y: auto;
 }
-.apercu-carte h3 { margin: 0; font-family: var(--font-titre); font-size: var(--taille-4); line-height: 1.2; }
+.apercu-carte h3 { margin: 0; overflow-wrap: anywhere; font-family: var(--font-titre); font-size: var(--taille-4); line-height: 1.2; }
 .apercu-carte p { margin: var(--espace-2) 0 0; }
 .apercu-carte .depart-actions { margin-top: var(--espace-4); }
-/* S461 : trois boutons sur une ligne dès 360 px. Avec les marges de la
-   fiche, « Fermer » passait à la ligne et l'aperçu couvrait 250 px d'une
-   carte de 288 (mesuré à 360 px, revue adverse). À 320 px, il faut 277 px
-   pour 240 : deux lignes, l'aperçu reste dans la carte. */
+/* S461 : trois boutons sur une ligne. */
 .apercu-carte .depart-actions button { padding: 0 var(--espace-4); }
+.carnet-effacer .champ-aide { flex: 1 0 100%; margin: 0; }
+/* S563 : à 320 px, « Fermer » passait seul sur un second rang et sortait de
+   l'aperçu. Des marges plus serrées, et les trois boutons tiennent (254 px
+   pour 256). À côté du nom, il cachait les noms longs (relecture S563). */
+@container (max-width: 20em) {
+  .apercu-carte { padding-inline: var(--espace-4); }
+  .apercu-carte .depart-actions { gap: var(--espace-4) var(--espace-2); }
+}
 @media (prefers-reduced-motion: no-preference) {
   .apercu-carte { animation: apercu-entree 160ms ease-out; }
 }

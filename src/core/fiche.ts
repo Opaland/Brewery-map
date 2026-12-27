@@ -80,6 +80,15 @@ export function citeDesHoraires(texte: string): boolean {
   return (jour.test(texte) || JOUR_ABREGE.test(texte)) && heure.test(texte)
 }
 
+/**
+ * Sans grille, mais la citation dit des heures : la ligne ne les porte plus,
+ * elle dit où les lire, sans rien promettre de l'ouverture (Hugo, revue
+ * S486). La même règle dans la liste et dans le carnet (S562).
+ */
+export function horairesALireEnFiche(b: Pick<Brasserie, 'cat' | 'horaires' | 'fermee' | 'note'>): boolean {
+  return b.cat !== 0 && !aDesHoraires(b) && b.fermee === undefined && citeDesHoraires(b.note)
+}
+
 /** Ce que la fiche ne sait pas encore (S308), dit une fois, en tête. */
 export type Manque = 'adresse' | 'telephone' | 'horaires' | 'horairesEnNote' | 'bieres'
 

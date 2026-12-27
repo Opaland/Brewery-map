@@ -1,6 +1,6 @@
 import { type Page } from '@playwright/test'
 import { expect, test } from './position'
-import { ouvrirFiltres, sansTuiles, versLaCarte } from './reseau'
+import { sansTuiles, versLaCarte, versLeCarnet } from './reseau'
 
 /**
  * S240 : ce qui est peint, sur cinq écrans figés. Hors de la porte
@@ -30,9 +30,10 @@ const INSTANT = new Date('2026-10-17T15:00:00+02:00')
 // `maxDiffPixels` (un vrai pixel déplacé passerait). Table : docs/stories/S464.md.
 
 /**
- * La barre collée en bas (compte et bouton « Carte ») est peinte par-dessus
+ * La barre du compte, collée en bas (au-dessus de la barre des écrans depuis
+ * S495, qui, fixée, reste dans l'image), est peinte par-dessus
  * la page qui défile, et le bord droit du bouton varie de 13 à 15 pixels
- * d'une exécution à l'autre sur la même machine (revue adverse S240 : 2
+ * d'une exécution à l'autre sur la même machine, du temps du bouton « Carte » (revue adverse S240 : 2
  * rouges sur 8 ; couper le flou n'y changeait rien, 8 rouges sur 10). Elle
  * est masquée dans les écrans pleins ; son texte et sa place sont tenus par
  * les e2e (uiux.spec.ts, raccourcis.spec.ts).
@@ -79,9 +80,14 @@ test('le carnet', async ({ page }) => {
   await page.locator('button.ligne').first().click()
   await page.getByTestId('bouton-visite').click()
   await page.getByTestId('bouton-favori').click()
-  await ouvrirFiltres(page)
-  await expect(page.getByTestId('mes-favoris')).toContainText('mes favoris (1)')
-  await expect(page.getByTestId('mes-favoris')).toHaveScreenshot('carnet.png', exact(page))
+  // L'écran « Mon carnet » (S495), en entier : son entrée, ce qu'il garde, et
+  // la barre des écrans dessous.
+  await versLeCarnet(page)
+  await expect(page.getByTestId('carnet-entree')).toHaveCount(1)
+  await page.evaluate(() => {
+    window.scrollTo(0, 0)
+  })
+  await expect(page).toHaveScreenshot('carnet.png', exact(page))
 })
 
 test('la liste à 200 % de texte', async ({ page }) => {

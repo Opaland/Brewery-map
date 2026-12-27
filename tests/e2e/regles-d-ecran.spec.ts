@@ -15,12 +15,13 @@ const COMMANDES = 'button, a[href], input, select, summary, textarea'
  * Les paires de commandes visibles qui se recouvrent de plus de 2 px.
  * Mis à part, et dits : ce qui est dans la carte (les marqueurs se groupent
  * par conception, S40) et la barre collante du compte, qui passe au-dessus
- * de la liste quand on défile (son focus est gardé par S24, WCAG 2.4.11).
+ * de la liste quand on défile (son focus est gardé par S24, WCAG 2.4.11) ;
+ * de même la barre des écrans, fixée en bas (S495, `barre-du-bas.spec.ts`).
  */
 const recouvrements = (page: Page) =>
   page.evaluate((selecteur) => {
     const visibles = [...document.querySelectorAll<HTMLElement>(selecteur)].filter((e) => {
-      if (e.closest('.maplibregl-map, .barre-compte, [hidden], details:not([open]) > :not(summary)')) return false
+      if (e.closest('.maplibregl-map, .barre-compte, .barre-ecrans, [hidden], details:not([open]) > :not(summary)')) return false
       const r = e.getBoundingClientRect()
       const s = getComputedStyle(e)
       return r.width > 0 && r.height > 0 && s.visibility !== 'hidden' && s.display !== 'none'

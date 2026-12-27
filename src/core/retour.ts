@@ -40,3 +40,39 @@ export function gesteHistorique(o: {
   if (o.ficheDeLEntree === undefined) return 'pousser'
   return o.ficheDeLEntree === o.selection ? 'rien' : 'remplacer'
 }
+
+/**
+ * Les écrans du téléphone (S495, #342). « Carte » et « Mon carnet » posent
+ * une entrée d'historique : « retour » ramène à la liste au lieu de quitter
+ * l'application. L'état ne porte que le nom de l'écran.
+ */
+export type Ecran = 'liste' | 'carte' | 'carnet'
+
+/** L'écran gardé dans un état d'historique, ou `undefined` : la liste, ou un état venu d'ailleurs. */
+export function ecranDeLEtat(etat: unknown): Exclude<Ecran, 'liste'> | undefined {
+  if (typeof etat !== 'object' || etat === null) return undefined
+  const ecran = (etat as { ecran?: unknown }).ecran
+  return ecran === 'carte' || ecran === 'carnet' ? ecran : undefined
+}
+
+/**
+ * L'entrée d'un écran. Elle porte aussi la fiche restée ouverte dans la
+ * liste : deux entrées, l'une sous l'autre, demandaient deux « retours »
+ * pour refermer une fiche rouverte depuis la carte (revue adverse S495).
+ */
+export function etatDEcran(ecran: Exclude<Ecran, 'liste'>, fiche?: string | null): { ecran: Exclude<Ecran, 'liste'>; fiche?: string } {
+  return fiche === undefined || fiche === null ? { ecran } : { ecran, fiche }
+}
+
+/**
+ * Ce que l'historique doit devenir quand la personne change d'écran par la
+ * barre du bas.
+ * - Vers la carte ou le carnet : une entrée, ou le remplacement de celle
+ *   d'un autre écran (un seul « retour » ramène à la liste).
+ * - Vers la liste : reculer si l'entrée courante est celle d'un écran ;
+ *   sinon rien (une fiche ouverte entre-temps a la sienne).
+ */
+export function gesteDEcran(vers: Ecran, ecranDeLEntree: Exclude<Ecran, 'liste'> | undefined): 'pousser' | 'remplacer' | 'reculer' | 'rien' {
+  if (vers === 'liste') return ecranDeLEntree === undefined ? 'rien' : 'reculer'
+  return ecranDeLEntree === undefined ? 'pousser' : 'remplacer'
+}

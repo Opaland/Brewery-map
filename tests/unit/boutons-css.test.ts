@@ -22,7 +22,7 @@ function regles(): { selecteur: string; corps: string }[] {
 }
 
 const SECONDAIRE =
-  '.depart-actions button, .depart-actions .bouton-action, .bandeau-mise-a-jour button, .carte-absente button, .raccourci-categorie, .tout-afficher, .aller-vers, .bouton-lien, .bouton-appeler'
+  '.depart-actions button, .depart-actions .bouton-action, .bandeau-mise-a-jour button, .carte-absente button, .raccourci-categorie, .tout-afficher, .bouton-lien, .bouton-appeler'
 const PRINCIPAL = '.depart-actions .bouton-principal, .bouton-lien, .bouton-appeler'
 /** Les deux pleins n'ont pas le survol pâle ni l'appui des autres : ils ont les leurs. */
 const PLEINS = ['.bouton-lien', '.bouton-appeler']
@@ -33,7 +33,7 @@ const avec = (liste: string, etat: string, sauf: string[] = []) =>
     .map((x) => x + etat)
     .join(', ')
 
-const BOUTONS = /bouton|\.raccourci-categorie|\.tout-afficher|\.aller-vers|button/
+const BOUTONS = /bouton|\.raccourci-categorie|\.tout-afficher|button/
 const PEINT = /(^|[;\s])(border(-color|-radius|-style)?|background(-color)?|color|font-weight)\s*:/
 
 describe('S463 : les allures de bouton', () => {
@@ -59,6 +59,10 @@ describe('S463 : les allures de bouton', () => {
       // Le survol du principal, en clair puis en sombre.
       avec(PRINCIPAL, ':hover'),
       avec(PRINCIPAL, ':hover'),
+      // À part : la barre des écrans du téléphone (S495), sans boîte, et son
+      // état « écran montré ».
+      '.barre-ecrans button',
+      ".barre-ecrans button[aria-current='page']",
     ])
   })
 

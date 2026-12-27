@@ -52,7 +52,7 @@ accords, sans imposer sa revue (sa décision du 31/10, #209).
     `FiltreType`, `Sauvegarde`, `Affichette`, `ImageTournee`, `Installer`,
     `MiseAJour` ; les crochets dans `crochets.ts`.
 - **`src/stockage.ts`** : IndexedDB (`mousse-de-poche`, magasin
-  `reglages`). Il garde les réglages, les favoris, le carnet des visites et
+  `reglages`). Il garde les réglages, les favoris, les visites et
   les notes ; jamais la position, seulement le choix « autour de moi ». Ils
   passent d'un onglet à l'autre par `BroadcastChannel`. Le thème a un
   miroir dans `localStorage` (`src/theme.ts`), lu avant le premier rendu.

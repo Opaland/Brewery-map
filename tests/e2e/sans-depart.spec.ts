@@ -1,7 +1,7 @@
 import type { Locator } from '@playwright/test'
 import { expect, test } from './position'
 import { attendreGarde, lireGarde } from './garde'
-import { attendreSuite, sansTuiles, versLaCarte } from './reseau'
+import { attendreSuite, sansTuiles, versLaCarte, versLaListe } from './reseau'
 
 /**
  * S488 (choix de Cédric du 26/12 : « « Par où commencer ? » seul ») : sans
@@ -33,7 +33,7 @@ test('première visite : « Par où commencer ? » seul, sans liste, carte ni co
     await expect.poll(() => peint(page.getByTestId(id)), id).toBe(true)
   }
   await expect(page.getByTestId('partir-de-brignais')).toHaveText('Partir de Brignais (69)')
-  for (const id of ['liste', 'carte', 'carte-en-attente', 'compte', 'plus-de-filtres', 'rayon', 'vers-carte', 'depart-une-commune', 'autre-depart']) {
+  for (const id of ['liste', 'carte', 'carte-en-attente', 'compte', 'plus-de-filtres', 'rayon', 'barre-ecrans', 'depart-une-commune', 'autre-depart']) {
     await expect(page.getByTestId(id), id).toHaveCount(0)
   }
   await expect(page.locator('button.ligne')).toHaveCount(0)
@@ -116,7 +116,7 @@ test('après la première visite, la barre du compte est suivie comme après un 
   await page.getByTestId('partir-de-brignais').click()
   await expect.poll(marge).toMatch(/^[1-9]\d*px$/)
   await versLaCarte(page)
-  await expect(page.getByTestId('vers-carte')).toHaveText('Liste')
+  await versLaListe(page)
   // Un départ effacé puis repris : la barre est un autre nœud, suivi aussi.
   await page.getByTestId('autre-depart').click()
   await expect.poll(marge).toBe('')
@@ -179,12 +179,30 @@ test('sans départ, la carte d’une recherche n’a pas de repère de départ',
   await attendreSuite(page)
   await page.getByTestId('recherche').fill('ninkasi')
   await expect(page.locator('button.ligne').first()).toBeVisible()
-  await page.evaluate(() => {
-    document.querySelector('[data-testid="carte-en-attente"]')?.scrollIntoView()
-  })
+  await versLaCarte(page)
   const carte = page.locator('[data-testid="carte"], [data-testid="carte-absente"]')
   await expect(carte).toBeVisible({ timeout: 15_000 })
   test.skip((await page.getByTestId('carte-absente').count()) > 0, 'pas de WebGL : pas de repère à regarder')
   await expect(page.getByTestId('repere-depart')).toHaveCount(1)
   await expect(page.getByTestId('repere-depart')).toBeHidden()
+})
+
+test('S495 : sans départ, une fiche vue depuis le carnet replié y ramène ; pas d’écran à rendre', async ({ page }) => {
+  await page.goto('/')
+  await attendreSuite(page)
+  await page.getByTestId('recherche').fill('Caribrew')
+  await page.locator('button.ligne').first().click()
+  await page.getByTestId('bouton-favori').click()
+  await page.getByTestId('recherche').fill('')
+  await expect(page.getByTestId('barre-ecrans')).toHaveCount(0)
+  await page.getByTestId('accueil-carnet').locator('summary').first().click()
+  await page.getByTestId('carnet-voir').click()
+  await expect(page.getByTestId('fiche')).toBeVisible()
+  await expect(page.locator('.ligne-distance')).toHaveCount(0)
+  await expect(page.getByTestId('rendre-la-liste')).toHaveCount(0)
+  await page.getByTestId('revenir-carnet').click()
+  await expect(page.getByTestId('fiche')).toHaveCount(0)
+  await expect(page.getByTestId('depart').locator('legend')).toHaveText('Par où commencer ?')
+  await expect(page.locator('#titre-carnet')).toBeFocused()
+  await expect(page.locator('#titre-carnet')).toBeInViewport()
 })
