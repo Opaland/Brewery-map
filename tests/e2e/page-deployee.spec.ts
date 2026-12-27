@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs'
 import { POLITIQUE } from '../../build/csp'
 import { expect, test } from './position'
 import { absentsDuCache, promessePrecache } from './precache'
-import { ouvrirRepliFinal, versLaCarte } from './reseau'
+import { avecTuiles, ouvrirRepliFinal, versLaCarte } from './reseau'
 
 /**
  * La page réellement publiée, et non celle qu'on vient de construire.
@@ -55,6 +55,8 @@ test.describe('la page publiée', () => {
     })
     const erreurs: string[] = []
     page.on('pageerror', (e) => erreurs.push(e.message))
+    // Dans la porte, aucune tuile ne part vers un serveur tiers.
+    if (PUBLIEE === undefined) await avecTuiles(page)
 
     const reponse = await page.goto(URL_PUBLIEE, { timeout: 30_000 })
     expect(reponse?.status(), 'la page publiée ne répond pas 200').toBe(200)
