@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { ceSoir, etatAuMoment, formaterCreneaux, JOURS, ouvertLe, ouvertLeSoir, prochainJour, ouvertMaintenant, etatPourLaListe, etatDeLaLigne, natureEnTete, phraseFerme, phraseInconnu, phraseProchaine, prochaineOuverture, type Horaires } from '../../src/core/horaires'
+import { ceSoir, etatAuMoment, formaterCreneaux, JOURS, ouvertLe, ouvertLeSoir, prochainJour, ouvertMaintenant, etatPourLaListe, etatDeLaLigne, natureEnTete, phraseEtatInconnu, phraseFerme, phraseInconnu, phraseProchaine, prochaineOuverture, type Horaires } from '../../src/core/horaires'
 import { validerBrasseries, type Brasserie } from '../../src/core/schema'
 import { choisirLangue } from '../../src/i18n'
 import brutes from '../../data/breweries.json'
@@ -248,7 +248,7 @@ describe('prochaineOuverture (S295, la fiche face à la concurrence)', () => {
   it('passe aussi un jour ouvert sans heures, seul jour imprécis, sans lui donner d’heure (S384, revue adverse)', () => {
     // Tous les jours dits ; seul le dimanche est « ouvert, heures non précisées ».
     const h = [{ ...accueil, dim: 'heures-non-precisees', lun: [], mar: [], mer: [] }] as unknown as Horaires
-    expect(prochaineOuverture(h, a('2026-10-17T21:00:00Z'))).toEqual({ etat: 'connue', jour: 'jeu', heure: '18:00', dansJours: 5, sousReserve: false, joursNonPrecises: true })
+    expect(prochaineOuverture(h, a('2026-10-17T21:00:00Z'))).toEqual({ etat: 'connue', jour: 'jeu', heure: '18:00', dansJours: 5, sousReserve: false, dAbord: { etat: 'jour-sans-heure', jour: 'dim', dansJours: 1, sousReserve: false }, joursNonPrecises: true })
     // Le même bloc, dimanche fermé : rien d'imprécis, la phrase de S295.
     const net = [{ ...accueil, lun: [], mar: [], mer: [] }] as unknown as Horaires
     expect(prochaineOuverture(net, a('2026-10-17T21:00:00Z'))).toEqual({ etat: 'connue', jour: 'jeu', heure: '18:00', dansJours: 5, sousReserve: false })
@@ -627,6 +627,21 @@ describe('S431 (#456) : un jour ouvert sans heures s’annonce', () => {
   it('« connu » garde la réserve et le férié (revue adverse)', () => {
     expect(phraseProchaine(semaine({ dim: undefined, remarque: 'Sur rendez-vous.' }), 'accueil', samedi)).toBe('Prochain jour ouvert connu : jeudi, heures non précisées par la source, sous réserve ; les jours d’avant ne sont pas précisés.')
     expect(phraseProchaine(semaine({ dim: undefined, jeu: [] }), 'accueil', a('2026-12-19T10:00:00Z'))).toBe('Prochain jour ouvert connu : vendredi, heures non précisées par la source, sous réserve (Noël, jour férié) ; les jours d’avant ne sont pas précisés.')
+  })
+
+  it('S624 (#484) : ouvert sans heures avant un créneau daté : le jour ouvert d’abord, puis l’heure connue', () => {
+    const h = semaine({ ven: [['17:00', '21:00']] })
+    expect(phraseProchaine(h, 'accueil', samedi)).toBe('Prochain jour ouvert : jeudi, heures non précisées par la source. Prochaine heure connue : vendredi à 17 h, sous réserve (jour de l’an, jour férié).')
+    const plusTot = a('2026-12-12T10:00:00Z')
+    expect(phraseProchaine(h, 'accueil', plusTot)).toBe('Prochain jour ouvert : jeudi, heures non précisées par la source. Prochaine heure connue : vendredi à 17 h.')
+    expect(phraseProchaine(semaine({ dim: undefined, ven: [['17:00', '21:00']], remarque: 'Sur rendez-vous.' }), 'accueil', plusTot)).toBe(
+      'Prochain jour ouvert connu : jeudi, heures non précisées par la source, sous réserve ; les jours d’avant ne sont pas précisés. Prochaine heure connue : vendredi à 17 h, sous réserve.',
+    )
+    // Ce jour-là n'est pas dit non plus (S601) : le jeudi ouvert passe quand même avant le vendredi.
+    const samediTu = semaine({ sam: undefined, ven: [['17:00', '21:00']] })
+    expect(phraseEtatInconnu(ouvertMaintenant(samediTu, plusTot), samediTu, 'accueil', plusTot)).toContain('jeudi, heures non précisées par la source')
+    // La ligne de liste ne dit pas « ouvre vendredi » : elle ouvre jeudi.
+    expect(etatPourLaListe(h, plusTot)).toBe('Fermé au public maintenant · ouverture connue : vendredi à 17 h')
   })
 
   it('le même jour de la semaine suivante se dit « prochain »', () => {

@@ -40,7 +40,8 @@ for (const colorScheme of ['light', 'dark'] as const) {
     await balayer(page)
   })
 
-  test(`couleurs forcées, ${colorScheme === 'light' ? 'clair' : 'sombre'} : pastilles et marqueurs gardent leur couleur`, async ({ page }) => {
+  test(`couleurs forcées, ${colorScheme === 'light' ? 'clair' : 'sombre'} : pastilles et marqueurs gardent leur couleur`, async ({ page, browserName }) => {
+    test.skip(browserName === 'webkit', 'Safari n’a pas de mode « couleurs forcées » : la palette émulée y est à moitié appliquée (S625)')
     await page.emulateMedia({ colorScheme, forcedColors: 'active' })
     await sansTuiles(page)
     await page.goto('/')
