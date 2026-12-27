@@ -48,6 +48,7 @@ const rendu = (b: Brasserie) =>
       favori: false,
       onBasculerFavori: () => undefined,
       visite: undefined,
+      retiree: undefined,
       onBasculerVisite: () => undefined,
       note: '',
       onEcrireNote: () => undefined,

@@ -4,6 +4,7 @@ import { useMinute } from './crochets'
 import { mouvementReduit } from './mouvement'
 import {
   Map as CarteMapLibre,
+  type LngLat,
   Marker,
   NavigationControl,
   setWorkerUrl,
@@ -208,6 +209,8 @@ export default function Carte({
   const conteneur = useRef<HTMLDivElement>(null)
   const carte = useRef<CarteMapLibre | null>(null)
   const marqueurs = useRef(new Map<string, Marker>())
+  // Où était le marqueur qui avait le focus, quand de nouveaux résultats l'ont retiré (S647).
+  const focusPerdu = useRef<LngLat | null>(null)
   const repere = useRef<Marker | null>(null)
   /** Le cadre posé par l'application, tant que rien ni personne n'a bougé la carte depuis. */
   const cadrage = useRef<Emprise | null>(null)
@@ -363,11 +366,29 @@ export default function Carte({
         }
         actifs.set(cle, new Marker({ element: el }).setLngLat([lon, lat]).addTo(map))
       }
+      // Un marqueur retiré avec le focus (un groupe qu'on vient d'ouvrir) le
+      // rendait à `body`, en haut de la page (Inès, #474) : il passe au plus
+      // proche, ou à la carte s'il n'en reste aucun (S647).
+      // Les résultats changés retirent les marqueurs avant ce dessin : la carte a
+      // gardé le focus, le marqueur ne le prend que s'il y est encore.
+      let perdu =
+        focusPerdu.current !== null && document.activeElement === map.getCanvas() ? map.project(focusPerdu.current) : undefined
+      focusPerdu.current = null
       for (const [cle, marqueur] of actifs) {
         if (!vus.has(cle)) {
+          if (marqueur.getElement() === document.activeElement) perdu = map.project(marqueur.getLngLat())
           marqueur.remove()
           actifs.delete(cle)
         }
+      }
+      if (perdu !== undefined) {
+        const { x, y } = perdu
+        const ecart = (m: Marker) => {
+          const p = map.project(m.getLngLat())
+          return Math.hypot(p.x - x, p.y - y)
+        }
+        const proche = [...actifs.values()].sort((a, b) => ecart(a) - ecart(b))[0]
+        ;(proche?.getElement() ?? map.getCanvas()).focus({ preventScroll: true })
       }
       marquerGroupes.current()
     }
@@ -458,7 +479,14 @@ export default function Carte({
   // recalculée les redessine.
   useEffect(() => {
     if (!prete) return
-    for (const m of marqueurs.current.values()) m.remove()
+    for (const m of marqueurs.current.values()) {
+      if (m.getElement() === document.activeElement) {
+        focusPerdu.current = m.getLngLat()
+        // Tout de suite : les nouveaux marqueurs peuvent tarder (tuiles lentes).
+        carte.current?.getCanvas().focus({ preventScroll: true })
+      }
+      m.remove()
+    }
     marqueurs.current.clear()
     void carte.current?.getSource<GeoJSONSource>('brasseries')?.setData(versGeoJSON(resultats))
   }, [prete, resultats])

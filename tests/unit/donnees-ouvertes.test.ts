@@ -18,8 +18,7 @@ import {
 } from '../../src/core/donnees-ouvertes'
 import { MOTIF_DU_NUMERO } from '../../src/core/fiche'
 import { precisionSchema, type Brasserie } from '../../src/core/schema'
-import { DOSSIER, pagesDepartements } from '../../build/pages-departements'
-import { DOSSIER_DES_BRASSERIES } from '../../src/core/pages'
+import { pagesDepartements } from '../../build/pages-departements'
 
 const FICHES = JSON.parse(readFileSync('data/breweries.json', 'utf8')) as Brasserie[]
 const base = FICHES.find((b) => b.n === 'Ninkasi Brignais') as Brasserie
@@ -203,14 +202,6 @@ describe('S408 (#377) : les données ouvertes', () => {
     expect(page).toContain('Database Contents License')
     for (const mot of ['heures-non-precisees', 'accueil', 'vente', 'UTF-8', 'contact_source', 'version']) expect(page, mot).toContain(mot)
     expect((JSON.parse(exportJson(FICHES)) as { version: number }).version).toBe(VERSION_DU_SCHEMA)
-  })
-
-  it('§4ter : le service worker ne sert pas l’application à la place des pages statiques, données comprises', () => {
-    const sw = readFileSync('public/sw.js', 'utf8')
-    const motif = /estApplication = !\/\^\(([^)]+)\)\\\/\//.exec(sw)?.[1]
-    expect(motif?.split('|')).toContain(DOSSIER_DES_DONNEES)
-    // La liste entière : `tests/unit/couverture.test.ts`.
-    expect(motif?.split('|')).toEqual(expect.arrayContaining([DOSSIER, DOSSIER_DES_BRASSERIES]))
   })
 })
 
