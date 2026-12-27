@@ -62,6 +62,7 @@ sauts disaient le contraire, retirés).
 
 `trois-zones.spec.ts` (#539) attendait une carte que Firefox, sans WebGL en CI,
 ne peut pas dessiner : sauté avec sa raison (S627). WebKit reste informatif
-tant que ces instables n'ont pas de cause : `barre-du-bas.spec.ts` CA4 et CA8, tous au passage à un écran d'ordinateur (900 ou 1 280 px) ; ils
+tant que ces instables n'ont pas de cause : `barre-du-bas.spec.ts` CA4 et CA8,
+tous au passage à un écran d'ordinateur (900 ou 1 280 px) ; ils
 passent à la relance. La liste du 17/10 ne s'y retrouve plus : ces tests
 passent ou ont été réécrits depuis.

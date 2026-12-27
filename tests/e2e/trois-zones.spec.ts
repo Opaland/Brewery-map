@@ -143,20 +143,12 @@ test('CA3 : un geste dans la liste ne la ramène pas à son début', async ({ pa
   await page.getByTestId('favoris-seulement').check()
   await expect(noms).toHaveCount(2)
   await noms.nth(1).click()
-  // Amené à l'écran d'abord : le clic lui-même ne fait alors rien défiler.
-  await page.getByTestId('bouton-favori').hover()
-  // Un seul défilement ne suffisait pas : lancé avant que la page ait repris
-  // sa hauteur, il laissait 100 px en CI (§6ter, 27/12).
-  await expect
-    .poll(() =>
-      page.evaluate(async () => {
-        if (window.scrollY <= 150) window.scrollBy(0, 100)
-        // Lu deux images plus tard : Safari rendait 200, puis revenait à 100 (S627).
-        await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)))
-        return window.scrollY
-      }),
-    )
-    .toBeGreaterThan(150)
+  // Amené à 200 px du haut d'abord : le clic lui-même ne fait alors rien
+  // défiler. Un survol ne suffisait pas : il ne défile que si le bouton est
+  // hors de l'écran, ce qui dépend de la hauteur de la fiche (rouge en CI le 27/12).
+  await page.getByTestId('bouton-favori').evaluate((e) => {
+    window.scrollBy({ top: e.getBoundingClientRect().top - 200, behavior: 'instant' })
+  })
   const avant = await page.evaluate(() => window.scrollY)
   await page.getByTestId('bouton-favori').click()
   await expect(noms).toHaveCount(1)

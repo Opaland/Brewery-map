@@ -879,6 +879,7 @@ describe('S501 (#298, #450) : fermé un jour férié, quand la remarque le dit',
     expect(parlent.filter((r) => !ferme(r)).sort()).toEqual([
       'Café-restaurant : ouvert du vendredi au dimanche et les jours fériés.',
       'Horaires d\'ouverture du restaurant, service continu ; veille de jour férié : 11h30 à 00h15.',
+      'La boutique. Jours fériés et fermetures ponctuelles : la brasserie invite à consulter ses annonces ou à appeler.',
       'Ouvertures ponctuelles lors de fêtes, jours fériés ou animations, annoncées sur la page du brewpub.',
       parVacances,
     ])

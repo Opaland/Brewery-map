@@ -21,6 +21,7 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 #### Nouveauté feature
 
 - S622 : « une brasserie près de Lyon », « Quimpr » ou « brasseries Ardèche » ne laissent plus une liste vide : l'écran propose de partir de Lyon, de Quimper, ou d'ouvrir l'Ardèche.
+- S617 : une page dit, mois par mois et par région, les brasseries arrivées, fermées ou déménagées ; « Quoi de neuf ? » y mène.
 - S616 : le Vendredi saint se dit « sous réserve » en Moselle et en Alsace, où il est férié selon la commune ; « seulement le premier samedi du mois » n'ouvre plus les autres samedis ; l'aide lente à charger ne prend plus le clavier à qui tape.
 - S615 : cinq brasseries étaient mal classées : on boit sur place chez Burdigala, Amalthée, La Mer à Boire et Captain James, et Irvoy vend à la brasserie.
 - S613 : Brasserie Sagesse suit son déménagement à Dives-sur-Mer.
@@ -33,6 +34,8 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 - S605 : après une faute de frappe, l'écran propose le nom le plus proche (« ninkazi » → « Chercher « ninkasi » »).
 - S601 : quand la source ne dit rien du jour, la liste et la fiche donnent la prochaine ouverture connue ; « En bref » parle de la vente quand elle seule est ouverte.
 - S600 : « Acheter seulement » précise qu'une visite ou une dégustation peut exister.
+- S577 : la Brasserie de la Vézère et VOL 56 disent leurs heures ordinaires, celles des fêtes et leur fermeture jusqu’en janvier ; Kamris a les heures de son magasin et de son bar, et son téléphone.
+- S575 : 33 fiches de plus mènent au site de la brasserie, et en reprennent 17 téléphones, les horaires de 10 d’entre elles et les bières de 25 ; huit quittent « À confirmer ». Quatre brasseries ont déménagé et leur fiche avec : Hoodo à Tarare, Longue Vie à Saint-Félicien, Cabule à Albon, Two Dudes à Crêches-sur-Saône.
 - S573 : 27 brasseries quittent « À confirmer », d'après une phrase de leur propre site : on y achète (15), on y boit (6), ou les deux (6). Cinq gagnent leurs horaires, et St Rieul dit sa fermeture jusqu'au 3 janvier. Kanaha Beer (Biscarrosse) est fermée définitivement après un incendie.
 - S572 : 305 brasseries de plus ont leurs bières, lues sur leur propre site ; 508 fiches sur 981 en ont, contre 203.
 - S571 : 40 brasseries de plus ont leurs horaires, lus sur leur propre site.
@@ -48,6 +51,8 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 
 #### Nouveauté bug
 
+- S624 : un jour que la source dit ouvert, sans donner d'heures, n'est plus annoncé « pas précisé » : la fiche le dit ouvert, puis donne la prochaine heure connue.
+
 - S608 : chercher « Nice », « Rennes » ou « Alès » ne ramène plus les brasseries de Denicé, de Varennes ou de Malestroit.
 - S602 : onze brasseries cessées d'après le registre SIRENE sont dites fermées.
 - S600 : une brasserie fermée ne se dit plus « À confirmer », ni dans la liste, ni sur la carte ; sa fiche le rappelle avant l'itinéraire.
@@ -62,9 +67,12 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 
 #### Nouveauté bug
 
+- S626 : l'alerte « Déploiement de main EN ÉCHEC » au démarrage ne tombe plus quand `main` a été réparée depuis, ni sur un run annulé.
+- S625 : quatre tests qui échouaient sous Safari, sans défaut de l'application, sont corrigés ou sautés avec leur raison.
+
 - S552 : `controler` relit l'extrait d'une proposition sur les pages de ses sources ; il ne le faisait que pour les fiches nouvelles, et un extrait reformulé passait « sans écart ».
 - S626 : l'alerte « Déploiement de main EN ÉCHEC » au démarrage ne tombe plus quand `main` a été réparée depuis, ni sur un run annulé.
-- S627 : les tests de l'écran à trois zones ne rougissent plus Firefox et Safari, sans défaut de l'application.
+- S627 : les tests de l'écran à trois zones ne rougissent plus Firefox, sans défaut de l'application.
 - S625 : quatre tests qui échouaient sous Safari, sans défaut de l'application, sont corrigés ou sautés avec leur raison.
 
 #### Nouveauté technical enabler

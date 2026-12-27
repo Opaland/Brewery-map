@@ -3698,9 +3698,29 @@ Chaque catégorie tient à une phrase du site de la brasserie, relue par
 
 Treize points OpenStreetMap citaient un nom de domaine abandonné par la brasserie, puis repris : casinos, textes truffés de liens de casino, domaines en vente ou vides, une boutique de bottes. Le point reste, le lien part (`src/core/sites-detournes.ts`), et une réextraction ne le ramène pas. `npx tsx outils/liens-detournes.ts` relit les 1 063 hôtes cités et désigne ; un humain décide. Deux désignés sont de vraies brasseries : La Géromoise, près du casino de Gérardmer, et la Bière Bio des Monts d'Or (bieresbio.fr), dont la page porte des liens cachés mais reste la sienne.
 
+## S575 — Le site de la brasserie, quand la fiche ne le citait pas *(27/12, règles de Cédric du 18/10 et du 21/10 ; `docs/stories/S575.md`)*
+
+Lot `curation/s575-sites.json`, 34 lignes : 33 sites, 17 téléphones, dix fiches avec leurs horaires, 25 avec leurs bières, huit de moins « À confirmer » (317 → 309). Quatre brasseries avaient déménagé : la fiche change ensemble de commune, d'adresse et de point. Écartés : un site qui est celui d'une autre brasserie (Nico), un âge ou une commune non établis (Opé). La relecture adverse a retiré neuf bières éphémères ou au style douteux et daté trois fermetures de fin d'année.
+
+## S577 — Les fermetures de fin d'année, avec leur date *(27/12, règles de Cédric du 18/10 et du 21/10 ; `docs/stories/S577.md`)*
+
+Lot `curation/s577-fetes.json`, trois lignes : Vézère, VOL 56, Kamris. Une fermeture datée est une grille vide bornée par `jusquau`, à côté des heures ordinaires, qui reviennent seules en janvier. Dark Lab, Kura et les Brasseurs du Ried restent sans heures : leur page ne les donne pas, ou pas sûrement.
+
 ## S641 — La sonde de la page publiée tourne aussi avant *(27/12)*
 
 Raté du 27/12 : la barre du bas (#520) a déplacé la carte dans son écran ; la sonde la cherchait encore dans la liste. Elle ne tournait qu'après publication, donc la porte était verte et `main` a rougi. Elle tourne maintenant aussi contre le `dist/` local. Deux tests au doigt, faits par un outil propre à Chromium, ne rougissent plus Firefox et WebKit.
+
+## S624 — Un jour ouvert sans heures se dit ouvert *(27/12, #484)*
+
+Quand la source dit un jour ouvert sans donner d'heures, puis un créneau plus tard, la fiche annonçait « les jours d'avant ne sont pas précisés ». Elle dit maintenant le jour ouvert, puis la prochaine heure connue. Une fiche concernée aujourd'hui, 1989 Brewing ; les grilles d'horaires en apporteront d'autres.
+
+## S625 — Trier ce que Safari et Firefox disent *(27/12, #250)*
+
+Les quatre échecs fixes de Safari sont expliqués, sans défaut de l'application : un mode que Safari n'a pas, une carte plus dézoomée sur un écran plus court, une façon de montrer le focus. Restent des tests instables au passage à un écran d'ordinateur.
+
+## S626 — L'alerte de démarrage ne crie plus après la réparation *(27/12)*
+
+Le crochet criait « EN ÉCHEC » dès qu'un des trois derniers runs de `main` était rouge ou annulé, même réparé depuis. Le dernier run terminé fait foi.
 
 Après #520, `main` est devenu rouge sur une page saine : la sonde faisait défiler jusqu'à la carte, passée derrière la barre du bas. Elle ne tournait qu'après le déploiement, donc rien ne pouvait le dire avant. Elle passe par le geste partagé des tests (`versLaCarte`) et tourne aussi dans la porte, contre `dist/`, en trois secondes ; seule l'empreinte publiée ne se lit que sur Pages.
 
@@ -3740,22 +3760,14 @@ Le bloc du départ passe de 234 à 76 px au plus une fois le choix fait. « Auto
 
 « Ouvert maintenant » suit deux cas que les sources écrivent et qu'il ignorait. L'aide de S640 renonce à s'ouvrir si la personne écrit déjà dans un champ. S'y ajoutent les restes de la relecture adverse de S610 à S615 : trois notes de fiches (Irvoy, Sagesse, Captain James, lot `curation/s617-relecture-de-s615.json`) et une garde du serveur de tests qui compare aussi les pages écrites au build. Reste : le bar de La Mer à Boire suit les heures de la boutique d'avril à octobre, mais `controler` ne les retrouve pas comme heures de bar ; la note seule le dit.
 
-## S624 — Un jour ouvert sans heures se dit ouvert *(27/12, #484)*
+## S617 — Les nouveautés du mois, par région *(27/12, #49)*
 
-Quand la source dit un jour ouvert sans donner d'heures, puis un créneau plus tard, la fiche annonçait « les jours d'avant ne sont pas précisés ». Elle dit maintenant le jour ouvert, puis la prochaine heure connue. Une fiche concernée aujourd'hui, 1989 Brewing ; les grilles d'horaires en apporteront d'autres.
-
-## S625 — Trier ce que Safari et Firefox disent *(27/12, #250)*
-
-Les quatre échecs fixes de Safari sont expliqués, sans défaut de l'application : un mode que Safari n'a pas, une carte plus dézoomée sur un écran plus court, une façon de montrer le focus. Restent des tests instables au passage à un écran d'ordinateur.
-
-## S626 — L'alerte de démarrage ne crie plus après la réparation *(27/12)*
-
-Le crochet criait « EN ÉCHEC » dès qu'un des trois derniers runs de `main` était rouge ou annulé, même réparé depuis. Le dernier run terminé fait foi.
+`nouveautes/` liste les arrivées, les fermetures, les déménagements et les catégories établies ou corrigées, par région puis par commune ; une page par mois depuis octobre. Tout vient des lots et de leurs accords, lus au build : aucune saisie à tenir à jour. Écarté : un écran dans l'application, qui pèserait sur le premier chargement.
 
 ## S622 — « Près de Lyon » trouve Lyon *(27/12, #478)*
 
 Quand une recherche ne trouve rien et qu'elle nomme un lieu, dans une phrase ou avec une faute de frappe, l'écran propose de partir de là ; si rien n'est à portée, le rayon s'élargit au geste. Un nom de brasserie juste mais caché par un filtre ne propose jamais une ville. Ces calculs ne se chargent que si la liste est vide : le premier écran garde son poids.
 
-## S627 — « Trois zones » sous Firefox et Safari *(27/12, #250)*
+## S627 — « Trois zones » sous Firefox *(27/12, #250)*
 
-Les tests de l'écran à trois zones attendaient une carte que le Firefox de la CI ne sait pas dessiner, et l'un lisait un défilement trop tôt sous Safari. Aucun défaut de l'application.
+Les tests de l'écran à trois zones attendaient une carte que le Firefox de la CI ne sait pas dessiner. Aucun défaut de l'application.
