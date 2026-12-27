@@ -2,6 +2,7 @@ import { t } from '../i18n'
 import { TYPES_BIERE, type TypeDeBiere } from './bieres'
 import { ORDRE_CATEGORIES } from './categories'
 import { libelleDepartement } from './departements'
+import type { Moment } from './recherche'
 import type { Categorie } from './schema'
 
 /**
@@ -21,10 +22,63 @@ export interface EtatFiltres {
   pasVisitees?: boolean
   /** « Seulement mon carnet » (S350). */
   carnetSeulement?: boolean
-  /** « Ouvertes ce week-end » (S70). */
-  ceWeekEnd?: boolean
-  /** « Ouvertes maintenant » (S436). */
-  ouvertesMaintenant?: boolean
+  /** « Quand ? » (S487) : le moment choisi ; absent = peu importe. */
+  quand?: Moment['quand']
+}
+
+/**
+ * Le moment, en mots, à la suite d'une phrase : « ouvertes samedi »,
+ * « quand : ce soir ». Des appels littéraux : le test des traductions les
+ * retrouve (§4ter).
+ */
+export function nomDuMoment(quand: Moment['quand']): string {
+  return { maintenant: t('maintenant'), soir: t('ce soir'), sam: t('samedi'), dim: t('dimanche') }[quand]
+}
+
+/**
+ * La suite du compte quand un moment est choisi (S487, CA8) : « dont 4
+ * ouvertes samedi ». À zéro, « aucune annoncée ouverte » et non « toutes
+ * fermées » : celles qui restent ne disent rien de ce moment.
+ *
+ * `aConfirmer` : les « À confirmer » dont les horaires annoncent une
+ * ouverture ; ils restent dans leur groupe, mais le compte ne les tait pas,
+ * leur ligne disant leurs heures (relectures S487). `accueilSeul` (S468) :
+ * seul l'accueil a été jugé ; le compte parle alors d'accueil, car une
+ * boutique peut ouvrir et sa ligne le dire.
+ */
+export function phraseOuvertesAuMoment(n: number, quand: Moment['quand'], plus: { aConfirmer?: number; accueilSeul?: boolean } = {}): string {
+  const moment = nomDuMoment(quand)
+  const m = plus.aConfirmer ?? 0
+  if (n === 0) {
+    if (m === 1) return t('dont 1 à confirmer qui annonce ouvrir {moment}', { moment })
+    if (m > 1) return t('dont {m} à confirmer qui annoncent ouvrir {moment}', { m, moment })
+    return plus.accueilSeul === true ? t('aucun accueil annoncé ouvert {moment}', { moment }) : t('aucune annoncée ouverte {moment}', { moment })
+  }
+  const debut =
+    plus.accueilSeul === true
+      ? n === 1
+        ? t('dont 1 accueil ouvert {moment}', { moment })
+        : t('dont {n} accueils ouverts {moment}', { n, moment })
+      : n === 1
+        ? t('dont 1 ouverte {moment}', { moment })
+        : t('dont {n} ouvertes {moment}', { n, moment })
+  if (m === 0) return debut
+  return m === 1 ? t('{debut}, et 1 à confirmer qui annonce ouvrir', { debut }) : t('{debut}, et {m} à confirmer qui annoncent ouvrir', { debut, m })
+}
+
+/**
+ * Le compte quand le moment écarte tout (S487, CA8). Il n'écarte que les
+ * brasseries en activité dites fermées par leurs horaires (une fiche fermée
+ * définitivement reste, dans son groupe) : la phrase peut donc le dire de
+ * toutes, et comment en sortir. « Quand ? » est en tête de « Plus de
+ * filtres » : la phrase ne redit pas où il est (Hugo). Jugé sur l'accueil seul (S468) : des boutiques peuvent
+ * ouvrir, le dire juste.
+ */
+export function phraseToutesFermeesAuMoment(quand: Moment['quand'], accueilSeul: boolean): string {
+  const moment = nomDuMoment(quand)
+  return accueilSeul
+    ? t('L’accueil de toutes ces brasseries est dit fermé {moment} par leurs horaires publiés. Choisissez « Peu importe » sous « Quand ? » pour les revoir.', { moment })
+    : t('Toutes ces brasseries sont dites fermées {moment} par leurs horaires publiés. Choisissez « Peu importe » sous « Quand ? » pour les revoir.', { moment })
 }
 
 /**
@@ -46,8 +100,7 @@ export function filtresActifs(f: EtatFiltres): string[] {
   if (f.sansOsm) actifs.push(t('sans OpenStreetMap'))
   if (f.pasVisitees === true) actifs.push(t('pas encore visitées'))
   if (f.carnetSeulement === true) actifs.push(t('seulement mon carnet'))
-  if (f.ouvertesMaintenant === true) actifs.push(t('ouvertes maintenant'))
-  if (f.ceWeekEnd === true) actifs.push(t('ouvertes ce week-end'))
+  if (f.quand !== undefined) actifs.push(t('quand : {moment}', { moment: nomDuMoment(f.quand) }))
   return actifs
 }
 

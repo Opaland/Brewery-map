@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { readFileSync } from 'node:fs'
 import { ORDRE_CATEGORIES } from '../../src/core/categories'
-import { prochainWeekEnd } from '../../src/core/horaires'
+import { prochainJour } from '../../src/core/horaires'
 import { rayonPourInclure } from '../../src/core/preferences'
 import { plusProche, rechercher } from '../../src/core/recherche'
 import type { Brasserie } from '../../src/core/schema'
@@ -41,7 +41,7 @@ describe('élargir rend la plus proche, filtres compris (S394)', () => {
     { categories: [...ORDRE_CATEGORIES] },
     { categories: [1, 4] as const },
     { categories: [...ORDRE_CATEGORIES], exclure: new Set([brasseries[0]?.n ?? '']) },
-    { categories: [...ORDRE_CATEGORIES], weekEnd: prochainWeekEnd(new Date('2026-10-14T10:00:00Z')) },
+    { categories: [...ORDRE_CATEGORIES], moment: { quand: 'sam', jour: prochainJour(new Date('2026-10-14T10:00:00Z'), 'sam') } as const },
   ]
   for (const origine of origines)
     for (const [i, filtres] of variantes.entries())

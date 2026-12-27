@@ -41,6 +41,65 @@ const recouvrements = (page: Page) =>
     return { vues: visibles.length, paires }
   }, COMMANDES)
 
+/**
+ * S487 (Inès) : avec un moment choisi, la liste porte des titres de groupe
+ * et le compte s'allonge (« …, dont 6 ouvertes samedi »). Aux deux largeurs
+ * de téléphone, en texte normal et à 200 % : rien ne déborde, les titres et
+ * le compte tiennent dans l'écran, aucune commande n'en recouvre une autre.
+ */
+for (const largeur of [320, 412]) {
+  for (const texte of ['normal', '200 %'] as const) {
+    test(`${String(largeur)} px, texte ${texte}, un moment choisi : titres de groupe et compte tiennent, rien ne se recouvre`, async ({ page }) => {
+      await sansTuiles(page)
+      await page.setViewportSize({ width: largeur, height: 800 })
+      if (texte === '200 %') {
+        await page.addInitScript(() => {
+          document.addEventListener('DOMContentLoaded', () => {
+            document.documentElement.style.fontSize = '200%'
+          })
+        })
+      }
+      await page.goto('/')
+      await expect(page.getByTestId('liste').getByRole('listitem').first()).toBeVisible()
+      await page.addStyleTag({ content: '*, *::before, *::after { transition: none !important; animation: none !important; }' })
+      await ouvrirFiltres(page)
+      await page.getByTestId('moment-sam').check()
+      await expect(page.getByTestId('groupe-ouvertes')).toBeVisible()
+      await expect(page.getByTestId('compte-moment')).toBeVisible()
+      await page.locator('button.ligne').first().click()
+      await expect(page.getByTestId('fiche')).toBeVisible()
+      if (texte === '200 %') expect(await page.evaluate(() => getComputedStyle(document.documentElement).fontSize)).toBe('32px')
+      if (process.env['REGLES_ROUGE'] === '3') {
+        await page.addStyleTag({ content: '.liste-groupe-titre { white-space: nowrap; overflow-wrap: normal !important; min-width: 40rem; }' })
+      }
+      if (process.env['REGLES_ROUGE'] === '4') {
+        await page.addStyleTag({ content: '.categories.moment { flex-wrap: nowrap !important; } .categories.moment .case { margin-right: -30px; }' })
+      }
+      // Contre la largeur posée, pas `clientWidth` (AGENTS.md §1bis).
+      await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(largeur)
+      // Chaque titre de groupe, le choix du moment et le compte : entiers dans la largeur de l'écran.
+      const hors = () =>
+        page.evaluate((l) => {
+          const cibles = [
+            ...document.querySelectorAll<HTMLElement>('.liste-groupe-titre'),
+            ...document.querySelectorAll<HTMLElement>('.categories.moment .case'),
+            ...document.querySelectorAll<HTMLElement>('.barre-compte .compte'),
+          ]
+          const dehors = cibles.filter((e) => {
+            const r = e.getBoundingClientRect()
+            return r.width === 0 || r.left < 0 || r.right > l + 0.5 || e.scrollWidth > e.clientWidth + 1
+          })
+          return { vues: cibles.length, dehors: dehors.map((e) => (e.textContent).trim().slice(0, 40)) }
+        }, largeur)
+      // Trois titres, cinq choix, le compte.
+      await expect.poll(async () => (await hors()).vues).toBeGreaterThanOrEqual(9)
+      await expect.poll(async () => (await hors()).dehors).toEqual([])
+      await expect.poll(async () => (await recouvrements(page)).vues).toBeGreaterThan(30)
+      await expect.poll(async () => (await recouvrements(page)).paires).toEqual([])
+    })
+  }
+}
+
 for (const largeur of LARGEURS) {
   for (const texte of ['normal', '200 %'] as const) {
     test(`${String(largeur)} px, texte ${texte} : rien ne déborde, aucune commande n'en recouvre une autre`, async ({ page }) => {

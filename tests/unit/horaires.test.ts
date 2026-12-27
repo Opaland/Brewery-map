@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { formaterCreneaux, JOURS, ouvertLe, prochainWeekEnd, ouvertMaintenant, etatPourLaListe, etatDeLaLigne, natureEnTete, phraseInconnu, phraseProchaine, prochaineOuverture, type Horaires } from '../../src/core/horaires'
+import { ceSoir, etatAuMoment, formaterCreneaux, JOURS, ouvertLe, ouvertLeSoir, prochainJour, ouvertMaintenant, etatPourLaListe, etatDeLaLigne, natureEnTete, phraseInconnu, phraseProchaine, prochaineOuverture, type Horaires } from '../../src/core/horaires'
 import { validerBrasseries, type Brasserie } from '../../src/core/schema'
 import { choisirLangue } from '../../src/i18n'
 import { LIGNES_REELLES } from './lignes-reelles'
@@ -95,19 +95,21 @@ describe('ouvertLe', () => {
   })
 })
 
-describe('S70 CA2 : le prochain week-end, à Paris', () => {
+// Les cas de S70 (« le prochain week-end »), gardés pour `prochainJour` (S487).
+describe('S70 CA2, S487 : le prochain samedi et le prochain dimanche, à Paris', () => {
+  const lesDeux = (iso: string) => [prochainJour(new Date(iso), 'sam'), prochainJour(new Date(iso), 'dim')]
   it('un lundi : le samedi et le dimanche à venir', () => {
-    expect(prochainWeekEnd(new Date('2026-10-19T10:00:00Z'))).toEqual([
+    expect(lesDeux('2026-10-19T10:00:00Z')).toEqual([
       { cle: 'sam', mmjj: '10-24', annee: 2026 },
       { cle: 'dim', mmjj: '10-25', annee: 2026 },
     ])
   })
-  it('un samedi : ce samedi et le lendemain ; un dimanche : ce dimanche seul', () => {
-    expect(prochainWeekEnd(new Date('2026-10-24T10:00:00Z')).map((j) => j.mmjj)).toEqual(['10-24', '10-25'])
-    expect(prochainWeekEnd(new Date('2026-10-25T21:30:00Z'))).toEqual([{ cle: 'dim', mmjj: '10-25', annee: 2026 }])
+  it('un samedi : ce samedi et le lendemain ; un dimanche : ce dimanche, et le samedi d’après', () => {
+    expect(lesDeux('2026-10-24T10:00:00Z').map((j) => j.mmjj)).toEqual(['10-24', '10-25'])
+    expect(lesDeux('2026-10-25T21:30:00Z').map((j) => j.mmjj)).toEqual(['10-31', '10-25'])
   })
   it('dimanche 23 h 30 UTC, déjà lundi à Paris : le week-end suivant', () => {
-    expect(prochainWeekEnd(new Date('2026-10-25T23:30:00Z')).map((j) => j.mmjj)).toEqual(['10-31', '11-01'])
+    expect(lesDeux('2026-10-25T23:30:00Z').map((j) => j.mmjj)).toEqual(['10-31', '11-01'])
   })
 })
 
@@ -631,5 +633,148 @@ describe('S431 (#456) : un jour ouvert sans heures s’annonce', () => {
       ...semaine({ jeu: [], ven: [], sam: 'heures-non-precisees' as const, periode: { du: '09-01', au: '05-31' } }),
     ]
     expect(phraseProchaine(saisons, 'accueil', a('2027-08-28T10:00:00Z'))).toBe('Prochain jour ouvert : samedi prochain, heures non précisées par la source.')
+  })
+})
+
+// S487 (#468, choix de Cédric du 26/12 : « ce soir » dès 18 h).
+describe('S487 : « ce soir », « samedi », « dimanche »', () => {
+  const src = { source: 'https://exemple.fr/h', verifieLe: '2026-10-16' }
+  const bloc = (jours: Record<string, unknown>, plus: Record<string, unknown> = {}): Horaires =>
+    [{ nature: 'accueil', ...jours, ...src, ...plus }] as Horaires
+  // Vendredi 23/10/2026, 12 h à Paris.
+  const midi = new Date('2026-10-23T10:00:00Z')
+  const soir = ceSoir(midi)
+
+  it('« ce soir » est le soir du jour en cours à Paris, à partir de 18 h', () => {
+    expect(soir).toEqual({ jour: { cle: 'ven', mmjj: '10-23', annee: 2026 }, des: '18:00' })
+    // À 21 h 30, la soirée qui reste ; à 2 h du matin, celle qui vient.
+    expect(ceSoir(new Date('2026-10-23T19:30:00Z'))).toEqual({ jour: { cle: 'ven', mmjj: '10-23', annee: 2026 }, des: '21:30' })
+    expect(ceSoir(new Date('2026-10-24T00:00:00Z'))).toEqual({ jour: { cle: 'sam', mmjj: '10-24', annee: 2026 }, des: '18:00' })
+  })
+
+  it('ouverte ce soir : un créneau qui touche la soirée', () => {
+    expect(ouvertLeSoir(bloc({ ven: [['17:00', '23:00']] }), soir)).toBe('oui')
+    expect(ouvertLeSoir(bloc({ ven: [['10:00', '18:30']] }), soir)).toBe('oui')
+    // Passe minuit, ou finit à minuit.
+    expect(ouvertLeSoir(bloc({ ven: [['20:00', '02:00']] }), soir)).toBe('oui')
+    expect(ouvertLeSoir(bloc({ ven: [['16:00', '00:00']] }), soir)).toBe('oui')
+  })
+
+  it('fermée ce soir : dite fermée, ou des créneaux qui finissent avant 18 h (18 h pile compris)', () => {
+    expect(ouvertLeSoir(bloc({ ven: [] }), soir)).toBe('non')
+    expect(ouvertLeSoir(bloc({ ven: [['10:00', '12:00'], ['14:00', '18:00']] }), soir)).toBe('non')
+  })
+
+  it('à 21 h 30, un créneau fini à 21 h ne compte plus', () => {
+    const tard = ceSoir(new Date('2026-10-23T19:30:00Z'))
+    expect(ouvertLeSoir(bloc({ ven: [['17:00', '21:00']] }), tard)).toBe('non')
+    expect(ouvertLeSoir(bloc({ ven: [['17:00', '23:00']] }), tard)).toBe('oui')
+  })
+
+  it('inconnu : jour non dit, heures non précisées, pas d’horaires', () => {
+    expect(ouvertLeSoir(bloc({ sam: [['17:00', '23:00']] }), soir)).toBe('inconnu')
+    expect(ouvertLeSoir(bloc({ ven: 'heures-non-precisees' }), soir)).toBe('inconnu')
+    expect(ouvertLeSoir(undefined, soir)).toBe('inconnu')
+  })
+
+  it('sous réserve : une remarque, ou un jour férié', () => {
+    expect(ouvertLeSoir(bloc({ ven: [['17:00', '23:00']] }, { remarque: 'Sur réservation' }), soir)).toBe('sous-reserve')
+    // Mercredi 11/11/2026, férié.
+    const onze = ceSoir(new Date('2026-11-11T10:00:00Z'))
+    expect(ouvertLeSoir(bloc({ mer: [['17:00', '23:00']] }), onze)).toBe('sous-reserve')
+  })
+
+  it('la vente se juge à part', () => {
+    const h = [{ nature: 'vente', ven: [['17:00', '20:00']], ...src }] as Horaires
+    expect(ouvertLeSoir(h, soir)).toBe('inconnu')
+    expect(ouvertLeSoir(h, soir, 'vente')).toBe('oui')
+  })
+
+  it('le prochain samedi, le prochain dimanche ; le jour même compte', () => {
+    expect(prochainJour(midi, 'sam')).toEqual({ cle: 'sam', mmjj: '10-24', annee: 2026 })
+    expect(prochainJour(midi, 'dim')).toEqual({ cle: 'dim', mmjj: '10-25', annee: 2026 })
+    const dimanche = new Date('2026-10-25T10:00:00Z')
+    expect(prochainJour(dimanche, 'dim')).toEqual({ cle: 'dim', mmjj: '10-25', annee: 2026 })
+    expect(prochainJour(dimanche, 'sam')).toEqual({ cle: 'sam', mmjj: '10-31', annee: 2026 })
+    // Passage d'année.
+    expect(prochainJour(new Date('2026-12-31T10:00:00Z'), 'sam')).toEqual({ cle: 'sam', mmjj: '01-02', annee: 2027 })
+  })
+})
+
+// S487 CA7 : la ligne dit les horaires du moment demandé.
+describe('S487 CA7 : la phrase de la ligne pour « ce soir », « samedi », « dimanche »', () => {
+  const src = { source: 'https://exemple.fr/h', verifieLe: '2026-10-16' }
+  const h = (...blocs: Record<string, unknown>[]): Horaires => blocs.map((b) => ({ ...src, ...b })) as Horaires
+  // Vendredi 23/10/2026, 12 h à Paris.
+  const midi = new Date('2026-10-23T10:00:00Z')
+  const sam = { quand: 'sam', jour: prochainJour(midi, 'sam') } as const
+  const dim = { quand: 'dim', jour: prochainJour(midi, 'dim') } as const
+  const soir = { quand: 'soir', soir: ceSoir(midi) } as const
+
+  it('les créneaux du jour, avec son nom', () => {
+    expect(etatAuMoment(h({ nature: 'accueil', sam: [['15:00', '22:00']] }), sam)).toBe('Samedi : 15 h – 22 h')
+    expect(etatAuMoment(h({ nature: 'accueil', dim: [['11:00', '14:00'], ['17:00', '20:00']] }), dim)).toBe('Dimanche : 11 h – 14 h, 17 h – 20 h')
+    expect(etatAuMoment(h({ nature: 'accueil', ven: [['17:00', '23:00']] }), soir)).toBe('Ce soir : 17 h – 23 h')
+  })
+
+  it('« ce soir » ne dit que les créneaux qui touchent la soirée', () => {
+    const journee = h({ nature: 'accueil', ven: [['10:00', '12:00'], ['17:00', '23:00']] })
+    expect(etatAuMoment(journee, soir)).toBe('Ce soir : 17 h – 23 h')
+    // À 21 h 30, un créneau fini à 21 h n'est plus de la soirée.
+    const tard = { quand: 'soir', soir: ceSoir(new Date('2026-10-23T19:30:00Z')) } as const
+    expect(etatAuMoment(h({ nature: 'accueil', ven: [['17:00', '21:00']] }), tard)).toBe('Ce soir : fermé')
+    expect(etatAuMoment(h({ nature: 'accueil', ven: [['10:00', '18:00']] }), soir)).toBe('Ce soir : fermé')
+  })
+
+  it('sous réserve : une remarque, ou un jour férié', () => {
+    expect(etatAuMoment(h({ nature: 'accueil', sam: [['15:00', '22:00']], remarque: 'Sur réservation' }), sam)).toBe('Samedi : 15 h – 22 h, sous réserve')
+    // Mercredi 11/11/2026, férié.
+    const onze = { quand: 'soir', soir: ceSoir(new Date('2026-11-11T10:00:00Z')) } as const
+    expect(etatAuMoment(h({ nature: 'accueil', mer: [['17:00', '23:00']] }), onze)).toBe('Ce soir : 17 h – 23 h, sous réserve')
+    // Fermé reste fermé : la réserve ne s'y ajoute pas.
+    expect(etatAuMoment(h({ nature: 'accueil', sam: [], remarque: 'Sur réservation' }), sam)).toBe('Samedi : fermé')
+  })
+
+  it('la vente est nommée quand elle seule est dite, ou elle seule ouverte', () => {
+    expect(etatAuMoment(h({ nature: 'vente', sam: [['10:00', '18:00']] }), sam)).toBe('Samedi, vente : 10 h – 18 h')
+    // L'accueil ne dit rien du samedi, la vente oui.
+    expect(etatAuMoment(h({ nature: 'accueil', ven: [['17:00', '23:00']] }, { nature: 'vente', sam: [['10:00', '18:00']] }), sam)).toBe('Samedi, vente : 10 h – 18 h')
+    // L'accueil dit fermé, la vente ouvre : la ligne dit ce qui ouvre, comme pour « maintenant » (S436).
+    expect(etatAuMoment(h({ nature: 'accueil', sam: [] }, { nature: 'vente', sam: [['10:00', '18:00']] }), sam)).toBe('Samedi, vente : 10 h – 18 h')
+    // Les deux ouvrent : l'accueil en tête.
+    expect(etatAuMoment(h({ nature: 'accueil', sam: [['15:00', '22:00']] }, { nature: 'vente', sam: [['10:00', '18:00']] }), sam)).toBe('Samedi : 15 h – 22 h')
+  })
+
+  it('fermé, quand le jour est dit fermé', () => {
+    expect(etatAuMoment(h({ nature: 'accueil', sam: [] }), sam)).toBe('Samedi : fermé')
+    expect(etatAuMoment(h({ nature: 'vente', sam: [] }), sam)).toBe('Samedi, vente : fermé')
+  })
+
+  it('rien quand rien n’est dit de ce jour', () => {
+    expect(etatAuMoment(h({ nature: 'accueil', ven: [['17:00', '23:00']] }), sam)).toBeUndefined()
+    expect(etatAuMoment(undefined, sam)).toBeUndefined()
+    // Une saison qui ne couvre pas ce samedi.
+    expect(etatAuMoment(h({ nature: 'accueil', sam: [['15:00', '19:00']], periode: { du: '07-01', au: '08-31' } }), sam)).toBeUndefined()
+  })
+
+  it('un jour ouvert sans heures : dit pour le jour, tu pour le soir (on ne sait pas s’il couvre la soirée)', () => {
+    expect(etatAuMoment(h({ nature: 'accueil', sam: 'heures-non-precisees' }), sam)).toBe('Samedi : ouvert, heures non précisées')
+    expect(etatAuMoment(h({ nature: 'accueil', ven: 'heures-non-precisees' }), soir)).toBeUndefined()
+  })
+
+  it('la ligne d’une brasserie fermée définitivement ne dit rien', () => {
+    const b = { horaires: h({ nature: 'accueil', sam: [['15:00', '22:00']] }), d: '69' }
+    expect(etatDeLaLigne(b, midi, sam)).toBe('Samedi : 15 h – 22 h')
+    expect(etatDeLaLigne({ ...b, fermee: { source: 'https://exemple.test/', verifieLe: '2026-11-01' } }, midi, sam)).toBeUndefined()
+  })
+
+  it('en anglais', () => {
+    choisirLangue('en')
+    try {
+      expect(etatAuMoment(h({ nature: 'accueil', sam: [['15:00', '22:00']] }), sam)).toBe('Saturday: 15:00 – 22:00')
+      expect(etatAuMoment(h({ nature: 'vente', ven: [['17:00', '23:00']] }), soir)).toBe('Tonight, shop: 17:00 – 23:00')
+    } finally {
+      choisirLangue('fr')
+    }
   })
 })
