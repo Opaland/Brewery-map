@@ -185,3 +185,5 @@ jobs:
             } >> "$GITHUB_STEP_SUMMARY"
             exit 1
           fi
+          # Un avertissement de gh sur un run vert ne se perd pas (S623, #367).
+          cat "$ERREUR" >&2

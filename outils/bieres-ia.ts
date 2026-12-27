@@ -20,6 +20,7 @@ import { fichesSansBieres, nomDuLotDeBieres, type FichierDeBieres } from '../src
 import { hotesPartages } from '../src/core/relecture-ia'
 import { validerBrasseries } from '../src/core/schema'
 import { cleDisponible, clientClaude, messageSansCle } from './claude'
+import { dateDuLancement } from './date-ia'
 import { proposerBieres } from './relecture-ia-redaction'
 import { validerBieres } from './validateurs-ia'
 import { lireRefus } from './refus-ia'
@@ -85,7 +86,7 @@ if (fiches.length === 0) {
   process.exit(0)
 }
 
-const date = new Date().toISOString().slice(0, 10)
+const date = dateDuLancement()
 if (existsSync(`curation/ia/bieres-${date}.json`)) {
   console.error(`curation/ia/bieres-${date}.json existe déjà : rien n’est demandé ni écrasé.`)
   process.exit(1)

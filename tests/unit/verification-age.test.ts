@@ -1,5 +1,5 @@
-import { describe, expect, it } from 'vitest'
-import { cookiesRendus, reponseVerificationAge } from '../../src/core/verification-age'
+import { describe, expect, it, vi } from 'vitest'
+import { cookiesRendus, reponseVerificationAge } from '../../outils/verification-age'
 
 /** Le formulaire de l'extension « Age Gate », tel que le sert biere-leman.com le 02/12 (S386). */
 const AGE_GATE = `<html><head><title>Vérification de l’âge - Brasserie du Léman</title></head><body>
@@ -65,6 +65,43 @@ describe('reponseVerificationAge (S386, Cédric le 02/12)', () => {
       _wp_http_referer: '/?a=1&b=2&c="3"',
       'age_gate[confirm]': '1',
     })
+  })
+  it('comme un navigateur, encore (S620, #404) : cases, valeurs sans guillemets, listes, zones de texte, groupes désactivés, champs rattachés', () => {
+    const form = `<form method="post" class="age-gate-form" id="porte">
+<input type="checkbox" name="piege" value="1" data-checked="checked" title="checked">
+<input type=hidden name=action value=age_gate_submit>
+<input type="hidden" title="name='faux' value='mauvais'" name="vrai" value="bon">
+<select name="pays"><option value="be">Belgique</option><option value="fr" selected>France</option></select>
+<textarea name="mot">bonjour</textarea>
+<input type="hidden" name="accent" value="&eacute;t&eacute;">
+<fieldset disabled><input type="hidden" name="eteint" value="1"></fieldset>
+<input type="hidden" name="ailleurs" value="1" form="autre">
+<button type="submit" value="1" name="age_gate[confirm]">Oui</button>
+</form>
+<form id="autre"></form>
+<input type="hidden" name="dehors" value="2" form="porte">`
+    expect(Object.fromEntries(reponseVerificationAge(form) ?? [])).toEqual({
+      action: 'age_gate_submit',
+      vrai: 'bon',
+      pays: 'fr',
+      mot: 'bonjour',
+      accent: 'été',
+      dehors: '2',
+      'age_gate[confirm]': '1',
+    })
+  })
+  it('n’écrit rien dans la console pour une feuille de style cassée (S620, revue adverse)', () => {
+    const erreur = vi.spyOn(console, 'error').mockImplementation(() => undefined)
+    try {
+      expect(reponseVerificationAge(`<style>}}}</style>${AGE_GATE}`)).not.toBeNull()
+      expect(erreur).not.toHaveBeenCalled()
+    } finally {
+      erreur.mockRestore()
+    }
+  })
+  it('n’exécute pas les scripts de la page (S620)', () => {
+    const r = reponseVerificationAge(AGE_GATE.replace('</form>', '</form><script>document.querySelector("form").remove()</script>'))
+    expect(r?.get('age_gate[confirm]')).toBe('1')
   })
   it('une case « se souvenir » non cochée n’est pas envoyée', () => {
     const r = reponseVerificationAge(AGE_GATE.replace(" checked='checked'", ''))

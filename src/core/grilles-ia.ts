@@ -125,6 +125,18 @@ function joursNommes(partie: string): Set<number> {
   return jours
 }
 
+/** « fermeture 19h » en fin de partie : l'heure où l'on ferme, pas une pause ni un jour fermé. */
+const FERMETURE_LE_SOIR = /\bfermeture (?:a |: ?)?(\d{1,2}) ?h ?(\d{2})?\s*$/
+
+/**
+ * Une partie qui dit ses jours fermés (S620, #410). « À la ferme » et « une
+ * ferme » sont des lieux ; « fermeture 19h » est l'heure où l'on ferme. Au
+ * moindre doute, la partie reste fermée : une grille refusée se relit, un
+ * faux « ouvert » s'afficherait. `texte` : sans accent, en minuscules.
+ */
+const ditFerme = (texte: string): boolean =>
+  /\bferme/.test(texte.replace(/\b(?:la|une|notre|en|de) fermes?\b/g, '').replace(FERMETURE_LE_SOIR, ''))
+
 /**
  * Les parties de l'extrait (coupées aux virgules, points, points-virgules et
  * parenthèses), chacune avec les jours qu'elle nomme et si elle les dit
@@ -141,7 +153,7 @@ function partiesDeLExtrait(extrait: string): { texte: string; jours: Set<number>
       const nommes = joursNommes(texte)
       const jours = nommes.size > 0 ? nommes : precedents
       precedents = jours
-      return { texte, jours, fermee: /\bferme/.test(texte) }
+      return { texte, jours, fermee: ditFerme(texte) }
     })
 }
 
@@ -166,6 +178,12 @@ function defautsDeJours(g: Readonly<Record<string, unknown>>, extrait: string): 
       return
     }
     if (Array.isArray(jour)) {
+      // « fermeture 12h, reprise 14h » : on n'ouvre pas à l'heure où l'on ferme (revue adverse S620).
+      const fins = ouvertes.flatMap((p) => {
+        const m = FERMETURE_LE_SOIR.exec(p.texte)
+        return m === null ? [] : [`${String(m[1]).padStart(2, '0')}:${m[2] ?? '00'}`]
+      })
+      if (jour.some((creneau: readonly string[]) => fins.includes(String(creneau[0])))) defauts.push(`${nom} ouvre à une heure que l'extrait dit de fermeture`)
       const absentes = horairesSurLaPage({ [nom]: jour }, ouvertes.map((p) => p.texte).join(' | '))
       // Joindre par « | » : « 12h 14h » se lirait 12 h 14 (horairesSurLaPage).
       if (absentes.length > 0) defauts.push(`heures sans leur jour dans l'extrait : ${absentes.join(', ')}`)
