@@ -1,6 +1,6 @@
 import { type Page } from '@playwright/test'
 import { attendreGarde, lireGarde } from './garde'
-import { expect, test } from './position'
+import { DEPART_DES_TESTS, expect, test } from './position'
 import { ouvrirFiltres, sansTuiles } from './reseau'
 
 /** S333 — ce qu'on garde sur l'appareil, sans perte (revue globale du 19/10). */
@@ -53,6 +53,7 @@ test('A16 : une visite et une note sur une brasserie disparue sont dites, et ret
   await expect(page.locator('button.ligne').first()).toBeVisible()
   await ecrireGarde(page, {
     version: 1,
+    depart: DEPART_DES_TESTS,
     visites: [{ nom: 'Brasserie disparue', date: '2026-10-01' }],
     notes: [{ nom: 'Brasserie disparue', texte: 'Fermée ?' }],
   })
@@ -97,7 +98,9 @@ test('A19 : une base d’une version plus récente donne « version plus récent
       }),
   )
   await page.reload()
-  await ouvrirFiltres(page)
+  // Le départ gardé n'est pas lu non plus : la raison se dit dès l'accueil (S488).
+  await page.getByTestId('accueil-carnet').locator('summary').first().click()
+  await expect(page.getByTestId('stockage-texte')).toBeVisible()
   await expect(page.getByTestId('stockage-texte')).toContainText('Une version plus récente')
   await expect(page.getByTestId('stockage-texte')).not.toContainText('navigation privée')
 })

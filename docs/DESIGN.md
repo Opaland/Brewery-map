@@ -163,6 +163,10 @@ Six pas : marges, retraits et écarts n'écrivent pas de longueur en dur, sauf
   (quatre au plus, « Fermées définitivement » en dernier), à la police des
   titres, sous un filet à l'encre, son nombre en encre douce ; la fiche et
   ses parties descendent alors d'un niveau de titre (`src/Titre.tsx`).
+- **Par où commencer ?** (S488) : sans départ choisi, ce bloc est seul entre
+  l'en-tête et le pied de page. « Autour de moi » est le seul bouton plein ;
+  la commune, le département et le nom sont des champs déjà ouverts ;
+  « Partir de Brignais (69) » vient en dernier, en bouton secondaire.
 - **Compte** : une barre collée au bas de l'écran. Sous 700 px de hauteur,
   elle reste collée, plus fine et sur une ligne (revue adverse S28) ; plus
   haute qu'un quart de l'écran (texte agrandi), elle se décolle (S304).

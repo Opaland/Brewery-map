@@ -2,6 +2,9 @@ import type { Page } from '@playwright/test'
 import { expect, test } from './position'
 import { sansTuiles } from './reseau'
 
+// La proposition ne vient que sans départ choisi (S488).
+test.use({ depart: 'aucun' })
+
 /**
  * S295, Marie : « Lyon » tapé dans la recherche de brasseries gardait
  * Brignais comme départ. La page propose d'en partir ; le choix exact se
@@ -12,7 +15,7 @@ test('une commune tapée dans la recherche se propose comme point de départ', a
   await page.goto('/')
   await page.getByTestId('recherche').fill('lyon')
   const aide = page.getByTestId('compter-depuis')
-  await expect(aide).toContainText('Les distances sont comptées depuis Brignais.')
+  await expect(aide).toContainText('Aucun point de départ n’est choisi : les brasseries sont rangées par nom, sans distance.')
   await aide.getByRole('button', { name: 'Compter depuis « lyon »' }).click()
   const champ = page.getByTestId('commune-depart')
   await expect(champ).toBeFocused()
@@ -124,7 +127,6 @@ test('un départ déjà choisi : une ville sans brasserie ne propose rien', asyn
   // Le fichier est déjà lu : sans la garde du départ, le bloc paraîtrait aussitôt.
   await communesLues(page)
   await page.getByTestId('recherche').fill('')
-  await page.getByRole('button', { name: 'Une commune' }).click()
   const champ = page.getByTestId('commune-depart')
   await champ.fill('Lyon')
   await expect(page.getByRole('option').first()).toBeVisible()

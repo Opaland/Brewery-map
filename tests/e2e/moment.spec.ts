@@ -1,6 +1,6 @@
 import { type Locator, type Page } from '@playwright/test'
 import { expect, test } from './position'
-import { ouvrirFiltres, sansTuiles } from './reseau'
+import { choisirCommune, ouvrirFiltres, sansTuiles } from './reseau'
 
 /**
  * S487 (#468, choix de Cédric du 26/12) : « Quand ? », un seul choix de
@@ -353,8 +353,7 @@ test('une brasserie fermée à cette heure sort de la liste ; une liste vide pou
  */
 test('CA9 : Annecy, « Boire sur place », « Samedi » : La Rochoise n’est pas parmi les ouvertes, les fiches sans horaires restent', async ({ page }) => {
   await ouvrir(page, LUNDI_MIDI)
-  await page.getByTestId('recherche').fill('Annecy')
-  await page.getByTestId('partir-de').click()
+  await choisirCommune(page, 'annecy', 'Annecy (74)')
   await expect(page.getByTestId('compte')).toContainText('km de Annecy (74)')
   await ouvrirFiltres(page)
   await page.getByTestId('moment-sam').check()

@@ -41,7 +41,7 @@ test.describe('trouver une brasserie (Marie)', () => {
     await expect(lignes(page)).toHaveCount(1)
     await expect(lignes(page).first()).toContainText("Bulles d'Orge")
     await expect(lignes(page).first()).toContainText('Oullins (69)')
-    await expect(page.getByTestId('compte')).toHaveText('1 brasserie toutes distances, comptées depuis Brignais (départ par défaut)')
+    await expect(page.getByTestId('compte')).toHaveText('1 brasserie toutes distances, comptées depuis Brignais (69)')
   })
 
   test('« À confirmer » dit pourquoi, dans la liste même', async ({ page }) => {
@@ -289,13 +289,16 @@ test('S462 : un département tapé dans la recherche se propose, et se choisit e
   await expect(page.getByTestId('departement')).toHaveValue('07')
 })
 
-test('S462 : « Paris », commune et département, ne montre qu’un bouton plein', async ({ page }) => {
-  await sansTuiles(page)
-  await page.goto('/')
-  await page.getByTestId('recherche').fill('Paris')
-  await expect(page.getByTestId('voir-departement')).toHaveText('Voir le département 75 · Paris')
-  await expect(page.getByTestId('partir-de')).toBeVisible()
-  await expect(page.locator('.proposition-depart .bouton-principal')).toHaveCount(1)
+test.describe('sans départ choisi (S488)', () => {
+  test.use({ depart: 'aucun' })
+  test('S462 : « Paris », commune et département, ne montre qu’un bouton plein', async ({ page }) => {
+    await sansTuiles(page)
+    await page.goto('/')
+    await page.getByTestId('recherche').fill('Paris')
+    await expect(page.getByTestId('voir-departement')).toHaveText('Voir le département 75 · Paris')
+    await expect(page.getByTestId('partir-de')).toBeVisible()
+    await expect(page.locator('.proposition-depart .bouton-principal')).toHaveCount(1)
+  })
 })
 
 test('S462 (CA4) : un nom de brasserie ne propose aucun département', async ({ page }) => {

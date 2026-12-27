@@ -3,7 +3,7 @@ import { useCarnetEntreOnglets, useCarteEnVue, useConnexion, useHauteurBarre, us
 import { compterTypes, type TypeDeBiere } from './core/bieres'
 import { CATEGORIES, ORDRE_CATEGORIES, RACCOURCIS_CATEGORIES, raccourciActif, seulementSurPlace, type Raccourci } from './core/categories'
 import { chargerSuite, FICHES_PREMIER_ECRAN } from './core/donnees'
-import { communeExacte, communesConnues, libelleOrigine, origineDeCommune, type Origine } from './core/origine'
+import { communeExacte, communesConnues, DEPART_BRIGNAIS, libelleOrigine, origineDeCommune, pointDeDepart, sansDepart, type Origine } from './core/origine'
 import { communeDuDepartement } from './communesFrance'
 import { ECRAN_LARGE } from './core/ecran'
 import { aDesDonneesPersonnelles } from './core/persistance'
@@ -31,6 +31,7 @@ import {
   videParLeTexte,
   rechercher,
   rechercherPartout,
+  sansDepartNiRecherche,
   compterParDepartement,
   libelleRaison,
   favorisASignaler,
@@ -96,7 +97,8 @@ function texteDuCompte(
   suiteEnAttente: boolean,
   n: number,
   rayonKm: number,
-  origine: string,
+  /** Le départ, en mots ; absent tant qu'aucun n'est choisi (S488) : aucune distance n'est alors dite. */
+  origine: string | undefined,
   favorisSeulement: boolean,
   nbFavoris: number,
   partout: boolean,
@@ -156,12 +158,18 @@ function texteDuCompte(
   }
   // Un nom tapé cherche partout (S21) : le compte ne parle plus du rayon ;
   // un département choisi (S27) le dit.
+  // Sans départ choisi (S488) : ni distance ni commune nommée ; l'ordre de
+  // la liste, par nom, est dit à la place.
   const ou =
-    departement !== undefined
-      ? t('dans le département {dep}, distances depuis {origine}', { dep: libelleDepartement(departement), origine })
-      : partout
-        ? t('toutes distances, comptées depuis {origine}', { origine })
-        : t('à moins de {km} km de {origine}', { km: rayonKm, origine })
+    origine === undefined
+      ? departement !== undefined
+        ? t('dans le département {dep}, par ordre alphabétique', { dep: libelleDepartement(departement) })
+        : t('dans toute la France, par ordre alphabétique')
+      : departement !== undefined
+        ? t('dans le département {dep}, distances depuis {origine}', { dep: libelleDepartement(departement), origine })
+        : partout
+          ? t('toutes distances, comptées depuis {origine}', { origine })
+          : t('à moins de {km} km de {origine}', { km: rayonKm, origine })
   // Le moment qui ne garde rien (S487 ; S70 et S436 avant lui) : le dire,
   // et comment en sortir ; « aucune brasserie à moins de 30 km » en taisait
   // la cause (revue adverse S70). Seulement si c'est lui qui vide la liste
@@ -192,7 +200,7 @@ function texteDuCompte(
         dep: libelleDepartement(departement),
       })
     }
-    if (n === 0) return partout ? t('Aucune brasserie ne correspond.') : t('Aucune brasserie {ou}.', { ou })
+    if (n === 0) return partout || origine === undefined ? t('Aucune brasserie ne correspond.') : t('Aucune brasserie {ou}.', { ou })
     return n > 1 ? t('{n} brasseries {ou}', { n, ou }) : t('{n} brasserie {ou}', { n, ou })
   }
   if (nbFavoris === 0) {
@@ -246,12 +254,17 @@ export function App({
   const [lienPartage, setLienPartage] = useState(ficheOuverte !== undefined)
   const [rayonKm, setRayonKm] = useState<number>(ini.rayonKm)
   const [origine, setOrigine] = useState<Origine>(() => origineDesPreferences(ini.depart, COMMUNES))
+  // Aucun départ choisi (S488, choix de Cédric du 26/12) : aucune distance
+  // n'est comptée, et sans rien de cherché l'écran ne montre que « Par où
+  // commencer ? » (`accueil`, plus bas).
+  const sansDep = sansDepart(origine)
+  const depart = pointDeDepart(origine)
   // Le départ du premier rendu, pour savoir si la personne en a changé.
   const origineInitiale = useRef(origine)
   // « Autour de moi » gardé mais pas encore relocalisé (permission non
-  // donnée, GPS lent) : l'écran part de Brignais, le stockage garde le choix
+  // donnée, GPS lent) : l'écran reste sans départ, le stockage garde le choix
   // tant que la personne n'en a pas fait d'autre. Sans cela, l'ouverture
-  // réécrivait « Brignais » et le choix était perdu (revue code S21).
+  // réécrivait « aucun départ » et le choix était perdu (revue code S21).
   const [autourEnAttente, setAutourEnAttente] = useState(ini.depart.type === 'autour')
   const choisirOrigine = (o: Origine) => {
     setAutourEnAttente(false)
@@ -413,7 +426,6 @@ export function App({
       large.removeEventListener('change', suivre)
     }
   }, [])
-  const { titreCarte, carteEnVue } = useCarteEnVue()
   /** Ce que dit l'écran après un geste sur les favoris ou l'effacement. */
   // Chaque annonce est un nouveau nœud (S317) : à texte égal, la région
   // vivante ne bougeait pas, et un second échec n'était pas lu (revue adverse S303).
@@ -425,7 +437,6 @@ export function App({
     setAnnonceCompte((a) => ({ texte, n: a.n + 1, ...(criteres === undefined ? {} : { criteres }) }))
   }, [])
   const compte = useRef<HTMLParagraphElement>(null)
-  const barre = useHauteurBarre()
   const recherche = useRef<HTMLInputElement>(null)
   /**
    * Après un geste qui fait disparaître le bouton touché, le focus va au
@@ -469,7 +480,7 @@ export function App({
         rayonKm,
         categories: [...categories],
         ...(type === undefined ? {} : { type }),
-        depart: autourEnAttente && origine.type === 'brignais' ? { type: 'autour' } : origine,
+        depart: autourEnAttente && sansDep ? { type: 'autour' } : origine,
         favoris: [...favoris],
         favorisSeulement: favorisParRaccourci ? ini.favorisSeulement : favorisSeulement,
         avecOsm,
@@ -479,7 +490,7 @@ export function App({
         notes: [...notes],
         theme,
       }),
-    [rayonKm, categories, type, origine, autourEnAttente, favoris, favorisSeulement, favorisParRaccourci, ini.favorisSeulement, avecOsm, visites, pasVisitees, carnetSeulement, notes, theme],
+    [rayonKm, categories, type, origine, sansDep, autourEnAttente, favoris, favorisSeulement, favorisParRaccourci, ini.favorisSeulement, avecOsm, visites, pasVisitees, carnetSeulement, notes, theme],
   )
   useEffect(() => {
     const texte = JSON.stringify(garde)
@@ -621,7 +632,7 @@ export function App({
   // comme départ en un geste, sans passer par la liste des communes.
   const communesDesFiches = useMemo(() => communesConnues(fiches), [fiches])
   // « Lille 59 » aussi : le département tapé départage, même si aucune commune ne commence par ce texte.
-  const exacte = origine.type === 'brignais' && normaliser(texte).length >= 3 ? communeExacte(communesDesFiches, texte) : undefined
+  const exacte = sansDep && normaliser(texte).length >= 3 ? communeExacte(communesDesFiches, texte) : undefined
   const partirDe = (c: NonNullable<typeof exacte>) => {
     const [nom = c.nom, dep = ''] = c.cle.split('|')
     setTexte('')
@@ -640,13 +651,13 @@ export function App({
   // Un nom de ville tapé dans la recherche de brasseries (S295, S437) :
   // tant qu'aucun départ n'est choisi, et à partir de trois lettres.
   const texteCompare = normaliser(texte)
-  const peutProposerUnDepart = origine.type === 'brignais' && texteCompare.length >= 3
+  const peutProposerUnDepart = sansDep && texteCompare.length >= 3
   // Les communes des brasseries cherchées, couche OpenStreetMap comprise :
   // « Quimper » n'a pas de fiche vérifiée, Quimperlé a un point (#463).
   const communeDUneBrasserie = peutProposerUnDepart && cherchees.some((b) => normaliser(b.c).startsWith(texteCompare))
   const criteres = useMemo<Criteres>(
     () => ({
-      origine: origine.point,
+      origine: depart,
       rayonKm,
       texte,
       categories,
@@ -657,9 +668,14 @@ export function App({
       ...(departement === undefined ? {} : { departement }),
       ...(moment === undefined ? {} : { moment }),
     }),
-    [origine, rayonKm, texte, categories, type, favorisSeulement, ensembleFavoris, exclure, carnet, departement, moment],
+    [depart, rayonKm, texte, categories, type, favorisSeulement, ensembleFavoris, exclure, carnet, departement, moment],
   )
   const resultats = useMemo(() => rechercher(cherchees, criteres), [cherchees, criteres])
+  // « Par où commencer ? » seul (S488).
+  const departementLieEnAttente = suite.etat === 'attente' && departementLie !== undefined && departementChoisi === departementLie
+  const accueil = sansDepartNiRecherche(criteres) && !departementLieEnAttente
+  const { titreCarte, carteEnVue } = useCarteEnVue(!accueil)
+  const barre = useHauteurBarre(!accueil)
   const listeApresFiltre = useListeApresFiltre(
     useMemo(() => resultats.map((r) => r.brasserie.n).join('\n'), [resultats]),
     barre,
@@ -763,7 +779,9 @@ export function App({
   )
   const tournee = useMemo(() => {
     const etapes = fichesFavorites
-    const ordre = ordonnerTournee(etapes, origine.point)
+    // Sans départ (S488), pas de tournée : « de proche en proche depuis
+    // votre départ » partirait d'un point que la personne n'a pas choisi.
+    const ordre = depart === undefined ? [] : ordonnerTournee(etapes, depart)
     return {
       etapes: ordre.map((b) => b.n),
       // Pour l'image à partager (S34) : nom et commune, rien du départ.
@@ -772,9 +790,27 @@ export function App({
       // Pour le fichier GPX et les jours communs (S407).
       fiches: ordre,
       total: etapes.length,
+      sansDepart: depart === undefined,
     }
-  }, [fichesFavorites, origine])
+  }, [fichesFavorites, depart])
   const partout = rechercherPartout({ texte, ...(departement === undefined ? {} : { departement }), ...(carnet === undefined ? {} : { carnet }) })
+  // Un département venu d'un lien (S466) dont les fiches arrivent encore :
+  // ni compte partiel, ni écran « Par où commencer ? » le temps qu'elles viennent.
+  // « Par où commencer ? » seul (S488) : la même règle que `rechercher`, qui
+  // ne rend alors rien (§4).
+  /** Le département montré par le menu de l'accueil, pas encore ouvert. */
+  const [departementAVoir, setDepartementAVoir] = useState('')
+  // L'écran change d'un coup (liste ou accueil) : si le bouton touché a
+  // disparu avec l'ancien, le focus tombait en haut de la page. Il va au
+  // bloc du départ, ou au compte, qui dit la nouvelle liste (WCAG 2.4.3).
+  const accueilVu = useRef(accueil)
+  useEffect(() => {
+    if (accueilVu.current === accueil) return
+    accueilVu.current = accueil
+    if (document.activeElement !== null && document.activeElement !== document.body) return
+    if (accueil) document.querySelector<HTMLElement>('[data-testid="depart"]')?.focus()
+    else compte.current?.focus({ preventScroll: true })
+  }, [accueil])
   // Avec sa raison, et aussi hors du mode « seulement » : un favori hors du
   // rayon passait pour disparu (S301, issue #53).
   // Une brasserie OSM, couche décochée, est cherchée dans `toutes` et dite
@@ -812,6 +848,47 @@ export function App({
     osm.etat === 'pret' && suite.etat === 'pret'
       ? [...ensembleCarnet].filter((n) => !nomsConnus.has(n))
       : []
+  // « Ou parcourir un département » (S27 ; idée vue sur biere-tourisme.fr) :
+  // découvrir une région sans donner sa position. Dans « Plus de filtres »,
+  // ou dans « Par où commencer ? » tant qu'aucun départ n'est choisi (S488).
+  const choixDepartement = (valeur: string, choisir: (code: string) => void, nombres: ReadonlyMap<string, number>) => (
+    <label className="champ">
+      <span>{t('Ou parcourir un département')}</span>
+      <select
+        value={valeur}
+        onChange={(e) => {
+          choisir(e.target.value)
+        }}
+        data-testid="departement"
+      >
+        <option value="">{sansDep ? t('Choisir un département…') : t('Non : autour du point de départ')}</option>
+        {[...parDepartement.keys()]
+          .sort((a, b) => a.localeCompare(b))
+          .map((code) => (
+            <option key={code} value={code}>
+              {libelleDepartement(code)} ({nombres.get(code) ?? 0})
+            </option>
+          ))}
+      </select>
+    </label>
+  )
+  const suiteAbsente = suite.etat === 'echec' && (
+    <div className="champ-aide" role="status" data-testid="suite-absente">
+      <p>
+        {t('Les fiches vérifiées hors d’Auvergne-Rhône-Alpes n’ont pas pu se charger (connexion ?) : seules celles de la région sont là.')}
+      </p>
+      <div className="depart-actions">
+        <button
+          type="button"
+          onClick={() => {
+            void rechargerLaPage()
+          }}
+        >
+          {t('Recharger la page')}
+        </button>
+      </div>
+    </div>
+  )
   const etatFiltres: EtatFiltres = {
     categories,
     favorisSeulement,
@@ -907,6 +984,49 @@ export function App({
     setNotes((avant) => avant.filter((n) => nomsConnus.has(n.nom)))
   }
 
+  // Dans « Plus de filtres », ou replié sur l'accueil (S488) : qui n'avait
+  // jamais choisi de départ y retrouve ses favoris et son carnet, et un
+  // téléphone neuf y ouvre une sauvegarde (revue adverse S488).
+  const mesFavoris = (
+    <MesFavoris
+      surAccueil={accueil}
+      nbFavoris={nbFavorisConnus}
+      orphelins={orphelins}
+      onRetirerOrphelins={retirerOrphelins}
+      carnetOrphelins={carnetOrphelins}
+      onRetirerCarnetOrphelins={retirerCarnetOrphelins}
+      seulement={favorisSeulement}
+      onSeulement={(v) => {
+        setFavorisParRaccourci(false)
+        setFavorisSeulement(v)
+      }}
+      stockageDisponible={stockage.disponible}
+      versionFuture={stockage.versionFuture}
+      onEffacer={toutEffacer}
+      tournee={tournee}
+      fichesFavorites={fichesFavorites}
+      nbVisites={visites.filter((v) => nomsCherches.has(v.nom)).length}
+      pasVisitees={pasVisitees}
+      onPasVisitees={setPasVisitees}
+      nbCarnet={nbCarnet}
+      carnetSeulement={carnetSeulement}
+      onCarnetSeulement={setCarnetSeulement}
+    >
+      {/* Changer d'appareil (S37) : un fichier, aucun serveur. Replié
+          avec ce qui est gardé : ouvert, il repoussait la liste sous
+          le premier écran d'ordinateur (porte, 904 px pour 800). */}
+      <Sauvegarde
+        actuelles={garde}
+        onReprendre={(p) => {
+          setFavoris(p.favoris)
+          setVisites(p.visites)
+          setNotes(p.notes)
+          if (aDesDonneesPersonnelles(p)) stockage.proteger()
+        }}
+      />
+    </MesFavoris>
+  )
+
   const basculer = (cat: Categorie) => {
     setCategories((avant) =>
       avant.includes(cat) ? avant.filter((c) => c !== cat) : [...avant, cat],
@@ -946,6 +1066,7 @@ export function App({
       {/* S391 (#338, audit du 02/12) : 24 arrêts de tabulation séparaient le
           haut de la page de la première brasserie. Premier élément
           focalisable, peint au focus seulement. */}
+      {!accueil && (
       <a
         className="evitement evitement-haut"
         href="#titre-liste"
@@ -956,7 +1077,8 @@ export function App({
       >
         {t('Aller à la liste des brasseries')}
       </a>
-      <header className="entete">
+      )}
+      <header className={accueil ? 'entete entete-accueil' : 'entete'}>
         <div className="marque">
           {/* Le logo en ligne, pour que sa mousse monte une fois à l'ouverture
               (S33). Décoratif : le titre dit déjà le nom. Mêmes tracés que
@@ -984,7 +1106,7 @@ export function App({
       )}
 
       <main>
-      <section className="filtres" aria-labelledby="titre-filtres" onChange={listeApresFiltre} onClick={listeApresFiltre}>
+      <section className={accueil ? 'filtres filtres-accueil' : 'filtres'} aria-labelledby="titre-filtres" onChange={listeApresFiltre} onClick={listeApresFiltre}>
         {/* Titres pour naviguer au lecteur d'écran, invisibles à l'œil : la
             page n'en avait qu'un, le h1 (revue Inès S18). */}
         <h2 id="titre-filtres" className="lecteur-seul">
@@ -996,13 +1118,39 @@ export function App({
             // La ville tapée dans la recherche vient d'être prise pour
             // départ : la garder dans la recherche laissait la liste vide
             // (« Vannes ») ou réduite à une ligne (revue adverse S437).
-            if (suggestion !== undefined && o.type !== 'brignais' && texte.trim() === suggestion.texte) setTexte('')
+            if (suggestion !== undefined && !sansDepart(o) && texte.trim() === suggestion.texte) setTexte('')
             choisirOrigine(o)
           }}
           relocaliser={ini.depart.type === 'autour'}
           demander={raccourci === 'autour'}
           suggestion={suggestion}
         />
+
+        {/* Sans départ (S488), le département se choisit ici : « Plus de
+            filtres », où il vit d'ordinaire, n'est pas montré. */}
+        {/* Le menu ne change pas l'écran à lui seul : aux flèches du clavier,
+            la première touche fermait l'accueil (WCAG 3.2.2, revue adverse
+            S488). Ses nombres ne suivent pas les filtres gardés d'une visite
+            passée, que cet écran ne montre pas. */}
+        {accueil && (
+          <div>
+            {choixDepartement(departementAVoir, setDepartementAVoir, parDepartement)}
+            {departementAVoir !== '' && (
+              <div className="depart-actions">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setDepartement(departementAVoir)
+                    setDepartementAVoir('')
+                  }}
+                  data-testid="voir-ce-departement"
+                >
+                  {t('Voir ses brasseries')}
+                </button>
+              </div>
+            )}
+          </div>
+        )}
 
         <div className="recherche-et-proposition">
         <label className="champ">
@@ -1072,7 +1220,9 @@ export function App({
           )}
           {(communeTapee || exacte !== undefined) && (
           <div className="champ-aide" data-testid="compter-depuis">
-            <p>{t('Les distances sont comptées depuis {origine}.', { origine: libelleOrigine(origine) })}</p>
+            {/* Montré sans départ seulement (`peutProposerUnDepart`) : avant
+                S488, la phrase nommait Brignais, que personne n'avait choisi. */}
+            <p>{t('Aucun point de départ n’est choisi : les brasseries sont rangées par nom, sans distance.')}</p>
             <div className="depart-actions">
               {exacte !== undefined && (
                 <button
@@ -1125,12 +1275,40 @@ export function App({
                 }}
                 data-testid="effacer-recherche"
               >
-                {t('Voir les brasseries autour du départ')}
+                {sansDep ? t('Choisir un point de départ') : t('Voir les brasseries autour du départ')}
               </button>
             </div>
           </div>
         )}
 
+        {/* Brignais reste à un geste (S488) : le berceau du projet, proposé
+            en dernier, et choisi alors comme une commune. */}
+        {accueil && (
+          <div className="champ-aide" data-testid="essayer-brignais">
+            <p>{t('Juste pour voir ? Brignais, près de Lyon, où ce projet est né.')}</p>
+            <div className="depart-actions">
+              <button
+                type="button"
+                onClick={() => {
+                  choisirOrigine(DEPART_BRIGNAIS)
+                }}
+                data-testid="partir-de-brignais"
+              >
+                {t('Partir de {commune}', { commune: libelleOrigine(DEPART_BRIGNAIS) })}
+              </button>
+            </div>
+          </div>
+        )}
+
+        {accueil && (
+          <details className="plus-de-filtres accueil-carnet" data-testid="accueil-carnet">
+            <summary>{t('Mes favoris, mon carnet, une sauvegarde')}</summary>
+            {mesFavoris}
+          </details>
+        )}
+
+        {/* Sans départ, pas de réglette : il n'y a rien d'où compter (S488). */}
+        {!sansDep && (
         <label className="champ">
           <span>
             {t('Distance maximale depuis {origine} :', { origine: libelleOrigine(origine) })} <strong>{rayonKm} km</strong>
@@ -1150,7 +1328,9 @@ export function App({
             data-testid="rayon"
           />
         </label>
+        )}
 
+        {!accueil && (
         <details
           className="plus-de-filtres"
           open={filtresOuverts}
@@ -1163,27 +1343,9 @@ export function App({
             {resumeDesFiltres(etatFiltres, nbFavorisConnus)}
           </summary>
           <div className="plus-de-filtres-corps">
-            {/* Parcourir un département (S27 ; idée vue sur biere-tourisme.fr) :
-                découvrir une région sans donner sa position. */}
-            <label className="champ">
-              <span>{t('Ou parcourir un département')}</span>
-              <select
-                value={departement ?? ''}
-                onChange={(e) => {
-                  setDepartement(e.target.value === '' ? undefined : e.target.value)
-                }}
-                data-testid="departement"
-              >
-                <option value="">{t('Non : autour du point de départ')}</option>
-                {[...parDepartement.entries()]
-                  .sort(([a], [b]) => a.localeCompare(b))
-                  .map(([code]) => (
-                    <option key={code} value={code}>
-                      {libelleDepartement(code)} ({parDepartementFiltre.get(code) ?? 0})
-                    </option>
-                  ))}
-              </select>
-            </label>
+            {choixDepartement(departement ?? '', (code) => {
+              setDepartement(code === '' ? undefined : code)
+            }, parDepartementFiltre)}
 
             {/* S487 (#468, choix de Cédric du 26/12) : un seul choix de
                 moment, à la place des cases « Ouvertes maintenant » et
@@ -1284,48 +1446,14 @@ export function App({
               onChange={setType}
             />
 
-            <MesFavoris
-              nbFavoris={nbFavorisConnus}
-              orphelins={orphelins}
-              onRetirerOrphelins={retirerOrphelins}
-              carnetOrphelins={carnetOrphelins}
-              onRetirerCarnetOrphelins={retirerCarnetOrphelins}
-              seulement={favorisSeulement}
-              onSeulement={(v) => {
-                setFavorisParRaccourci(false)
-                setFavorisSeulement(v)
-              }}
-              stockageDisponible={stockage.disponible}
-              versionFuture={stockage.versionFuture}
-              onEffacer={toutEffacer}
-              tournee={tournee}
-              fichesFavorites={fichesFavorites}
-              nbVisites={visites.filter((v) => nomsCherches.has(v.nom)).length}
-              pasVisitees={pasVisitees}
-              onPasVisitees={setPasVisitees}
-              nbCarnet={nbCarnet}
-              carnetSeulement={carnetSeulement}
-              onCarnetSeulement={setCarnetSeulement}
-            >
-              {/* Changer d'appareil (S37) : un fichier, aucun serveur. Replié
-                  avec ce qui est gardé : ouvert, il repoussait la liste sous
-                  le premier écran d'ordinateur (porte, 904 px pour 800). */}
-              <Sauvegarde
-                actuelles={garde}
-                onReprendre={(p) => {
-                  setFavoris(p.favoris)
-                  setVisites(p.visites)
-                  setNotes(p.notes)
-                  if (aDesDonneesPersonnelles(p)) stockage.proteger()
-                }}
-              />
-            </MesFavoris>
+            {mesFavoris}
           </div>
         </details>
+        )}
         {/* S393 (#335) : les filtres sont gardés d'une visite à l'autre ; un
             geste les lève tous, sans toucher au carnet, au départ ni à la
             distance. Hors du repli, pour qu'on le voie replié. */}
-        {filtresActifs(etatFiltres).length > 0 && (
+        {!accueil && filtresActifs(etatFiltres).length > 0 && (
           <button
             type="button"
             className="tout-afficher"
@@ -1351,12 +1479,24 @@ export function App({
         )}
       </section>
 
+      {/* « Par où commencer ? » seul (S488) : ni liste, ni carte, ni compte.
+          Une région d'annonce reste, pour ce qui vient d'être fait (« tout
+          effacer » ramène ici). */}
+      {accueil ? (
+        <>
+        {suiteAbsente}
+        <p className="annonce-accueil" role="status" ref={compte} tabIndex={-1} data-testid="annonce-accueil">
+          {annonce.texte !== '' && annonceVisible && <span key={annonce.n} data-testid="annonce">{annonce.texte}</span>}
+        </p>
+        </>
+      ) : (
+      <>
       {/* Rien à portée (depuis Lille) : où est la plus proche, et ce que
           couvre le fichier, plutôt qu'une liste vide (revue globale S22). */}
       {/* Sans la suite, les fiches ne sont que celles de la région : « la plus
           proche » et le nombre de départements seraient faux (revue adverse du 21/10). */}
-      {resultats.length === 0 && !favorisSeulement && !partout && suite.etat === 'pret' && (() => {
-        const p = plusProche(cherchees, origine.point, criteres)
+      {resultats.length === 0 && !favorisSeulement && !partout && suite.etat === 'pret' && depart !== undefined && (() => {
+        const p = plusProche(cherchees, depart, criteres)
         // S394 (#337) : un geste plutôt que la liste des codes de département.
         const elargirA = p === undefined ? undefined : rayonPourInclure(p.distanceKm)
         return (
@@ -1392,23 +1532,7 @@ export function App({
           </div>
         )
       })()}
-      {suite.etat === 'echec' && (
-        <div className="champ-aide" role="status" data-testid="suite-absente">
-          <p>
-            {t('Les fiches vérifiées hors d’Auvergne-Rhône-Alpes n’ont pas pu se charger (connexion ?) : seules celles de la région sont là.')}
-          </p>
-          <div className="depart-actions">
-            <button
-              type="button"
-              onClick={() => {
-                void rechargerLaPage()
-              }}
-            >
-              {t('Recharger la page')}
-            </button>
-          </div>
-        </div>
-      )}
+      {suiteAbsente}
       {osm.etat === 'attente' && (
         <p className="champ-aide" role="status" data-testid="osm-attente">
           {t('Les brasseries de toute la France (OpenStreetMap) arrivent encore : la connexion est lente. Les fiches vérifiées sont déjà là.')}
@@ -1486,6 +1610,7 @@ export function App({
           <Liste
             resultats={resultats}
             moment={moment}
+            parNom={depart === undefined}
             selection={selection}
             focaliser={focaliser}
             versYAller={versYAller}
@@ -1513,8 +1638,8 @@ export function App({
           </h2>
           <CarteDifferee
             resultats={resultats}
-            cadrerSurResultats={partout && resultats.length > 0}
-            origine={origine.point}
+            cadrerSurResultats={(partout || depart === undefined) && resultats.length > 0}
+            origine={depart}
             libelleOrigine={libelleOrigine(origine)}
             rayonKm={rayonKm}
             selection={selection}
@@ -1534,8 +1659,7 @@ export function App({
             suite.etat === 'attente',
             resultats.length,
             rayonKm,
-            // S441 (Chloé) : Brignais n'a pas été choisi, le dire.
-            origine.type === 'brignais' ? t('{origine} (départ par défaut)', { origine: libelleOrigine(origine) }) : libelleOrigine(origine),
+            sansDep ? undefined : libelleOrigine(origine),
             favorisSeulement,
             nbFavorisConnus,
             partout,
@@ -1550,7 +1674,7 @@ export function App({
             videSansCarnetSeul,
             nbCarnetSansOsm,
             osm.brasseries.length,
-            suite.etat === 'attente' && departementLie !== undefined && departementChoisi === departementLie,
+            departementLieEnAttente,
             videParTexte,
             accueilSeul,
           )}
@@ -1572,6 +1696,8 @@ export function App({
           </button>
         )}
       </div>
+      </>
+      )}
       </main>
 
       {affichette !== null && (
