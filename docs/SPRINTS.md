@@ -3514,3 +3514,7 @@ Dans « Mon carnet », une entrée dit l'état du moment quand sa fiche donne de
 ## S563 — Les restes de la barre du bas *(27/12, #525)*
 
 Six défauts bas des revues de S495. Le plus utile : la page défilait sous le doigt, et le second toucher d'un double toucher sur « Effacer favoris… » tombait sur « Oui, tout effacer ». La question prend la place du bouton, « Annuler » vient en premier avec le focus. Écarté : retirer l'entrée d'historique de l'écran au-delà de 900 px, qui ferait perdre la carte à qui tourne son téléphone.
+
+## S564 — Un pictogramme dans chaque marqueur *(27/12, #364)*
+
+Un marqueur ne disait sa catégorie que par sa couleur. Il porte maintenant un pictogramme blanc (4,5:1 au moins sur chaque couleur), le même que la légende ; un groupe devient un carré arrondi, à la place d'un rond proche d'« À confirmer » (#471). Marqueurs de 24 à 26 px. Écarté : l'anneau creux pour « À confirmer », qui se lisait comme le point de départ.

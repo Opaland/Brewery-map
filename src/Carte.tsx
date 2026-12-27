@@ -15,6 +15,8 @@ import urlDuWorker from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url'
 import 'maplibre-gl/dist/maplibre-gl.css'
 import { enActivite } from './core/activite'
 import { CATEGORIES, ORDRE_CATEGORIES } from './core/categories'
+import { PICTOS } from './core/pictos'
+import { Picto } from './Picto'
 import { formaterDistance, type Point } from './core/distance'
 import { empriseDesPoints, type Emprise } from './core/emprise'
 import { ECRAN_ETROIT } from './core/ecran'
@@ -171,6 +173,24 @@ function bouton(classe: string, libelle: string, texte = ''): HTMLButtonElement 
   el.setAttribute('aria-label', libelle)
   el.textContent = texte
   return el
+}
+
+/** Le pictogramme de la catégorie, en SVG : le marqueur est un bouton HTML hors de React (S564). */
+function picto(cat: Categorie): SVGSVGElement {
+  const NS = 'http://www.w3.org/2000/svg'
+  const svg = document.createElementNS(NS, 'svg')
+  svg.setAttribute('class', 'picto')
+  svg.setAttribute('viewBox', '0 0 24 24')
+  svg.setAttribute('aria-hidden', 'true')
+  const { plein, trait } = PICTOS[cat]
+  for (const [d, classe] of [[plein, 'picto-plein'], [trait, '']] as const) {
+    if (d === undefined) continue
+    const trace = document.createElementNS(NS, 'path')
+    trace.setAttribute('d', d)
+    if (classe !== '') trace.setAttribute('class', classe)
+    svg.append(trace)
+  }
+  return svg
 }
 
 export default function Carte({
@@ -334,6 +354,7 @@ export default function Carte({
           const nom = String(p['nom'])
           const cat = Number(p['cat']) as Categorie
           el = bouton(`marqueur cat-${String(cat)}`, `${nom} — ${t(CATEGORIES[cat])}`)
+          el.append(picto(cat))
           el.dataset['nom'] = nom
           el.setAttribute('aria-pressed', String(choisie.current === nom))
           el.addEventListener('click', () => {
@@ -618,7 +639,9 @@ export default function Carte({
       <ul className="legende-carte" aria-label={t('Légende de la carte')} data-testid="legende-carte">
         {ORDRE_CATEGORIES.map((cat) => (
           <li key={cat} className={`cat-${String(cat)}`}>
-            <span className="pastille" aria-hidden="true" />
+            <span className="pastille" aria-hidden="true">
+              <Picto cat={cat} />
+            </span>
             {t(CATEGORIES[cat])}
           </li>
         ))}

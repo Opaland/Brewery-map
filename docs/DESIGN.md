@@ -100,7 +100,7 @@ Ces couleurs ne suivent pas le thème.
 
 | Jeton | Valeur | Usage |
 |---|---|---|
-| `--rayon-md` / `--rayon-lg` | 10 px / 14 px | champs, lignes / cadres |
+| `--rayon-sm` / `--rayon-md` / `--rayon-lg` | 4 px / 10 px / 14 px | groupe dans la légende / champs, lignes, groupes de la carte / cadres |
 
 ### Tailles de texte
 
