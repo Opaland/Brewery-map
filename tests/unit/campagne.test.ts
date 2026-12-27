@@ -64,7 +64,7 @@ describe('compteRenduDuLot', () => {
     expect(md).toContain('**Décompte** : 3 candidats = 1 proposés + 2 non proposés')
     expect(md).toContain('| BRASSERIE sirene:2 (`sirene:2`) | registre seul |')
     expect(md).toContain('| Entreprise individuelle (`personne:1`) | rien à chercher |')
-    expect(md).toContain('Catégories proposées : 0 « acheter et consommer », 1 « acheter seulement »')
+    expect(md).toContain('Catégories proposées : « acheter et consommer » : 0, « acheter seulement » : 1')
     expect(md.endsWith('Empreinte du lot : abc\n')).toBe(true)
   })
 })

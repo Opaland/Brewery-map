@@ -711,7 +711,7 @@ export function etatPourLaListe(horaires: Horaires | undefined, instant: Date, d
     // tard (S601, Hugo : 1989 Brewing, ouvert ce soir, se rayait).
     if (m.sansHeure !== undefined) {
       const dit = nature === 'accueil' ? t('Ouvert aujourd’hui, heures non précisées') : t('Vente ouverte aujourd’hui, heures non précisées')
-      return m.sansHeure === 'oui' ? dit : t('{etat}, à vérifier dans la fiche', { etat: dit })
+      return m.sansHeure === 'oui' ? dit : t('{etat}, sous réserve', { etat: dit })
     }
     // Le jour n'est pas dit, le prochain créneau l'est (S601, #286) : la
     // ligne le donne, sans laisser croire « fermé jusque-là ».
@@ -723,7 +723,8 @@ export function etatPourLaListe(horaires: Horaires | undefined, instant: Date, d
         ? t('Aujourd’hui non précisé · ouverture connue : {quand}', { quand })
         : t('Aujourd’hui non précisé · vente connue : {quand}', { quand })
     // Une remarque peut contredire la date (« fermé en janvier ») : la ligne y envoie.
-    return p.sousReserve ? t('{etat}, à vérifier dans la fiche', { etat: connue }) : connue
+    // La même formule que partout, celle que l’aide explique (S720, #549).
+    return p.sousReserve ? t('{etat}, sous réserve', { etat: connue }) : connue
   }
   const ouvert = m.etat !== 'ferme'
   const texte =

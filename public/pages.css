@@ -158,3 +158,4 @@ table.couverture tbody th, table.couverture tfoot th, table.couverture thead th:
 table.couverture td { font-variant-numeric: tabular-nums; white-space: nowrap; }
 table.couverture thead th { vertical-align: bottom; font-size: 0.9em; }
 table.couverture tfoot th, table.couverture tfoot td { font-weight: 700; border-top: 2px solid var(--encre); }
+.appeler { display: inline-flex; align-items: center; min-height: 44px; }

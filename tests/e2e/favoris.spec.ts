@@ -240,6 +240,14 @@ test.describe('un stockage qui ne correspond plus aux données', () => {
       valeur,
     )
 
+  test('un favori fermé : l’avis envoie à « Mon carnet », qui ouvre sa fiche (S720, #549)', async ({ page }) => {
+    await page.goto('/')
+    await expect(page.locator('button.ligne').first()).toBeVisible()
+    await ecrireGarde(page, { version: VERSION_PREFERENCES, favoris: ['Coldie Brewery'], depart: DEPART_DES_TESTS })
+    await page.reload()
+    await expect(page.getByTestId('favoris-fermes')).toContainText('Sa fiche s’ouvre depuis « Mon carnet ».')
+  })
+
   test('ce qu’une version plus récente a gardé n’est jamais réécrit par celle-ci (S238)', async ({ page }) => {
     await page.goto('/')
     await expect(page.locator('button.ligne').nth(1)).toBeVisible()

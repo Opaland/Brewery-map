@@ -1,3 +1,4 @@
+import { gabaritDePage } from '../../src/core/pages'
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { pagesDepartements } from '../../build/pages-departements'
@@ -296,5 +297,12 @@ describe('S648 : la page 404', () => {
     // Les autres pages gardent la leur.
     expect(pageDeBrasserie(fiche(), 'x')).toMatch(/rel="canonical"[\s\S]*og:url/)
     expect(pageDeBrasserie(fiche(), 'x')).not.toContain('noindex')
+  })
+})
+
+describe('S720 : le pied des pages statiques', () => {
+  it('CA4 : il mène aux nouveautés (#549)', () => {
+    const html = gabaritDePage({ chemin: 'departements/', racine: '../', titre: 'T', description: 'D', corps: '' })
+    expect(html.slice(html.indexOf('<footer>'))).toContain('href="../nouveautes/"')
   })
 })

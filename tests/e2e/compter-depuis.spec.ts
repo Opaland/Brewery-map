@@ -38,6 +38,14 @@ test('un nom de brasserie tapé ne propose rien', async ({ page }) => {
   await expect(page.getByTestId('compter-depuis')).toHaveCount(0)
 })
 
+test('« bar » tapé ne propose pas de partir d’une commune (S720, #478)', async ({ page }) => {
+  await sansTuiles(page)
+  await page.goto('/')
+  await page.getByTestId('recherche').fill('bar')
+  await expect(page.locator('button.ligne').first()).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Compter depuis « bar »' })).toHaveCount(0)
+})
+
 /**
  * S437 (#463) : la proposition ne regardait que les communes des fiches
  * vérifiées. « Quimper » rendait une brasserie de Quimperlé à 677 km, et

@@ -25,6 +25,9 @@ const RELUS = [
   '« Mon carnet » dit l’ouverture du moment quand les horaires sont connus et, avec un point de départ, la distance : la plus proche en premier.',
   'Revenir au carnet',
   'Une seule fiche, ouverte depuis votre carnet.',
+  // S720 : l'écran qui ouvre la fiche d'un favori fermé.
+  'Un favori est fermé : {nom}. Il ne paraît plus dans la liste autour du départ ni dans la tournée. Sa fiche s’ouvre depuis « Mon carnet ».',
+  '{n} favoris sont fermés : {liste}. Ils ne paraissent plus dans la liste autour du départ ni dans la tournée. Leurs fiches s’ouvrent depuis « Mon carnet ».',
   'Vos favoris, vos visites et vos notes sont dans « Mon carnet ».',
   'Vos favoris, vos visites (le nom et le jour, rien d’autre), vos notes et vos réglages (distance, départ, filtres, apparence) sont gardés sur cet appareil seulement, quand le navigateur le permet. L’application ne les envoie à personne. Pour « Autour de moi », seul ce choix est gardé, jamais la position : elle se redemande au retour, sans fenêtre si le navigateur l’a déjà permise. Le fond de carte déjà vu est gardé aussi, pour servir sans connexion. « Mon carnet » permet de tout effacer.',
 ]

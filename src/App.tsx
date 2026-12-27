@@ -895,7 +895,10 @@ export function App({
     () => chercherEnFrance && communesFrance !== undefined && communeCommencePar(communesFrance, texte),
     [chercherEnFrance, communesFrance, texte],
   )
-  const communeTapee = communeDUneBrasserie || communeDeFrance
+  // « bar » ou « pub » nomment un lieu où boire, pas une ville (S720, #478).
+  // Présentation seulement : une liste courte, écrite ici ; « Bar-le-Duc » tapé
+  // en entier se propose toujours.
+  const communeTapee = !['bar', 'pub'].includes(texteCompare) && (communeDUneBrasserie || communeDeFrance)
   // « Calais » n'est pas « palais » mal tapé : un texte qui commence le nom
   // d'une commune de France n'est jamais corrigé. Sans le fichier des
   // communes, rien ne se propose (revue adverse S605).
@@ -2084,8 +2087,8 @@ export function App({
       {fermes.length > 0 && (
         <p className="champ-aide" data-testid="favoris-fermes">
           {fermes.length === 1
-            ? t('Un favori est fermé : {nom}. Il ne paraît plus dans la liste autour du départ ni dans la tournée ; son nom tapé dans la recherche rouvre sa fiche.', { nom: fermes[0] ?? '' })
-            : t('{n} favoris sont fermés : {liste}. Ils ne paraissent plus dans la liste autour du départ ni dans la tournée ; leur nom tapé dans la recherche rouvre leur fiche.', { n: fermes.length, liste: listeCourte(fermes) })}
+            ? t('Un favori est fermé : {nom}. Il ne paraît plus dans la liste autour du départ ni dans la tournée. Sa fiche s’ouvre depuis « Mon carnet ».', { nom: fermes[0] ?? '' })
+            : t('{n} favoris sont fermés : {liste}. Ils ne paraissent plus dans la liste autour du départ ni dans la tournée. Leurs fiches s’ouvrent depuis « Mon carnet ».', { n: fermes.length, liste: listeCourte(fermes) })}
         </p>
       )}
 

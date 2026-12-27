@@ -319,3 +319,22 @@ describe('S700 : d’un département à ses voisins', () => {
     expect(seule).not.toContain('Ailleurs en région')
   })
 })
+
+describe('S720 : ce que la page d’un département dit en plus', () => {
+  const une = (plus: Partial<Brasserie>) => pagesDepartements([fiche({ n: 'A', ...plus })]).find((p) => p.chemin === `${DOSSIER}/69/index.html`)?.contenu ?? ''
+
+  it('CA2 : ses comptes ne comprennent pas les points OpenStreetMap de l’application (#549)', () => {
+    expect(une({})).toContain('Les points OpenStreetMap non vérifiés, que l’application montre à part, ne sont pas comptés ici.')
+  })
+
+  it('CA5 : un numéro s’appelle d’un toucher, et dit où il a été lu quand ce n’est pas chez elle (#466)', () => {
+    const tel = '04 78 00 00 00'
+    const chezElle = une({ contact: { tel, site: 'https://exemple.fr/', source: 'https://exemple.fr/contact', verifieLe: '2026-12-01' } })
+    expect(chezElle).toContain(`<a class="appeler" href="tel:+33478000000">Appeler ${tel}</a></p>`)
+    const ailleurs = une({ contact: { tel, source: 'https://office.example/fiche', verifieLe: '2026-12-01' } })
+    expect(ailleurs).toContain(`Appeler ${tel}</a>. Numéro lu sur <a`)
+    expect(une({ contact: undefined })).not.toContain('class="appeler"')
+    expect(une({ contact: { tel, source: 'https://office.example/fiche', verifieLe: '2026-12-01' }, fermee: { source: 'https://exemple.fr/', verifieLe: '2026-12-01' } })).not.toContain('class="appeler"')
+    expect(readFileSync('public/pages.css', 'utf8')).toMatch(/\.appeler \{[^}]*min-height: 44px/)
+  })
+})

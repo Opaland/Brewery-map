@@ -45,7 +45,7 @@ describe('S601 (#286) : un jour que la source ne dit pas', () => {
 
   it('CA2 : la ligne de la liste la dit aussi, sans dire « fermé »', () => {
     expect(etatPourLaListe(ACCUEIL, SAMEDI)).toBe('Aujourd’hui non précisé · ouverture connue : mercredi à 17 h')
-    expect(etatPourLaListe(REMARQUE, SAMEDI)).toBe('Aujourd’hui non précisé · ouverture connue : mercredi à 17 h, à vérifier dans la fiche')
+    expect(etatPourLaListe(REMARQUE, SAMEDI)).toBe('Aujourd’hui non précisé · ouverture connue : mercredi à 17 h, sous réserve')
     const vente = LEMAN.filter((b) => b.nature === 'vente')
     expect(etatPourLaListe(vente, SAMEDI)).toBe('Aujourd’hui non précisé · vente connue : lundi à 14 h')
   })
@@ -62,7 +62,7 @@ describe('S601 (#286) : un jour que la source ne dit pas', () => {
     const sam = [{ ...ACCUEIL[0], sam: 'heures-non-precisees' }] as unknown as Horaires
     expect(etatPourLaListe(sam, SAMEDI)).toBe('Ouvert aujourd’hui, heures non précisées')
     expect(phraseEtatInconnu(ouvertMaintenant(sam, SAMEDI), sam, 'accueil', SAMEDI)).toBe('ouvert aujourd’hui, d’après la source, qui ne dit pas à quelles heures.')
-    expect(etatPourLaListe([{ ...sam[0], remarque: 'Le soir seulement.' }], SAMEDI)).toBe('Ouvert aujourd’hui, heures non précisées, à vérifier dans la fiche')
+    expect(etatPourLaListe([{ ...sam[0], remarque: 'Le soir seulement.' }], SAMEDI)).toBe('Ouvert aujourd’hui, heures non précisées, sous réserve')
   })
 
   it('CA3 : hors saison, grille périmée ou sans créneau : rien de plus', () => {

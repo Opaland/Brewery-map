@@ -1,4 +1,4 @@
-# Backlog autonome, un jour sur deux
+# Backlog autonome, tous les jours
 
 Demande de Cédric du 23/11, mot pour mot : « met en place un backlog autonome
 complete tout les 2 jours (comme Sentier) ». Le modèle est la routine de
@@ -66,6 +66,24 @@ fichier, puis les notifications.
 courte, avec la liste de ce qui attend Cédric. Ne pas relancer d'audit, de
 veille ni de revue globale de soi-même : ils répondent à des demandes
 ponctuelles (comme sur Sentiers).
+
+## Tailles et quota du jour (demande de Cédric du 27/12)
+
+La routine passe **tous les jours**. Par jour : au plus **1 L, 2 M, 4 S et
+8 XS** (« Tu ne feras qu'une seule issue L. 2 M et 4S et 8XS »). Les tailles
+sont définies par Claude, à sa demande (« tu définis la taille d'une issue ») :
+
+| Taille | Définition | Ordre de grandeur |
+|---|---|---|
+| XS | un texte ou une règle dans un fichier, un test | ≤ 50 lignes |
+| S | un comportement à l'écran ou dans un outil, quelques fichiers | ≤ 200 lignes |
+| M | une fonction nouvelle : logique, écran et deux langues | 200 à 600 lignes |
+| L | un parcours, un écran ou un ensemble de pages refait | plus de 600 lignes |
+
+Les issues portent l'étiquette `taille:…`, et `attend-Cédric` quand elles ne
+sont pas codables. Une case d'une issue « restes » compte comme un item, à sa
+propre taille. Aucun item n'est inventé pour remplir un quota. L'ordre d'un
+jour : XS, S, M puis L ; une PR par lot.
 
 ## Ce qui ne bouge pas
 
