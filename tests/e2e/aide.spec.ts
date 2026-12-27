@@ -203,4 +203,23 @@ test.describe('S644 (#538) : l’aide lente à arriver', () => {
     await page.keyboard.press('Escape')
     await expect(page.getByTestId('voir-vie-privee')).toBeFocused()
   })
+  test('CA1 : refermée avant l’arrivée du contenu, elle ne se rouvre pas et laisse la frappe', async ({ page }) => {
+    let livrer: () => void = () => undefined
+    const attente = new Promise<void>((r) => { livrer = r })
+    await page.route(/\/assets\/Aide-[^/]+\.js$/, async (route) => {
+      await attente
+      await route.continue()
+    })
+    await page.getByTestId('ouvrir-aide').click()
+    await page.getByTestId('fermer-aide').click()
+    const recherche = page.getByTestId('recherche')
+    await recherche.pressSequentially('nin')
+    const arrive = page.waitForResponse(/\/assets\/Aide-/)
+    livrer()
+    await (await arrive).finished()
+    await recherche.pressSequentially('kasi')
+    await expect(recherche).toHaveValue('ninkasi')
+    await expect(recherche).toBeFocused()
+    await expect(page.getByTestId('aide')).toHaveCount(0)
+  })
 })

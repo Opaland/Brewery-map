@@ -1,5 +1,5 @@
 import { expect, test } from './position'
-import { sansTuiles } from './reseau'
+import { ouvrirFiltres, sansTuiles, toucherDepart } from './reseau'
 
 /** S643 (#536) : à côté de « Par où commencer ? », ce qu'on va trouver. */
 test.use({ depart: 'aucun', viewport: { width: 1280, height: 800 } })
@@ -12,7 +12,7 @@ test('CA1, CA2, CA5 : les nombres, à droite des choix, et leur somme juste ; un
   const encart = page.getByTestId('accueil-apercu')
   await expect(encart).toBeVisible()
   const titre = ((await encart.getByRole('heading').textContent()) ?? '').replace(/(\d)\s(\d)/, '$1$2')
-  const [, total, departements] = /^(\d+) brasseries artisanales, dans (\d+) départements$/.exec(titre) ?? []
+  const [, total, departements] = /^(\d+) brasseries, dans (\d+) départements$/.exec(titre) ?? []
   const parCategorie = (await encart.locator('li strong').allTextContents()).map(Number)
   expect(parCategorie).toHaveLength(5)
   expect(parCategorie.reduce((a, b) => a + b, 0)).toBe(Number(total))
@@ -43,4 +43,34 @@ test('CA4 : ni sur téléphone, ni à 1000 px, ni à 200 % de texte', async ({ p
   await expect(encart).toBeVisible()
   await page.addStyleTag({ content: 'html { font-size: 200% !important; }' })
   await expect(encart).toBeHidden()
+})
+
+test('CA2 : le menu et l’encart comptent la même chose, couche OpenStreetMap décochée', async ({ page }) => {
+  await page.getByTestId('partir-de-brignais').click()
+  await ouvrirFiltres(page)
+  await page.getByTestId('avec-osm').uncheck()
+  await toucherDepart(page, 'autre-depart')
+  const encart = page.getByTestId('accueil-apercu')
+  await expect(encart).toBeVisible()
+  await expect(encart).not.toContainText('OpenStreetMap')
+  const departements = await page.getByTestId('departement').locator('option:not([value=""])').count()
+  await expect(encart.getByRole('heading')).toContainText(`dans ${String(departements)} départements`)
+})
+
+test.describe('fiches en retard', () => {
+  // Le service worker répondrait à la place du réseau.
+  test.use({ serviceWorkers: 'block' })
+  test('CA2 : aucun nombre tant que toutes les fiches ne sont pas là', async ({ page }) => {
+    let livrer: () => void = () => undefined
+    const attente = new Promise<void>((r) => { livrer = r })
+    await page.route(/\/assets\/breweries-[^/]+\.js$/, async (route) => {
+      await attente
+      await route.continue()
+    })
+    await page.goto('/')
+    await expect(page.locator('.page[data-suite="attente"]')).toBeVisible()
+    await expect(page.getByTestId('accueil-apercu')).toHaveCount(0)
+    livrer()
+    await expect(page.getByTestId('accueil-apercu')).toBeVisible()
+  })
 })
