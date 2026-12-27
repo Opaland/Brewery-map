@@ -3598,3 +3598,7 @@ La file de CI bloquait toutes les sessions : chaque envoi sur une PR passait deu
 ## S623 — Petits restes des code reviews *(27/12, #367)*
 
 Dans le choix d'une commune, « Entrée cherche dans toute la France » disparaît quand une commune est active aux flèches : Entrée la choisit. Un avertissement de `gh` sur un run vert des workflows de l'IA reste dans le journal. Un commentaire et un import remis à leur place.
+
+## S641 — La sonde de la page publiée tourne aussi avant *(27/12)*
+
+Raté du 27/12 : la barre du bas (#520) a déplacé la carte dans son écran ; la sonde la cherchait encore dans la liste. Elle ne tournait qu'après publication, donc la porte était verte et `main` a rougi. Elle tourne maintenant aussi contre le `dist/` local. Deux tests au doigt, faits par un outil propre à Chromium, ne rougissent plus Firefox et WebKit.

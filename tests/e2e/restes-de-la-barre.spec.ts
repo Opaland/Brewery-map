@@ -9,7 +9,8 @@ test.beforeEach(async ({ page }) => {
 })
 
 for (const [largeur, hauteur] of [[320, 568], [412, 839]] as const) {
-  test(`CA1 : à ${String(largeur)} px, un double toucher au doigt sur « Effacer favoris… » n’efface rien ; les deux réponses se voient`, async ({ page }) => {
+  test(`CA1 : à ${String(largeur)} px, un double toucher au doigt sur « Effacer favoris… » n’efface rien ; les deux réponses se voient`, async ({ page, browserName }) => {
+    test.skip(browserName !== 'chromium', 'un toucher au doigt, avec son rayon, ne se simule que par CDP ; le délai avant « Oui » est vérifié partout, plus bas')
     test.setTimeout(60_000)
     await page.setViewportSize({ width: largeur, height: hauteur })
     await page.locator('button.ligne').first().click()
