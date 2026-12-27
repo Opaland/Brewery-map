@@ -47,15 +47,20 @@ test.describe('la page publiée', () => {
   // S722 (#277) : ce qui est servi est ce que la CI a mesuré.
   test('porte son commit, et les empreintes de ce qu’elle sert', async ({ request }) => {
     test.skip(!PUBLIEE, 'MOUSSE_URL non défini : aucune page publiée à comparer')
+    const demander = (chemin: string) => request.get(new URL(`${chemin}?v=${String(Date.now())}`, URL_SONDEE).toString())
+    // Un 5xx de Pages se redemande (503 vu le 27/12).
     const lire = async (chemin: string) => {
-      const r = await request.get(new URL(`${chemin}?v=${String(Date.now())}`, URL_SONDEE).toString())
+      let r = await demander(chemin)
+      for (let essai = 0; essai < 3 && r.status() >= 500; essai++) r = await demander(chemin)
       expect(r.status(), chemin).toBe(200)
       return r.body()
     }
-    const build = JSON.parse((await lire('build.json')).toString()) as { commit: string; sha256sums: string }
     const commit = process.env['GITHUB_SHA'] ?? ''
     if (process.env['CI'] !== undefined) expect(commit).not.toBe('')
-    if (commit !== '') expect(build.commit).toBe(commit)
+    const lireBuild = async () => JSON.parse((await lire('build.json')).toString()) as { commit: string; sha256sums: string }
+    // Pages et son cache peuvent tarder : la même attente que pour l'empreinte.
+    if (commit !== '') await expect.poll(async () => (await lireBuild()).commit, { timeout: 120_000, intervals: [5_000] }).toBe(commit)
+    const build = await lireBuild()
     const sommes = await lire('SHA256SUMS')
     expect(sha256(sommes)).toBe(build.sha256sums)
     const parFichier = new Map(sommes.toString().trim().split('\n').map((l) => l.split('  ').reverse() as [string, string]))

@@ -696,7 +696,7 @@ export const EN: Readonly<Record<string, string>> = {
   "Les horaires ne sont pas garantis : lisez ce que dit la source, et appelez en cas de doute.": "Opening hours are not guaranteed: read what the source says, and call if in doubt.",
   "Les horaires ne sont pas garantis : lisez ce que dit la source. Aucun téléphone n’est encore connu pour les vérifier.": "Opening hours are not guaranteed: read what the source says. No phone number is known yet to check them.",
   "Mon carnet": "My logbook",
-  "Version publiée : {commit}, construite depuis ce commit du code source.": "Published version: {commit}, built from that commit of the source code.",
+  "Dernière version publiée de ce site : {commit} (commit du code source).": "Latest published version of this site: {commit} (source code commit).",
   "Filtrer par type : {type}": "Filter by type: {type}",
   "Votre carnet n’a pas pu se charger (connexion, ou nouvelle version publiée) : rechargez la page.": "Your logbook could not load (connection, or a new version was published): reload the page.",
   "Écrans": "Screens",

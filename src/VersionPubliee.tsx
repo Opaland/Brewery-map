@@ -2,9 +2,12 @@ import { useEffect, useState } from 'react'
 import { t } from './i18n'
 
 /**
- * Le commit publié (S722, #277), lu dans `build.json` que la CI pose à côté de
- * la page. Demandé au même site, à l'ouverture de l'aide ; sans lui (en local,
- * hors connexion), rien.
+ * Le commit de la dernière publication (S722, #277), lu dans `build.json` que la
+ * CI pose à côté de la page. « Dernière publiée », et non « celle-ci » : une
+ * application installée garde son ancien code jusqu'à la mise à jour, et le
+ * service worker rend hors connexion le dernier `build.json` reçu (revue
+ * adverse S722). Écarté : inscrire le commit dans le code, qui proposerait une
+ * mise à jour à chaque fusion, même de la seule documentation.
  */
 export function VersionPubliee() {
   const [commit, setCommit] = useState<string>()
@@ -23,5 +26,5 @@ export function VersionPubliee() {
     }
   }, [])
   if (commit === undefined) return null
-  return <p data-testid="version-publiee">{t('Version publiée : {commit}, construite depuis ce commit du code source.', { commit })}</p>
+  return <p data-testid="version-publiee">{t('Dernière version publiée de ce site : {commit} (commit du code source).', { commit })}</p>
 }

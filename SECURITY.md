@@ -30,15 +30,26 @@ page piégée dans une issue ou une PR.
 - `SHA256SUMS`, l'empreinte de chaque fichier servi ;
 - `build.json`, le commit, la date, le run et l'empreinte de `SHA256SUMS`.
 
-Depuis un dossier vide :
+Ce que le serveur dit de lui-même, depuis un dossier vide :
 
 ```bash
 base=https://opaland.github.io/Brewery-map
-curl -sO $base/build.json -sO $base/SHA256SUMS
-curl -sO $base/index.html && grep ' index.html$' SHA256SUMS | sha256sum -c -
+curl -sO $base/build.json -sO $base/SHA256SUMS -sO $base/index.html
+cat build.json && sha256sum SHA256SUMS   # la somme doit être `sha256sums`
+grep ' index.html$' SHA256SUMS | sha256sum -c -
 ```
 
-On peut aussi construire le commit nommé (`npm ci && npm run build`) et
-comparer. Ce ne sont pas des signatures : qui publierait une autre page
-publierait aussi ses empreintes. L'attestation de provenance reste à faire
+Contre le dépôt : construire le commit nommé, puis comparer la page d'accueil,
+le service worker et les scripts.
+
+```bash
+git checkout <commit de build.json> && npm ci && npm run build
+GITHUB_SHA=$(git rev-parse HEAD) npx tsx outils/empreintes.ts dist
+grep -E '  (index.html|sw.js|assets/)' dist/SHA256SUMS   # à comparer au SHA256SUMS publié
+```
+
+Les pages `departements/` et `brasseries/` dépendent du jour de la
+construction (fermetures passées) : construites un autre jour, elles peuvent
+différer. Ces empreintes ne sont pas des signatures : qui publierait une autre
+page publierait aussi ses empreintes. L'attestation de provenance reste à faire
 (issue #277).
