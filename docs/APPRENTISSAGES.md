@@ -189,6 +189,12 @@ pourquoi.
   actualités ; une contradiction se dit dans la note, et un jour que la source
   exclut s'écrit fermé (`[]`), pas « non précisé ».
 
+- **La première réponse du géocodeur n'est pas forcément la bonne** (27/12,
+  relance 88-r2 : « 1 Lajus » avait le meilleur score, la brasserie est à
+  « 1 La Scierie Lajus », 400 m plus loin ; code review). Parade : comparer la
+  position retenue à celle de SIRENE et, s'il y en a un, au point
+  OpenStreetMap ; au-delà de 200 m, lire les autres réponses du géocodeur.
+
 ## Le dépôt et la CI
 
 - **Ne jamais mettre `git add` dans la même commande que `git commit`** : le
