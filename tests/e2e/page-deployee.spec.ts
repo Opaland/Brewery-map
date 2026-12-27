@@ -82,6 +82,9 @@ test.describe('la page publiée', () => {
     const reponse = await page.goto(new URL('departements/69/', URL_SONDEE).href, { timeout: 30_000 })
     expect(reponse?.status()).toBe(200)
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Brasseries artisanales : Rhône (69)')
+    // Le sommaire par région (S645).
+    const sommaire = await request.get(new URL('departements/', URL_SONDEE).href)
+    expect(await sommaire.text()).toContain('<summary>Bretagne')
     const plan = await request.get(new URL('sitemap.xml', URL_SONDEE).href)
     expect(plan.status()).toBe(200)
     expect(await plan.text()).toContain('/departements/69/</loc>')

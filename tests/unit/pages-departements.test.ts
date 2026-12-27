@@ -1,4 +1,6 @@
 import { readFileSync } from 'node:fs'
+import liste from '@etalab/decoupage-administratif/data/departements.json'
+import regions from '@etalab/decoupage-administratif/data/regions.json'
 import { describe, expect, it } from 'vitest'
 import { DOSSIER, echapper, jsonPourBalise, nomDuDepartement, ORIGINE_PUBLIEE, pagesDepartements, parRegion, parDepartement, resume, SEUIL_DU_SOMMAIRE } from '../../build/pages-departements'
 import { CATEGORIES } from '../../src/core/categories'
@@ -168,7 +170,7 @@ describe('S466 : d’une page de département à la carte de ce département', (
 
 describe('S645 : le sommaire des départements, par région', () => {
   const html = page(`${DOSSIER}/index.html`)
-  const blocs = [...html.matchAll(/<details class="sommaire">[\s\S]*?<summary>(.*?) <span class="douce">· (\d+) brasseries?<\/span>[\s\S]*?<\/details>/g)]
+  const blocs = [...html.matchAll(/<details class="sommaire">[\s\S]*?<summary>(.*?) <span class="douce">· (\d+)\u00a0brasseries?<\/span>[\s\S]*?<\/details>/g)]
   const codes = (bloc: string) => [...bloc.matchAll(/<a href="([^"/]+)\/">/g)].map((m) => m[1])
 
   it('CA1 : chaque département une seule fois, dans sa région ; les comptes tombent juste', () => {
@@ -178,7 +180,15 @@ describe('S645 : le sommaire des départements, par région', () => {
     }
     const noms = blocs.map((b) => b[1])
     expect(noms).toEqual([...noms].sort((a, b) => a.localeCompare(b, 'fr')))
-    expect(codes(blocs.find((b) => b[1] === 'Bretagne')?.[0] ?? '')).toEqual(['22', '29', '35', '56'])
+    // Relu dans le Code officiel, sans passer par `parRegion`.
+    for (const b of blocs) {
+      const region = regions.find((x) => echapper(x.nom) === b[1])?.code
+      for (const code of codes(b[0])) expect(liste.find((d) => d.code === code)?.region, `${code} en ${b[1]}`).toBe(region)
+    }
+  })
+
+  it('une seule brasserie s’accorde au singulier', () => {
+    expect(pagesDepartements([fiche({ n: 'Seule' })]).find((p) => p.chemin === `${DOSSIER}/index.html`)?.contenu).toContain('· 1\u00a0brasserie<')
   })
 
   it('CA4 : un code inconnu reste au sommaire, en dernier', () => {

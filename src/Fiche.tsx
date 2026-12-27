@@ -53,7 +53,7 @@ function BoutonPartager({ nom }: { nom: string }) {
   }
   return (
     <>
-      <button type="button" onClick={partager} data-testid="bouton-partager">
+      <button type="button" className="fiche-tuile" onClick={partager} data-testid="bouton-partager">
         <Icone nom="partager" />
         {t('Partager')}
         <span className="lecteur-seul"> {nom}</span>
@@ -290,6 +290,9 @@ export function Fiche({
         aria-label={t('Actions pour {nom}', { nom: brasserie.n })}
         data-testid="fiche-actions"
       >
+        {/* Deux rangées sur téléphone (S646, #473) : partir et appeler, puis
+            les tuiles. Le retour à la ligne est dans la feuille de style :
+            l'ordre du document reste celui de la lecture. */}
         {/* Fermée, « Y aller » reste (choix de Cédric) mais à l'allure
             secondaire : la fiche n'y invite plus (S467, #418). */}
         <a
@@ -317,7 +320,7 @@ export function Fiche({
           </a>
         )}
         {brasserie.contact?.site !== undefined && (
-          <LienExterne className="bouton-action" href={brasserie.contact.site}>
+          <LienExterne className="bouton-action fiche-tuile" href={brasserie.contact.site}>
             <Icone nom="site" />
             {t('Site')}
             <span className="lecteur-seul">
@@ -331,14 +334,14 @@ export function Fiche({
           Le libellé dit l'action, sans `aria-pressed` : les deux ensemble
           s'annonçaient « Retirer…, activé », contradictoire (revue code S9).
         */}
-        <button type="button" onClick={onBasculerFavori} data-testid="bouton-favori">
+        <button type="button" className="fiche-tuile" onClick={onBasculerFavori} data-testid="bouton-favori">
           <Icone nom={favori ? 'favori' : 'favori-vide'} />
           {favori ? t('Retirer de mes favoris') : t('Ajouter à mes favoris')}
           {pour}
         </button>
         {/* Mon carnet (S35) : le jour seulement, gardé sur l'appareil. */}
-        <button type="button" onClick={onBasculerVisite} data-testid="bouton-visite">
-          {visite !== undefined && <Icone nom="visite" />}
+        <button type="button" className="fiche-tuile" onClick={onBasculerVisite} data-testid="bouton-visite">
+          <Icone nom={visite === undefined ? 'lieu' : 'visite'} />
           {visite === undefined
             ? t('J’y suis allé·e')
             : t('Visitée le {date} — retirer cette visite', { date: libelleVerification(visite) })}

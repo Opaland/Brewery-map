@@ -7,7 +7,7 @@ import { describe, expect, it } from 'vitest'
  * liste des règles qui peignent un bouton (bord, rayon, fond, couleur,
  * graisse) : en ajouter une le fait échouer, et oblige à dire de quelle
  * allure elle relève. Il ne lit que les sélecteurs qui nomment un bouton
- * (`button`, « bouton », les trois classes ci-dessous) : un bouton peint par
+ * (`button`, « bouton », les classes ci-dessous) : un bouton peint par
  * une classe au nom neuf lui échappe, et c'est `tests/e2e/boutons.spec.ts`
  * qui compare alors ce qui est peint.
  */
@@ -33,7 +33,7 @@ const avec = (liste: string, etat: string, sauf: string[] = []) =>
     .map((x) => x + etat)
     .join(', ')
 
-const BOUTONS = /bouton|\.raccourci-categorie|\.tout-afficher|button/
+const BOUTONS = /bouton|\.fiche-tuile|\.raccourci-categorie|\.tout-afficher|button/
 const PEINT = /(^|[;\s])(border(-color|-radius|-style)?|background(-color)?|color|font-weight)\s*:/
 
 describe('S463 : les allures de bouton', () => {
@@ -54,6 +54,8 @@ describe('S463 : les allures de bouton', () => {
       'button:disabled',
       // Le principal.
       PRINCIPAL,
+      // À part : la tuile de la fiche (S646), le secondaire en colonne.
+      '.fiche-actions > .fiche-tuile',
       // Un état : le raccourci actif.
       ".raccourci-categorie[aria-pressed='true']",
       // Le survol du principal, en clair puis en sombre.

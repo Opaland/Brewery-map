@@ -20,6 +20,12 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 
 #### Nouveauté feature
 
+- S646 : les actions d'une fiche tiennent sur deux rangées sur téléphone au lieu de quatre.
+- S645 : le sommaire des pages par département se range par région, un repli chacune : deux écrans de téléphone au lieu de six.
+- S644 : le panneau de l'aide s'ouvre tout de suite, même si son contenu tarde ; l'onglet porte le nom de la fiche ouverte depuis « Mon carnet ».
+- S643 : sur ordinateur, l'accueil dit combien de brasseries sont connues et ce qu'on peut y faire, à côté de « Par où commencer ? ».
+- S642 : un départ choisi tient sur une ligne, « Changer » déplie le reste ; à 360 px, la première brasserie se lit en entier dès l'ouverture.
+- S640 : « Aide » dans l'en-tête, six entrées, ouverte aussi depuis les filtres, une fiche et le point de départ ; la confidentialité ne s'explique plus qu'à cet endroit.
 - Trois brasseries de plus dans les Vosges : La Brass’Potes (Laveline-devant-Bruyères), La Bonlohi (Gérardmer), Pays des Lacs (Celles-sur-Plaine).
 - S507 : dans un département, choisir un départ en fait sortir ; un bouton dit « Quitter le département … ».
 - S488 : à la première visite, l'écran demande « Par où commencer ? » (autour de moi, une commune, un département, un nom) au lieu de compter les distances depuis Brignais ; sans départ choisi, la liste d'une recherche se range par nom, sans distance.
@@ -65,11 +71,6 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 - S434 : la ligne de la liste dit jusqu'à quand c'est ouvert, ou quand ça rouvre.
 - S436 : la case « Ouvertes maintenant ».
 - S454 : une nouvelle peinture, « L'étiquette » : un filtre coché se voit à son bord à l'encre, un filet remplace les ombres, l'en-tête est d'un cuivre uni, « À confirmer » est un anneau creux.
-- S645 : le sommaire des pages par département se range par région, un repli chacune : deux écrans de téléphone au lieu de six.
-- S644 : le panneau de l'aide s'ouvre tout de suite, même si son contenu tarde ; l'onglet porte le nom de la fiche ouverte depuis « Mon carnet ».
-- S643 : sur ordinateur, l'accueil dit combien de brasseries sont connues et ce qu'on peut y faire, à côté de « Par où commencer ? ».
-- S642 : un départ choisi tient sur une ligne, « Changer » déplie le reste ; à 360 px, la première brasserie se lit en entier dès l'ouverture.
-- S640 : « Aide » dans l'en-tête, six entrées, ouverte aussi depuis les filtres, une fiche et le point de départ ; la confidentialité ne s'explique plus qu'à cet endroit.
 - S567 : l'image d'un lien partagé et les captures du README montrent l'application d'aujourd'hui.
 - S566 : le bord d'un avertissement se voit en thème clair (3:1 au moins, 2:1 avant).
 - S565 : sur ordinateur, les filtres, la liste et la carte sont côte à côte : cinq brasseries et la carte entière à l'ouverture, au lieu d'une ; un filtre se règle en regardant la liste.

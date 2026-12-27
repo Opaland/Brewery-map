@@ -244,7 +244,8 @@ function pageIndex(groupes: ReadonlyMap<string, readonly Brasserie[]>): Page {
   // téléphone. Écartés : des titres, qui l'allongeaient encore ; un seul repli.
   const blocs = [...parRegion([...groupes.keys()]).entries()].map(([region, codes]) => {
     const brasseries = codes.reduce((s, c) => s + nombre(c), 0)
-    const compte = `${String(brasseries)} ${brasseries === 1 ? 'brasserie' : 'brasseries'}`
+    // Espace insécable : le nombre ne quitte pas son mot en fin de ligne.
+    const compte = `${String(brasseries)}\u00a0${brasseries === 1 ? 'brasserie' : 'brasseries'}`
     const lignes = codes.map((code) => `<li><a href="${code}/">${echapper(nomDuDepartement(code))}</a> <span class="douce">· ${String(nombre(code))}</span></li>`)
     return `<details class="sommaire">\n<summary>${echapper(region)} <span class="douce">· ${compte}</span></summary>\n<ul class="colonnes">\n${lignes.join('\n')}\n</ul>\n</details>`
   })

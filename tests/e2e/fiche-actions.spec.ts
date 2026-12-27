@@ -62,6 +62,59 @@ test.describe('à 390 × 844', () => {
   })
 })
 
+/** Les boîtes des actions, dans l'ordre du document. */
+const boites = (page: Page) =>
+  page.getByTestId('fiche-actions').locator(':scope > a, :scope > button').evaluateAll((els) =>
+    els.map((e) => {
+      const r = e.getBoundingClientRect()
+      return { gauche: Math.round(r.left), droite: Math.round(r.right), haut: Math.round(r.top), bas: Math.round(r.bottom), deborde: e.scrollWidth > e.clientWidth + 1 }
+    }),
+  )
+
+test.describe('S646 : deux rangées', () => {
+  test.use({ viewport: { width: 390, height: 844 } })
+
+  test('CA1 : « Y aller » et « Appeler », puis quatre tuiles, sous 150 px', async ({ page }) => {
+    await ouvrir(page, 'georges', NOM)
+    const b = await boites(page)
+    expect(b).toHaveLength(6)
+    expect(new Set(b.slice(0, 2).map((x) => x.haut)).size).toBe(1)
+    expect(new Set(b.slice(2).map((x) => x.haut)).size).toBe(1)
+    expect(b[2].haut).toBeGreaterThan(b[0].bas)
+    // La rangée des tuiles va jusqu'au même bord que la première.
+    expect(Math.abs(b[5].droite - b[1].droite)).toBeLessThanOrEqual(1)
+    expect((await page.getByTestId('fiche-actions').boundingBox())?.height).toBeLessThan(150)
+    // Une tuile « Site » est un lien, « Partager » un bouton : la même forme.
+    const rayons = await page.locator('.fiche-tuile').evaluateAll((els) => els.map((e) => getComputedStyle(e).borderRadius))
+    expect(new Set(rayons).size).toBe(1)
+  })
+
+  test('CA4 : sans téléphone, « Y aller » est seul sur sa rangée', async ({ page }) => {
+    await ouvrir(page, 'oullins', "Bulles d'Orge")
+    const b = await boites(page)
+    expect(b[1].haut).toBeGreaterThan(b[0].bas)
+    expect(new Set(b.slice(1).map((x) => x.haut)).size).toBe(1)
+  })
+
+  for (const [cas, largeur, taille] of [['320 px', 320, '100%'], ['390 px à 200 %', 390, '200%'], ['320 px à 200 %', 320, '200%']] as const) {
+    test(`CA2, CA3 : ${cas}, rien ne déborde ni ne se recouvre, l’ordre peint est celui de la lecture`, async ({ page }) => {
+      await page.setViewportSize({ width: largeur, height: 844 })
+      await ouvrir(page, 'georges', NOM)
+      await page.addStyleTag({ content: `html { font-size: ${taille} !important }` })
+      const cadre = await page.getByTestId('fiche-actions').boundingBox()
+      if (cadre === null) throw new Error('rangée absente')
+      const b = await boites(page)
+      for (const [i, x] of b.entries()) {
+        expect(x.deborde, String(i)).toBe(false)
+        expect(x.droite, String(i)).toBeLessThanOrEqual(Math.ceil(cadre.x + cadre.width))
+        expect(Math.min(x.droite - x.gauche, x.bas - x.haut), String(i)).toBeGreaterThanOrEqual(44)
+        const avant = b[i - 1]
+        if (i > 0) expect(x.haut >= avant.bas || (x.haut === avant.haut && x.gauche >= avant.droite), String(i)).toBe(true)
+      }
+    })
+  }
+})
+
 test('S399 : « Y aller » mène à la partie Y aller, qui garde le choix de l’application', async ({ page }) => {
   await ouvrir(page, 'georges', NOM)
   const avant = await page.getByTestId('fiche-y-aller').locator('a').evaluateAll((as) => as.map((a) => a.getAttribute('href')))

@@ -507,6 +507,15 @@ summary { display: list-item; min-height: 44px; padding: var(--espace-6) 0; line
    Appeler, Site) ont l'allure des boutons voisins. */
 .fiche-actions { margin-bottom: var(--espace-6); }
 .depart-actions .bouton-action { text-decoration: none; gap: 0; }
+/* Deux rangées (S646, #473 : il y en avait quatre à 390 px, 200 px de haut).
+   La première, « Y aller » et « Appeler » ; la seconde, des tuiles, l'icône
+   au-dessus du mot. L'élément vide fait le retour à la ligne : `order` ne
+   change pas l'ordre peint, qui reste celui du document. */
+.fiche-actions::before { content: ''; order: 1; flex-basis: 100%; }
+.fiche-actions > .bouton-action:not(.fiche-tuile) { flex: 1 1 auto; justify-content: center; padding: 0 var(--espace-4); }
+.fiche-actions > .fiche-aide { order: 3; }
+/* Vide, l'état du partage prenait un espace au bout de la rangée. */
+.fiche-actions > .fiche-aide:empty { margin-inline-start: calc(-1 * var(--espace-4)); }
 .fiche-repli-final { margin-top: var(--espace-6); }
 
 /* Nouvelle version prête (revue globale S22). */
@@ -760,7 +769,8 @@ summary { display: list-item; min-height: 44px; padding: var(--espace-6) 0; line
    - principal : la même, pleine au cuivre (« Autour de moi », la tournée,
      l'affichette, « Appeler ») ;
    - lien : souligné, sans boîte (`.lien-bouton`).
-   Deux cas à part : les boutons de l'en-tête, en voile sur le cuivre, et un
+   Trois cas à part : la tuile de la fiche (S646), le secondaire en colonne ;
+   les boutons de l'en-tête, en voile sur le cuivre, et un
    raccourci actif, plein à l'encre (un état, pas une allure).
    L'audit du 26/12 en comptait neuf ; `tests/unit/boutons-css.test.ts`
    tient la liste des règles qui peignent un bouton, et
@@ -792,6 +802,22 @@ button:disabled { opacity: 0.75; border-style: dashed; cursor: not-allowed; }
   border-color: var(--cuivre);
   color: var(--texte-sur-cuivre);
 }
+/* La tuile (S646) : le secondaire en colonne, l'icône au-dessus du mot, pour
+   quatre actions côte à côte sur un téléphone. */
+.fiche-actions > .fiche-tuile {
+  order: 2;
+  flex: 1 1 4.25rem;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--espace-1);
+  padding: var(--espace-4) var(--espace-2);
+  border-radius: var(--rayon-md);
+  font-size: var(--taille-1);
+  line-height: 1.2;
+  text-align: center;
+}
+.fiche-actions > .fiche-tuile .icone { margin-inline-end: 0; }
 /* Un lien qui a l'allure d'un bouton : Ma tournée (S27), l'affichette. */
 .bouton-lien {
   display: inline-flex;

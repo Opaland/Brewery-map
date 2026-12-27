@@ -130,6 +130,8 @@ h3 { font-size: 1.05rem; margin: 0; }
 .sommaire summary { padding: 0.65rem 0; font-weight: 600; cursor: pointer; }
 .sommaire .colonnes { margin: 0 0 0.5rem; }
 .sommaire .douce { font-weight: 400; }
+/* Sur papier, un repli ne s'ouvre pas : ses liens s'impriment (revue S645). */
+@media print { details::details-content { content-visibility: visible; block-size: auto; } }
 /* Une région après l'autre (S645). */
 .sommaire + .sommaire { margin-top: 0.5rem; }
 /* Le titre visé ne colle pas au bord de l'écran. */
