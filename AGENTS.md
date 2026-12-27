@@ -36,6 +36,7 @@ observé ici**, daté, comme les autres, ou à la demande écrite de Cédric (§
   | `la-brasserie` | Une brasserie | corriger sa fiche |
   | `ines` | Inès | lecteur d'écran et clavier |
   | `hugo` | Hugo | ouvert maintenant, itinéraire |
+  | `nadia` | Nadia | l'entrée et les toilettes, sans fausse promesse |
   | `emma` | Emma | l'application en anglais |
   | `relecteur-de-workflows` | Le relecteur de workflows | les workflows de CI |
   | `contributrice-externe` | La contributrice externe | contribuer depuis le README |

@@ -20,6 +20,8 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 
 #### Nouveauté feature
 
+- S662 : « En bref » dit la date de fin des horaires quand elle tombe dans la semaine.
+- S661 : 232 fiches disent si l'entrée est de plain-pied ou a des marches, et parfois ce que sont les toilettes, d'après acceslibre, avec le lien et la réserve.
 - S622 : « une brasserie près de Lyon », « Quimpr » ou « brasseries Ardèche » ne laissent plus une liste vide : l'écran propose de partir de Lyon, de Quimper, ou d'ouvrir l'Ardèche.
 - S660 : la page d'un département mène aux autres de sa région.
 - S618 : « Ouvert », « Boire sur place » et « Acheter » sont à un toucher, au-dessus de la liste.

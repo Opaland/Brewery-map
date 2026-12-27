@@ -651,7 +651,7 @@ describe('les contacts d’une fiche nouvelle (S261)', () => {
   // La précision est posée : la ligne réelle peut être au centre IGN (S268),
     // qui exige sa requête de commune (S269).
     const [ligne] = (JSON.parse(readFileSync('data/breweries.json', 'utf8')) as Record<string, unknown>[]).map((b) => ({ ...b, coordPrecision: 'commune' }))
-  const fiche = Object.fromEntries(Object.entries({ ...ligne, n: 'Brasserie de test S261' }).filter(([k]) => k !== 'verifieLe' && k !== 'contact' && k !== 'horaires' && k !== 'id'))
+  const fiche = Object.fromEntries(Object.entries({ ...ligne, n: 'Brasserie de test S261' }).filter(([k]) => k !== 'verifieLe' && k !== 'contact' && k !== 'horaires' && k !== 'acces' && k !== 'id'))
   const source = 'https://exemple.fr/contact'
   const ajout = (contact: Record<string, unknown>, sources = ['https://exemple.fr/', source]) => ({
     fiche: { ...fiche, contact },
@@ -801,7 +801,7 @@ describe('une fiche nouvelle au centre IGN (S269)', () => {
     const mairie = 'https://data.geopf.fr/geocodage/search?q=Brignais&type=municipality&limit=5'
     const fiche = Object.fromEntries(
       Object.entries({ ...(TOUTES[0] as unknown as Record<string, unknown>), n: 'Nouvelle', coordPrecision: 'centre', src: 'https://exemple.fr/' }).filter(
-        ([k]) => !['verifieLe', 'contact', 'horaires'].includes(k),
+        ([k]) => !['verifieLe', 'contact', 'horaires', 'acces'].includes(k),
       ),
     )
     const ajout = { fiche, verifieLe: '2026-10-16', sources: ['https://exemple.fr/', mairie], extrait: 'lu' }

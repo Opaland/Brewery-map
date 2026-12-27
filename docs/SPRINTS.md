@@ -3811,3 +3811,11 @@ Les tests de l'écran à trois zones attendaient une carte que le Firefox de la 
 ## S660 — D'un département à ses voisins *(27/12, #466)*
 
 La page d'un département finit par les autres de sa région, avec leur nombre de brasseries. Le sommaire par région, codé ici aussi, est celui de S645, arrivé le premier et plus court.
+
+## S661 — L'entrée est-elle de plain-pied ? *(27/12, #383)*
+
+232 fiches disent ce qu'acceslibre écrit de l'entrée (225 de plain-pied, 7 avec des marches) et, pour 123, des toilettes : 107 adaptées, 7 classiques, 9 lieux sans. La revue adverse a relu les 252 du premier essai : des « plain-pied » cachaient des marches juste derrière, onze adresses divergeaient. Vingt fiches sont écartées, et `controler` refuse désormais un obstacle que la fiche tairait. La fiche dit « d'après acceslibre » et qu'on ne sait pas qui l'a relevé. Persona nouvelle : Nadia, en fauteuil.
+
+## S662 — Des horaires qui s'arrêtent bientôt *(27/12, #432)*
+
+« En bref » dit la date de fin d'une grille quand elle tombe dans les sept jours et que rien ne prend la suite. Neuf blocs finissent entre le 31/12 et le 14/01.

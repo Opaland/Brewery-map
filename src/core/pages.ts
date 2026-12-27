@@ -1,3 +1,4 @@
+import { phraseAcces } from './acces'
 import { enActivite } from './activite'
 import { TYPES_BIERE, typeADire } from './bieres'
 import { CATEGORIES } from './categories'
@@ -297,6 +298,12 @@ export function pageDeBrasserie(b: Brasserie, id: string): string {
   if (adresseDeRue(b)) parties.push('<h2>Adresse</h2>', `<p>${echapper(b.addr)}</p>`)
   if (actif && b.contact?.tel !== undefined) parties.push('<h2>Téléphone</h2>', `<p>${lien(lienTelephone(b.contact.tel), b.contact.tel)}${luSur(b)}</p>`)
   if (b.contact?.site !== undefined) parties.push('<h2>Site</h2>', `<p>${lienSortant(b.contact.site, hoteDeSource(b.contact.site) ?? b.contact.site)}</p>`)
+  if (actif && b.acces !== undefined) {
+    parties.push(
+      '<h2>L’entrée et les toilettes</h2>',
+      `<p>${echapper(phraseAcces(b.acces))}</p><p class="aide">D’après ${lienSortant(b.acces.source, 'acceslibre')}, lu le ${dateEnMots(b.acces.verifieLe)}. Nous ne savons pas qui l’a relevé, et ne l’avons pas vérifié sur place : en cas de doute, demandez à la brasserie.</p>`,
+    )
+  }
   if (actif && b.horaires !== undefined) parties.push('<h2>Horaires</h2>', ...b.horaires.map(blocEnHtml))
   if (b.beers.length > 0) parties.push('<h2>Bières</h2>', `<ul>${b.beers.map(biereEnHtml).join('')}</ul>`)
   const hote = hoteDeSource(b.src)

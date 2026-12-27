@@ -1,0 +1,3618 @@
+{
+ "lot": "s661-acces",
+ "propositions": [
+  {
+   "n": "La Poule",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "toilettes": "adaptees",
+     "source": "https://acceslibre.beta.gouv.fr/app/01-neuville-les-dames/a/cafeteria/erp/brasserie-la-poule/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/01-neuville-les-dames/a/cafeteria/erp/brasserie-la-poule/"
+   ],
+   "extrait": "« Entrée de plain pied » ; « Toilettes adaptées »"
+  },
+  {
+   "n": "Rivière d'Ain",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "source": "https://acceslibre.beta.gouv.fr/app/01-jujurieux/a/cafeteria/erp/riviere-dain-brasserie-artisanale/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/01-jujurieux/a/cafeteria/erp/riviere-dain-brasserie-artisanale/"
+   ],
+   "extrait": "« Entrée de plain pied »"
+  },
+  {
+   "n": "Brasserie Les 3 Loups",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "source": "https://acceslibre.beta.gouv.fr/app/02-trelou-sur-marne/a/cafeteria/erp/brasserie-les-3-loups/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/02-trelou-sur-marne/a/cafeteria/erp/brasserie-les-3-loups/"
+   ],
+   "extrait": "« Entrée de plain pied »"
+  },
+  {
+   "n": "Brasserie de la Montagne Couronnée",
+   "changements": {
+    "acces": {
+     "entree": "marches",
+     "marches": 3,
+     "toilettes": "adaptees",
+     "source": "https://acceslibre.beta.gouv.fr/app/02-laon/a/cafeteria/erp/brasserie-de-la-montagne-couronnee/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/02-laon/a/cafeteria/erp/brasserie-de-la-montagne-couronnee/"
+   ],
+   "extrait": "« Présence de 3 marches » ; « Toilettes adaptées »"
+  },
+  {
+   "n": "Back in Malt",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "source": "https://acceslibre.beta.gouv.fr/app/03-varennes-sur-allier/a/cafeteria/erp/back-in-malt/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/03-varennes-sur-allier/a/cafeteria/erp/back-in-malt/"
+   ],
+   "extrait": "« Entrée de plain pied »"
+  },
+  {
+   "n": "Brasserie du Jugement Dernier",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "source": "https://acceslibre.beta.gouv.fr/app/03-mazerier/a/cafeteria/erp/la-brasserie-du-jugement-dernier/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/03-mazerier/a/cafeteria/erp/la-brasserie-du-jugement-dernier/"
+   ],
+   "extrait": "« Entrée de plain pied »"
+  },
+  {
+   "n": "Brew-Vernet",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "source": "https://acceslibre.beta.gouv.fr/app/03-brout-vernet/a/cafeteria/erp/brew-vernet/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/03-brout-vernet/a/cafeteria/erp/brew-vernet/"
+   ],
+   "extrait": "« Entrée de plain pied »"
+  },
+  {
+   "n": "La Serpentine",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "source": "https://acceslibre.beta.gouv.fr/app/04-cereste-en-luberon/a/cafeteria/erp/brasserie-artisanale-la-serpentine/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/04-cereste-en-luberon/a/cafeteria/erp/brasserie-artisanale-la-serpentine/"
+   ],
+   "extrait": "« Entrée de plain pied »"
+  },
+  {
+   "n": "Walpine",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "toilettes": "adaptees",
+     "source": "https://acceslibre.beta.gouv.fr/app/05-saint-jean-saint-nicolas/a/cafeteria/erp/brasserie-walpine/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/05-saint-jean-saint-nicolas/a/cafeteria/erp/brasserie-walpine/"
+   ],
+   "extrait": "« Entrée de plain pied » ; « Toilettes adaptées »"
+  },
+  {
+   "n": "Brasserie l'Azuréenne",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "source": "https://acceslibre.beta.gouv.fr/app/06-grasse/a/cafeteria/erp/brasserie-lazureenne/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/06-grasse/a/cafeteria/erp/brasserie-lazureenne/"
+   ],
+   "extrait": "« Entrée de plain pied »"
+  },
+  {
+   "n": "Brasserie Longue Vie",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "source": "https://acceslibre.beta.gouv.fr/app/07-saint-felicien/a/cafeteria/erp/brasserie-longue-vie/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/07-saint-felicien/a/cafeteria/erp/brasserie-longue-vie/"
+   ],
+   "extrait": "« Entrée de plain pied »"
+  },
+  {
+   "n": "La Grange du Seigneur",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "source": "https://acceslibre.beta.gouv.fr/app/07-champis/a/cafeteria/erp/brasserie-de-la-grange-du-seigneur/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/07-champis/a/cafeteria/erp/brasserie-de-la-grange-du-seigneur/"
+   ],
+   "extrait": "« Entrée de plain pied »"
+  },
+  {
+   "n": "Brasserie de Monthermé",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "source": "https://acceslibre.beta.gouv.fr/app/08-montherme/a/cafeteria/erp/brasserie-de-montherme/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/08-montherme/a/cafeteria/erp/brasserie-de-montherme/"
+   ],
+   "extrait": "« Entrée de plain pied »"
+  },
+  {
+   "n": "Brasserie L'Excentrique",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "source": "https://acceslibre.beta.gouv.fr/app/09-verniolle/a/cafeteria/erp/brasserie-lexcentrique/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/09-verniolle/a/cafeteria/erp/brasserie-lexcentrique/"
+   ],
+   "extrait": "« Entrée de plain pied »"
+  },
+  {
+   "n": "Brasserie Les Trois Clochers",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "toilettes": "adaptees",
+     "source": "https://acceslibre.beta.gouv.fr/app/09-pamiers/a/cafeteria/erp/brasserie-les-trois-clochers/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/09-pamiers/a/cafeteria/erp/brasserie-les-trois-clochers/"
+   ],
+   "extrait": "« Entrée de plain pied » ; « Toilettes adaptées »"
+  },
+  {
+   "n": "Brasserie de la Fourche",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "toilettes": "adaptees",
+     "source": "https://acceslibre.beta.gouv.fr/app/09-foix/a/cafeteria/erp/restaurant-brasserie-de-la-fourche/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/09-foix/a/cafeteria/erp/restaurant-brasserie-de-la-fourche/"
+   ],
+   "extrait": "« Entrée de plain pied » ; « Toilettes adaptées »"
+  },
+  {
+   "n": "Le Grand Bison",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "source": "https://acceslibre.beta.gouv.fr/app/09-lavelanet/a/cafeteria/erp/le-grand-bison/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/09-lavelanet/a/cafeteria/erp/le-grand-bison/"
+   ],
+   "extrait": "« Entrée de plain pied »"
+  },
+  {
+   "n": "Brasserie Jumie",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "source": "https://acceslibre.beta.gouv.fr/app/10-bucheres/a/restauration-rapide/erp/brasserie-jumie/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/10-bucheres/a/restauration-rapide/erp/brasserie-jumie/"
+   ],
+   "extrait": "« Entrée de plain pied »"
+  },
+  {
+   "n": "Brasserie La Mer à Boire",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "toilettes": "adaptees",
+     "source": "https://acceslibre.beta.gouv.fr/app/11-gruissan/a/cafeteria/erp/la-mer-a-boire-2/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/11-gruissan/a/cafeteria/erp/la-mer-a-boire-2/"
+   ],
+   "extrait": "« Entrée de plain pied » ; « Toilettes adaptées »"
+  },
+  {
+   "n": "Brasserie du Vertige",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "source": "https://acceslibre.beta.gouv.fr/app/11-roubia/a/cafeteria/erp/brasserie-du-vertige/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/11-roubia/a/cafeteria/erp/brasserie-du-vertige/"
+   ],
+   "extrait": "« Entrée de plain pied »"
+  },
+  {
+   "n": "Brasserie du Cantou",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "source": "https://acceslibre.beta.gouv.fr/app/12-curieres/a/cafeteria/erp/brasserie-du-cantou/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/12-curieres/a/cafeteria/erp/brasserie-du-cantou/"
+   ],
+   "extrait": "« Entrée de plain pied »"
+  },
+  {
+   "n": "Brasserie La Lie",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "source": "https://acceslibre.beta.gouv.fr/app/14-saint-remy/a/cafeteria/erp/brasserie-la-lie/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/14-saint-remy/a/cafeteria/erp/brasserie-la-lie/"
+   ],
+   "extrait": "« Entrée de plain pied »"
+  },
+  {
+   "n": "Brasserie de l'Odon",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "source": "https://acceslibre.beta.gouv.fr/app/14-les-monts-daunay/a/cafeteria/erp/brasserie-de-lodon/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/14-les-monts-daunay/a/cafeteria/erp/brasserie-de-lodon/"
+   ],
+   "extrait": "« Entrée de plain pied »"
+  },
+  {
+   "n": "Trip-Hop",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "toilettes": "adaptees",
+     "source": "https://acceslibre.beta.gouv.fr/app/14-lisieux/a/cafeteria/erp/trip-hop-microbrasserie/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/14-lisieux/a/cafeteria/erp/trip-hop-microbrasserie/"
+   ],
+   "extrait": "« Entrée de plain pied » ; « Toilettes adaptées »"
+  },
+  {
+   "n": "Brasserie Jukebox",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "toilettes": "adaptees",
+     "source": "https://acceslibre.beta.gouv.fr/app/16-cognac/a/cafeteria/erp/brasserie-jukebox/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/16-cognac/a/cafeteria/erp/brasserie-jukebox/"
+   ],
+   "extrait": "« Entrée de plain pied » ; « Toilettes adaptées »"
+  },
+  {
+   "n": "Brasserie La Débauche",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "toilettes": "adaptees",
+     "source": "https://acceslibre.beta.gouv.fr/app/16-angouleme/a/cafeteria/erp/brasserie-la-debauche/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/16-angouleme/a/cafeteria/erp/brasserie-la-debauche/"
+   ],
+   "extrait": "« Entrée de plain pied » ; « Toilettes adaptées »"
+  },
+  {
+   "n": "Brasserie de la Presqu'île d'Arvert",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "toilettes": "adaptees",
+     "source": "https://acceslibre.beta.gouv.fr/app/17-arvert/a/cafeteria/erp/brasserie-de-la-presquile-darvert/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/17-arvert/a/cafeteria/erp/brasserie-de-la-presquile-darvert/"
+   ],
+   "extrait": "« Entrée de plain pied » ; « Toilettes adaptées »"
+  },
+  {
+   "n": "Brasserie des 3 Phares",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "toilettes": "adaptees",
+     "source": "https://acceslibre.beta.gouv.fr/app/17-royan/a/cafeteria/erp/brasserie-des-3-phares/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/17-royan/a/cafeteria/erp/brasserie-des-3-phares/"
+   ],
+   "extrait": "« Entrée de plain pied » ; « Toilettes adaptées »"
+  },
+  {
+   "n": "Brasserie Bos",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "toilettes": "adaptees",
+     "source": "https://acceslibre.beta.gouv.fr/app/18-bourges/a/cafeteria/erp/brasserie-bos/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/18-bourges/a/cafeteria/erp/brasserie-bos/"
+   ],
+   "extrait": "« Entrée de plain pied » ; « Toilettes adaptées »"
+  },
+  {
+   "n": "Brasserie artisanale du Contrevent",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "toilettes": "adaptees",
+     "source": "https://acceslibre.beta.gouv.fr/app/18-brinon-sur-sauldre/a/cafeteria/erp/brasserie-artisanale-du-contrevent/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/18-brinon-sur-sauldre/a/cafeteria/erp/brasserie-artisanale-du-contrevent/"
+   ],
+   "extrait": "« Entrée de plain pied » ; « Toilettes adaptées »"
+  },
+  {
+   "n": "Ouche Nanon",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "toilettes": "classiques",
+     "source": "https://acceslibre.beta.gouv.fr/app/18-ourouer-les-bourdelins/a/artisanat/erp/ouche-nanon/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/18-ourouer-les-bourdelins/a/artisanat/erp/ouche-nanon/"
+   ],
+   "extrait": "« Entrée de plain pied » ; « Toilettes classiques »"
+  },
+  {
+   "n": "Brasserie du Causse",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "toilettes": "adaptees",
+     "source": "https://acceslibre.beta.gouv.fr/app/19-larche/a/cafeteria/erp/brasserie-du-causse/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/19-larche/a/cafeteria/erp/brasserie-du-causse/"
+   ],
+   "extrait": "« Entrée de plain pied » ; « Toilettes adaptées »"
+  },
+  {
+   "n": "90 BPM Brewing Co.",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "toilettes": "adaptees",
+     "source": "https://acceslibre.beta.gouv.fr/app/21-ahuy/a/cafeteria/erp/90-bpm-brewing-co/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/21-ahuy/a/cafeteria/erp/90-bpm-brewing-co/"
+   ],
+   "extrait": "« Entrée de plain pied » ; « Toilettes adaptées »"
+  },
+  {
+   "n": "Brasserie Burgonde",
+   "changements": {
+    "acces": {
+     "entree": "marches",
+     "marches": 3,
+     "toilettes": "aucune",
+     "source": "https://acceslibre.beta.gouv.fr/app/21-vitteaux/a/autre/erp/brasserie-burgonde/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/21-vitteaux/a/autre/erp/brasserie-burgonde/"
+   ],
+   "extrait": "« Présence de 3 marches » ; « Pas de toilettes »"
+  },
+  {
+   "n": "Brasserie Elixkir",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "toilettes": "adaptees",
+     "source": "https://acceslibre.beta.gouv.fr/app/21-quetigny/a/cafeteria/erp/brasserie-elixkir/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/21-quetigny/a/cafeteria/erp/brasserie-elixkir/"
+   ],
+   "extrait": "« Entrée de plain pied » ; « Toilettes adaptées »"
+  },
+  {
+   "n": "Brasserie La Kanopée",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "source": "https://acceslibre.beta.gouv.fr/app/21-sainte-marie-sur-ouche/a/cafeteria/erp/brasserie-la-kanopee/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/21-sainte-marie-sur-ouche/a/cafeteria/erp/brasserie-la-kanopee/"
+   ],
+   "extrait": "« Entrée de plain pied »"
+  },
+  {
+   "n": "La Luxoise",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "toilettes": "classiques",
+     "source": "https://acceslibre.beta.gouv.fr/app/21-gemeaux/a/cafeteria/erp/brasserie-artisanale-la-luxoise/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/21-gemeaux/a/cafeteria/erp/brasserie-artisanale-la-luxoise/"
+   ],
+   "extrait": "« Entrée de plain pied » ; « Toilettes classiques »"
+  },
+  {
+   "n": "Brasserie Uncle",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "source": "https://acceslibre.beta.gouv.fr/app/22-binic-etables-sur-mer/a/cafeteria/erp/brasserie-uncle/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/22-binic-etables-sur-mer/a/cafeteria/erp/brasserie-uncle/"
+   ],
+   "extrait": "« Entrée de plain pied »"
+  },
+  {
+   "n": "La Riposte",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "toilettes": "adaptees",
+     "source": "https://acceslibre.beta.gouv.fr/app/22-chatelaudren-plouagat/a/cafeteria/erp/brasserie-artisanale-la-riposte-bar-boutique/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/22-chatelaudren-plouagat/a/cafeteria/erp/brasserie-artisanale-la-riposte-bar-boutique/"
+   ],
+   "extrait": "« Entrée de plain pied » ; « Toilettes adaptées »"
+  },
+  {
+   "n": "Brasserie La Kreuze",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "toilettes": "adaptees",
+     "source": "https://acceslibre.beta.gouv.fr/app/23-anzeme/a/cafeteria/erp/brasserie-la-kreuze/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/23-anzeme/a/cafeteria/erp/brasserie-la-kreuze/"
+   ],
+   "extrait": "« Entrée de plain pied » ; « Toilettes adaptées »"
+  },
+  {
+   "n": "Brasserie du Plateau",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "source": "https://acceslibre.beta.gouv.fr/app/23-aubusson/a/cafeteria/erp/brasserie-du-plateau/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/23-aubusson/a/cafeteria/erp/brasserie-du-plateau/"
+   ],
+   "extrait": "« Entrée de plain pied »"
+  },
+  {
+   "n": "Brasserie La Libellule",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "source": "https://acceslibre.beta.gouv.fr/app/24-bergerac/a/cafeteria/erp/brasserie-la-libellule/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/24-bergerac/a/cafeteria/erp/brasserie-la-libellule/"
+   ],
+   "extrait": "« Entrée de plain pied »"
+  },
+  {
+   "n": "La Lutine de Limeuil",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "source": "https://acceslibre.beta.gouv.fr/app/24-limeuil/a/cafeteria/erp/brasserie-la-lutine/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/24-limeuil/a/cafeteria/erp/brasserie-la-lutine/"
+   ],
+   "extrait": "« Entrée de plain pied »"
+  },
+  {
+   "n": "Brasserie Backporte",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "source": "https://acceslibre.beta.gouv.fr/app/25-bart/a/cafeteria/erp/brasserie-backporte/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/25-bart/a/cafeteria/erp/brasserie-backporte/"
+   ],
+   "extrait": "« Entrée de plain pied »"
+  },
+  {
+   "n": "Brasserie Cuc",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "source": "https://acceslibre.beta.gouv.fr/app/25-serre-les-sapins/a/cafeteria/erp/brasserie-cuc/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/25-serre-les-sapins/a/cafeteria/erp/brasserie-cuc/"
+   ],
+   "extrait": "« Entrée de plain pied »"
+  },
+  {
+   "n": "Brasserie La Bonne Bouille",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "source": "https://acceslibre.beta.gouv.fr/app/25-pontarlier/a/cafeteria/erp/brasserie-la-bonne-bouille-brasserie-artisanale-de-pontarlier/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/25-pontarlier/a/cafeteria/erp/brasserie-la-bonne-bouille-brasserie-artisanale-de-pontarlier/"
+   ],
+   "extrait": "« Entrée de plain pied »"
+  },
+  {
+   "n": "Brasserie de la Pleine Lune",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "toilettes": "adaptees",
+     "source": "https://acceslibre.beta.gouv.fr/app/26-chabeuil/a/cafeteria/erp/brasserie-artisanale-de-la-pleine-lune-bar-boutique/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/26-chabeuil/a/cafeteria/erp/brasserie-artisanale-de-la-pleine-lune-bar-boutique/"
+   ],
+   "extrait": "« Entrée de plain pied » ; « Toilettes adaptées »"
+  },
+  {
+   "n": "Brasserie de Sutter",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "toilettes": "adaptees",
+     "source": "https://acceslibre.beta.gouv.fr/app/27-gisors/a/cafeteria/erp/brasserie-de-sutter/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/27-gisors/a/cafeteria/erp/brasserie-de-sutter/"
+   ],
+   "extrait": "« Entrée de plain pied » ; « Toilettes adaptées »"
+  },
+  {
+   "n": "Brasserie Coreff",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "source": "https://acceslibre.beta.gouv.fr/app/29-carhaix-plouguer/a/cafeteria/erp/coreff/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/29-carhaix-plouguer/a/cafeteria/erp/coreff/"
+   ],
+   "extrait": "« Entrée de plain pied »"
+  },
+  {
+   "n": "Kauri Brewery",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "toilettes": "adaptees",
+     "source": "https://acceslibre.beta.gouv.fr/app/29-plovan/a/cafeteria/erp/kauri-brewery/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/29-plovan/a/cafeteria/erp/kauri-brewery/"
+   ],
+   "extrait": "« Entrée de plain pied » ; « Toilettes adaptées »"
+  },
+  {
+   "n": "Sklent",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "source": "https://acceslibre.beta.gouv.fr/app/29-landerneau/a/cafeteria/erp/brasserie-sklent/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/29-landerneau/a/cafeteria/erp/brasserie-sklent/"
+   ],
+   "extrait": "« Entrée de plain pied »"
+  },
+  {
+   "n": "Brasserie artisanale Meduz",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "toilettes": "adaptees",
+     "source": "https://acceslibre.beta.gouv.fr/app/30-mejannes-les-ales/a/cafeteria/erp/brasserie-artisanale-meduz/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/30-mejannes-les-ales/a/cafeteria/erp/brasserie-artisanale-meduz/"
+   ],
+   "extrait": "« Entrée de plain pied » ; « Toilettes adaptées »"
+  },
+  {
+   "n": "Brasserie artisanale d'Avèze",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "toilettes": "aucune",
+     "source": "https://acceslibre.beta.gouv.fr/app/30-aveze/a/cafeteria/erp/brasserie-artisanale-daveze/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/30-aveze/a/cafeteria/erp/brasserie-artisanale-daveze/"
+   ],
+   "extrait": "« Entrée de plain pied » ; « Pas de toilettes »"
+  },
+  {
+   "n": "Brasserie des Garrigues",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "source": "https://acceslibre.beta.gouv.fr/app/30-sommieres/a/cafeteria/erp/brasserie-des-garrigues/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/30-sommieres/a/cafeteria/erp/brasserie-des-garrigues/"
+   ],
+   "extrait": "« Entrée de plain pied »"
+  },
+  {
+   "n": "Brasserie Étienne",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "toilettes": "adaptees",
+     "source": "https://acceslibre.beta.gouv.fr/app/30-saint-gervais/a/cafeteria/erp/brasserie-etienne/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/30-saint-gervais/a/cafeteria/erp/brasserie-etienne/"
+   ],
+   "extrait": "« Entrée de plain pied » ; « Toilettes adaptées »"
+  },
+  {
+   "n": "La Barbaude",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "toilettes": "adaptees",
+     "source": "https://acceslibre.beta.gouv.fr/app/30-bouillargues/a/cafeteria/erp/brasserie-la-barbaude/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/30-bouillargues/a/cafeteria/erp/brasserie-la-barbaude/"
+   ],
+   "extrait": "« Entrée de plain pied » ; « Toilettes adaptées »"
+  },
+  {
+   "n": "La Casa'Bières",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "toilettes": "adaptees",
+     "source": "https://acceslibre.beta.gouv.fr/app/30-besseges/a/cafeteria/erp/la-casabieres/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/30-besseges/a/cafeteria/erp/la-casabieres/"
+   ],
+   "extrait": "« Entrée de plain pied » ; « Toilettes adaptées »"
+  },
+  {
+   "n": "Brasserie du Midi",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "source": "https://acceslibre.beta.gouv.fr/app/31-montrabe/a/cafeteria/erp/brasserie-du-midi-2/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/31-montrabe/a/cafeteria/erp/brasserie-du-midi-2/"
+   ],
+   "extrait": "« Entrée de plain pied »"
+  },
+  {
+   "n": "La Bierataise",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "toilettes": "adaptees",
+     "source": "https://acceslibre.beta.gouv.fr/app/31-berat/a/cafeteria/erp/la-bierataise/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/31-berat/a/cafeteria/erp/la-bierataise/"
+   ],
+   "extrait": "« Entrée de plain pied » ; « Toilettes adaptées »"
+  },
+  {
+   "n": "La Brasserie du Levant",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "toilettes": "adaptees",
+     "source": "https://acceslibre.beta.gouv.fr/app/31-toulouse/a/cafeteria/erp/la-brasserie-du-levant/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/31-toulouse/a/cafeteria/erp/la-brasserie-du-levant/"
+   ],
+   "extrait": "« Entrée de plain pied » ; « Toilettes adaptées »"
+  },
+  {
+   "n": "Brasserie d'Augusta",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "toilettes": "adaptees",
+     "source": "https://acceslibre.beta.gouv.fr/app/32-auch/a/restaurant/erp/brasserie-daugusta/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/32-auch/a/restaurant/erp/brasserie-daugusta/"
+   ],
+   "extrait": "« Entrée de plain pied » ; « Toilettes adaptées »"
+  },
+  {
+   "n": "Jean Brasse",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "toilettes": "adaptees",
+     "source": "https://acceslibre.beta.gouv.fr/app/32-gimont/a/cafeteria/erp/brasserie-jean-brasse-2/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/32-gimont/a/cafeteria/erp/brasserie-jean-brasse-2/"
+   ],
+   "extrait": "« Entrée de plain pied » ; « Toilettes adaptées »"
+  },
+  {
+   "n": "Brasserie Burdigala",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "toilettes": "adaptees",
+     "source": "https://acceslibre.beta.gouv.fr/app/33-gradignan/a/cafeteria/erp/brasserie-burdigala/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/33-gradignan/a/cafeteria/erp/brasserie-burdigala/"
+   ],
+   "extrait": "« Entrée de plain pied » ; « Toilettes adaptées »"
+  },
+  {
+   "n": "Brasserie Gasconha",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "toilettes": "adaptees",
+     "source": "https://acceslibre.beta.gouv.fr/app/33-pessac/a/cafeteria/erp/brasserie-artisanale-gasconha/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/33-pessac/a/cafeteria/erp/brasserie-artisanale-gasconha/"
+   ],
+   "extrait": "« Entrée de plain pied » ; « Toilettes adaptées »"
+  },
+  {
+   "n": "Brasserie Mascaret",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "toilettes": "adaptees",
+     "source": "https://acceslibre.beta.gouv.fr/app/33-le-bouscat/a/cafeteria/erp/brasserie-artisanale-mascaret/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/33-le-bouscat/a/cafeteria/erp/brasserie-artisanale-mascaret/"
+   ],
+   "extrait": "« Entrée de plain pied » ; « Toilettes adaptées »"
+  },
+  {
+   "n": "Brasserie Winterholer",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "toilettes": "adaptees",
+     "source": "https://acceslibre.beta.gouv.fr/app/33-villenave-dornon/a/cafeteria/erp/brasserie-winterholer/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/33-villenave-dornon/a/cafeteria/erp/brasserie-winterholer/"
+   ],
+   "extrait": "« Entrée de plain pied » ; « Toilettes adaptées »"
+  },
+  {
+   "n": "Maison PIP",
+   "changements": {
+    "acces": {
+     "entree": "marches",
+     "marches": 4,
+     "toilettes": "adaptees",
+     "source": "https://acceslibre.beta.gouv.fr/app/33-begles/a/cafeteria/erp/maison-pip/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/33-begles/a/cafeteria/erp/maison-pip/"
+   ],
+   "extrait": "« Présence de 4 marches » ; « Toilettes adaptées »"
+  },
+  {
+   "n": "Brasserie Brescou",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "toilettes": "classiques",
+     "source": "https://acceslibre.beta.gouv.fr/app/34-agde/a/cafeteria/erp/brasserie-artisanale-brescou/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/34-agde/a/cafeteria/erp/brasserie-artisanale-brescou/"
+   ],
+   "extrait": "« Entrée de plain pied » ; « Toilettes classiques »"
+  },
+  {
+   "n": "Brasserie Minimum",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "toilettes": "adaptees",
+     "source": "https://acceslibre.beta.gouv.fr/app/35-montreuil-sur-ille/a/caviste/erp/brasserie-minimum/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/35-montreuil-sur-ille/a/caviste/erp/brasserie-minimum/"
+   ],
+   "extrait": "« Entrée de plain pied » ; « Toilettes adaptées »"
+  },
+  {
+   "n": "Brasserie Sainte Colombe",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "toilettes": "adaptees",
+     "source": "https://acceslibre.beta.gouv.fr/app/35-corps-nuds/a/restaurant/erp/brasserie-sainte-colombe/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/35-corps-nuds/a/restaurant/erp/brasserie-sainte-colombe/"
+   ],
+   "extrait": "« Entrée de plain pied » ; « Toilettes adaptées »"
+  },
+  {
+   "n": "Brasserie du Vieux Singe",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "source": "https://acceslibre.beta.gouv.fr/app/35-saint-jacques-de-la-lande/a/cafeteria/erp/brasserie-du-vieux-singe/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/35-saint-jacques-de-la-lande/a/cafeteria/erp/brasserie-du-vieux-singe/"
+   ],
+   "extrait": "« Entrée de plain pied »"
+  },
+  {
+   "n": "Skumenn",
+   "changements": {
+    "acces": {
+     "entree": "marches",
+     "rampe": true,
+     "toilettes": "adaptees",
+     "source": "https://acceslibre.beta.gouv.fr/app/35-cesson-sevigne/a/cafeteria/erp/brasserie-skumenn/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/35-cesson-sevigne/a/cafeteria/erp/brasserie-skumenn/"
+   ],
+   "extrait": "« Présence d'une ou plusieurs marches » ; « Présence d'une rampe » ; « Toilettes adaptées »"
+  },
+  {
+   "n": "Art Is An Ale Brewing",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "toilettes": "adaptees",
+     "source": "https://acceslibre.beta.gouv.fr/app/37-amboise/a/cafeteria/erp/art-is-an-ale-brewing-taproom/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/37-amboise/a/cafeteria/erp/art-is-an-ale-brewing-taproom/"
+   ],
+   "extrait": "« Entrée de plain pied » ; « Toilettes adaptées »"
+  },
+  {
+   "n": "Brasserie des Cuves",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "source": "https://acceslibre.beta.gouv.fr/app/38-sassenage/a/cafeteria/erp/brasserie-des-cuves/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/38-sassenage/a/cafeteria/erp/brasserie-des-cuves/"
+   ],
+   "extrait": "« Entrée de plain pied »"
+  },
+  {
+   "n": "Brasserie du Dauphiné",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "toilettes": "adaptees",
+     "source": "https://acceslibre.beta.gouv.fr/app/38-saint-martin-dheres/a/cafeteria/erp/brasserie-du-dauphine-boutique-brewpub/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/38-saint-martin-dheres/a/cafeteria/erp/brasserie-du-dauphine-boutique-brewpub/"
+   ],
+   "extrait": "« Entrée de plain pied » ; « Toilettes adaptées »"
+  },
+  {
+   "n": "Brasserie du Val d'Ainan (La Dauphine)",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "source": "https://acceslibre.beta.gouv.fr/app/38-saint-geoire-en-valdaine/a/cafeteria/erp/brasserie-artisanale-du-val-dainan-la-dauphine/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/38-saint-geoire-en-valdaine/a/cafeteria/erp/brasserie-artisanale-du-val-dainan-la-dauphine/"
+   ],
+   "extrait": "« Entrée de plain pied »"
+  },
+  {
+   "n": "Brasserie Hoptimalt",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "source": "https://acceslibre.beta.gouv.fr/app/39-clairvaux-les-lacs/a/cafeteria/erp/brasserie-artisanale-hoptimalt/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/39-clairvaux-les-lacs/a/cafeteria/erp/brasserie-artisanale-hoptimalt/"
+   ],
+   "extrait": "« Entrée de plain pied »"
+  },
+  {
+   "n": "La Franche",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "toilettes": "adaptees",
+     "source": "https://acceslibre.beta.gouv.fr/app/39-la-ferte/a/cafeteria/erp/la-franche/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/39-la-ferte/a/cafeteria/erp/la-franche/"
+   ],
+   "extrait": "« Entrée de plain pied » ; « Toilettes adaptées »"
+  },
+  {
+   "n": "Rosny Beer",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "toilettes": "adaptees",
+     "source": "https://acceslibre.beta.gouv.fr/app/40-seignosse/a/cafeteria/erp/rosny-beer/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/40-seignosse/a/cafeteria/erp/rosny-beer/"
+   ],
+   "extrait": "« Entrée de plain pied » ; « Toilettes adaptées »"
+  },
+  {
+   "n": "Brasserie de Chambord",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "source": "https://acceslibre.beta.gouv.fr/app/41-saint-gervais-la-foret/a/cafeteria/erp/brasserie-de-chambord/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/41-saint-gervais-la-foret/a/cafeteria/erp/brasserie-de-chambord/"
+   ],
+   "extrait": "« Entrée de plain pied »"
+  },
+  {
+   "n": "Brasserie de la Loire",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "source": "https://acceslibre.beta.gouv.fr/app/42-saint-just-saint-rambert/a/cafeteria/erp/brasserie-de-la-loire/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/42-saint-just-saint-rambert/a/cafeteria/erp/brasserie-de-la-loire/"
+   ],
+   "extrait": "« Entrée de plain pied »"
+  },
+  {
+   "n": "La Farlodoise",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "toilettes": "aucune",
+     "source": "https://acceslibre.beta.gouv.fr/app/42-chazelles-sur-lyon/a/cafeteria/erp/brasserie-la-farlodoise/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/42-chazelles-sur-lyon/a/cafeteria/erp/brasserie-la-farlodoise/"
+   ],
+   "extrait": "« Entrée de plain pied » ; « Pas de toilettes »"
+  },
+  {
+   "n": "La Part des Autres",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "toilettes": "adaptees",
+     "source": "https://acceslibre.beta.gouv.fr/app/42-saint-just-la-pendue/a/cafeteria/erp/la-part-des-autres/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/42-saint-just-la-pendue/a/cafeteria/erp/la-part-des-autres/"
+   ],
+   "extrait": "« Entrée de plain pied » ; « Toilettes adaptées »"
+  },
+  {
+   "n": "Ninkasi Saint-Étienne",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "toilettes": "adaptees",
+     "source": "https://acceslibre.beta.gouv.fr/app/42-saint-etienne/a/cafeteria/erp/ninkasi-saint-etienne/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/42-saint-etienne/a/cafeteria/erp/ninkasi-saint-etienne/"
+   ],
+   "extrait": "« Entrée de plain pied » ; « Toilettes adaptées »"
+  },
+  {
+   "n": "Brasserie Beauseigne",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "toilettes": "adaptees",
+     "source": "https://acceslibre.beta.gouv.fr/app/43-saint-just-malmont/a/cafeteria/erp/brasserie-beauseigne/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/43-saint-just-malmont/a/cafeteria/erp/brasserie-beauseigne/"
+   ],
+   "extrait": "« Entrée de plain pied » ; « Toilettes adaptées »"
+  },
+  {
+   "n": "Brasserie Deux Béliers",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "source": "https://acceslibre.beta.gouv.fr/app/44-basse-goulaine/a/cafeteria/erp/deux-beliers/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/44-basse-goulaine/a/cafeteria/erp/deux-beliers/"
+   ],
+   "extrait": "« Entrée de plain pied »"
+  },
+  {
+   "n": "Brasserie Lorc'h",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "toilettes": "adaptees",
+     "source": "https://acceslibre.beta.gouv.fr/app/44-nozay/a/cafeteria/erp/brasserie-lorch/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/44-nozay/a/cafeteria/erp/brasserie-lorch/"
+   ],
+   "extrait": "« Entrée de plain pied » ; « Toilettes adaptées »"
+  },
+  {
+   "n": "Brasserie de l'Ouche",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "source": "https://acceslibre.beta.gouv.fr/app/44-joue-sur-erdre/a/cafeteria/erp/brasserie-de-louche/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/44-joue-sur-erdre/a/cafeteria/erp/brasserie-de-louche/"
+   ],
+   "extrait": "« Entrée de plain pied »"
+  },
+  {
+   "n": "Brasserie de la Côte de Jade",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "toilettes": "adaptees",
+     "source": "https://acceslibre.beta.gouv.fr/app/44-pornic/a/cafeteria/erp/brasserie-de-la-cote-de-jade/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/44-pornic/a/cafeteria/erp/brasserie-de-la-cote-de-jade/"
+   ],
+   "extrait": "« Entrée de plain pied » ; « Toilettes adaptées »"
+  },
+  {
+   "n": "Brasserie du Bouffay",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "source": "https://acceslibre.beta.gouv.fr/app/44-carquefou/a/cafeteria/erp/la-brasserie-du-bouffay/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/44-carquefou/a/cafeteria/erp/la-brasserie-du-bouffay/"
+   ],
+   "extrait": "« Entrée de plain pied »"
+  },
+  {
+   "n": "Les Brassés",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "toilettes": "adaptees",
+     "source": "https://acceslibre.beta.gouv.fr/app/44-nantes/a/cafeteria/erp/les-brasses-restaurant/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/44-nantes/a/cafeteria/erp/les-brasses-restaurant/"
+   ],
+   "extrait": "« Entrée de plain pied » ; « Toilettes adaptées »"
+  },
+  {
+   "n": "Little Atlantique Brewery",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "toilettes": "adaptees",
+     "source": "https://acceslibre.beta.gouv.fr/app/44-nantes/a/cafeteria/erp/little-atlantique-brewery/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/44-nantes/a/cafeteria/erp/little-atlantique-brewery/"
+   ],
+   "extrait": "« Entrée de plain pied » ; « Toilettes adaptées »"
+  },
+  {
+   "n": "Brasserie du Vauret",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "toilettes": "adaptees",
+     "source": "https://acceslibre.beta.gouv.fr/app/45-mardie/a/cafeteria/erp/brasserie-du-vauret-biere-artisanale/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/45-mardie/a/cafeteria/erp/brasserie-du-vauret-biere-artisanale/"
+   ],
+   "extrait": "« Entrée de plain pied » ; « Toilettes adaptées »"
+  },
+  {
+   "n": "HopRock",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "source": "https://acceslibre.beta.gouv.fr/app/45-checy/a/cafeteria/erp/brasserie-hoprock/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/45-checy/a/cafeteria/erp/brasserie-hoprock/"
+   ],
+   "extrait": "« Entrée de plain pied »"
+  },
+  {
+   "n": "La Riff",
+   "changements": {
+    "acces": {
+     "entree": "marches",
+     "marches": 1,
+     "rampe": true,
+     "source": "https://acceslibre.beta.gouv.fr/app/45-saint-pryve-saint-mesmin/a/cafeteria/erp/brasserie-la-riff-brasserie-artisanale-a-saint-pryve-saint-mesmin/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/45-saint-pryve-saint-mesmin/a/cafeteria/erp/brasserie-la-riff-brasserie-artisanale-a-saint-pryve-saint-mesmin/"
+   ],
+   "extrait": "« Présence de 1 marche » ; « Présence d'une rampe »"
+  },
+  {
+   "n": "Mouss'bat",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "toilettes": "adaptees",
+     "source": "https://acceslibre.beta.gouv.fr/app/45-chaingy/a/cafeteria/erp/moussbat/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/45-chaingy/a/cafeteria/erp/moussbat/"
+   ],
+   "extrait": "« Entrée de plain pied » ; « Toilettes adaptées »"
+  },
+  {
+   "n": "Brasserie Artisanale Ratz",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "toilettes": "adaptees",
+     "source": "https://acceslibre.beta.gouv.fr/app/46-fontanes/a/cafeteria/erp/brasserie-artisanale-ratz/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/46-fontanes/a/cafeteria/erp/brasserie-artisanale-ratz/"
+   ],
+   "extrait": "« Entrée de plain pied » ; « Toilettes adaptées »"
+  },
+  {
+   "n": "Brasserie de Rocles",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "source": "https://acceslibre.beta.gouv.fr/app/48-langogne/a/cafeteria/erp/brasserie-de-rocles/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/48-langogne/a/cafeteria/erp/brasserie-de-rocles/"
+   ],
+   "extrait": "« Entrée de plain pied »"
+  },
+  {
+   "n": "Brasserie de la Naine",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "source": "https://acceslibre.beta.gouv.fr/app/48-saint-chely-dapcher/a/restaurant/erp/brasserie-de-la-naine/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/48-saint-chely-dapcher/a/restaurant/erp/brasserie-de-la-naine/"
+   ],
+   "extrait": "« Entrée de plain pied »"
+  },
+  {
+   "n": "Brasserie La Bestiole",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "toilettes": "adaptees",
+     "source": "https://acceslibre.beta.gouv.fr/app/49-saint-barthelemy-danjou/a/cafeteria/erp/brasserie-la-bestiole/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/49-saint-barthelemy-danjou/a/cafeteria/erp/brasserie-la-bestiole/"
+   ],
+   "extrait": "« Entrée de plain pied » ; « Toilettes adaptées »"
+  },
+  {
+   "n": "La Belle de Maine",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "source": "https://acceslibre.beta.gouv.fr/app/49-bouchemaine/a/cafeteria/erp/brasserie-artisanale-belle-de-maine/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/49-bouchemaine/a/cafeteria/erp/brasserie-artisanale-belle-de-maine/"
+   ],
+   "extrait": "« Entrée de plain pied »"
+  },
+  {
+   "n": "Guibs Beer",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "toilettes": "adaptees",
+     "source": "https://acceslibre.beta.gouv.fr/app/53-mayenne/a/cafeteria/erp/brasserie-guibs-beer/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/53-mayenne/a/cafeteria/erp/brasserie-guibs-beer/"
+   ],
+   "extrait": "« Entrée de plain pied » ; « Toilettes adaptées »"
+  },
+  {
+   "n": "Brasserie Cheval",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "toilettes": "adaptees",
+     "source": "https://acceslibre.beta.gouv.fr/app/54-toul/a/cafeteria/erp/brasserie-cheval-2/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/54-toul/a/cafeteria/erp/brasserie-cheval-2/"
+   ],
+   "extrait": "« Entrée de plain pied » ; « Toilettes adaptées »"
+  },
+  {
+   "n": "Brasserie Coincoin",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "source": "https://acceslibre.beta.gouv.fr/app/54-menil-la-tour/a/cafeteria/erp/brasserie-coincoin/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/54-menil-la-tour/a/cafeteria/erp/brasserie-coincoin/"
+   ],
+   "extrait": "« Entrée de plain pied »"
+  },
+  {
+   "n": "Brasserie Grenaille",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "toilettes": "adaptees",
+     "source": "https://acceslibre.beta.gouv.fr/app/54-rosieres-aux-salines/a/cafeteria/erp/brasserie-grenaille/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/54-rosieres-aux-salines/a/cafeteria/erp/brasserie-grenaille/"
+   ],
+   "extrait": "« Entrée de plain pied » ; « Toilettes adaptées »"
+  },
+  {
+   "n": "The Piggy Brewing Company",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "source": "https://acceslibre.beta.gouv.fr/app/54-liverdun/a/cafeteria/erp/the-piggy-brewing-company/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/54-liverdun/a/cafeteria/erp/the-piggy-brewing-company/"
+   ],
+   "extrait": "« Entrée de plain pied »"
+  },
+  {
+   "n": "Zythomaniacs La Doncourt",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "source": "https://acceslibre.beta.gouv.fr/app/54-doncourt-les-longuyon/a/cafeteria/erp/brasserie-zythomaniacs-bieres-la-doncourt/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/54-doncourt-les-longuyon/a/cafeteria/erp/brasserie-zythomaniacs-bieres-la-doncourt/"
+   ],
+   "extrait": "« Entrée de plain pied »"
+  },
+  {
+   "n": "Brasserie de la Saulx",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "source": "https://acceslibre.beta.gouv.fr/app/55-morley/a/cafeteria/erp/brasserie-de-la-saulx/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/55-morley/a/cafeteria/erp/brasserie-de-la-saulx/"
+   ],
+   "extrait": "« Entrée de plain pied »"
+  },
+  {
+   "n": "Hop Farmer",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "toilettes": "classiques",
+     "source": "https://acceslibre.beta.gouv.fr/app/55-grimaucourt-pres-sampigny/a/cafeteria/erp/brasserie-hop-farmer/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/55-grimaucourt-pres-sampigny/a/cafeteria/erp/brasserie-hop-farmer/"
+   ],
+   "extrait": "« Entrée de plain pied » ; « Toilettes classiques »"
+  },
+  {
+   "n": "Brasserie Kerpiton",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "source": "https://acceslibre.beta.gouv.fr/app/56-loyat/a/cafeteria/erp/brasserie-kerpiton/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/56-loyat/a/cafeteria/erp/brasserie-kerpiton/"
+   ],
+   "extrait": "« Entrée de plain pied »"
+  },
+  {
+   "n": "Brasserie Lancelot",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "toilettes": "adaptees",
+     "source": "https://acceslibre.beta.gouv.fr/app/56-val-doust/a/restaurant/erp/brasserie-lancelot/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/56-val-doust/a/restaurant/erp/brasserie-lancelot/"
+   ],
+   "extrait": "« Entrée de plain pied » ; « Toilettes adaptées »"
+  },
+  {
+   "n": "Microbrasserie Loch'Ale",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "source": "https://acceslibre.beta.gouv.fr/app/56-auray/a/cafeteria/erp/microbrasserie-lochale/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/56-auray/a/cafeteria/erp/microbrasserie-lochale/"
+   ],
+   "extrait": "« Entrée de plain pied »"
+  },
+  {
+   "n": "Microbrasserie l'Esk'ale",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "source": "https://acceslibre.beta.gouv.fr/app/56-kernascleden/a/cafeteria/erp/microbrasserie-leskale/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/56-kernascleden/a/cafeteria/erp/microbrasserie-leskale/"
+   ],
+   "extrait": "« Entrée de plain pied »"
+  },
+  {
+   "n": "Brasserie Galibot",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "toilettes": "adaptees",
+     "source": "https://acceslibre.beta.gouv.fr/app/57-forbach/a/cafeteria/erp/brasserie-galibot/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/57-forbach/a/cafeteria/erp/brasserie-galibot/"
+   ],
+   "extrait": "« Entrée de plain pied » ; « Toilettes adaptées »"
+  },
+  {
+   "n": "Brasserie Papyllon",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "toilettes": "adaptees",
+     "source": "https://acceslibre.beta.gouv.fr/app/57-sierck-les-bains/a/cafeteria/erp/brasserie-papyllon/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/57-sierck-les-bains/a/cafeteria/erp/brasserie-papyllon/"
+   ],
+   "extrait": "« Entrée de plain pied » ; « Toilettes adaptées »"
+  },
+  {
+   "n": "Brasserie Rich'Mousse",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "source": "https://acceslibre.beta.gouv.fr/app/57-norroy-le-veneur/a/cafeteria/erp/brasserie-richmousse-2/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/57-norroy-le-veneur/a/cafeteria/erp/brasserie-richmousse-2/"
+   ],
+   "extrait": "« Entrée de plain pied »"
+  },
+  {
+   "n": "Brasserie Régal Potes",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "source": "https://acceslibre.beta.gouv.fr/app/57-bibiche/a/cafeteria/erp/brasserie-regalpotes/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/57-bibiche/a/cafeteria/erp/brasserie-regalpotes/"
+   ],
+   "extrait": "« Entrée de plain pied »"
+  },
+  {
+   "n": "La Bière de Metz",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "source": "https://acceslibre.beta.gouv.fr/app/57-jury/a/cafeteria/erp/la-biere-de-metz/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/57-jury/a/cafeteria/erp/la-biere-de-metz/"
+   ],
+   "extrait": "« Entrée de plain pied »"
+  },
+  {
+   "n": "Brasserie Brewbaix",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "source": "https://acceslibre.beta.gouv.fr/app/59-roubaix/a/cafeteria/erp/brasserie-brewbaix/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/59-roubaix/a/cafeteria/erp/brasserie-brewbaix/"
+   ],
+   "extrait": "« Entrée de plain pied »"
+  },
+  {
+   "n": "Brasserie Fives Cail",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "toilettes": "adaptees",
+     "source": "https://acceslibre.beta.gouv.fr/app/59-lille/a/cafeteria/erp/brasserie-fives-cail/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/59-lille/a/cafeteria/erp/brasserie-fives-cail/"
+   ],
+   "extrait": "« Entrée de plain pied » ; « Toilettes adaptées »"
+  },
+  {
+   "n": "Brasserie La Choulette",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "source": "https://acceslibre.beta.gouv.fr/app/59-hordain/a/cafeteria/erp/brasserie-la-choulette-sarl/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/59-hordain/a/cafeteria/erp/brasserie-la-choulette-sarl/"
+   ],
+   "extrait": "« Entrée de plain pied »"
+  },
+  {
+   "n": "Brasserie Les Tours du Malt",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "toilettes": "adaptees",
+     "source": "https://acceslibre.beta.gouv.fr/app/59-hem/a/cafeteria/erp/brasserie-les-tours-du-malt/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/59-hem/a/cafeteria/erp/brasserie-les-tours-du-malt/"
+   ],
+   "extrait": "« Entrée de plain pied » ; « Toilettes adaptées »"
+  },
+  {
+   "n": "Brasserie au Baron",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "toilettes": "adaptees",
+     "source": "https://acceslibre.beta.gouv.fr/app/59-gussignies/a/cafeteria/erp/brasserie-au-baron/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/59-gussignies/a/cafeteria/erp/brasserie-au-baron/"
+   ],
+   "extrait": "« Entrée de plain pied » ; « Toilettes adaptées »"
+  },
+  {
+   "n": "Brasserie des Dunes de Flandre",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "source": "https://acceslibre.beta.gouv.fr/app/59-bray-dunes/a/cafeteria/erp/brasserie-des-dunes-de-flandre/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/59-bray-dunes/a/cafeteria/erp/brasserie-des-dunes-de-flandre/"
+   ],
+   "extrait": "« Entrée de plain pied »"
+  },
+  {
+   "n": "Brasserie des Sources",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "source": "https://acceslibre.beta.gouv.fr/app/59-saint-amand-les-eaux/a/cafeteria/erp/brasserie-des-sources/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/59-saint-amand-les-eaux/a/cafeteria/erp/brasserie-des-sources/"
+   ],
+   "extrait": "« Entrée de plain pied »"
+  },
+  {
+   "n": "Brasserie du Pays Flamand (Merville)",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "source": "https://acceslibre.beta.gouv.fr/app/59-merville/a/cafeteria/erp/brasserie-du-pays-flamand/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/59-merville/a/cafeteria/erp/brasserie-du-pays-flamand/"
+   ],
+   "extrait": "« Entrée de plain pied »"
+  },
+  {
+   "n": "Micro Brasserie Hardy",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "toilettes": "adaptees",
+     "source": "https://acceslibre.beta.gouv.fr/app/59-quesnoy-sur-deule/a/restaurant/erp/micro-brasserie-hardy/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/59-quesnoy-sur-deule/a/restaurant/erp/micro-brasserie-hardy/"
+   ],
+   "extrait": "« Entrée de plain pied » ; « Toilettes adaptées »"
+  },
+  {
+   "n": "Monsieur Paon",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "toilettes": "aucune",
+     "source": "https://acceslibre.beta.gouv.fr/app/59-lille/a/cafeteria/erp/monsieur-paon/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/59-lille/a/cafeteria/erp/monsieur-paon/"
+   ],
+   "extrait": "« Entrée de plain pied » ; « Pas de toilettes »"
+  },
+  {
+   "n": "Brasserie Félicité",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "toilettes": "classiques",
+     "source": "https://acceslibre.beta.gouv.fr/app/60-montagny-sainte-felicite/a/cafeteria/erp/brasserie-felicite/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/60-montagny-sainte-felicite/a/cafeteria/erp/brasserie-felicite/"
+   ],
+   "extrait": "« Entrée de plain pied » ; « Toilettes classiques »"
+  },
+  {
+   "n": "Brasserie Artésienne",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "source": "https://acceslibre.beta.gouv.fr/app/62-haisnes/a/cafeteria/erp/brasserie-artesienne/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/62-haisnes/a/cafeteria/erp/brasserie-artesienne/"
+   ],
+   "extrait": "« Entrée de plain pied »"
+  },
+  {
+   "n": "Brasserie Castelain",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "source": "https://acceslibre.beta.gouv.fr/app/62-benifontaine/a/cafeteria/erp/brasserie-castelain/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/62-benifontaine/a/cafeteria/erp/brasserie-castelain/"
+   ],
+   "extrait": "« Entrée de plain pied »"
+  },
+  {
+   "n": "Brasserie Saint-Germain (Page 24)",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "toilettes": "adaptees",
+     "source": "https://acceslibre.beta.gouv.fr/app/62-aix-noulette/a/cafeteria/erp/brasserie-saint-germainpage-24/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/62-aix-noulette/a/cafeteria/erp/brasserie-saint-germainpage-24/"
+   ],
+   "extrait": "« Entrée de plain pied » ; « Toilettes adaptées »"
+  },
+  {
+   "n": "Brasserie de Mai",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "toilettes": "adaptees",
+     "source": "https://acceslibre.beta.gouv.fr/app/62-carvin/a/cafeteria/erp/brasserie-de-mai/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/62-carvin/a/cafeteria/erp/brasserie-de-mai/"
+   ],
+   "extrait": "« Entrée de plain pied » ; « Toilettes adaptées »"
+  },
+  {
+   "n": "Brasserie du Valhalla",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "toilettes": "adaptees",
+     "source": "https://acceslibre.beta.gouv.fr/app/63-pontaumur/a/cafeteria/erp/brasserie-du-valhalla/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/63-pontaumur/a/cafeteria/erp/brasserie-du-valhalla/"
+   ],
+   "extrait": "« Entrée de plain pied » ; « Toilettes adaptées »"
+  },
+  {
+   "n": "Dark Lab Brewing",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "toilettes": "adaptees",
+     "source": "https://acceslibre.beta.gouv.fr/app/63-saint-ours/a/cafeteria/erp/dark-lab-brewpub/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/63-saint-ours/a/cafeteria/erp/dark-lab-brewpub/"
+   ],
+   "extrait": "« Entrée de plain pied » ; « Toilettes adaptées »"
+  },
+  {
+   "n": "Brasserie Aussau",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "source": "https://acceslibre.beta.gouv.fr/app/64-pau/a/cafeteria/erp/brasserie-aussau/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/64-pau/a/cafeteria/erp/brasserie-aussau/"
+   ],
+   "extrait": "« Entrée de plain pied »"
+  },
+  {
+   "n": "Brasserie Béarnaise",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "toilettes": "adaptees",
+     "source": "https://acceslibre.beta.gouv.fr/app/64-pau/a/cafeteria/erp/brasserie-bearnaise/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/64-pau/a/cafeteria/erp/brasserie-bearnaise/"
+   ],
+   "extrait": "« Entrée de plain pied » ; « Toilettes adaptées »"
+  },
+  {
+   "n": "Brasserie de l'Arrec",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "toilettes": "adaptees",
+     "source": "https://acceslibre.beta.gouv.fr/app/64-estialescq/a/cafeteria/erp/brasserie-de-larrec/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/64-estialescq/a/cafeteria/erp/brasserie-de-larrec/"
+   ],
+   "extrait": "« Entrée de plain pied » ; « Toilettes adaptées »"
+  },
+  {
+   "n": "La Brasserie du Pays Basque",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "toilettes": "adaptees",
+     "source": "https://acceslibre.beta.gouv.fr/app/64-bardos/a/artisanat/erp/la-brasserie-du-pays-basque/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/64-bardos/a/artisanat/erp/la-brasserie-du-pays-basque/"
+   ],
+   "extrait": "« Entrée de plain pied » ; « Toilettes adaptées »"
+  },
+  {
+   "n": "Brasserie du Pays des Gaves",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "toilettes": "adaptees",
+     "source": "https://acceslibre.beta.gouv.fr/app/65-argeles-gazost/a/cafeteria/erp/la-brasserie-du-pays-des-gaves/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/65-argeles-gazost/a/cafeteria/erp/la-brasserie-du-pays-des-gaves/"
+   ],
+   "extrait": "« Entrée de plain pied » ; « Toilettes adaptées »"
+  },
+  {
+   "n": "Brasserie La Canya",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "toilettes": "adaptees",
+     "source": "https://acceslibre.beta.gouv.fr/app/66-saint-andre/a/cafeteria/erp/brasserie-distillerie-la-canya/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/66-saint-andre/a/cafeteria/erp/brasserie-distillerie-la-canya/"
+   ],
+   "extrait": "« Entrée de plain pied » ; « Toilettes adaptées »"
+  },
+  {
+   "n": "Brasserie Bendorf",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "source": "https://acceslibre.beta.gouv.fr/app/67-strasbourg/a/cafeteria/erp/brasserie-bendorf/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/67-strasbourg/a/cafeteria/erp/brasserie-bendorf/"
+   ],
+   "extrait": "« Entrée de plain pied »"
+  },
+  {
+   "n": "Brasserie Blüeme",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "source": "https://acceslibre.beta.gouv.fr/app/67-alteckendorf/a/cafeteria/erp/brasserie-blueme/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/67-alteckendorf/a/cafeteria/erp/brasserie-blueme/"
+   ],
+   "extrait": "« Entrée de plain pied »"
+  },
+  {
+   "n": "Brasserie Bucher Bernardswiller",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "source": "https://acceslibre.beta.gouv.fr/app/67-bernardswiller/a/cafeteria/erp/brasserie-bucher-bernardswiller/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/67-bernardswiller/a/cafeteria/erp/brasserie-bucher-bernardswiller/"
+   ],
+   "extrait": "« Entrée de plain pied »"
+  },
+  {
+   "n": "Brasserie La Houblonnière",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "source": "https://acceslibre.beta.gouv.fr/app/67-wingersheim-les-quatre-bans/a/cafeteria/erp/brasserie-la-houblonniere/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/67-wingersheim-les-quatre-bans/a/cafeteria/erp/brasserie-la-houblonniere/"
+   ],
+   "extrait": "« Entrée de plain pied »"
+  },
+  {
+   "n": "Brasserie La Mercière",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "toilettes": "adaptees",
+     "source": "https://acceslibre.beta.gouv.fr/app/67-cosswiller/a/cafeteria/erp/brasserie-la-merciere/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/67-cosswiller/a/cafeteria/erp/brasserie-la-merciere/"
+   ],
+   "extrait": "« Entrée de plain pied » ; « Toilettes adaptées »"
+  },
+  {
+   "n": "Brasserie Les Semblables",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "toilettes": "classiques",
+     "source": "https://acceslibre.beta.gouv.fr/app/67-mietesheim/a/cafeteria/erp/brasserie-les-semblables/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/67-mietesheim/a/cafeteria/erp/brasserie-les-semblables/"
+   ],
+   "extrait": "« Entrée de plain pied » ; « Toilettes classiques »"
+  },
+  {
+   "n": "Brasserie Perle",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "toilettes": "aucune",
+     "source": "https://acceslibre.beta.gouv.fr/app/67-strasbourg/a/cafeteria/erp/bieres-artisanales-perle/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/67-strasbourg/a/cafeteria/erp/bieres-artisanales-perle/"
+   ],
+   "extrait": "« Entrée de plain pied » ; « Pas de toilettes »"
+  },
+  {
+   "n": "Brassin des Frangins",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "source": "https://acceslibre.beta.gouv.fr/app/67-plobsheim/a/cafeteria/erp/brassin-des-frangins/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/67-plobsheim/a/cafeteria/erp/brassin-des-frangins/"
+   ],
+   "extrait": "« Entrée de plain pied »"
+  },
+  {
+   "n": "L'Altenbière",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "source": "https://acceslibre.beta.gouv.fr/app/67-dorlisheim/a/cafeteria/erp/laltenbiere/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/67-dorlisheim/a/cafeteria/erp/laltenbiere/"
+   ],
+   "extrait": "« Entrée de plain pied »"
+  },
+  {
+   "n": "Les Brasseurs du Ried",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "toilettes": "adaptees",
+     "source": "https://acceslibre.beta.gouv.fr/app/67-muttersholtz/a/restaurant/erp/les-brasseurs-du-ried/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/67-muttersholtz/a/restaurant/erp/les-brasseurs-du-ried/"
+   ],
+   "extrait": "« Entrée de plain pied » ; « Toilettes adaptées »"
+  },
+  {
+   "n": "Brasserie Nagala",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "source": "https://acceslibre.beta.gouv.fr/app/68-bourbach-le-bas/a/cafeteria/erp/micro-brasserie-nagala/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/68-bourbach-le-bas/a/cafeteria/erp/micro-brasserie-nagala/"
+   ],
+   "extrait": "« Entrée de plain pied »"
+  },
+  {
+   "n": "Brasserie Sainte Cru",
+   "changements": {
+    "acces": {
+     "entree": "marches",
+     "marches": 3,
+     "rampe": true,
+     "toilettes": "adaptees",
+     "source": "https://acceslibre.beta.gouv.fr/app/68-colmar/a/cafeteria/erp/brasserie-st-cru/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/68-colmar/a/cafeteria/erp/brasserie-st-cru/"
+   ],
+   "extrait": "« Présence de 3 marches » ; « Présence d'une rampe » ; « Toilettes adaptées »"
+  },
+  {
+   "n": "Brasserie de Saint-Louis",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "toilettes": "adaptees",
+     "source": "https://acceslibre.beta.gouv.fr/app/68-saint-louis/a/cafeteria/erp/brasserie-de-saint-louis/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/68-saint-louis/a/cafeteria/erp/brasserie-de-saint-louis/"
+   ],
+   "extrait": "« Entrée de plain pied » ; « Toilettes adaptées »"
+  },
+  {
+   "n": "Brasserie du Rhin",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "toilettes": "adaptees",
+     "source": "https://acceslibre.beta.gouv.fr/app/68-morschwiller-le-bas/a/cafeteria/erp/brasserie-du-rhin/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/68-morschwiller-le-bas/a/cafeteria/erp/brasserie-du-rhin/"
+   ],
+   "extrait": "« Entrée de plain pied » ; « Toilettes adaptées »"
+  },
+  {
+   "n": "Brasserie du Vallon",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "toilettes": "adaptees",
+     "source": "https://acceslibre.beta.gouv.fr/app/68-bollwiller/a/cafeteria/erp/brasserie-du-vallon/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/68-bollwiller/a/cafeteria/erp/brasserie-du-vallon/"
+   ],
+   "extrait": "« Entrée de plain pied » ; « Toilettes adaptées »"
+  },
+  {
+   "n": "Timothy's Le Brasseur du Pape",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "toilettes": "adaptees",
+     "source": "https://acceslibre.beta.gouv.fr/app/68-eguisheim/a/cafeteria/erp/timothys-le-brasseur-du-pape/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/68-eguisheim/a/cafeteria/erp/timothys-le-brasseur-du-pape/"
+   ],
+   "extrait": "« Entrée de plain pied » ; « Toilettes adaptées »"
+  },
+  {
+   "n": "Bière bio des Monts d'Or",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "source": "https://acceslibre.beta.gouv.fr/app/69-curis-au-mont-dor/a/cafeteria/erp/biere-bio-des-monts-d-or/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/69-curis-au-mont-dor/a/cafeteria/erp/biere-bio-des-monts-d-or/"
+   ],
+   "extrait": "« Entrée de plain pied »"
+  },
+  {
+   "n": "Brasserie Dulion",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "toilettes": "adaptees",
+     "source": "https://acceslibre.beta.gouv.fr/app/69-rillieux-la-pape/a/restaurant/erp/brasserie-dulion/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/69-rillieux-la-pape/a/restaurant/erp/brasserie-dulion/"
+   ],
+   "extrait": "« Entrée de plain pied » ; « Toilettes adaptées »"
+  },
+  {
+   "n": "Brasserie Georges",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "toilettes": "adaptees",
+     "source": "https://acceslibre.beta.gouv.fr/app/69-lyon/a/restaurant/erp/brasserie-georges/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/69-lyon/a/restaurant/erp/brasserie-georges/"
+   ],
+   "extrait": "« Entrée de plain pied » ; « Toilettes adaptées »"
+  },
+  {
+   "n": "Brasserie Kachmar",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "toilettes": "adaptees",
+     "source": "https://acceslibre.beta.gouv.fr/app/69-anse/a/cafeteria/erp/brasserie-kachmar-2/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/69-anse/a/cafeteria/erp/brasserie-kachmar-2/"
+   ],
+   "extrait": "« Entrée de plain pied » ; « Toilettes adaptées »"
+  },
+  {
+   "n": "Domaine du Manchot",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "source": "https://acceslibre.beta.gouv.fr/app/69-lachassagne/a/cafeteria/erp/domaine-du-manchot/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/69-lachassagne/a/cafeteria/erp/domaine-du-manchot/"
+   ],
+   "extrait": "« Entrée de plain pied »"
+  },
+  {
+   "n": "GreDam",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "source": "https://acceslibre.beta.gouv.fr/app/69-civrieux-dazergues/a/cafeteria/erp/gredam-brasserie/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/69-civrieux-dazergues/a/cafeteria/erp/gredam-brasserie/"
+   ],
+   "extrait": "« Entrée de plain pied »"
+  },
+  {
+   "n": "La Loupiote",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "source": "https://acceslibre.beta.gouv.fr/app/69-saint-genis-largentiere/a/restaurant/erp/brasserie-la-loupiote/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/69-saint-genis-largentiere/a/restaurant/erp/brasserie-la-loupiote/"
+   ],
+   "extrait": "« Entrée de plain pied »"
+  },
+  {
+   "n": "La Soyeuse",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "source": "https://acceslibre.beta.gouv.fr/app/69-rontalon/a/cafeteria/erp/la-soyeuse/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/69-rontalon/a/cafeteria/erp/la-soyeuse/"
+   ],
+   "extrait": "« Entrée de plain pied »"
+  },
+  {
+   "n": "Malting Pot",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "toilettes": "adaptees",
+     "source": "https://acceslibre.beta.gouv.fr/app/69-lyon/a/restaurant/erp/malting-pot/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/69-lyon/a/restaurant/erp/malting-pot/"
+   ],
+   "extrait": "« Entrée de plain pied » ; « Toilettes adaptées »"
+  },
+  {
+   "n": "Microbrasserie de Montchat",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "toilettes": "adaptees",
+     "source": "https://acceslibre.beta.gouv.fr/app/69-lyon/a/restaurant/erp/microbrasserie-de-montchat/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/69-lyon/a/restaurant/erp/microbrasserie-de-montchat/"
+   ],
+   "extrait": "« Entrée de plain pied » ; « Toilettes adaptées »"
+  },
+  {
+   "n": "Nomade Brewery",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "toilettes": "adaptees",
+     "source": "https://acceslibre.beta.gouv.fr/app/69-genas/a/cafeteria/erp/nomade-brewery/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/69-genas/a/cafeteria/erp/nomade-brewery/"
+   ],
+   "extrait": "« Entrée de plain pied » ; « Toilettes adaptées »"
+  },
+  {
+   "n": "Single Track",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "source": "https://acceslibre.beta.gouv.fr/app/69-fontaines-sur-saone/a/cafeteria/erp/brasserie-single-track/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/69-fontaines-sur-saone/a/cafeteria/erp/brasserie-single-track/"
+   ],
+   "extrait": "« Entrée de plain pied »"
+  },
+  {
+   "n": "Terre de Bières",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "toilettes": "adaptees",
+     "source": "https://acceslibre.beta.gouv.fr/app/69-villefranche-sur-saone/a/cafeteria/erp/terre-de-bieres/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/69-villefranche-sur-saone/a/cafeteria/erp/terre-de-bieres/"
+   ],
+   "extrait": "« Entrée de plain pied » ; « Toilettes adaptées »"
+  },
+  {
+   "n": "Le Franc Brasseur",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "toilettes": "adaptees",
+     "source": "https://acceslibre.beta.gouv.fr/app/70-ronchamp/a/restaurant/erp/le-franc-brasseur/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/70-ronchamp/a/restaurant/erp/le-franc-brasseur/"
+   ],
+   "extrait": "« Entrée de plain pied » ; « Toilettes adaptées »"
+  },
+  {
+   "n": "Brasserie Teddy Beer",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "source": "https://acceslibre.beta.gouv.fr/app/71-beaubery/a/cafeteria/erp/brasserie-teddy-beer/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/71-beaubery/a/cafeteria/erp/brasserie-teddy-beer/"
+   ],
+   "extrait": "« Entrée de plain pied »"
+  },
+  {
+   "n": "Mage Malte",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "toilettes": "adaptees",
+     "source": "https://acceslibre.beta.gouv.fr/app/72-mamers/a/cafeteria/erp/brasserie-mage-malte/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/72-mamers/a/cafeteria/erp/brasserie-mage-malte/"
+   ],
+   "extrait": "« Entrée de plain pied » ; « Toilettes adaptées »"
+  },
+  {
+   "n": "Brasserie des Cimes",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "source": "https://acceslibre.beta.gouv.fr/app/73-aix-les-bains/a/cafeteria/erp/brasserie-des-cimes/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/73-aix-les-bains/a/cafeteria/erp/brasserie-des-cimes/"
+   ],
+   "extrait": "« Entrée de plain pied »"
+  },
+  {
+   "n": "Brasserie du Mont Blanc",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "source": "https://acceslibre.beta.gouv.fr/app/73-la-motte-servolex/a/cafeteria/erp/brasserie-distillerie-du-mont-blanc/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/73-la-motte-servolex/a/cafeteria/erp/brasserie-distillerie-du-mont-blanc/"
+   ],
+   "extrait": "« Entrée de plain pied »"
+  },
+  {
+   "n": "L'Écume du Guiers",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "source": "https://acceslibre.beta.gouv.fr/app/73-domessin/a/cafeteria/erp/microbrasserie-lecume-du-guiers/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/73-domessin/a/cafeteria/erp/microbrasserie-lecume-du-guiers/"
+   ],
+   "extrait": "« Entrée de plain pied »"
+  },
+  {
+   "n": "Alchimie Brewery",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "toilettes": "adaptees",
+     "source": "https://acceslibre.beta.gouv.fr/app/74-faverges-seythenex/a/restauration-rapide/erp/alchimie-brewery/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/74-faverges-seythenex/a/restauration-rapide/erp/alchimie-brewery/"
+   ],
+   "extrait": "« Entrée de plain pied » ; « Toilettes adaptées »"
+  },
+  {
+   "n": "Brasserie Artisanale du Léman",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "toilettes": "adaptees",
+     "source": "https://acceslibre.beta.gouv.fr/app/74-allinges/a/cafeteria/erp/brasserie-artisanale-du-leman/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/74-allinges/a/cafeteria/erp/brasserie-artisanale-du-leman/"
+   ],
+   "extrait": "« Entrée de plain pied » ; « Toilettes adaptées »"
+  },
+  {
+   "n": "Brasserie Distillerie Veyrat",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "toilettes": "adaptees",
+     "source": "https://acceslibre.beta.gouv.fr/app/74-marcellaz-albanais/a/cafeteria/erp/brasserie-distillerie-veyrat/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/74-marcellaz-albanais/a/cafeteria/erp/brasserie-distillerie-veyrat/"
+   ],
+   "extrait": "« Entrée de plain pied » ; « Toilettes adaptées »"
+  },
+  {
+   "n": "Brasserie La Rochoise",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "toilettes": "adaptees",
+     "source": "https://acceslibre.beta.gouv.fr/app/74-amancy/a/cafeteria/erp/brasserie-la-rochoise/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/74-amancy/a/cafeteria/erp/brasserie-la-rochoise/"
+   ],
+   "extrait": "« Entrée de plain pied » ; « Toilettes adaptées »"
+  },
+  {
+   "n": "Brasserie de l'Escargot",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "source": "https://acceslibre.beta.gouv.fr/app/74-thyez/a/cafeteria/erp/brasserie-de-lescargot/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/74-thyez/a/cafeteria/erp/brasserie-de-lescargot/"
+   ],
+   "extrait": "« Entrée de plain pied »"
+  },
+  {
+   "n": "Brasserie de la Vallée du Giffre",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "source": "https://acceslibre.beta.gouv.fr/app/74-verchaix/a/cafeteria/erp/brasserie-de-la-vallee-du-giffre/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/74-verchaix/a/cafeteria/erp/brasserie-de-la-vallee-du-giffre/"
+   ],
+   "extrait": "« Entrée de plain pied »"
+  },
+  {
+   "n": "Brasserie du Criou",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "toilettes": "aucune",
+     "source": "https://acceslibre.beta.gouv.fr/app/74-verchaix/a/cafeteria/erp/brasserie-du-criou/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/74-verchaix/a/cafeteria/erp/brasserie-du-criou/"
+   ],
+   "extrait": "« Entrée de plain pied » ; « Pas de toilettes »"
+  },
+  {
+   "n": "Brasserie du Mont Salève",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "source": "https://acceslibre.beta.gouv.fr/app/74-neydens/a/cafeteria/erp/brasserie-du-mont-saleve/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/74-neydens/a/cafeteria/erp/brasserie-du-mont-saleve/"
+   ],
+   "extrait": "« Entrée de plain pied »"
+  },
+  {
+   "n": "Soquee Brewing",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "toilettes": "classiques",
+     "source": "https://acceslibre.beta.gouv.fr/app/75-paris/a/cafeteria/erp/romain-dhainaut/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/75-paris/a/cafeteria/erp/romain-dhainaut/"
+   ],
+   "extrait": "« Entrée de plain pied » ; « Toilettes classiques »"
+  },
+  {
+   "n": "Brasserie Sainte Beuve",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "source": "https://acceslibre.beta.gouv.fr/app/76-le-caule-sainte-beuve/a/cafeteria/erp/brasserie-sainte-beuve/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/76-le-caule-sainte-beuve/a/cafeteria/erp/brasserie-sainte-beuve/"
+   ],
+   "extrait": "« Entrée de plain pied »"
+  },
+  {
+   "n": "Brasserie Parisis",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "source": "https://acceslibre.beta.gouv.fr/app/77-combs-la-ville/a/cafeteria/erp/brasserie-parisis/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/77-combs-la-ville/a/cafeteria/erp/brasserie-parisis/"
+   ],
+   "extrait": "« Entrée de plain pied »"
+  },
+  {
+   "n": "Brasserie Rabourdin",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "source": "https://acceslibre.beta.gouv.fr/app/77-courpalay/a/cafeteria/erp/brasserie-rabourdin/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/77-courpalay/a/cafeteria/erp/brasserie-rabourdin/"
+   ],
+   "extrait": "« Entrée de plain pied »"
+  },
+  {
+   "n": "Brasserie de Meaux",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "source": "https://acceslibre.beta.gouv.fr/app/77-meaux/a/cafeteria/erp/brasserie-de-meaux/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/77-meaux/a/cafeteria/erp/brasserie-de-meaux/"
+   ],
+   "extrait": "« Entrée de plain pied »"
+  },
+  {
+   "n": "Brasserie des Grottes",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "source": "https://acceslibre.beta.gouv.fr/app/77-boissise-la-bertrand/a/cafeteria/erp/brasserie-des-grottes/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/77-boissise-la-bertrand/a/cafeteria/erp/brasserie-des-grottes/"
+   ],
+   "extrait": "« Entrée de plain pied »"
+  },
+  {
+   "n": "L'Instant",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "toilettes": "adaptees",
+     "source": "https://acceslibre.beta.gouv.fr/app/77-pontault-combault/a/cafeteria/erp/linstant-brasserie-artisanale/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/77-pontault-combault/a/cafeteria/erp/linstant-brasserie-artisanale/"
+   ],
+   "extrait": "« Entrée de plain pied » ; « Toilettes adaptées »"
+  },
+  {
+   "n": "La Bière de Provins",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "toilettes": "adaptees",
+     "source": "https://acceslibre.beta.gouv.fr/app/77-provins/a/cafeteria/erp/la-biere-de-provins/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/77-provins/a/cafeteria/erp/la-biere-de-provins/"
+   ],
+   "extrait": "« Entrée de plain pied » ; « Toilettes adaptées »"
+  },
+  {
+   "n": "Microbrasserie Second Degré",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "toilettes": "adaptees",
+     "source": "https://acceslibre.beta.gouv.fr/app/77-magny-le-hongre/a/cafeteria/erp/microbrasserie-second-degre/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/77-magny-le-hongre/a/cafeteria/erp/microbrasserie-second-degre/"
+   ],
+   "extrait": "« Entrée de plain pied » ; « Toilettes adaptées »"
+  },
+  {
+   "n": "Brasserie Respekt",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "toilettes": "adaptees",
+     "source": "https://acceslibre.beta.gouv.fr/app/78-acheres/a/cafeteria/erp/taproom-brasserie-respekt/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/78-acheres/a/cafeteria/erp/taproom-brasserie-respekt/"
+   ],
+   "extrait": "« Entrée de plain pied » ; « Toilettes adaptées »"
+  },
+  {
+   "n": "Brasserie Volcelest",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "toilettes": "adaptees",
+     "source": "https://acceslibre.beta.gouv.fr/app/78-le-perray-en-yvelines/a/cafeteria/erp/brasserie-volcelest/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/78-le-perray-en-yvelines/a/cafeteria/erp/brasserie-volcelest/"
+   ],
+   "extrait": "« Entrée de plain pied » ; « Toilettes adaptées »"
+  },
+  {
+   "n": "Brasserie Auros",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "toilettes": "adaptees",
+     "source": "https://acceslibre.beta.gouv.fr/app/81-livers-cazelles/a/cafeteria/erp/brasserie-auros/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/81-livers-cazelles/a/cafeteria/erp/brasserie-auros/"
+   ],
+   "extrait": "« Entrée de plain pied » ; « Toilettes adaptées »"
+  },
+  {
+   "n": "Brasserie Tanis",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "toilettes": "adaptees",
+     "source": "https://acceslibre.beta.gouv.fr/app/81-garrigues/a/cafeteria/erp/brasserie-tanis/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/81-garrigues/a/cafeteria/erp/brasserie-tanis/"
+   ],
+   "extrait": "« Entrée de plain pied » ; « Toilettes adaptées »"
+  },
+  {
+   "n": "Brasserie Oc'Ale",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "source": "https://acceslibre.beta.gouv.fr/app/82-bressols/a/cafeteria/erp/brasserie-ocale/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/82-bressols/a/cafeteria/erp/brasserie-ocale/"
+   ],
+   "extrait": "« Entrée de plain pied »"
+  },
+  {
+   "n": "Iron",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "toilettes": "aucune",
+     "source": "https://acceslibre.beta.gouv.fr/app/82-montauban/a/cafeteria/erp/iron-brasserie/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/82-montauban/a/cafeteria/erp/iron-brasserie/"
+   ],
+   "extrait": "« Entrée de plain pied » ; « Pas de toilettes »"
+  },
+  {
+   "n": "Bière de la Rade",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "toilettes": "adaptees",
+     "source": "https://acceslibre.beta.gouv.fr/app/83-toulon/a/cafeteria/erp/biere-de-la-rade/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/83-toulon/a/cafeteria/erp/biere-de-la-rade/"
+   ],
+   "extrait": "« Entrée de plain pied » ; « Toilettes adaptées »"
+  },
+  {
+   "n": "Brasserie Neuja",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "source": "https://acceslibre.beta.gouv.fr/app/83-saint-mandrier-sur-mer/a/cafeteria/erp/neuja-brasserie-brewpub/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/83-saint-mandrier-sur-mer/a/cafeteria/erp/neuja-brasserie-brewpub/"
+   ],
+   "extrait": "« Entrée de plain pied »"
+  },
+  {
+   "n": "Brasserie des Maures",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "source": "https://acceslibre.beta.gouv.fr/app/83-bormes-les-mimosas/a/cafeteria/erp/brasserie-des-maures/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/83-bormes-les-mimosas/a/cafeteria/erp/brasserie-des-maures/"
+   ],
+   "extrait": "« Entrée de plain pied »"
+  },
+  {
+   "n": "Brasserie du Castellet",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "source": "https://acceslibre.beta.gouv.fr/app/83-signes/a/cafeteria/erp/brasserie-du-castellet/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/83-signes/a/cafeteria/erp/brasserie-du-castellet/"
+   ],
+   "extrait": "« Entrée de plain pied »"
+  },
+  {
+   "n": "La Bière des Îles d'Or",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "source": "https://acceslibre.beta.gouv.fr/app/83-hyeres/a/cafeteria/erp/la-biere-des-iles-dor/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/83-hyeres/a/cafeteria/erp/la-biere-des-iles-dor/"
+   ],
+   "extrait": "« Entrée de plain pied »"
+  },
+  {
+   "n": "Le Brasseur Varois",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "source": "https://acceslibre.beta.gouv.fr/app/83-carces/a/cafeteria/erp/le-brasseur-varois/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/83-carces/a/cafeteria/erp/le-brasseur-varois/"
+   ],
+   "extrait": "« Entrée de plain pied »"
+  },
+  {
+   "n": "Brasserie Artisanale du Luberon",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "source": "https://acceslibre.beta.gouv.fr/app/84-pertuis/a/cafeteria/erp/brasserie-artisanale-du-luberon/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/84-pertuis/a/cafeteria/erp/brasserie-artisanale-du-luberon/"
+   ],
+   "extrait": "« Entrée de plain pied »"
+  },
+  {
+   "n": "Brasserie Artisanale du Mont Ventoux",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "source": "https://acceslibre.beta.gouv.fr/app/84-carpentras/a/cafeteria/erp/brasserie-artisanale-du-mont-ventoux/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/84-carpentras/a/cafeteria/erp/brasserie-artisanale-du-mont-ventoux/"
+   ],
+   "extrait": "« Entrée de plain pied »"
+  },
+  {
+   "n": "Les Ouailles du Luberon",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "source": "https://acceslibre.beta.gouv.fr/app/84-cheval-blanc/a/cafeteria/erp/les-ouailles-du-luberon/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/84-cheval-blanc/a/cafeteria/erp/les-ouailles-du-luberon/"
+   ],
+   "extrait": "« Entrée de plain pied »"
+  },
+  {
+   "n": "Brasserie Garatelle",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "source": "https://acceslibre.beta.gouv.fr/app/85-vaire/a/cafeteria/erp/brasserie-garatelle/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/85-vaire/a/cafeteria/erp/brasserie-garatelle/"
+   ],
+   "extrait": "« Entrée de plain pied »"
+  },
+  {
+   "n": "Brasserie du Marsouin",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "source": "https://acceslibre.beta.gouv.fr/app/85-bretignolles-sur-mer/a/cafeteria/erp/brasserie-du-marsouin/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/85-bretignolles-sur-mer/a/cafeteria/erp/brasserie-du-marsouin/"
+   ],
+   "extrait": "« Entrée de plain pied »"
+  },
+  {
+   "n": "L'Éco-Pain",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "toilettes": "adaptees",
+     "source": "https://acceslibre.beta.gouv.fr/app/85-bournezeau/a/cafeteria/erp/bar-micro-brasserie-l-eco-pain/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/85-bournezeau/a/cafeteria/erp/bar-micro-brasserie-l-eco-pain/"
+   ],
+   "extrait": "« Entrée de plain pied » ; « Toilettes adaptées »"
+  },
+  {
+   "n": "Les Fous Brassant",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "toilettes": "adaptees",
+     "source": "https://acceslibre.beta.gouv.fr/app/85-lile-dyeu/a/cafeteria/erp/les-fous-brassant/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/85-lile-dyeu/a/cafeteria/erp/les-fous-brassant/"
+   ],
+   "extrait": "« Entrée de plain pied » ; « Toilettes adaptées »"
+  },
+  {
+   "n": "Smeele, Fabrique de bière",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "source": "https://acceslibre.beta.gouv.fr/app/85-lucon/a/cafeteria/erp/smeele-fabrique-de-biere/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/85-lucon/a/cafeteria/erp/smeele-fabrique-de-biere/"
+   ],
+   "extrait": "« Entrée de plain pied »"
+  },
+  {
+   "n": "La Manufacture de Bières",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "toilettes": "adaptees",
+     "source": "https://acceslibre.beta.gouv.fr/app/86-poitiers/a/cafeteria/erp/la-manufacture-de-bieres/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/86-poitiers/a/cafeteria/erp/la-manufacture-de-bieres/"
+   ],
+   "extrait": "« Entrée de plain pied » ; « Toilettes adaptées »"
+  },
+  {
+   "n": "Brasserie La Stour",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "source": "https://acceslibre.beta.gouv.fr/app/87-rilhac-lastours/a/cafeteria/erp/brasserie-la-stour/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/87-rilhac-lastours/a/cafeteria/erp/brasserie-la-stour/"
+   ],
+   "extrait": "« Entrée de plain pied »"
+  },
+  {
+   "n": "Brasserie artisanale Lémovice",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "source": "https://acceslibre.beta.gouv.fr/app/87-razes/a/cafeteria/erp/brasserie-artisanale-lemovice/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/87-razes/a/cafeteria/erp/brasserie-artisanale-lemovice/"
+   ],
+   "extrait": "« Entrée de plain pied »"
+  },
+  {
+   "n": "Brasserie de Bel Air (La Bergère)",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "source": "https://acceslibre.beta.gouv.fr/app/87-saint-bonnet-de-bellac/a/cafeteria/erp/brasserie-de-bel-air-la-bergere/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/87-saint-bonnet-de-bellac/a/cafeteria/erp/brasserie-de-bel-air-la-bergere/"
+   ],
+   "extrait": "« Entrée de plain pied »"
+  },
+  {
+   "n": "Brasserie La Bonlohi",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "toilettes": "aucune",
+     "source": "https://acceslibre.beta.gouv.fr/app/88-gerardmer/a/cafeteria/erp/brasserie-la-bonlohi/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/88-gerardmer/a/cafeteria/erp/brasserie-la-bonlohi/"
+   ],
+   "extrait": "« Entrée de plain pied » ; « Pas de toilettes »"
+  },
+  {
+   "n": "Brasserie La Fouillotte",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "toilettes": "adaptees",
+     "source": "https://acceslibre.beta.gouv.fr/app/88-epinal/a/cafeteria/erp/brasserie-la-fouillotte/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/88-epinal/a/cafeteria/erp/brasserie-la-fouillotte/"
+   ],
+   "extrait": "« Entrée de plain pied » ; « Toilettes adaptées »"
+  },
+  {
+   "n": "Brasserie La Gérômoise",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "toilettes": "adaptees",
+     "source": "https://acceslibre.beta.gouv.fr/app/88-gerardmer/a/cafeteria/erp/la-geromoise/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/88-gerardmer/a/cafeteria/erp/la-geromoise/"
+   ],
+   "extrait": "« Entrée de plain pied » ; « Toilettes adaptées »"
+  },
+  {
+   "n": "Brasserie du Pays des Lacs",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "source": "https://acceslibre.beta.gouv.fr/app/88-celles-sur-plaine/a/cafeteria/erp/brasserie-distillerie-du-pays-des-lacs/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/88-celles-sur-plaine/a/cafeteria/erp/brasserie-distillerie-du-pays-des-lacs/"
+   ],
+   "extrait": "« Entrée de plain pied »"
+  },
+  {
+   "n": "L'Opercule",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "toilettes": "aucune",
+     "source": "https://acceslibre.beta.gouv.fr/app/88-senones/a/cafeteria/erp/lopercule/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/88-senones/a/cafeteria/erp/lopercule/"
+   ],
+   "extrait": "« Entrée de plain pied » ; « Pas de toilettes »"
+  },
+  {
+   "n": "La Brass'Potes",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "toilettes": "adaptees",
+     "source": "https://acceslibre.beta.gouv.fr/app/88-laveline-devant-bruyeres/a/cafeteria/erp/la-brasspotes/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/88-laveline-devant-bruyeres/a/cafeteria/erp/la-brasspotes/"
+   ],
+   "extrait": "« Entrée de plain pied » ; « Toilettes adaptées »"
+  },
+  {
+   "n": "La Brasserie des Buissons",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "source": "https://acceslibre.beta.gouv.fr/app/88-rupt-sur-moselle/a/cafeteria/erp/la-brasserie-des-buissons/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/88-rupt-sur-moselle/a/cafeteria/erp/la-brasserie-des-buissons/"
+   ],
+   "extrait": "« Entrée de plain pied »"
+  },
+  {
+   "n": "Bières de la Colline",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "source": "https://acceslibre.beta.gouv.fr/app/89-vezelay/a/cafeteria/erp/brasserie-bieres-de-la-colline/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/89-vezelay/a/cafeteria/erp/brasserie-bieres-de-la-colline/"
+   ],
+   "extrait": "« Entrée de plain pied »"
+  },
+  {
+   "n": "Brasserie Larché",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "source": "https://acceslibre.beta.gouv.fr/app/89-sens/a/cafeteria/erp/brasserie-larche/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/89-sens/a/cafeteria/erp/brasserie-larche/"
+   ],
+   "extrait": "« Entrée de plain pied »"
+  },
+  {
+   "n": "Fayyar",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "source": "https://acceslibre.beta.gouv.fr/app/89-saint-bris-le-vineux/a/cafeteria/erp/fayyar/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/89-saint-bris-le-vineux/a/cafeteria/erp/fayyar/"
+   ],
+   "extrait": "« Entrée de plain pied »"
+  },
+  {
+   "n": "Brasserie Outland",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "source": "https://acceslibre.beta.gouv.fr/app/94-fontenay-sous-bois/a/cafeteria/erp/brasserie-outland/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/94-fontenay-sous-bois/a/cafeteria/erp/brasserie-outland/"
+   ],
+   "extrait": "« Entrée de plain pied »"
+  },
+  {
+   "n": "L'Alfortvillaise",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "source": "https://acceslibre.beta.gouv.fr/app/94-alfortville/a/cafeteria/erp/lalfortvillaise/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/94-alfortville/a/cafeteria/erp/lalfortvillaise/"
+   ],
+   "extrait": "« Entrée de plain pied »"
+  },
+  {
+   "n": "Brasserie d'Orville",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "toilettes": "adaptees",
+     "source": "https://acceslibre.beta.gouv.fr/app/95-louvres/a/restaurant/erp/brasserie-dorville/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/95-louvres/a/restaurant/erp/brasserie-dorville/"
+   ],
+   "extrait": "« Entrée de plain pied » ; « Toilettes adaptées »"
+  },
+  {
+   "n": "Ferme Brasserie du Vexin",
+   "changements": {
+    "acces": {
+     "entree": "plain-pied",
+     "source": "https://acceslibre.beta.gouv.fr/app/95-themericourt/a/cafeteria/erp/ferme-brasserie-du-vexin/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/95-themericourt/a/cafeteria/erp/ferme-brasserie-du-vexin/"
+   ],
+   "extrait": "« Entrée de plain pied »"
+  },
+  {
+   "n": "Terrabière",
+   "changements": {
+    "acces": {
+     "entree": "marches",
+     "marches": 1,
+     "rampe": true,
+     "toilettes": "adaptees",
+     "source": "https://acceslibre.beta.gouv.fr/app/95-deuil-la-barre/a/cafeteria/erp/terrabiere/",
+     "verifieLe": "2026-12-27"
+    }
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://acceslibre.beta.gouv.fr/app/95-deuil-la-barre/a/cafeteria/erp/terrabiere/"
+   ],
+   "extrait": "« Présence de 1 marche » ; « Présence d'une rampe » ; « Toilettes adaptées »"
+  }
+ ]
+}
