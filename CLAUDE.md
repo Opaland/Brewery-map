@@ -51,6 +51,7 @@ est dans `docs/SPRINTS.md` (un paragraphe par sprint), `CHANGELOG.md`,
 - Dérouler `docs/LIVRAISON.md` sur un vrai téléphone (#58).
 - Ce que disent « ouvert » et « sous réserve » (questions de #551 et #552) ;
   les retraits (3 Mâts #447, doublon Sagesse / Dam Bière).
+- Réunir les champs de la commune et de la recherche en un seul (#344) ?
 - Les questions marquées « Question à Cédric » dans `BACKLOG.md`.
 
 **Suites**
