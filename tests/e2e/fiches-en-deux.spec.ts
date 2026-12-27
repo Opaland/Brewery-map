@@ -2,7 +2,7 @@ import { type Page } from '@playwright/test'
 import { attendreGarde } from './garde'
 import { expect, test } from './position'
 import { ORDRE_CATEGORIES } from '../../src/core/categories'
-import { ouvrirFiltres, sansTuiles, versLeCarnet } from './reseau'
+import { ouvrirFiltres, sansTuiles, versLeCarnet, toucherDepart } from './reseau'
 
 /**
  * S294 : les fiches en deux temps. Celles d'Auvergne-Rhône-Alpes sont dans
@@ -182,7 +182,7 @@ test('« Autour de moi » à Lyon et à Brest : les mêmes fichiers demandés au
       if (u.host === 'localhost:4317') vues.push(u.pathname + u.search)
     })
     await page.goto('/')
-    await page.getByTestId('autour-de-moi').click()
+    await toucherDepart(page, 'autour-de-moi')
     await expect(page.locator('button.ligne').first()).toBeVisible()
     await expect(page.getByTestId('compte')).not.toContainText('Chargement')
     await page.waitForLoadState('networkidle')

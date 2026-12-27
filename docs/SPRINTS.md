@@ -3579,6 +3579,10 @@ Un marqueur ne disait sa catégorie que par sa couleur. Il porte maintenant un p
 
 `outils/captures.ts` va à la carte par la barre du bas ; captures, parcours animé (qui finit sur la carte) et `public/og.jpg` refaits. Le README montre aussi l'écran d'ordinateur.
 
+## S640 — Une aide en un seul endroit *(27/12, #345)*
+
+« Aide » dans l'en-tête ouvre un panneau de six entrées ; trois liens y mènent depuis la question qu'on se pose. Le pavé de confidentialité quitte le bloc du départ, le pied de page s'allège. Hors du premier écran, gardée pour servir sans connexion.
+
 ## S501 — Fermé un jour férié, quand la source le dit *(27/12, #298, #450)*
 
 Une remarque « fermé les jours fériés » ou « fermé le 25 décembre » ferme la brasserie ces jours-là dans la liste, « Quand ? », la fiche et la tournée (`ferieFerme`, `src/core/horaires.ts`) ; la prochaine ouverture les saute, et donne sa date au-delà d'une semaine. Une remarque qui ne dit que cela ne met plus les autres jours « sous réserve ». Des formes écrites d'avance, vérifiées sur toutes les remarques de `data/`, qui reste intact.
@@ -3677,6 +3681,10 @@ Lot `curation/s577-fetes.json`, trois lignes : Vézère, VOL 56, Kamris. Une fer
 ## S641 — La sonde de la page publiée tourne aussi avant *(27/12)*
 
 Raté du 27/12 : la barre du bas (#520) a déplacé la carte dans son écran ; la sonde la cherchait encore dans la liste. Elle ne tournait qu'après publication, donc la porte était verte et `main` a rougi. Elle tourne maintenant aussi contre le `dist/` local. Deux tests au doigt, faits par un outil propre à Chromium, ne rougissent plus Firefox et WebKit.
+
+## S642 — Un départ choisi tient sur une ligne *(27/12, #341)*
+
+Le bloc du départ passe de 234 à 76 px au plus une fois le choix fait. « Autour de moi » demande alors deux touchers au lieu d'un ; la première visite et le retour d'une position ne changent pas.
 
 ## S624 — Un jour ouvert sans heures se dit ouvert *(27/12, #484)*
 

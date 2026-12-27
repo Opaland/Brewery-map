@@ -59,7 +59,7 @@ const CSS = readFileSync('src/index.css', 'utf8')
 const variables = (corps: string) =>
   Object.fromEntries([...corps.matchAll(/(--[a-z0-9-]+)\s*:\s*(#[0-9a-f]{6})/gi)].map((m) => [m[1], m[2]]))
 
-const SUR_CARTE = variables(/\.carte, \.legende-carte \{([^}]*)\}/.exec(CSS)?.[1] ?? '')
+const SUR_CARTE = variables(/\.carte, \.legende-carte, \.aide-categories \{([^}]*)\}/.exec(CSS)?.[1] ?? '')
 /** Le premier `:root`, celui du thème clair, qui définit les catégories. */
 const CLAIR = variables(/:root \{([^}]*--cat-1[^}]*)\}/.exec(CSS)?.[1] ?? '')
 

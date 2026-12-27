@@ -1,3 +1,5 @@
+import { ouvrirAide } from './ouvrirAide'
+import { AideDifferee } from './AideDifferee'
 import { flushSync } from 'react-dom'
 import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { useCarnetEntreOnglets, useConnexion, useHauteurBarre, useHauteurEcrans, useListeApresFiltre, useMinute } from './crochets'
@@ -60,7 +62,7 @@ import { communeCommencePar, type CommuneIndexee } from './core/communes'
 import { communesDeFrance } from './communesFrance'
 import { lienTournee, ordonnerTournee } from './core/tournee'
 import { distanceKm, formaterDistance } from './core/distance'
-import { lienAjout, SANS_COMPTE, SUITE_SIGNALEMENT } from './core/signalement'
+import { lienAjout } from './core/signalement'
 import type { Brasserie, Categorie } from './core/schema'
 import { CarteDifferee } from './CarteDifferee'
 import { FiltreType } from './FiltreType'
@@ -757,7 +759,7 @@ export function App({
     setTexte('')
     // Tout de suite, depuis le milieu des fiches de la commune : la liste
     // change au geste. Puis le point de la liste des communes de France,
-    // comme « Une commune », si son fichier vient ET si ce départ est encore
+    // comme par le champ de la commune, si son fichier vient ET si ce départ est encore
     // celui-là : une réponse tardive n'écrase pas un geste fait entre-temps
     // (revue adverse S441 ; même règle que la localisation, S21).
     partirDeLa(origineDeCommune(c))
@@ -1405,6 +1407,17 @@ export function App({
           <h1>Mousse de Poche</h1>
         </div>
         <p className="sous-titre">{t('Les brasseries artisanales autour de vous, et ce qu’on peut y faire.')}</p>
+        <button
+          type="button"
+          className="bouton-aide"
+          aria-haspopup="dialog"
+          onClick={() => {
+            ouvrirAide()
+          }}
+          data-testid="ouvrir-aide"
+        >
+          {t('Aide')}
+        </button>
         <Installer />
       </header>
 
@@ -1740,6 +1753,16 @@ export function App({
 
             <fieldset className="categories">
               <legend>{t('Ce qu’on peut y faire')}</legend>
+              <button
+                type="button"
+                className="lien-bouton"
+                onClick={() => {
+                  ouvrirAide('categories')
+                }}
+                data-testid="voir-categories"
+              >
+                {t('Que veulent dire ces mots ?')}
+              </button>
               {/* Deux raccourcis (S400, #347) : un geste au lieu de décocher
                   trois cases. Leur contenu vient des noms des catégories. */}
               <div className="raccourcis-categories">
@@ -2093,6 +2116,7 @@ export function App({
           </Suspense>
         </LimiteDeChargement>
       )}
+      <AideDifferee />
       <footer className="pied">
         {/* Le thème au choix (S45) : gardé avec les réglages. */}
         <fieldset className="theme-choix" data-testid="theme">
@@ -2137,9 +2161,6 @@ export function App({
             ? t('Prête pour une utilisation hors connexion sur cet appareil : fiches, liste, recherche de commune et carte déjà vue.')
             : t('Pas encore prête hors connexion : gardez la page ouverte un moment avec du réseau.')}
         </p>
-        <p>
-          {t('Distances à vol d’oiseau, depuis le point de chaque fiche. Sauf adresse vérifiée, ce point n’est pas l’adresse et peut en être à plusieurs kilomètres ; pour les fiches d’OpenStreetMap, c’est le point de la carte.')}
-        </p>
         <p data-testid="sources-fiches">
           {t('Fiches vérifiées : Mousse de Poche, licence ODbL 1.0 ; chaque fiche dit d’où elle vient.')}
         </p>
@@ -2155,16 +2176,22 @@ export function App({
         <p data-testid="mention-alcool">
           {t('L’abus d’alcool est dangereux pour la santé, à consommer avec modération.')}
         </p>
-        <p data-testid="signaler-erreur-aide">
-          {t('Une erreur sur une fiche ? Ouvrez-la dans la liste, puis, tout en bas, « D’où vient cette fiche, la signaler, l’imprimer ».')}
-        </p>
         <p data-testid="signaler-absente">
           {t('Une brasserie manque ?')}{' '}
           <LienExterne href={lienAjout()}>
             {t('La signaler')}
           </LienExterne>{' '}
-          {t('(sur GitHub, compte gratuit nécessaire, signalement public).')} {t(SANS_COMPTE)}{' '}
-          {t(SUITE_SIGNALEMENT)}
+          {t('(sur GitHub, compte gratuit nécessaire, signalement public).')}{' '}
+          <button
+            type="button"
+            className="lien-bouton"
+            onClick={() => {
+              ouvrirAide('corriger')
+            }}
+            data-testid="voir-corriger"
+          >
+            {t('Corriger une fiche')}
+          </button>
         </p>
         <p className="pied-lien">
           {/* S432 : des pages lisibles sans JavaScript, en français. Le lien que suit un moteur de recherche. */}

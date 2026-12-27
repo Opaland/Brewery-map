@@ -1,6 +1,6 @@
 import { expect, test } from './position'
 import { lireGarde } from './garde'
-import { sansTuiles } from './reseau'
+import { sansTuiles, toucherDepart } from './reseau'
 
 /**
  * S441, Chloé (Lille, géolocalisation refusée) : sa commune se choisit là
@@ -46,7 +46,7 @@ test('« Lille » tapé dans la recherche : un geste pour en partir (CA2, CA5)',
   // Le reste vient de la page elle-même (le code de la carte peut arriver à ce moment) : aucune adresse n'a de paramètre.
   expect(apres.filter((u) => new URL(u).search !== '')).toEqual([])
   expect(apres.filter((u) => /lille/i.test(u))).toEqual([])
-  // Le point est celui de la liste des communes : le même que par « Une commune ».
+  // Le point est celui de la liste des communes : le même que par le champ de la commune.
   const communes = (await (await page.request.get('/communes/59.json')).json()) as [string, number, number][]
   const lille = communes.find(([nom]) => nom === 'Lille')
   expect(lille).toBeDefined()
@@ -96,7 +96,7 @@ test('la réponse tardive du fichier des communes n’écrase pas un geste fait 
   await page.getByTestId('partir-de').click()
   // Le départ change au geste, sans attendre le fichier.
   await expect(page.getByTestId('depart').locator('legend')).toContainText('Point de départ : Lille (59)')
-  await page.getByTestId('autre-depart').click()
+  await toucherDepart(page, 'autre-depart')
   await expect(page.getByTestId('depart').locator('legend')).toHaveText('Par où commencer ?')
   const reponse = page.waitForResponse('**/communes/59.json')
   lacher()
@@ -111,7 +111,7 @@ test.describe('position refusée', () => {
 
   test('« Partir de Lille » efface le message de refus (CA9)', async ({ page }) => {
     await page.goto('/')
-    await page.getByTestId('autour-de-moi').click()
+    await toucherDepart(page, 'autour-de-moi')
     await expect(page.getByTestId('localisation-erreur')).toBeVisible()
     await page.getByTestId('recherche').fill('Lille')
     await page.getByTestId('partir-de').click()

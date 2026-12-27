@@ -31,7 +31,7 @@ export const POLITIQUE = [
 
 /**
  * Le nom, tel que le dit le texte « Ce qui part sur le réseau »
- * (`PointDeDepart.tsx`), de chaque service tiers de la politique (S273).
+ * (l'aide, `Aide.tsx`), de chaque service tiers de la politique (S273).
  * Un hôte ajouté à `POLITIQUE` sans nom, ou dont le nom manque au texte,
  * fait échouer `tests/composants/transparence.test.tsx`.
  */

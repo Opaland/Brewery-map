@@ -1,7 +1,7 @@
 import type { Locator } from '@playwright/test'
 import { expect, test } from './position'
 import { attendreGarde, lireGarde } from './garde'
-import { attendreSuite, sansTuiles, versLaCarte, versLaListe } from './reseau'
+import { attendreSuite, sansTuiles, versLaCarte, versLaListe, toucherDepart } from './reseau'
 
 /**
  * S488 (choix de Cédric du 26/12 : « « Par où commencer ? » seul ») : sans
@@ -33,7 +33,7 @@ test('première visite : « Par où commencer ? » seul, sans liste, carte ni co
     await expect.poll(() => peint(page.getByTestId(id)), id).toBe(true)
   }
   await expect(page.getByTestId('partir-de-brignais')).toHaveText('Partir de Brignais (69)')
-  for (const id of ['liste', 'carte', 'carte-en-attente', 'compte', 'plus-de-filtres', 'rayon', 'barre-ecrans', 'depart-une-commune', 'autre-depart']) {
+  for (const id of ['liste', 'carte', 'carte-en-attente', 'compte', 'plus-de-filtres', 'rayon', 'barre-ecrans', 'changer-depart', 'autre-depart']) {
     await expect(page.getByTestId(id), id).toHaveCount(0)
   }
   await expect(page.locator('button.ligne')).toHaveCount(0)
@@ -118,7 +118,7 @@ test('après la première visite, la barre du compte est suivie comme après un 
   await versLaCarte(page)
   await versLaListe(page)
   // Un départ effacé puis repris : la barre est un autre nœud, suivi aussi.
-  await page.getByTestId('autre-depart').click()
+  await toucherDepart(page, 'autre-depart')
   await expect.poll(marge).toBe('')
   await page.getByTestId('partir-de-brignais').click()
   await expect.poll(marge).toMatch(/^[1-9]\d*px$/)
@@ -130,7 +130,7 @@ test.describe('des favoris sans départ choisi', () => {
     await page.getByTestId('partir-de-brignais').click()
     await page.locator('button.ligne').first().click()
     await page.getByTestId('bouton-favori').click()
-    await page.getByTestId('autre-depart').click()
+    await toucherDepart(page, 'autre-depart')
     await attendreGarde(page, { depart: { type: 'brignais' } })
     await page.reload()
     await expect(page.getByTestId('liste')).toHaveCount(0)
@@ -157,7 +157,7 @@ test('« Effacer ce départ » ramène à « Par où commencer ? », le focus su
   await page.goto('/')
   await page.getByTestId('partir-de-brignais').click()
   await expect(page.getByTestId('liste')).toBeVisible()
-  await page.getByTestId('autre-depart').click()
+  await toucherDepart(page, 'autre-depart')
   await expect(page.getByTestId('depart').locator('legend')).toHaveText('Par où commencer ?')
   await expect(page.getByTestId('liste')).toHaveCount(0)
   await expect(page.getByTestId('compte')).toHaveCount(0)
@@ -165,13 +165,13 @@ test('« Effacer ce départ » ramène à « Par où commencer ? », le focus su
   await attendreGarde(page, { depart: { type: 'brignais' } })
 })
 
-test('une commune choisie depuis « Par où commencer ? » : la liste, le focus sur « Une commune »', async ({ page }) => {
+test('une commune choisie depuis « Par où commencer ? » : la liste, le focus sur « Changer »', async ({ page }) => {
   await page.goto('/')
   await page.getByTestId('commune-depart').fill('Lille')
   await page.getByRole('option', { name: 'Lille (59)', exact: true }).click()
   await expect(page.getByTestId('depart').locator('legend')).toHaveText('Point de départ : Lille (59)')
   await expect(page.getByTestId('compte')).toContainText('km de Lille (59)')
-  await expect(page.getByTestId('depart-une-commune')).toBeFocused()
+  await expect(page.getByTestId('changer-depart')).toBeFocused()
 })
 
 test('sans départ, la carte d’une recherche n’a pas de repère de départ', async ({ page }) => {

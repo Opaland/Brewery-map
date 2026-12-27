@@ -63,6 +63,8 @@ describe('S463 : les allures de bouton', () => {
       // état « écran montré ».
       '.barre-ecrans button',
       ".barre-ecrans button[aria-current='page']",
+      // Sur téléphone, « Aide » (S640) prend l'allure du lien : la rangée n'a pas la place d'une pilule.
+      '.entete .bouton-aide',
     ])
   })
 
