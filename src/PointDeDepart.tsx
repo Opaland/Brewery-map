@@ -3,7 +3,7 @@ import { t } from './i18n'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { ChoixCommune } from './ChoixCommune'
 import { communeLaPlusProche } from './core/communes'
-import { libelleOrigine, ORIGINE_DEFAUT, sansDepart, type Origine } from './core/origine'
+import { libelleOrigine, ORIGINE_DEFAUT, sansDepart, type Origine, origineDeCommuneFrance } from './core/origine'
 import { communesDeFrance } from './communesFrance'
 import { avertissementPrecision, localiser } from './localisation'
 
@@ -275,8 +275,8 @@ export function PointDeDepart({ origine, onChange, departement, relocaliser = fa
             depuisPosition={origine.type === 'position'}
             sansDepart={rienChoisi}
             suggestion={suggestion}
-            onChoisir={([nom, dep, lat, lon]) => {
-              changer({ type: 'commune', cle: `${nom}|${dep}`, nom, point: { lat, lon } })
+            onChoisir={(c) => {
+              changer(origineDeCommuneFrance(c))
               // Le bloc se replie ; le focus revient au bouton qui l'ouvre,
               // plutôt que de tomber en haut de la page.
               replier()
