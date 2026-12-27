@@ -3566,3 +3566,7 @@ Un verre, une bouteille, les deux, « ? », un tiret ou une croix dans chaque ma
 ## S607 — Les pages publiques avec la lettre de l'application *(27/12, #470)*
 
 Fraunces dans les titres des pages que lisent les moteurs de recherche : le fichier même de l'application, nommé par une feuille écrite au build. Aucun script, aucun hôte tiers.
+
+## S608 — « Nice » ne ramène plus Denicé *(27/12, #294)*
+
+Dans une commune, le texte tapé commence un mot. Douze villes ramenaient des intrus, dont Rennes et Nice.

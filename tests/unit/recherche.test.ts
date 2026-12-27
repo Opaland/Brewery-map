@@ -122,6 +122,23 @@ describe('rechercher — formes courantes d’un nom', () => {
     expect(noms('ninkasi st etienne')).toEqual(['Ninkasi Saint-Étienne'])
   })
 
+  it('S608 : dans une commune, le texte commence un mot (Nice n’est pas Denicé)', () => {
+    const denice = avec("L'Affoleuse", 'Denicé')
+    const varennes = avec('Brasserie Kura', 'Varennes-sous-Dun')
+    const malt = avec('Archimalt', 'Soucieu-en-Jarrest')
+    const hay = avec('Exemple', "L'Haÿ-les-Roses")
+    const trouves = (texte: string) => rechercher([denice, varennes, malt, stephanoise, hay], { ...base, texte }).map((r) => r.brasserie.n)
+    expect(trouves('nice')).toEqual([])
+    expect(trouves('rennes')).toEqual([])
+    expect(trouves('denic')).toEqual(["L'Affoleuse"])
+    expect(trouves('jarrest')).toEqual(['Archimalt'])
+    expect(trouves('etienne')).toEqual(['Brasserie Stéphanoise'])
+    expect(trouves('hay')).toEqual(['Exemple'])
+    expect(trouves("l'hay")).toEqual(['Exemple'])
+    // Dans un nom, un morceau de mot suffit encore.
+    expect(trouves('malt')).toEqual(['Archimalt'])
+  })
+
   it('un nom à apostrophe se trouve aussi collé', () => {
     expect(noms('brassin')).toEqual(["Le Brass'in"])
     expect(noms("brass'in")).toEqual(["Le Brass'in"])

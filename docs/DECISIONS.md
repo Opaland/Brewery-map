@@ -461,3 +461,4 @@ Lu ainsi : jusqu'au 27/12 à 18 h, les décisions de produit, de texte et de des
 | Une faute de frappe (S605, #465) | Le nom le plus proche se propose, il ne s'applique pas | Une recherche tolérante partout (« ours » trouverait « tours ») | S605 |
 | Un numéro lu sur un office (S606, #257) | Une phrase près du bouton « Appeler » | Un mot dans la provenance, repliée ; rien | S606 |
 | La police des pages publiques (S607, #470) | Fraunces pour les titres seulement (37 ko, déjà ceux de l'application) | Inter aussi (48 ko de plus) | S607 |
+| Chercher une ville (S608, #294) | Dans la commune, le texte commence un mot ; dans un nom, un morceau suffit | Un seuil de lettres, un tri par pertinence | S608 |

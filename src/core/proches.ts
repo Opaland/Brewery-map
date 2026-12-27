@@ -1,4 +1,4 @@
-import { APOSTROPHES, cible, motsCherches, normaliser, trouve } from './recherche'
+import { APOSTROPHES, motsCherches, normaliser, repondAuxMots } from './recherche'
 
 /**
  * « Chercher « ninkasi » » (S605, #465) : après une faute de frappe, le texte le
@@ -46,7 +46,7 @@ export function texteProche(brasseries: readonly Nommee[], texte: string): strin
   let change = false
   const corriges: string[] = []
   for (const mot of mots) {
-    if (connus.some((c) => c.includes(mot))) {
+    if (brasseries.some((b) => repondAuxMots(b, [mot]))) {
       corriges.push(mot)
       continue
     }
@@ -64,10 +64,7 @@ export function texteProche(brasseries: readonly Nommee[], texte: string): strin
   }
   if (!change) return undefined
   // La règle même de la recherche (« st » y vaut « saint »), pas une copie.
-  const trouvees = brasseries.filter((b) => {
-    const ou = cible(b)
-    return corriges.every((m) => trouve(ou, m))
-  })
+  const trouvees = brasseries.filter((b) => repondAuxMots(b, corriges))
   const [seule] = trouvees
   if (seule === undefined) return undefined
   // Une seule brasserie, et les mots sont dans son nom : son nom, tel qu'il s'écrit.

@@ -112,20 +112,26 @@ export const APOSTROPHES = /['’]/gu
 export const ABREVIATIONS: Readonly<Record<string, string>> = { st: 'saint', ste: 'sainte' }
 
 /**
- * Le texte où chercher : la forme normale, plus la forme où les apostrophes
- * sont collées (« Le Brass'in » se trouve par « brassin » comme par
- * « brass in »). Revue adverse du 15/10.
+ * La forme normale, plus celle où les apostrophes sont collées (« Le
+ * Brass'in » se trouve par « brassin » comme par « brass in » ; revue
+ * adverse du 15/10). Une espace en tête : « commence un mot » s'y lit.
  */
-export function cible(brasserie: Pick<Brasserie, 'n' | 'c'>): string {
-  const brut = `${brasserie.n} ${brasserie.c}`
-  return `${normaliser(brut)} ${normaliser(brut.replace(APOSTROPHES, ''))}`
-}
+const formes = (brut: string): string => ` ${normaliser(brut)} ${normaliser(brut.replace(APOSTROPHES, ''))}`
 
-/** Un mot tapé est trouvé tel quel, ou par sa forme développée (« st » → « saint »). */
-export function trouve(texte: string, mot: string): boolean {
-  if (texte.includes(mot)) return true
-  const developpe = ABREVIATIONS[mot]
-  return developpe !== undefined && texte.includes(developpe)
+/**
+ * La brasserie répond-elle à tous les mots tapés ? Dans son nom, un morceau de
+ * mot suffit (« malt » trouve Archimalt). Dans sa commune, le texte commence
+ * un mot (S608, #294) : « nice » trouvait Denicé, et « rennes » Varennes. Un
+ * mot vaut tel quel, ou par sa forme développée (« st » → « saint »).
+ */
+export function repondAuxMots(brasserie: Pick<Brasserie, 'n' | 'c'>, mots: readonly string[]): boolean {
+  const nom = formes(brasserie.n)
+  const commune = formes(brasserie.c)
+  const trouve = (mot: string) => nom.includes(mot) || commune.includes(` ${mot}`)
+  return mots.every((mot) => {
+    const developpe = ABREVIATIONS[mot]
+    return trouve(mot) || (developpe !== undefined && trouve(developpe))
+  })
 }
 
 /**
@@ -151,7 +157,7 @@ export function rechercherPartout(criteres: Pick<Criteres, 'texte' | 'departemen
  * Les mots tapés, sous forme comparable. Une ponctuation seule n'en donne
  * aucun : elle ne cherche rien et ne lève pas le rayon (revue globale S22).
  * L'apostrophe tapée est collée : « brass'in » cherche « brassin », que
- * `cible` contient. La séparer en ferait un mot « in » trouvé partout.
+ * `repondAuxMots` lit. La séparer en ferait un mot « in » trouvé partout.
  */
 export function motsCherches(texte: string): string[] {
   return normaliser(texte.replace(APOSTROPHES, ''))
@@ -356,10 +362,7 @@ function raisonsAvecMots(brasserie: Brasserie, criteres: Criteres, mots: readonl
   // Fermée (décision #35) : hors de la liste, sauf cherchée par son nom, ou
   // dans le carnet (S350), avec son étiquette.
   if (!enActivite(brasserie) && mots.length === 0 && criteres.carnet === undefined) raisons.push({ type: 'fermee' })
-  if (mots.length > 0) {
-    const texte = cible(brasserie)
-    if (!mots.every((mot) => trouve(texte, mot))) raisons.push({ type: 'texte' })
-  }
+  if (!repondAuxMots(brasserie, mots)) raisons.push({ type: 'texte' })
   // Sans départ (S488), aucun rayon : il n'y a rien d'où le compter.
   if (criteres.origine !== undefined && !rechercherPartout(criteres)) {
     const d = distanceKm(criteres.origine, brasserie)
