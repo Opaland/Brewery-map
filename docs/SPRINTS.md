@@ -3527,6 +3527,18 @@ Six défauts bas des revues de S495. Le plus utile : le second toucher d'un doub
 
 Un marqueur ne disait sa catégorie que par sa couleur. Il porte maintenant un pictogramme blanc (4,5:1 au moins sur chaque couleur), le même que la légende ; un groupe devient un carré arrondi, à la place d'un rond proche d'« À confirmer » (#471). Marqueurs de 24 à 26 px. Écarté : l'anneau creux pour « À confirmer », qui se lisait comme le point de départ.
 
+## S565 — Sur ordinateur, trois zones *(27/12, #346)*
+
+À 1280 × 800, les filtres prenaient tout le premier écran : une brasserie visible, 100 px de carte. Dès que la page fait 60 em, les filtres sont à gauche avec leur propre défilement, la liste au milieu, la carte à droite, collée, avec sa légende. En dessous, et à 200 % de texte, la disposition d'avant. Un filtre changé au milieu de la liste la ramène à son début. Écarté : une liste dans sa propre boîte. Story : `docs/stories/S565.md`.
+
+## S566 — Le bord d'un avertissement se voit *(27/12, #471)*
+
+`--attention-bord` passe de 2,02:1 à 3,39:1 sur la page en thème clair ; le sombre ne change pas. Dernier point de #471.
+
+## S567 — Les captures montrent l'application d'aujourd'hui *(27/12, #494)*
+
+`outils/captures.ts` va à la carte par la barre du bas ; captures, parcours animé (qui finit sur la carte) et `public/og.jpg` refaits. Le README montre aussi l'écran d'ordinateur.
+
 ## S501 — Fermé un jour férié, quand la source le dit *(27/12, #298, #450)*
 
 Une remarque « fermé les jours fériés » ou « fermé le 25 décembre » ferme la brasserie ces jours-là dans la liste, « Quand ? », la fiche et la tournée (`ferieFerme`, `src/core/horaires.ts`) ; la prochaine ouverture les saute, et donne sa date au-delà d'une semaine. Une remarque qui ne dit que cela ne met plus les autres jours « sous réserve ». Des formes écrites d'avance, vérifiées sur toutes les remarques de `data/`, qui reste intact.
