@@ -1,4 +1,4 @@
-/** S561 — lire le téléphone d'une brasserie sur son propre site, sans agent. Règles pures ; l'outil est `outils/contacts-du-site.ts`. */
+/** S570 — lire le téléphone d'une brasserie sur son propre site, sans agent. Règles pures ; l'outil est `outils/contacts-du-site.ts`. */
 import { extraitSurLaPage, numeroSurLaPage } from '../src/core/curation'
 import { texteLisible } from './recontrole-regles'
 

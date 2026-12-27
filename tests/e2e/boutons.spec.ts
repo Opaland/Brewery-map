@@ -56,7 +56,7 @@ test('S463 (CA2) : les boutons principaux ont une seule allure, au cuivre', asyn
   // Une fiche dont la note cite un numéro : le bouton « Appeler » en bloc (S382).
   const rayon = page.getByTestId('rayon')
   await rayon.fill((await rayon.getAttribute('max')) ?? '')
-  // Lue dans `data/` : celle qui était écrite ici a reçu un téléphone vérifié (S561).
+  // Lue dans `data/` : celle qui était écrite ici a reçu un téléphone vérifié (S570).
   const fiches = JSON.parse(readFileSync('data/breweries.json', 'utf8')) as Brasserie[]
   const citee = fiches.find((b) => enActivite(b) && b.contact?.tel === undefined && numerosAppelables(b.note).length > 0)
   expect(citee, 'une fiche dont seule la note cite un numéro').toBeDefined()

@@ -1,0 +1,2726 @@
+{
+ "lot": "s571-horaires",
+ "propositions": [
+  {
+   "n": "Bulle's Not Dead (La Germoise)",
+   "changements": {
+    "horaires": [
+     {
+      "nature": "vente",
+      "mer": [
+       [
+        "10:00",
+        "12:00"
+       ],
+       [
+        "14:00",
+        "18:00"
+       ]
+      ],
+      "ven": [
+       [
+        "17:30",
+        "21:00"
+       ]
+      ],
+      "sam": [
+       [
+        "10:00",
+        "12:00"
+       ]
+      ],
+      "remarque": "Horaires d'ouverture de la brasserie, sans que la page nomme la vente ; les autres jours sur rendez-vous.",
+      "source": "https://www.lagermoise.fr/nos-horaires-douverture/",
+      "verifieLe": "2026-12-27"
+     }
+    ]
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://www.lagermoise.fr/nos-horaires-douverture/"
+   ],
+   "extrait": "Mercredi de 10h00 à midi et de 14h00 à 18h00 Vendredi de 17h30 à 21h00 – Possibilité de manger sur place avec Flamy Piza Samedi de 10h00 à midi Les autres jours ou visites , sur rendez-vous",
+   "choix": "La page ne nomme ni bar ni boutique : bloc « vente » (cat 2)."
+  },
+  {
+   "n": "Brasserie du Père Saint'Oy",
+   "changements": {
+    "horaires": [
+     {
+      "nature": "vente",
+      "lun": [
+       [
+        "08:30",
+        "18:00"
+       ]
+      ],
+      "mar": [
+       [
+        "08:30",
+        "18:00"
+       ]
+      ],
+      "mer": [
+       [
+        "08:30",
+        "18:00"
+       ]
+      ],
+      "jeu": [
+       [
+        "08:30",
+        "18:00"
+       ]
+      ],
+      "ven": [
+       [
+        "08:30",
+        "18:00"
+       ]
+      ],
+      "remarque": "Sur simple appel.",
+      "source": "https://www.lasaintoy.fr/contact-1",
+      "verifieLe": "2026-12-27"
+     }
+    ]
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://www.lasaintoy.fr/contact-1"
+   ],
+   "extrait": "Vente directe sur simple appel Du lundi au vendredi, de 8 h 30 à 18 h",
+   "choix": "Le samedi (visite et dégustation sur rendez-vous, saison estivale) n'est pas repris."
+  },
+  {
+   "n": "Brasserie du Jugement Dernier",
+   "changements": {
+    "horaires": [
+     {
+      "nature": "vente",
+      "lun": [
+       [
+        "17:00",
+        "19:30"
+       ]
+      ],
+      "mar": [
+       [
+        "17:00",
+        "19:30"
+       ]
+      ],
+      "mer": [
+       [
+        "17:00",
+        "19:30"
+       ]
+      ],
+      "jeu": [
+       [
+        "17:00",
+        "19:30"
+       ]
+      ],
+      "ven": [
+       [
+        "17:00",
+        "19:30"
+       ]
+      ],
+      "sam": [],
+      "dim": [],
+      "remarque": "Sur SMS.",
+      "source": "https://jugementdernier.beer/",
+      "verifieLe": "2026-12-27"
+     }
+    ]
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://jugementdernier.beer/"
+   ],
+   "extrait": "Boutique ouverte tous les jours sauf le week-end, de 17h À 19h30 sur sms"
+  },
+  {
+   "n": "La Serpentine",
+   "changements": {
+    "horaires": [
+     {
+      "nature": "vente",
+      "lun": [
+       [
+        "10:30",
+        "12:30"
+       ],
+       [
+        "16:00",
+        "18:30"
+       ]
+      ],
+      "mar": [
+       [
+        "10:30",
+        "12:30"
+       ],
+       [
+        "16:00",
+        "18:30"
+       ]
+      ],
+      "mer": [
+       [
+        "16:00",
+        "18:30"
+       ]
+      ],
+      "jeu": [
+       [
+        "10:30",
+        "12:30"
+       ],
+       [
+        "16:00",
+        "18:30"
+       ]
+      ],
+      "ven": [
+       [
+        "10:30",
+        "12:30"
+       ],
+       [
+        "16:00",
+        "18:30"
+       ]
+      ],
+      "source": "https://laserpentine.co/",
+      "verifieLe": "2026-12-27",
+      "remarque": "Horaires d'ouverture de la brasserie ; la page ne nomme pas la vente."
+     }
+    ]
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://laserpentine.co/"
+   ],
+   "extrait": "HORAIRES D'OUVERTURE : Lundi, Mardi, Jeudi et Vendredi : 10h30-12h30 / 16h00-18h30 Mercredi : 16h00-18h30",
+   "choix": "Le schema 09:00-17:00 tous les jours est ignoré (valeur par défaut)."
+  },
+  {
+   "n": "Brasserie du Cantou",
+   "changements": {
+    "horaires": [
+     {
+      "nature": "vente",
+      "lun": [
+       [
+        "10:00",
+        "17:00"
+       ]
+      ],
+      "mar": [
+       [
+        "10:00",
+        "17:00"
+       ]
+      ],
+      "mer": [
+       [
+        "10:00",
+        "17:00"
+       ]
+      ],
+      "jeu": [
+       [
+        "10:00",
+        "17:00"
+       ]
+      ],
+      "ven": [
+       [
+        "10:00",
+        "17:00"
+       ]
+      ],
+      "sam": [
+       [
+        "10:00",
+        "17:00"
+       ]
+      ],
+      "remarque": "Horaires d'ouverture de la brasserie ; la page ne nomme pas la vente.",
+      "source": "https://www.brasserieducantou.fr/fr/contacts",
+      "verifieLe": "2026-12-27"
+     }
+    ],
+    "note": "Brasserie de l'Aubrac : on y vient pour acheter, visiter et déguster, d'après son site ; visites et dégustations sur réservation, d'après l'office de tourisme d'Occitanie."
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://www.brasserieducantou.fr/fr/contacts"
+   ],
+   "extrait": "Horaires d'accueil: Lundi au Samedi - 10h à 17h",
+   "choix": "« Accueil » sans mention de bar : bloc « vente » (cat 2)."
+  },
+  {
+   "n": "Brasserie d'Olt",
+   "changements": {
+    "horaires": [
+     {
+      "nature": "vente",
+      "lun": [
+       [
+        "08:30",
+        "12:00"
+       ],
+       [
+        "13:30",
+        "17:00"
+       ]
+      ],
+      "mar": [
+       [
+        "08:30",
+        "12:00"
+       ],
+       [
+        "13:30",
+        "17:00"
+       ]
+      ],
+      "mer": [
+       [
+        "08:30",
+        "12:00"
+       ],
+       [
+        "13:30",
+        "17:00"
+       ]
+      ],
+      "jeu": [
+       [
+        "08:30",
+        "12:00"
+       ],
+       [
+        "13:30",
+        "17:00"
+       ]
+      ],
+      "ven": [
+       [
+        "08:30",
+        "12:00"
+       ],
+       [
+        "13:30",
+        "17:00"
+       ]
+      ],
+      "sam": [
+       [
+        "10:00",
+        "12:00"
+       ]
+      ],
+      "dim": [],
+      "source": "https://brasseriedolt.fr/contact/",
+      "verifieLe": "2026-12-27",
+      "remarque": "Fermée les jours fériés."
+     }
+    ]
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://brasseriedolt.fr/contact/"
+   ],
+   "extrait": "Toute l’année du lundi au vendredi, de 8H30 à 12H et de 13H30 à 17H, le samedi de 10H à 12H",
+   "choix": "Dimanche fermé d'après « Fermeture Dimanche » sur la même page."
+  },
+  {
+   "n": "La Camaraderie",
+   "changements": {
+    "horaires": [
+     {
+      "nature": "accueil",
+      "lun": [],
+      "mar": [
+       [
+        "10:00",
+        "00:00"
+       ]
+      ],
+      "mer": [
+       [
+        "10:00",
+        "00:00"
+       ]
+      ],
+      "jeu": [
+       [
+        "10:00",
+        "00:00"
+       ]
+      ],
+      "ven": [
+       [
+        "10:00",
+        "01:00"
+       ]
+      ],
+      "sam": [
+       [
+        "10:00",
+        "01:00"
+       ]
+      ],
+      "dim": [
+       [
+        "10:00",
+        "00:00"
+       ]
+      ],
+      "source": "https://www.lacamaraderie.net",
+      "verifieLe": "2026-12-27"
+     }
+    ]
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://www.lacamaraderie.net"
+   ],
+   "extrait": "Horaires Mardi – Jeudi · 10h – 00h Vendredi – Samedi · 10h – 01h Dimanche · 10h – 00h Lundi · Fermé",
+   "choix": "Cat 0 retenue car le passage nomme « Le bar » ; la page ne dit pas en toutes lettres qu'on y boit la bière brassée."
+  },
+  {
+   "n": "Trip-Hop",
+   "changements": {
+    "horaires": [
+     {
+      "nature": "accueil",
+      "mar": [
+       [
+        "16:00",
+        "22:00"
+       ]
+      ],
+      "mer": [
+       [
+        "16:00",
+        "22:00"
+       ]
+      ],
+      "jeu": [
+       [
+        "16:00",
+        "22:00"
+       ]
+      ],
+      "ven": [
+       [
+        "16:00",
+        "00:00"
+       ]
+      ],
+      "sam": [
+       [
+        "11:00",
+        "13:00"
+       ],
+       [
+        "16:00",
+        "22:00"
+       ]
+      ],
+      "source": "https://trip-hop.fr",
+      "verifieLe": "2026-12-27"
+     },
+     {
+      "nature": "vente",
+      "mar": [
+       [
+        "16:00",
+        "22:00"
+       ]
+      ],
+      "mer": [
+       [
+        "16:00",
+        "22:00"
+       ]
+      ],
+      "jeu": [
+       [
+        "16:00",
+        "22:00"
+       ]
+      ],
+      "ven": [
+       [
+        "16:00",
+        "00:00"
+       ]
+      ],
+      "sam": [
+       [
+        "11:00",
+        "13:00"
+       ],
+       [
+        "16:00",
+        "22:00"
+       ]
+      ],
+      "source": "https://trip-hop.fr",
+      "verifieLe": "2026-12-27"
+     }
+    ]
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://trip-hop.fr"
+   ],
+   "extrait": "du mardi au samedi aux horaires suivants : • Mardi, Mercredi et Jeudi de 16h00 à 22h00 • Vendredi de 16h00 à 00h • Samedi de 11h00 à 13h00 et 16h00 à 22h00",
+   "choix": "La page donne les mêmes heures à la boutique et au bar."
+  },
+  {
+   "n": "Brasserie 360",
+   "changements": {
+    "horaires": [
+     {
+      "nature": "accueil",
+      "lun": [],
+      "mar": [],
+      "mer": [
+       [
+        "11:00",
+        "19:00"
+       ]
+      ],
+      "jeu": [
+       [
+        "11:00",
+        "19:00"
+       ]
+      ],
+      "ven": [
+       [
+        "11:00",
+        "21:00"
+       ]
+      ],
+      "sam": [
+       [
+        "11:00",
+        "21:00"
+       ]
+      ],
+      "dim": [],
+      "periode": {
+       "du": "08-31",
+       "au": "07-06"
+      },
+      "source": "https://www.brasserie360.fr",
+      "verifieLe": "2026-12-27"
+     },
+     {
+      "nature": "accueil",
+      "lun": [
+       [
+        "14:00",
+        "21:00"
+       ]
+      ],
+      "mar": [
+       [
+        "11:00",
+        "21:00"
+       ]
+      ],
+      "mer": [
+       [
+        "11:00",
+        "21:00"
+       ]
+      ],
+      "jeu": [
+       [
+        "11:00",
+        "21:00"
+       ]
+      ],
+      "ven": [
+       [
+        "11:00",
+        "21:00"
+       ]
+      ],
+      "sam": [
+       [
+        "11:00",
+        "21:00"
+       ]
+      ],
+      "dim": [],
+      "periode": {
+       "du": "07-07",
+       "au": "08-30"
+      },
+      "source": "https://www.brasserie360.fr",
+      "verifieLe": "2026-12-27"
+     },
+     {
+      "nature": "vente",
+      "lun": [],
+      "mar": [],
+      "mer": [
+       [
+        "11:00",
+        "19:00"
+       ]
+      ],
+      "jeu": [
+       [
+        "11:00",
+        "19:00"
+       ]
+      ],
+      "ven": [
+       [
+        "11:00",
+        "21:00"
+       ]
+      ],
+      "sam": [
+       [
+        "11:00",
+        "21:00"
+       ]
+      ],
+      "dim": [],
+      "periode": {
+       "du": "08-31",
+       "au": "07-06"
+      },
+      "source": "https://www.brasserie360.fr",
+      "verifieLe": "2026-12-27"
+     },
+     {
+      "nature": "vente",
+      "lun": [
+       [
+        "14:00",
+        "21:00"
+       ]
+      ],
+      "mar": [
+       [
+        "11:00",
+        "21:00"
+       ]
+      ],
+      "mer": [
+       [
+        "11:00",
+        "21:00"
+       ]
+      ],
+      "jeu": [
+       [
+        "11:00",
+        "21:00"
+       ]
+      ],
+      "ven": [
+       [
+        "11:00",
+        "21:00"
+       ]
+      ],
+      "sam": [
+       [
+        "11:00",
+        "21:00"
+       ]
+      ],
+      "dim": [],
+      "periode": {
+       "du": "07-07",
+       "au": "08-30"
+      },
+      "source": "https://www.brasserie360.fr",
+      "verifieLe": "2026-12-27"
+     }
+    ]
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://www.brasserie360.fr"
+   ],
+   "extrait": "BAR-BOUTIQUE Mercredi & Jeudi : 11h-19h Vendredi & Samedi : 11h-21h ❌ Fermé lundi, mardi et dimanche",
+   "choix": "Été du 7 juillet au 30 août d'après la page ; les horaires sans date sont appliqués au reste de l'année."
+  },
+  {
+   "n": "Bières de Ré",
+   "changements": {
+    "horaires": [
+     {
+      "nature": "vente",
+      "lun": [
+       [
+        "10:00",
+        "12:30"
+       ],
+       [
+        "14:00",
+        "17:00"
+       ]
+      ],
+      "mar": [
+       [
+        "10:00",
+        "12:30"
+       ],
+       [
+        "14:00",
+        "17:00"
+       ]
+      ],
+      "mer": [
+       [
+        "10:00",
+        "12:30"
+       ],
+       [
+        "14:00",
+        "17:00"
+       ]
+      ],
+      "jeu": [
+       [
+        "10:00",
+        "12:30"
+       ],
+       [
+        "14:00",
+        "17:00"
+       ]
+      ],
+      "ven": [
+       [
+        "10:00",
+        "12:30"
+       ],
+       [
+        "14:00",
+        "17:00"
+       ]
+      ],
+      "dim": [],
+      "remarque": "Le samedi, seulement pendant les vacances scolaires.",
+      "periode": {
+       "du": "10-01",
+       "au": "12-31"
+      },
+      "source": "https://www.bieresdere.fr/contact/",
+      "verifieLe": "2026-12-27"
+     },
+     {
+      "nature": "vente",
+      "lun": [],
+      "mar": [],
+      "mer": [],
+      "jeu": [],
+      "ven": [],
+      "sam": [],
+      "dim": [],
+      "remarque": "Fermeture annuelle en janvier.",
+      "periode": {
+       "du": "01-01",
+       "au": "01-31"
+      },
+      "source": "https://www.bieresdere.fr/contact/",
+      "verifieLe": "2026-12-27"
+     },
+     {
+      "nature": "vente",
+      "lun": [
+       [
+        "10:00",
+        "12:30"
+       ],
+       [
+        "14:00",
+        "17:00"
+       ]
+      ],
+      "mar": [
+       [
+        "10:00",
+        "12:30"
+       ],
+       [
+        "14:00",
+        "17:00"
+       ]
+      ],
+      "mer": [
+       [
+        "10:00",
+        "12:30"
+       ],
+       [
+        "14:00",
+        "17:00"
+       ]
+      ],
+      "jeu": [
+       [
+        "10:00",
+        "12:30"
+       ],
+       [
+        "14:00",
+        "17:00"
+       ]
+      ],
+      "ven": [
+       [
+        "10:00",
+        "12:30"
+       ],
+       [
+        "14:00",
+        "17:00"
+       ]
+      ],
+      "dim": [],
+      "remarque": "Le samedi, seulement pendant les vacances scolaires.",
+      "periode": {
+       "du": "02-01",
+       "au": "03-31"
+      },
+      "source": "https://www.bieresdere.fr/contact/",
+      "verifieLe": "2026-12-27"
+     },
+     {
+      "nature": "vente",
+      "lun": [
+       [
+        "10:00",
+        "12:30"
+       ],
+       [
+        "14:00",
+        "18:30"
+       ]
+      ],
+      "mar": [
+       [
+        "10:00",
+        "12:30"
+       ],
+       [
+        "14:00",
+        "18:30"
+       ]
+      ],
+      "mer": [
+       [
+        "10:00",
+        "12:30"
+       ],
+       [
+        "14:00",
+        "18:30"
+       ]
+      ],
+      "jeu": [
+       [
+        "10:00",
+        "12:30"
+       ],
+       [
+        "14:00",
+        "18:30"
+       ]
+      ],
+      "ven": [
+       [
+        "10:00",
+        "12:30"
+       ],
+       [
+        "14:00",
+        "18:30"
+       ]
+      ],
+      "sam": [
+       [
+        "10:00",
+        "12:30"
+       ],
+       [
+        "14:00",
+        "18:30"
+       ]
+      ],
+      "dim": [],
+      "remarque": "Jusqu'à 19 h en juillet et août.",
+      "periode": {
+       "du": "04-01",
+       "au": "09-30"
+      },
+      "source": "https://www.bieresdere.fr/contact/",
+      "verifieLe": "2026-12-27"
+     }
+    ],
+    "note": "Brasserie artisanale de l'île de Ré avec boutique sur place, d'après son site. Dégustation non citée sur la page lue."
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://www.bieresdere.fr/contact/"
+   ],
+   "extrait": "En basse saison d’octobre à mars (Fermeture annuelle en Janvier) , du lundi au vendredi 10h/12h30 et 14h/17h.",
+   "choix": "Samedi de basse saison laissé absent (vacances scolaires seulement)."
+  },
+  {
+   "n": "Brasstillerie KanArFoll",
+   "changements": {
+    "horaires": [
+     {
+      "nature": "vente",
+      "lun": [
+       [
+        "10:00",
+        "12:00"
+       ],
+       [
+        "16:00",
+        "18:30"
+       ]
+      ],
+      "mar": [
+       [
+        "10:00",
+        "12:00"
+       ],
+       [
+        "16:00",
+        "18:30"
+       ]
+      ],
+      "mer": [
+       [
+        "10:00",
+        "12:00"
+       ],
+       [
+        "16:00",
+        "18:30"
+       ]
+      ],
+      "jeu": [
+       [
+        "10:00",
+        "12:00"
+       ],
+       [
+        "16:00",
+        "18:30"
+       ]
+      ],
+      "ven": [
+       [
+        "10:00",
+        "12:00"
+       ],
+       [
+        "16:00",
+        "18:30"
+       ]
+      ],
+      "source": "https://www.kanarfoll.com/",
+      "verifieLe": "2026-12-27"
+     }
+    ]
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://www.kanarfoll.com/"
+   ],
+   "extrait": "Heures d’ouverture de la boutique: Du Lundi au Vendredi de 10h à 12h et de 16h à 18h30"
+  },
+  {
+   "n": "Brasserie du Plateau",
+   "changements": {
+    "horaires": [
+     {
+      "nature": "vente",
+      "jeu": [
+       [
+        "10:00",
+        "12:00"
+       ],
+       [
+        "16:00",
+        "18:00"
+       ]
+      ],
+      "ven": [
+       [
+        "10:00",
+        "12:00"
+       ],
+       [
+        "16:00",
+        "18:00"
+       ]
+      ],
+      "periode": {
+       "du": "04-15",
+       "au": "06-30"
+      },
+      "source": "https://www.brasserieduplateau.fr/contact/",
+      "verifieLe": "2026-12-27"
+     },
+     {
+      "nature": "vente",
+      "lun": [
+       [
+        "10:00",
+        "12:00"
+       ],
+       [
+        "15:00",
+        "19:00"
+       ]
+      ],
+      "jeu": [
+       [
+        "10:00",
+        "12:00"
+       ],
+       [
+        "15:00",
+        "19:00"
+       ]
+      ],
+      "ven": [
+       [
+        "10:00",
+        "12:00"
+       ],
+       [
+        "15:00",
+        "19:00"
+       ]
+      ],
+      "mar": [
+       [
+        "15:00",
+        "19:00"
+       ]
+      ],
+      "mer": [
+       [
+        "15:00",
+        "19:00"
+       ]
+      ],
+      "periode": {
+       "du": "07-01",
+       "au": "08-31"
+      },
+      "source": "https://www.brasserieduplateau.fr/contact/",
+      "verifieLe": "2026-12-27"
+     }
+    ]
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://www.brasserieduplateau.fr/contact/"
+   ],
+   "extrait": "De la mi avril au 30 juin : le jeudi et vendredi de 10H à 12H et de 16H à 18H",
+   "choix": "« la mi avril » lu comme le 15 avril ; hors de ces périodes, la page ne donne pas d'heures."
+  },
+  {
+   "n": "Brasserie Cuc",
+   "changements": {
+    "horaires": [
+     {
+      "nature": "accueil",
+      "ven": [
+       [
+        "16:00",
+        "19:00"
+       ]
+      ],
+      "source": "http://www.brasserie-cuc.com/",
+      "verifieLe": "2026-12-27"
+     },
+     {
+      "nature": "vente",
+      "ven": [
+       [
+        "16:00",
+        "19:00"
+       ]
+      ],
+      "source": "http://www.brasserie-cuc.com/",
+      "verifieLe": "2026-12-27"
+     }
+    ],
+    "note": "Bar et vente directe à la brasserie le vendredi en fin de journée, d'après son site, qui renvoie aussi à des points de vente autour de Besançon.",
+    "cat": 1
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "http://www.brasserie-cuc.com/"
+   ],
+   "extrait": "Bar et vente directe le vendredi de 16 h à 19 h",
+   "choix": "Cat 2, mais la page annonce aussi un bar aux mêmes heures : deux blocs."
+  },
+  {
+   "n": "Kauri Brewery",
+   "changements": {
+    "horaires": [
+     {
+      "nature": "accueil",
+      "jeu": [
+       [
+        "17:30",
+        "21:00"
+       ]
+      ],
+      "ven": [
+       [
+        "17:30",
+        "21:00"
+       ]
+      ],
+      "sam": [
+       [
+        "17:30",
+        "21:00"
+       ]
+      ],
+      "periode": {
+       "du": "04-01",
+       "au": "09-30"
+      },
+      "source": "https://fr.kauribrewery.com/contact",
+      "verifieLe": "2026-12-27"
+     }
+    ]
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://fr.kauribrewery.com/contact"
+   ],
+   "extrait": "BAR : Jeudi, vendredi & samedi 17h30-21h d'avril à septembre inclus"
+  },
+  {
+   "n": "Brasserie du Vénasque",
+   "changements": {
+    "horaires": [
+     {
+      "nature": "vente",
+      "lun": [],
+      "mar": [],
+      "mer": [
+       [
+        "10:00",
+        "13:00"
+       ],
+       [
+        "16:00",
+        "19:30"
+       ]
+      ],
+      "jeu": [
+       [
+        "16:00",
+        "19:30"
+       ]
+      ],
+      "ven": [
+       [
+        "16:00",
+        "19:30"
+       ]
+      ],
+      "sam": [
+       [
+        "10:00",
+        "13:00"
+       ],
+       [
+        "16:00",
+        "19:30"
+       ]
+      ],
+      "dim": [
+       [
+        "16:00",
+        "19:30"
+       ]
+      ],
+      "source": "https://www.brasserie-du-venasque.com/contact/",
+      "verifieLe": "2026-12-27"
+     }
+    ],
+    "note": "Boutique de la Brasserie du Vénasque, en face de l'église de Luchon : toute la gamme y est vendue, d'après l'office de tourisme d'Occitanie. La brasserie, à Montauban-de-Luchon (3 rue de Sous Bailo), se visite, dégustation comprise, sur réservation."
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://www.brasserie-du-venasque.com/contact/"
+   ],
+   "extrait": "- Fermé le lundi et le mardi - Mercredi - 10h-13h puis 16h-19h30 - Jeudi - 16h -19h30 - Vendredi - 16h-19h30 - Samedi - 10h-13h puis 16h-19h30 - Dimanche - 16h-19h30",
+   "choix": "Horaires de la boutique de Luchon, qui est celle de la fiche."
+  },
+  {
+   "n": "La Braxéenne",
+   "changements": {
+    "horaires": [
+     {
+      "nature": "vente",
+      "lun": [
+       [
+        "09:00",
+        "17:30"
+       ]
+      ],
+      "mar": [
+       [
+        "09:00",
+        "17:30"
+       ]
+      ],
+      "mer": [
+       [
+        "09:00",
+        "17:30"
+       ]
+      ],
+      "jeu": [
+       [
+        "09:00",
+        "17:30"
+       ]
+      ],
+      "ven": [
+       [
+        "09:00",
+        "17:30"
+       ]
+      ],
+      "sam": [
+       [
+        "10:00",
+        "12:00"
+       ]
+      ],
+      "remarque": "Horaires d'ouverture de la brasserie ; la page ne nomme pas la vente.",
+      "source": "http://labraxeenne.com/nous-trouver/",
+      "verifieLe": "2026-12-27"
+     }
+    ],
+    "note": "Microbrasserie avec boutique dans la zone du Roulage ; visite et dégustation sur réservation, d'après son site."
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "http://labraxeenne.com/nous-trouver/"
+   ],
+   "extrait": "Horaires d'ouverture à Pujaudran : - Du Lundi au Vendredi : de 9h à 17h30 - Le Samedi : de 10h à 12h",
+   "choix": "La page ne nomme pas la boutique ; cat 2, donc « vente »."
+  },
+  {
+   "n": "Maison PIP",
+   "changements": {
+    "horaires": [
+     {
+      "nature": "accueil",
+      "mer": [
+       [
+        "17:00",
+        "00:00"
+       ]
+      ],
+      "jeu": [
+       [
+        "17:00",
+        "00:00"
+       ]
+      ],
+      "ven": [
+       [
+        "17:00",
+        "00:00"
+       ]
+      ],
+      "sam": [
+       [
+        "17:00",
+        "00:00"
+       ]
+      ],
+      "source": "https://maisonpip.com/contact",
+      "verifieLe": "2026-12-27"
+     }
+    ],
+    "note": "Brasserie bio avec un atelier-bar (taproom) : on y déguste les créations de la maison, et la boutique voisine vend toute la gamme à emporter, d'après le site de la brasserie."
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://maisonpip.com/contact"
+   ],
+   "extrait": "Atelier-bar : mer. au ven. de 17h00 à 00h00 sam. de 17h00 à 00h00",
+   "choix": "Seul l'atelier-bar est retenu (les heures « Brasserie » ne disent pas ce qu'on y fait) ; la note parle aussi du mardi, laissé absent."
+  },
+  {
+   "n": "La Brasserie des Aucels",
+   "changements": {
+    "horaires": [
+     {
+      "nature": "vente",
+      "mar": [
+       [
+        "10:00",
+        "12:30"
+       ],
+       [
+        "14:00",
+        "18:30"
+       ]
+      ],
+      "mer": [
+       [
+        "10:00",
+        "12:30"
+       ],
+       [
+        "14:00",
+        "18:30"
+       ]
+      ],
+      "jeu": [
+       [
+        "10:00",
+        "12:30"
+       ],
+       [
+        "14:00",
+        "18:30"
+       ]
+      ],
+      "ven": [
+       [
+        "10:00",
+        "12:30"
+       ],
+       [
+        "14:00",
+        "18:30"
+       ]
+      ],
+      "sam": [
+       [
+        "10:00",
+        "12:30"
+       ],
+       [
+        "14:00",
+        "18:30"
+       ]
+      ],
+      "remarque": "Horaires d'ouverture de la brasserie ; la page ne nomme pas la vente.",
+      "source": "https://brasseriedesaucels.fr",
+      "verifieLe": "2026-12-27"
+     }
+    ],
+    "note": "Vente directe au magasin, ouvert à l'année, d'après l'office de tourisme d'Occitanie."
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://brasseriedesaucels.fr"
+   ],
+   "extrait": "Du Mardi au Samedi : 10h-12h30 | 14h-18h30",
+   "choix": "La page ne dit pas s'il s'agit du magasin ; cat 2, donc « vente »."
+  },
+  {
+   "n": "Brasserie Alaryk",
+   "changements": {
+    "horaires": [
+     {
+      "nature": "vente",
+      "mar": [
+       [
+        "09:30",
+        "12:30"
+       ],
+       [
+        "15:00",
+        "19:00"
+       ]
+      ],
+      "mer": [
+       [
+        "09:30",
+        "12:30"
+       ],
+       [
+        "14:00",
+        "19:00"
+       ]
+      ],
+      "jeu": [
+       [
+        "09:30",
+        "12:30"
+       ],
+       [
+        "14:00",
+        "19:00"
+       ]
+      ],
+      "ven": [
+       [
+        "09:30",
+        "12:30"
+       ],
+       [
+        "14:00",
+        "19:00"
+       ]
+      ],
+      "sam": [
+       [
+        "09:30",
+        "12:30"
+       ],
+       [
+        "14:00",
+        "19:00"
+       ]
+      ],
+      "source": "https://www.maisonalaryk.fr/nous-trouver/",
+      "verifieLe": "2026-12-27"
+     }
+    ]
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://www.maisonalaryk.fr/nous-trouver/"
+   ],
+   "extrait": "au caveau de la brasserie 2 Rue des Poiriers, 34500 Béziers Mardi : 09h30 - 12h30 / 15h - 19h Mercredi au samedi : 09h30 - 12h30 / 14h - 19h"
+  },
+  {
+   "n": "Brasserie Kiss'Wing",
+   "changements": {
+    "horaires": [
+     {
+      "nature": "vente",
+      "lun": [
+       [
+        "10:00",
+        "13:00"
+       ],
+       [
+        "14:30",
+        "18:30"
+       ]
+      ],
+      "mar": [
+       [
+        "09:00",
+        "13:00"
+       ],
+       [
+        "14:30",
+        "18:30"
+       ]
+      ],
+      "mer": [
+       [
+        "09:00",
+        "13:00"
+       ],
+       [
+        "14:30",
+        "18:30"
+       ]
+      ],
+      "jeu": [
+       [
+        "09:00",
+        "13:00"
+       ],
+       [
+        "14:30",
+        "18:30"
+       ]
+      ],
+      "ven": [
+       [
+        "09:00",
+        "13:00"
+       ],
+       [
+        "14:30",
+        "18:30"
+       ]
+      ],
+      "remarque": "Horaires d'ouverture de la brasserie ; la page ne nomme pas la vente.",
+      "source": "https://www.kisswing.fr/contact",
+      "verifieLe": "2026-12-27"
+     }
+    ]
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://www.kisswing.fr/contact"
+   ],
+   "extrait": "Horaires: Lundi : 10:00–13:00, 14:30–18:30 Mardi - Vendredi : 09:00–13:00, 14:30–18:30"
+  },
+  {
+   "n": "X'Pression",
+   "changements": {
+    "horaires": [
+     {
+      "nature": "vente",
+      "ven": [
+       [
+        "17:00",
+        "19:00"
+       ]
+      ],
+      "remarque": "Autres créneaux sur rendez-vous.",
+      "source": "https://xpression.fr/contact/",
+      "verifieLe": "2026-12-27"
+     }
+    ],
+    "note": "Vente directe, retrait des commandes et dégustation à l'atelier le vendredi, d'après son site ; salle de dégustation pour groupes, d'après l'office de tourisme."
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://xpression.fr/contact/"
+   ],
+   "extrait": "Vendredi 17h – 19h Vente directe, retrait des commandes, dégustation. Autres créneaux sur rendez-vous."
+  },
+  {
+   "n": "Brasserie La Bestiole",
+   "changements": {
+    "horaires": [
+     {
+      "nature": "accueil",
+      "mer": [
+       [
+        "11:30",
+        "14:00"
+       ]
+      ],
+      "jeu": [
+       [
+        "11:30",
+        "20:30"
+       ]
+      ],
+      "ven": [
+       [
+        "11:30",
+        "20:30"
+       ]
+      ],
+      "sam": [
+       [
+        "14:00",
+        "19:00"
+       ]
+      ],
+      "source": "https://www.brasserielabestiole.fr/contact/",
+      "verifieLe": "2026-12-27"
+     }
+    ]
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://www.brasserielabestiole.fr/contact/"
+   ],
+   "extrait": "Mercredi : 11h30 – 14h00 Jeudi : 11h30 – 20h30 Vendredi : 11h30 – 20h30 Samedi : 14h00 – 19h00",
+   "choix": "La fiche ne décrit que le bar de la brasserie : ces heures sont les siennes."
+  },
+  {
+   "n": "Brasserie Léopard",
+   "changements": {
+    "horaires": [
+     {
+      "nature": "vente",
+      "mer": [
+       [
+        "11:00",
+        "17:00"
+       ]
+      ],
+      "jeu": [
+       [
+        "11:00",
+        "17:00"
+       ]
+      ],
+      "ven": [
+       [
+        "11:00",
+        "17:00"
+       ]
+      ],
+      "sam": [
+       [
+        "10:00",
+        "15:00"
+       ]
+      ],
+      "remarque": "Horaires d'ouverture de la brasserie ; la page ne nomme pas la vente.",
+      "source": "https://brasserie-leopard.fr",
+      "verifieLe": "2026-12-27"
+     }
+    ]
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://brasserie-leopard.fr"
+   ],
+   "extrait": "Mercredi : 11h - 17h Jeudi & vendredi : 11h - 17h Samedi : 10h - 15h"
+  },
+  {
+   "n": "Brasserie du Pavé",
+   "changements": {
+    "horaires": [
+     {
+      "nature": "vente",
+      "mer": [
+       [
+        "10:00",
+        "18:00"
+       ]
+      ],
+      "jeu": [
+       [
+        "10:00",
+        "18:00"
+       ]
+      ],
+      "ven": [
+       [
+        "10:00",
+        "18:00"
+       ]
+      ],
+      "sam": [
+       [
+        "10:00",
+        "13:00"
+       ]
+      ],
+      "source": "https://www.brasserie-du-pave.fr",
+      "verifieLe": "2026-12-27"
+     }
+    ]
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://www.brasserie-du-pave.fr"
+   ],
+   "extrait": "Lieu et horaires de la boutique Du Mercredi au Vendredi de 10h à 18h Le Samedi de 10h à 13h",
+   "choix": "« 10h à 13h » suivi du numéro de rue : relu à l'œil."
+  },
+  {
+   "n": "Célestin - La Micro-Brasserie du Vieux-Lille",
+   "changements": {
+    "horaires": [
+     {
+      "nature": "vente",
+      "lun": [
+       [
+        "12:00",
+        "19:00"
+       ]
+      ],
+      "mar": [
+       [
+        "11:00",
+        "19:00"
+       ]
+      ],
+      "mer": [
+       [
+        "11:00",
+        "19:00"
+       ]
+      ],
+      "jeu": [
+       [
+        "11:00",
+        "19:00"
+       ]
+      ],
+      "ven": [
+       [
+        "11:00",
+        "19:00"
+       ]
+      ],
+      "sam": [
+       [
+        "10:00",
+        "19:00"
+       ]
+      ],
+      "source": "https://celestinlille.fr/contact/",
+      "verifieLe": "2026-12-27"
+     }
+    ]
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://celestinlille.fr/contact/"
+   ],
+   "extrait": "120, rue Esquermoise 59800 Lille 09 81 21 67 21 Lundi 12h-19h Mardi au vendredi 11h-19h Samedi 10h-19h",
+   "choix": "Horaires de la cave du 120 rue Esquermoise, pas ceux des autres adresses."
+  },
+  {
+   "n": "Aux Enfants Terribles",
+   "changements": {
+    "horaires": [
+     {
+      "nature": "accueil",
+      "lun": [
+       [
+        "09:00",
+        "00:00"
+       ]
+      ],
+      "mar": [
+       [
+        "09:00",
+        "00:00"
+       ]
+      ],
+      "mer": [
+       [
+        "09:00",
+        "00:00"
+       ]
+      ],
+      "jeu": [
+       [
+        "09:00",
+        "00:00"
+       ]
+      ],
+      "ven": [
+       [
+        "09:00",
+        "01:00"
+       ]
+      ],
+      "sam": [
+       [
+        "12:00",
+        "01:00"
+       ]
+      ],
+      "dim": [
+       [
+        "12:00",
+        "23:00"
+       ]
+      ],
+      "source": "https://auxenfantsterribles.fr",
+      "verifieLe": "2026-12-27"
+     }
+    ]
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://auxenfantsterribles.fr"
+   ],
+   "extrait": "lundi 9:00–00:00 mardi 9:00–00:00 mercredi 9:00–00:00 jeudi 9:00–00:00 vendredi 9:00–01:00 samedi 12:00–01:00 dimanche 12:00–23:00",
+   "choix": "« dimanche 12:00–23:00 » suivi du numéro de rue : relu à l'œil."
+  },
+  {
+   "n": "Brasserie Les Semblables",
+   "changements": {
+    "horaires": [
+     {
+      "nature": "vente",
+      "lun": [],
+      "mar": [],
+      "dim": [],
+      "mer": [
+       [
+        "10:00",
+        "12:30"
+       ]
+      ],
+      "jeu": [
+       [
+        "14:00",
+        "19:00"
+       ]
+      ],
+      "ven": [
+       [
+        "14:00",
+        "19:00"
+       ]
+      ],
+      "sam": [
+       [
+        "10:00",
+        "12:30"
+       ],
+       [
+        "14:00",
+        "19:00"
+       ]
+      ],
+      "source": "https://brasserie-semblables.fr/contact",
+      "verifieLe": "2026-12-27"
+     }
+    ]
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://brasserie-semblables.fr/contact"
+   ],
+   "extrait": "Ouverture Boutique Jour Horaires Lundi Fermé Mardi Fermé Mercredi 10h ➜ 12h30 Jeudi 14h ➜ 19h Vendredi 14h ➜ 19h Samedi 10h ➜ 12h30 & 14h ➜ 19h Dimanche Fermé"
+  },
+  {
+   "n": "Brassin des Frangins",
+   "changements": {
+    "horaires": [
+     {
+      "nature": "vente",
+      "jeu": [
+       [
+        "17:00",
+        "19:00"
+       ]
+      ],
+      "ven": [
+       [
+        "17:00",
+        "19:00"
+       ]
+      ],
+      "sam": [
+       [
+        "09:00",
+        "12:00"
+       ]
+      ],
+      "source": "https://brassindesfrangins.fr/pages/biere-artisanale-alsace-contact",
+      "verifieLe": "2026-12-27"
+     }
+    ],
+    "note": "Boutique à la brasserie, dont son site donne les heures ; vente en ligne et livraison en point relais. Rien ne dit qu'on y boit sur place.",
+    "cat": 2,
+    "conf": "solide",
+    "src": "https://brassindesfrangins.fr/pages/biere-artisanale-alsace-contact"
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://brassindesfrangins.fr/pages/biere-artisanale-alsace-contact"
+   ],
+   "extrait": "Horaires d’ouverture de la boutique Jeudi & vendredi : 17h00 – 19h00 Samedi : 09h00 – 12h00",
+   "choix": "« Horaires d'ouverture de la boutique » sur son site : on y achète, catégorie 2."
+  },
+  {
+   "n": "Brasserie Bendorf",
+   "changements": {
+    "horaires": [
+     {
+      "nature": "vente",
+      "mar": [
+       [
+        "14:00",
+        "19:00"
+       ]
+      ],
+      "mer": [
+       [
+        "14:00",
+        "19:00"
+       ]
+      ],
+      "jeu": [
+       [
+        "14:00",
+        "19:00"
+       ]
+      ],
+      "ven": [
+       [
+        "14:00",
+        "19:00"
+       ]
+      ],
+      "sam": [
+       [
+        "10:00",
+        "12:00"
+       ],
+       [
+        "14:00",
+        "18:00"
+       ]
+      ],
+      "source": "https://brasserie-bendorf.fr/contact/",
+      "verifieLe": "2026-12-27"
+     }
+    ]
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://brasserie-bendorf.fr/contact/"
+   ],
+   "extrait": "Horaires de la boutique Mardi : 14h – 19h Mercredi : 14h – 19h Jeudi : 14h – 19h Vendredi : 14h – 19h Samedi : 10h – 12h / 14h – 18h"
+  },
+  {
+   "n": "Brasserie du Rhin",
+   "changements": {
+    "horaires": [
+     {
+      "nature": "vente",
+      "lun": [],
+      "mar": [],
+      "mer": [],
+      "jeu": [],
+      "ven": [
+       [
+        "17:00",
+        "19:00"
+       ]
+      ],
+      "sam": [
+       [
+        "10:00",
+        "13:00"
+       ],
+       [
+        "15:00",
+        "19:00"
+       ]
+      ],
+      "remarque": "Horaires d'ouverture de la brasserie ; la page ne nomme pas la vente.",
+      "source": "https://bieredurhin.com/contact/",
+      "verifieLe": "2026-12-27"
+     }
+    ]
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://bieredurhin.com/contact/"
+   ],
+   "extrait": "HORAIRES D’OUVERTURE : Fermé du lundi au jeudi Vendredi 17h00 à 19h00 Samedi 10h à 13h et de 15h à 19h"
+  },
+  {
+   "n": "GreDam",
+   "changements": {
+    "horaires": [
+     {
+      "nature": "vente",
+      "lun": [
+       [
+        "09:30",
+        "12:30"
+       ],
+       [
+        "14:30",
+        "19:30"
+       ]
+      ],
+      "mar": [
+       [
+        "09:30",
+        "12:30"
+       ],
+       [
+        "14:30",
+        "19:30"
+       ]
+      ],
+      "mer": [
+       [
+        "09:30",
+        "12:30"
+       ],
+       [
+        "14:30",
+        "19:30"
+       ]
+      ],
+      "jeu": [
+       [
+        "09:30",
+        "12:30"
+       ],
+       [
+        "14:30",
+        "19:30"
+       ]
+      ],
+      "ven": [
+       [
+        "09:30",
+        "12:30"
+       ],
+       [
+        "14:30",
+        "19:30"
+       ]
+      ],
+      "sam": [
+       [
+        "09:30",
+        "12:30"
+       ],
+       [
+        "14:30",
+        "19:30"
+       ]
+      ],
+      "dim": [],
+      "remarque": "Horaires d'ouverture de la brasserie ; la page ne nomme pas la vente.",
+      "source": "https://gredambrasserie.com/",
+      "verifieLe": "2026-12-27"
+     }
+    ]
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://gredambrasserie.com/"
+   ],
+   "extrait": "HORAIRES OUVERTURE Du Lundi au Samedi 9h30 à 12h30 et 14h30 à 19h30 Dimanche : Fermé"
+  },
+  {
+   "n": "Le Brass'in",
+   "changements": {
+    "horaires": [
+     {
+      "nature": "vente",
+      "lun": [],
+      "mar": [
+       [
+        "09:30",
+        "12:30"
+       ],
+       [
+        "15:00",
+        "19:30"
+       ]
+      ],
+      "mer": [
+       [
+        "09:30",
+        "12:30"
+       ],
+       [
+        "15:00",
+        "19:30"
+       ]
+      ],
+      "jeu": [
+       [
+        "09:30",
+        "12:30"
+       ],
+       [
+        "15:00",
+        "19:30"
+       ]
+      ],
+      "ven": [
+       [
+        "09:30",
+        "19:30"
+       ]
+      ],
+      "sam": [
+       [
+        "09:30",
+        "19:30"
+       ]
+      ],
+      "dim": [
+       [
+        "09:30",
+        "12:30"
+       ]
+      ],
+      "source": "https://www.lebrassin.fr/",
+      "verifieLe": "2026-12-27"
+     }
+    ]
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://www.lebrassin.fr/"
+   ],
+   "extrait": "Horaires d'ouverture de la cave : - Lundi : Fermé - Mardi au Jeudi: 9h30 à 12h30 et 15h à 19h30 -Vendredi et samedi : 9h30 à 19h30 en continu - Dimanche : 9h30 à 12h30"
+  },
+  {
+   "n": "Terre de Bières",
+   "changements": {
+    "horaires": [
+     {
+      "nature": "vente",
+      "lun": [
+       [
+        "09:00",
+        "17:00"
+       ]
+      ],
+      "mar": [
+       [
+        "09:00",
+        "17:00"
+       ]
+      ],
+      "mer": [
+       [
+        "09:00",
+        "17:00"
+       ]
+      ],
+      "jeu": [
+       [
+        "10:00",
+        "18:30"
+       ]
+      ],
+      "ven": [
+       [
+        "10:00",
+        "18:30"
+       ]
+      ],
+      "sam": [],
+      "dim": [],
+      "remarque": "Horaires d'ouverture de la brasserie ; la page ne nomme pas la vente.",
+      "source": "https://www.terredebieres.fr/",
+      "verifieLe": "2026-12-27"
+     }
+    ]
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://www.terredebieres.fr/"
+   ],
+   "extrait": "Lundi 9h - 17h00 Mardi 9h - 17h00 Mercredi 9h - 17h00 Jeudi 10h - 18h30 Vendredi 10h - 18h30 Samedi Fermé Dimanche Fermé"
+  },
+  {
+   "n": "Brasserie Septante-Deux",
+   "changements": {
+    "horaires": [
+     {
+      "nature": "accueil",
+      "lun": [
+       [
+        "17:00",
+        "00:00"
+       ]
+      ],
+      "mar": [
+       [
+        "17:00",
+        "00:00"
+       ]
+      ],
+      "mer": [
+       [
+        "17:00",
+        "00:00"
+       ]
+      ],
+      "jeu": [
+       [
+        "17:00",
+        "02:00"
+       ]
+      ],
+      "ven": [
+       [
+        "17:00",
+        "02:00"
+       ]
+      ],
+      "sam": [
+       [
+        "17:00",
+        "02:00"
+       ]
+      ],
+      "dim": [
+       [
+        "17:00",
+        "23:00"
+       ]
+      ],
+      "source": "https://www.brasserieseptantedeux.com/",
+      "verifieLe": "2026-12-27"
+     }
+    ],
+    "note": "Brasserie et bar : une partie de la bière brassée est servie sur place, aux douze becs pression, d'après son site."
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://www.brasserieseptantedeux.com/"
+   ],
+   "extrait": "Lun – Mer : 17h – 00h Jeu – Sam : 17h – 2h Dimanche : 17h – 23h",
+   "choix": "La fiche ne décrit que le bar de la brasserie : ces heures sont les siennes."
+  },
+  {
+   "n": "La Brasserie 744",
+   "changements": {
+    "horaires": [
+     {
+      "nature": "vente",
+      "lun": [
+       [
+        "08:30",
+        "14:00"
+       ]
+      ],
+      "mar": [
+       [
+        "08:30",
+        "14:00"
+       ]
+      ],
+      "mer": [
+       [
+        "08:30",
+        "14:00"
+       ]
+      ],
+      "jeu": [
+       [
+        "08:30",
+        "14:00"
+       ]
+      ],
+      "ven": [
+       [
+        "08:30",
+        "14:00"
+       ]
+      ],
+      "sam": [],
+      "dim": [],
+      "remarque": "Horaires d'ouverture de la brasserie ; la page ne nomme pas la vente.",
+      "source": "https://labrasserie744.fr/contact",
+      "verifieLe": "2026-12-27"
+     }
+    ]
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://labrasserie744.fr/contact"
+   ],
+   "extrait": "Horaires Du Lundi au Vendredi : 08h30 – 14h00 Samedi et Dimanche : Fermé"
+  },
+  {
+   "n": "Brasserie Oxit",
+   "changements": {
+    "horaires": [
+     {
+      "nature": "vente",
+      "mar": [
+       [
+        "09:30",
+        "12:30"
+       ],
+       [
+        "14:30",
+        "18:30"
+       ]
+      ],
+      "mer": [
+       [
+        "09:30",
+        "12:30"
+       ],
+       [
+        "14:30",
+        "18:30"
+       ]
+      ],
+      "jeu": [
+       [
+        "09:30",
+        "12:30"
+       ],
+       [
+        "14:30",
+        "18:30"
+       ]
+      ],
+      "ven": [
+       [
+        "09:30",
+        "12:30"
+       ],
+       [
+        "14:30",
+        "18:30"
+       ]
+      ],
+      "dim": [],
+      "periode": {
+       "du": "10-01",
+       "au": "03-31"
+      },
+      "remarque": "Fermée les jours fériés ; autres créneaux sur rendez-vous. Ouverte aussi les samedis de décembre.",
+      "source": "https://www.oxit.fr/",
+      "verifieLe": "2026-12-27"
+     },
+     {
+      "nature": "vente",
+      "mar": [
+       [
+        "09:30",
+        "12:30"
+       ],
+       [
+        "14:30",
+        "19:00"
+       ]
+      ],
+      "mer": [
+       [
+        "09:30",
+        "12:30"
+       ],
+       [
+        "14:30",
+        "19:00"
+       ]
+      ],
+      "jeu": [
+       [
+        "09:30",
+        "12:30"
+       ],
+       [
+        "14:30",
+        "19:00"
+       ]
+      ],
+      "ven": [
+       [
+        "09:30",
+        "12:30"
+       ],
+       [
+        "14:30",
+        "19:00"
+       ]
+      ],
+      "sam": [
+       [
+        "09:30",
+        "12:30"
+       ],
+       [
+        "14:00",
+        "18:00"
+       ]
+      ],
+      "dim": [],
+      "periode": {
+       "du": "04-01",
+       "au": "09-30"
+      },
+      "remarque": "Fermée les jours fériés ; autres créneaux sur rendez-vous.",
+      "source": "https://www.oxit.fr/",
+      "verifieLe": "2026-12-27"
+     }
+    ]
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://www.oxit.fr/"
+   ],
+   "extrait": "BASSE SAISON – Octobre à Mars : mardi au vendredi : 9h30 -12h30 / 14h30 -18h30 ouvert tous les samedis du mois de décembre. HAUTE SAISON – Avril à Septembre : lundi : 9h30-12h30 / 14h30 -17h30",
+   "choix": "La page dit « Fermeture les Dimanches, Lundis » mais liste le lundi en haute saison : lundi laissé absent aux deux saisons ; samedis de décembre sans heures, donc samedi absent en basse saison."
+  },
+  {
+   "n": "Les Dÿades",
+   "changements": {
+    "horaires": [
+     {
+      "nature": "vente",
+      "mar": [
+       [
+        "11:00",
+        "18:30"
+       ]
+      ],
+      "jeu": [
+       [
+        "15:00",
+        "18:30"
+       ]
+      ],
+      "ven": [
+       [
+        "15:00",
+        "18:30"
+       ]
+      ],
+      "sam": [
+       [
+        "15:00",
+        "18:00"
+       ]
+      ],
+      "periode": {
+       "du": "10-01",
+       "au": "04-15"
+      },
+      "source": "https://lesdyades-vaison.fr/contact/",
+      "verifieLe": "2026-12-27",
+      "remarque": "Horaires d'ouverture de la brasserie ; la page ne nomme pas la vente."
+     },
+     {
+      "nature": "vente",
+      "mar": [
+       [
+        "10:00",
+        "19:00"
+       ]
+      ],
+      "jeu": [
+       [
+        "15:00",
+        "18:30"
+       ]
+      ],
+      "ven": [
+       [
+        "15:00",
+        "18:30"
+       ]
+      ],
+      "sam": [
+       [
+        "15:00",
+        "18:00"
+       ]
+      ],
+      "periode": {
+       "du": "04-16",
+       "au": "09-30"
+      },
+      "source": "https://lesdyades-vaison.fr/contact/",
+      "verifieLe": "2026-12-27",
+      "remarque": "Horaires d'ouverture de la brasserie ; la page ne nomme pas la vente."
+     }
+    ]
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://lesdyades-vaison.fr/contact/"
+   ],
+   "extrait": "la brasserie est ouverte les mardis de 10h à 19h (11h-18h30 du 1er octobre au 15 avril), puis les jeudis et vendredi de 15h à 18h30, et les samedis de 15h à 18h.",
+   "choix": "La parenthèse d'hiver est lue comme ne valant que pour le mardi."
+  },
+  {
+   "n": "Ferme-brasserie La Muette",
+   "changements": {
+    "horaires": [
+     {
+      "nature": "vente",
+      "mer": [
+       [
+        "17:30",
+        "22:30"
+       ]
+      ],
+      "jeu": [
+       [
+        "17:30",
+        "22:30"
+       ]
+      ],
+      "ven": [
+       [
+        "11:30",
+        "15:30"
+       ],
+       [
+        "17:30",
+        "00:30"
+       ]
+      ],
+      "sam": [
+       [
+        "17:30",
+        "00:30"
+       ]
+      ],
+      "dim": [
+       [
+        "11:30",
+        "15:30"
+       ],
+       [
+        "17:30",
+        "22:30"
+       ]
+      ],
+      "remarque": "Horaires de La Stabul, la ferme-brasserie.",
+      "source": "https://www.brasserie-la-muette.fr/fr/contact",
+      "verifieLe": "2026-12-27"
+     }
+    ]
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://www.brasserie-la-muette.fr/fr/contact"
+   ],
+   "extrait": "Mercredi de 17 h 30 à 22 h 30 Jeudi de 17 h 30 à 22 h 30 Vendredi de 11 h 30 à 15 h 30 et de 17h30 à 00 h 30 Samedi de 17 h 30 à 00 h 30 Dimanche de 11 h 30 à 15 h 30 et de 17 h 30 à 22 h 30",
+   "choix": "Le passage évoque une réservation à la Stabul sans parler de bar ni de dégustation : classé « vente » selon la règle (cat 2)."
+  },
+  {
+   "n": "Brasserie La Cibulle",
+   "changements": {
+    "horaires": [
+     {
+      "nature": "accueil",
+      "jeu": [
+       [
+        "16:00",
+        "19:00"
+       ]
+      ],
+      "ven": [
+       [
+        "16:00",
+        "19:00"
+       ]
+      ],
+      "sam": [
+       [
+        "10:00",
+        "12:30"
+       ]
+      ],
+      "periode": {
+       "du": "09-01",
+       "au": "04-30"
+      },
+      "source": "https://www.lacibulle.fr/contact",
+      "verifieLe": "2026-12-27"
+     },
+     {
+      "nature": "accueil",
+      "mar": [
+       [
+        "10:00",
+        "12:30"
+       ],
+       [
+        "16:00",
+        "19:00"
+       ]
+      ],
+      "mer": [
+       [
+        "10:00",
+        "12:30"
+       ],
+       [
+        "16:00",
+        "19:00"
+       ]
+      ],
+      "jeu": [
+       [
+        "10:00",
+        "12:30"
+       ],
+       [
+        "16:00",
+        "19:00"
+       ]
+      ],
+      "ven": [
+       [
+        "10:00",
+        "12:30"
+       ],
+       [
+        "16:00",
+        "19:00"
+       ]
+      ],
+      "sam": [
+       [
+        "10:00",
+        "12:30"
+       ],
+       [
+        "16:00",
+        "19:00"
+       ]
+      ],
+      "periode": {
+       "du": "05-01",
+       "au": "08-31"
+      },
+      "source": "https://www.lacibulle.fr/contact",
+      "verifieLe": "2026-12-27"
+     },
+     {
+      "nature": "vente",
+      "jeu": [
+       [
+        "16:00",
+        "19:00"
+       ]
+      ],
+      "ven": [
+       [
+        "16:00",
+        "19:00"
+       ]
+      ],
+      "sam": [
+       [
+        "10:00",
+        "12:30"
+       ]
+      ],
+      "periode": {
+       "du": "09-01",
+       "au": "04-30"
+      },
+      "source": "https://www.lacibulle.fr/contact",
+      "verifieLe": "2026-12-27"
+     },
+     {
+      "nature": "vente",
+      "mar": [
+       [
+        "10:00",
+        "12:30"
+       ],
+       [
+        "16:00",
+        "19:00"
+       ]
+      ],
+      "mer": [
+       [
+        "10:00",
+        "12:30"
+       ],
+       [
+        "16:00",
+        "19:00"
+       ]
+      ],
+      "jeu": [
+       [
+        "10:00",
+        "12:30"
+       ],
+       [
+        "16:00",
+        "19:00"
+       ]
+      ],
+      "ven": [
+       [
+        "10:00",
+        "12:30"
+       ],
+       [
+        "16:00",
+        "19:00"
+       ]
+      ],
+      "sam": [
+       [
+        "10:00",
+        "12:30"
+       ],
+       [
+        "16:00",
+        "19:00"
+       ]
+      ],
+      "periode": {
+       "du": "05-01",
+       "au": "08-31"
+      },
+      "source": "https://www.lacibulle.fr/contact",
+      "verifieLe": "2026-12-27"
+     }
+    ]
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://www.lacibulle.fr/contact"
+   ],
+   "extrait": "Horaires de septembre à avril jeudi et vendredi: 16h - 19h / samedi: 10h - 12h30​ ​ Horaires de mai à aout du mardi au samedi: 10h - 12h30 | 16h - 19h",
+   "choix": "Une « boutique-bar », dit l'office de tourisme : mêmes heures pour les deux."
+  },
+  {
+   "n": "Tipsip Brewing",
+   "changements": {
+    "horaires": [
+     {
+      "nature": "vente",
+      "mar": [
+       [
+        "14:00",
+        "18:00"
+       ]
+      ],
+      "mer": [
+       [
+        "14:00",
+        "18:00"
+       ]
+      ],
+      "jeu": [
+       [
+        "14:00",
+        "18:00"
+       ]
+      ],
+      "ven": [
+       [
+        "14:00",
+        "18:00"
+       ]
+      ],
+      "source": "https://www.tipsip.fr/pages/contact",
+      "verifieLe": "2026-12-27"
+     }
+    ],
+    "note": "On y achète des fûts et loue une tireuse, et l’on peut réserver une visite avec dégustation, d’après son site."
+   },
+   "verifieLe": "2026-12-27",
+   "sources": [
+    "https://www.tipsip.fr/pages/contact"
+   ],
+   "extrait": "Horaires boutique : Mardi au Vendredi de 14h à 18h"
+  }
+ ]
+}

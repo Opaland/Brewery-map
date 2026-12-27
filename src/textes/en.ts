@@ -557,6 +557,7 @@ export const EN: Readonly<Record<string, string>> = {
   "Ce qu’on peut y faire reste à confirmer : aucune source ne l’établit.": "What you can do there is still to be confirmed: no source establishes it.",
   "Ce qu’on peut y faire reste à confirmer : la source ne suffit pas à l’établir.": "What you can do there is still to be confirmed: the source is not enough to establish it.",
   "Le téléphone de 112 brasseries de plus, lu sur leur propre site.": "The phone number of 112 more breweries, read on their own website.",
+  "Les horaires de 40 brasseries de plus, lus sur leur propre site.": "The opening hours of 40 more breweries, read on their own website.",
   "Numéro lu sur {hote}.": "Number read on {hote}.",
   "Si l’erreur vient de la page que nous avons lue, faites-la corriger là-bas aussi : elle pourrait revenir.": "If the mistake comes from the page we read, have it corrected there too: it could come back.",
   "Pourquoi « À confirmer » : ": "Why “To be confirmed”: ",

@@ -59,7 +59,7 @@ export function lirePage(url: string, entetes?: Record<string, string>): Promise
 const SITES_EN_PARALLELE = 12
 
 /**
- * Lit d'avance les pages d'un lot (S561) : une fois chacune, l'une après
+ * Lit d'avance les pages d'un lot (S570) : une fois chacune, l'une après
  * l'autre sur un même site, plusieurs sites à la fois. Un lot de 119 lignes
  * dépassait deux minutes, page par page. Rend de quoi redemander chaque
  * page ; un échec se redit là où la page est demandée.

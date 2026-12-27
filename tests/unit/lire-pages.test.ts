@@ -3,7 +3,7 @@ import { lirePagesDe, type PageLue } from '../../outils/lire-page'
 
 const rendue = (texte: string): PageLue => ({ status: 200, ok: true, texte })
 
-describe('S561 : les pages d’un lot, lues d’avance', () => {
+describe('S570 : les pages d’un lot, lues d’avance', () => {
   it('un seul fil par site, plusieurs sites à la fois, chaque page une fois', async () => {
     const enCours = new Map<string, number>()
     let ensemble = 0

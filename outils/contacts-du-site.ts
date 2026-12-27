@@ -1,5 +1,5 @@
 /**
- * S561 — le téléphone que chaque brasserie publie sur son propre site, pour
+ * S570 — le téléphone que chaque brasserie publie sur son propre site, pour
  * les fiches qui n'en ont pas. Sans agent ni recherche : le site déjà noté,
  * puis deux de ses pages au plus (contact, horaires…).
  *

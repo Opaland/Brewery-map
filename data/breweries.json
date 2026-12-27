@@ -916,7 +916,63 @@
    "site": "https://www.lebrassin.fr/",
    "source": "https://www.lebrassin.fr/",
    "verifieLe": "2026-10-18"
-  }
+  },
+  "horaires": [
+   {
+    "nature": "vente",
+    "lun": [],
+    "mar": [
+     [
+      "09:30",
+      "12:30"
+     ],
+     [
+      "15:00",
+      "19:30"
+     ]
+    ],
+    "mer": [
+     [
+      "09:30",
+      "12:30"
+     ],
+     [
+      "15:00",
+      "19:30"
+     ]
+    ],
+    "jeu": [
+     [
+      "09:30",
+      "12:30"
+     ],
+     [
+      "15:00",
+      "19:30"
+     ]
+    ],
+    "ven": [
+     [
+      "09:30",
+      "19:30"
+     ]
+    ],
+    "sam": [
+     [
+      "09:30",
+      "19:30"
+     ]
+    ],
+    "dim": [
+     [
+      "09:30",
+      "12:30"
+     ]
+    ],
+    "source": "https://www.lebrassin.fr/",
+    "verifieLe": "2026-12-27"
+   }
+  ]
  },
  {
   "id": "69-rillieux-la-pape-brasserie-dulion",
@@ -1066,7 +1122,76 @@
    "site": "https://gredambrasserie.com/",
    "source": "https://gredambrasserie.com/",
    "verifieLe": "2026-10-16"
-  }
+  },
+  "horaires": [
+   {
+    "nature": "vente",
+    "lun": [
+     [
+      "09:30",
+      "12:30"
+     ],
+     [
+      "14:30",
+      "19:30"
+     ]
+    ],
+    "mar": [
+     [
+      "09:30",
+      "12:30"
+     ],
+     [
+      "14:30",
+      "19:30"
+     ]
+    ],
+    "mer": [
+     [
+      "09:30",
+      "12:30"
+     ],
+     [
+      "14:30",
+      "19:30"
+     ]
+    ],
+    "jeu": [
+     [
+      "09:30",
+      "12:30"
+     ],
+     [
+      "14:30",
+      "19:30"
+     ]
+    ],
+    "ven": [
+     [
+      "09:30",
+      "12:30"
+     ],
+     [
+      "14:30",
+      "19:30"
+     ]
+    ],
+    "sam": [
+     [
+      "09:30",
+      "12:30"
+     ],
+     [
+      "14:30",
+      "19:30"
+     ]
+    ],
+    "dim": [],
+    "remarque": "Horaires d'ouverture de la brasserie ; la page ne nomme pas la vente.",
+    "source": "https://gredambrasserie.com/",
+    "verifieLe": "2026-12-27"
+   }
+  ]
  },
  {
   "id": "69-civrieux-d-azergues-misso",
@@ -1412,7 +1537,47 @@
    "site": "https://www.terredebieres.fr/",
    "source": "https://www.terredebieres.fr/",
    "verifieLe": "2026-10-19"
-  }
+  },
+  "horaires": [
+   {
+    "nature": "vente",
+    "lun": [
+     [
+      "09:00",
+      "17:00"
+     ]
+    ],
+    "mar": [
+     [
+      "09:00",
+      "17:00"
+     ]
+    ],
+    "mer": [
+     [
+      "09:00",
+      "17:00"
+     ]
+    ],
+    "jeu": [
+     [
+      "10:00",
+      "18:30"
+     ]
+    ],
+    "ven": [
+     [
+      "10:00",
+      "18:30"
+     ]
+    ],
+    "sam": [],
+    "dim": [],
+    "remarque": "Horaires d'ouverture de la brasserie ; la page ne nomme pas la vente.",
+    "source": "https://www.terredebieres.fr/",
+    "verifieLe": "2026-12-27"
+   }
+  ]
  },
  {
   "id": "69-denice-l-affoleuse",
@@ -6092,7 +6257,87 @@
    "site": "https://trip-hop.fr",
    "source": "https://trip-hop.fr/nous-suivre-et-nous-contacter",
    "verifieLe": "2026-10-21"
-  }
+  },
+  "horaires": [
+   {
+    "nature": "accueil",
+    "mar": [
+     [
+      "16:00",
+      "22:00"
+     ]
+    ],
+    "mer": [
+     [
+      "16:00",
+      "22:00"
+     ]
+    ],
+    "jeu": [
+     [
+      "16:00",
+      "22:00"
+     ]
+    ],
+    "ven": [
+     [
+      "16:00",
+      "00:00"
+     ]
+    ],
+    "sam": [
+     [
+      "11:00",
+      "13:00"
+     ],
+     [
+      "16:00",
+      "22:00"
+     ]
+    ],
+    "source": "https://trip-hop.fr",
+    "verifieLe": "2026-12-27"
+   },
+   {
+    "nature": "vente",
+    "mar": [
+     [
+      "16:00",
+      "22:00"
+     ]
+    ],
+    "mer": [
+     [
+      "16:00",
+      "22:00"
+     ]
+    ],
+    "jeu": [
+     [
+      "16:00",
+      "22:00"
+     ]
+    ],
+    "ven": [
+     [
+      "16:00",
+      "00:00"
+     ]
+    ],
+    "sam": [
+     [
+      "11:00",
+      "13:00"
+     ],
+     [
+      "16:00",
+      "22:00"
+     ]
+    ],
+    "source": "https://trip-hop.fr",
+    "verifieLe": "2026-12-27"
+   }
+  ]
  },
  {
   "id": "14-vaucelles-baya",
@@ -6802,7 +7047,39 @@
    "site": "https://brasserie-leopard.fr",
    "source": "https://brasserie-leopard.fr",
    "verifieLe": "2026-12-27"
-  }
+  },
+  "horaires": [
+   {
+    "nature": "vente",
+    "mer": [
+     [
+      "11:00",
+      "17:00"
+     ]
+    ],
+    "jeu": [
+     [
+      "11:00",
+      "17:00"
+     ]
+    ],
+    "ven": [
+     [
+      "11:00",
+      "17:00"
+     ]
+    ],
+    "sam": [
+     [
+      "10:00",
+      "15:00"
+     ]
+    ],
+    "remarque": "Horaires d'ouverture de la brasserie ; la page ne nomme pas la vente.",
+    "source": "https://brasserie-leopard.fr",
+    "verifieLe": "2026-12-27"
+   }
+  ]
  },
  {
   "id": "50-jullouville-l-ecume-des-falaises",
@@ -7318,7 +7595,64 @@
    "site": "https://www.kanarfoll.com/",
    "source": "https://www.kanarfoll.com/",
    "verifieLe": "2026-12-27"
-  }
+  },
+  "horaires": [
+   {
+    "nature": "vente",
+    "lun": [
+     [
+      "10:00",
+      "12:00"
+     ],
+     [
+      "16:00",
+      "18:30"
+     ]
+    ],
+    "mar": [
+     [
+      "10:00",
+      "12:00"
+     ],
+     [
+      "16:00",
+      "18:30"
+     ]
+    ],
+    "mer": [
+     [
+      "10:00",
+      "12:00"
+     ],
+     [
+      "16:00",
+      "18:30"
+     ]
+    ],
+    "jeu": [
+     [
+      "10:00",
+      "12:00"
+     ],
+     [
+      "16:00",
+      "18:30"
+     ]
+    ],
+    "ven": [
+     [
+      "10:00",
+      "12:00"
+     ],
+     [
+      "16:00",
+      "18:30"
+     ]
+    ],
+    "source": "https://www.kanarfoll.com/",
+    "verifieLe": "2026-12-27"
+   }
+  ]
  },
  {
   "id": "22-plerin-brasserie-artisanale-la-guernouillette",
@@ -9150,7 +9484,36 @@
    "site": "https://fr.kauribrewery.com/",
    "source": "https://fr.kauribrewery.com/",
    "verifieLe": "2026-12-27"
-  }
+  },
+  "horaires": [
+   {
+    "nature": "accueil",
+    "jeu": [
+     [
+      "17:30",
+      "21:00"
+     ]
+    ],
+    "ven": [
+     [
+      "17:30",
+      "21:00"
+     ]
+    ],
+    "sam": [
+     [
+      "17:30",
+      "21:00"
+     ]
+    ],
+    "periode": {
+     "du": "04-01",
+     "au": "09-30"
+    },
+    "source": "https://fr.kauribrewery.com/contact",
+    "verifieLe": "2026-12-27"
+   }
+  ]
  },
  {
   "id": "29-saint-urbain-brasserie-de-trevarn",
@@ -12377,7 +12740,7 @@
   "km": 513.3,
   "cat": 2,
   "conf": "faible",
-  "note": "Vente à la propriété et salle de dégustation pour groupes, d'après l'office de tourisme ; le site ne le dit pas.",
+  "note": "Vente directe, retrait des commandes et dégustation à l'atelier le vendredi, d'après son site ; salle de dégustation pour groupes, d'après l'office de tourisme.",
   "addr": "14 rue de l'Industrie, 44310 Saint-Philbert-de-Grand-Lieu",
   "src": "https://www.atlantic-loire-valley.com/objet_touristique/192561",
   "coordPrecision": "address",
@@ -12419,13 +12782,27 @@
     "libelle": "La Bonne Franquette"
    }
   ],
-  "verifieLe": "2026-10-19",
+  "verifieLe": "2026-12-27",
   "contact": {
    "tel": "06 67 29 66 02",
    "site": "https://www.xpression.fr/",
    "source": "https://www.xpression.fr/",
    "verifieLe": "2026-12-27"
-  }
+  },
+  "horaires": [
+   {
+    "nature": "vente",
+    "ven": [
+     [
+      "17:00",
+      "19:00"
+     ]
+    ],
+    "remarque": "Autres créneaux sur rendez-vous.",
+    "source": "https://xpression.fr/contact/",
+    "verifieLe": "2026-12-27"
+   }
+  ]
  },
  {
   "id": "44-basse-goulaine-brasserie-deux-beliers",
@@ -13121,7 +13498,38 @@
    "untappd": "https://untappd.com/Brasserie_La_Bestiole",
    "source": "https://brasserielabestiole.fr/",
    "verifieLe": "2026-10-17"
-  }
+  },
+  "horaires": [
+   {
+    "nature": "accueil",
+    "mer": [
+     [
+      "11:30",
+      "14:00"
+     ]
+    ],
+    "jeu": [
+     [
+      "11:30",
+      "20:30"
+     ]
+    ],
+    "ven": [
+     [
+      "11:30",
+      "20:30"
+     ]
+    ],
+    "sam": [
+     [
+      "14:00",
+      "19:00"
+     ]
+    ],
+    "source": "https://www.brasserielabestiole.fr/contact/",
+    "verifieLe": "2026-12-27"
+   }
+  ]
  },
  {
   "id": "49-montreuil-bellay-brasserie-les-deux-brunes",
@@ -13399,18 +13807,67 @@
   "km": 432.6,
   "cat": 1,
   "conf": "moyenne",
-  "note": "Brasserie et bar : une partie de la bière brassée est servie sur place, aux douze becs pression ; ouvert du lundi au samedi à partir de 17 h.",
+  "note": "Brasserie et bar : une partie de la bière brassée est servie sur place, aux douze becs pression, d'après son site.",
   "addr": "21 rue du Docteur Leroy, 72100 Le Mans",
   "src": "https://www.brasserieseptantedeux.com/",
   "coordPrecision": "address",
   "beers": [],
-  "verifieLe": "2026-10-17",
+  "verifieLe": "2026-12-27",
   "contact": {
    "tel": "07 68 17 63 95",
    "site": "https://www.brasserieseptantedeux.com/",
    "source": "https://www.brasserieseptantedeux.com/",
    "verifieLe": "2026-11-01"
-  }
+  },
+  "horaires": [
+   {
+    "nature": "accueil",
+    "lun": [
+     [
+      "17:00",
+      "00:00"
+     ]
+    ],
+    "mar": [
+     [
+      "17:00",
+      "00:00"
+     ]
+    ],
+    "mer": [
+     [
+      "17:00",
+      "00:00"
+     ]
+    ],
+    "jeu": [
+     [
+      "17:00",
+      "02:00"
+     ]
+    ],
+    "ven": [
+     [
+      "17:00",
+      "02:00"
+     ]
+    ],
+    "sam": [
+     [
+      "17:00",
+      "02:00"
+     ]
+    ],
+    "dim": [
+     [
+      "17:00",
+      "23:00"
+     ]
+    ],
+    "source": "https://www.brasserieseptantedeux.com/",
+    "verifieLe": "2026-12-27"
+   }
+  ]
  },
  {
   "id": "72-montmirail-brasserie-de-montmirail",
@@ -13736,7 +14193,181 @@
    "site": "https://www.lacibulle.fr/",
    "source": "https://www.lacibulle.fr/contact",
    "verifieLe": "2026-10-17"
-  }
+  },
+  "horaires": [
+   {
+    "nature": "accueil",
+    "jeu": [
+     [
+      "16:00",
+      "19:00"
+     ]
+    ],
+    "ven": [
+     [
+      "16:00",
+      "19:00"
+     ]
+    ],
+    "sam": [
+     [
+      "10:00",
+      "12:30"
+     ]
+    ],
+    "periode": {
+     "du": "09-01",
+     "au": "04-30"
+    },
+    "source": "https://www.lacibulle.fr/contact",
+    "verifieLe": "2026-12-27"
+   },
+   {
+    "nature": "accueil",
+    "mar": [
+     [
+      "10:00",
+      "12:30"
+     ],
+     [
+      "16:00",
+      "19:00"
+     ]
+    ],
+    "mer": [
+     [
+      "10:00",
+      "12:30"
+     ],
+     [
+      "16:00",
+      "19:00"
+     ]
+    ],
+    "jeu": [
+     [
+      "10:00",
+      "12:30"
+     ],
+     [
+      "16:00",
+      "19:00"
+     ]
+    ],
+    "ven": [
+     [
+      "10:00",
+      "12:30"
+     ],
+     [
+      "16:00",
+      "19:00"
+     ]
+    ],
+    "sam": [
+     [
+      "10:00",
+      "12:30"
+     ],
+     [
+      "16:00",
+      "19:00"
+     ]
+    ],
+    "periode": {
+     "du": "05-01",
+     "au": "08-31"
+    },
+    "source": "https://www.lacibulle.fr/contact",
+    "verifieLe": "2026-12-27"
+   },
+   {
+    "nature": "vente",
+    "jeu": [
+     [
+      "16:00",
+      "19:00"
+     ]
+    ],
+    "ven": [
+     [
+      "16:00",
+      "19:00"
+     ]
+    ],
+    "sam": [
+     [
+      "10:00",
+      "12:30"
+     ]
+    ],
+    "periode": {
+     "du": "09-01",
+     "au": "04-30"
+    },
+    "source": "https://www.lacibulle.fr/contact",
+    "verifieLe": "2026-12-27"
+   },
+   {
+    "nature": "vente",
+    "mar": [
+     [
+      "10:00",
+      "12:30"
+     ],
+     [
+      "16:00",
+      "19:00"
+     ]
+    ],
+    "mer": [
+     [
+      "10:00",
+      "12:30"
+     ],
+     [
+      "16:00",
+      "19:00"
+     ]
+    ],
+    "jeu": [
+     [
+      "10:00",
+      "12:30"
+     ],
+     [
+      "16:00",
+      "19:00"
+     ]
+    ],
+    "ven": [
+     [
+      "10:00",
+      "12:30"
+     ],
+     [
+      "16:00",
+      "19:00"
+     ]
+    ],
+    "sam": [
+     [
+      "10:00",
+      "12:30"
+     ],
+     [
+      "16:00",
+      "19:00"
+     ]
+    ],
+    "periode": {
+     "du": "05-01",
+     "au": "08-31"
+    },
+    "source": "https://www.lacibulle.fr/contact",
+    "verifieLe": "2026-12-27"
+   }
+  ]
  },
  {
   "id": "85-la-gueriniere-brasserie-la-n-o",
@@ -14160,7 +14791,53 @@
    "untappd": "https://untappd.com/nostradaMusse",
    "source": "https://www.brasserie-la-muette.fr/fr/contact",
    "verifieLe": "2026-10-17"
-  }
+  },
+  "horaires": [
+   {
+    "nature": "vente",
+    "mer": [
+     [
+      "17:30",
+      "22:30"
+     ]
+    ],
+    "jeu": [
+     [
+      "17:30",
+      "22:30"
+     ]
+    ],
+    "ven": [
+     [
+      "11:30",
+      "15:30"
+     ],
+     [
+      "17:30",
+      "00:30"
+     ]
+    ],
+    "sam": [
+     [
+      "17:30",
+      "00:30"
+     ]
+    ],
+    "dim": [
+     [
+      "11:30",
+      "15:30"
+     ],
+     [
+      "17:30",
+      "22:30"
+     ]
+    ],
+    "remarque": "Horaires de La Stabul, la ferme-brasserie.",
+    "source": "https://www.brasserie-la-muette.fr/fr/contact",
+    "verifieLe": "2026-12-27"
+   }
+  ]
  },
  {
   "id": "85-vaire-brasserie-garatelle",
@@ -15512,7 +16189,45 @@
    "site": "https://www.lasaintoy.fr/",
    "source": "https://www.lasaintoy.fr/contact-1",
    "verifieLe": "2026-10-21"
-  }
+  },
+  "horaires": [
+   {
+    "nature": "vente",
+    "lun": [
+     [
+      "08:30",
+      "18:00"
+     ]
+    ],
+    "mar": [
+     [
+      "08:30",
+      "18:00"
+     ]
+    ],
+    "mer": [
+     [
+      "08:30",
+      "18:00"
+     ]
+    ],
+    "jeu": [
+     [
+      "08:30",
+      "18:00"
+     ]
+    ],
+    "ven": [
+     [
+      "08:30",
+      "18:00"
+     ]
+    ],
+    "remarque": "Sur simple appel.",
+    "source": "https://www.lasaintoy.fr/contact-1",
+    "verifieLe": "2026-12-27"
+   }
+  ]
  },
  {
   "id": "03-varennes-sur-allier-back-in-malt",
@@ -15572,7 +16287,47 @@
    "site": "https://jugementdernier.beer/",
    "source": "https://jugementdernier.beer/",
    "verifieLe": "2026-10-21"
-  }
+  },
+  "horaires": [
+   {
+    "nature": "vente",
+    "lun": [
+     [
+      "17:00",
+      "19:30"
+     ]
+    ],
+    "mar": [
+     [
+      "17:00",
+      "19:30"
+     ]
+    ],
+    "mer": [
+     [
+      "17:00",
+      "19:30"
+     ]
+    ],
+    "jeu": [
+     [
+      "17:00",
+      "19:30"
+     ]
+    ],
+    "ven": [
+     [
+      "17:00",
+      "19:30"
+     ]
+    ],
+    "sam": [],
+    "dim": [],
+    "remarque": "Sur SMS.",
+    "source": "https://jugementdernier.beer/",
+    "verifieLe": "2026-12-27"
+   }
+  ]
  },
  {
   "id": "03-brout-vernet-brew-vernet",
@@ -15679,7 +16434,173 @@
    "site": "https://www.brasserie360.fr",
    "source": "https://www.brasserie360.fr",
    "verifieLe": "2026-10-21"
-  }
+  },
+  "horaires": [
+   {
+    "nature": "accueil",
+    "lun": [],
+    "mar": [],
+    "mer": [
+     [
+      "11:00",
+      "19:00"
+     ]
+    ],
+    "jeu": [
+     [
+      "11:00",
+      "19:00"
+     ]
+    ],
+    "ven": [
+     [
+      "11:00",
+      "21:00"
+     ]
+    ],
+    "sam": [
+     [
+      "11:00",
+      "21:00"
+     ]
+    ],
+    "dim": [],
+    "periode": {
+     "du": "08-31",
+     "au": "07-06"
+    },
+    "source": "https://www.brasserie360.fr",
+    "verifieLe": "2026-12-27"
+   },
+   {
+    "nature": "accueil",
+    "lun": [
+     [
+      "14:00",
+      "21:00"
+     ]
+    ],
+    "mar": [
+     [
+      "11:00",
+      "21:00"
+     ]
+    ],
+    "mer": [
+     [
+      "11:00",
+      "21:00"
+     ]
+    ],
+    "jeu": [
+     [
+      "11:00",
+      "21:00"
+     ]
+    ],
+    "ven": [
+     [
+      "11:00",
+      "21:00"
+     ]
+    ],
+    "sam": [
+     [
+      "11:00",
+      "21:00"
+     ]
+    ],
+    "dim": [],
+    "periode": {
+     "du": "07-07",
+     "au": "08-30"
+    },
+    "source": "https://www.brasserie360.fr",
+    "verifieLe": "2026-12-27"
+   },
+   {
+    "nature": "vente",
+    "lun": [],
+    "mar": [],
+    "mer": [
+     [
+      "11:00",
+      "19:00"
+     ]
+    ],
+    "jeu": [
+     [
+      "11:00",
+      "19:00"
+     ]
+    ],
+    "ven": [
+     [
+      "11:00",
+      "21:00"
+     ]
+    ],
+    "sam": [
+     [
+      "11:00",
+      "21:00"
+     ]
+    ],
+    "dim": [],
+    "periode": {
+     "du": "08-31",
+     "au": "07-06"
+    },
+    "source": "https://www.brasserie360.fr",
+    "verifieLe": "2026-12-27"
+   },
+   {
+    "nature": "vente",
+    "lun": [
+     [
+      "14:00",
+      "21:00"
+     ]
+    ],
+    "mar": [
+     [
+      "11:00",
+      "21:00"
+     ]
+    ],
+    "mer": [
+     [
+      "11:00",
+      "21:00"
+     ]
+    ],
+    "jeu": [
+     [
+      "11:00",
+      "21:00"
+     ]
+    ],
+    "ven": [
+     [
+      "11:00",
+      "21:00"
+     ]
+    ],
+    "sam": [
+     [
+      "11:00",
+      "21:00"
+     ]
+    ],
+    "dim": [],
+    "periode": {
+     "du": "07-07",
+     "au": "08-30"
+    },
+    "source": "https://www.brasserie360.fr",
+    "verifieLe": "2026-12-27"
+   }
+  ]
  },
  {
   "id": "63-gelles-brasserie-des-montagnes",
@@ -16530,7 +17451,47 @@
    "site": "https://labrasserie744.fr",
    "source": "https://hautesavoiemontblanc-tourisme.com/offres/la-brasserie-744-la-tour-fr-5864748/",
    "verifieLe": "2026-10-21"
-  }
+  },
+  "horaires": [
+   {
+    "nature": "vente",
+    "lun": [
+     [
+      "08:30",
+      "14:00"
+     ]
+    ],
+    "mar": [
+     [
+      "08:30",
+      "14:00"
+     ]
+    ],
+    "mer": [
+     [
+      "08:30",
+      "14:00"
+     ]
+    ],
+    "jeu": [
+     [
+      "08:30",
+      "14:00"
+     ]
+    ],
+    "ven": [
+     [
+      "08:30",
+      "14:00"
+     ]
+    ],
+    "sam": [],
+    "dim": [],
+    "remarque": "Horaires d'ouverture de la brasserie ; la page ne nomme pas la vente.",
+    "source": "https://labrasserie744.fr/contact",
+    "verifieLe": "2026-12-27"
+   }
+  ]
  },
  {
   "id": "74-mieussy-micro-brasserie-k-et-g",
@@ -17352,20 +18313,44 @@
   "lat": 47.23484,
   "lon": 5.93337,
   "km": 195.6,
-  "cat": 2,
+  "cat": 1,
   "conf": "moyenne",
-  "note": "Vente directe à la brasserie, d’après son site, qui renvoie aussi à des points de vente autour de Besançon. Ni dégustation, ni visite, ni horaires écrits.",
+  "note": "Bar et vente directe à la brasserie le vendredi en fin de journée, d'après son site, qui renvoie aussi à des points de vente autour de Besançon.",
   "addr": "4 rue de Terre Rouge, 25770 Serre-les-Sapins",
   "src": "http://www.brasserie-cuc.com/",
   "coordPrecision": "address",
   "beers": [],
-  "verifieLe": "2026-10-22",
+  "verifieLe": "2026-12-27",
   "contact": {
    "tel": "06 61 98 60 23",
    "site": "http://www.brasserie-cuc.com/",
    "source": "http://www.brasserie-cuc.com/",
    "verifieLe": "2026-12-27"
-  }
+  },
+  "horaires": [
+   {
+    "nature": "accueil",
+    "ven": [
+     [
+      "16:00",
+      "19:00"
+     ]
+    ],
+    "source": "http://www.brasserie-cuc.com/",
+    "verifieLe": "2026-12-27"
+   },
+   {
+    "nature": "vente",
+    "ven": [
+     [
+      "16:00",
+      "19:00"
+     ]
+    ],
+    "source": "http://www.brasserie-cuc.com/",
+    "verifieLe": "2026-12-27"
+   }
+  ]
  },
  {
   "id": "25-mamirolle-terra-comtix",
@@ -18432,7 +19417,7 @@
   "km": 212.4,
   "cat": 2,
   "conf": "moyenne",
-  "note": "On y achète des fûts et loue une tireuse, et l’on peut réserver une visite avec dégustation, d’après son site. Pas d’horaires publiés.",
+  "note": "On y achète des fûts et loue une tireuse, et l’on peut réserver une visite avec dégustation, d’après son site.",
   "addr": "14 rue du Général Leclerc, 89200 Avallon",
   "src": "https://www.tipsip.fr",
   "coordPrecision": "address",
@@ -18454,14 +19439,45 @@
     "url": "https://untappd.com/Tipsip"
    }
   ],
-  "verifieLe": "2026-10-22",
+  "verifieLe": "2026-12-27",
   "contact": {
    "tel": "07 56 84 40 48",
    "site": "https://www.tipsip.fr",
    "untappd": "https://untappd.com/Tipsip",
    "source": "https://www.tipsip.fr",
    "verifieLe": "2026-10-22"
-  }
+  },
+  "horaires": [
+   {
+    "nature": "vente",
+    "mar": [
+     [
+      "14:00",
+      "18:00"
+     ]
+    ],
+    "mer": [
+     [
+      "14:00",
+      "18:00"
+     ]
+    ],
+    "jeu": [
+     [
+      "14:00",
+      "18:00"
+     ]
+    ],
+    "ven": [
+     [
+      "14:00",
+      "18:00"
+     ]
+    ],
+    "source": "https://www.tipsip.fr/pages/contact",
+    "verifieLe": "2026-12-27"
+   }
+  ]
  },
  {
   "id": "25-loray-brasserie-les-petites-bulles",
@@ -19183,7 +20199,61 @@
    "site": "https://laserpentine.co/",
    "source": "https://laserpentine.co/",
    "verifieLe": "2026-10-27"
-  }
+  },
+  "horaires": [
+   {
+    "nature": "vente",
+    "lun": [
+     [
+      "10:30",
+      "12:30"
+     ],
+     [
+      "16:00",
+      "18:30"
+     ]
+    ],
+    "mar": [
+     [
+      "10:30",
+      "12:30"
+     ],
+     [
+      "16:00",
+      "18:30"
+     ]
+    ],
+    "mer": [
+     [
+      "16:00",
+      "18:30"
+     ]
+    ],
+    "jeu": [
+     [
+      "10:30",
+      "12:30"
+     ],
+     [
+      "16:00",
+      "18:30"
+     ]
+    ],
+    "ven": [
+     [
+      "10:30",
+      "12:30"
+     ],
+     [
+      "16:00",
+      "18:30"
+     ]
+    ],
+    "remarque": "Horaires d'ouverture de la brasserie ; la page ne nomme pas la vente.",
+    "source": "https://laserpentine.co/",
+    "verifieLe": "2026-12-27"
+   }
+  ]
  },
  {
   "id": "04-esparron-de-verdon-brasseur-du-verdon",
@@ -20623,7 +21693,51 @@
    "site": "https://www.lacamaraderie.net",
    "source": "https://www.lacamaraderie.net",
    "verifieLe": "2026-10-27"
-  }
+  },
+  "horaires": [
+   {
+    "nature": "accueil",
+    "lun": [],
+    "mar": [
+     [
+      "10:00",
+      "00:00"
+     ]
+    ],
+    "mer": [
+     [
+      "10:00",
+      "00:00"
+     ]
+    ],
+    "jeu": [
+     [
+      "10:00",
+      "00:00"
+     ]
+    ],
+    "ven": [
+     [
+      "10:00",
+      "01:00"
+     ]
+    ],
+    "sam": [
+     [
+      "10:00",
+      "01:00"
+     ]
+    ],
+    "dim": [
+     [
+      "10:00",
+      "00:00"
+     ]
+    ],
+    "source": "https://www.lacamaraderie.net",
+    "verifieLe": "2026-12-27"
+   }
+  ]
  },
  {
   "id": "13-saint-remy-de-provence-brasserie-artisanale-soif-de-provence",
@@ -21860,7 +22974,77 @@
    "site": "https://lesdyades-vaison.fr",
    "source": "https://lesdyades-vaison.fr",
    "verifieLe": "2026-10-27"
-  }
+  },
+  "horaires": [
+   {
+    "nature": "vente",
+    "mar": [
+     [
+      "11:00",
+      "18:30"
+     ]
+    ],
+    "jeu": [
+     [
+      "15:00",
+      "18:30"
+     ]
+    ],
+    "ven": [
+     [
+      "15:00",
+      "18:30"
+     ]
+    ],
+    "sam": [
+     [
+      "15:00",
+      "18:00"
+     ]
+    ],
+    "remarque": "Horaires d'ouverture de la brasserie ; la page ne nomme pas la vente.",
+    "periode": {
+     "du": "10-01",
+     "au": "04-15"
+    },
+    "source": "https://lesdyades-vaison.fr/contact/",
+    "verifieLe": "2026-12-27"
+   },
+   {
+    "nature": "vente",
+    "mar": [
+     [
+      "10:00",
+      "19:00"
+     ]
+    ],
+    "jeu": [
+     [
+      "15:00",
+      "18:30"
+     ]
+    ],
+    "ven": [
+     [
+      "15:00",
+      "18:30"
+     ]
+    ],
+    "sam": [
+     [
+      "15:00",
+      "18:00"
+     ]
+    ],
+    "remarque": "Horaires d'ouverture de la brasserie ; la page ne nomme pas la vente.",
+    "periode": {
+     "du": "04-16",
+     "au": "09-30"
+    },
+    "source": "https://lesdyades-vaison.fr/contact/",
+    "verifieLe": "2026-12-27"
+   }
+  ]
  },
  {
   "id": "84-courthezon-fatch-brasserie-provencale",
@@ -22231,7 +23415,37 @@
    "site": "https://www.lagermoise.fr/",
    "source": "https://www.lagermoise.fr/contact/",
    "verifieLe": "2026-10-28"
-  }
+  },
+  "horaires": [
+   {
+    "nature": "vente",
+    "mer": [
+     [
+      "10:00",
+      "12:00"
+     ],
+     [
+      "14:00",
+      "18:00"
+     ]
+    ],
+    "ven": [
+     [
+      "17:30",
+      "21:00"
+     ]
+    ],
+    "sam": [
+     [
+      "10:00",
+      "12:00"
+     ]
+    ],
+    "remarque": "Horaires d'ouverture de la brasserie, sans que la page nomme la vente ; les autres jours sur rendez-vous.",
+    "source": "https://www.lagermoise.fr/nos-horaires-douverture/",
+    "verifieLe": "2026-12-27"
+   }
+  ]
  },
  {
   "id": "02-trelou-sur-marne-brasserie-les-3-loups",
@@ -23543,7 +24757,38 @@
    "site": "https://www.brasserie-du-pave.fr",
    "source": "https://www.brasserie-du-pave.fr",
    "verifieLe": "2026-10-29"
-  }
+  },
+  "horaires": [
+   {
+    "nature": "vente",
+    "mer": [
+     [
+      "10:00",
+      "18:00"
+     ]
+    ],
+    "jeu": [
+     [
+      "10:00",
+      "18:00"
+     ]
+    ],
+    "ven": [
+     [
+      "10:00",
+      "18:00"
+     ]
+    ],
+    "sam": [
+     [
+      "10:00",
+      "13:00"
+     ]
+    ],
+    "source": "https://www.brasserie-du-pave.fr",
+    "verifieLe": "2026-12-27"
+   }
+  ]
  },
  {
   "id": "59-lille-celestin-la-micro-brasserie-du-vieux-lille",
@@ -23567,7 +24812,50 @@
    "untappd": "https://untappd.com/LaMicroBrasserieDuVieuxLille",
    "source": "https://celestinlille.fr",
    "verifieLe": "2026-10-29"
-  }
+  },
+  "horaires": [
+   {
+    "nature": "vente",
+    "lun": [
+     [
+      "12:00",
+      "19:00"
+     ]
+    ],
+    "mar": [
+     [
+      "11:00",
+      "19:00"
+     ]
+    ],
+    "mer": [
+     [
+      "11:00",
+      "19:00"
+     ]
+    ],
+    "jeu": [
+     [
+      "11:00",
+      "19:00"
+     ]
+    ],
+    "ven": [
+     [
+      "11:00",
+      "19:00"
+     ]
+    ],
+    "sam": [
+     [
+      "10:00",
+      "19:00"
+     ]
+    ],
+    "source": "https://celestinlille.fr/contact/",
+    "verifieLe": "2026-12-27"
+   }
+  ]
  },
  {
   "id": "59-croix-brasserie-cambier",
@@ -24511,7 +25799,56 @@
    "site": "https://auxenfantsterribles.fr",
    "source": "https://auxenfantsterribles.fr",
    "verifieLe": "2026-12-27"
-  }
+  },
+  "horaires": [
+   {
+    "nature": "accueil",
+    "lun": [
+     [
+      "09:00",
+      "00:00"
+     ]
+    ],
+    "mar": [
+     [
+      "09:00",
+      "00:00"
+     ]
+    ],
+    "mer": [
+     [
+      "09:00",
+      "00:00"
+     ]
+    ],
+    "jeu": [
+     [
+      "09:00",
+      "00:00"
+     ]
+    ],
+    "ven": [
+     [
+      "09:00",
+      "01:00"
+     ]
+    ],
+    "sam": [
+     [
+      "12:00",
+      "01:00"
+     ]
+    ],
+    "dim": [
+     [
+      "12:00",
+      "23:00"
+     ]
+    ],
+    "source": "https://auxenfantsterribles.fr",
+    "verifieLe": "2026-12-27"
+   }
+  ]
  },
  {
   "id": "62-wailly-brasserie-l-intemporelle",
@@ -28447,20 +29784,45 @@
   "lat": 48.46823,
   "lon": 7.73075,
   "km": 383.7,
-  "cat": 0,
-  "conf": "",
-  "note": "Existe d'après son site officiel (vente en ligne, livraison en point relais). Rien ne dit qu'on peut acheter ou boire sur place.",
+  "cat": 2,
+  "conf": "solide",
+  "note": "Boutique à la brasserie, dont son site donne les heures ; vente en ligne et livraison en point relais. Rien ne dit qu'on y boit sur place.",
   "addr": "7 rue de la Mésange 67115 Plobsheim",
-  "src": "https://brassindesfrangins.fr",
+  "src": "https://brassindesfrangins.fr/pages/biere-artisanale-alsace-contact",
   "coordPrecision": "address",
   "beers": [],
-  "verifieLe": "2026-11-03",
+  "verifieLe": "2026-12-27",
   "contact": {
    "tel": "09 77 84 02 89",
    "site": "https://brassindesfrangins.fr",
    "source": "https://brassindesfrangins.fr",
    "verifieLe": "2026-11-03"
-  }
+  },
+  "horaires": [
+   {
+    "nature": "vente",
+    "jeu": [
+     [
+      "17:00",
+      "19:00"
+     ]
+    ],
+    "ven": [
+     [
+      "17:00",
+      "19:00"
+     ]
+    ],
+    "sam": [
+     [
+      "09:00",
+      "12:00"
+     ]
+    ],
+    "source": "https://brassindesfrangins.fr/pages/biere-artisanale-alsace-contact",
+    "verifieLe": "2026-12-27"
+   }
+  ]
  },
  {
   "id": "67-altwiller-brasserie-le-centieme-singe",
@@ -28609,7 +29971,48 @@
    "site": "https://www.brasserie-bendorf.fr",
    "source": "https://www.brasserie-bendorf.fr",
    "verifieLe": "2026-11-03"
-  }
+  },
+  "horaires": [
+   {
+    "nature": "vente",
+    "mar": [
+     [
+      "14:00",
+      "19:00"
+     ]
+    ],
+    "mer": [
+     [
+      "14:00",
+      "19:00"
+     ]
+    ],
+    "jeu": [
+     [
+      "14:00",
+      "19:00"
+     ]
+    ],
+    "ven": [
+     [
+      "14:00",
+      "19:00"
+     ]
+    ],
+    "sam": [
+     [
+      "10:00",
+      "12:00"
+     ],
+     [
+      "14:00",
+      "18:00"
+     ]
+    ],
+    "source": "https://brasserie-bendorf.fr/contact/",
+    "verifieLe": "2026-12-27"
+   }
+  ]
  },
  {
   "id": "67-russ-brobrew",
@@ -28654,7 +30057,45 @@
    "site": "https://brasserie-semblables.fr/",
    "source": "https://brasserie-semblables.fr/",
    "verifieLe": "2026-11-03"
-  }
+  },
+  "horaires": [
+   {
+    "nature": "vente",
+    "lun": [],
+    "mar": [],
+    "mer": [
+     [
+      "10:00",
+      "12:30"
+     ]
+    ],
+    "jeu": [
+     [
+      "14:00",
+      "19:00"
+     ]
+    ],
+    "ven": [
+     [
+      "14:00",
+      "19:00"
+     ]
+    ],
+    "sam": [
+     [
+      "10:00",
+      "12:30"
+     ],
+     [
+      "14:00",
+      "19:00"
+     ]
+    ],
+    "dim": [],
+    "source": "https://brasserie-semblables.fr/contact",
+    "verifieLe": "2026-12-27"
+   }
+  ]
  },
  {
   "id": "67-mundolsheim-mogwai-beer-company",
@@ -29196,7 +30637,35 @@
    "site": "http://bieredurhin.com",
    "source": "http://bieredurhin.com",
    "verifieLe": "2026-11-03"
-  }
+  },
+  "horaires": [
+   {
+    "nature": "vente",
+    "lun": [],
+    "mar": [],
+    "mer": [],
+    "jeu": [],
+    "ven": [
+     [
+      "17:00",
+      "19:00"
+     ]
+    ],
+    "sam": [
+     [
+      "10:00",
+      "13:00"
+     ],
+     [
+      "15:00",
+      "19:00"
+     ]
+    ],
+    "remarque": "Horaires d'ouverture de la brasserie ; la page ne nomme pas la vente.",
+    "source": "https://bieredurhin.com/contact/",
+    "verifieLe": "2026-12-27"
+   }
+  ]
  },
  {
   "id": "68-muhlbach-sur-munster-brasserie-du-marcaire",
@@ -30023,18 +31492,230 @@
   "km": 473.6,
   "cat": 2,
   "conf": "moyenne",
-  "note": "Brasserie artisanale de l'île de Ré avec boutique sur place. Dégustation et horaires non publiés sur la page lue.",
+  "note": "Brasserie artisanale de l'île de Ré avec boutique sur place, d'après son site. Dégustation non citée sur la page lue.",
   "addr": "RD 201, Les Hauts des Peux Bertaud, 17740 Sainte-Marie-de-Ré",
   "src": "https://www.bieresdere.fr/home/",
   "coordPrecision": "centre",
   "beers": [],
-  "verifieLe": "2026-11-06",
+  "verifieLe": "2026-12-27",
   "contact": {
    "tel": "05 46 43 82 63",
    "site": "https://www.bieresdere.fr/home/",
    "source": "https://www.bieresdere.fr/home/",
    "verifieLe": "2026-11-06"
-  }
+  },
+  "horaires": [
+   {
+    "nature": "vente",
+    "lun": [
+     [
+      "10:00",
+      "12:30"
+     ],
+     [
+      "14:00",
+      "17:00"
+     ]
+    ],
+    "mar": [
+     [
+      "10:00",
+      "12:30"
+     ],
+     [
+      "14:00",
+      "17:00"
+     ]
+    ],
+    "mer": [
+     [
+      "10:00",
+      "12:30"
+     ],
+     [
+      "14:00",
+      "17:00"
+     ]
+    ],
+    "jeu": [
+     [
+      "10:00",
+      "12:30"
+     ],
+     [
+      "14:00",
+      "17:00"
+     ]
+    ],
+    "ven": [
+     [
+      "10:00",
+      "12:30"
+     ],
+     [
+      "14:00",
+      "17:00"
+     ]
+    ],
+    "dim": [],
+    "remarque": "Le samedi, seulement pendant les vacances scolaires.",
+    "periode": {
+     "du": "10-01",
+     "au": "12-31"
+    },
+    "source": "https://www.bieresdere.fr/contact/",
+    "verifieLe": "2026-12-27"
+   },
+   {
+    "nature": "vente",
+    "lun": [],
+    "mar": [],
+    "mer": [],
+    "jeu": [],
+    "ven": [],
+    "sam": [],
+    "dim": [],
+    "remarque": "Fermeture annuelle en janvier.",
+    "periode": {
+     "du": "01-01",
+     "au": "01-31"
+    },
+    "source": "https://www.bieresdere.fr/contact/",
+    "verifieLe": "2026-12-27"
+   },
+   {
+    "nature": "vente",
+    "lun": [
+     [
+      "10:00",
+      "12:30"
+     ],
+     [
+      "14:00",
+      "17:00"
+     ]
+    ],
+    "mar": [
+     [
+      "10:00",
+      "12:30"
+     ],
+     [
+      "14:00",
+      "17:00"
+     ]
+    ],
+    "mer": [
+     [
+      "10:00",
+      "12:30"
+     ],
+     [
+      "14:00",
+      "17:00"
+     ]
+    ],
+    "jeu": [
+     [
+      "10:00",
+      "12:30"
+     ],
+     [
+      "14:00",
+      "17:00"
+     ]
+    ],
+    "ven": [
+     [
+      "10:00",
+      "12:30"
+     ],
+     [
+      "14:00",
+      "17:00"
+     ]
+    ],
+    "dim": [],
+    "remarque": "Le samedi, seulement pendant les vacances scolaires.",
+    "periode": {
+     "du": "02-01",
+     "au": "03-31"
+    },
+    "source": "https://www.bieresdere.fr/contact/",
+    "verifieLe": "2026-12-27"
+   },
+   {
+    "nature": "vente",
+    "lun": [
+     [
+      "10:00",
+      "12:30"
+     ],
+     [
+      "14:00",
+      "18:30"
+     ]
+    ],
+    "mar": [
+     [
+      "10:00",
+      "12:30"
+     ],
+     [
+      "14:00",
+      "18:30"
+     ]
+    ],
+    "mer": [
+     [
+      "10:00",
+      "12:30"
+     ],
+     [
+      "14:00",
+      "18:30"
+     ]
+    ],
+    "jeu": [
+     [
+      "10:00",
+      "12:30"
+     ],
+     [
+      "14:00",
+      "18:30"
+     ]
+    ],
+    "ven": [
+     [
+      "10:00",
+      "12:30"
+     ],
+     [
+      "14:00",
+      "18:30"
+     ]
+    ],
+    "sam": [
+     [
+      "10:00",
+      "12:30"
+     ],
+     [
+      "14:00",
+      "18:30"
+     ]
+    ],
+    "dim": [],
+    "remarque": "Jusqu'à 19 h en juillet et août.",
+    "periode": {
+     "du": "04-01",
+     "au": "09-30"
+    },
+    "source": "https://www.bieresdere.fr/contact/",
+    "verifieLe": "2026-12-27"
+   }
+  ]
  },
  {
   "id": "17-aytre-la-beun-aise",
@@ -30355,7 +32036,89 @@
    "site": "https://www.brasserieduplateau.fr",
    "source": "https://www.brasserieduplateau.fr",
    "verifieLe": "2026-11-06"
-  }
+  },
+  "horaires": [
+   {
+    "nature": "vente",
+    "jeu": [
+     [
+      "10:00",
+      "12:00"
+     ],
+     [
+      "16:00",
+      "18:00"
+     ]
+    ],
+    "ven": [
+     [
+      "10:00",
+      "12:00"
+     ],
+     [
+      "16:00",
+      "18:00"
+     ]
+    ],
+    "periode": {
+     "du": "04-15",
+     "au": "06-30"
+    },
+    "source": "https://www.brasserieduplateau.fr/contact/",
+    "verifieLe": "2026-12-27"
+   },
+   {
+    "nature": "vente",
+    "lun": [
+     [
+      "10:00",
+      "12:00"
+     ],
+     [
+      "15:00",
+      "19:00"
+     ]
+    ],
+    "mar": [
+     [
+      "15:00",
+      "19:00"
+     ]
+    ],
+    "mer": [
+     [
+      "15:00",
+      "19:00"
+     ]
+    ],
+    "jeu": [
+     [
+      "10:00",
+      "12:00"
+     ],
+     [
+      "15:00",
+      "19:00"
+     ]
+    ],
+    "ven": [
+     [
+      "10:00",
+      "12:00"
+     ],
+     [
+      "15:00",
+      "19:00"
+     ]
+    ],
+    "periode": {
+     "du": "07-01",
+     "au": "08-31"
+    },
+    "source": "https://www.brasserieduplateau.fr/contact/",
+    "verifieLe": "2026-12-27"
+   }
+  ]
  },
  {
   "id": "23-gueret-brasserie-des-monts-de-gueret",
@@ -31096,18 +32859,49 @@
   "km": 427.0,
   "cat": 1,
   "conf": "moyenne",
-  "note": "Brasserie bio avec un atelier-bar (taproom) ouvert du mardi au samedi : on y déguste les créations de la maison, et la boutique voisine vend toute la gamme à emporter, d'après le site de la brasserie.",
+  "note": "Brasserie bio avec un atelier-bar (taproom) : on y déguste les créations de la maison, et la boutique voisine vend toute la gamme à emporter, d'après le site de la brasserie.",
   "addr": "48 rue Ferdinand Buisson, 33130 Bègles",
   "src": "https://maisonpip.com/atelier-bar",
   "coordPrecision": "address",
   "beers": [],
-  "verifieLe": "2026-11-06",
+  "verifieLe": "2026-12-27",
   "contact": {
    "tel": "05 47 74 87 05",
    "site": "https://maisonpip.com/",
    "source": "https://maisonpip.com/contact",
    "verifieLe": "2026-11-06"
-  }
+  },
+  "horaires": [
+   {
+    "nature": "accueil",
+    "mer": [
+     [
+      "17:00",
+      "00:00"
+     ]
+    ],
+    "jeu": [
+     [
+      "17:00",
+      "00:00"
+     ]
+    ],
+    "ven": [
+     [
+      "17:00",
+      "00:00"
+     ]
+    ],
+    "sam": [
+     [
+      "17:00",
+      "00:00"
+     ]
+    ],
+    "source": "https://maisonpip.com/contact",
+    "verifieLe": "2026-12-27"
+   }
+  ]
  },
  {
   "id": "33-merignac-brasserie-effet-papillon",
@@ -33577,7 +35371,72 @@
    "site": "https://brasseriedolt.fr/",
    "source": "https://brasseriedolt.fr/",
    "verifieLe": "2026-11-13"
-  }
+  },
+  "horaires": [
+   {
+    "nature": "vente",
+    "lun": [
+     [
+      "08:30",
+      "12:00"
+     ],
+     [
+      "13:30",
+      "17:00"
+     ]
+    ],
+    "mar": [
+     [
+      "08:30",
+      "12:00"
+     ],
+     [
+      "13:30",
+      "17:00"
+     ]
+    ],
+    "mer": [
+     [
+      "08:30",
+      "12:00"
+     ],
+     [
+      "13:30",
+      "17:00"
+     ]
+    ],
+    "jeu": [
+     [
+      "08:30",
+      "12:00"
+     ],
+     [
+      "13:30",
+      "17:00"
+     ]
+    ],
+    "ven": [
+     [
+      "08:30",
+      "12:00"
+     ],
+     [
+      "13:30",
+      "17:00"
+     ]
+    ],
+    "sam": [
+     [
+      "10:00",
+      "12:00"
+     ]
+    ],
+    "dim": [],
+    "remarque": "Fermée les jours fériés.",
+    "source": "https://brasseriedolt.fr/contact/",
+    "verifieLe": "2026-12-27"
+   }
+  ]
  },
  {
   "id": "12-decazeville-les-mousses-du-rouergue",
@@ -33848,18 +35707,62 @@
   "km": 186.6,
   "cat": 2,
   "conf": "moyenne",
-  "note": "Brasserie de l'Aubrac : on y vient pour acheter, visiter et déguster, d'après son site ; visites et dégustations sur réservation, d'après l'office de tourisme d'Occitanie. Aucun horaire publié.",
+  "note": "Brasserie de l'Aubrac : on y vient pour acheter, visiter et déguster, d'après son site ; visites et dégustations sur réservation, d'après l'office de tourisme d'Occitanie.",
   "addr": "22 route du Devez, 12210 Curières",
   "src": "https://www.brasserieducantou.fr",
   "coordPrecision": "address",
   "beers": [],
-  "verifieLe": "2026-11-13",
+  "verifieLe": "2026-12-27",
   "contact": {
    "tel": "07 88 08 72 31",
    "site": "https://www.brasserieducantou.fr",
    "source": "https://www.brasserieducantou.fr",
    "verifieLe": "2026-11-13"
-  }
+  },
+  "horaires": [
+   {
+    "nature": "vente",
+    "lun": [
+     [
+      "10:00",
+      "17:00"
+     ]
+    ],
+    "mar": [
+     [
+      "10:00",
+      "17:00"
+     ]
+    ],
+    "mer": [
+     [
+      "10:00",
+      "17:00"
+     ]
+    ],
+    "jeu": [
+     [
+      "10:00",
+      "17:00"
+     ]
+    ],
+    "ven": [
+     [
+      "10:00",
+      "17:00"
+     ]
+    ],
+    "sam": [
+     [
+      "10:00",
+      "17:00"
+     ]
+    ],
+    "remarque": "Horaires d'ouverture de la brasserie ; la page ne nomme pas la vente.",
+    "source": "https://www.brasserieducantou.fr/fr/contacts",
+    "verifieLe": "2026-12-27"
+   }
+  ]
  },
  {
   "id": "30-cornillon-la-grande-casserole",
@@ -34441,18 +36344,65 @@
   "km": 461.2,
   "cat": 2,
   "conf": "moyenne",
-  "note": "Boutique de la Brasserie du Vénasque, en face de l'église de Luchon : toute la gamme y est vendue, d'après l'office de tourisme d'Occitanie ; horaires non publiés. La brasserie, à Montauban-de-Luchon (3 rue de Sous Bailo), se visite, dégustation comprise, sur réservation.",
+  "note": "Boutique de la Brasserie du Vénasque, en face de l'église de Luchon : toute la gamme y est vendue, d'après l'office de tourisme d'Occitanie. La brasserie, à Montauban-de-Luchon (3 rue de Sous Bailo), se visite, dégustation comprise, sur réservation.",
   "addr": "12 place du Maréchal Joffre, 31110 Bagnères-de-Luchon",
   "src": "https://www.tourisme-occitanie.com/fr/fiche/degustation/brasserie-artisanale-du-venasque-montauban-de-luchon_TFODEGMID031V50SZL3/",
   "coordPrecision": "address",
   "beers": [],
-  "verifieLe": "2026-11-18",
+  "verifieLe": "2026-12-27",
   "contact": {
    "tel": "07 68 16 75 31",
    "site": "https://www.brasserie-du-venasque.com",
    "source": "https://www.brasserie-du-venasque.com/",
    "verifieLe": "2026-11-18"
-  }
+  },
+  "horaires": [
+   {
+    "nature": "vente",
+    "lun": [],
+    "mar": [],
+    "mer": [
+     [
+      "10:00",
+      "13:00"
+     ],
+     [
+      "16:00",
+      "19:30"
+     ]
+    ],
+    "jeu": [
+     [
+      "16:00",
+      "19:30"
+     ]
+    ],
+    "ven": [
+     [
+      "16:00",
+      "19:30"
+     ]
+    ],
+    "sam": [
+     [
+      "10:00",
+      "13:00"
+     ],
+     [
+      "16:00",
+      "19:30"
+     ]
+    ],
+    "dim": [
+     [
+      "16:00",
+      "19:30"
+     ]
+    ],
+    "source": "https://www.brasserie-du-venasque.com/contact/",
+    "verifieLe": "2026-12-27"
+   }
+  ]
  },
  {
   "id": "31-muret-le-veilleur-de-bieres",
@@ -34947,18 +36897,62 @@
   "km": 365.7,
   "cat": 2,
   "conf": "moyenne",
-  "note": "Microbrasserie avec boutique dans la zone du Roulage ; visite et dégustation sur réservation, d'après son site, qui donne aussi des heures (du lundi au vendredi de 9 h à 17 h 30, le samedi de 10 h à 12 h) sans dire si elles sont celles de la boutique.",
+  "note": "Microbrasserie avec boutique dans la zone du Roulage ; visite et dégustation sur réservation, d'après son site.",
   "addr": "920 avenue du Roulage, 32600 Pujaudran",
   "src": "http://labraxeenne.com/",
   "coordPrecision": "osm",
   "beers": [],
-  "verifieLe": "2026-11-19",
+  "verifieLe": "2026-12-27",
   "contact": {
    "tel": "06 89 27 22 67",
    "site": "http://labraxeenne.com/",
    "source": "http://labraxeenne.com/",
    "verifieLe": "2026-11-19"
-  }
+  },
+  "horaires": [
+   {
+    "nature": "vente",
+    "lun": [
+     [
+      "09:00",
+      "17:30"
+     ]
+    ],
+    "mar": [
+     [
+      "09:00",
+      "17:30"
+     ]
+    ],
+    "mer": [
+     [
+      "09:00",
+      "17:30"
+     ]
+    ],
+    "jeu": [
+     [
+      "09:00",
+      "17:30"
+     ]
+    ],
+    "ven": [
+     [
+      "09:00",
+      "17:30"
+     ]
+    ],
+    "sam": [
+     [
+      "10:00",
+      "12:00"
+     ]
+    ],
+    "remarque": "Horaires d'ouverture de la brasserie ; la page ne nomme pas la vente.",
+    "source": "http://labraxeenne.com/nous-trouver/",
+    "verifieLe": "2026-12-27"
+   }
+  ]
  },
  {
   "id": "32-gimont-jean-brasse",
@@ -35131,7 +37125,65 @@
    "site": "https://www.kisswing.fr",
    "source": "https://www.kisswing.fr/contact",
    "verifieLe": "2026-11-20"
-  }
+  },
+  "horaires": [
+   {
+    "nature": "vente",
+    "lun": [
+     [
+      "10:00",
+      "13:00"
+     ],
+     [
+      "14:30",
+      "18:30"
+     ]
+    ],
+    "mar": [
+     [
+      "09:00",
+      "13:00"
+     ],
+     [
+      "14:30",
+      "18:30"
+     ]
+    ],
+    "mer": [
+     [
+      "09:00",
+      "13:00"
+     ],
+     [
+      "14:30",
+      "18:30"
+     ]
+    ],
+    "jeu": [
+     [
+      "09:00",
+      "13:00"
+     ],
+     [
+      "14:30",
+      "18:30"
+     ]
+    ],
+    "ven": [
+     [
+      "09:00",
+      "13:00"
+     ],
+     [
+      "14:30",
+      "18:30"
+     ]
+    ],
+    "remarque": "Horaires d'ouverture de la brasserie ; la page ne nomme pas la vente.",
+    "source": "https://www.kisswing.fr/contact",
+    "verifieLe": "2026-12-27"
+   }
+  ]
  },
  {
   "id": "34-agde-brasserie-brescou",
@@ -35346,18 +37398,76 @@
   "km": 262.1,
   "cat": 2,
   "conf": "moyenne",
-  "note": "Vente directe au magasin, ouvert à l'année, d'après l'office de tourisme d'Occitanie ; son site donne des heures du mardi au samedi (10 h-12 h 30 et 14 h-18 h 30) sans dire si ce sont celles du magasin.",
+  "note": "Vente directe au magasin, ouvert à l'année, d'après l'office de tourisme d'Occitanie.",
   "addr": "84 avenue Jean Jaurès, 34600 Bédarieux",
   "src": "https://www.tourisme-occitanie.com/fr/fiche/degustation/la-brasserie-des-aucels-bedarieux_TFODEGLAR034V51KQ4L/",
   "coordPrecision": "address",
   "beers": [],
-  "verifieLe": "2026-11-20",
+  "verifieLe": "2026-12-27",
   "contact": {
    "tel": "04 30 40 64 85",
    "site": "https://brasseriedesaucels.fr",
    "source": "https://brasseriedesaucels.fr",
    "verifieLe": "2026-11-20"
-  }
+  },
+  "horaires": [
+   {
+    "nature": "vente",
+    "mar": [
+     [
+      "10:00",
+      "12:30"
+     ],
+     [
+      "14:00",
+      "18:30"
+     ]
+    ],
+    "mer": [
+     [
+      "10:00",
+      "12:30"
+     ],
+     [
+      "14:00",
+      "18:30"
+     ]
+    ],
+    "jeu": [
+     [
+      "10:00",
+      "12:30"
+     ],
+     [
+      "14:00",
+      "18:30"
+     ]
+    ],
+    "ven": [
+     [
+      "10:00",
+      "12:30"
+     ],
+     [
+      "14:00",
+      "18:30"
+     ]
+    ],
+    "sam": [
+     [
+      "10:00",
+      "12:30"
+     ],
+     [
+      "14:00",
+      "18:30"
+     ]
+    ],
+    "remarque": "Horaires d'ouverture de la brasserie ; la page ne nomme pas la vente.",
+    "source": "https://brasseriedesaucels.fr",
+    "verifieLe": "2026-12-27"
+   }
+  ]
  },
  {
   "id": "34-laverune-brasserie-la-malpolon",
@@ -35720,7 +37830,64 @@
    "site": "https://maisonalaryk.fr/",
    "source": "https://maisonalaryk.fr/",
    "verifieLe": "2026-11-20"
-  }
+  },
+  "horaires": [
+   {
+    "nature": "vente",
+    "mar": [
+     [
+      "09:30",
+      "12:30"
+     ],
+     [
+      "15:00",
+      "19:00"
+     ]
+    ],
+    "mer": [
+     [
+      "09:30",
+      "12:30"
+     ],
+     [
+      "14:00",
+      "19:00"
+     ]
+    ],
+    "jeu": [
+     [
+      "09:30",
+      "12:30"
+     ],
+     [
+      "14:00",
+      "19:00"
+     ]
+    ],
+    "ven": [
+     [
+      "09:30",
+      "12:30"
+     ],
+     [
+      "14:00",
+      "19:00"
+     ]
+    ],
+    "sam": [
+     [
+      "09:30",
+      "12:30"
+     ],
+     [
+      "14:00",
+      "19:00"
+     ]
+    ],
+    "source": "https://www.maisonalaryk.fr/nous-trouver/",
+    "verifieLe": "2026-12-27"
+   }
+  ]
  },
  {
   "id": "34-le-puech-brasserie-des-ruffes",
@@ -37335,7 +39502,121 @@
    "site": "https://www.oxit.fr/",
    "source": "https://www.oxit.fr/",
    "verifieLe": "2026-12-27"
-  }
+  },
+  "horaires": [
+   {
+    "nature": "vente",
+    "mar": [
+     [
+      "09:30",
+      "12:30"
+     ],
+     [
+      "14:30",
+      "18:30"
+     ]
+    ],
+    "mer": [
+     [
+      "09:30",
+      "12:30"
+     ],
+     [
+      "14:30",
+      "18:30"
+     ]
+    ],
+    "jeu": [
+     [
+      "09:30",
+      "12:30"
+     ],
+     [
+      "14:30",
+      "18:30"
+     ]
+    ],
+    "ven": [
+     [
+      "09:30",
+      "12:30"
+     ],
+     [
+      "14:30",
+      "18:30"
+     ]
+    ],
+    "dim": [],
+    "remarque": "Fermée les jours fériés ; autres créneaux sur rendez-vous. Ouverte aussi les samedis de décembre.",
+    "periode": {
+     "du": "10-01",
+     "au": "03-31"
+    },
+    "source": "https://www.oxit.fr/",
+    "verifieLe": "2026-12-27"
+   },
+   {
+    "nature": "vente",
+    "mar": [
+     [
+      "09:30",
+      "12:30"
+     ],
+     [
+      "14:30",
+      "19:00"
+     ]
+    ],
+    "mer": [
+     [
+      "09:30",
+      "12:30"
+     ],
+     [
+      "14:30",
+      "19:00"
+     ]
+    ],
+    "jeu": [
+     [
+      "09:30",
+      "12:30"
+     ],
+     [
+      "14:30",
+      "19:00"
+     ]
+    ],
+    "ven": [
+     [
+      "09:30",
+      "12:30"
+     ],
+     [
+      "14:30",
+      "19:00"
+     ]
+    ],
+    "sam": [
+     [
+      "09:30",
+      "12:30"
+     ],
+     [
+      "14:00",
+      "18:00"
+     ]
+    ],
+    "dim": [],
+    "remarque": "Fermée les jours fériés ; autres créneaux sur rendez-vous.",
+    "periode": {
+     "du": "04-01",
+     "au": "09-30"
+    },
+    "source": "https://www.oxit.fr/",
+    "verifieLe": "2026-12-27"
+   }
+  ]
  },
  {
   "id": "81-albi-brasserie-margot",

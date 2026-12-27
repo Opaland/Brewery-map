@@ -3,7 +3,7 @@ import { numerosDans, pagesDeContact, telephoneDuSite } from '../../outils/conta
 
 const page = (html: string, url = 'https://brasserie.fr/') => ({ url, html })
 
-describe('S561 : le téléphone qu’une brasserie publie sur son site', () => {
+describe('S570 : le téléphone qu’une brasserie publie sur son site', () => {
   it('lit les écritures courantes, et rend la nôtre', () => {
     for (const t of ['06.12.34.56.78', '+33 (0)6 12 34 56 78', '+33612345678', '0612 34 56 78', '0033 6 12 34 56 78', '06\u00a012-34-56-78']) {
       expect(numerosDans(`Tél : ${t} !`), t).toEqual(['06 12 34 56 78'])

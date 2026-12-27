@@ -10,7 +10,7 @@
  */
 export const DONNEES = {
   /** Les 16 premiers caractères du SHA-256 de `data/breweries.json`. */
-  empreinte: 'e5c42a5ead416356',
+  empreinte: 'e531073e6264a64d',
   phrase:
     'Fiches vérifiées : 151 complétées les 18 et 19 octobre 2026, d’après leur propre site ; 90 placées sur leur point OpenStreetMap et, faute d’adresse vérifiée, 264 placées au centre de leur commune selon l’IGN ; 822 brasseries ajoutées en Normandie, en Bretagne, dans les Pays de la Loire, en Centre-Val de Loire, en Auvergne-Rhône-Alpes, en Bourgogne-Franche-Comté, en Provence-Alpes-Côte d’Azur, en Corse, dans les Hauts-de-France, en Île-de-France, dans le Grand Est, en Nouvelle-Aquitaine et en Occitanie.',
 } as const
@@ -23,6 +23,7 @@ export interface Nouveaute {
 
 /** Les plus récentes d'abord. */
 export const NOUVEAUTES: readonly Nouveaute[] = [
+  { date: '2026-12-27', texte: 'Les horaires de 40 brasseries de plus, lus sur leur propre site.' },
   { date: '2026-12-27', texte: 'Le téléphone de 112 brasseries de plus, lu sur leur propre site.' },
   { date: '2026-12-27', texte: 'À la première visite, l’application demande « Par où commencer ? » au lieu de partir de Brignais. Sans point de départ, une recherche range les brasseries par nom.' },
   { date: '2026-12-26', texte: 'Un choix « Quand ? » (maintenant, ce soir, samedi, dimanche) remplace les filtres « Ouvertes maintenant » et « Ouvertes ce week-end » : la liste se range en ouvertes, horaires inconnus et à confirmer.' },

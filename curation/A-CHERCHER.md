@@ -14,11 +14,11 @@ d’accueil. La définition revient à Cédric (`docs/DECISIONS.md`).
 
 | | Fiches | Complètes | Sans source | À confirmer | Sans site | Sans adresse vérifiée | Sans téléphone | Sans horaires | Sans bières |
 |---|---|---|---|---|---|---|---|---|---|
-| **Total** | 978 | 38 (4 %) | 42 | 345 | 297 | 365 | 396 | 636 | 778 |
+| **Total** | 978 | 47 (5 %) | 42 | 344 | 297 | 365 | 396 | 596 | 778 |
 | 01 · Ain | 14 | 0 (0 %) | 5 | 8 | 9 | 14 | 10 | 13 | 11 |
-| 02 · Aisne | 3 | 0 (0 %) | 0 | 0 | 0 | 1 | 0 | 2 | 3 |
-| 03 · Allier | 4 | 0 (0 %) | 0 | 0 | 0 | 0 | 0 | 2 | 4 |
-| 04 · Alpes-de-Haute-Provence | 8 | 0 (0 %) | 0 | 3 | 3 | 3 | 3 | 6 | 8 |
+| 02 · Aisne | 3 | 0 (0 %) | 0 | 0 | 0 | 1 | 0 | 1 | 3 |
+| 03 · Allier | 4 | 0 (0 %) | 0 | 0 | 0 | 0 | 0 | 0 | 4 |
+| 04 · Alpes-de-Haute-Provence | 8 | 0 (0 %) | 0 | 3 | 3 | 3 | 3 | 5 | 8 |
 | 05 · Hautes-Alpes | 12 | 0 (0 %) | 0 | 3 | 7 | 3 | 5 | 10 | 12 |
 | 06 · Alpes-Maritimes | 10 | 0 (0 %) | 0 | 2 | 1 | 2 | 2 | 6 | 10 |
 | 07 · Ardèche | 9 | 0 (0 %) | 3 | 4 | 4 | 9 | 5 | 5 | 5 |
@@ -26,30 +26,30 @@ d’accueil. La définition revient à Cédric (`docs/DECISIONS.md`).
 | 09 · Ariège | 14 | 0 (0 %) | 0 | 4 | 6 | 7 | 8 | 4 | 10 |
 | 10 · Aube | 6 | 0 (0 %) | 0 | 3 | 2 | 1 | 3 | 3 | 6 |
 | 11 · Aude | 7 | 1 (14 %) | 0 | 1 | 2 | 0 | 4 | 2 | 5 |
-| 12 · Aveyron | 11 | 0 (0 %) | 0 | 3 | 5 | 4 | 7 | 8 | 10 |
-| 13 · Bouches-du-Rhône | 18 | 0 (0 %) | 0 | 7 | 4 | 6 | 8 | 10 | 18 |
-| 14 · Calvados | 10 | 1 (10 %) | 0 | 5 | 3 | 4 | 4 | 8 | 2 |
-| 15 · Cantal | 2 | 0 (0 %) | 0 | 0 | 1 | 0 | 1 | 2 | 2 |
+| 12 · Aveyron | 11 | 0 (0 %) | 0 | 3 | 5 | 4 | 7 | 6 | 10 |
+| 13 · Bouches-du-Rhône | 18 | 0 (0 %) | 0 | 7 | 4 | 6 | 8 | 9 | 18 |
+| 14 · Calvados | 10 | 2 (20 %) | 0 | 5 | 3 | 4 | 4 | 7 | 2 |
+| 15 · Cantal | 2 | 0 (0 %) | 0 | 0 | 1 | 0 | 1 | 1 | 2 |
 | 16 · Charente | 6 | 0 (0 %) | 0 | 4 | 1 | 1 | 1 | 4 | 6 |
-| 17 · Charente-Maritime | 7 | 0 (0 %) | 0 | 3 | 3 | 3 | 4 | 7 | 7 |
+| 17 · Charente-Maritime | 7 | 0 (0 %) | 0 | 3 | 3 | 3 | 4 | 6 | 7 |
 | 18 · Cher | 4 | 0 (0 %) | 0 | 1 | 0 | 0 | 2 | 1 | 4 |
 | 19 · Corrèze | 5 | 0 (0 %) | 0 | 2 | 2 | 2 | 1 | 5 | 5 |
 | 21 · Côte-d'Or | 14 | 0 (0 %) | 0 | 5 | 3 | 3 | 4 | 8 | 14 |
-| 22 · Côtes-d'Armor | 22 | 2 (9 %) | 0 | 10 | 6 | 16 | 9 | 14 | 6 |
-| 23 · Creuse | 4 | 0 (0 %) | 0 | 1 | 0 | 0 | 1 | 3 | 4 |
+| 22 · Côtes-d'Armor | 22 | 2 (9 %) | 0 | 10 | 6 | 16 | 9 | 13 | 6 |
+| 23 · Creuse | 4 | 0 (0 %) | 0 | 1 | 0 | 0 | 1 | 2 | 4 |
 | 24 · Dordogne | 10 | 0 (0 %) | 0 | 2 | 0 | 2 | 2 | 7 | 10 |
-| 25 · Doubs | 19 | 0 (0 %) | 0 | 7 | 5 | 2 | 6 | 11 | 19 |
+| 25 · Doubs | 19 | 0 (0 %) | 0 | 7 | 5 | 2 | 6 | 10 | 19 |
 | 26 · Drôme | 7 | 0 (0 %) | 3 | 3 | 6 | 7 | 6 | 7 | 7 |
 | 27 · Eure | 4 | 1 (25 %) | 0 | 1 | 1 | 1 | 1 | 1 | 1 |
 | 28 · Eure-et-Loir | 4 | 0 (0 %) | 0 | 3 | 2 | 0 | 0 | 2 | 4 |
-| 29 · Finistère | 19 | 4 (21 %) | 0 | 8 | 4 | 8 | 7 | 11 | 4 |
+| 29 · Finistère | 19 | 5 (26 %) | 0 | 8 | 4 | 8 | 7 | 10 | 4 |
 | 2A · Corse-du-Sud | 1 | 0 (0 %) | 0 | 1 | 0 | 1 | 0 | 1 | 1 |
 | 2B · Haute-Corse | 4 | 0 (0 %) | 0 | 0 | 4 | 4 | 4 | 3 | 4 |
 | 30 · Gard | 14 | 1 (7 %) | 0 | 3 | 1 | 5 | 1 | 7 | 13 |
-| 31 · Haute-Garonne | 14 | 0 (0 %) | 0 | 5 | 3 | 7 | 7 | 10 | 12 |
-| 32 · Gers | 3 | 0 (0 %) | 0 | 0 | 1 | 1 | 1 | 3 | 3 |
-| 33 · Gironde | 16 | 0 (0 %) | 0 | 7 | 0 | 2 | 1 | 11 | 16 |
-| 34 · Hérault | 24 | 0 (0 %) | 0 | 6 | 6 | 5 | 9 | 19 | 24 |
+| 31 · Haute-Garonne | 14 | 0 (0 %) | 0 | 5 | 3 | 7 | 7 | 9 | 12 |
+| 32 · Gers | 3 | 0 (0 %) | 0 | 0 | 1 | 1 | 1 | 2 | 3 |
+| 33 · Gironde | 16 | 0 (0 %) | 0 | 7 | 0 | 2 | 1 | 10 | 16 |
+| 34 · Hérault | 24 | 0 (0 %) | 0 | 6 | 6 | 5 | 9 | 16 | 24 |
 | 35 · Ille-et-Vilaine | 17 | 3 (18 %) | 0 | 10 | 5 | 8 | 7 | 11 | 6 |
 | 36 · Indre | 2 | 0 (0 %) | 0 | 0 | 0 | 1 | 1 | 1 | 2 |
 | 37 · Indre-et-Loire | 5 | 0 (0 %) | 0 | 3 | 2 | 0 | 2 | 5 | 2 |
@@ -59,12 +59,12 @@ d’accueil. La définition revient à Cédric (`docs/DECISIONS.md`).
 | 41 · Loir-et-Cher | 1 | 0 (0 %) | 0 | 0 | 0 | 0 | 1 | 0 | 1 |
 | 42 · Loire | 21 | 1 (5 %) | 4 | 9 | 10 | 16 | 14 | 17 | 15 |
 | 43 · Haute-Loire | 7 | 0 (0 %) | 3 | 3 | 5 | 6 | 5 | 7 | 5 |
-| 44 · Loire-Atlantique | 32 | 5 (16 %) | 0 | 12 | 10 | 9 | 15 | 21 | 11 |
+| 44 · Loire-Atlantique | 32 | 6 (19 %) | 0 | 12 | 10 | 9 | 15 | 20 | 11 |
 | 45 · Loiret | 8 | 0 (0 %) | 0 | 2 | 0 | 1 | 3 | 6 | 8 |
 | 46 · Lot | 7 | 0 (0 %) | 0 | 2 | 1 | 3 | 3 | 4 | 7 |
 | 48 · Lozère | 7 | 2 (29 %) | 0 | 4 | 2 | 4 | 4 | 4 | 3 |
-| 49 · Maine-et-Loire | 11 | 0 (0 %) | 0 | 3 | 4 | 8 | 4 | 7 | 5 |
-| 50 · Manche | 9 | 1 (11 %) | 0 | 4 | 4 | 4 | 6 | 6 | 5 |
+| 49 · Maine-et-Loire | 11 | 1 (9 %) | 0 | 3 | 4 | 8 | 4 | 6 | 5 |
+| 50 · Manche | 9 | 2 (22 %) | 0 | 4 | 4 | 4 | 6 | 5 | 5 |
 | 51 · Marne | 4 | 0 (0 %) | 0 | 1 | 0 | 1 | 0 | 1 | 4 |
 | 52 · Haute-Marne | 2 | 0 (0 %) | 0 | 0 | 0 | 1 | 0 | 0 | 2 |
 | 53 · Mayenne | 4 | 0 (0 %) | 0 | 3 | 3 | 3 | 4 | 3 | 2 |
@@ -73,7 +73,7 @@ d’accueil. La définition revient à Cédric (`docs/DECISIONS.md`).
 | 56 · Morbihan | 25 | 2 (8 %) | 0 | 12 | 9 | 11 | 11 | 18 | 14 |
 | 57 · Moselle | 11 | 0 (0 %) | 0 | 3 | 3 | 2 | 4 | 7 | 9 |
 | 58 · Nièvre | 1 | 0 (0 %) | 0 | 0 | 0 | 1 | 1 | 1 | 0 |
-| 59 · Nord | 35 | 2 (6 %) | 0 | 5 | 3 | 7 | 5 | 15 | 32 |
+| 59 · Nord | 35 | 2 (6 %) | 0 | 5 | 3 | 7 | 5 | 12 | 32 |
 | 60 · Oise | 3 | 0 (0 %) | 0 | 1 | 0 | 0 | 0 | 1 | 3 |
 | 61 · Orne | 3 | 0 (0 %) | 0 | 2 | 2 | 2 | 2 | 3 | 3 |
 | 62 · Pas-de-Calais | 15 | 0 (0 %) | 0 | 5 | 4 | 4 | 6 | 11 | 15 |
@@ -81,29 +81,29 @@ d’accueil. La définition revient à Cédric (`docs/DECISIONS.md`).
 | 64 · Pyrénées-Atlantiques | 13 | 0 (0 %) | 0 | 3 | 4 | 4 | 3 | 8 | 13 |
 | 65 · Hautes-Pyrénées | 7 | 0 (0 %) | 0 | 2 | 2 | 1 | 2 | 3 | 4 |
 | 66 · Pyrénées-Orientales | 5 | 0 (0 %) | 0 | 2 | 2 | 2 | 2 | 4 | 5 |
-| 67 · Bas-Rhin | 26 | 0 (0 %) | 0 | 7 | 5 | 2 | 10 | 19 | 24 |
-| 68 · Haut-Rhin | 22 | 2 (9 %) | 0 | 6 | 6 | 3 | 7 | 11 | 19 |
-| 69 · Rhône | 43 | 2 (5 %) | 10 | 16 | 24 | 30 | 26 | 33 | 31 |
+| 67 · Bas-Rhin | 26 | 0 (0 %) | 0 | 6 | 5 | 2 | 10 | 16 | 24 |
+| 68 · Haut-Rhin | 22 | 2 (9 %) | 0 | 6 | 6 | 3 | 7 | 10 | 19 |
+| 69 · Rhône | 43 | 4 (9 %) | 10 | 16 | 24 | 30 | 26 | 30 | 31 |
 | 70 · Haute-Saône | 4 | 0 (0 %) | 0 | 3 | 2 | 1 | 2 | 2 | 4 |
 | 71 · Saône-et-Loire | 8 | 0 (0 %) | 4 | 6 | 6 | 7 | 6 | 8 | 6 |
-| 72 · Sarthe | 7 | 2 (29 %) | 0 | 1 | 0 | 3 | 2 | 3 | 3 |
+| 72 · Sarthe | 7 | 2 (29 %) | 0 | 1 | 0 | 3 | 2 | 2 | 3 |
 | 73 · Savoie | 15 | 0 (0 %) | 3 | 6 | 6 | 14 | 6 | 8 | 7 |
-| 74 · Haute-Savoie | 23 | 0 (0 %) | 0 | 4 | 1 | 1 | 7 | 15 | 23 |
+| 74 · Haute-Savoie | 23 | 0 (0 %) | 0 | 4 | 1 | 1 | 7 | 14 | 23 |
 | 75 · Paris | 3 | 0 (0 %) | 0 | 2 | 0 | 0 | 0 | 1 | 3 |
 | 76 · Seine-Maritime | 10 | 0 (0 %) | 0 | 5 | 4 | 6 | 7 | 8 | 8 |
 | 77 · Seine-et-Marne | 11 | 0 (0 %) | 0 | 1 | 2 | 0 | 5 | 4 | 11 |
 | 78 · Yvelines | 9 | 0 (0 %) | 0 | 1 | 0 | 0 | 0 | 2 | 9 |
 | 79 · Deux-Sèvres | 3 | 0 (0 %) | 0 | 1 | 0 | 2 | 0 | 1 | 3 |
 | 80 · Somme | 2 | 0 (0 %) | 0 | 0 | 0 | 1 | 1 | 0 | 2 |
-| 81 · Tarn | 11 | 0 (0 %) | 0 | 4 | 3 | 1 | 5 | 9 | 8 |
+| 81 · Tarn | 11 | 0 (0 %) | 0 | 4 | 3 | 1 | 5 | 8 | 8 |
 | 82 · Tarn-et-Garonne | 9 | 0 (0 %) | 0 | 1 | 4 | 3 | 3 | 6 | 7 |
 | 83 · Var | 15 | 0 (0 %) | 0 | 2 | 3 | 4 | 3 | 7 | 15 |
-| 84 · Vaucluse | 21 | 0 (0 %) | 0 | 10 | 9 | 8 | 12 | 15 | 21 |
-| 85 · Vendée | 17 | 5 (29 %) | 0 | 2 | 6 | 5 | 5 | 10 | 7 |
+| 84 · Vaucluse | 21 | 0 (0 %) | 0 | 10 | 9 | 8 | 12 | 14 | 21 |
+| 85 · Vendée | 17 | 6 (35 %) | 0 | 2 | 6 | 5 | 5 | 8 | 7 |
 | 86 · Vienne | 4 | 0 (0 %) | 0 | 1 | 1 | 1 | 1 | 4 | 3 |
 | 87 · Haute-Vienne | 5 | 0 (0 %) | 0 | 1 | 4 | 2 | 3 | 5 | 5 |
 | 88 · Vosges | 7 | 0 (0 %) | 0 | 2 | 0 | 0 | 0 | 4 | 7 |
-| 89 · Yonne | 9 | 0 (0 %) | 0 | 4 | 1 | 2 | 1 | 6 | 7 |
+| 89 · Yonne | 9 | 1 (11 %) | 0 | 4 | 1 | 2 | 1 | 5 | 7 |
 | 91 · Essonne | 4 | 0 (0 %) | 0 | 2 | 0 | 1 | 1 | 2 | 4 |
 | 92 · Hauts-de-Seine | 3 | 0 (0 %) | 0 | 1 | 1 | 2 | 2 | 1 | 3 |
 | 93 · Seine-Saint-Denis | 4 | 0 (0 %) | 0 | 2 | 0 | 0 | 2 | 3 | 4 |
@@ -112,7 +112,7 @@ d’accueil. La définition revient à Cédric (`docs/DECISIONS.md`).
 
 ## Les « À confirmer » à chercher
 
-345 fiches, par département, puis par ce qui manque en premier. Chacune manque de ce qu’on peut y faire ; la ligne dit le reste.
+344 fiches, par département, puis par ce qui manque en premier. Chacune manque de ce qu’on peut y faire ; la ligne dit le reste.
 
 ### 01 · Ain
 
@@ -184,7 +184,7 @@ d’accueil. La définition revient à Cédric (`docs/DECISIONS.md`).
 - Microbrasserie de la Crau (Istres) : sans adresse vérifiée, sans horaires, sans bières
 - Brasserie La Baroude (Aix-en-Provence) : sans téléphone, sans horaires, sans bières
 - Bulles de Provence (Aix-en-Provence) : sans téléphone, sans horaires, sans bières
-- La Camaraderie (Marseille) : sans téléphone, sans horaires, sans bières
+- La Camaraderie (Marseille) : sans téléphone, sans bières
 - La Petite Aixoise (Saint-Cannat) : sans téléphone, sans horaires, sans bières
 - Brasserie Artisanale des Alpilles (Eygalières) : sans horaires, sans bières
 
@@ -235,7 +235,7 @@ d’accueil. La définition revient à Cédric (`docs/DECISIONS.md`).
 - Brasserie de La Ville Porte Amour (Plouvara) : sans adresse vérifiée, sans téléphone, sans horaires, sans bières
 - Brasserie des 7 Îles (Trégastel) : sans adresse vérifiée, sans horaires
 - Brasserie Les Alchimistes Ivres (Broons) : sans adresse vérifiée, sans horaires
-- Brasstillerie KanArFoll (Perros-Guirec) : sans adresse vérifiée, sans horaires, sans bières
+- Brasstillerie KanArFoll (Perros-Guirec) : sans adresse vérifiée, sans bières
 - Brasserie Nautica (Plouasne) : sans horaires
 - L'Armateur (La Roche-Jaudy) : sans horaires
 
@@ -545,7 +545,6 @@ d’accueil. La définition revient à Cédric (`docs/DECISIONS.md`).
 - Brasserie Guilhéon (Blienschwiller) : sans horaires, sans bières
 - Brasserie La Pastel (Dossenheim-sur-Zinsel) : sans horaires, sans bières
 - Brasserie Licorne (Saverne) : sans horaires, sans bières
-- Brassin des Frangins (Plobsheim) : sans horaires, sans bières
 - BroBrew (Russ) : sans horaires, sans bières
 
 ### 68 · Haut-Rhin
