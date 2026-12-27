@@ -446,7 +446,7 @@ describe('S301, revue adverse', () => {
   })
 
   it('S350 : un favori hors du carnet le dit', () => {
-    expect(libelleRaison({ type: 'hors-carnet' })).toBe('pas dans votre carnet')
+    expect(libelleRaison({ type: 'hors-carnet' })).toBe('ni visitée ni notée')
   })
 
   it('hors du mode « seulement », le texte tapé et le département choisi ne sont pas signalés seuls', () => {

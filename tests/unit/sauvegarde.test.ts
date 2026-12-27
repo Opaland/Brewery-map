@@ -12,7 +12,7 @@ const present: Preferences = {
 }
 
 describe('sauvegarde (S37)', () => {
-  it('le fichier porte favoris, carnet, notes et réglages ; jamais de position', () => {
+  it('le fichier porte favoris, visites, notes et réglages ; jamais de position', () => {
     const f = versSauvegarde(present, '2026-10-17')
     expect(f.application).toBe('mousse-de-poche')
     expect(f.version).toBe(1)

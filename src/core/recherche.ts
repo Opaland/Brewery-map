@@ -18,7 +18,7 @@ export interface Criteres {
   seulement?: ReadonlySet<string>
   /** Écarter ces noms (« pas encore visitées », S35) ; absent = aucun. */
   exclure?: ReadonlySet<string>
-  /** Ne garder que le carnet (« seulement mon carnet », S350) ; absent = tous. */
+  /** Ne garder que le carnet (« seulement visitées ou notées », S350) ; absent = tous. */
   carnet?: ReadonlySet<string>
   /** Un département (« 73 ») : ses brasseries, à toute distance (S27). */
   departement?: string
@@ -123,7 +123,7 @@ function trouve(texte: string, mot: string): boolean {
  */
 /** Un nom tapé ou un département choisi cherche à toute distance. */
 export function rechercherPartout(criteres: Pick<Criteres, 'texte' | 'departement' | 'carnet'>): boolean {
-  // « Seulement mon carnet » (S350) retrouve le carnet entier : borné au
+  // « Seulement les brasseries visitées ou notées » (S350) retrouve le carnet entier : borné au
   // rayon, une visite lointaine comptait dans la case et manquait à la liste.
   return motsCherches(criteres.texte).length > 0 || criteres.departement !== undefined || criteres.carnet !== undefined
 }
@@ -434,7 +434,7 @@ export function libelleRaison(r: Raison): string {
     case 'visitee':
       return t('déjà visitée')
     case 'hors-carnet':
-      return t('pas dans votre carnet')
+      return t('ni visitée ni notée')
     case 'fermee':
       return t('fermée')
     case 'pas-favori':

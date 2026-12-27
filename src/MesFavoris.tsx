@@ -17,7 +17,7 @@ interface PropsFiltres {
   nbVisites: number
   pasVisitees: boolean
   onPasVisitees: (v: boolean) => void
-  /** « Seulement mon carnet » (S350) : combien de brasseries visitées ou notées. */
+  /** « Seulement les brasseries visitées ou notées » (S350) : combien de brasseries visitées ou notées. */
   nbCarnet: number
   carnetSeulement: boolean
   onCarnetSeulement: (v: boolean) => void
@@ -59,7 +59,7 @@ function FavorisEnTexte({ fiches }: { fiches: readonly Brasserie[] }) {
       <h3>{t('Partager mes favoris')}</h3>
       {/* Dit avant le geste ce qui part, et ce qui ne part pas (Léa, S482). */}
       <p className="fiche-aide" data-testid="favoris-texte-aide">
-        {t('Noms, communes, adresses et liens de vos favoris ; ni votre départ, ni votre carnet, ni vos notes.')}
+        {t('Noms, communes, adresses et liens de vos favoris ; ni votre départ, ni vos visites, ni vos notes.')}
       </p>
       <button type="button" onClick={partager} data-testid="favoris-texte">
         {t('Partager la liste en texte')}
@@ -131,7 +131,7 @@ export function MesFavoris({
           }}
           data-testid="carnet-seulement"
         />
-        {t('Seulement mon carnet : visitées ou notées ({n})', { n: nbCarnet })}
+        {t('Seulement les brasseries visitées ou notées ({n})', { n: nbCarnet })}
       </label>
       {nbFavoris === 0 && (
         <p className="champ-aide">
@@ -255,7 +255,7 @@ export function CarnetGarde({
         >
           <summary>{t('Gardés sur cet appareil seulement')}</summary>
           <p className="champ-aide" data-testid="stockage-texte">
-            {t('Vos favoris, votre carnet de visites (le nom et le jour, rien d’autre), vos notes et vos réglages (distance, départ, filtres) sont gardés sur cet appareil seulement. L’application ne les envoie à personne. Pour « Autour de moi », seul ce choix est gardé, jamais la position : elle se redemande au retour, sans fenêtre si le navigateur l’a déjà permise. Le fond de carte déjà vu est gardé ici aussi, pour servir sans connexion ; « Effacer » le retire avec le reste.')}
+            {t('Vos favoris, vos visites (le nom et le jour, rien d’autre), vos notes et vos réglages (distance, départ, filtres) sont gardés sur cet appareil seulement. L’application ne les envoie à personne. Pour « Autour de moi », seul ce choix est gardé, jamais la position : elle se redemande au retour, sans fenêtre si le navigateur l’a déjà permise. Le fond de carte déjà vu est gardé ici aussi, pour servir sans connexion ; « Effacer » le retire avec le reste.')}
           </p>
           {children}
           <div className="depart-actions carnet-effacer">
@@ -288,7 +288,7 @@ export function CarnetGarde({
                 }}
                 data-testid="tout-effacer"
               >
-                {t('Effacer favoris, carnet, notes et réglages')}
+                {t('Effacer favoris, visites, notes et réglages')}
               </button>
             )}
           </div>
@@ -296,13 +296,13 @@ export function CarnetGarde({
       ) : versionFuture ? (
         <div className="confidentialite">
           <p className="champ-aide" data-testid="stockage-texte">
-            {t('Une version plus récente de Mousse de Poche a gardé vos favoris, votre carnet, vos notes et vos réglages sur cet appareil : cette page les lit sans les modifier. Rechargez-la pour retrouver la dernière version.')}
+            {t('Une version plus récente de Mousse de Poche a gardé vos favoris, vos visites, vos notes et vos réglages sur cet appareil : cette page les lit sans les modifier. Rechargez-la pour retrouver la dernière version.')}
           </p>
           {children}
         </div>
       ) : (
         <p className="champ-aide" data-testid="stockage-texte">
-          {t('Ce navigateur ne permet pas de garder vos favoris, votre carnet, vos notes et vos réglages (navigation privée, ou stockage bloqué) : ils seront oubliés en fermant la page.')}
+          {t('Ce navigateur ne permet pas de garder vos favoris, vos visites, vos notes et vos réglages (navigation privée, ou stockage bloqué) : ils seront oubliés en fermant la page.')}
         </p>
       )}
     </div>

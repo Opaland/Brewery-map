@@ -124,15 +124,15 @@ function texteDuCompte(
   if (n === 0 && aucuneCategorie) {
     return t('Aucune catégorie n’est cochée : cochez-en une dans « Ce qu’on peut y faire ».')
   }
-  // « Seulement mon carnet » sur un carnet vide (S350) : c'est la seule
+  // « Seulement les brasseries visitées ou notées » sur un carnet vide (S350) : c'est la seule
   // cause, la dire, et comment le remplir.
   // Un carnet que seule la couche OSM décochée cache n'est pas vide : le
   // dire, et comment le revoir (S357, issue #208).
   if (carnetSeulement && nbCarnet === 0 && nbCarnetSansOsm > 0) {
-    return t('Les brasseries de votre carnet sont cachées : elles viennent d’OpenStreetMap, et la case « Inclure les {n} brasseries repérées sur OpenStreetMap (non vérifiées) » est décochée. Cochez-la dans « Plus de filtres » pour les revoir.', { n: nbOsm })
+    return t('Les brasseries que vous avez visitées ou notées sont cachées : elles viennent d’OpenStreetMap, et la case « Inclure les {n} brasseries repérées sur OpenStreetMap (non vérifiées) » est décochée. Cochez-la dans « Plus de filtres » pour les revoir.', { n: nbOsm })
   }
   if (carnetSeulement && nbCarnet === 0) {
-    return t('Votre carnet est vide : dans une fiche, touchez « J’y suis allé·e » ou écrivez une note. Décochez « Seulement mon carnet » dans « Plus de filtres » pour revoir toutes les brasseries.')
+    return t('Aucune brasserie visitée ni notée pour l’instant : dans une fiche, touchez « J’y suis allé·e » ou écrivez une note. Décochez « Seulement les brasseries visitées ou notées » dans « Plus de filtres » pour revoir toutes les brasseries.')
   }
   // Les fiches des autres régions arrivent (S294) : une liste vide n'est pas
   // encore une réponse, et « aucune brasserie » serait faux. Sauf quand la
@@ -148,14 +148,14 @@ function texteDuCompte(
   // Le carnet ne garde rien de ce que les autres critères laissent : le
   // dire, seulement si c'est lui qui vide la liste (S350, comme S315).
   if (n === 0 && carnetSeulement && !videSansCarnetSeul) {
-    return t('Aucune brasserie de votre carnet ne correspond. Décochez « Seulement mon carnet » dans « Plus de filtres » pour revoir toutes les brasseries.')
+    return t('Aucune brasserie visitée ou notée ne correspond. Décochez « Seulement les brasseries visitées ou notées » dans « Plus de filtres » pour revoir toutes les brasseries.')
   }
   // Tout ce qui reste est dans le carnet : le dire, et comment en sortir
   // (revue adverse S35 ; « aucune brasserie à moins de 30 km » trompait).
   // Seulement si c'est lui qui vide la liste (S315 : carnet vide, ou moment
   // qui vide déjà, le compte l'accusait à tort).
   if (n === 0 && pasVisitees && !videSansCarnet) {
-    return t('Toutes celles qui correspondent sont dans votre carnet. Décochez « Seulement les brasseries pas encore visitées » pour les revoir.')
+    return t('Vous avez déjà visité toutes celles qui correspondent. Décochez « Seulement les brasseries pas encore visitées » pour les revoir.')
   }
   // Un nom tapé cherche partout (S21) : le compte ne parle plus du rayon ;
   // un département choisi (S27) le dit.
@@ -368,7 +368,7 @@ export function App({
   // l'appareil seulement.
   const [visites, setVisites] = useState(ini.visites)
   const [pasVisitees, setPasVisitees] = useState(ini.pasVisitees)
-  // « Seulement mon carnet » (S350, A26) : les visitées et les notées.
+  // « Seulement les brasseries visitées ou notées » (S350, A26) : les visitées et les notées.
   const [carnetSeulement, setCarnetSeulement] = useState(ini.carnetSeulement)
   // « Quand ? » (S487, à la place des cases « ce week-end », S70, et
   // « maintenant », S436) : pas gardé d'une visite à l'autre, le moment
@@ -969,10 +969,10 @@ export function App({
         annoncerEffacement()
         return oublierLesTuiles().then(
           () => {
-            setAnnonce(t('Favoris, carnet, notes, réglages et fond de carte gardé effacés de cet appareil.'))
+            setAnnonce(t('Favoris, visites, notes, réglages et fond de carte gardé effacés de cet appareil.'))
           },
           () => {
-            setAnnonce(t('Favoris, carnet, notes et réglages effacés de cet appareil ; le fond de carte gardé n’a pas pu l’être : recommencez l’effacement.'))
+            setAnnonce(t('Favoris, visites, notes et réglages effacés de cet appareil ; le fond de carte gardé n’a pas pu l’être : recommencez l’effacement.'))
           },
         )
       })
@@ -985,7 +985,7 @@ export function App({
     const retrait = visites.some((v) => v.nom === nom)
     setVisites((avant) => basculerVisite(avant, nom, dateDuJour(new Date())))
     if (!retrait) stockage.proteger()
-    setAnnonce(retrait ? t('« {nom} » retirée de votre carnet.', { nom }) : t('« {nom} » notée comme visitée.', { nom }), signatureCriteres)
+    setAnnonce(retrait ? t('« {nom} » retirée de vos visites.', { nom }) : t('« {nom} » notée comme visitée.', { nom }), signatureCriteres)
   }
 
   const retirerOrphelins = () => {

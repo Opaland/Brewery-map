@@ -50,7 +50,7 @@ test('le stockage effacé mais pas le fond de carte : la phrase dit ce qui l’a
   await page.getByTestId('tout-effacer').click()
   await page.getByTestId('confirmer-effacer').click()
   await expect(page.getByTestId('annonce')).toHaveText(
-    'Favoris, carnet, notes et réglages effacés de cet appareil ; le fond de carte gardé n’a pas pu l’être : recommencez l’effacement.',
+    'Favoris, visites, notes et réglages effacés de cet appareil ; le fond de carte gardé n’a pas pu l’être : recommencez l’effacement.',
   )
   await expect(page.getByTestId('compte')).toContainText('30 km de Brignais')
 })

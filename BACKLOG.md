@@ -161,7 +161,7 @@ Demande de Cédric du 06/11 : chaque matin, la routine « Région du jour » (7 
 
 ## Revue du 22/10 (S350, persona Bernard)
 
-- **La case « Seulement mon carnet » ne se découvre pas** : elle est
+- **La case « Seulement les brasseries visitées ou notées » (S501 ; « Seulement mon carnet » avant) ne se découvre pas** : elle est
   repliée sous « Plus de filtres » sur téléphone, et rien dans la fiche
   (après « J'y suis allé·e » ou la note) n'y renvoie. Un indice dans la
   fiche serait le complément minimal ; Cédric a choisi la case, pas un

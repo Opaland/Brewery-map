@@ -71,7 +71,7 @@ const CHAMPS = {
   avecOsm: z.boolean(),
   /** « Seulement les pas encore visitées » (S35). */
   pasVisitees: z.boolean(),
-  /** « Seulement mon carnet » (S350, A26). */
+  /** « Seulement les brasseries visitées ou notées » (S350, A26). */
   carnetSeulement: z.boolean(),
   /** Le thème au choix (S45) : celui du système, ou forcé. */
   theme: z.enum(['auto', 'clair', 'sombre']),

@@ -317,7 +317,7 @@ export function Fiche({
           {visite !== undefined && <Icone nom="visite" />}
           {visite === undefined
             ? t('J’y suis allé·e')
-            : t('Visitée le {date} — retirer du carnet', { date: libelleVerification(visite) })}
+            : t('Visitée le {date} — retirer cette visite', { date: libelleVerification(visite) })}
           {pour}
         </button>
         <BoutonPartager nom={brasserie.n} />
