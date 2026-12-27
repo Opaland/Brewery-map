@@ -312,6 +312,13 @@ test('S390 (#334) : « paris » puis Entrée ne part pas de Paris-l’Hôpital, 
   // Près de Lyon, seul un nom voisin répond : rien n'est présélectionné, et l'écran le dit.
   await expect(champ).not.toHaveAttribute('aria-activedescendant')
   await expect(page.getByTestId('commune-statut')).toContainText('Aucune ne s’appelle exactement « paris » près du départ : Entrée cherche dans toute la France.')
+  // Une option active : Entrée la choisirait, la phrase serait fausse (S623).
+  await champ.press('ArrowDown')
+  await expect(champ).toHaveAttribute('aria-activedescendant', /./)
+  await expect(page.getByTestId('commune-statut')).not.toContainText('Entrée cherche')
+  await champ.fill('')
+  await champ.fill('paris')
+  await expect(page.getByTestId('commune-statut')).toContainText('Entrée cherche')
   await champ.press('Enter')
   await expect(page.getByTestId('depart').locator('legend')).not.toContainText('Paris-l’Hôpital')
   // Entrée a lancé la recherche dans toute la France : Paris (75) en tête, présélectionnée.

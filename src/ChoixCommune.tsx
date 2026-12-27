@@ -182,7 +182,8 @@ export function ChoixCommune({ depuis, depuisPosition, sansDepart = false, onCho
             // Villefranche de l'Allier en est, à 150 km (vu en S23).
             t('dans les départements à moins de {km} km', { km: RAYON_PRES_KM })
       }.${
-        exact
+        // Une option active (flèches) : Entrée la choisit, elle ne cherche plus ailleurs (S623).
+        exact || actif >= 0
           ? ''
           : ` ${
               // Persona Emma : dire ce que fait Entrée quand le nom exact peut être plus loin.

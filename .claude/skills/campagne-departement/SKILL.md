@@ -99,7 +99,9 @@ Puis :
   `docs/LINKEDIN.md`, `docs/MARKETING.md` ;
 - mettre à jour « Quoi de neuf » (`src/core/nouveautes.ts` : empreinte,
   phrase, une entrée datée), en français et en anglais (`src/textes/en.ts`) ;
-- ajouter l'entrée de `docs/SPRINTS.md` et le verdict de la story, puis
+- ajouter l'entrée de `docs/SPRINTS.md` (et le verdict de la story, s'il y
+  en a une : pas pour une relance qui ne livre que des données, AGENTS.md
+  §10bis), puis
   mettre à jour « (S1 → Sn) » dans `docs/ETAT.md` ; le nombre de
   « brasseries ajoutées » de « Quoi de neuf » compte les fiches absentes du
   fichier du 15/10 (S358).
