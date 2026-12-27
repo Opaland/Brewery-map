@@ -26,6 +26,7 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 - S604 : sur la carte et dans sa légende, chaque catégorie a son signe (un verre, une bouteille, les deux, « ? »), en plus de la couleur.
 - S601 : quand la source ne dit rien du jour, la liste et la fiche donnent la prochaine ouverture connue ; « En bref » parle de la vente quand elle seule est ouverte.
 - S600 : une fiche dont la source est un site de tourisme invite à le prévenir aussi ; « Acheter seulement » précise qu'une visite ou une dégustation peut exister.
+- Trois brasseries de plus dans les Vosges : La Brass’Potes (Laveline-devant-Bruyères), La Bonlohi (Gérardmer), Pays des Lacs (Celles-sur-Plaine).
 - S507 : dans un département, choisir un départ en fait sortir ; un bouton dit « Quitter le département … ».
 - S488 : à la première visite, l'écran demande « Par où commencer ? » (autour de moi, une commune, un département, un nom) au lieu de compter les distances depuis Brignais ; sans départ choisi, la liste d'une recherche se range par nom, sans distance.
 

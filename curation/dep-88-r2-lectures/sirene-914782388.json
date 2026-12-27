@@ -1,0 +1,59 @@
+{
+ "candidat": "sirene:914782388",
+ "ajout": {
+  "fiche": {
+   "n": "Brasserie La Bonlohi",
+   "c": "Gérardmer",
+   "d": "88",
+   "lat": 48.08114,
+   "lon": 6.77949,
+   "km": 308.7,
+   "cat": 1,
+   "conf": "moyenne",
+   "note": "Vente directe à la brasserie, avec visite et dégustation, d’après son site. Le 27/12 il annonçait des ouvertures de 14 h à 19 h à des dates précises, dont le samedi 2 janvier 2027 ; pas de semaine type : appeler avant de venir.",
+   "addr": "15 chemin du Beillard, 88400 Gérardmer",
+   "src": "https://www.labonlohi.fr/",
+   "coordPrecision": "address",
+   "beers": [
+    {
+     "type": "blonde",
+     "libelle": "American pale ale",
+     "url": "https://www.labonlohi.fr/nos-bi%C3%A8res"
+    },
+    {
+     "type": "blonde",
+     "libelle": "Belgian pale ale",
+     "url": "https://www.labonlohi.fr/nos-bi%C3%A8res"
+    },
+    {
+     "type": "ipa",
+     "libelle": "IPA",
+     "url": "https://www.labonlohi.fr/nos-bi%C3%A8res"
+    },
+    {
+     "type": "blanche",
+     "libelle": "Hefeweizen",
+     "url": "https://www.labonlohi.fr/nos-bi%C3%A8res"
+    },
+    {
+     "type": "stout",
+     "libelle": "Sweet Stout",
+     "url": "https://www.labonlohi.fr/nos-bi%C3%A8res"
+    }
+   ],
+   "contact": {
+    "tel": "06 82 37 83 57",
+    "site": "https://www.labonlohi.fr/",
+    "source": "https://www.labonlohi.fr/",
+    "verifieLe": "2026-12-27"
+   }
+  },
+  "verifieLe": "2026-12-27",
+  "sources": [
+   "https://www.labonlohi.fr/",
+   "https://data.geopf.fr/geocodage/search?q=15+chemin+du+Beillard%2C+88400+G%C3%A9rardmer&limit=5"
+  ],
+  "extrait": "Visite / dégustation / vente directe",
+  "choix": "Portable publié sur le site de la brasserie. Aucun horaire repris : le site ne donne que des dates précises de fin 2026."
+ }
+}
