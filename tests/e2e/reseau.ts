@@ -176,11 +176,14 @@ export function communeSeulementOsm(): { texte: string; libelle: string } {
  */
 export async function ouvrirDepart(page: Page): Promise<void> {
   const bouton = page.getByTestId('depart-une-commune')
+  const champ = page.getByTestId('depart-commune')
   await expect
     .poll(async () => {
-      if ((await bouton.getAttribute('aria-expanded')) !== 'true') await bouton.click()
-      return bouton.getAttribute('aria-expanded')
+      // Sans départ choisi (S488), le champ est ouvert d'office, sans bouton.
+      if (await champ.isVisible()) return true
+      if ((await bouton.count()) > 0) await bouton.click()
+      return champ.isVisible()
     })
-    .toBe('true')
+    .toBe(true)
   await expect(page.getByTestId('commune-depart')).toBeVisible()
 }

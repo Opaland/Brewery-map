@@ -123,3 +123,25 @@ qui grossit, c'est la suite, chargée après la première ligne. La règle
 suivante reste : remesurer si une fiche d'Auvergne-Rhône-Alpes s'ajoute en
 nombre (le premier écran les porte), ou quand la suite dépasse un palier qui
 ralentirait la carte complète, ce que cette mesure ne dit pas.
+
+## S488 (27/12) : la première visite n'a plus de liste
+
+Mesuré dans le conteneur cloud, même outil, même réseau simulé, 5 essais,
+sur le build d'avant (`main`, S487) puis sur celui de S488. Depuis S488,
+l'outil pose un départ (Brignais) pour que « première ligne » garde son
+sens ; `sans-depart` mesure la première visite, jusqu'à « Partir de
+Brignais (69) », le dernier choix du bloc.
+
+| Écran | LCP (médiane) | Fin mesurée (médiane) | Octets transférés |
+|---|---:|---|---:|
+| Avant S488, première visite | 2 004 ms | première ligne, 2 161 ms | 289 340 |
+| S488, départ choisi | 1 956 ms | première ligne, 2 117 ms | 292 114 |
+| S488, première visite | 1 880 ms | « Partir de Brignais (69) », 1 943 ms | 204 701 ou 241 641 |
+
+- L'écart de temps entre les deux premières lignes tient dans la dispersion
+  des essais (LCP de 1 912 à 2 080 ms) : S488 ne ralentit ni n'accélère qui
+  revient.
+- La première visite lit moins, faute de carte ; les octets varient d'un
+  essai à l'autre parce que le relevé s'arrête 500 ms après le bloc.
+- Les fiches d'Auvergne-Rhône-Alpes sont encore embarquées, alors que la
+  première visite ne les montre plus : reste au BACKLOG.

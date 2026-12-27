@@ -29,16 +29,19 @@ for (const largeur of [320, 412]) {
   })
 }
 
-test('M2 — depuis Paris, « Lyon » : le bouton nomme ce qui est cherché, et trouve Lyon', async ({ page }) => {
-  await page.goto('/')
-  // Sans départ choisi, « paris » se cherche dans toute la France (S433).
-  await choisirCommune(page, 'paris', 'Paris (75)')
-  await ouvrirDepart(page)
-  await page.getByTestId('commune-depart').pressSequentially('lyon', { delay: 40 })
-  const bouton = page.getByTestId('chercher-partout')
-  await expect(bouton).toHaveText('Chercher « lyon » dans toute la France')
-  await bouton.click()
-  await expect(page.getByRole('option', { name: 'Lyon (69)', exact: true })).toBeVisible()
+test.describe('sans départ choisi (S488)', () => {
+  test.use({ depart: 'aucun' })
+  test('M2 — depuis Paris, « Lyon » : le bouton nomme ce qui est cherché, et trouve Lyon', async ({ page }) => {
+    await page.goto('/')
+    // Sans départ choisi, « paris » se cherche dans toute la France (S433).
+    await choisirCommune(page, 'paris', 'Paris (75)')
+    await ouvrirDepart(page)
+    await page.getByTestId('commune-depart').pressSequentially('lyon', { delay: 40 })
+    const bouton = page.getByTestId('chercher-partout')
+    await expect(bouton).toHaveText('Chercher « lyon » dans toute la France')
+    await bouton.click()
+    await expect(page.getByRole('option', { name: 'Lyon (69)', exact: true })).toBeVisible()
+  })
 })
 
 test('m3 — zoomer à fond ne demande pas de tuile plus fine que le zoom 14 (« à quelques km près »)', async ({

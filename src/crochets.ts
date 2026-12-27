@@ -42,8 +42,13 @@ export function useConnexion(): { enLigne: boolean; pretHorsLigne: boolean } {
   return { enLigne, pretHorsLigne }
 }
 
-/** La carte à l'écran : le bouton de la barre ramène alors à la liste. */
-export function useCarteEnVue(): { titreCarte: RefObject<HTMLHeadingElement>; carteEnVue: boolean } {
+/**
+ * La carte à l'écran : le bouton de la barre ramène alors à la liste.
+ * `montree` : la carte et la barre existent (S488 : « Par où commencer ? » ne
+ * les a pas). Un effet lancé une seule fois, au montage, ne les voyait pas à
+ * la première visite, et gardait des nœuds détachés ensuite.
+ */
+export function useCarteEnVue(montree: boolean): { titreCarte: RefObject<HTMLHeadingElement>; carteEnVue: boolean } {
   const titreCarte = useRef<HTMLHeadingElement>(null)
   const [carteEnVue, setCarteEnVue] = useState(false)
   useEffect(() => {
@@ -61,8 +66,9 @@ export function useCarteEnVue(): { titreCarte: RefObject<HTMLHeadingElement>; ca
     obs.observe(zone)
     return () => {
       obs.disconnect()
+      setCarteEnVue(false)
     }
-  }, [])
+  }, [montree])
   return { titreCarte, carteEnVue }
 }
 
@@ -89,9 +95,9 @@ export const PART_RECOLLE_BARRE = 0.2
  * revue adverse UI/UX : une case sur Pixel 7, cinq contrôles à 320 px). Sa
  * hauteur, qui varie avec le retour à la ligne, devient la marge de
  * défilement du bas : le navigateur amène le focus au-dessus. Trop haute,
- * elle se décolle, et la marge retombe à 0.
+ * elle se décolle, et la marge retombe à 0. `montree` : voir `useCarteEnVue`.
  */
-export function useHauteurBarre(): RefObject<HTMLDivElement> {
+export function useHauteurBarre(montree: boolean): RefObject<HTMLDivElement> {
   const barre = useRef<HTMLDivElement>(null)
   useEffect(() => {
     const p = barre.current
@@ -126,12 +132,13 @@ export function useHauteurBarre(): RefObject<HTMLDivElement> {
     document.addEventListener('focusin', montrerFocus)
     return () => {
       suivre.disconnect()
+      racine.style.removeProperty('--hauteur-compte')
       window.removeEventListener('resize', mesurer)
       document.removeEventListener('keydown', noterTouche, true)
       document.removeEventListener('pointerdown', noterPointeur, true)
       document.removeEventListener('focusin', montrerFocus)
     }
-  }, [])
+  }, [montree])
   return barre
 }
 

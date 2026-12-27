@@ -26,6 +26,8 @@ interface Props {
   resultats: readonly Resultat[]
   /** Le moment choisi sous « Quand ? » (S487) : la liste se range en groupes titrés. */
   moment?: Moment | undefined
+  /** Aucun départ choisi (S488) : la liste est rangée par nom, et le dit. */
+  parNom?: boolean
   selection: string | null
   /** Change à chaque choix fait sur la carte : le focus va sur la ligne. */
   focaliser?: number
@@ -47,6 +49,7 @@ interface Props {
 export function Liste({
   resultats,
   moment,
+  parNom = false,
   selection,
   focaliser = 0,
   versYAller = 0,
@@ -179,8 +182,15 @@ export function Liste({
               parties du nom lu (revue Inès S18). */}
           <span className="lecteur-seul">, </span>
           <span className="ligne-lieu">
-            {brasserie.c} ({brasserie.d}) ·{' '}
-            <span className="ligne-distance">{formaterDistance(distanceKm)}</span>
+            {brasserie.c} ({brasserie.d})
+            {/* Sans départ choisi (S488), aucune distance : rien d'où la compter. */}
+            {distanceKm !== undefined && (
+              <>
+                {' '}
+                ·{' '}
+                <span className="ligne-distance">{formaterDistance(distanceKm)}</span>
+              </>
+            )}
           </span>
           {etats.get(brasserie.n) !== undefined && (
             <>
@@ -280,7 +290,7 @@ export function Liste({
       <ol
         ref={liste}
         className="liste"
-        aria-label={t('Brasseries, de la plus proche à la plus lointaine')}
+        aria-label={parNom ? t('Brasseries, par ordre alphabétique') : t('Brasseries, de la plus proche à la plus lointaine')}
         data-testid="liste"
       >
         {resultats.map(ligne)}
@@ -296,7 +306,7 @@ export function Liste({
       {/* L'ordre, que l'`aria-label` de la liste simple disait : il ne vaut
           plus que dans chaque groupe (Inès, relecture S487). */}
       <p className="lecteur-seul" data-testid="liste-ordre">
-        {t('Dans chaque groupe, de la plus proche à la plus lointaine.')}
+        {parNom ? t('Dans chaque groupe, par ordre alphabétique.') : t('Dans chaque groupe, de la plus proche à la plus lointaine.')}
       </p>
       {/* Sous un titre de groupe (h3), la fiche et ses parties descendent d'un niveau. */}
       <NIVEAU_DE_FICHE.Provider value={4}>
