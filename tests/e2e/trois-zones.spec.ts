@@ -143,11 +143,17 @@ test('CA3 : un geste dans la liste ne la ramène pas à son début', async ({ pa
   await noms.nth(1).click()
   // Amené à l'écran d'abord : le clic lui-même ne fait alors rien défiler.
   await page.getByTestId('bouton-favori').hover()
-  await page.evaluate(() => {
-    window.scrollBy(0, 100)
-  })
+  // Un seul défilement ne suffisait pas : lancé avant que la page ait repris
+  // sa hauteur, il laissait 100 px en CI (§6ter, 27/12).
+  await expect
+    .poll(() =>
+      page.evaluate(() => {
+        if (window.scrollY <= 150) window.scrollBy(0, 100)
+        return window.scrollY
+      }),
+    )
+    .toBeGreaterThan(150)
   const avant = await page.evaluate(() => window.scrollY)
-  expect(avant).toBeGreaterThan(150)
   await page.getByTestId('bouton-favori').click()
   await expect(noms).toHaveCount(1)
   // Le navigateur garde sa place à quelques lignes près (ancrage) ; le début

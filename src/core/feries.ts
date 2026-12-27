@@ -34,7 +34,8 @@ const mmjj = (date: Date): string =>
  * du code du travail (L3133-1), et, dans le département `departement` de
  * la fiche, le 26 décembre d'Alsace-Moselle (L3134-13 ; S429, #448). Le
  * Vendredi saint n'y est férié que dans les communes qui ont un temple
- * protestant ou une église mixte : sans cette liste, il n'est pas dit (#448).
+ * protestant ou une église mixte. Le dépôt n'a pas cette liste : il est dit
+ * dans tout le département, « selon la commune » (S616).
  * Ni les outre-mer, où aucune fiche n'a d'horaires.
  */
 export function jourFerie(annee: number, jour: string, departement?: string): string | undefined {
@@ -53,8 +54,18 @@ export function jourFerie(annee: number, jour: string, departement?: string): st
   if (jour === '12-26' && departement !== undefined && ALSACE_MOSELLE.has(departement)) return t('Saint-Étienne')
   const p = paques(annee)
   const apres = (n: number) => mmjj(new Date(Date.UTC(annee, p.mois - 1, p.jour + n)))
+  if (jour === apres(-2) && departement !== undefined && ALSACE_MOSELLE.has(departement)) return t('Vendredi saint, selon la commune')
   if (jour === apres(1)) return t('lundi de Pâques')
   if (jour === apres(39)) return t('Ascension')
   if (jour === apres(50)) return t('lundi de Pentecôte')
   return undefined
+}
+
+/**
+ * Férié à coup sûr, dans toute commune du département ? Pas le Vendredi saint :
+ * « fermé les jours fériés » n'y prouve pas la fermeture (S616).
+ */
+export function ferieCertain(annee: number, jour: string, departement?: string): string | undefined {
+  const nom = jourFerie(annee, jour, departement)
+  return nom === t('Vendredi saint, selon la commune') ? undefined : nom
 }

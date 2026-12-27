@@ -1,6 +1,6 @@
 import { langueCourante, t } from '../i18n'
 import { enActivite } from './activite'
-import { jourFerie } from './feries'
+import { ferieCertain, jourFerie } from './feries'
 import { fermetureDatee } from './fermetures'
 import { dansLaPeriode, type Brasserie } from './schema'
 
@@ -47,7 +47,23 @@ function ferieFerme(bloc: Bloc, jour: Pick<JourDate, 'annee' | 'mmjj'>, departem
   const dit = bloc.remarque
     ?.split(/[.;]/)
     .some((phrase) => !/vacances/i.test(phrase) && (FERME_LES_FERIES.test(phrase) || (jour.mmjj === '12-25' && FERME_A_NOEL.test(phrase))))
-  return dit === true ? jourFerie(jour.annee, jour.mmjj, departement) : undefined
+  return dit === true ? ferieCertain(jour.annee, jour.mmjj, departement) : undefined
+}
+
+/**
+ * « Seulement le premier samedi de chaque mois » (S616, #450) : après le 7,
+ * ce jour est fermé, quoi que dise la grille. Cette forme seule, celle des
+ * données ; « ouvert aussi le 1er samedi » ajoute un jour et n'en ferme aucun.
+ */
+const PREMIER_DU_MOIS = /^seulement le premier (lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche) de chaque mois/i
+
+function pasLePremier(bloc: Bloc, jour: Pick<JourDate, 'mmjj'>): boolean {
+  return bloc.remarque !== undefined && PREMIER_DU_MOIS.test(bloc.remarque) && Number(jour.mmjj.slice(3)) > 7
+}
+
+/** La source dit la brasserie fermée ce jour-là, malgré la grille : un jour férié (S501), ou pas le premier du mois (S616). */
+function fermeMalgreLaGrille(bloc: Bloc, jour: Pick<JourDate, 'annee' | 'mmjj'>, departement: string | undefined): boolean {
+  return pasLePremier(bloc, jour) || ferieFerme(bloc, jour, departement) !== undefined
 }
 
 /**
@@ -80,7 +96,7 @@ export function ouvertLe(
 ): Ouverture {
   const { bloc } = blocDuJour(horaires, nature, `${String(jour.annee)}-${jour.mmjj}`)
   const valeur = bloc?.[jour.cle]
-  if (bloc !== undefined && ferieFerme(bloc, jour, departement) !== undefined) return 'non'
+  if (bloc !== undefined && fermeMalgreLaGrille(bloc, jour, departement)) return 'non'
   if (bloc === undefined || valeur === undefined) return 'inconnu'
   if (Array.isArray(valeur) && valeur.length === 0) return 'non'
   // Un jour férié, les horaires d'un jour ordinaire ne disent pas tout (S91).
@@ -325,7 +341,7 @@ export function ouvertLeSoir(
   const { jour, des } = soir
   const { bloc } = blocDuJour(horaires, nature, `${String(jour.annee)}-${jour.mmjj}`)
   const valeur = bloc?.[jour.cle]
-  if (bloc !== undefined && ferieFerme(bloc, jour, departement) !== undefined) return 'non'
+  if (bloc !== undefined && fermeMalgreLaGrille(bloc, jour, departement)) return 'non'
   if (bloc === undefined || valeur === undefined || valeur === 'heures-non-precisees') return 'inconnu'
   if (!valeur.some(toucheLaSoiree(des))) return 'non'
   return !remarqueNuance(bloc) && jourFerie(jour.annee, jour.mmjj, departement) === undefined ? 'oui' : 'sous-reserve'
@@ -375,7 +391,7 @@ export function ouvertMaintenant(
   // veille (S299 : la veille peut être dans une autre saison).
   const hier = blocDuJour(horaires, nature, dateDecalee(instant, -1)).bloc
   const veille = hier?.[ORDRE[(ORDRE.indexOf(jour) + 6) % 7] ?? 'dim']
-  if (hier !== undefined && Array.isArray(veille) && ferieFerme(hier, jourDecale(instant, -1), departement) === undefined) {
+  if (hier !== undefined && Array.isArray(veille) && !fermeMalgreLaGrille(hier, jourDecale(instant, -1), departement)) {
     for (const [d, f] of veille) {
       if (f <= d && f !== '00:00' && hhmm < f) return ouvert(hier, f, ferieDecale(instant, -1, departement))
     }
@@ -391,6 +407,7 @@ export function ouvertMaintenant(
   const fermeFerie = Array.isArray(aujourdhui) && aujourdhui.length === 0 ? undefined : ferieFerme(bloc, jourDecale(instant, 0), departement)
   if (fermeFerie !== undefined) return { etat: 'ferme', ferie: fermeFerie }
   if (aujourdhui === undefined) return { etat: 'inconnu' }
+  if (pasLePremier(bloc, jourDecale(instant, 0))) return { etat: 'ferme' }
   if (aujourdhui === 'heures-non-precisees') return { etat: 'inconnu', sansHeure: remarqueNuance(bloc) || ferieDecale(instant, 0, departement) !== undefined ? 'sous-reserve' : 'oui' }
   for (const [d, f] of aujourdhui) {
     const finDuJour = f <= d
@@ -491,8 +508,10 @@ export function prochaineOuverture(
     if (bloc === undefined) return sansHeure ?? (perimeLe === undefined ? inconnue() : { etat: 'inconnue', perimeLe })
     fermeture ??= fermetureDatee(bloc)
     // Fermé ce jour férié, dit la source : on le passe, sans dire « non précisé » (S501).
-    if (ferieFerme(bloc, jourDecale(instant, n), departement) !== undefined) {
-      dernier = n + 7
+    // De même un samedi qui n'est pas le premier du mois (S616) : seul un jour
+    // de la grille allonge la recherche, sinon elle ne finirait pas.
+    if (fermeMalgreLaGrille(bloc, jourDecale(instant, n), departement)) {
+      if (bloc[cle] !== undefined || !pasLePremier(bloc, jourDecale(instant, n))) dernier = n + 7
       continue
     }
     const valeur = bloc[cle]

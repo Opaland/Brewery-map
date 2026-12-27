@@ -48,11 +48,19 @@ import { pourquoiDistPerime } from '../../outils/dist'
  * le serveur donne à ce qui est sur le disque.
  */
 
+/**
+ * `sw.js` porte l'empreinte de l'application, pas celle des pages écrites au
+ * build (relecture du 27/12) : une page de chacune d'elles s'y ajoute.
+ */
+const TEMOINS = ['sw.js', 'pages.css', 'sitemap.xml', 'couverture/index.html', 'departements/69/index.html']
+
 export default async function verifierDist(): Promise<void> {
   const raison = pourquoiDistPerime()
   if (raison !== null) throw new Error(raison)
-  const servi = await (await fetch('http://localhost:4317/sw.js')).text()
-  if (servi !== readFileSync('dist/sw.js', 'utf8')) {
-    throw new Error('Le serveur du port 4317 sert un autre dist/ que celui de ce dossier : arrêtez-le, puis relancez.')
+  for (const f of TEMOINS) {
+    const servi = await (await fetch(`http://localhost:4317/${f}`)).text()
+    if (servi !== readFileSync(`dist/${f}`, 'utf8')) {
+      throw new Error(`Le serveur du port 4317 sert un autre dist/ que celui de ce dossier (${f} diffère) : arrêtez-le, puis relancez.`)
+    }
   }
 }

@@ -174,3 +174,28 @@ for (const theme of ['light', 'dark'] as const) {
     expect(violations.map((v) => v.id)).toEqual([])
   })
 }
+
+test('S616 (#538) : l’aide arrivée trop tard ne prend pas le clavier à qui tape', async ({ page }) => {
+  let livrer = () => {}
+  const attente = new Promise<void>((r) => (livrer = r))
+  let demandee = false
+  await page.route(/\/assets\/Aide-.*\.js$/, async (route) => {
+    demandee = true
+    await attente
+    await route.continue()
+  })
+  const avant = await page.evaluate(() => JSON.stringify(window.history.state))
+  await page.getByTestId('ouvrir-aide').click()
+  await expect.poll(() => demandee).toBe(true)
+  const champ = page.getByTestId('recherche')
+  await champ.fill('Nin')
+  livrer()
+  // L'aide renonce : son entrée d'historique s'en va avec elle.
+  await expect.poll(() => page.evaluate(() => JSON.stringify(window.history.state))).toBe(avant)
+  await page.keyboard.type('kasi')
+  await expect(champ).toHaveValue('Ninkasi')
+  await expect(page.getByTestId('aide')).toHaveCount(0)
+  // Le geste suivant l'ouvre : le fichier est là.
+  await page.getByTestId('ouvrir-aide').click()
+  await expect(page.getByTestId('aide')).toBeVisible()
+})

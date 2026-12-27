@@ -867,7 +867,8 @@ describe('S501 (#298, #450) : fermé un jour férié, quand la remarque le dit',
       'Ouvertures ponctuelles lors de fêtes, jours fériés ou animations, annoncées sur la page du brewpub.',
       parVacances,
     ])
-    expect(remarques.filter((r) => ferme(r) && !parlent.includes(r))).toEqual([])
+    // « Seulement le premier samedi de chaque mois » ferme aussi le 14, mais pas parce qu'il est férié (S616).
+    expect(remarques.filter((r) => ferme(r) && !parlent.includes(r) && !/^seulement le premier/i.test(r))).toEqual([])
     expect(ferme('Fermé le dimanche, ouvert les jours fériés.')).toBe(false)
     // Une exception écrite pour les vacances ne vaut pas toute l'année (La Franche).
     expect(ferme('Pendant les vacances scolaires : du lundi au samedi, sauf jours fériés.')).toBe(false)
@@ -882,5 +883,27 @@ describe('S501 (#298, #450) : fermé un jour férié, quand la remarque le dit',
   it('CA6 : une remarque qui ne dit que cela ne met plus un jour ordinaire sous réserve ; une remarque qui dit plus, si', () => {
     for (const r of ['Fermé les jours fériés.', 'Hors jours fériés.', 'fermée le dimanche et les jours fériés', 'Fermé le 25 décembre.', 'Fermé les jours fériés, même tombant un week-end.']) expect(ouvertMaintenant(avec(r), jeudi), r).toEqual({ etat: 'ouvert', jusqua: '21:30' })
     for (const r of ['TapRoom ; fermé les jours fériés.', 'Fermée les jours fériés et pendant les fêtes de fin d’année.']) expect(ouvertMaintenant(avec(r), jeudi), r).toEqual({ etat: 'sous-reserve', jusqua: '21:30', remarque: true })
+  })
+})
+
+describe('S616 (#450) : « seulement le premier samedi de chaque mois »', () => {
+  const REMARQUE = 'Seulement le premier samedi de chaque mois ; sur rendez-vous les autres jours (office de tourisme).'
+  const h = [{ nature: 'vente' as const, sam: [['09:00', '12:00'] as [string, string]], remarque: REMARQUE, source: 'https://exemple.fr', verifieLe: '2026-12-27' }]
+
+  it('CA3 : fermé les autres samedis, ouvert le premier', () => {
+    // Samedi 6 février 2027, puis samedi 13, à 10 h (Paris).
+    expect(ouvertMaintenant(h, new Date('2027-02-06T09:00:00Z'), 'vente').etat).toBe('sous-reserve')
+    expect(ouvertMaintenant(h, new Date('2027-02-13T09:00:00Z'), 'vente').etat).toBe('ferme')
+    expect(ouvertLe(h, { cle: 'sam', mmjj: '02-13', annee: 2027 }, 'vente')).toBe('non')
+    expect(ouvertLe(h, { cle: 'sam', mmjj: '02-06', annee: 2027 }, 'vente')).toBe('sous-reserve')
+  })
+
+  it('CA3 : la prochaine ouverture est le premier samedi du mois suivant, avec sa date', () => {
+    expect(prochaineOuverture(h, new Date('2027-02-06T15:00:00Z'), 'vente')).toMatchObject({ etat: 'connue', jour: 'sam', date: '03-06', heure: '09:00' })
+  })
+
+  it('« ouvert aussi le 1er samedi » ne ferme rien', () => {
+    const aussi = [{ ...h[0], remarque: 'Ouvert aussi le 1er samedi de chaque mois, de 10h30 à 13h.' }]
+    expect(ouvertMaintenant(aussi, new Date('2027-02-13T09:00:00Z'), 'vente').etat).toBe('sous-reserve')
   })
 })

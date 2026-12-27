@@ -95,3 +95,28 @@ describe('S429 (#448) : le 26 décembre en Alsace-Moselle', () => {
     expect(tableau(deux('67'), NOEL_SOIR)).toContain('sous réserve (Saint-Étienne, jour férié)')
   })
 })
+
+describe('S616 (#448) : le Vendredi saint, férié dans une partie des communes', () => {
+  // Vendredi 26 mars 2027, 18 h à Paris (UTC+1).
+  const VENDREDI_SAINT = new Date('2027-03-26T17:00:00Z')
+
+  it('CA1 : sous réserve en Moselle et en Alsace, inchangé ailleurs', () => {
+    for (const d of ['57', '67', '68']) {
+      const b = fiche(d)
+      const m = ouvertMaintenant(b.horaires, VENDREDI_SAINT, 'vente', d)
+      expect(m.etat, d).toBe('sous-reserve')
+      expect(phraseSousReserve(m)).toContain('(Vendredi saint, selon la commune)')
+    }
+    expect(ouvertMaintenant(fiche('75').horaires, VENDREDI_SAINT, 'vente', '75').etat).toBe('ouvert')
+    // Le vendredi d'avant est un jour ordinaire.
+    expect(ouvertMaintenant(fiche('67').horaires, new Date('2027-03-19T17:00:00Z'), 'vente', '67').etat).toBe('ouvert')
+  })
+
+  it('CA2 : « fermé les jours fériés » ne ferme pas ce jour-là, on ne sait pas s’il l’est', () => {
+    const b = fiche('67')
+    const horaires = (b.horaires ?? []).map((h) => ({ ...h, remarque: 'Fermé les jours fériés.' }))
+    expect(ouvertMaintenant(horaires, VENDREDI_SAINT, 'vente', '67').etat).toBe('sous-reserve')
+    // Noël, lui, est férié partout.
+    expect(ouvertLe(horaires, { cle: 'ven', mmjj: '12-25', annee: 2026 }, 'vente', '67')).toBe('non')
+  })
+})

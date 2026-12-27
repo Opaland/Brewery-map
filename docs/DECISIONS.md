@@ -477,3 +477,5 @@ Lu ainsi : jusqu'au 27/12 à 18 h, les décisions de produit, de texte et de des
 | Placer une fiche à son adresse | l'IGN doit rendre le même numéro, la même voie et le même code postal, et l'adresse se relire sur une page publique | un seuil sur le score du géocodeur ; accepter la rue sans le numéro | S509 |
 | CI | un seul run par envoi sur une PR ; Safari et Firefox, informatifs, sur `main` et à la main seulement | garder deux runs par PR ; retirer `pull_request` plutôt que `push` (plus de CI pour un fork) ; retirer ces deux navigateurs | S621 |
 | Un bar ouvert une partie de l'année | « Boire sur place », et la note dit la saison, comme les fiches déjà classées ainsi | rester à « Acheter seulement » hors saison | S615 |
+| #448 | le Vendredi saint est « sous réserve, selon la commune » dans tout le 57, le 67 et le 68 | n'en rien dire ; dresser la liste des communes, absente du dépôt | S616 |
+| Deux aides écrites en même temps (S610, S640) | celle de S640, plus complète, est gardée | la mienne ; un mélange des deux | S616 |
