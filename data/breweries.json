@@ -11973,7 +11973,7 @@
   ],
   "acces": {
    "entree": "marches",
-   "rampe": true,
+   "rampe": "fixe",
    "toilettes": "adaptees",
    "source": "https://acceslibre.beta.gouv.fr/app/35-cesson-sevigne/a/cafeteria/erp/brasserie-skumenn/",
    "verifieLe": "2026-12-27"
@@ -18007,7 +18007,7 @@
   "acces": {
    "entree": "marches",
    "marches": 1,
-   "rampe": true,
+   "rampe": "fixe",
    "source": "https://acceslibre.beta.gouv.fr/app/45-saint-pryve-saint-mesmin/a/cafeteria/erp/brasserie-la-riff-brasserie-artisanale-a-saint-pryve-saint-mesmin/",
    "verifieLe": "2026-12-27"
   }
@@ -33696,7 +33696,7 @@
   "acces": {
    "entree": "marches",
    "marches": 1,
-   "rampe": true,
+   "rampe": "amovible",
    "toilettes": "adaptees",
    "source": "https://acceslibre.beta.gouv.fr/app/95-deuil-la-barre/a/cafeteria/erp/terrabiere/",
    "verifieLe": "2026-12-27"
@@ -37898,7 +37898,7 @@
   "acces": {
    "entree": "marches",
    "marches": 3,
-   "rampe": true,
+   "rampe": "fixe",
    "toilettes": "adaptees",
    "source": "https://acceslibre.beta.gouv.fr/app/68-colmar/a/cafeteria/erp/brasserie-st-cru/",
    "verifieLe": "2026-12-27"

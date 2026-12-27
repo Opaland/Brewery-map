@@ -1115,7 +1115,7 @@
    "changements": {
     "acces": {
      "entree": "marches",
-     "rampe": true,
+     "rampe": "fixe",
      "toilettes": "adaptees",
      "source": "https://acceslibre.beta.gouv.fr/app/35-cesson-sevigne/a/cafeteria/erp/brasserie-skumenn/",
      "verifieLe": "2026-12-27"
@@ -1125,7 +1125,7 @@
    "sources": [
     "https://acceslibre.beta.gouv.fr/app/35-cesson-sevigne/a/cafeteria/erp/brasserie-skumenn/"
    ],
-   "extrait": "« Présence d'une ou plusieurs marches » ; « Présence d'une rampe » ; « Toilettes adaptées »"
+   "extrait": "« Présence d'une ou plusieurs marches » ; « Présence d'une rampe fixe » ; « Toilettes adaptées »"
   },
   {
    "n": "Art Is An Ale Brewing",
@@ -1476,7 +1476,7 @@
     "acces": {
      "entree": "marches",
      "marches": 1,
-     "rampe": true,
+     "rampe": "fixe",
      "source": "https://acceslibre.beta.gouv.fr/app/45-saint-pryve-saint-mesmin/a/cafeteria/erp/brasserie-la-riff-brasserie-artisanale-a-saint-pryve-saint-mesmin/",
      "verifieLe": "2026-12-27"
     }
@@ -1485,7 +1485,7 @@
    "sources": [
     "https://acceslibre.beta.gouv.fr/app/45-saint-pryve-saint-mesmin/a/cafeteria/erp/brasserie-la-riff-brasserie-artisanale-a-saint-pryve-saint-mesmin/"
    ],
-   "extrait": "« Présence de 1 marche » ; « Présence d'une rampe »"
+   "extrait": "« Présence de 1 marche » ; « Présence d'une rampe fixe »"
   },
   {
    "n": "Mouss'bat",
@@ -2377,7 +2377,7 @@
     "acces": {
      "entree": "marches",
      "marches": 3,
-     "rampe": true,
+     "rampe": "fixe",
      "toilettes": "adaptees",
      "source": "https://acceslibre.beta.gouv.fr/app/68-colmar/a/cafeteria/erp/brasserie-st-cru/",
      "verifieLe": "2026-12-27"
@@ -2387,7 +2387,7 @@
    "sources": [
     "https://acceslibre.beta.gouv.fr/app/68-colmar/a/cafeteria/erp/brasserie-st-cru/"
    ],
-   "extrait": "« Présence de 3 marches » ; « Présence d'une rampe » ; « Toilettes adaptées »"
+   "extrait": "« Présence de 3 marches » ; « Présence d'une rampe fixe » ; « Toilettes adaptées »"
   },
   {
    "n": "Brasserie de Saint-Louis",
@@ -3602,7 +3602,7 @@
     "acces": {
      "entree": "marches",
      "marches": 1,
-     "rampe": true,
+     "rampe": "amovible",
      "toilettes": "adaptees",
      "source": "https://acceslibre.beta.gouv.fr/app/95-deuil-la-barre/a/cafeteria/erp/terrabiere/",
      "verifieLe": "2026-12-27"
@@ -3612,7 +3612,7 @@
    "sources": [
     "https://acceslibre.beta.gouv.fr/app/95-deuil-la-barre/a/cafeteria/erp/terrabiere/"
    ],
-   "extrait": "« Présence de 1 marche » ; « Présence d'une rampe » ; « Toilettes adaptées »"
+   "extrait": "« Présence de 1 marche » ; « Présence d'une rampe amovible » ; « Toilettes adaptées »"
   }
  ]
 }

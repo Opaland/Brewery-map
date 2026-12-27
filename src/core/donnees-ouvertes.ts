@@ -221,7 +221,7 @@ const CHAMPS: readonly (readonly [string, string])[] = [
   ['site, untappd, contact_source, contact_verifie_le', 'les liens de la brasserie, puis la page où ils ont été lus et le jour'],
   ['bieres', `les bières citées par une source. JSON : type, libelle, url ; CSV : les types, séparés par « ; ». Types : ${typeDeBiereSchema.options.join(', ')}`],
   ['horaires', 'JSON et GeoJSON seulement ; CSV : « horaires_connus », oui ou non. Voir « Lire les horaires » plus bas'],
-  ['acces', 'l’entrée (« plain-pied » ou « marches »), et quand la source le dit le nombre de marches, une rampe, les toilettes (« adaptees », « classiques », « aucune ») ; puis la page et le jour de la lecture. Vide : aucune source lue. Un détail absent n’est pas un « non ». CSV : « acces_entree », « acces_toilettes », « acces_source », « acces_verifie_le ». Source : acceslibre (Licence Ouverte 2.0) ; rien n’a été vérifié sur place'],
+  ['acces', 'l’entrée (« plain-pied » ou « marches »), et quand la source le dit le nombre de marches, une rampe (« fixe » ou « amovible »), les toilettes (« adaptees », « classiques », « aucune ») ; puis la page et le jour de la lecture. Vide : aucune source lue. Un détail absent n’est pas un « non ». CSV : « acces_entree », « acces_toilettes », « acces_source », « acces_verifie_le ». Source : acceslibre (Licence Ouverte 2.0) ; rien n’a été vérifié sur place'],
   ['fermee', 'la source et la date d’une fermeture ; vide pour une brasserie en activité'],
   ['page', 'la page de la brasserie, à l’adresse de son identifiant'],
 ]

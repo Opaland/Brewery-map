@@ -294,7 +294,7 @@ export const accesSchema = z
   .object({
     entree: z.enum(['plain-pied', 'marches']),
     marches: z.number().int().min(1).optional(),
-    rampe: z.literal(true).optional(),
+    rampe: z.enum(['fixe', 'amovible']).optional(),
     toilettes: z.enum(['adaptees', 'classiques', 'aucune']).optional(),
     // Acceslibre seul pour l'instant : `controler` ne sait relire que ses mots.
     source: lienSchema.refine((u) => new URL(u).hostname === 'acceslibre.beta.gouv.fr', { error: 'l’accès se cite sur acceslibre' }),

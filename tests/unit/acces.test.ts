@@ -12,9 +12,9 @@ const PLAIN_PIED = { entree: 'plain-pied' as const, toilettes: 'adaptees' as con
 describe('S701 : le champ `acces`', () => {
   it('CA1 : accepte ce qu’une source dit ; refuse une contradiction, un bloc sans source, un mot de trop', () => {
     expect(accesSchema.safeParse(PLAIN_PIED).success).toBe(true)
-    expect(accesSchema.safeParse({ entree: 'marches', marches: 3, rampe: true, ...preuve }).success).toBe(true)
+    expect(accesSchema.safeParse({ entree: 'marches', marches: 3, rampe: 'fixe', ...preuve }).success).toBe(true)
     expect(accesSchema.safeParse({ entree: 'plain-pied', marches: 1, ...preuve }).success).toBe(false)
-    expect(accesSchema.safeParse({ entree: 'plain-pied', rampe: true, ...preuve }).success).toBe(false)
+    expect(accesSchema.safeParse({ entree: 'plain-pied', rampe: 'fixe', ...preuve }).success).toBe(false)
     expect(accesSchema.safeParse({ entree: 'plain-pied', verifieLe: '2026-12-27' }).success).toBe(false)
     expect(accesSchema.safeParse({ entree: 'marches', marches: 0, ...preuve }).success).toBe(false)
     expect(accesSchema.safeParse({ ...PLAIN_PIED, source: 'https://www.exemple.fr/acces' }).success).toBe(false)
@@ -23,7 +23,8 @@ describe('S701 : le champ `acces`', () => {
 
   it('CA2 : la phrase décrit, sans promettre', () => {
     expect(phraseAcces(PLAIN_PIED)).toBe('Entrée de plain-pied. Toilettes adaptées.')
-    expect(phraseAcces({ entree: 'marches', marches: 3, rampe: true, ...preuve })).toBe('3 marches à l’entrée, une rampe. Toilettes : à confirmer.')
+    expect(phraseAcces({ entree: 'marches', marches: 3, rampe: 'fixe', ...preuve })).toBe('3 marches à l’entrée, une rampe. Toilettes : à confirmer.')
+    expect(phraseAcces({ entree: 'marches', marches: 1, rampe: 'amovible', ...preuve })).toBe('1 marche à l’entrée, une rampe amovible, à demander. Toilettes : à confirmer.')
     expect(phraseAcces({ entree: 'marches', marches: 1, ...preuve })).toBe('1 marche à l’entrée. Toilettes : à confirmer.')
     expect(phraseAcces({ entree: 'marches', ...preuve })).toBe('Des marches à l’entrée. Toilettes : à confirmer.')
     expect(phraseAcces({ ...PLAIN_PIED, toilettes: 'aucune' })).toBe('Entrée de plain-pied. Pas de toilettes.')
@@ -35,9 +36,9 @@ describe('S701 : le champ `acces`', () => {
     expect(accesSurLaPage(PLAIN_PIED, page)).toEqual([])
     expect(accesSurLaPage(PLAIN_PIED, 'Chemin extérieur de plain pied')).toEqual(['entrée', 'toilettes'])
     const marches = 'Présence de 13 marches montantes pour atteindre l’entrée Présence d&#x27;une rampe fixe'
-    expect(accesSurLaPage({ entree: 'marches', marches: 13, rampe: true, ...preuve }, marches)).toEqual([])
-    expect(accesSurLaPage({ entree: 'marches', marches: 3, ...preuve }, marches)).toEqual(['nombre de marches'])
-    expect(accesSurLaPage({ entree: 'marches', marches: 3, rampe: true, ...preuve }, 'Présence de 3 marches montantes pour atteindre l’entrée. Pas de rampe')).toEqual(['rampe'])
+    expect(accesSurLaPage({ entree: 'marches', marches: 13, rampe: 'fixe', ...preuve }, marches)).toEqual([])
+    expect(accesSurLaPage({ entree: 'marches', marches: 3, ...preuve }, marches)).toEqual(['nombre de marches', 'rampe tue'])
+    expect(accesSurLaPage({ entree: 'marches', marches: 3, rampe: 'fixe', ...preuve }, 'Présence de 3 marches montantes pour atteindre l’entrée. Pas de rampe')).toEqual(['rampe'])
   })
 
   it('CA3 : ce que la page dit de défavorable ne se tait pas (revue adverse)', () => {
@@ -45,6 +46,7 @@ describe('S701 : le champ `acces`', () => {
     for (const suite of ['Présence d&#x27;une ou plusieurs marches pour atteindre l&#x27;accueil', 'Présence de 2 marches montantes sur le chemin', 'Présence de 1 marche descendante pour atteindre l’accueil', 'Présence d’une pente légère', 'Revêtement non adapté au passage d’un fauteuil roulant'])
       expect(accesSurLaPage(PLAIN_PIED, `${page} ${suite}`), suite).toEqual(['obstacle tu'])
     expect(accesSurLaPage({ entree: 'plain-pied', ...preuve }, 'Entrée de plain pied. Pas de toilettes')).toEqual(['toilettes tues'])
+    expect(accesSurLaPage({ entree: 'marches', rampe: 'fixe', ...preuve }, 'Présence d’une ou plusieurs marches pour atteindre l’entrée. Présence d’une rampe amovible')).toEqual(['rampe'])
     // Des marches vers l'accueil ne sont pas celles de l'entrée.
     expect(accesSurLaPage({ entree: 'marches', ...preuve }, 'Présence d’une ou plusieurs marches pour atteindre l’accueil')).toContain('entrée')
   })

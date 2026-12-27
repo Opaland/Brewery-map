@@ -17,7 +17,7 @@ export function phraseAcces(a: Acces): string {
         : a.marches === 1
           ? t('1 marche à l’entrée')
           : t('{n} marches à l’entrée', { n: a.marches })
-  const morceaux = [entree, ...(a.rampe === true ? [t('une rampe')] : [])]
+  const morceaux = [entree, ...(a.rampe === undefined ? [] : [a.rampe === 'fixe' ? t('une rampe') : t('une rampe amovible, à demander')])]
   const phrase = morceaux.join(', ')
   return `${phrase.charAt(0).toUpperCase()}${phrase.slice(1)}. ${a.toilettes === undefined ? t('Toilettes : à confirmer.') : TOILETTES[a.toilettes]()}`
 }
@@ -55,7 +55,8 @@ export function accesSurLaPage(a: Acces, page: string): string[] {
   const marches = (n: string) => new RegExp(` presence ${n} marches? (?:montantes? |descendantes? )?pour atteindre l entree `).test(p)
   exiger('entrée', a.entree === 'plain-pied' ? p.includes(' entree de plain pied ') : marches('(?:de \\d+|d une ou plusieurs)'))
   if (a.marches !== undefined) exiger('nombre de marches', marches(`de ${String(a.marches)}`))
-  if (a.rampe === true) exiger('rampe', p.includes(' presence d une rampe '))
+  if (a.rampe !== undefined) exiger('rampe', p.includes(` presence d une rampe ${a.rampe} `))
+  else if (p.includes(' presence d une rampe ')) defauts.push('rampe tue')
   if (a.toilettes !== undefined) exiger('toilettes', TOILETTES_SUR_LA_PAGE[a.toilettes].test(p))
   else if (Object.values(TOILETTES_SUR_LA_PAGE).some((r) => r.test(p))) defauts.push('toilettes tues')
   if (/ marches? (?:montantes? |descendantes? )?(?:pour atteindre l accueil|sur le chemin) | presence d une pente | revetement non adapte /.test(p)) defauts.push('obstacle tu')

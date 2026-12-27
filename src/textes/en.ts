@@ -495,6 +495,7 @@ export const EN: Readonly<Record<string, string>> = {
   "1 marche à l’entrée": "1 step at the entrance",
   "{n} marches à l’entrée": "{n} steps at the entrance",
   "une rampe": "a ramp",
+  "une rampe amovible, à demander": "a removable ramp, on request",
   "Toilettes adaptées.": "Adapted toilets.",
   "Toilettes classiques, pas dites adaptées.": "Standard toilets, not said to be adapted.",
   "Pas de toilettes.": "No toilets.",
