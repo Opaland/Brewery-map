@@ -59,6 +59,7 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 - S434 : la ligne de la liste dit jusqu'à quand c'est ouvert, ou quand ça rouvre.
 - S436 : la case « Ouvertes maintenant ».
 - S454 : une nouvelle peinture, « L'étiquette » : un filtre coché se voit à son bord à l'encre, un filet remplace les ombres, l'en-tête est d'un cuivre uni, « À confirmer » est un anneau creux.
+- S642 : un départ choisi tient sur une ligne, « Changer » déplie le reste ; à 360 px, la première brasserie se lit en entier dès l'ouverture.
 - S640 : « Aide » dans l'en-tête, six entrées, ouverte aussi depuis les filtres, une fiche et le point de départ ; la confidentialité ne s'explique plus qu'à cet endroit.
 - S567 : l'image d'un lien partagé et les captures du README montrent l'application d'aujourd'hui.
 - S566 : le bord d'un avertissement se voit en thème clair (3:1 au moins, 2:1 avant).

@@ -198,7 +198,7 @@ export function PointDeDepart({ origine, onChange, departement, relocaliser = fa
     // redevient « Par où commencer ? » ; sa légende est alors lue.
     <fieldset className={rienChoisi ? 'depart depart-a-choisir' : 'depart depart-choisi'} data-testid="depart" ref={bloc} tabIndex={-1}>
       <legend>
-        {rienChoisi ? t('Par où commencer ?') : t('Point de départ : {origine}', { origine: libelleOrigine(origine) })}
+        {rienChoisi ? t('Par où commencer ?') : t('Point de départ : {origine}', { origine: libelleOrigine(origine) }).replace(' :', '\u00a0:')}
       </legend>
       {!rienChoisi && (
         <div className="depart-actions depart-changer">

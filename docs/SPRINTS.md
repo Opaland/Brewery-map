@@ -3602,3 +3602,7 @@ Dans le choix d'une commune, « Entrée cherche dans toute la France » dispara�
 ## S641 — La sonde de la page publiée tourne aussi avant *(27/12)*
 
 Raté du 27/12 : la barre du bas (#520) a déplacé la carte dans son écran ; la sonde la cherchait encore dans la liste. Elle ne tournait qu'après publication, donc la porte était verte et `main` a rougi. Elle tourne maintenant aussi contre le `dist/` local. Deux tests au doigt, faits par un outil propre à Chromium, ne rougissent plus Firefox et WebKit.
+
+## S642 — Un départ choisi tient sur une ligne *(27/12, #341)*
+
+Le bloc du départ passe de 234 à 76 px au plus une fois le choix fait. « Autour de moi » demande alors deux touchers au lieu d'un ; la première visite et le retour d'une position ne changent pas.

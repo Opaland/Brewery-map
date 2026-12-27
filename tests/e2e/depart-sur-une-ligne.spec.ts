@@ -31,6 +31,17 @@ for (const largeur of [360, 390, 1280]) {
   })
 }
 
+test('CA1 : à 320 px et 200 % de texte, « Changer » passe sous le nom sans le couvrir', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 740 })
+  await page.goto('/')
+  await page.addStyleTag({ content: 'html { font-size: 200% !important; }' })
+  const nom = page.getByTestId('depart').locator('legend')
+  const bas = async () => ((await nom.boundingBox())?.y ?? 0) + ((await nom.boundingBox())?.height ?? 0)
+  await expect.poll(async () => ((await page.getByTestId('changer-depart').boundingBox())?.y ?? 0) - (await bas())).toBeGreaterThanOrEqual(0)
+  // Aucun mot plus large que le nom ne déborde.
+  expect(await nom.evaluate((e) => e.scrollWidth - e.clientWidth)).toBeLessThanOrEqual(0)
+})
+
 test('CA2 : à 360 × 740, la première brasserie est peinte en entier', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 740 })
   await page.goto('/')

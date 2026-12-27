@@ -689,4 +689,5 @@ export const EN: Readonly<Record<string, string>> = {
   "Que veulent dire ces mots ?": "What do these words mean?",
   "L’aide n’a pas pu se charger (connexion, ou nouvelle version publiée) : rechargez la page.": "Help could not load (connection, or a new version was published): reload the page.",
   "« Aide », en haut de l’écran : ce que veulent dire les catégories, ce que vaut une fiche, les horaires, votre vie privée, et comment corriger.": "“Help”, at the top of the screen: what the categories mean, what a page is worth, opening hours, your privacy, and how to correct a page.",
+  "Le point de départ choisi tient sur une ligne, avec « Changer » : on voit plus de brasseries dès l’ouverture.": "The starting point you chose fits on one line, with “Change”: more breweries show as soon as you open the app.",
 }
