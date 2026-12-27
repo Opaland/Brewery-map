@@ -288,6 +288,16 @@ a { color: inherit; }
   /* Rien à montrer : la phrase qui le dit en tête, pas sous un grand vide. */
   .zones .contenu-vide .barre-compte { align-self: start; position: static; margin: 0; border-top: 0; }
 }
+@container page (min-width: 60em) {
+  .accueil { display: grid; grid-template-columns: minmax(0, 42rem) minmax(0, 1fr); column-gap: var(--espace-8); align-items: start; }
+  .accueil > * { grid-column: 1; }
+  .accueil > .accueil-apercu { display: grid; justify-items: start; gap: var(--espace-6); grid-column: 2; grid-row: 1 / span 3; margin-top: var(--espace-7); padding: var(--espace-7); border-left: 1px solid var(--gris-vert-clair); }
+  .accueil-apercu > * { margin: 0; }
+  .accueil-apercu h2 { font-family: var(--font-titre); font-size: var(--taille-5); text-wrap: balance; }
+  .accueil-apercu ul { display: grid; gap: var(--espace-4); width: min(100%, 24rem); padding: 0; list-style: none; }
+  .accueil-apercu li { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: var(--espace-4); }
+  .accueil-apercu strong { font-variant-numeric: tabular-nums; }
+}
 /* À l'impression, la disposition d'avant : les filtres collés étaient coupés. */
 @media print {
   .page { container: none; }
@@ -730,6 +740,8 @@ summary { display: list-item; min-height: 44px; padding: var(--espace-6) 0; line
 .depart-a-choisir { border: 1px solid var(--encre); }
 /* « Par où commencer ? » seul (S488) : une colonne, pas les trois des filtres. */
 .page .filtres-accueil { columns: auto; max-width: 42rem; }
+/* Ce qu'on va trouver, à côté (S643) : seulement quand la place y est. */
+.accueil-apercu { display: none; }
 .annonce-accueil { margin: 0; }
 /* Ce qui vient d'être fait (« tout effacer ») se lit sans défiler (S495). */
 .annonce-accueil:not(:empty) { position: sticky; bottom: 0; z-index: 2; padding: var(--espace-4) 0; font-weight: 600; background: var(--papier); border-top: 1px solid var(--gris-vert-clair); }

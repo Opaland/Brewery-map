@@ -1,4 +1,6 @@
 import { ouvrirAide } from './ouvrirAide'
+import { AccueilApercu } from './AccueilApercu'
+import { compterApercu } from './core/apercu'
 import { AideDifferee } from './AideDifferee'
 import { flushSync } from 'react-dom'
 import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
@@ -715,6 +717,7 @@ export function App({
   const accueilSeul = seulementSurPlace(categories)
 
   const parDepartement = useMemo(() => compterParDepartement(cherchees), [cherchees])
+  const apercu = useMemo(() => compterApercu(fiches, osm.brasseries), [fiches, osm.brasseries])
   // Les nombres du menu suivent les filtres en cours (revue S27, fait en
   // S31). Un département à 0 reste dans le menu : le retirer aurait fait
   // tomber le choix au premier filtre décoché.
@@ -1433,7 +1436,7 @@ export function App({
       )}
       {/* Sur ordinateur, trois zones côte à côte (S565, #346). La vue d'une
           fiche du carnet n'a pas de filtres : deux suffisent. */}
-      <main className={accueil || enVue ? undefined : 'zones'}>
+      <main className={accueil ? 'accueil' : enVue ? undefined : 'zones'}>
       {enVue && !cache('liste') && (
         <div className="retour-carnet depart-actions">
           <button type="button" onClick={() => { quitterLaVue('carnet') }} data-testid="revenir-carnet">
@@ -2068,6 +2071,8 @@ export function App({
       </div>
       </div>
       )}
+      {/* Une fois tout arrivé : un nombre qui grimpe sous les yeux ne dit rien (S643). */}
+      {accueil && suite.etat === 'pret' && osm.etat === 'pret' && <AccueilApercu apercu={apercu} />}
       </main>
 
       {affichette !== null && (

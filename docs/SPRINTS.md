@@ -3606,3 +3606,7 @@ Raté du 27/12 : la barre du bas (#520) a déplacé la carte dans son écran ; l
 ## S642 — Un départ choisi tient sur une ligne *(27/12, #341)*
 
 Le bloc du départ passe de 234 à 76 px au plus une fois le choix fait. « Autour de moi » demande alors deux touchers au lieu d'un ; la première visite et le retour d'une position ne changent pas.
+
+## S643 — Sur ordinateur, l'accueil dit ce qu'on va trouver *(27/12, #536)*
+
+La moitié droite de l'écran de première visite était vide : elle porte le nombre de brasseries, de départements, et le compte par catégorie, calculés sur les fiches chargées. Rien ne change sur téléphone.
