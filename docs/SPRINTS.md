@@ -3706,6 +3706,10 @@ Lot `curation/s575-sites.json`, 34 lignes : 33 sites, 17 téléphones, dix fiche
 
 Lot `curation/s577-fetes.json`, trois lignes : Vézère, VOL 56, Kamris. Une fermeture datée est une grille vide bornée par `jusquau`, à côté des heures ordinaires, qui reviennent seules en janvier. Dark Lab, Kura et les Brasseurs du Ried restent sans heures : leur page ne les donne pas, ou pas sûrement.
 
+## S578 — Une fermeture de fêtes passe devant les horaires ordinaires *(27/12, règles de Cédric du 18/10 et du 21/10 ; `docs/stories/S578.md`)*
+
+926 pages de brasseries relues : une trentaine annoncent une fermeture que leur fiche taisait. Une grille datée (`periode` et `jusquau`) peut maintenant recouvrir une grille ordinaire de même nature, passe devant elle, puis disparaît de la fiche et, au build suivant, des pages statiques. Lot `curation/s578-fermetures.json`, 27 lignes ; `controler` a trouvé deux heures périmées chez les 3 Loups. Écartés : Oc'Ale (« samedi 20 décembre », une annonce de 2025), Walpine (heures sous « printemps/été »), Les 2 Caps (deux grilles qui se contredisent).
+
 ## S641 — La sonde de la page publiée tourne aussi avant *(27/12)*
 
 Raté du 27/12 : la barre du bas (#520) a déplacé la carte dans son écran ; la sonde la cherchait encore dans la liste. Elle ne tournait qu'après publication, donc la porte était verte et `main` a rougi. Elle tourne maintenant aussi contre le `dist/` local. Deux tests au doigt, faits par un outil propre à Chromium, ne rougissent plus Firefox et WebKit.
@@ -3818,4 +3822,4 @@ La page d'un département finit par les autres de sa région, avec leur nombre d
 
 ## S662 — Des horaires qui s'arrêtent bientôt *(27/12, #432)*
 
-« En bref » dit la date de fin d'une grille quand elle tombe dans les sept jours et que rien ne prend la suite. Neuf blocs finissent entre le 31/12 et le 14/01.
+« En bref » dit la date de fin d'une grille quand elle tombe dans les sept jours et que rien ne prend la suite. Les grilles de fêtes de S578, elles, laissent la place aux heures ordinaires : rien à dire.

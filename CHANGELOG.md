@@ -20,6 +20,7 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 
 #### Nouveauté feature
 
+- S578 : une fermeture de fêtes annoncée par la brasserie passe devant ses heures ordinaires, puis s'efface : 25 fiches ne disent plus « ouvert » à tort pendant les fêtes. L'Agrivoise a ses premières heures ; celles des 3 Loups sont corrigées.
 - S662 : « En bref » dit la date de fin des horaires quand elle tombe dans la semaine.
 - S661 : 232 fiches disent si l'entrée est de plain-pied ou a des marches, et parfois ce que sont les toilettes, d'après acceslibre, avec le lien et la réserve.
 - S622 : « une brasserie près de Lyon », « Quimpr » ou « brasseries Ardèche » ne laissent plus une liste vide : l'écran propose de partir de Lyon, de Quimper, ou d'ouvrir l'Ardèche.
@@ -67,7 +68,6 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 - S648 : une adresse inconnue ne montre plus une page blanche à qui a déjà ouvert l'application.
 - S647 : au clavier, ouvrir un groupe de la carte garde le focus sur la carte ; il repartait en haut de la page.
 - S624 : un jour que la source dit ouvert, sans donner d'heures, n'est plus annoncé « pas précisé » : la fiche le dit ouvert, puis donne la prochaine heure connue.
-
 - S608 : chercher « Nice », « Rennes » ou « Alès » ne ramène plus les brasseries de Denicé, de Varennes ou de Malestroit.
 - S602 : onze brasseries cessées d'après le registre SIRENE sont dites fermées.
 - S600 : une brasserie fermée ne se dit plus « À confirmer », ni dans la liste, ni sur la carte ; sa fiche le rappelle avant l'itinéraire.
@@ -84,7 +84,6 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 - S619 : une porte qui n'a pas fini à temps refuse le commit ; elle le laissait passer sans verdict.
 - S626 : l'alerte « Déploiement de main EN ÉCHEC » au démarrage ne tombe plus quand `main` a été réparée depuis, ni sur un run annulé.
 - S625 : quatre tests qui échouaient sous Safari, sans défaut de l'application, sont corrigés ou sautés avec leur raison.
-
 - S552 : `controler` relit l'extrait d'une proposition sur les pages de ses sources ; il ne le faisait que pour les fiches nouvelles, et un extrait reformulé passait « sans écart ».
 - S627 : les tests de l'écran à trois zones ne rougissent plus Firefox, sans défaut de l'application.
 
@@ -93,7 +92,6 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 - S570 : `outils/contacts-du-site.ts` lit les téléphones sans agent ; `controler` lit douze sites à la fois (119 lignes en 20 secondes, plus de deux minutes avant).
 - S559 : les textes anglais (22 Ko compressés) ne se téléchargent plus que pour un navigateur en anglais ; le premier écran passe de 208 à 186 Ko, budget abaissé à 205 000 octets. Un fichier de l'application déjà gardé par l'appareil s'ouvre sans attendre le réseau.
 - S641 : la sonde de la page publiée tourne aussi dans la porte, contre le build local ; elle suit la barre du bas.
-
 - S614 : les tests d'écran refusent un serveur déjà lancé qui sert un autre `dist/`.
 - S623 : dans le choix d'une commune, l'aide ne dit plus « Entrée cherche dans toute la France » quand une commune est déjà active ; un avertissement de GitHub sur un run vert reste au journal.
 - S555, S621 : un seul run de CI par envoi sur une PR, au lieu de deux ; Safari et Firefox, informatifs, seulement sur `main` ; au démarrage, un run en file n'est plus dit « en échec ».

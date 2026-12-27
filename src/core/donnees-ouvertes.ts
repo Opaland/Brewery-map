@@ -250,7 +250,7 @@ export function pageDesDonnees(fiches: readonly Brasserie[]): string {
 ${CHAMPS.map(([nom, sens]) => `<dt><code>${echapper(nom)}</code></dt><dd>${echapper(sens)}</dd>`).join('\n')}
 </dl>
 <h2>Lire les horaires</h2>
-<p>Une fiche peut porter plusieurs blocs. Chacun dit sa <code>nature</code> : « accueil » (on y boit sur place) ou « vente » (on y achète) ; sa <code>source</code> et son <code>verifie_le</code> ; parfois une <code>periode</code> de l’année (<code>du</code> et <code>au</code>, en mois-jour), une date <code>jusquau</code> après laquelle il ne vaut plus, et une <code>remarque</code>.</p>
+<p>Une fiche peut porter plusieurs blocs. Chacun dit sa <code>nature</code> : « accueil » (on y boit sur place) ou « vente » (on y achète) ; sa <code>source</code> et son <code>verifie_le</code> ; parfois une <code>periode</code> de l’année (<code>du</code> et <code>au</code>, en mois-jour), une date <code>jusquau</code> après laquelle il ne vaut plus, et une <code>remarque</code>. Un bloc qui a à la fois <code>periode</code> et <code>jusquau</code> (une fermeture de fêtes) passe devant le bloc ordinaire de même nature, le temps qu’il vaut.</p>
 <p>Pour chaque jour (<code>lun</code> à <code>dim</code>) : une liste de créneaux, par exemple <code>[["10:00", "19:00"]]</code> ; une liste vide, fermé ce jour-là ; le texte <code>"heures-non-precisees"</code>, ouvert sans que la source dise quand ; un jour absent, la source n’en dit rien. Un créneau dont la fin précède le début passe minuit : <code>["18:00", "00:30"]</code>.</p>
 <p>Une erreur dans une fiche ? Ouvrez-la dans l’application : elle dit comment la signaler.</p>`
   return gabaritDePage({

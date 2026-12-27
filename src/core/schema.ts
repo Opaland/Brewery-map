@@ -1,3 +1,4 @@
+import { estGrilleDatee } from './fermetures'
 import { MOTIF_IDENTIFIANT } from './identifiant'
 import { estLienWeb } from './lien'
 import { z } from './zod'
@@ -245,11 +246,13 @@ const blocHorairesSchema = z
 /**
  * Un seul bloc par nature, sauf des blocs de saison (S299) : chacun a sa
  * période, et elles ne se chevauchent pas. Un jour n'a donc jamais deux
- * horaires de même nature.
+ * horaires de même nature. Exception (S578) : une grille datée, `periode` et
+ * `jusquau`, peut recouvrir une grille ordinaire, qu'elle remplace le temps
+ * qu'elle vaut (`blocDuJour`) ; jamais une autre grille datée.
  */
-function blocsCompatibles(blocs: readonly { nature: string; periode?: { du: string; au: string } | undefined }[]): boolean {
-  for (const nature of new Set(blocs.map((b) => b.nature))) {
-    const memes = blocs.filter((b) => b.nature === nature)
+function blocsCompatibles(blocs: readonly { nature: string; periode?: { du: string; au: string } | undefined; jusquau?: string | undefined }[]): boolean {
+  for (const cle of new Set(blocs.map((b) => `${b.nature} ${String(estGrilleDatee(b))}`))) {
+    const memes = blocs.filter((b) => `${b.nature} ${String(estGrilleDatee(b))}` === cle)
     if (memes.length === 1) continue
     const periodes = memes.map((b) => b.periode)
     if (periodes.some((p) => p === undefined)) return false

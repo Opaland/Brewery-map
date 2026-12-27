@@ -8,7 +8,7 @@ import { CATEGORIES, ORDRE_CATEGORIES } from '../src/core/categories.ts'
 import { libelleVerification, phraseConfiance } from '../src/core/fiche.ts'
 import { DOSSIER_DE_LA_COUVERTURE } from '../src/core/couverture.ts'
 import { dateDesDonnees, DOSSIER_DES_DONNEES } from '../src/core/donnees-ouvertes.ts'
-import { formaterCreneaux, JOURS, libellePeriode, phraseFermeture, type Bloc } from '../src/core/horaires.ts'
+import { formaterCreneaux, grillesAMontrer, JOURS, libellePeriode, phraseFermeture, type Bloc } from '../src/core/horaires.ts'
 import { ADRESSE_PUBLIQUE, cheminDeBrasserie, gabaritDePage, identifiantDAdresse, pastilleDeCategorie } from '../src/core/pages.ts'
 import { lienDeFiche } from '../src/core/partage.ts'
 import { regionConnue } from '../src/core/regions.ts'
@@ -113,7 +113,7 @@ function article(b: Brasserie): string {
     // La confiance dans les mots de la fiche (S320) : la catégorie seule affirmait plus qu'elle (revue adverse S432).
     `<p>${pastilleDeCategorie(b.cat)}<strong>${echapper(CATEGORIES[b.cat])}</strong>${b.cat === 0 ? '' : ` · ${echapper(phraseConfiance(b, 'fr'))}`}</p>`,
     `<p>${echapper(b.addr)}</p>`,
-    b.horaires === undefined ? '' : horaires(b.horaires),
+    b.horaires === undefined ? '' : horaires(grillesAMontrer(b.horaires, new Date())),
     `<p><strong>${titreNote} :</strong> ${echapper(b.note)}</p>`,
     `<p class="douce">${b.verifieLe === undefined ? 'Date de vérification non renseignée' : `Vérifiée le ${echapper(libelleVerification(b.verifieLe))}`}${
       b.src === '' ? '' : ` · <a href="${echapper(b.src)}" rel="noopener nofollow">Source</a>`

@@ -5,7 +5,7 @@ import { CATEGORIES } from './categories'
 import { NOMS_DEPARTEMENTS } from './departements'
 import { POLITIQUE_DES_PAGES, identifiantDAdresse } from './adresse-de-page'
 import { adresseDeRue, hoteDeSource, origineDuNumero, lienTelephone } from './fiche'
-import { JOURS, phraseFermeture, type Bloc, type CleJour } from './horaires'
+import { JOURS, phraseFermeture, sansGrillesPassees, type Bloc, type CleJour } from './horaires'
 import { MENTION_SANITAIRE } from './registre-evin'
 import { estLienWeb } from './lien'
 import type { Brasserie } from './schema'
@@ -46,7 +46,7 @@ const lien = (href: string, texte: string, attributs = '') => `<a href="${echapp
 const lienSortant = (href: string, texte: string) => (estLienWeb(href) ? lien(href, texte, ' rel="noopener nofollow"') : echapper(texte))
 
 const DATE = new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
-const dateEnMots = (iso: string) => DATE.format(new Date(`${iso}T00:00:00Z`))
+const dateEnMots = (iso: string) => DATE.format(new Date(`${iso}T00:00:00Z`)).replace(/^1 /, '1er ')
 
 /** « Rhône (69) », ou le code seul s'il est inconnu. */
 export function nomDuDepartement(code: string): string {
@@ -89,7 +89,7 @@ function blocEnHtml(bloc: Bloc): string {
       ? 'Ils peuvent avoir changé depuis : la source ne dit pas jusqu’à quand ils valent.'
       : `La source les donne jusqu’au ${dateEnMots(bloc.jusquau)}.`
   const lus = `Lus sur ${lienSortant(bloc.source, hoteDeSource(bloc.source) ?? bloc.source)} le ${dateEnMots(bloc.verifieLe)}.`
-  if (fermeture !== undefined) return `${remarque}<p>${echapper(fermeture)}</p><p class="aide">${lus}</p>`
+  if (fermeture !== undefined) return `${remarque}<p>${echapper(fermeture)}</p><p class="aide">${lus}${bloc.jusquau === undefined ? '' : ` Fermeture annoncée jusqu’au ${dateEnMots(bloc.jusquau)}.`}</p>`
   return `${remarque}<table><caption>${titre}${echapper(periode)}</caption><tbody>${lignes}</tbody></table><p class="aide">${lus} ${validite}</p>`
 }
 
@@ -271,7 +271,9 @@ function luSur(b: Brasserie): string {
 }
 
 /** La page d'une brasserie. `id` est son identifiant figé (S492), qui fait son adresse. */
-export function pageDeBrasserie(b: Brasserie, id: string): string {
+/** `le` : le jour du build ; une fermeture passée n'y figure plus (S578). */
+export function pageDeBrasserie(fiche: Brasserie, id: string, le: Date = new Date()): string {
+  const b = sansGrillesPassees(fiche, le)
   const racine = '../../'
   const chemin = `${DOSSIER_DES_BRASSERIES}/${id}/`
   const actif = enActivite(b)

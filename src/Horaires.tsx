@@ -11,6 +11,7 @@ import {
   natureEnTete,
   ouvertMaintenant,
   phraseProchaine,
+  grillesAMontrer,
   phraseJusquau,
   phraseEtatInconnu,
   phraseFermeture,
@@ -99,8 +100,9 @@ function Tableau({
       {/* D'où et quand : dans la provenance, une fois par site (S312). La
           période de validité, quand la source la donne (S426, #429) ; sinon,
           on ne la sait pas (S295, la fiche face à la concurrence). Une
-          fermeture datée dit déjà sa période (S558). */}
-      {(fermeture === undefined || bloc.jusquau !== undefined) && (
+          fermeture datée dit déjà sa période (S558) ; passée, elle dit son
+          année (S578). */}
+      {(fermeture === undefined || (bloc.jusquau !== undefined && dateDeParis(maintenant) > bloc.jusquau)) && (
         <p className="fiche-aide" data-testid="horaires-validite">
           {phraseJusquau(bloc, maintenant) ?? t('Ils peuvent avoir changé depuis : la source ne dit pas jusqu’à quand ils valent.')}
         </p>
@@ -125,23 +127,25 @@ export function Horaires({
 }) {
   const horloge = useMinute()
   const instant = maintenant ?? horloge
-  const blocs = brasserie.horaires
+  const toutes = brasserie.horaires
   // Sans horaires, la partie ne s'affiche pas : la fiche le dit une fois,
   // en tête (S308). Fermée : plus d'horaires à suivre (S424, #413).
-  if (blocs === undefined || !enActivite(brasserie)) return null
-  const enTete = natureEnTete(blocs, instant, brasserie.d)
+  if (toutes === undefined || !enActivite(brasserie)) return null
+  // Le calcul lit toutes les grilles ; l'écran ne montre pas une fermeture passée (S578).
+  const blocs = grillesAMontrer(toutes, instant)
+  const enTete = natureEnTete(toutes, instant, brasserie.d)
   return (
     <div className="fiche-horaires" data-testid="fiche-horaires">
       <Titre partie className="fiche-titre">{t('Horaires')}</Titre>
       {blocs.map((b, i) => {
         // L'état du moment, une fois par nature : sur le bloc de la saison
         // du jour, ou sur le premier de la nature hors de toute période (S299).
-        const { bloc: duJour } = blocDuJour(blocs, b.nature, dateDeParis(instant))
+        const { bloc: duJour } = blocDuJour(toutes, b.nature, dateDeParis(instant))
         const premier = blocs.findIndex((x) => x.nature === b.nature) === i
         return (
           <Tableau
-            key={`${b.nature}-${b.periode?.du ?? 'année'}`}
-            blocs={blocs}
+            key={`${b.nature}-${b.periode?.du ?? 'année'}-${b.jusquau ?? ''}`}
+            blocs={toutes}
             bloc={b}
             maintenant={instant}
             departement={brasserie.d}

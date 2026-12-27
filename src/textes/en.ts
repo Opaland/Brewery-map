@@ -621,6 +621,8 @@ export const EN: Readonly<Record<string, string>> = {
   "Ce qu’on peut y faire reste à confirmer : la source ne suffit pas à l’établir.": "What you can do there is still to be confirmed: the source is not enough to establish it.",
   "Le téléphone de 112 brasseries de plus, lu sur leur propre site.": "The phone number of 112 more breweries, read on their own website.",
   "Les horaires de 40 brasseries de plus, lus sur leur propre site.": "The opening hours of 40 more breweries, read on their own website.",
+  'Pour les fêtes, 25 brasseries disent leur fermeture ou leurs heures de fin d’année, d’après leur propre site.':
+    'For the holidays, 25 breweries show their year-end closure or hours, from their own website.',
   "33 fiches de plus mènent au site de la brasserie ; trois brasseries qui ont déménagé sont à leur nouvelle adresse (Hoodo, Longue Vie, Two Dudes).": "33 more entries lead to the brewery’s own website; three breweries that moved are at their new address (Hoodo, Longue Vie, Two Dudes).",
   "27 brasseries de plus disent si l’on peut y acheter ou y boire, d’après leur propre site.": "27 more breweries now say whether you can buy or drink there, according to their own website.",
   "Les bières de 305 brasseries de plus, lues sur leur propre site : chercher une blonde ou une IPA en trouve deux fois plus.": "The beers of 305 more breweries, read on their own website: searching for a blonde or an IPA finds twice as many.",

@@ -1968,9 +1968,9 @@
       "19:30"
      ]
     ],
-    "remarque": "Du lundi au jeudi : pas d'ouverture sans rendez-vous (téléphoner avant, entre 8h et 17h). Le week-end : la source n'en dit rien.",
+    "remarque": "Du lundi au jeudi, de 8h à 17h : sur rendez-vous, en téléphonant avant. Le week-end : la source n'en dit rien.",
     "source": "https://laffoleuse.net/",
-    "verifieLe": "2026-10-16"
+    "verifieLe": "2026-12-27"
    }
   ]
  },
@@ -2040,6 +2040,44 @@
   "horaires": [
    {
     "nature": "vente",
+    "lun": [
+     [
+      "10:00",
+      "19:00"
+     ]
+    ],
+    "mar": [
+     [
+      "10:00",
+      "19:00"
+     ]
+    ],
+    "mer": [
+     [
+      "10:00",
+      "19:00"
+     ]
+    ],
+    "jeu": [
+     [
+      "10:00",
+      "18:00"
+     ]
+    ],
+    "ven": [],
+    "sam": [],
+    "dim": [],
+    "remarque": "Boutique de Noël, jusqu’au 31 décembre.",
+    "periode": {
+     "du": "12-28",
+     "au": "01-01"
+    },
+    "jusquau": "2027-01-01",
+    "source": "https://www.labrasseriestephanoise.com/",
+    "verifieLe": "2026-12-27"
+   },
+   {
+    "nature": "vente",
     "ven": [
      [
       "14:00",
@@ -2054,7 +2092,7 @@
     ],
     "remarque": "Vente à emporter, visites et dégustations ; en dehors, sur rendez-vous.",
     "source": "https://labrasseriestephanoise.com/",
-    "verifieLe": "2026-10-18"
+    "verifieLe": "2026-12-27"
    }
   ]
  },
@@ -4934,7 +4972,99 @@
    "untappd": "https://untappd.com/LAgrivoise",
    "source": "https://lagrivoise.fr/formulaire/",
    "verifieLe": "2026-10-17"
-  }
+  },
+  "horaires": [
+   {
+    "nature": "vente",
+    "lun": [],
+    "mar": [],
+    "mer": [
+     [
+      "09:00",
+      "17:30"
+     ]
+    ],
+    "jeu": [
+     [
+      "09:00",
+      "17:30"
+     ]
+    ],
+    "ven": [
+     [
+      "15:00",
+      "23:00"
+     ]
+    ],
+    "sam": [
+     [
+      "15:00",
+      "21:00"
+     ]
+    ],
+    "dim": [],
+    "jusquau": "2026-12-31",
+    "source": "https://lagrivoise.fr/",
+    "verifieLe": "2026-12-27"
+   },
+   {
+    "nature": "accueil",
+    "lun": [],
+    "mar": [],
+    "mer": [],
+    "jeu": [],
+    "ven": [
+     [
+      "15:00",
+      "23:00"
+     ]
+    ],
+    "sam": [
+     [
+      "15:00",
+      "21:00"
+     ]
+    ],
+    "dim": [],
+    "jusquau": "2026-12-31",
+    "source": "https://lagrivoise.fr/",
+    "verifieLe": "2026-12-27"
+   },
+   {
+    "nature": "vente",
+    "lun": [],
+    "mar": [],
+    "mer": [],
+    "jeu": [],
+    "ven": [],
+    "sam": [],
+    "dim": [],
+    "periode": {
+     "du": "01-01",
+     "au": "01-31"
+    },
+    "jusquau": "2027-01-31",
+    "source": "https://lagrivoise.fr/",
+    "verifieLe": "2026-12-27"
+   },
+   {
+    "nature": "accueil",
+    "lun": [],
+    "mar": [],
+    "mer": [],
+    "jeu": [],
+    "ven": [],
+    "sam": [],
+    "dim": [],
+    "periode": {
+     "du": "01-01",
+     "au": "01-31"
+    },
+    "jusquau": "2027-01-31",
+    "source": "https://lagrivoise.fr/",
+    "verifieLe": "2026-12-27"
+   }
+  ]
  },
  {
   "id": "38-miribel-les-echelles-brasserie-de-chartreuse",
@@ -5971,6 +6101,40 @@
   "horaires": [
    {
     "nature": "vente",
+    "lun": [],
+    "mar": [],
+    "mer": [],
+    "jeu": [],
+    "ven": [],
+    "sam": [],
+    "dim": [],
+    "periode": {
+     "du": "12-24",
+     "au": "12-27"
+    },
+    "jusquau": "2026-12-27",
+    "source": "https://www.brasserie-des-cimes.com",
+    "verifieLe": "2026-12-27"
+   },
+   {
+    "nature": "vente",
+    "lun": [],
+    "mar": [],
+    "mer": [],
+    "jeu": [],
+    "ven": [],
+    "sam": [],
+    "dim": [],
+    "periode": {
+     "du": "12-30",
+     "au": "01-03"
+    },
+    "jusquau": "2027-01-03",
+    "source": "https://www.brasserie-des-cimes.com",
+    "verifieLe": "2026-12-27"
+   },
+   {
+    "nature": "vente",
     "lun": [
      [
       "09:00",
@@ -6022,7 +6186,7 @@
      ]
     ],
     "source": "https://www.brasserie-des-cimes.com",
-    "verifieLe": "2026-10-19"
+    "verifieLe": "2026-12-27"
    }
   ],
   "acces": {
@@ -6425,6 +6589,23 @@
   "horaires": [
    {
     "nature": "accueil",
+    "lun": [],
+    "mar": [],
+    "mer": [],
+    "jeu": [],
+    "ven": [],
+    "sam": [],
+    "dim": [],
+    "periode": {
+     "du": "12-31",
+     "au": "01-01"
+    },
+    "jusquau": "2027-01-01",
+    "source": "https://www.archimalt.fr",
+    "verifieLe": "2026-12-27"
+   },
+   {
+    "nature": "accueil",
     "lun": [
      [
       "17:00",
@@ -6479,7 +6660,7 @@
     ],
     "remarque": "Les samedis de Jam Bluegrass, ouvert de 11h à 23h ; dernier service 20 min avant la fermeture.",
     "source": "https://www.archimalt.fr",
-    "verifieLe": "2026-10-19"
+    "verifieLe": "2026-12-27"
    }
   ]
  },
@@ -8720,6 +8901,23 @@
   "horaires": [
    {
     "nature": "accueil",
+    "lun": [],
+    "mar": [],
+    "mer": [],
+    "jeu": [],
+    "ven": [],
+    "sam": [],
+    "dim": [],
+    "periode": {
+     "du": "12-20",
+     "au": "01-05"
+    },
+    "jusquau": "2027-01-05",
+    "source": "https://1989brewing.com/taproom/",
+    "verifieLe": "2026-12-27"
+   },
+   {
+    "nature": "accueil",
     "mer": [
      [
       "17:00",
@@ -8745,7 +8943,7 @@
     "sam": "heures-non-precisees",
     "remarque": "Taproom ; le samedi soir à partir de 17 h, fermeture à 21 h ou 23 h selon la page du site.",
     "source": "https://1989brewing.com/taproom/",
-    "verifieLe": "2026-10-19"
+    "verifieLe": "2026-12-27"
    }
   ]
  },
@@ -14608,6 +14806,23 @@
   "horaires": [
    {
     "nature": "vente",
+    "lun": [],
+    "mar": [],
+    "mer": [],
+    "jeu": [],
+    "ven": [],
+    "sam": [],
+    "dim": [],
+    "periode": {
+     "du": "12-24",
+     "au": "01-04"
+    },
+    "jusquau": "2027-01-04",
+    "source": "https://www.ouestcoastbrewery.com/",
+    "verifieLe": "2026-12-27"
+   },
+   {
+    "nature": "vente",
     "lun": [
      [
       "09:30",
@@ -14640,7 +14855,7 @@
     ],
     "remarque": "Vente à la bouteille ou en carton.",
     "source": "https://www.ouestcoastbrewery.com/la-taproom/",
-    "verifieLe": "2026-10-19"
+    "verifieLe": "2026-12-27"
    }
   ]
  },
@@ -14854,6 +15069,23 @@
    {
     "nature": "vente",
     "lun": [],
+    "mar": [],
+    "mer": [],
+    "jeu": [],
+    "ven": [],
+    "sam": [],
+    "dim": [],
+    "periode": {
+     "du": "12-27",
+     "au": "01-11"
+    },
+    "jusquau": "2027-01-11",
+    "source": "https://deuxbeliers.fr/contact/",
+    "verifieLe": "2026-12-27"
+   },
+   {
+    "nature": "vente",
+    "lun": [],
     "mar": [
      [
       "15:00",
@@ -14886,7 +15118,7 @@
     ],
     "remarque": "Parfois fermé le samedi.",
     "source": "https://deuxbeliers.fr/contact/",
-    "verifieLe": "2026-10-17"
+    "verifieLe": "2026-12-27"
    }
   ],
   "acces": {
@@ -20112,6 +20344,57 @@
   "horaires": [
    {
     "nature": "accueil",
+    "lun": [],
+    "mar": [],
+    "mer": [],
+    "jeu": [],
+    "ven": [],
+    "sam": [],
+    "dim": [],
+    "periode": {
+     "du": "12-24",
+     "au": "01-03"
+    },
+    "jusquau": "2027-01-03",
+    "source": "https://www.larochoise.com",
+    "verifieLe": "2026-12-27"
+   },
+   {
+    "nature": "vente",
+    "lun": [],
+    "mar": [],
+    "mer": [],
+    "jeu": [],
+    "ven": [],
+    "sam": [],
+    "dim": [],
+    "periode": {
+     "du": "01-01",
+     "au": "01-01"
+    },
+    "jusquau": "2027-01-01",
+    "source": "https://www.larochoise.com",
+    "verifieLe": "2026-12-27"
+   },
+   {
+    "nature": "vente",
+    "lun": [],
+    "mar": [],
+    "mer": [],
+    "jeu": [],
+    "ven": [],
+    "sam": [],
+    "dim": [],
+    "periode": {
+     "du": "01-05",
+     "au": "01-07"
+    },
+    "jusquau": "2027-01-07",
+    "source": "https://www.larochoise.com",
+    "verifieLe": "2026-12-27"
+   },
+   {
+    "nature": "accueil",
     "lun": [
      [
       "11:30",
@@ -20160,7 +20443,7 @@
     ],
     "remarque": "Bar et restaurant (brewpub).",
     "source": "https://www.larochoise.com",
-    "verifieLe": "2026-10-21"
+    "verifieLe": "2026-12-27"
    },
    {
     "nature": "vente",
@@ -20216,7 +20499,7 @@
     ],
     "remarque": "Boutique.",
     "source": "https://www.larochoise.com",
-    "verifieLe": "2026-10-21"
+    "verifieLe": "2026-12-27"
    }
   ],
   "acces": {
@@ -21117,6 +21400,31 @@
     "jeu": [
      [
       "14:30",
+      "18:00"
+     ]
+    ],
+    "ven": [],
+    "sam": [],
+    "remarque": "Horaires des fêtes.",
+    "periode": {
+     "du": "12-30",
+     "au": "01-02"
+    },
+    "jusquau": "2027-01-02",
+    "source": "https://www.elixkir.fr/",
+    "verifieLe": "2026-12-27"
+   },
+   {
+    "nature": "accueil",
+    "mer": [
+     [
+      "14:30",
+      "20:30"
+     ]
+    ],
+    "jeu": [
+     [
+      "14:30",
       "20:30"
      ]
     ],
@@ -21138,7 +21446,7 @@
     ],
     "remarque": "Boutique et taproom ; fermés les jours fériés.",
     "source": "https://www.elixkir.fr/contact/",
-    "verifieLe": "2026-10-22"
+    "verifieLe": "2026-12-27"
    }
   ],
   "acces": {
@@ -22509,6 +22817,40 @@
   "horaires": [
    {
     "nature": "vente",
+    "lun": [],
+    "mar": [],
+    "mer": [],
+    "jeu": [],
+    "ven": [],
+    "sam": [],
+    "dim": [],
+    "periode": {
+     "du": "12-19",
+     "au": "01-03"
+    },
+    "jusquau": "2027-01-03",
+    "source": "https://www.thebaboon.fr",
+    "verifieLe": "2026-12-27"
+   },
+   {
+    "nature": "accueil",
+    "lun": [],
+    "mar": [],
+    "mer": [],
+    "jeu": [],
+    "ven": [],
+    "sam": [],
+    "dim": [],
+    "periode": {
+     "du": "12-19",
+     "au": "01-03"
+    },
+    "jusquau": "2027-01-03",
+    "source": "https://www.thebaboon.fr",
+    "verifieLe": "2026-12-27"
+   },
+   {
+    "nature": "vente",
     "jeu": [
      [
       "16:00",
@@ -22806,6 +23148,19 @@
   "horaires": [
    {
     "nature": "accueil",
+    "jeu": "heures-non-precisees",
+    "ven": [],
+    "remarque": "Le 31 décembre, jusqu’à 17 h.",
+    "periode": {
+     "du": "12-31",
+     "au": "01-01"
+    },
+    "jusquau": "2027-01-01",
+    "source": "https://www.bieresdelacolline.fr",
+    "verifieLe": "2026-12-27"
+   },
+   {
+    "nature": "accueil",
     "ven": [
      [
       "14:00",
@@ -22826,7 +23181,7 @@
     ],
     "remarque": "Du lundi au jeudi : sur rendez-vous, vente à emporter seulement.",
     "source": "https://www.bieresdelacolline.fr/contact/",
-    "verifieLe": "2026-10-22"
+    "verifieLe": "2026-12-27"
    }
   ],
   "acces": {
@@ -27057,6 +27412,23 @@
   "horaires": [
    {
     "nature": "accueil",
+    "lun": [],
+    "mar": [],
+    "mer": [],
+    "jeu": [],
+    "ven": [],
+    "sam": [],
+    "dim": [],
+    "periode": {
+     "du": "12-27",
+     "au": "01-12"
+    },
+    "jusquau": "2027-01-12",
+    "source": "https://ameno-biere.com/contact.php",
+    "verifieLe": "2026-12-27"
+   },
+   {
+    "nature": "accueil",
     "mer": [
      [
       "17:00",
@@ -27082,7 +27454,7 @@
      ]
     ],
     "source": "https://ameno-biere.com/contact.php",
-    "verifieLe": "2026-10-27"
+    "verifieLe": "2026-12-27"
    }
   ]
  },
@@ -27999,6 +28371,40 @@
   "horaires": [
    {
     "nature": "vente",
+    "lun": [],
+    "mar": [],
+    "mer": [],
+    "jeu": [],
+    "ven": [],
+    "sam": [],
+    "dim": [],
+    "periode": {
+     "du": "12-27",
+     "au": "01-02"
+    },
+    "jusquau": "2027-01-02",
+    "source": "https://www.brasserieles3loups.fr/contact/",
+    "verifieLe": "2026-12-27"
+   },
+   {
+    "nature": "accueil",
+    "lun": [],
+    "mar": [],
+    "mer": [],
+    "jeu": [],
+    "ven": [],
+    "sam": [],
+    "dim": [],
+    "periode": {
+     "du": "12-27",
+     "au": "01-02"
+    },
+    "jusquau": "2027-01-02",
+    "source": "https://www.brasserieles3loups.fr/contact/",
+    "verifieLe": "2026-12-27"
+   },
+   {
+    "nature": "vente",
     "lun": [
      [
       "07:30",
@@ -28014,7 +28420,7 @@
     "mer": [
      [
       "07:30",
-      "16:30"
+      "16:00"
      ]
     ],
     "jeu": [
@@ -28031,16 +28437,12 @@
     ],
     "sam": [
      [
-      "11:00",
-      "13:00"
-     ],
-     [
       "15:00",
-      "18:45"
+      "18:30"
      ]
     ],
     "source": "https://www.brasserieles3loups.fr/contact/",
-    "verifieLe": "2026-10-28"
+    "verifieLe": "2026-12-27"
    },
    {
     "nature": "accueil",
@@ -28052,7 +28454,7 @@
     ],
     "remarque": "Caveau-bar.",
     "source": "https://www.brasserieles3loups.fr/contact/",
-    "verifieLe": "2026-10-28"
+    "verifieLe": "2026-12-27"
    }
   ],
   "acces": {
@@ -28423,6 +28825,23 @@
   "horaires": [
    {
     "nature": "accueil",
+    "lun": [],
+    "mar": [],
+    "mer": [],
+    "jeu": [],
+    "ven": [],
+    "sam": [],
+    "dim": [],
+    "periode": {
+     "du": "12-28",
+     "au": "01-03"
+    },
+    "jusquau": "2027-01-03",
+    "source": "https://quentovic.com/vente-emporter-biere-artisanale-epicerie-cavisite/",
+    "verifieLe": "2026-12-27"
+   },
+   {
+    "nature": "accueil",
     "ven": [
      [
       "15:00",
@@ -28441,7 +28860,7 @@
      "au": "09-30"
     },
     "source": "https://quentovic.com/vente-emporter-biere-artisanale-epicerie-cavisite/",
-    "verifieLe": "2026-10-28"
+    "verifieLe": "2026-12-27"
    },
    {
     "nature": "accueil",
@@ -28457,7 +28876,7 @@
      "au": "04-30"
     },
     "source": "https://quentovic.com/vente-emporter-biere-artisanale-epicerie-cavisite/",
-    "verifieLe": "2026-10-28"
+    "verifieLe": "2026-12-27"
    }
   ]
  },
@@ -28512,6 +28931,23 @@
   "horaires": [
    {
     "nature": "accueil",
+    "lun": [],
+    "mar": [],
+    "mer": [],
+    "jeu": [],
+    "ven": [],
+    "sam": [],
+    "dim": [],
+    "periode": {
+     "du": "12-31",
+     "au": "01-11"
+    },
+    "jusquau": "2027-01-11",
+    "source": "https://brasseriedemai.fr",
+    "verifieLe": "2026-12-27"
+   },
+   {
+    "nature": "accueil",
     "mar": [
      [
       "10:00",
@@ -28548,7 +28984,7 @@
     ],
     "remarque": "Dimanche fermé, sauf événements.",
     "source": "https://brasseriedemai.fr",
-    "verifieLe": "2026-10-28"
+    "verifieLe": "2026-12-27"
    }
   ],
   "acces": {
@@ -30827,6 +31263,23 @@
   "horaires": [
    {
     "nature": "accueil",
+    "lun": [],
+    "mar": [],
+    "mer": [],
+    "jeu": [],
+    "ven": [],
+    "sam": [],
+    "dim": [],
+    "periode": {
+     "du": "12-31",
+     "au": "12-31"
+    },
+    "jusquau": "2026-12-31",
+    "source": "https://www.brasseriefivescail.com",
+    "verifieLe": "2026-12-27"
+   },
+   {
+    "nature": "accueil",
     "lun": [
      [
       "17:00",
@@ -30870,7 +31323,7 @@
      ]
     ],
     "source": "https://www.brasseriefivescail.com",
-    "verifieLe": "2026-10-29"
+    "verifieLe": "2026-12-27"
    }
   ],
   "acces": {
@@ -31364,6 +31817,23 @@
   "horaires": [
    {
     "nature": "vente",
+    "lun": [],
+    "mar": [],
+    "mer": [],
+    "jeu": [],
+    "ven": [],
+    "sam": [],
+    "dim": [],
+    "periode": {
+     "du": "12-25",
+     "au": "01-03"
+    },
+    "jusquau": "2027-01-03",
+    "source": "https://www.brasserienemeto.fr/",
+    "verifieLe": "2026-12-27"
+   },
+   {
+    "nature": "vente",
     "lun": [
      [
       "10:00",
@@ -31396,7 +31866,7 @@
     ],
     "remarque": "Ouvert aussi le 1er samedi de chaque mois, de 10h30 à 13h et de 15h30 à 19h ; visite gratuite d'une heure à 15h30 ces samedis-là (sauf en décembre).",
     "source": "https://www.brasserienemeto.fr/boutique",
-    "verifieLe": "2026-10-29"
+    "verifieLe": "2026-12-27"
    }
   ]
  },
@@ -32689,6 +33159,46 @@
   "horaires": [
    {
     "nature": "vente",
+    "mer": [
+     [
+      "16:00",
+      "19:00"
+     ]
+    ],
+    "jeu": [
+     [
+      "10:00",
+      "13:00"
+     ]
+    ],
+    "sam": [],
+    "periode": {
+     "du": "12-30",
+     "au": "01-02"
+    },
+    "jusquau": "2027-01-02",
+    "source": "https://brasserielavoisine.com",
+    "verifieLe": "2026-12-27"
+   },
+   {
+    "nature": "vente",
+    "lun": [],
+    "mar": [],
+    "mer": [],
+    "jeu": [],
+    "ven": [],
+    "sam": [],
+    "dim": [],
+    "periode": {
+     "du": "01-09",
+     "au": "01-09"
+    },
+    "jusquau": "2027-01-09",
+    "source": "https://brasserielavoisine.com",
+    "verifieLe": "2026-12-27"
+   },
+   {
+    "nature": "vente",
     "jeu": [
      [
       "16:00",
@@ -32708,7 +33218,7 @@
      ]
     ],
     "source": "https://brasserielavoisine.com",
-    "verifieLe": "2026-10-30"
+    "verifieLe": "2026-12-27"
    }
   ]
  },
@@ -34276,8 +34786,9 @@
       "18:00"
      ]
     ],
+    "remarque": "Fermeture annuelle annoncée fin décembre 2026, sans date de reprise : appeler avant de venir.",
     "source": "https://www.brasserieartisanaleduder.fr/",
-    "verifieLe": "2026-10-31"
+    "verifieLe": "2026-12-27"
    }
   ]
  },
@@ -35121,6 +35632,23 @@
   "horaires": [
    {
     "nature": "accueil",
+    "lun": [],
+    "mar": [],
+    "mer": [],
+    "jeu": [],
+    "ven": [],
+    "sam": [],
+    "dim": [],
+    "periode": {
+     "du": "12-19",
+     "au": "01-06"
+    },
+    "jusquau": "2027-01-06",
+    "source": "https://grenaille.fr",
+    "verifieLe": "2026-12-27"
+   },
+   {
+    "nature": "accueil",
     "ven": [
      [
       "16:00",
@@ -35128,7 +35656,7 @@
      ]
     ],
     "source": "https://grenaille.fr",
-    "verifieLe": "2026-10-31"
+    "verifieLe": "2026-12-27"
    }
   ],
   "acces": {
@@ -38601,6 +39129,23 @@
   "horaires": [
    {
     "nature": "accueil",
+    "lun": [],
+    "mar": [],
+    "mer": [],
+    "jeu": [],
+    "ven": [],
+    "sam": [],
+    "dim": [],
+    "periode": {
+     "du": "12-27",
+     "au": "01-03"
+    },
+    "jusquau": "2027-01-03",
+    "source": "https://brasseriejukebox.com/",
+    "verifieLe": "2026-12-27"
+   },
+   {
+    "nature": "accueil",
     "lun": [
      [
       "09:00",
@@ -38648,7 +39193,7 @@
      ]
     ],
     "source": "https://brasseriejukebox.com/",
-    "verifieLe": "2026-11-06"
+    "verifieLe": "2026-12-27"
    }
   ],
   "acces": {
@@ -41467,7 +42012,26 @@
    "site": "https://brasseriebruel.fr/",
    "source": "https://brasseriebruel.fr/",
    "verifieLe": "2026-11-06"
-  }
+  },
+  "horaires": [
+   {
+    "nature": "accueil",
+    "lun": [],
+    "mar": [],
+    "mer": [],
+    "jeu": [],
+    "ven": [],
+    "sam": [],
+    "dim": [],
+    "periode": {
+     "du": "12-23",
+     "au": "01-04"
+    },
+    "jusquau": "2027-01-04",
+    "source": "https://brasseriebruel.fr/",
+    "verifieLe": "2026-12-27"
+   }
+  ]
  },
  {
   "id": "40-biscarrosse-la-gang",
@@ -42219,6 +42783,23 @@
   "horaires": [
    {
     "nature": "vente",
+    "lun": [],
+    "mar": [],
+    "mer": [],
+    "jeu": [],
+    "ven": [],
+    "sam": [],
+    "dim": [],
+    "periode": {
+     "du": "12-27",
+     "au": "01-04"
+    },
+    "jusquau": "2027-01-04",
+    "source": "https://brasseriedelarrec.fr/contact",
+    "verifieLe": "2026-12-27"
+   },
+   {
+    "nature": "vente",
     "ven": [
      [
       "16:00",
@@ -42226,7 +42807,7 @@
      ]
     ],
     "source": "https://brasseriedelarrec.fr/contact",
-    "verifieLe": "2026-11-09"
+    "verifieLe": "2026-12-27"
    }
   ],
   "acces": {
@@ -44730,6 +45311,23 @@
   "horaires": [
    {
     "nature": "accueil",
+    "lun": [],
+    "mar": [],
+    "mer": [],
+    "jeu": [],
+    "ven": [],
+    "sam": [],
+    "dim": [],
+    "periode": {
+     "du": "12-25",
+     "au": "01-03"
+    },
+    "jusquau": "2027-01-03",
+    "source": "https://brasserielabarbaude.com/",
+    "verifieLe": "2026-12-27"
+   },
+   {
+    "nature": "accueil",
     "sam": [
      [
       "10:00",
@@ -44737,7 +45335,7 @@
      ]
     ],
     "source": "https://brasserielabarbaude.com/",
-    "verifieLe": "2026-11-16"
+    "verifieLe": "2026-12-27"
    }
   ],
   "acces": {
@@ -48220,6 +48818,56 @@
   "horaires": [
    {
     "nature": "vente",
+    "mar": [
+     [
+      "10:00",
+      "13:00"
+     ],
+     [
+      "15:00",
+      "18:30"
+     ]
+    ],
+    "mer": [
+     [
+      "10:00",
+      "18:30"
+     ]
+    ],
+    "jeu": [
+     [
+      "10:00",
+      "13:00"
+     ]
+    ],
+    "periode": {
+     "du": "12-29",
+     "au": "12-31"
+    },
+    "jusquau": "2026-12-31",
+    "source": "https://brasseriedelanaine.fr/",
+    "verifieLe": "2026-12-27"
+   },
+   {
+    "nature": "vente",
+    "lun": [],
+    "mar": [],
+    "mer": [],
+    "jeu": [],
+    "ven": [],
+    "sam": [],
+    "dim": [],
+    "remarque": "Congés des « deux premières semaines de janvier », sans date de reprise précise.",
+    "periode": {
+     "du": "01-01",
+     "au": "01-14"
+    },
+    "jusquau": "2027-01-14",
+    "source": "https://brasseriedelanaine.fr/partenaires-et-revendeurs/",
+    "verifieLe": "2026-12-27"
+   },
+   {
+    "nature": "vente",
     "lun": [],
     "mar": [
      [
@@ -48262,7 +48910,7 @@
     "dim": [],
     "remarque": "Congés annuels en janvier et à l'automne, à des dates que les pages du site ne disent pas de la même façon ; la porte peut être fermée pendant une livraison.",
     "source": "https://brasseriedelanaine.fr/partenaires-et-revendeurs/",
-    "verifieLe": "2026-11-23"
+    "verifieLe": "2026-12-27"
    }
   ],
   "acces": {
@@ -48522,6 +49170,40 @@
    "verifieLe": "2026-11-23"
   },
   "horaires": [
+   {
+    "nature": "accueil",
+    "lun": [],
+    "mar": [],
+    "mer": [],
+    "jeu": [],
+    "ven": [],
+    "sam": [],
+    "dim": [],
+    "periode": {
+     "du": "01-01",
+     "au": "01-01"
+    },
+    "jusquau": "2027-01-01",
+    "source": "http://www.brasserie-des-pics.fr",
+    "verifieLe": "2026-12-27"
+   },
+   {
+    "nature": "vente",
+    "lun": [],
+    "mar": [],
+    "mer": [],
+    "jeu": [],
+    "ven": [],
+    "sam": [],
+    "dim": [],
+    "periode": {
+     "du": "01-01",
+     "au": "01-01"
+    },
+    "jusquau": "2027-01-01",
+    "source": "http://www.brasserie-des-pics.fr",
+    "verifieLe": "2026-12-27"
+   },
    {
     "nature": "accueil",
     "ven": [
