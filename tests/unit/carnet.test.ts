@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { entreesDuCarnet, resumeDuCarnet } from '../../src/core/carnet'
+import { entreesDuCarnet, ordreDuCarnet, resumeDuCarnet } from '../../src/core/carnet'
 import type { Brasserie } from '../../src/core/schema'
 
 const fiche = (n: string, c: string, d: string, lat: number, lon: number) => ({ n, c, d, cat: 1, lat, lon }) as Brasserie
@@ -51,6 +51,12 @@ describe('l’ordre du carnet (S562, #523)', () => {
     expect(entrees.map((e) => Math.round(e.km ?? -1))).toEqual([0, 507, 557])
   })
 
+  it('une brasserie fermée définitivement vient en dernier, même la plus proche', () => {
+    const fermee = { ...zythum, n: 'Aube', fermee: { date: '2025-01' } } as unknown as typeof zythum
+    for (const depart of [LILLE, undefined])
+      expect(entreesDuCarnet(['Aube', 'Élixir'], [], [], [...fiches, fermee], depart).map((e) => e.fiche.n)).toEqual(['Élixir', 'Aube'])
+  })
+
   it('à distance égale, par nom', () => {
     const jumelle = { ...zythum, n: 'Aube' }
     expect(entreesDuCarnet(['Zythum', 'Aube'], [], [], [zythum, jumelle], LILLE).map((e) => e.fiche.n)).toEqual(['Aube', 'Zythum'])
@@ -61,15 +67,19 @@ describe('le résumé du carnet (S562, #523)', () => {
   const visites = [{ nom: 'Élixir', date: '2026-12-20' }]
   const notes = [{ nom: 'Élixir', texte: 'La blonde.' }]
 
-  it('compte brasseries, favorites, visitées et notes, puis dit l’ordre', () => {
+  it('compte brasseries, favorites, visitées et notes', () => {
     const entrees = entreesDuCarnet(['Zythum', 'Élixir'], visites, notes, fiches)
-    expect(resumeDuCarnet(entrees)).toBe('2 brasseries · 2 favorites · 1 visitée · 1 avec une note · par ordre alphabétique')
-    expect(resumeDuCarnet(entrees, 'Lille (59)')).toBe('2 brasseries · 2 favorites · 1 visitée · 1 avec une note · la plus proche d’abord, depuis Lille (59)')
+    expect(resumeDuCarnet(entrees)).toBe('2\u00a0brasseries · 2\u00a0favorites · 1\u00a0visitée · 1\u00a0avec\u00a0une\u00a0note')
   })
 
-  it('tait ce qui vaut zéro, et l’ordre d’une seule brasserie ; le départ des distances reste dit', () => {
-    const une = entreesDuCarnet(['Zythum'], [], [], fiches)
-    expect(resumeDuCarnet(une)).toBe('1 brasserie · 1 favorite')
-    expect(resumeDuCarnet(une, 'Lille (59)')).toBe('1 brasserie · 1 favorite · distance depuis Lille (59)')
+  it('tait ce qui vaut zéro', () => {
+    expect(resumeDuCarnet(entreesDuCarnet(['Zythum'], [], [], fiches))).toBe('1\u00a0brasserie · 1\u00a0favorite')
+  })
+
+  it('dit l’ordre, et d’où les distances sont comptées ; rien d’une seule brasserie sans départ', () => {
+    expect(ordreDuCarnet(2)).toBe('Par ordre alphabétique.')
+    expect(ordreDuCarnet(2, 'Lille (59)')).toBe('La plus proche d’abord, depuis Lille (59).')
+    expect(ordreDuCarnet(1, 'Lille (59)')).toBe('Distance depuis Lille (59).')
+    expect(ordreDuCarnet(1)).toBeUndefined()
   })
 })

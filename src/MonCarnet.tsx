@@ -1,12 +1,12 @@
 import type { ReactNode, RefObject } from 'react'
-import { resumeDuCarnet, type EntreeDuCarnet } from './core/carnet'
+import { ordreDuCarnet, resumeDuCarnet, type EntreeDuCarnet } from './core/carnet'
 import { t } from './i18n'
 import { Icone } from './Icone'
 import { formaterDistance } from './core/distance'
 import { horairesALireEnFiche, libelleVerification } from './core/fiche'
 import { etatDeLaLigne } from './core/horaires'
 import { useMinute } from './crochets'
-import { CATEGORIES } from './core/categories'
+import { Badge } from './Badge'
 import type { Brasserie } from './core/schema'
 
 interface Props {
@@ -62,44 +62,29 @@ export function MonCarnet({ entrees, pret, depart, onVoir, titre, onListe, child
       ) : (
         <>
         <p className="champ-aide carnet-resume" data-testid="carnet-resume">
-          {resumeDuCarnet(entrees, depart)}
+          {resumeDuCarnet(entrees)}
+          {ordreDuCarnet(entrees.length, depart) !== undefined && <span data-testid="carnet-ordre">{ordreDuCarnet(entrees.length, depart)}</span>}
         </p>
         <ul className="carnet-liste" data-testid="carnet-liste" aria-labelledby="titre-carnet">
           {entrees.map((e) => (
             <li key={e.fiche.n} className="carnet-entree" data-testid="carnet-entree">
-              <div className="carnet-tete">
-                <div className="carnet-qui">
+              <div className="carnet-qui">
                   <h3>{e.fiche.n}</h3>
                   <p className="ligne-lieu">
                     {e.fiche.c} ({e.fiche.d})
                     {e.km !== undefined && (
                       <>
                         {' '}
-                        · <span className="ligne-distance" data-testid="carnet-distance">{formaterDistance(e.km)}</span>
+                        {/* Pas de « · » : la pastille sépare, et il restait seul en bout de ligne. */}
+                        <span className="lecteur-seul">, </span>
+                        <span className="ligne-distance" data-testid="carnet-distance">{formaterDistance(e.km)}</span>
                       </>
                     )}
                   </p>
-                </div>
-                <div className="depart-actions">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      onVoir(e.fiche.n)
-                    }}
-                    data-testid="carnet-voir"
-                    aria-label={t('Voir la fiche de {nom}', { nom: e.fiche.n })}
-                  >
-                    {t('Voir la fiche')}
-                  </button>
-                </div>
               </div>
               <Etat fiche={e.fiche} instant={instant} />
               <p className="carnet-accueil" data-testid="carnet-accueil">
-                <span className={`badge cat-${String(e.fiche.cat)}`}>
-                  <span className="pastille" aria-hidden="true" />
-                  {t(CATEGORIES[e.fiche.cat])}
-                </span>
-                {e.fiche.fermee !== undefined && <span className="badge-fermee">{t('Fermée')}</span>}
+                <Badge brasserie={e.fiche} fermee={t('fermée définitivement')} />
               </p>
               {(e.favori || e.visite !== undefined) && (
                 <p className="carnet-marques">
@@ -121,6 +106,20 @@ export function MonCarnet({ entrees, pret, depart, onVoir, titre, onListe, child
                   {e.note}
                 </p>
               )}
+              {/* En dernier : au lecteur d'écran, l'état passe avant le
+                  bouton (Inès) ; le CSS le pose à côté du nom. */}
+              <div className="depart-actions carnet-voir">
+                <button
+                  type="button"
+                  onClick={() => {
+                    onVoir(e.fiche.n)
+                  }}
+                  data-testid="carnet-voir"
+                  aria-label={t('Voir la fiche de {nom}', { nom: e.fiche.n })}
+                >
+                  {t('Voir la fiche')}
+                </button>
+              </div>
             </li>
           ))}
         </ul>

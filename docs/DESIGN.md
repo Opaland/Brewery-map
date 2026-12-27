@@ -163,9 +163,12 @@ Six pas : marges, retraits et écarts n'écrivent pas de longueur en dur, sauf
   au-dessus (jamais la couleur seule). Des boutons dans une navigation, avec
   `aria-current`. Sa hauteur est mesurée : la page et la barre du compte se
   posent au-dessus.
-- **Mon carnet** (S495) : une entrée par brasserie gardée, séparées d'un
-  filet ; nom, commune, « Favori », « Visitée le… », la note en entier,
-  « Voir la fiche ». Dessous : partage, tournée, ce qui est gardé.
+- **Mon carnet** (S495, S562) : un résumé et l'ordre, puis une entrée par
+  brasserie gardée, séparées d'un filet ; nom, commune et distance, état du
+  moment, ce qu'on peut y faire avec ses réserves (`Badge`, partagé avec la
+  liste), « Favori », « Visitée le… », la note en entier. « Voir la fiche »
+  à côté du nom, en bas de l'entrée quand la place manque ; en dernier dans
+  l'ordre de lecture. Fermées définitivement en dernier. Dessous : partage, tournée, ce qui est gardé.
 - **Quand ?** (S487) : en tête de « Plus de filtres », les mêmes puces, en
   ligne qui se replie ; ce sont de vrais boutons radio, le choix se dit par
   le bord à l'encre. Avec un moment, la liste porte un titre par groupe

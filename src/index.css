@@ -1060,18 +1060,25 @@ html:has(.retour-carnet) { scroll-padding-top: 4rem; }
 .carnet-effacer { margin-top: var(--espace-7); padding-top: var(--espace-4); border-top: 1px solid var(--gris-vert-clair); }
 .carnet-vide .depart-actions { display: flex; margin-top: var(--espace-4); }
 .carnet > h2 { margin: 0 0 var(--espace-4); font-family: var(--font-titre); font-weight: 650; font-size: var(--taille-4); }
-.carnet-liste { list-style: none; margin: 0 0 var(--espace-6); padding: 0; }
+.carnet-liste { container-type: inline-size; list-style: none; margin: 0 0 var(--espace-6); padding: 0; }
 .carnet-entree { padding: var(--espace-4) 0; border-top: 1px solid var(--gris-vert-clair); }
-.carnet-entree h3 { margin: 0; font-family: var(--font-titre); font-weight: 650; font-size: var(--taille-3); }
+.carnet-entree h3 { margin: 0; overflow-wrap: anywhere; font-family: var(--font-titre); font-weight: 650; font-size: var(--taille-3); }
 .carnet-entree p { margin: var(--espace-1) 0 0; }
 .carnet-accueil { display: flex; flex-wrap: wrap; align-items: center; gap: var(--espace-1) var(--espace-4); }
 .carnet-marques { display: flex; flex-wrap: wrap; gap: var(--espace-1) var(--espace-4); color: var(--encre-douce); }
 .carnet-note { white-space: pre-wrap; overflow-wrap: anywhere; }
-/* « Voir la fiche » à côté du nom ; dessous quand le nom n'a plus 9rem (S562). */
-.carnet-tete { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--espace-2) var(--espace-4); }
-.carnet-qui { flex: 1 1 9rem; min-width: 0; }
-.carnet-tete .depart-actions { flex: none; margin: 0; }
+/* « Voir la fiche » à côté du nom ; en bas de l'entrée quand la largeur
+   manque (texte à 200 %) : jamais entre la distance et l'état (S562). En
+   `em` : la limite suit la taille du texte. */
+.carnet-entree .depart-actions { margin: var(--espace-2) 0 0; }
+@container (min-width: 16em) {
+  .carnet-entree { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--espace-4); }
+  .carnet-entree > * { grid-column: 1 / -1; }
+  .carnet-entree > .carnet-qui { grid-area: 1 / 1; }
+  .carnet-entree > .carnet-voir { grid-area: 1 / 2; align-self: start; margin: 0; }
+}
 .carnet-resume { margin: 0 0 var(--espace-4); }
+.carnet-resume > span { display: block; }
 .carnet-garde { border-top: 1px solid var(--gris-vert-clair); padding-top: var(--espace-4); }
 
 /* Sur téléphone, l'en-tête plus serré : chaque pixel gagné rapproche la

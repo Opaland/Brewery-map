@@ -39,7 +39,7 @@ test('CA2 : avec un départ, la plus proche d’abord, chacune avec sa distance'
   await versLeCarnet(page)
   expect(await nomsDuCarnet(page)).toEqual(['Ninkasi Brignais', 'Caribrew'])
   await expect(page.getByTestId('carnet-distance')).toHaveText(['moins de 1 km', '≈ 5 km'])
-  await expect(page.getByTestId('carnet-resume')).toHaveText('2 brasseries · 2 favorites · la plus proche d’abord, depuis Brignais (69)')
+  await expect(page.getByTestId('carnet-resume')).toHaveText(/^2\sbrasseries · 2\sfavorites\s*La plus proche d’abord, depuis Brignais \(69\)\.$/)
 })
 
 test.describe('sans départ choisi', () => {
@@ -50,7 +50,7 @@ test.describe('sans départ choisi', () => {
     await page.getByTestId('accueil-carnet').locator('summary').first().click()
     expect(await nomsDuCarnet(page)).toEqual(['Caribrew', 'Ninkasi Brignais'])
     await expect(page.getByTestId('carnet-distance')).toHaveCount(0)
-    await expect(page.getByTestId('carnet-resume')).toHaveText('2 brasseries · 2 favorites · par ordre alphabétique')
+    await expect(page.getByTestId('carnet-resume')).toHaveText(/^2\sbrasseries · 2\sfavorites\s*Par ordre alphabétique\.$/)
   })
 })
 
@@ -72,4 +72,39 @@ test('CA5 : « Voir la fiche » à côté du nom à 390 px, dessous à 320 px et
   await page.addStyleTag({ content: 'html { font-size: 200% }' })
   await expect.poll(async () => (await places()).dessous).toBe(true)
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true)
+})
+
+test('CA1 : la même réserve que la liste sur une fiche de confiance faible ; fermée définitivement, dite et en dernier, sans état', async ({ page }) => {
+  await carnetAvec(page, ['La Voie Maltée', 'Ferme de la Quintillière'])
+  await versLeCarnet(page)
+  expect(await nomsDuCarnet(page)).toEqual(['Ferme de la Quintillière', 'La Voie Maltée'])
+  const [ferme, voie] = [page.getByTestId('carnet-entree').nth(0), page.getByTestId('carnet-entree').nth(1)]
+  await expect(ferme.getByTestId('badge-verifier')).toBeVisible()
+  await expect(voie.getByTestId('badge-fermee')).toContainText('fermée définitivement')
+  await expect(voie.getByTestId('carnet-etat')).toHaveCount(0)
+})
+
+test('CA1 : des heures citées sans grille : « Horaires à lire dans la fiche », comme la liste', async ({ page }) => {
+  await page.goto('/')
+  await attendreSuite(page)
+  const nom = await page.locator('li:has([data-testid="ligne-horaires-en-fiche"]) > button.ligne').first().getAttribute('data-nom')
+  await carnetAvec(page, [nom ?? ''])
+  await versLeCarnet(page)
+  await expect(page.getByTestId('carnet-etat')).toHaveText('Horaires à lire dans la fiche')
+})
+
+test('CA5 : au lecteur d’écran, l’état passe avant « Voir la fiche » ; un nom long ne sort pas de l’écran', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 568 })
+  await carnetAvec(page, ["Abracada'Brasserie", 'Caribrew'])
+  await versLeCarnet(page)
+  const ordre = await page.getByTestId('carnet-entree').filter({ hasText: 'Caribrew' }).evaluate((e) => {
+    const [etat, bouton] = [e.querySelector('[data-testid=carnet-etat]'), e.querySelector('[data-testid=carnet-voir]')]
+    return etat !== null && bouton !== null && (etat.compareDocumentPosition(bouton) & Node.DOCUMENT_POSITION_FOLLOWING) !== 0
+  })
+  expect(ordre).toBe(true)
+  await page.addStyleTag({ content: 'html { font-size: 200% !important; }' })
+  await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320)
+  // Sous l'état, pas entre la distance et lui.
+  const y = await page.getByTestId('carnet-entree').filter({ hasText: 'Caribrew' }).evaluate((e) => [e.querySelector('[data-testid=carnet-etat]'), e.querySelector('[data-testid=carnet-voir]')].map((x) => x?.getBoundingClientRect().top ?? 0))
+  expect(y[1]).toBeGreaterThan(y[0] ?? Infinity)
 })
