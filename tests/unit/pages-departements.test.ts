@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { DOSSIER, echapper, jsonPourBalise, nomDuDepartement, ORIGINE_PUBLIEE, pagesDepartements, parDepartement, resume, SEUIL_DU_SOMMAIRE } from '../../build/pages-departements'
+import { DOSSIER, echapper, jsonPourBalise, nomDuDepartement, ORIGINE_PUBLIEE, pagesDepartements, parRegion, parDepartement, resume, SEUIL_DU_SOMMAIRE } from '../../build/pages-departements'
 import { CATEGORIES } from '../../src/core/categories'
 import { libelleVerification, phraseConfiance } from '../../src/core/fiche'
 import { departementDuLien } from '../../src/core/departements'
@@ -165,6 +165,27 @@ describe('S466 : d’une page de département à la carte de ce département', (
   })
 })
 
+
+describe('S645 : le sommaire des départements, par région', () => {
+  const html = page(`${DOSSIER}/index.html`)
+  const blocs = [...html.matchAll(/<details class="sommaire">[\s\S]*?<summary>(.*?) <span class="douce">· (\d+) brasseries?, (\d+) départements?<\/span>[\s\S]*?<\/details>/g)]
+  const codes = (bloc: string) => [...bloc.matchAll(/<a href="([^"/]+)\/">/g)].map((m) => m[1])
+
+  it('CA1 : chaque département une seule fois, dans sa région ; les comptes tombent juste', () => {
+    expect(blocs.flatMap((b) => codes(b[0])).sort()).toEqual([...parDepartement(FICHES).keys()].sort())
+    for (const b of blocs) {
+      expect(codes(b[0]), b[1]).toHaveLength(Number(b[3]))
+      expect(EN_ACTIVITE.filter((f) => codes(b[0]).includes(f.d)), b[1]).toHaveLength(Number(b[2]))
+    }
+    const noms = blocs.map((b) => b[1])
+    expect(noms).toEqual([...noms].sort((a, b) => a.localeCompare(b, 'fr')))
+    expect(codes(blocs.find((b) => b[1] === 'Bretagne')?.[0] ?? '')).toEqual(['22', '29', '35', '56'])
+  })
+
+  it('CA4 : un code inconnu reste au sommaire, en dernier', () => {
+    expect([...parRegion(['ZZ', '69', '29']).entries()]).toEqual([['Auvergne-Rhône-Alpes', ['69']], ['Bretagne', ['29']], ['Autres', ['ZZ']]])
+  })
+})
 
 describe('S484 : le sommaire des communes d’un département', () => {
   const sommaire = (html: string) => /<details class="sommaire"[^>]*>[\s\S]*?<\/details>/.exec(html)?.[0] ?? ''

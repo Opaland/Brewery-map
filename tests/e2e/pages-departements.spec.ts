@@ -49,6 +49,21 @@ test('la page porte la politique stricte des pages statiques, sans violation ni 
   expect(erreurs).toEqual([])
 })
 
+test.describe('S645 : le sommaire par région, JavaScript coupé', () => {
+  test.use({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } })
+  test('CA2, CA3 : page courte, un repli s’ouvre et mène au département', async ({ page }) => {
+    await page.goto('/departements/')
+    expect((await page.locator('body').boundingBox())?.height).toBeLessThan(1600)
+    const bretagne = page.locator('details.sommaire', { hasText: 'Bretagne' })
+    await expect(bretagne.getByRole('link', { name: 'Finistère (29)' })).toBeHidden()
+    const titre = bretagne.locator('summary')
+    expect((await titre.boundingBox())?.height).toBeGreaterThanOrEqual(44)
+    await titre.click()
+    await bretagne.getByRole('link', { name: 'Finistère (29)' }).click()
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Brasseries artisanales : Finistère (29)')
+  })
+})
+
 test.describe('S484 : le sommaire des communes, JavaScript coupé', () => {
   test.use({ javaScriptEnabled: false })
 
@@ -161,6 +176,7 @@ test('les pages ne sont pas précachées ; le plan du site est servi', async ({ 
 // S442 : un seul habillage, et les cibles que l'application s'impose.
 test('S442 : dans le sommaire, chaque lien de département fait au moins 44 px de haut', async ({ page }) => {
   await page.goto('/departements/')
+  await page.locator('details.sommaire').evaluateAll((l) => { for (const d of l) (d as HTMLDetailsElement).open = true })
   const hauteurs = await page.locator('ul.colonnes a').evaluateAll((liens) => liens.map((a) => Math.round(a.getBoundingClientRect().height)))
   expect(hauteurs.length).toBeGreaterThan(90)
   expect(hauteurs.filter((h) => h < 44)).toEqual([])

@@ -3614,3 +3614,7 @@ La moitié droite de l'écran de première visite était vide : elle porte le no
 ## S644 — Restes de l'aide et du carnet *(27/12, #538, #525)*
 
 Le panneau de l'aide s'ouvre avant son contenu : en retard de quelques secondes, il prenait le focus d'un champ entamé. L'onglet nomme la fiche ouverte depuis le carnet.
+
+## S645 — Le sommaire des départements, par région *(27/12, #466)*
+
+Les 94 liens de `departements/` tenaient en une seule liste, 5 041 px au téléphone. Un repli natif par région, sans JavaScript, avec ses comptes ; la région vient du Code officiel géographique.
