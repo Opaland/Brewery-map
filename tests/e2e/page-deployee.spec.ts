@@ -2,33 +2,32 @@ import { readFileSync } from 'node:fs'
 import { POLITIQUE } from '../../build/csp'
 import { expect, test } from './position'
 import { absentsDuCache, promessePrecache } from './precache'
-import { ouvrirRepliFinal, versLaCarte } from './reseau'
+import { ouvrirRepliFinal, sansTuiles, versLaCarte } from './reseau'
 
 /**
  * La page réellement publiée, et non celle qu'on vient de construire.
  *
  * Repris de Sentiers. La suite locale prouve que `dist/` est juste ; elle ne
  * dit rien de ce que GitHub Pages sert. Entre les deux il y a l'artefact et le
- * cache. Le workflow de déploiement pose `MOUSSE_URL` : là seulement, elle dit
- * ce que Pages sert.
+ * cache : le workflow de déploiement la lance avec `MOUSSE_URL`.
  *
- * S576 : sans `MOUSSE_URL`, elle tourne contre l'aperçu de `dist/`. Elle ne
- * prouve alors rien de Pages ; elle prouve qu'elle suit encore l'application.
- * Le 27/12, la barre du bas (S495) l'avait périmée, porte verte, et `main`
- * est devenu rouge sur une page saine.
+ * Sans `MOUSSE_URL`, elle tourne contre le `dist/` local, dans la porte (S641).
+ * Elle n'y prouve rien de Pages, mais elle y rougit quand un écran change sous
+ * elle : le 27/12, la barre du bas (S495) a déplacé la carte, la porte était
+ * verte, et la sonde n'a rougi qu'une fois la page publiée.
  *
  * Vue rouge en local le 15/10 : `MOUSSE_URL=http://localhost:4317/nexistepas/`
  * sert le repli 404 de `vite preview` — voir docs/SPRINTS.md, S1.
  */
-const PUBLIEE = process.env['MOUSSE_URL']
-const URL_PUBLIEE = PUBLIEE ?? 'http://localhost:4317/'
+const PUBLIEE = process.env['MOUSSE_URL'] !== undefined && process.env['MOUSSE_URL'] !== ''
+const URL_SONDEE = PUBLIEE ? (process.env['MOUSSE_URL'] as string) : 'http://localhost:4317/'
 
 test.describe('la page publiée', () => {
   // S334 (revue globale du 19/10, C9) : la page servie est celle de ce
   // commit. Le job calcule l'empreinte de son propre build ; Pages et son
   // cache peuvent tarder, d'où une relecture pendant deux minutes.
   test('sert la version de ce commit', async ({ request }) => {
-    test.skip(PUBLIEE === undefined, 'MOUSSE_URL non défini : l’empreinte ne se lit que sur la page publiée')
+    test.skip(!PUBLIEE, 'MOUSSE_URL non défini : aucune page publiée à comparer')
     const empreinte = process.env['MOUSSE_EMPREINTE'] ?? ''
     // En CI, une empreinte absente est une panne de la sonde, pas une raison de se taire.
     if (process.env['CI'] !== undefined) expect(empreinte, 'MOUSSE_EMPREINTE vide en CI').not.toBe('')
@@ -36,7 +35,7 @@ test.describe('la page publiée', () => {
     await expect
       .poll(
         async () => {
-          const r = await request.get(new URL(`sw.js?v=${String(Date.now())}`, URL_PUBLIEE).toString())
+          const r = await request.get(new URL(`sw.js?v=${String(Date.now())}`, URL_SONDEE).toString())
           return /const EMPREINTE = '([0-9a-f]+)'/.exec(await r.text())?.[1]
         },
         { timeout: 120_000, intervals: [5_000] },
@@ -45,7 +44,8 @@ test.describe('la page publiée', () => {
   })
 
   test('répond, monte, et ne perd aucun asset', async ({ page }) => {
-    const origine = new URL(URL_PUBLIEE).origin
+    if (!PUBLIEE) await sansTuiles(page)
+    const origine = new URL(URL_SONDEE).origin
     const echecs: string[] = []
     page.on('response', (r) => {
       if (r.status() >= 400 && r.url().startsWith(origine)) {
@@ -55,16 +55,14 @@ test.describe('la page publiée', () => {
     const erreurs: string[] = []
     page.on('pageerror', (e) => erreurs.push(e.message))
 
-    const reponse = await page.goto(URL_PUBLIEE, { timeout: 30_000 })
+    const reponse = await page.goto(URL_SONDEE, { timeout: 30_000 })
     expect(reponse?.status(), 'la page publiée ne répond pas 200').toBe(200)
     await expect(
       page.getByRole('heading', { name: 'Mousse de Poche', level: 1 }),
     ).toBeVisible({ timeout: 20_000 })
     await expect(page.getByTestId('mention-alcool')).toBeVisible()
-    // La carte ne se charge que si l'on y va (S20) : la sonde y va, sinon son
-    // chunk publié ne serait plus jamais demandé ici. Par le geste partagé des
-    // tests : depuis la barre du bas (S495), un défilement ne l'atteint plus
-    // sur téléphone, et la sonde du 27/12 échouait sur une page saine.
+    // La carte ne se charge qu'à l'approche (S20) : la sonde y va, sinon son
+    // chunk publié ne serait plus jamais demandé ici.
     await versLaCarte(page)
     expect(echecs, `requêtes en échec : ${echecs.join(' | ')}`).toEqual([])
     expect(erreurs, `erreurs JavaScript : ${erreurs.join(' | ')}`).toEqual([])
@@ -72,10 +70,10 @@ test.describe('la page publiée', () => {
 
   // S432 : les pages par département et le plan du site, tels que Pages les sert (§7).
   test('une page de département et le plan du site répondent', async ({ page, request }) => {
-    const reponse = await page.goto(new URL('departements/69/', URL_PUBLIEE).href, { timeout: 30_000 })
+    const reponse = await page.goto(new URL('departements/69/', URL_SONDEE).href, { timeout: 30_000 })
     expect(reponse?.status()).toBe(200)
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Brasseries artisanales : Rhône (69)')
-    const plan = await request.get(new URL('sitemap.xml', URL_PUBLIEE).href)
+    const plan = await request.get(new URL('sitemap.xml', URL_SONDEE).href)
     expect(plan.status()).toBe(200)
     expect(await plan.text()).toContain('/departements/69/</loc>')
   })
@@ -90,7 +88,7 @@ test.describe('la page publiée', () => {
     )
     expect(avecSource, 'une fiche avec source dans les données').toBeDefined()
     const { n, src } = avecSource as { n: string; src: string }
-    await page.goto(URL_PUBLIEE, { timeout: 30_000 })
+    await page.goto(URL_SONDEE, { timeout: 30_000 })
     await page.getByTestId('recherche').fill(n)
     const ligne = page.locator(`button.ligne[data-nom="${n}"]`)
     await expect(ligne).toBeVisible({ timeout: 20_000 })
@@ -111,19 +109,19 @@ test.describe('la page publiée', () => {
     expect(n, 'une fiche dans les données').not.toBe('')
     expect(premiere?.id, 'la fiche a son identifiant (S492)').toBeTruthy()
     const chemin = `brasseries/${premiere?.id ?? ''}/`
-    const reponse = await page.goto(new URL(chemin, URL_PUBLIEE).toString(), { timeout: 30_000 })
+    const reponse = await page.goto(new URL(chemin, URL_SONDEE).toString(), { timeout: 30_000 })
     expect(reponse?.status()).toBe(200)
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(n)
     await page.getByRole('link', { name: 'Toutes les brasseries, par département' }).click()
     await expect(page).toHaveURL(/\/departements\/$/)
-    const plan = await request.get(new URL('sitemap.xml', URL_PUBLIEE).toString())
+    const plan = await request.get(new URL('sitemap.xml', URL_SONDEE).toString())
     expect(plan.status()).toBe(200)
     expect(await plan.text()).toContain(`/${chemin}</loc>`)
   })
 
   // S241 : la CSP servie est celle qu'on teste en local (securite.spec.ts).
   test('la politique de sécurité publiée est celle du build', async ({ page }) => {
-    await page.goto(URL_PUBLIEE, { timeout: 30_000 })
+    await page.goto(URL_SONDEE, { timeout: 30_000 })
     const publiee = await page
       .locator('meta[http-equiv="Content-Security-Policy"]')
       .getAttribute('content')
@@ -137,12 +135,12 @@ test.describe('la page publiée, hors ligne', () => {
   test.use({ serviceWorkers: 'allow' })
 
   test('le service worker publié précache tout ce qu’il promet', async ({ page }) => {
-    const sw = await page.request.get(new URL('sw.js', URL_PUBLIEE).href)
+    const sw = await page.request.get(new URL('sw.js', URL_SONDEE).href)
     expect(sw.status(), 'sw.js publié').toBe(200)
     const { fichiers, empreinte } = promessePrecache(await sw.text())
     expect(fichiers.length).toBeGreaterThan(8)
     expect(empreinte).toBeDefined()
-    await page.goto(URL_PUBLIEE, { timeout: 30_000 })
+    await page.goto(URL_SONDEE, { timeout: 30_000 })
     expect(await absentsDuCache(page, fichiers, empreinte ?? '')).toEqual([])
   })
 })
