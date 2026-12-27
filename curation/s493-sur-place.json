@@ -1,0 +1,155 @@
+{
+ "lot": "s493-sur-place",
+ "propositions": [
+  {
+   "n": "Brasserie Uncle",
+   "changements": {
+    "cat": 1,
+    "conf": "solide",
+    "note": "Le site de la brasserie annonce « Bar / Boutique / vente à emporter » au 10 rue de l'Europe ; il ne donne pas d'horaires d'ouverture."
+   },
+   "verifieLe": "2026-12-26",
+   "sources": [
+    "https://www.brasserie-uncle.com"
+   ],
+   "extrait": "Bar / Boutique / vente à emporter: 10, rue de l’Europe Binic-Étables-sur-mer"
+  },
+  {
+   "n": "Déferle Micro-brasserie",
+   "changements": {
+    "cat": 4,
+    "conf": "moyenne",
+    "note": "L'office de tourisme (morbihan.com) la décrit comme un lieu de production et de dégustation, où l'on vient déguster les bières. La page ne dit pas qu'on peut acheter à emporter et ne donne pas d'horaires."
+   },
+   "verifieLe": "2026-12-26",
+   "sources": [
+    "https://morbihan.com/decouvrir/gastronomie-bretonne/degustation-et-vente/deferle-microbrasserie-et-guinguette-plouhinec-fr-5722591/"
+   ],
+   "extrait": "Venez déguster nos bières artisanales et profiter d’un moment de plaisir dans un cadre unique."
+  },
+  {
+   "n": "Brasserie Entre 2 Mondes",
+   "changements": {
+    "cat": 4,
+    "conf": "moyenne",
+    "note": "D'après le comité départemental du tourisme du Doubs : une buvette selon la saison et des visites-dégustations sur rendez-vous ; il est préférable d'appeler avant de passer. La page ne dit pas qu'on peut acheter à emporter."
+   },
+   "verifieLe": "2026-12-26",
+   "sources": [
+    "https://www.doubs.travel/savoir-faire-produits-regionaux/brasserie-entre-2-mondes"
+   ],
+   "extrait": "Buvette selon la saison."
+  },
+  {
+   "n": "Brass.Art",
+   "changements": {
+    "cat": 4,
+    "conf": "moyenne",
+    "note": "Le site de la brasserie annonce des bières « au brew pub en pression et en fût » et « Ouvert : Jeudi et Vendredi de 17h à 22h ». Il ne dit pas qu'on peut acheter à emporter."
+   },
+   "verifieLe": "2026-12-26",
+   "sources": [
+    "https://brass-art.fr/"
+   ],
+   "extrait": "au brew pub en pression et en fût"
+  },
+  {
+   "n": "Brasserie Jumie",
+   "changements": {
+    "cat": 1,
+    "conf": "moyenne",
+    "note": "La fiche de l'office de tourisme Aube en Champagne cite une boutique et un taproom où découvrir et goûter les bières brassées sur place (fondée en 2022). Elle ne dit pas si le taproom suit les horaires d'accueil publiés ; aucun site propre."
+   },
+   "verifieLe": "2026-12-26",
+   "sources": [
+    "https://www.aube-champagne.com/en/poi/brasserie-jumie/"
+   ],
+   "extrait": "The brewery also features a shop and a taproom where you can discover and sample the house-brewed creations"
+  },
+  {
+   "n": "Aurignac Ale",
+   "changements": {
+    "cat": 4,
+    "conf": "moyenne"
+   },
+   "verifieLe": "2026-12-26",
+   "sources": [
+    "https://www.tourisme-occitanie.com/fr/fiche/degustation/brasserie-aurignac-ale-aurignac_TFODEGMID031V510U5C/"
+   ],
+   "extrait": "Profitez en hiver, d'un endroit intimiste et à l'abri du froid au TapRoom, d'octobre à avril"
+  },
+  {
+   "n": "Brasserie La Singulière",
+   "changements": {
+    "cat": 4,
+    "conf": "solide"
+   },
+   "verifieLe": "2026-12-26",
+   "sources": [
+    "https://site.lasinguliere7.fr/"
+   ],
+   "extrait": "Quoi de mieux que de venir boire nos bières directement à la source sur les quais de Sète dans un bar conviviale"
+  },
+  {
+   "n": "Toria",
+   "changements": {
+    "cat": 4,
+    "conf": "moyenne"
+   },
+   "verifieLe": "2026-12-26",
+   "sources": [
+    "https://www.toria.beer/"
+   ],
+   "extrait": "Venez déguster nos bières directement à la brasserie ou vous pourrez profiter d'un bar et de l'ensemble de nos produits."
+  },
+  {
+   "n": "Brasserie La Vacqueroise",
+   "changements": {
+    "cat": 4,
+    "conf": "moyenne"
+   },
+   "verifieLe": "2026-12-26",
+   "sources": [
+    "https://www.tourisme-occitanie.com/fr/fiche/degustation/brasserie-la-vacqueroise-la-vacquerie-et-saint-martin-de-castries_TFODEGLAR034V523LSA/"
+   ],
+   "extrait": "Toute l’année, ils vous invitent dans leur lieu idyllique pour déguster leurs bières"
+  },
+  {
+   "n": "Brasserie Baudille",
+   "changements": {
+    "cat": 4,
+    "conf": "moyenne"
+   },
+   "verifieLe": "2026-12-26",
+   "sources": [
+    "https://brasseriebaudille.com/bar-scene-cantine/"
+   ],
+   "extrait": "reste encore le meilleur endroit pour déguster toute la gamme Baudille en pression sur pas moins de 10 becs."
+  },
+  {
+   "n": "Les Brasseurs de l'Adour",
+   "changements": {
+    "cat": 4,
+    "conf": "moyenne"
+   },
+   "verifieLe": "2026-12-26",
+   "sources": [
+    "https://lesbrasseursdeladour.fr"
+   ],
+   "extrait": "Nous ne faisons pas de visite mais nous avons un bar avec nos bières à la pression"
+  }
+ ],
+ "revues": [
+  "Brasserie Uncle",
+  "Déferle Micro-brasserie",
+  "Brasserie Entre 2 Mondes",
+  "Brass.Art",
+  "Brasserie Jumie",
+  "Aurignac Ale",
+  "Brasserie La Singulière",
+  "Toria",
+  "Brasserie La Vacqueroise",
+  "Brasserie Baudille",
+  "Les Brasseurs de l'Adour"
+ ]
+}

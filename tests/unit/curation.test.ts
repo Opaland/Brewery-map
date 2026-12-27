@@ -9,6 +9,8 @@ import {
   lotSuivant,
   numeroSurLaPage,
   extraitSurLaPage,
+  ecartDExtrait,
+  extraitSurUneDesPages,
   texteComparable,
   ajoutSchema,
   contactSurLaPage,
@@ -948,5 +950,50 @@ describe('S452 (#484) : aucune adresse de lien ne prouve un extrait', () => {
 
   it('un crochet ou une parenthèse ordinaires restent', () => {
     expect(texteComparable('Ouvert [sauf août] (le samedi)')).toBe('ouvert sauf aout le samedi')
+  })
+})
+
+describe('extraitSurUneDesPages (S552)', () => {
+  const p: { n: string; changements: { id?: string; cat?: number }; extrait: string } = { n: 'Brass.Art', changements: { cat: 4 }, extrait: 'au brew pub en pression et en fût' }
+
+  it('trouve l’extrait sur une des pages lues (CA1)', () => {
+    expect(extraitSurUneDesPages('lot', p, ['<p>Accueil</p>', '<p>N ous avons également au brew pub en pression et en fût</p>'])).toBe(true)
+  })
+
+  it('le dit absent quand aucune page lue ne le porte (CA2, raté du 27/12)', () => {
+    expect(extraitSurUneDesPages('lot', { ...p, extrait: 'Nous avons également au brew pub en pression et en fût' }, ['<p>N ous avons également au brew pub en pression et en fût</p>'])).toBe(false)
+    expect(extraitSurUneDesPages('lot', p, [])).toBe(false)
+  })
+
+  it('ne juge pas une proposition qui ne donne qu’un identifiant (CA3)', () => {
+    expect(extraitSurUneDesPages('lot', { changements: { id: '69-lyon-x' }, extrait: 'Oui, `id` figé' }, ['rien'])).toBe(true)
+  })
+
+  it('accepte des citations séparées, si chacune est sur une page (revue adverse)', () => {
+    const q = { changements: {}, extrait: 'Accueil : « Bar à bières » ; contact : « 02 51 40 97 91 »' }
+    expect(extraitSurUneDesPages('lot', q, ['<p>Bar à bières</p>', '<p>02 51 40 97 91</p>'])).toBe(true)
+    expect(extraitSurUneDesPages('lot', q, ['<p>Bar à bières</p>'])).toBe(false)
+  })
+
+  it('ne juge ni une source en JSON, ni une grille de Claude (revue adverse)', () => {
+    const centre = { changements: {}, extrait: 'Centre de la commune Brignais (69) selon le géocodeur de l’IGN' }
+    expect(extraitSurUneDesPages('s268-centres', centre, ['{"type":"FeatureCollection"}'])).toBe(true)
+    const grille = { changements: {}, extrait: 'ouvert le samedi de 15 h à 23 h' }
+    expect(extraitSurUneDesPages('ia-grilles-2026-12-27', grille, ['<p>Samedi : 15h - 23h</p>'])).toBe(true)
+    expect(extraitSurUneDesPages('dep-01', grille, ['<p>Samedi : 15h - 23h</p>'])).toBe(false)
+  })
+
+  it('l’écart se dit une fois : rien de plus quand aucune page n’a répondu', () => {
+    expect(ecartDExtrait('lot', p, ['<p>autre</p>'])).toContain('ABSENT')
+    expect(ecartDExtrait('lot', p, [''])).toBeUndefined()
+    expect(ecartDExtrait('lot', p, ['<p>au brew pub en pression et en fût</p>'])).toBeUndefined()
+  })
+
+  it('controler compte cet écart pour chaque proposition (CA4)', () => {
+    const outil = readFileSync('outils/curation.ts', 'utf8')
+    const boucle = outil.slice(outil.indexOf('for (const [i, p] of l.propositions.entries())'), outil.indexOf('// Les fiches nouvelles (S247)'))
+    const depuis = boucle.slice(boucle.indexOf('ecartDExtrait(l.lot, p, pages.values())'))
+    expect(boucle).toContain('ecartDExtrait(l.lot, p, pages.values())')
+    expect(depuis.slice(0, depuis.indexOf('// S268'))).toContain('echecs++')
   })
 })

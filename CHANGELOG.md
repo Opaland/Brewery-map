@@ -14,6 +14,20 @@ Demande de Cédric du 26/12 : quatre rubriques, et l'application à part du mote
 
 Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/SPRINTS.md`.
 
+## 2026-12-27
+
+### Application
+
+#### Nouveauté feature
+
+- S493 : onze brasseries quittent « À confirmer » : neuf où l'on boit sur place (Déferle, Entre 2 Mondes, Brass.Art, Aurignac Ale, La Singulière, Toria, La Vacqueroise, Baudille, Les Brasseurs de l'Adour) et deux où l'on boit et achète (Uncle, Jumie).
+
+### Moteur
+
+#### Nouveauté bug
+
+- S552 : `controler` relit l'extrait d'une proposition sur les pages de ses sources ; il ne le faisait que pour les fiches nouvelles, et un extrait reformulé passait « sans écart ».
+
 ## 2026-12-26
 
 ### Application

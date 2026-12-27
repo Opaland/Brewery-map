@@ -38,6 +38,7 @@ import { join } from 'node:path'
 import {
   appliquerLot,
   diffLisible,
+  ecartDExtrait,
   extraitSurLaPage,
   ficheDuSignalement,
   formaterDonnees,
@@ -142,6 +143,12 @@ async function controler(chemin: string | undefined) {
         console.log(`${String(i + 1)}. ${p.n} — ${url} : injoignable (${String(e)})`)
         echecs++
       }
+    }
+    // S552 : l'extrait se relit sur les pages de la proposition, comme celui d'une fiche nouvelle.
+    const ecart = ecartDExtrait(l.lot, p, pages.values())
+    if (ecart !== undefined) {
+      console.log(`${String(i + 1)}. ${p.n} — ${ecart}`)
+      echecs++
     }
     // S268 : le centre IGN se relit au géocodeur, pour la commune de la fiche ;
     // celle où elle va, si elle déménage (S322).

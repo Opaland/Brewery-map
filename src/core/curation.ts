@@ -831,6 +831,41 @@ export function extraitSurLaPage(extrait: string, page: string): boolean {
   return e !== '' && texteComparable(page).includes(e)
 }
 
+/** Ce que rend une API (géocodeur de l'IGN, SIRENE, Overpass) : aucun extrait ne s'y cite. */
+const estDuJson = (page: string): boolean => /^\s*[[{]/.test(page)
+
+/**
+ * L'extrait d'une proposition est-il sur une des pages lues de ses sources
+ * (S552) ? Avant, `controler` ne relisait que le statut de la page : un
+ * extrait reformulé par l'outil de lecture passait « sans écart » (Brass.Art,
+ * 27/12). Un extrait composé de citations (« a » ; « b ») vaut si chacune est
+ * sur une page. Ne se jugent pas : une proposition qui ne donne qu'un `id`,
+ * une source rendue en JSON (l'extrait la résume), et les grilles de Claude,
+ * dont l'extrait est un passage de la note et les heures se relisent à part
+ * (`horairesSurLaPage`).
+ */
+export function extraitSurUneDesPages(
+  lot: string,
+  p: { changements: { id?: string | undefined }; extrait: string },
+  pages: Iterable<string>,
+): boolean {
+  if (donneUnIdentifiant(p) || lot.startsWith('ia-grilles-')) return true
+  const lues = [...pages]
+  if (lues.some(estDuJson)) return true
+  const surUnePage = (e: string) => lues.some((page) => extraitSurLaPage(e, page))
+  const citations = [...p.extrait.matchAll(/«([^»]+)»/g)].map((m) => m[1] ?? '')
+  return surUnePage(p.extrait) || (citations.length > 0 && citations.every(surUnePage))
+}
+
+/**
+ * L'écart que `controler` compte, ou `undefined`. Une page qui n'a pas
+ * répondu est déjà un écart : l'extrait ne s'y ajoute pas.
+ */
+export function ecartDExtrait(...args: Parameters<typeof extraitSurUneDesPages>): string | undefined {
+  const lues = [...args[2]].filter((page) => page !== '')
+  return lues.length === 0 || extraitSurUneDesPages(args[0], args[1], lues) ? undefined : 'extrait : ABSENT des pages lues'
+}
+
 /**
  * Les fiches déjà revues, d'après les fichiers de `curation/` : le champ
  * `revues` de chaque lot (ou, à défaut, ses propositions) et

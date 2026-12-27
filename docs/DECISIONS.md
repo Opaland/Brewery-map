@@ -217,7 +217,8 @@ bon enchaîne ». Le libellé « Consommer sur place seulement » est gardé. Un
 bar de brasserie dont la source dit qu'on y boit, sans parler de vente à
 emporter, se classe en 1 avec une confiance faible (la première option
 proposée) ; le 4 reste réservé à une source qui dit qu'on ne vend pas à
-emporter.
+emporter. (Remplacé le 26/12 pour les « À confirmer » : catégorie 4 par règle,
+voir « les choix restants ».)
 
 ## Réponses de Cédric du 31/10
 
