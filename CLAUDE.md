@@ -55,8 +55,8 @@ est dans `docs/SPRINTS.md` (un paragraphe par sprint), `CHANGELOG.md`,
 **Suites**
 
 - Ce que son plan du 26/12 laisse à livrer : la catégorie 4 par règle
-  (PR #528). La barre du bas (S495) et ses suites (S561 à S564) sont faites ;
-  suivent S565 à S567 (trois zones sur ordinateur). L'aide est faite (S610).
+  (PR #528). La barre du bas (S495, S561 à S564), les trois zones sur
+  ordinateur (S565 à S567) et l'aide (S610) sont faites.
 - Relances de départements « à relancer », la plus ancienne d'abord :
   l'état et la suivante sont dans `docs/ROUTINE.md`.
 - Puis l'ordre de `docs/BACKLOG-AUTONOME.md`, et les « Restes de S… » de

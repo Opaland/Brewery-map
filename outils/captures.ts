@@ -67,7 +67,6 @@ async function telephone(navigateur: Browser, sombre: boolean): Promise<void> {
   await page.screenshot({ path: join(SORTIE, `telephone-fiche${suffixe}.png`) })
 
   await versLaCarte(page)
-  await page.getByTestId('carte').scrollIntoViewIfNeeded()
   await page.screenshot({ path: join(SORTIE, `telephone-carte${suffixe}.png`) })
   await contexte.close()
 }
@@ -114,7 +113,10 @@ async function parcours(navigateur: Browser): Promise<void> {
   await page.waitForTimeout(900)
   await page.getByTestId('liste').getByRole('listitem').first().getByRole('button').first().click()
   await page.getByTestId('fiche').first().scrollIntoViewIfNeeded()
-  await page.waitForTimeout(2000)
+  await page.waitForTimeout(1800)
+  // Puis la carte, d'un geste (S495).
+  await versLaCarte(page)
+  await page.waitForTimeout(1500)
   await contexte.close()
 
   const brute = readdirSync(VIDEO).find((f) => f.endsWith('.webm'))

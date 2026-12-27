@@ -1493,7 +1493,9 @@ export function App({
           ))}
         </nav>
       )}
-      <main>
+      {/* Sur ordinateur, trois zones côte à côte (S565, #346). La vue d'une
+          fiche du carnet n'a pas de filtres : deux suffisent. */}
+      <main className={accueil || enVue ? undefined : 'zones'}>
       {enVue && !cache('liste') && (
         <div className="retour-carnet depart-actions">
           <button type="button" onClick={() => { quitterLaVue('carnet') }} data-testid="revenir-carnet">
@@ -1738,7 +1740,7 @@ export function App({
         {!sansDep && departement === undefined && (
         <label className="champ">
           <span>
-            {t('Distance maximale depuis {origine} :', { origine: libelleOrigine(origine) })} <strong>{rayonKm} km</strong>
+            {t('Distance maximale depuis {origine} :', { origine: libelleOrigine(origine) })} <strong>{`${String(rayonKm)}\u00a0km`}</strong>
           </span>
           <input
             type="range"
@@ -1912,7 +1914,7 @@ export function App({
         </p>
         </>
       ) : (
-      <>
+      <div className={resultats.length === 0 ? 'contenu contenu-vide' : 'contenu'}>
       {/* Rien à portée (depuis Lille) : où est la plus proche, et ce que
           couvre le fichier, plutôt qu'une liste vide (revue globale S22). */}
       {/* Sans la suite, les fiches ne sont que celles de la région : « la plus
@@ -2082,7 +2084,7 @@ export function App({
       {/* L'écran « Mon carnet » (S495, #342) : sur téléphone, un écran de la
           barre du bas ; sur ordinateur, une partie de la page sous la liste
           et la carte. */}
-      <div hidden={cache('carnet')}>
+      <div className="carnet-conteneur" hidden={cache('carnet')}>
         {monCarnet}
       </div>
       {/* La barre collée en bas (S29) : le compte, et le bouton qui mène à
@@ -2133,7 +2135,7 @@ export function App({
           </span>
         </p>
       </div>
-      </>
+      </div>
       )}
       </main>
 

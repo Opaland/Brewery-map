@@ -54,7 +54,7 @@ cases) ; hors `@media`, aucun sélecteur n'ouvre deux règles (S397, #359).
 | `--texte-sur-cuivre` | `#fff` | `#1a120b` | texte posé sur le cuivre |
 | `--bord-champ` | `#8c7d6b` | `#8a7d6d` | bord des champs (3:1 au moins) |
 | `--attention-fond` | `#fdf6e3` | `#332c16` | encadré d'avertissement |
-| `--attention-bord` | `#d9a400` | `#d9a400` | bord de l'encadré d'avertissement |
+| `--attention-bord` | `#a67c00` | `#d9a400` | bord de l'encadré d'avertissement, 3:1 (S566) |
 | `--ombre`, `--ombre-forte` | ombres brunes | ombres noires | ce qui flotte seulement (S454) |
 
 ### Catégories de vente
@@ -156,6 +156,10 @@ Six pas : marges, retraits et écarts n'écrivent pas de longueur en dur, sauf
   (1,11:1), il faut donc un second indice que la couleur (WCAG 1.4.1).
 - **Fiche** : continue la ligne ouverte, bord à l'encre, apparition de 180 ms,
   sans animation si l'on demande moins de mouvement.
+- **Trois zones** (S565) : dès que la page fait 60 em, filtres à gauche
+  (20 rem, leur propre défilement), liste au milieu, carte et légende à
+  droite, collées ; le compte sous la liste seule. En dessous, et à 200 % de
+  texte, les filtres en colonnes au-dessus de la liste et de la carte.
 - **Catégories** : des puces en grille de deux colonnes ; ce sont toujours de
   vraies cases à cocher.
 - **Barre des écrans** (S495, téléphone seulement) : Liste · Carte · Mon

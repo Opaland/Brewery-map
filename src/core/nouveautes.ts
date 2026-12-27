@@ -23,6 +23,7 @@ export interface Nouveaute {
 
 /** Les plus récentes d'abord. */
 export const NOUVEAUTES: readonly Nouveaute[] = [
+  { date: '2026-12-27', texte: 'Sur ordinateur, les filtres, la liste et la carte se voient ensemble : un filtre se règle en regardant ce qui reste.' },
   { date: '2026-12-27', texte: '27 brasseries de plus disent si l’on peut y acheter ou y boire, d’après leur propre site.' },
   { date: '2026-12-27', texte: 'Les bières de 305 brasseries de plus, lues sur leur propre site : chercher une blonde ou une IPA en trouve deux fois plus.' },
   { date: '2026-12-27', texte: 'Les horaires de 40 brasseries de plus, lus sur leur propre site.' },

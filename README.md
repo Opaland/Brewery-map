@@ -9,7 +9,7 @@ rien de tout ça, ou « à confirmer » quand aucune source ne l'établit.
 consultable hors connexion.
 
 <p>
-  <img src="docs/captures/parcours.gif" alt="Une commune tapée (Villefranche-sur-Saône), la liste se recalcule, une fiche s'ouvre" width="300">
+  <img src="docs/captures/parcours.gif" alt="Une commune tapée (Villefranche-sur-Saône), la liste se recalcule, une fiche s'ouvre, puis la carte" width="300">
 </p>
 
 ## Ce qu'elle fait
@@ -26,7 +26,8 @@ consultable hors connexion.
 - **Une fiche par brasserie** : ce que dit la source et avec quelle
   confiance, l'adresse, « Y aller » (Google Maps, Waze, Plans d'Apple, autre
   application), et ce qui n'est pas connu, dit tel quel.
-- **Favoris**, gardés sur l'appareil.
+- **Mon carnet** : favoris, visites et notes, gardés sur l'appareil, avec ce
+  qui est ouvert et la distance.
 - **Signaler une erreur**, par une issue GitHub préremplie.
 
 Rien n'est inventé : sans source, une fiche dit « À confirmer » et pourquoi.
@@ -56,6 +57,10 @@ l'application, sous « Votre position reste dans cet appareil ».
 | Téléphone | Fiche | Carte, thème sombre |
 | --- | --- | --- |
 | <img src="docs/captures/telephone-accueil.png" alt="La liste sur téléphone : le départ, la recherche, la brasserie la plus proche, la barre du bas" width="240"> | <img src="docs/captures/telephone-fiche.png" alt="Une fiche : ce qu'on peut y faire, si c'est ouvert, Y aller, Appeler, l'adresse" width="240"> | <img src="docs/captures/telephone-carte-sombre.png" alt="La carte en thème sombre : un dessin par catégorie, la légende, le compte des brasseries" width="240"> |
+
+Sur ordinateur, les filtres, la liste et la carte côte à côte :
+
+<img src="docs/captures/ordinateur.png" alt="Ordinateur : filtres à gauche, liste au milieu, carte à droite avec sa légende" width="720">
 
 Les captures sont refaites par `npx tsx outils/captures.ts` (voir l'en-tête
 du fichier).

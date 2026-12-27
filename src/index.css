@@ -224,6 +224,79 @@ a { color: inherit; }
   .carte { height: 70vh; }
 }
 
+/* Sur téléphone, `.contenu` ne fait pas de boîte : le compte, dedans, colle
+   en bas pendant toute la lecture, filtres compris (S29). */
+.contenu { display: contents; }
+
+/* Trois zones sur ordinateur (S565, #346) : filtres, liste, carte. Un seuil de
+   la page, pas de l'écran : le point de rupture reste unique (S274). En em :
+   à 200 % de texte, 1280 px n'en font que 39, et la disposition d'avant
+   reste. La liste défile avec la page, les deux autres zones restent. */
+@media (min-width: 900px) {
+  /* Nommé : la carte est elle-même un conteneur (S563), et répondait à sa place. */
+  .page { max-width: 96rem; container: page / inline-size; }
+}
+@container page (min-width: 60em) {
+  .zones {
+    /* L'en-tête (5rem) et une marge en haut et en bas : à l'ouverture, les
+       deux zones collées finissent dans la fenêtre. */
+    --hauteur-zone: max(20rem, calc(100vh - 5rem - 2 * var(--espace-7)));
+    display: grid;
+    grid-template-columns: minmax(18rem, 20rem) minmax(0, 1fr);
+    column-gap: var(--espace-7);
+    align-items: start;
+  }
+  .zones > .contenu { display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; margin-top: var(--espace-7); }
+  .page .zones > .filtres {
+    columns: auto;
+    display: grid;
+    align-content: start;
+    gap: var(--espace-6);
+    position: sticky;
+    top: var(--espace-7);
+    height: var(--hauteur-zone);
+    margin: var(--espace-7) calc(-1 * var(--espace-4)) 0;
+    /* Le défilement coupe ce qui dépasse : la place de l'anneau de focus. */
+    padding: 0 var(--espace-4);
+    scroll-padding-block: var(--espace-4) var(--espace-8);
+    overflow-y: auto;
+    scrollbar-width: thin;
+  }
+  /* Le bas s'estompe : il y a une suite, même barre de défilement cachée. */
+  .page .zones > .filtres::after {
+    content: '';
+    position: sticky;
+    bottom: 0;
+    height: var(--espace-8);
+    background: linear-gradient(transparent, var(--papier));
+    pointer-events: none;
+  }
+  .page .zones > .filtres > * { margin: 0; }
+  .zones .depart { padding: var(--espace-6); }
+  .zones .categories { grid-template-columns: minmax(0, 1fr); }
+  /* La carte et sa légende dans la hauteur de la zone. */
+  .zones .carte-cadre { display: flex; flex-direction: column; height: var(--hauteur-zone); }
+  /* Sur une fenêtre basse, la légende descend plutôt que d'écraser la carte. */
+  .zones .carte-zone { flex: 1; min-height: 14rem; display: flex; }
+  .zones .carte-zone > .carte { flex: 1; min-width: 0; min-height: 0; height: auto; }
+  /* Le compte colle sous la liste seule : plus large, il coupait la carte ;
+     plus loin, le carnet. Il partage pour cela la rangée de la liste (20 : après
+     les avis, placés d'eux-mêmes). Une annonce, elle, se voit partout. */
+  .zones .vues { grid-row: 20; }
+  .zones .vues::after { content: ''; grid-column: 1 / -1; height: var(--hauteur-compte, 0px); }
+  .zones .carnet-conteneur { grid-row: 21; }
+  /* Colonne dite : deux éléments d'une même rangée iraient côte à côte. */
+  .zones > .contenu > * { grid-column: 1; }
+  .zones .barre-compte { grid-row: 20; align-self: end; width: calc(50% - var(--espace-7) / 2); }
+  .zones .barre-compte[data-annonce] { grid-row: 20 / 22; }
+  /* Rien à montrer : la phrase qui le dit en tête, pas sous un grand vide. */
+  .zones .contenu-vide .barre-compte { align-self: start; position: static; margin: 0; border-top: 0; }
+}
+/* À l'impression, la disposition d'avant : les filtres collés étaient coupés. */
+@media print {
+  .page { container: none; }
+}
+
 /* Marqueurs de la carte : des boutons HTML (voir `Carte.tsx`, en-tête). */
 .marqueur {
   /* Au-dessus du repère de départ (0), sous les contrôles (2). */
@@ -415,7 +488,7 @@ summary { display: list-item; min-height: 44px; padding: var(--espace-6) 0; line
 }
 .depart-actions { display: flex; flex-wrap: wrap; gap: var(--espace-4); }
 
-/* Couleur du texte : l'or de --attention-bord mesurait 2,27:1 sur blanc, sous les 3:1 de WCAG 1.4.11 (revue S9). */
+/* Couleur du texte : l'or d'alors (--attention-bord) mesurait 2,27:1 sur blanc, sous les 3:1 de WCAG 1.4.11 (revue S9). */
 .ligne-favori { color: var(--encre); }
 
 .fiche-signaler { margin: var(--espace-6) 0 0; }
@@ -492,7 +565,8 @@ summary { display: list-item; min-height: 44px; padding: var(--espace-6) 0; line
   /* Une seule couche de jetons (S396, #339) : celle de Sentiers (S1) et
      les corrections de la revue S28 sont fondues ici. */
   --attention-fond: #fdf6e3;
-  --attention-bord: #d9a400;
+  /* Le bord d'un avertissement, 3:1 au moins sur chaque fond (S566, #471). */
+  --attention-bord: #a67c00;
   /* Bord des champs, 3:1 au moins (WCAG 1.4.11, revue S28). */
   --bord-champ: #8c7d6b;
   /* Ce qui reste derrière la fenêtre d'aide (S610) ; le même dans les deux thèmes. */
@@ -553,6 +627,7 @@ summary { display: list-item; min-height: 44px; padding: var(--espace-6) 0; line
     --ombre: 0 1px 2px rgba(0, 0, 0, 0.4), 0 6px 18px rgba(0, 0, 0, 0.35);
     --ombre-forte: 0 2px 4px rgba(0, 0, 0, 0.5), 0 12px 32px rgba(0, 0, 0, 0.45);
     --attention-fond: #332c16;
+    --attention-bord: #d9a400;
     --bord-champ: #8a7d6d;
     --cat-1: #7bc67e;
     --cat-2: #7fb6e8;
