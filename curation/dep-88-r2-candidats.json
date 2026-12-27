@@ -1,0 +1,120 @@
+[
+ {
+  "cle": "sirene:811357425",
+  "nom": "BRASSERIE DU PAYS DES LACS",
+  "communes": [
+   "CELLES-SUR-PLAINE"
+  ],
+  "departement": "88",
+  "adresses": [
+   "1 LIEU DIT LAJUS 88110 CELLES-SUR-PLAINE"
+  ],
+  "sources": [
+   "sirene",
+   "osm"
+  ],
+  "personne": false,
+  "siren": "811357425",
+  "sirets": [
+   "81135742500016"
+  ],
+  "osm": [
+   "node/14161386749"
+  ],
+  "lat": 48.436033272,
+  "lon": 6.9234971098,
+  "statut": "nouveau"
+ },
+ {
+  "cle": "sirene:949580955",
+  "nom": "LA BRASS'POTES",
+  "communes": [
+   "LAVELINE-DEVANT-BRUYERES"
+  ],
+  "departement": "88",
+  "adresses": [
+   "8 RUE DE LA VOLOGNE 88600 LAVELINE-DEVANT-BRUYERES"
+  ],
+  "sources": [
+   "sirene"
+  ],
+  "personne": false,
+  "siren": "949580955",
+  "sirets": [
+   "94958095500035"
+  ],
+  "osm": [],
+  "lat": 48.182745177142,
+  "lon": 6.75460007753168,
+  "statut": "nouveau"
+ },
+ {
+  "cle": "sirene:914782388",
+  "nom": "BRASSERIE LA BONLOHI",
+  "communes": [
+   "GERARDMER"
+  ],
+  "departement": "88",
+  "adresses": [
+   "15 CHEMIN DU BEILLARD 88400 GERARDMER"
+  ],
+  "sources": [
+   "sirene"
+  ],
+  "personne": false,
+  "siren": "914782388",
+  "sirets": [
+   "91478238800013"
+  ],
+  "osm": [],
+  "lat": 48.081154948,
+  "lon": 6.7791803519,
+  "statut": "nouveau"
+ },
+ {
+  "cle": "node/12309547371",
+  "nom": "La Brass'Potes",
+  "communes": [
+   "Bruyères"
+  ],
+  "departement": "88",
+  "adresses": [
+   "6 Place du Commandant Paul Flesch, 88600 Bruyères"
+  ],
+  "sources": [
+   "osm"
+  ],
+  "personne": false,
+  "sirets": [],
+  "osm": [
+   "node/12309547371"
+  ],
+  "lat": 48.20744,
+  "lon": 6.72311,
+  "statut": "ambigu",
+  "fiche": "LA BRASS'POTES"
+ },
+ {
+  "cle": "node/13812002857",
+  "nom": "Le Van à Bières",
+  "communes": [
+   "Dinozé"
+  ],
+  "departement": "88",
+  "adresses": [
+   ""
+  ],
+  "sources": [
+   "osm"
+  ],
+  "personne": false,
+  "sirets": [],
+  "osm": [
+   "node/13812002857"
+  ],
+  "lat": 48.14877,
+  "lon": 6.45188,
+  "site": "https://levanabieres.sumupstore.com",
+  "statut": "nouveau"
+ }
+]

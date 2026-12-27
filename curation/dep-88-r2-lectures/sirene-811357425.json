@@ -1,0 +1,89 @@
+{
+ "candidat": "sirene:811357425",
+ "ajout": {
+  "fiche": {
+   "n": "Brasserie du Pays des Lacs",
+   "c": "Celles-sur-Plaine",
+   "d": "88",
+   "lat": 48.4383,
+   "lon": 6.92722,
+   "km": 348.6,
+   "cat": 2,
+   "conf": "moyenne",
+   "note": "Brasserie et distillerie qui fabrique et vend ses bières en bouteilles. L’office du Massif des Vosges indique un magasin de vente, sans horaires : se renseigner avant de venir.",
+   "addr": "1 lieu-dit Lajus, 88110 Celles-sur-Plaine",
+   "src": "https://www.massif-des-vosges.fr/sit/940004835-brasserie-distillerie-du-pays-des-lacs/",
+   "coordPrecision": "address",
+   "beers": [
+    {
+     "type": "blonde",
+     "libelle": "La Vohné",
+     "url": "https://untappd.com/b/brasserie-distillerie-du-pays-des-lacs-la-vohne/1506899"
+    },
+    {
+     "type": "blonde",
+     "libelle": "La Princesse De Salm",
+     "url": "https://untappd.com/b/brasserie-distillerie-du-pays-des-lacs-la-princesse-de-salm/2249205"
+    },
+    {
+     "type": "blonde",
+     "libelle": "L'Arche",
+     "url": "https://untappd.com/b/brasserie-distillerie-du-pays-des-lacs-l-arche/1506906"
+    },
+    {
+     "type": "ambree",
+     "libelle": "L'Alevin",
+     "url": "https://untappd.com/b/brasserie-distillerie-du-pays-des-lacs-l-alevin/1506901"
+    },
+    {
+     "type": "autre",
+     "libelle": "La Maix (Historical Beer - Gruit / Ancient Herbed Ale)",
+     "url": "https://untappd.com/b/brasserie-distillerie-du-pays-des-lacs-la-maix/3342446"
+    },
+    {
+     "type": "brune",
+     "libelle": "La Derzognier",
+     "url": "https://untappd.com/b/brasserie-distillerie-du-pays-des-lacs-la-derzognier/1506903"
+    },
+    {
+     "type": "brune",
+     "libelle": "La Noire De Salm",
+     "url": "https://untappd.com/b/brasserie-distillerie-du-pays-des-lacs-la-noire-de-salm/1506904"
+    },
+    {
+     "type": "blanche",
+     "libelle": "La Vieux Pré",
+     "url": "https://untappd.com/b/brasserie-distillerie-du-pays-des-lacs-la-vieux-pre/1830776"
+    },
+    {
+     "type": "ipa",
+     "libelle": "La Xaveure",
+     "url": "https://untappd.com/b/brasserie-distillerie-du-pays-des-lacs-la-xaveure/6307314"
+    },
+    {
+     "type": "autre",
+     "libelle": "La Pain De Sucre (Winter Ale)",
+     "url": "https://untappd.com/b/brasserie-distillerie-du-pays-des-lacs-la-pain-de-sucre-biere-de-noel/1868831"
+    },
+    {
+     "type": "brune",
+     "libelle": "Noces De Chêne",
+     "url": "https://untappd.com/b/brasserie-distillerie-du-pays-des-lacs-noces-de-chene/6390692"
+    }
+   ],
+   "contact": {
+    "untappd": "https://untappd.com/w/brasserie-distillerie-du-pays-des-lacs/263416",
+    "source": "https://untappd.com/w/brasserie-distillerie-du-pays-des-lacs/263416",
+    "verifieLe": "2026-12-27"
+   }
+  },
+  "verifieLe": "2026-12-27",
+  "sources": [
+   "https://www.massif-des-vosges.fr/sit/940004835-brasserie-distillerie-du-pays-des-lacs/",
+   "https://untappd.com/w/brasserie-distillerie-du-pays-des-lacs/263416",
+   "https://data.geopf.fr/geocodage/search?q=1+lieu-dit+Lajus%2C+88110+Celles-sur-Plaine&limit=5"
+  ],
+  "extrait": "Fabrication et vente de bières artisanales en bouteilles de 33 et 75cl.",
+  "choix": "Portable lu sur des pages d’office seulement : non repris. Catégorie 2 : aucun passage de l’office ne dit qu’on consomme sur place. Cidre écarté des bières."
+ }
+}
