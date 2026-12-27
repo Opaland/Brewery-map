@@ -1,5 +1,5 @@
-import { readdirSync, readFileSync, statSync } from 'node:fs'
-import { join, relative } from 'node:path'
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
+import { join, relative, resolve } from 'node:path'
 import type { Plugin } from 'vite'
 
 /**
@@ -36,17 +36,29 @@ export function fichiersAvecFuite(dossier: string): string[] {
 
 export function sansCle(): Plugin {
   let dist = 'dist'
+  let ecrit = false
   return {
     name: 'mousse-sans-cle',
     apply: 'build',
     // Après les autres plugins : le service worker est écrit à leur fermeture.
     enforce: 'post',
     configResolved(config) {
-      dist = join(config.root, config.build.outDir)
+      dist = resolve(config.root, config.build.outDir)
+    },
+    buildStart() {
+      ecrit = false
+    },
+    writeBundle() {
+      ecrit = true
     },
     closeBundle: {
       order: 'post',
       handler() {
+        // Un build qui a échoué avant d'écrire n'a rien publié : lire un
+        // `dist/` absent remplaçait son message (S506, #442). Seulement dans
+        // ce cas : un build qui a écrit et dont le dossier manque échoue,
+        // la garde ne se tait jamais sur un doute (revue adverse).
+        if (!ecrit && !existsSync(dist)) return
         const fautifs = fichiersAvecFuite(dist)
         if (fautifs.length > 0) throw new Error(`La clé d'API n'entre jamais dans la page (AGENTS.md §13) : ${fautifs.join(' ; ')}`)
       },

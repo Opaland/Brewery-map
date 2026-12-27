@@ -46,6 +46,15 @@ function lieu(b: Brasserie): string {
 }
 
 /**
+ * Les étapes dont le point n'est pas à l'adresse : le lien mène à une
+ * adresse écrite que la carte ne situe pas, à un centre de commune ou à un point
+ * OpenStreetMap, et l'écran le dit (S508, persona Hugo).
+ */
+export function etapesAVerifier(etapes: readonly Brasserie[]): Brasserie[] {
+  return etapes.filter((b) => b.coordPrecision !== 'address')
+}
+
+/**
  * Le lien Google Maps : les étapes seules, sans `origin` — Google part alors
  * de la position de l'appareil, qu'il demande lui-même ; ce site ne
  * l'envoie pas (CLAUDE.md §0).
