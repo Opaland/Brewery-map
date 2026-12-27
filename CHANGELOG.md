@@ -22,6 +22,7 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 
 - S671 : sur ordinateur, l'annonce d'un favori ne couvre plus la fin du carnet ; dans un département, le choix du départ tient sur une ligne ; pendant une recherche, la distance maximale, sans effet, n'est plus affichée. En anglais, « sous réserve » se dit « subject to change ».
 - S670 : un favori ou une visite se voit à sa tuile, au bord épaissi ; « Ma note » dit combien de caractères il reste quand elle approche de sa fin.
+- S578 : une fermeture de fêtes annoncée par la brasserie passe devant ses heures ordinaires, puis s'efface : 25 fiches ne disent plus « ouvert » à tort pendant les fêtes. L'Agrivoise a ses premières heures ; celles des 3 Loups sont corrigées.
 - S622 : « une brasserie près de Lyon », « Quimpr » ou « brasseries Ardèche » ne laissent plus une liste vide : l'écran propose de partir de Lyon, de Quimper, ou d'ouvrir l'Ardèche.
 - S649 : dans « Ma tournée », l'image et le fichier GPX sont côte à côte ; ce qu'ils contiennent est dans un repli, la réserve sur le départ reste à la vue.
 - S648 : une adresse inconnue du site rend une page en français qui ramène à l'application, au lieu de celle de GitHub, en anglais.

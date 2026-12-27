@@ -10,7 +10,7 @@
  */
 export const DONNEES = {
   /** Les 16 premiers caractères du SHA-256 de `data/breweries.json`. */
-  empreinte: '9fa71dae163d4541',
+  empreinte: 'a3d10a4861619b46',
   phrase:
     'Fiches vérifiées : 151 complétées les 18 et 19 octobre 2026, d’après leur propre site ; 90 placées sur leur point OpenStreetMap et, faute d’adresse vérifiée, 227 placées au centre de leur commune selon l’IGN ; 825 brasseries ajoutées en Normandie, en Bretagne, dans les Pays de la Loire, en Centre-Val de Loire, en Auvergne-Rhône-Alpes, en Bourgogne-Franche-Comté, en Provence-Alpes-Côte d’Azur, en Corse, dans les Hauts-de-France, en Île-de-France, dans le Grand Est, en Nouvelle-Aquitaine et en Occitanie.',
 } as const
@@ -23,6 +23,7 @@ export interface Nouveaute {
 
 /** Les plus récentes d'abord. */
 export const NOUVEAUTES: readonly Nouveaute[] = [
+  { date: '2026-12-27', texte: 'Pour les fêtes, 25 brasseries disent leur fermeture ou leurs heures de fin d’année, d’après leur propre site.' },
   { date: '2026-12-27', texte: 'Dans une fiche, « Y aller », le téléphone, le site, « Favori » et le reste tiennent sur deux rangées : les horaires et l’adresse se voient plus tôt.' },
   { date: '2026-12-27', texte: 'Une page dit, mois par mois et par région, les brasseries arrivées, fermées ou déménagées : le lien est ici, sous la liste.' },
   { date: '2026-12-27', texte: 'Le point de départ choisi tient sur une ligne, avec « Changer » : on voit plus de brasseries dès l’ouverture.' },
