@@ -83,7 +83,8 @@ export function citeDesHoraires(texte: string): boolean {
 /**
  * Sans grille, mais la citation dit des heures : la ligne ne les porte plus,
  * elle dit où les lire, sans rien promettre de l'ouverture (Hugo, revue
- * S486). La même règle dans la liste et dans le carnet (S562).
+ * S486). La même règle dans la liste et dans le carnet (S562) ; le carnet renvoie aussi
+ * à la fiche devant une grille muette (S721, `etat-du-carnet.ts`).
  */
 export function horairesALireEnFiche(b: Pick<Brasserie, 'cat' | 'horaires' | 'fermee' | 'note'>): boolean {
   return b.cat !== 0 && !aDesHoraires(b) && b.fermee === undefined && citeDesHoraires(b.note)
@@ -280,7 +281,8 @@ export function numerosCites(texte: string): string[] {
 
 /** Le texte sans ses numéros, pour ce qui part dans une issue publique (S721, même choix que S500). */
 export function sansNumeros(texte: string): string {
-  return texte.replace(MOTIF_DU_NUMERO, '(numéro non recopié)')
+  // Plus large que les numéros reconnus : « +33 6… », tirets et barres compris.
+  return texte.replace(/(?:\+|\b00)\d[\d .()/-]{7,}\d|\b0\d(?:[ ./-]?\d{2}){4}\b/g, '(numéro non recopié)')
 }
 
 /**

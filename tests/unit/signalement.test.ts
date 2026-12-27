@@ -249,3 +249,18 @@ describe('S721 (#439) : la note et la source des horaires sont recopiées', () =
     expect(corps).toContain('- Horaires affichés : aucun')
   })
 })
+
+describe('S721, revue adverse : sur les vraies fiches', () => {
+  const toutes = JSON.parse(readFileSync('data/breweries.json', 'utf8')) as Brasserie[]
+  const corpsDe = (b: Brasserie) => new URL(lienSignalement(b)).searchParams.get('body') ?? ''
+
+  it('la source des horaires reste tant que la note peut partir seule', () => {
+    const [b] = toutes.filter((x) => x.n === 'Brasserie Longue Vie')
+    expect(corpsDe(b)).toContain('- Horaires affichés : lus sur ')
+  })
+
+  it('un numéro écrit autrement ne part pas non plus', () => {
+    const note = 'Appeler le +33 6 12 34 56 78, le 06-12-34-56-78 ou le 06/12/34/56/78.'
+    expect(corpsDe({ ...B, note })).not.toMatch(/12.34/)
+  })
+})

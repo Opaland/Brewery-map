@@ -768,7 +768,9 @@ export function App({
   const peutProposerUnDepart = sansDep && texteCompare.length >= 3
   // « ipa » tapé seul mène au filtre par type (S721, #549).
   const typeNomme = typeTape(texte)
-  const typePropose = typeNomme === type ? undefined : TYPES_BIERE.find((ty) => ty.type === typeNomme && (nbParType.get(ty.type) ?? 0) > 0)
+  // Pas sans départ : un type seul ramène à « Par où commencer ? », le filtre
+  // posé sans se voir. Ni pour un nom de commune (« Les Rousses », « Sours »).
+  const typePropose = typeNomme === type || sansDep || communeExacte(communesDesFiches, texte) !== undefined ? undefined : TYPES_BIERE.find((ty) => ty.type === typeNomme && (nbParType.get(ty.type) ?? 0) > 0)
   // Les communes des brasseries cherchées, couche OpenStreetMap comprise :
   // « Quimper » n'a pas de fiche vérifiée, Quimperlé a un point (#463).
   const communeDUneBrasserie = peutProposerUnDepart && cherchees.some((b) => normaliser(b.c).startsWith(texteCompare))
@@ -1416,7 +1418,15 @@ export function App({
         </p>
       }
     >
-      <Suspense fallback={null}>
+      <Suspense
+        fallback={
+          // Le titre tout de suite : « Carnet » touché avant l'arrivée du fichier y trouve son focus.
+          <section className="carnet">
+            <h2 id="titre-carnet" tabIndex={-1} ref={titreCarnet}>{t('Mon carnet')}</h2>
+            <p className="champ-aide">{t('Votre carnet arrive avec les fiches…')}</p>
+          </section>
+        }
+      >
         <EcranCarnet
           carnet={{
             entrees: entreesCarnet,

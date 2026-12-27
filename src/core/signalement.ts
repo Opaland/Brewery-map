@@ -172,9 +172,11 @@ export function lienSignalement(b: Brasserie): string {
     champs.note = couper(champs.note, Math.max(NOTE_MIN, Math.floor(Array.from(champs.note).length * 0.7)))
     url = construire()
   }
-  if (url.length > LONGUEUR_MAX_URL) {
-    champs.note = ''
-    champs.horaires = ''
+  // La note part d'abord : la source des horaires tient souvent sans elle
+  // (63 fiches sur 105 la perdaient avec, revue adverse S721).
+  for (const cle of ['note', 'horaires'] as const) {
+    if (url.length <= LONGUEUR_MAX_URL) break
+    champs[cle] = ''
     url = construire()
   }
   // Les bières d'abord, entières et par la fin, en disant combien restent sur
