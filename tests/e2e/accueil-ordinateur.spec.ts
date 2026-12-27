@@ -67,7 +67,8 @@ test.describe('fiches en retard', () => {
       await attente
       await route.continue()
     })
-    await page.goto('/')
+    // Pas « load » : Safari et Firefox l'attendent derrière la requête retenue (S629).
+    await page.goto('/', { waitUntil: 'domcontentloaded' })
     await expect(page.locator('.page[data-suite="attente"]')).toBeVisible()
     await expect(page.getByTestId('accueil-apercu')).toHaveCount(0)
     livrer()

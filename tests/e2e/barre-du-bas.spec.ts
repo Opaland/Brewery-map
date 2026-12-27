@@ -769,6 +769,8 @@ test('CA4 : fenêtre réduite sous 900 px pendant la vue : « Revenir au carnet 
   await page.getByTestId('bouton-favori').click()
   await page.getByTestId('carnet-voir').click()
   await page.setViewportSize({ width: 899, height: 800 })
+  // La page suit sa largeur d'abord : le geste venait parfois avant, sous Safari (S629).
+  await expect(page.getByTestId('barre-ecrans')).toBeVisible()
   await page.getByTestId('revenir-carnet').click()
   await expect(page.getByTestId('ecran-carnet')).toHaveAttribute('aria-current', 'page')
   await expect(page.locator('#titre-carnet')).toBeFocused()

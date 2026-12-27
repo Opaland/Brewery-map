@@ -71,8 +71,13 @@ sauts disaient le contraire, retirés).
 ## Pas encore trié (CI du 27/12, commit 750429e)
 
 `trois-zones.spec.ts` (#539) attendait une carte que Firefox, sans WebGL en CI,
-ne peut pas dessiner : sauté avec sa raison (S627). WebKit reste informatif
-tant que ces instables n'ont pas de cause : `barre-du-bas.spec.ts` CA4 et CA8,
-tous au passage à un écran d'ordinateur (900 ou 1 280 px) ; ils
-passent à la relance. La liste du 17/10 ne s'y retrouve plus : ces tests
-passent ou ont été réécrits depuis.
+ne peut pas dessiner : sauté avec sa raison (S627).
+
+`barre-du-bas.spec.ts` CA4 et CA8 sous WebKit : **un vrai défaut**, corrigé en
+S629. L'application ne suivait pas toujours sa largeur ; de dix instables à un,
+qui tenait au test. Les tests de S643, S647 et S648 : `load` attendu derrière
+une requête retenue exprès (attendre `domcontentloaded`), carte sans WebGL,
+service worker que Playwright n'intercepte que sous Chromium.
+
+Les deux jobs restent informatifs tant qu'ils n'ont pas été verts plusieurs
+fois de suite.
