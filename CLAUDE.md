@@ -42,13 +42,15 @@ est dans `docs/SPRINTS.md` (un paragraphe par sprint), `CHANGELOG.md`,
   `relecture-ia.yml` (catégories et bières), le mot du mois.
 - Déclarer le plan du site (`sitemap.xml`) dans la Search Console.
 - Une adresse de contact hors GitHub (#38) ; le logo (#340) ; dire qu'un
-  numéro vient d'un office (#257) ; la source de la Perle Noire (#311) ; les deux brasseries du
-  Territoire de Belfort (#308) ; Paname (#400) ; les essais d'agents (#216).
+  numéro vient d'un office (#257) ; les deux brasseries du Territoire de
+  Belfort (#308) ; Paname (#400) ; les essais d'agents (#216).
 - Envoyer (ou jeter) le brouillon de courriel pour Projet Amertume ; les trois
   questions de `docs/ETUDE-NETATMO.md` ; la liste `curation/A-MONTRER.md` ;
   garder ou non les deux portables lus sur un office (Flavigny, La
   Bistraille).
 - Dérouler `docs/LIVRAISON.md` sur un vrai téléphone (#58).
+- Ce que disent « ouvert » et « sous réserve » (questions de #551 et #552) ;
+  les retraits (3 Mâts #447, doublon Sagesse / Dam Bière).
 - Les questions marquées « Question à Cédric » dans `BACKLOG.md`.
 
 **Suites**
@@ -76,7 +78,8 @@ est dans `docs/SPRINTS.md` (un paragraphe par sprint), `CHANGELOG.md`,
   par `tests/e2e/position.ts`) ; `test.use({ depart: 'aucun' })` pour la
   première visite.
 - Le premier écran a un budget d'octets et de hauteur
-  (`docs/PREMIER-ECRAN.md`, `tests/e2e/premier-ecran-lignes.spec.ts`).
+  (`docs/PREMIER-ECRAN.md`, `tests/e2e/premier-ecran-lignes.spec.ts`). Il
+  restait environ 23 octets le 27/12 : tout ajout doit d'abord en sortir.
 - `navigateurs (webkit)` et `navigateurs (firefox)` sont informatifs (#250) et ne
   tournent que sur `main` (S621) ;
   S503 a lancé la suite sous WebKit dans le conteneur (`docs/stories/S503.md`).
