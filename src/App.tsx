@@ -1,5 +1,6 @@
 import { ouvrirAide } from './ouvrirAide'
 import { AccueilApercu } from './AccueilApercu'
+import { demandeUnique } from './core/demandeUnique'
 import { compterApercu } from './core/apercu'
 import { AideDifferee } from './AideDifferee'
 import { flushSync } from 'react-dom'
@@ -88,8 +89,10 @@ import { rechargerLaPage } from './recharger'
 // d'ouverture (revue adverse S38 : ~57 ko de source dans le paquet principal).
 const AffichetteDifferee = lazy(() => import('./Affichette'))
 // L'écran « Mon carnet » (S721) : hors du premier écran, demandé dès l'ouverture
-// pour que la barre du bas le trouve prêt.
-const chargerCarnet = () => import('./EcranCarnet')
+// pour que la barre du bas le trouve prêt. Demandé par `lazy` au premier rendu
+// et par l'effet d'ouverture : un seul `import()`. Avec deux, WebKit demandait
+// parfois le fichier deux fois (S735, #250).
+const chargerCarnet = demandeUnique(() => import('./EcranCarnet'))
 const EcranCarnet = lazy(chargerCarnet)
 
 
@@ -134,6 +137,7 @@ function texteDuCompte(
   departementLieEnAttente = false,
   videParTexte = false,
   accueilSeul = false,
+  autresFiltres = false,
 ): string {
   // Toutes catégories décochées : c'est la seule cause, la dire (revue
   // globale du 19/10, A6 : « aucune brasserie à moins de 30 km » trompait).
@@ -224,6 +228,8 @@ function texteDuCompte(
     return t('Vous n’avez pas encore de favori. Décochez « Afficher seulement mes favoris » pour revoir toutes les brasseries.')
   }
   if (n === 0) {
+    // D'autres filtres jouent : décocher les favoris ne rendrait pas « toutes les brasseries » (S737).
+    if (autresFiltres) return t('Aucun de vos favoris ne correspond, et d’autres filtres jouent aussi. Levez-les, ou décochez « Afficher seulement mes favoris ».')
     return t('Aucun de vos favoris ne correspond. Décochez « Afficher seulement mes favoris » pour revoir toutes les brasseries.')
   }
   return t('Seulement vos favoris : {n} {ou}', { n, ou })
@@ -550,10 +556,15 @@ export function App({
   // `criteres` : pour l'annonce d'un geste sur une fiche (favori, carnet),
   // la signature des critères au moment du geste ; elle ne s'affiche plus
   // quand les critères changent (A25 : elle restait collée au compte).
-  const [annonce, setAnnonceCompte] = useState<{ texte: string; n: number; criteres?: string }>({ texte: '', n: 0 })
+  const [annonce, setAnnonceCompte] = useState<{ texte: string; n: number; criteres?: string; aFiger?: boolean }>({ texte: '', n: 0 })
   const setAnnonce = useCallback((texte: string, criteres?: string) => {
     setAnnonceCompte((a) => ({ texte, n: a.n + 1, ...(criteres === undefined ? {} : { criteres }) }))
   }, [])
+  // Ce geste change les critères : l'annonce prend ceux du rendu qui suit, et
+  // s'efface au changement d'après, comme les autres (S737).
+  const annoncerFiltresLeves = () => {
+    setAnnonceCompte((a) => ({ texte: t('Filtres levés : vos favoris, visites et notes sont gardés.'), n: a.n + 1, aFiger: true }))
+  }
   // Dire « ajoutée à vos favoris » n'a de sens que sur l'écran du geste (S563).
   const oublierLeGeste = useCallback(() => {
     setAnnonceCompte((a) => (a.criteres === undefined ? a : { texte: '', n: a.n }))
@@ -972,7 +983,12 @@ export function App({
   // Pas `criteres` en entier : marquer une visite change `exclure`, mettre
   // en favori change `seulement`, et l'annonce de ce geste s'effaçait aussitôt.
   const signatureCriteres = JSON.stringify([origine, rayonKm, texte, categories, type, favorisSeulement, pasVisitees, carnetSeulement, departement, quand, avecOsm, vueDuCarnet?.nom])
+  // Ajusté au rendu (motif React « état dérivé »), une seule fois par geste.
+  if (annonce.aFiger === true) setAnnonceCompte({ texte: annonce.texte, n: annonce.n, criteres: signatureCriteres })
   const annonceVisible = annonce.criteres === undefined || annonce.criteres === signatureCriteres
+  // Les critères ont changé : l'annonce est vidée, pas seulement cachée. Elle
+  // revenait quand on remettait les critères d'avant (S737).
+  if (!annonceVisible && annonce.aFiger !== true && annonce.texte !== '') setAnnonceCompte({ texte: '', n: annonce.n })
   // La liste serait-elle vide aussi sans le moment, ou sans le carnet ? Alors
   // ce n'est pas lui qu'il faut accuser (A11, S315). Calculé seulement quand
   // la liste est vide.
@@ -2072,6 +2088,8 @@ export function App({
             className="tout-afficher"
             onClick={() => {
               leverLesFiltres()
+              // « Tout afficher » : le dire, ce qui est gardé compris (S737).
+              if (favoris.length + visites.length + notes.length > 0) annoncerFiltresLeves()
               // Le bouton disparaît sous le focus : il va au compte, qui dit le
               // nouveau nombre (revue adverse S393, WCAG 2.4.3 ; comme S319).
               focusApresGeste(null)
@@ -2107,6 +2125,17 @@ export function App({
         const p = plusProche(cherchees, depart, criteres)
         // S394 (#337) : un geste plutôt que la liste des codes de département.
         const elargirA = p === undefined ? undefined : rayonPourInclure(p.distanceKm)
+        const couverture = (
+          <>
+            {t('Les fiches vérifiées couvrent {n} départements', { n: departements.length })}
+            {osm.etat === 'pret'
+              ? t(' ; ailleurs, {n} brasseries repérées sur OpenStreetMap, à confirmer.', { n: osm.brasseries.length })
+              : '.'}
+          </>
+        )
+        // S737 (#367) : le geste vient avant la couverture du fichier ; après
+        // elle, il passait sous le compte à 640 px de haut.
+        const geste = elargirA !== undefined && elargirA > rayonKm
         return (
           <div className="champ-aide" data-testid="plus-proche">
             <p>
@@ -2118,12 +2147,9 @@ export function App({
                 // carnet », « la plus proche » se lisait comme une contradiction).
                 return `${pasVisitees ? t('La plus proche pas encore visitée : {nom} ({commune}), à {distance}.', v) : t('La plus proche : {nom} ({commune}), à {distance}.', v)} `
               })()}
-              {t('Les fiches vérifiées couvrent {n} départements', { n: departements.length })}
-              {osm.etat === 'pret'
-                ? t(' ; ailleurs, {n} brasseries repérées sur OpenStreetMap, à confirmer.', { n: osm.brasseries.length })
-                : '.'}
+              {!geste && couverture}
             </p>
-            {elargirA !== undefined && elargirA > rayonKm && (
+            {geste && (
               <div className="depart-actions etat-vide-actions">
                 <button
                   type="button"
@@ -2137,6 +2163,7 @@ export function App({
                 </button>
               </div>
             )}
+            {geste && <p>{couverture}</p>}
           </div>
         )
       })()}
@@ -2306,6 +2333,7 @@ export function App({
             departementLieEnAttente,
             videParTexte,
             accueilSeul,
+            filtresActifs({ ...etatFiltres, favorisSeulement: false }).length > 0,
           )}
           {/* Le moment choisi (S487) : combien s'annoncent ouvertes, parmi celles qui restent. */}
           {quand !== 'tout' && resultats.length > 0 && <span data-testid="compte-moment">, {phraseOuvertesAuMoment(auMoment.ouvertes, quand, { aConfirmer: auMoment.aConfirmer, accueilSeul })}</span>}

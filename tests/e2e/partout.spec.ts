@@ -85,6 +85,20 @@ test.describe('chercher une commune de départ, partout en France', () => {
     // S394 (#337) : plus de mur de codes (« 01, 03, 04… »), mais un geste.
     await expect(ailleurs).not.toContainText(/\b\d[\dAB], \d[\dAB], \d[\dAB]\b/)
     const elargir = page.getByTestId('elargir')
+    // S737 (CA2) : peint sur un téléphone bas, sans défiler. `toBeVisible`
+    // acceptait un bouton passé sous la barre du compte.
+    for (const [width, height] of [[390, 640], [360, 640]] as const) {
+      await page.setViewportSize({ width, height })
+      await expect
+        .poll(() =>
+          elargir.evaluate((e) => {
+            window.scrollTo(0, 0)
+            const r = e.getBoundingClientRect()
+            return [r.top + 2, r.bottom - 2].every((y) => document.elementFromPoint(r.left + r.width / 2, y) === e)
+          }),
+        )
+        .toBe(true)
+    }
     await expect(elargir).toHaveText(/^Élargir à \d+ km$/)
     const km = (await elargir.textContent())?.match(/\d+/)?.[0] ?? ''
     await elargir.click()

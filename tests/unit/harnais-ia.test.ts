@@ -281,9 +281,65 @@ describe('CA6 : ce que l’IA écrit passe par son validateur', () => {
       expect(motsAjoutesPerimes('main', d)).toEqual([])
       // Réécrit par une nouvelle branche (le workflow relancé sur le même mois), il est rejugé.
       g('switch', '-q', '-c', 'mot-bis')
-      writeFileSync(join(d, 'curation/ia/mot-du-mois-2026-12.json'), motDuMois(faitsHier, texteHier) + '\n')
+      writeFileSync(join(d, 'curation/ia/mot-du-mois-2026-12.json'), motDuMois(faitsHier, texteHier).replace('13:54:23', '14:00:00'))
       commit('le mot réécrit')
       expect(motsAjoutesPerimes('main', d)).not.toEqual([])
+    })
+
+    describe('S738 (#563) : un mot du mois publié, seulement reformaté, n’est pas rejugé', () => {
+      const PERIME = 'les faits du fichier ne sont pas ceux que le dépôt donne pour ce mois'
+      const EN_CI = `curation/ia/mot-du-mois-2026-12.json : ${PERIME}`
+      const original = motDuMois(faitsHier, texteHier)
+      // Mêmes valeurs : une indentation, et les clés dans l'ordre inverse.
+      const renverser = (v: unknown): unknown =>
+        Array.isArray(v)
+          ? v.map(renverser)
+          : v !== null && typeof v === 'object'
+            ? Object.fromEntries(Object.entries(v).reverse().map(([k, x]) => [k, renverser(x)]))
+            : v
+      const reformate = `${JSON.stringify(renverser(JSON.parse(original)), null, 2)}\n`
+      // Publié sur `main`, puis des fiches entrent ; une branche réécrit le fichier.
+      const brancheQuiReecrit = (contenu: string) => {
+        const { d, chemin } = redigeHierPuisChange(original)
+        const g = (...a: string[]) => execFileSync('git', ['-C', d, ...a], { stdio: 'ignore' })
+        g('branch', '-M', 'main')
+        g('switch', '-q', '-c', 'forme')
+        writeFileSync(chemin, contenu)
+        const commit = () => {
+          g('add', '-A')
+          g('commit', '-q', '-m', 'réécriture')
+        }
+        return { d, chemin, commit }
+      }
+
+      it('CA1 : la CI de la PR ne le rejuge pas', () => {
+        const { d, commit } = brancheQuiReecrit(reformate)
+        commit()
+        expect(motsAjoutesPerimes('main', d)).toEqual([])
+      })
+      it('CA2 : en archive, avant et après le commit, le dépôt est celui où le contenu a été écrit', () => {
+        const { d, chemin, commit } = brancheQuiReecrit(reformate)
+        expect(validerMotDuMois(chemin, 'archive', d)).toEqual([])
+        commit()
+        expect(validerMotDuMois(chemin, 'archive', d)).toEqual([])
+      })
+      it('CA3 : une valeur qui change avec la mise en forme est rejugée, en CI et en archive', () => {
+        const autre = reformate.replace('La carte rassemble', 'La carte compte')
+        expect(autre).not.toBe(reformate)
+        const { d, chemin, commit } = brancheQuiReecrit(autre)
+        expect(validerMotDuMois(chemin, 'archive', d)).toContain(PERIME)
+        commit()
+        expect(motsAjoutesPerimes('main', d)).toContain(EN_CI)
+        expect(validerMotDuMois(chemin, 'archive', d)).toContain(PERIME)
+      })
+      it('CA3 : un reformatage par-dessus un changement de contenu ne cache pas ce changement', () => {
+        const { d, chemin, commit } = brancheQuiReecrit(original.replace('La carte rassemble', 'La carte compte'))
+        commit()
+        writeFileSync(chemin, JSON.stringify(JSON.parse(readFileSync(chemin, 'utf8')), null, 2))
+        commit()
+        expect(motsAjoutesPerimes('main', d)).toContain(EN_CI)
+        expect(validerMotDuMois(chemin, 'archive', d)).toContain(PERIME)
+      })
     })
     it('S729 : la CI le lance sur chaque PR', () => {
       expect(readFileSync('.github/workflows/ci.yml', 'utf8')).toMatch(/if: github\.event_name == 'pull_request'\n\s+env:\n\s+BASE: \$\{\{ github\.base_ref \}\}\n\s+run: npx tsx outils\/valider-ia\.ts --ajoutes "origin\/\$BASE"/)

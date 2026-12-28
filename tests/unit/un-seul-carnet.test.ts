@@ -25,6 +25,8 @@ const RELUS = [
   'Voir mon carnet',
   '« Mon carnet » dit l’ouverture du moment quand les horaires sont connus et, avec un point de départ, la distance : la plus proche en premier.',
   'Revenir au carnet',
+  // S739 : point de la version 1.0.3, sur l'écran « Mon carnet ».
+  'Au retour du carnet, la liste revient où vous l’aviez laissée.',
   'Une seule fiche, ouverte depuis votre carnet.',
   // S720 : l'écran qui ouvre la fiche d'un favori fermé.
   'Un favori est fermé : {nom}. Il ne paraît plus dans la liste autour du départ ni dans la tournée. Sa fiche s’ouvre depuis « Mon carnet ».',

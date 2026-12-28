@@ -3917,3 +3917,23 @@ La mise à jour groupée de Dependabot (#561) entre avec ses quatre corrections 
 ## S734 — La reprise de position ne défait plus un défilement voulu *(28/12)*
 
 S733 ramenait la page même après un défilement : `main` rouge par un test instable. La position n'est reposée que si l'écart reste de 50 px au plus.
+
+## S735 — Le carnet demandé une seule fois *(28/12)*
+
+Sous WebKit, le carnet était parfois demandé deux fois au site à l'ouverture : un seul `import()` désormais, et les tests qui retiennent la suite n'attendent plus `load`. Un correctif du défilement au retrait d'un favori a été écrit puis retiré par la revue adverse : il défaisait S319, et sa cause n'est pas établie (#250).
+
+## S736 — Les fichiers publiés sont attestés *(28/12)*
+
+Job `attestation` sur `main`, seul à pouvoir signer, sur les octets mêmes que Pages publie (#277). La preuve viendra du premier run sur `main`.
+
+## S737 — Des restes de revues soldés *(28/12)*
+
+Sept restes de S390 à S401 (#367) : couleurs forcées, petit écran, phrases des filtres, sept déclarations CSS mortes.
+
+## S738 — Mot du mois reformaté et doublons de la veille *(28/12)*
+
+Un mot du mois au contenu inchangé n'est plus rejugé ; la liste des brasseries peut-être mal étiquetées signale les lieux qui ont peut-être déjà une fiche (#563).
+
+## S739 — Version 1.0.3 *(28/12)*
+
+La release du soir : les corrections de S733 à S738.
