@@ -3855,3 +3855,7 @@ Un style tapé seul propose le filtre ; le carnet suit « Quand ? » ; un signal
 ## S723 — La Charente, seconde passe *(28/12, routine « Département du jour »)*
 
 Trois candidats relancés, aucune fiche. Les Gabariers ont déjà la leur ; La Rainette ne brasse plus à Chazelles (#558 pour son point OpenStreetMap) ; la boutique de Big Hop refuse le contrôle (403) : à relancer.
+
+## S724 — La release *(28/12, demande de Cédric)*
+
+Version 1.0.0 : le pied de page la dit, avec trois points au clic. La marche à suivre est dans `docs/RELEASE.md` ; quatre maintenances mensuelles (`docs/MAINTENANCE.md`) : CI le 5, code le 15, tests le 25, refacto le 29.

@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest'
 import { choisirLangue, langueDe, t } from '../../src/i18n'
 import { EN } from '../../src/textes/en'
 import { DONNEES, NOUVEAUTES } from '../../src/core/nouveautes'
+import { RELEASES } from '../../src/core/releases'
 import { SANS_COMPTE, SUITE_SIGNALEMENT } from '../../src/core/signalement'
 import { CATEGORIES } from '../../src/core/categories'
 import { RAISONS } from '../../src/core/sauvegarde'
@@ -19,7 +20,7 @@ import { NOTE_COMMUNE_DEDUITE, NOTE_OSM } from '../../src/core/osm-france'
  */
 const CLES_PAR_CONSTANTE = [
   ...Object.values(CATEGORIES),
-  DONNEES.phrase, ...NOUVEAUTES.map((n) => n.texte), SANS_COMPTE, SUITE_SIGNALEMENT, ...Object.values(RAISONS),
+  DONNEES.phrase, ...NOUVEAUTES.map((n) => n.texte), ...RELEASES.flatMap((r) => r.points), SANS_COMPTE, SUITE_SIGNALEMENT, ...Object.values(RAISONS),
   ...JOURS.map((j) => j.nom),
   ...TYPES_BIERE.flatMap((ty) => [ty.libelle, ty.explication]),
   ...LEXIQUE.map((m) => m.sens),

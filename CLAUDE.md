@@ -24,6 +24,7 @@ est dans `docs/SPRINTS.md` (un paragraphe par sprint), `CHANGELOG.md`,
 | Ce que Cédric a décidé, mot pour mot | `docs/DECISIONS.md` |
 | La routine du matin, un département par jour | `docs/APPRENTISSAGES.md`, puis `docs/ROUTINE.md` (son état y est) |
 | Le backlog autonome, tous les jours, et son ordre | `docs/BACKLOG-AUTONOME.md` |
+| La release du jour, la maintenance du mois | `docs/RELEASE.md`, `docs/MAINTENANCE.md` |
 | Ce qui reste à faire, sprint par sprint | `BACKLOG.md`, et les issues ouvertes |
 | PR, CI, merge et déploiement dans une session cloud | `docs/REPRISE-CLOUD.md` |
 | Reprendre sur le PC fixe sous Windows | `docs/REPRISE-POWERSHELL.md` |

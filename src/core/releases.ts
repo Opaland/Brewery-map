@@ -1,0 +1,24 @@
+/**
+ * Les versions publiées (S724, demande de Cédric du 28/12). La plus récente
+ * d'abord ; trois points par version, choisis à la main d'après ce qui a été
+ * mergé. Le numéro : `docs/RELEASE.md`. Un test le tient égal à celui de
+ * `package.json`.
+ */
+export interface Release {
+  version: string
+  /** AAAA-MM-JJ. */
+  date: string
+  points: readonly [string, string, string]
+}
+
+export const RELEASES: readonly [Release, ...Release[]] = [
+  {
+    version: '1.0.0',
+    date: '2026-12-28',
+    points: [
+      'Des brasseries dans toute la France : ce qu’on peut y faire, avec la source de chaque fiche.',
+      '« Ouvert », « Boire sur place » et « Acheter » se touchent sans ouvrir les filtres.',
+      'Une aide en haut de l’écran : les catégories, les horaires, votre vie privée, comment corriger.',
+    ],
+  },
+]
