@@ -3913,3 +3913,7 @@ La mise à jour groupée de Dependabot (#561) entre avec ses quatre corrections 
 ## S733 — La liste revient où on l'avait laissée *(28/12)*
 
 `main` rouge par un test instable : au retour d'un écran, la position est reposée à l'image suivante, au cas où le défilement animé de la fiche ajoute un pas en retard.
+
+## S734 — La reprise de position ne défait plus un défilement voulu *(28/12)*
+
+S733 ramenait la page même après un défilement : `main` rouge par un test instable. La position n'est reposée que si l'écart reste de 50 px au plus.

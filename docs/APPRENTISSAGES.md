@@ -203,6 +203,10 @@ pourquoi.
   même si un autre outil le lit.
 
 ## Le dépôt et la CI
+- **Un correctif de défilement à l'image suivante a rendu un autre test
+  instable** (28/12, S733 puis S734) : la suite locale passait, `main` a rougi.
+  Une reprise différée doit vérifier que personne n'a défilé entre-temps ; la
+  lancer en boucle (`--repeat-each`) avant de la croire.
 - **Des agents en parallèle partagent le port des tests** (28/12, cinq lots) :
   `tests/e2e/dist-a-jour.ts` et huit specs écrivent `localhost:4317` en dur,
   et un serveur déjà lancé est réutilisé. Parade : une copie du dépôt par
