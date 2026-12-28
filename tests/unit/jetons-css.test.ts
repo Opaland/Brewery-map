@@ -244,15 +244,38 @@ describe('une couche, une échelle (S396)', () => {
  * S397 (#359) : hors @media, un même sélecteur n'ouvre qu'une règle. Un groupe
  * (`.carte, .carte-attente`) qui partage des déclarations reste permis : le
  * défaire recopierait ces déclarations dans chaque règle.
+ *
+ * S737 (#367) : l'ordre d'un groupe ne compte pas, et une déclaration
+ * recouverte plus bas pour **tous** les sélecteurs de sa règle est morte. Une
+ * exception à un groupe (un seul membre redéfini) reste permise. Les noms de
+ * propriétés sont comparés : `border` puis `border-color` n'est pas vu.
  */
 describe('aucun sélecteur écrit deux fois (S397)', () => {
+  /** Les membres d'un groupe, sans couper dans `:is(a, b)` ni `[x=',']`. */
+  const membres = (selecteur: string): string[] =>
+    selecteur.split(/,(?![^([]*[)\]])/).map((x) => x.replace(/\s+/g, ' ').trim())
+  const regles = declarations(sansCommentaires).filter((x) => x.condition === '' && !x.selecteur.startsWith('@'))
+
   it('le même sélecteur de premier niveau n’ouvre qu’une règle', () => {
     const comptes = new Map<string, number>()
-    for (const r of declarations(sansCommentaires).filter((x) => x.condition === '' && !x.selecteur.startsWith('@'))) {
-      const s = r.selecteur.split(',').map((x) => x.replace(/\s+/g, ' ').trim()).join(', ')
+    for (const r of regles) {
+      const s = membres(r.selecteur).sort().join(', ')
       comptes.set(s, (comptes.get(s) ?? 0) + 1)
     }
     expect([...comptes].filter(([, n]) => n > 1).map(([s]) => s)).toEqual([])
+  })
+
+  it('S737 : aucune déclaration n’est recouverte plus bas pour tous les sélecteurs de sa règle', () => {
+    const propriete = (d: string) => d.slice(0, d.indexOf(':')).trim()
+    const redite = (selecteur: string, nom: string, apres: number) =>
+      regles.slice(apres + 1).some((r) => membres(r.selecteur).includes(selecteur) && r.decl.some((d) => propriete(d) === nom))
+    const mortes = regles.flatMap((r, i) =>
+      r.decl
+        .map(propriete)
+        .filter((nom) => membres(r.selecteur).every((s) => redite(s, nom, i)))
+        .map((nom) => `${r.selecteur.replace(/\s+/g, ' ')} { ${nom} }`),
+    )
+    expect(mortes).toEqual([])
   })
 })
 

@@ -101,7 +101,7 @@ test('CA3 : sur la carte, le compte nomme les filtres qu’il ne disait pas', as
   await page.getByTestId('categorie-0').click()
   await expect(page.getByTestId('compte-filtres')).toHaveCount(0)
   await versLaCarte(page)
-  await expect(page.getByTestId('compte-filtres')).toHaveText(/· Filtres : ce qu’on peut y faire \(\d sur \d\)$/)
+  await expect(page.getByTestId('compte-filtres')).toHaveText(/· Filtres : sans « À confirmer »$/)
 })
 
 for (const nom of ['Ninkasi Brignais', 'BIM Brasserie Indépendante Montbrisonnaise']) {

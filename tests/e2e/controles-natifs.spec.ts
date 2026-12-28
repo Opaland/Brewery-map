@@ -105,3 +105,49 @@ test('S392 (Inès) : le focus du zoom est le contour de l’application, pas l�
   })
   expect(style).toEqual({ outline: 'solid', largeur: '3px', ombre: 'none' })
 })
+
+/* S737 (#367, reste de S392) : en couleurs forcées, le navigateur peignait la
+   croix de la couleur du fond. La zone de droite du champ se compare vide et
+   remplie : identique, rien n'y est peint. */
+for (const colorScheme of ['light', 'dark'] as const) {
+  test(`S737 (CA1) : couleurs forcées (${colorScheme}), la croix d’une recherche est peinte`, async ({ page, browserName }) => {
+    test.skip(browserName !== 'chromium', 'les couleurs forcées sont celles de Windows ; Firefox ne dessine pas de croix')
+    await page.emulateMedia({ colorScheme, forcedColors: 'active' })
+    await sansTuiles(page)
+    await page.goto('/')
+    await expect(page.locator('button.ligne').first()).toBeVisible()
+    const champ = page.getByTestId('recherche')
+    await champ.focus()
+    const droite = async () => {
+      await champ.scrollIntoViewIfNeeded()
+      const b = await champ.boundingBox()
+      if (b === null) throw new Error('champ sans boîte')
+      return page.screenshot({ clip: { x: b.x + b.width - 40, y: b.y + 8, width: 32, height: b.height - 16 } })
+    }
+    const vide = await droite()
+    await champ.fill('zz')
+    await expect.poll(async () => (await droite()).equals(vide)).toBe(false)
+  })
+}
+
+/* S737 : en couleurs forcées, la croix prend la couleur du système, pas le
+   cuivre du thème choisi dans l'application (illisible sur un fond opposé). */
+test('S737 (CA1) : couleurs forcées, la croix ne dépend pas du thème de l’application', async ({ page, browserName }) => {
+  test.skip(browserName !== 'chromium', 'les couleurs forcées sont celles de Windows ; Firefox ne dessine pas de croix')
+  await page.emulateMedia({ colorScheme: 'light', forcedColors: 'active' })
+  await sansTuiles(page)
+  await page.goto('/')
+  await expect(page.locator('button.ligne').first()).toBeVisible()
+  const champ = page.getByTestId('recherche')
+  const croix = async (theme: 'clair' | 'sombre') => {
+    await page.getByTestId(`theme-${theme}`).check()
+    await champ.fill('zz')
+    await champ.focus()
+    await champ.scrollIntoViewIfNeeded()
+    const b = await champ.boundingBox()
+    if (b === null) throw new Error('champ sans boîte')
+    return page.screenshot({ clip: { x: b.x + b.width - 40, y: b.y + 8, width: 32, height: b.height - 16 } })
+  }
+  const clair = await croix('clair')
+  expect((await croix('sombre')).equals(clair)).toBe(true)
+})

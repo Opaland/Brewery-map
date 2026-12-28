@@ -14,7 +14,12 @@ const SUITE = /\/assets\/breweries-[^/]+\.js$/
 const BRETONNE = "Brasserie An Alarc'h"
 const ligneBretonne = (page: Page) => page.locator('button.ligne', { hasText: BRETONNE })
 
-/** La suite retenue jusqu'à ce que le test la libère. */
+/**
+ * La suite retenue jusqu'à ce que le test la libère. Tant qu'elle l'est, aller
+ * à la page sans attendre `load` : WebKit le retient derrière cette requête
+ * (comme `stockage-sans-perte.spec.ts`), et le test finissait hors délai selon
+ * l'instant où elle partait (S735, #250).
+ */
 async function retenirLaSuite(page: Page): Promise<() => void> {
   let liberer: () => void = () => undefined
   const liberee = new Promise<void>((ok) => (liberer = ok))
@@ -28,7 +33,7 @@ async function retenirLaSuite(page: Page): Promise<() => void> {
 test('une fiche de la suite se trouve une fois la suite arrivée ; avant, le compte dit qu’elle arrive', async ({ page }) => {
   await sansTuiles(page)
   const liberer = await retenirLaSuite(page)
-  await page.goto('/')
+  await page.goto('/', { waitUntil: 'domcontentloaded' })
   await page.getByTestId('recherche').fill('an alarc')
   await expect(page.getByTestId('compte')).toHaveText('Chargement des fiches des autres régions…')
   await expect(page.getByTestId('compte')).not.toContainText('Aucune')
@@ -42,7 +47,7 @@ test('un lien partagé vers une fiche de la suite l’ouvre et l’amène à l�
   await sansTuiles(page)
   // Retenue : la fiche arrive après le premier rendu, comme en 4G lente.
   const liberer = await retenirLaSuite(page)
-  await page.goto(`/#fiche=${encodeURIComponent(BRETONNE)}`)
+  await page.goto(`/#fiche=${encodeURIComponent(BRETONNE)}`, { waitUntil: 'domcontentloaded' })
   await expect(page.getByTestId('compte')).toHaveText('Chargement des fiches des autres régions…')
   liberer()
   await expect(ligneBretonne(page)).toHaveAttribute('aria-expanded', 'true')
@@ -76,7 +81,7 @@ test('un favori de la suite n’est pas dit disparu avant qu’elle arrive', asy
   await page.getByTestId('bouton-favori').click()
   await attendreGarde(page, { favoris: [BRETONNE] })
   const liberer = await retenirLaSuite(page)
-  await page.reload()
+  await page.reload({ waitUntil: 'domcontentloaded' })
   await expect(page.locator('button.ligne').first()).toBeVisible()
   await expect(page.getByTestId('favoris-orphelins')).toHaveCount(0)
   liberer()
@@ -90,9 +95,9 @@ test('un favori de la suite n’est pas dit disparu avant qu’elle arrive', asy
 test('en attendant la suite, aucune catégorie cochée ou aucun favori se disent quand même', async ({ page }) => {
   await sansTuiles(page)
   const liberer = await retenirLaSuite(page)
-  await page.goto('/?raccourci=favoris')
+  await page.goto('/?raccourci=favoris', { waitUntil: 'domcontentloaded' })
   await expect(page.getByTestId('compte')).toContainText('Vous n’avez pas encore de favori')
-  await page.goto('/')
+  await page.goto('/', { waitUntil: 'domcontentloaded' })
   await ouvrirFiltres(page)
   for (const cat of ORDRE_CATEGORIES) await page.getByTestId(`categorie-${String(cat)}`).uncheck()
   await expect(page.getByTestId('compte')).toContainText('Aucune catégorie n’est cochée')
@@ -117,7 +122,7 @@ test('la tournée attend la suite : elle ne paraît qu’avec tous les favoris',
   await page.getByTestId('bouton-favori').first().click()
   await attendreGarde(page, { favoris: [...noms, BRETONNE] })
   const liberer = await retenirLaSuite(page)
-  await page.reload()
+  await page.reload({ waitUntil: 'domcontentloaded' })
   await expect(page.locator('button.ligne').first()).toBeVisible()
   await versLeCarnet(page)
   await expect(page.getByTestId('tournee')).toHaveCount(0)
@@ -155,7 +160,7 @@ test('un départ gardé à l’ancien format hors de la région est relu à l’
   )
   await attendreGarde(page, { depart: { type: 'commune', cle: 'Vergisson|71' } })
   const liberer = await retenirLaSuite(page)
-  await page.reload()
+  await page.reload({ waitUntil: 'domcontentloaded' })
   // Vergisson n'est pas encore lisible : aucun départ, plutôt que Brignais (S488).
   await expect(page.getByTestId('depart').locator('.groupe-titre')).toHaveText('Par où commencer ?')
   liberer()

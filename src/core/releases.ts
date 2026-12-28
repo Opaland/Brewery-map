@@ -13,6 +13,15 @@ export interface Release {
 
 export const RELEASES: readonly [Release, ...Release[]] = [
   {
+    version: '1.0.3',
+    date: '2026-12-28',
+    points: [
+      'Au retour du carnet, la liste revient où vous l’aviez laissée.',
+      'Quand rien n’est à portée, le bouton qui élargit la recherche passe avant les explications.',
+      'Après « Tout afficher », la page dit que vos favoris, visites et notes sont gardés.',
+    ],
+  },
+  {
     version: '1.0.2',
     date: '2026-12-28',
     points: [

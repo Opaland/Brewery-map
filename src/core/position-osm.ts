@@ -1,4 +1,4 @@
-import { distanceKm } from './distance'
+import { distanceKm, type Point } from './distance'
 import { adresseDeRue } from './fiche'
 import { designeLaFiche } from './osm-france'
 import { normaliser } from './recherche'
@@ -78,6 +78,9 @@ export function ruesContraires(b: Pick<Brasserie, 'addr' | 'c'>, rue: string | u
 /** Au-delà, le point du lot n'est plus celui de l'objet : il a bougé depuis, ou le lot se trompe. */
 const ECART_MAX_KM = 0.05
 
+/** Deux points qui sont le même lieu, à `ECART_MAX_KM` près. */
+export const auMemePoint = (a: Point, b: Point): boolean => distanceKm(a, b) <= ECART_MAX_KM
+
 /** `controler` : l'objet cité est-il cette brasserie, à ce point ? La raison du refus, ou `undefined`. */
 export function defautDuPointOsm(
   fiche: Pick<Brasserie, 'n' | 'c' | 'addr'>,
@@ -90,8 +93,7 @@ export function defautDuPointOsm(
   if (!designeLaFiche({ nom: p.nom, commune: fiche.c, lat: p.lat, lon: p.lon }, { n: fiche.n, lat: propose.lat, lon: propose.lon })) return `${osm} : « ${p.nom} » n'est pas « ${fiche.n} »`
   if (p.approximatif === true) return `${osm} : emplacement approximatif, dit son contributeur`
   if (ruesContraires(fiche, p.rue)) return `${osm} : rue « ${p.rue ?? ''} », la fiche dit « ${fiche.addr} »`
-  const ecart = distanceKm(p, propose)
-  return ecart <= ECART_MAX_KM ? undefined : `${osm} : à ${String(Math.round(ecart * 1000))} m du point proposé`
+  return auMemePoint(p, propose) ? undefined : `${osm} : à ${String(Math.round(distanceKm(p, propose) * 1000))} m du point proposé`
 }
 
 /** Une ligne de la couche OpenStreetMap, telle qu'une extraction l'a donnée. */

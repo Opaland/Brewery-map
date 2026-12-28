@@ -176,6 +176,60 @@ jobs:
           path: test-results/
           retention-days: 7
 
+  # S736 (#277) : la preuve signée que les fichiers servis sortent de ce
+  # workflow, sur `main`. Ce job peut signer au nom du dépôt : il ne le
+  # récupère pas et n'exécute rien de ce qui s'y trouve. Il lit l'artefact que
+  # `deploiement` publie, donc les mêmes octets. `deploiement` ne l'attend pas :
+  # une panne de Sigstore rougit `main` sans retenir un correctif.
+  attestation:
+    needs: porte
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      id-token: write
+      attestations: write
+    steps:
+      - name: Reprendre l'artefact de Pages
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: github-pages
+          path: artifact
+      # L'action documente 1024 sujets au plus par attestation, et le site
+      # compte plus de fichiers : des lots de 1000, quatre au plus.
+      - name: Empreintes des fichiers servis, par lots
+        run: |
+          set -euo pipefail
+          mkdir site lots
+          tar -xf artifact/artifact.tar -C site
+          (cd site && find . -type f -printf '%P\0' | LC_ALL=C sort -z | xargs -0 -r sha256sum --) > sommes
+          n=$(wc -l < sommes)
+          echo "$n fichiers"
+          if [ "$n" -eq 0 ] || [ "$n" -gt 4000 ]; then
+            echo "::error::$n fichiers : l'attestation en couvre de 1 à 4000, ajouter un lot."
+            exit 1
+          fi
+          split -l 1000 -d -a 1 sommes lots/lot-
+      - name: Attester le lot 1
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-checksums: lots/lot-0
+      - name: Attester le lot 2
+        if: hashFiles('lots/lot-1') != ''
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-checksums: lots/lot-1
+      - name: Attester le lot 3
+        if: hashFiles('lots/lot-2') != ''
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-checksums: lots/lot-2
+      - name: Attester le lot 4
+        if: hashFiles('lots/lot-3') != ''
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-checksums: lots/lot-3
+
   deploiement:
     needs: porte
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'

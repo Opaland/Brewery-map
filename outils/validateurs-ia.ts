@@ -27,6 +27,8 @@ import type { Brasserie } from '../src/core/schema'
  *   (`data/` et « Quoi de neuf » relus dans git), jamais à eux-mêmes : un
  *   fichier ne se certifie pas seul (revue adverse S422). Un fichier non
  *   committé, ou changé depuis son commit, se compare au dépôt du jour.
+ *   Seul un changement de **contenu** compte (S738, `memeContenu`) : un
+ *   reformatage garde le commit où les valeurs ont été écrites.
  *   Sans historique (clone superficiel), la validation échoue : la porte de
  *   la CI clone tout (`fetch-depth: 0`).
  */
@@ -73,7 +75,7 @@ export function validerMotDuMois(chemin: string, moment: MomentIa = 'redaction',
   if (typeof depot === 'string') return [depot]
   const fermeesComprises = moment === 'archive' && ARCHIVES_FERMEES_COMPRISES[r.data.mois] === empreinteDuTexte(r.data.texte)
   const faits = faitsDuMois(depot.fiches, depot.nouveautes, r.data.mois, { fermeesComprises })
-  if (JSON.stringify(faits) !== JSON.stringify(r.data.faits)) return ['les faits du fichier ne sont pas ceux que le dépôt donne pour ce mois']
+  if (canonique(faits) !== canonique(r.data.faits)) return ['les faits du fichier ne sont pas ceux que le dépôt donne pour ce mois']
   if (sansEcart(ecarts(r.data.texte, figes.data, depot.fiches)) !== r.data.verifie) return ['le champ verifie ne dit pas ce que la vérification du texte trouve']
   if (moment === 'redaction' || ARCHIVES_AVANT_GRILLE[r.data.mois] !== empreinteDuTexte(r.data.texte)) return erreursDeRegistre(r.data.texte, nomsDesFaits(figes.data))
   return []
@@ -99,16 +101,38 @@ function depotAuCommit(
   }))
 }
 
+/** Les valeurs d'un JSON, clés triées : ni les blancs ni leur ordre n'y comptent. */
+const canonique = (v: unknown): string =>
+  JSON.stringify(v, (_, x: unknown) =>
+    x !== null && typeof x === 'object' && !Array.isArray(x) ? Object.fromEntries(Object.entries(x).sort(([a], [b]) => (a < b ? -1 : 1))) : x,
+  )
+
 /**
- * Ce que `lire` relit au dernier commit du fichier `chemin` ; `duJour` si le
- * fichier n'est pas committé ou a changé depuis. Une seule règle pour tous
- * les validateurs d'archive (§4).
+ * S738 (#563) : deux versions d'un fichier JSON disent la même chose. Une
+ * version absente ou illisible ne ressemble à aucune : le fichier est rejugé.
+ */
+function memeContenu(a: () => string, b: () => string): boolean {
+  try {
+    return canonique(JSON.parse(a())) === canonique(JSON.parse(b()))
+  } catch {
+    return false
+  }
+}
+
+/**
+ * Ce que `lire` relit au commit qui a écrit le contenu actuel du fichier
+ * `chemin` ; `duJour` si ce contenu n'est pas committé. Une seule règle pour
+ * tous les validateurs d'archive (§4).
  */
 function relireAuCommit<T>(chemin: string, racine: string, duJour: T, lire: (commit: string) => T): T | string {
   try {
-    const commit = git(racine, ['log', '-1', '--format=%H', '--', chemin]).trim()
-    if (commit === '' || git(racine, ['status', '--porcelain', '--', chemin]).trim() !== '') return duJour
-    return lire(commit)
+    const commits = git(racine, ['log', '--format=%H', '--', chemin]).split('\n').filter((c) => c !== '')
+    // Le chemin tel que git le nomme depuis sa racine, sous Windows aussi.
+    const suivi = git(racine, ['ls-files', '--full-name', '--', chemin]).trim()
+    const au = (rev: string) => () => git(racine, ['show', `${rev}:${suivi}`])
+    const dernier = commits.at(0)
+    if (dernier === undefined || !memeContenu(() => readFileSync(chemin, 'utf8'), au(dernier))) return duJour
+    return lire(commits.find((c) => !memeContenu(au(c), au(`${c}^`))) ?? dernier)
   } catch {
     return 'historique git illisible : impossible de relire le dépôt au commit du fichier'
   }
@@ -200,12 +224,15 @@ function nouveautesDuSource(source: string): typeof NOUVEAUTES {
  * Les mots du mois que la branche ajoute ou réécrit par rapport à `base`, jugés en
  * `redaction` (S729, #398) : en CI de PR, l'arbre est la branche fusionnée
  * avec `main`. Jugés en `archive`, à leur commit, des faits périmés entre la
- * rédaction et le merge passaient.
+ * rédaction et le merge passaient. Un fichier seulement reformaté n'est pas
+ * réécrit (S738, `memeContenu`).
  */
 export function motsAjoutesPerimes(base: string, racine = '.'): string[] {
+  const depuis = git(racine, ['merge-base', base, 'HEAD']).trim()
   return git(racine, ['diff', '--name-only', '--diff-filter=AM', '--no-renames', `${base}...HEAD`, '--', 'curation/ia'])
     .split('\n')
     .filter((f) => /\/mot-du-mois-\d{4}-\d{2}\.json$/.test(f))
+    .filter((f) => !memeContenu(() => git(racine, ['show', `${depuis}:${f}`]), () => readFileSync(join(racine, f), 'utf8')))
     .flatMap((f) => validerMotDuMois(join(racine, f), 'redaction', racine).map((e) => `${f} : ${e}`))
 }
 

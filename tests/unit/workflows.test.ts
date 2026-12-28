@@ -1,4 +1,5 @@
 import { execFileSync } from 'node:child_process'
+import { createHash } from 'node:crypto'
 import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -377,6 +378,92 @@ describe('S722 (#277) : les empreintes partent avec la page', () => {
     const ecrites = ci.indexOf('npx tsx outils/empreintes.ts dist')
     expect(ecrites).toBeGreaterThan(-1)
     expect(ecrites).toBeLessThan(ci.indexOf('actions/upload-pages-artifact'))
+  })
+})
+
+describe('S736 (#277) : la page publiée porte son attestation de provenance', () => {
+  const ci = readFileSync('.github/workflows/ci.yml', 'utf8')
+  const job = (nom: string) => new RegExp(`\\n {2}${nom}:\\n([\\s\\S]*?)(?=\\n(?: {2}#.*\\n)* {2}[\\w-]+:\\n|$)`).exec(ci)?.[1] ?? ''
+  const attestation = job('attestation')
+  const etapes = attestation.split(/\n {6}- /).slice(1)
+  const script = (/\n {8}run: \|\n((?: {10}.*\n|\n)+)/.exec(attestation)?.[1] ?? '').replace(/^ {10}/gm, '')
+  const attestations = etapes.filter((e) => e.includes('uses: actions/attest-build-provenance@'))
+
+  it('CA1 : de main seulement, après la porte, avec les seuls droits d’attester', () => {
+    expect(attestation).toMatch(/^ {4}needs: porte$/m)
+    expect(attestation).toMatch(/^ {4}if: github\.ref == 'refs\/heads\/main' && github\.event_name != 'pull_request'$/m)
+    expect(/\n {4}permissions:\n((?: {6}.*\n)+)/.exec(attestation)?.[1]).toBe('      id-token: write\n      attestations: write\n')
+    expect(workflows.flatMap(({ texte }) => texte.match(/attestations: write/g) ?? [])).toHaveLength(1)
+  })
+
+  it('CA2 : rien du dépôt n’y tourne, et il lit l’artefact que Pages publie', () => {
+    expect(attestation).toContain('uses: actions/download-artifact@')
+    expect(attestation).toMatch(/^ {10}name: github-pages$/m)
+    expect(attestation).not.toMatch(/actions\/checkout|\b(npm|npx|node|tsx)\b/)
+    expect(etapes.filter((e) => /\n {8}run:/.test(e))).toHaveLength(1)
+    // Le nom par défaut : un autre nom ferait attester un autre artefact.
+    expect(job('porte')).not.toMatch(/name: github-pages/)
+  })
+
+  /** Joue le script sur un artefact jetable de `n` fichiers. */
+  const jouer = (n: number) => {
+    const d = mkdtempSync(join(tmpdir(), 's736-'))
+    try {
+      const site = join(d, 'source')
+      mkdirSync(join(site, 'brasseries/une brasserie'), { recursive: true })
+      mkdirSync(join(d, 'artifact'))
+      writeFileSync(join(site, 'brasseries/une brasserie/index.html'), 'a')
+      writeFileSync(join(site, '-tiret.txt'), 'b')
+      for (let i = 2; i < n; i++) writeFileSync(join(site, `f${String(i)}`), String(i))
+      execFileSync('tar', ['-cf', join(d, 'artifact/artifact.tar'), '-C', site, '.'])
+      let code = 0
+      try {
+        execFileSync('bash', ['-c', script], { cwd: d, stdio: 'pipe' })
+      } catch (e) {
+        code = (e as { status: number }).status
+      }
+      const lots = code === 0 ? readdirSync(join(d, 'lots')).sort() : []
+      const lignes = lots.map((l) => readFileSync(join(d, 'lots', l), 'utf8').trimEnd().split('\n'))
+      return { code, lots, lignes }
+    } finally {
+      rmSync(d, { recursive: true, force: true })
+    }
+  }
+  // `sha256sum`, `find -printf` : la CI (Linux) les a, Windows et macOS non.
+  const sousLinux = it.skipIf(process.platform !== 'linux')
+
+  sousLinux('CA3 : chaque fichier de l’artefact est dans un lot d’au plus 1000', () => {
+    const r = jouer(2500)
+    expect(r.code).toBe(0)
+    expect(r.lots).toEqual(['lot-0', 'lot-1', 'lot-2'])
+    expect(r.lignes.map((l) => l.length)).toEqual([1000, 1000, 500])
+    const tout = r.lignes.flat()
+    const empreinte = (c: string) => createHash('sha256').update(c).digest('hex')
+    expect(tout).toContain(`${empreinte('a')}  brasseries/une brasserie/index.html`)
+    expect(tout).toContain(`${empreinte('b')}  -tiret.txt`)
+    expect(new Set(tout).size).toBe(2500)
+  })
+
+  sousLinux('CA3 : au-delà de 4000 fichiers, le job échoue au lieu d’en oublier', () => {
+    expect(jouer(4001).code).not.toBe(0)
+  })
+
+  it('CA3 : un appel à l’action par lot possible', () => {
+    expect(attestations.map((e) => /subject-checksums: (\S+)/.exec(e)?.[1])).toEqual(['lots/lot-0', 'lots/lot-1', 'lots/lot-2', 'lots/lot-3'])
+    expect(attestations[0]).not.toMatch(/\n {8}if:/)
+    for (const i of [1, 2, 3]) expect(attestations[i]).toContain(`if: hashFiles('lots/lot-${String(i)}') != ''`)
+  })
+
+  it('CA4 : la publication n’attend pas l’attestation', () => {
+    expect(job('deploiement')).toMatch(/^ {4}needs: porte$/m)
+  })
+
+  it('CA5 : SECURITY.md dit comment vérifier, contre ci.yml sur main', () => {
+    const doc = readFileSync('SECURITY.md', 'utf8')
+    expect(doc).toContain('gh attestation verify')
+    expect(doc).toContain('--signer-workflow Opaland/Brewery-map/.github/workflows/ci.yml')
+    expect(doc).toContain('--source-ref refs/heads/main')
+    expect(doc).not.toContain('reste à faire')
   })
 })
 

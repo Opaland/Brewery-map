@@ -14,6 +14,8 @@ import {
   rattacher,
   type ElementOverpass,
 } from './osm-france'
+import { distanceKm } from './distance'
+import { auMemePoint } from './position-osm'
 import { normaliser } from './recherche'
 import type { Brasserie } from './schema'
 
@@ -27,6 +29,24 @@ export interface Candidate {
   signal: 'etiquette' | 'nom'
   /** Les étiquettes qui l'ont fait retenir, ou qui disent ce qu'est le lieu. */
   etiquettes: string
+  /**
+   * La fiche la plus proche, si elle est au même point (S738, #563) : sans
+   * doute la même brasserie sous un autre nom. Signalée, jamais retirée.
+   */
+  voisine?: { fiche: string; metres: number }
+}
+
+/**
+ * Le nom ne compte pas : ceux que `designeLaFiche` rapproche sont déjà sortis
+ * de la liste. Écartés : le même site web (les pubs d'une enseigne, à des
+ * kilomètres) et `memeBrasserieSurement` (5 km quel que soit le nom).
+ */
+function ficheAuMemePoint(p: { lat: number; lon: number }, fiches: readonly Brasserie[]): Candidate['voisine'] {
+  const [proche] = fiches
+    .filter((f) => auMemePoint(p, f))
+    .map((f) => ({ fiche: f.n, metres: Math.round(distanceKm(p, f) * 1000) }))
+    .sort((a, b) => a.metres - b.metres)
+  return proche
 }
 
 /** Des mots entiers : « Corbière » et « Autohaus Brass » ne disent pas la bière. */
@@ -67,7 +87,9 @@ export function candidatesMalEtiquetees(
     const point = { nom: b.nom, lat: b.lat, lon: b.lon }
     if (dejaDansLeFichier(point, connu.fiches) !== undefined) continue
     if (connu.couche.some((p) => designeLaFiche(p, { n: b.nom, lat: b.lat, lon: b.lon }))) continue
+    const voisine = ficheAuMemePoint(point, connu.fiches)
     liste.push({
+      ...(voisine === undefined ? {} : { voisine }),
       osm: b.osm,
       nom: b.nom,
       commune: r.commune,
@@ -84,20 +106,20 @@ export function candidatesMalEtiquetees(
 const cellule = (texte: string) => texte.replace(/\s+/g, ' ').replace(/[\\|[\]<>`*_]/g, '\\$&')
 
 export function compteRenduDesCandidates(liste: readonly Candidate[], { lot, base }: { lot: string; base: string }): string {
-  const section = (titre: string, signal: Candidate['signal']) => {
-    const lues = liste.filter((c) => c.signal === signal)
-    return [
-      `### ${titre} (${String(lues.length)})`,
-      '',
-      '| Nom (OSM) | Commune | Étiquettes | Objet |',
-      '|---|---|---|---|',
-      ...lues.map(
-        (c) =>
-          `| ${cellule(c.nom)} | ${cellule(c.commune)} (${c.dep})${c.deduite ? ', commune déduite' : ''} | ${cellule(c.etiquettes)} | [${c.osm}](https://www.openstreetmap.org/${c.osm}) |`,
-      ),
-      '',
-    ]
-  }
+  const section = (titre: string, lues: readonly Candidate[], avecFiche = false) => [
+    `### ${titre} (${String(lues.length)})`,
+    '',
+    `| Nom (OSM) | Commune | Étiquettes | ${avecFiche ? 'Fiche au même point | ' : ''}Objet |`,
+    `|---|---|---|---|${avecFiche ? '---|' : ''}`,
+    ...lues.map(
+      (c) =>
+        `| ${cellule(c.nom)} | ${cellule(c.commune)} (${c.dep})${c.deduite ? ', commune déduite' : ''} | ${cellule(c.etiquettes)} | ${
+          c.voisine === undefined ? '' : `${cellule(c.voisine.fiche)}, à ${String(c.voisine.metres)} m | `
+        }[${c.osm}](https://www.openstreetmap.org/${c.osm}) |`,
+    ),
+    '',
+  ]
+  const seules = liste.filter((c) => c.voisine === undefined)
   return [
     `# ${lot} — brasseries peut-être mal étiquetées dans OpenStreetMap`,
     '',
@@ -107,7 +129,8 @@ export function compteRenduDesCandidates(liste: readonly Candidate[], { lot, bas
     '',
     'Aucune n’est vérifiée, et aucune n’entre dans `data/` ni sur la carte sans la décision de Cédric. Une « commune déduite » près d’une frontière peut être à l’étranger.',
     '',
-    ...section('Une étiquette dit qu’on y brasse', 'etiquette'),
-    ...section('Le nom seul le dit', 'nom'),
+    ...section('Peut-être déjà une fiche, au même point', liste.filter((c) => c.voisine !== undefined), true),
+    ...section('Une étiquette dit qu’on y brasse', seules.filter((c) => c.signal === 'etiquette')),
+    ...section('Le nom seul le dit', seules.filter((c) => c.signal === 'nom')),
   ].join('\n')
 }

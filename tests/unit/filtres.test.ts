@@ -11,7 +11,7 @@ describe('« Consommer sur place seulement » (S368, demande de Cédric du 28/10
   })
 
   it('décocher la seule 4 est un filtre actif', () => {
-    expect(filtresActifs({ categories: [1, 2, 3, 0], favorisSeulement: false, sansOsm: false })).toEqual(['ce qu’on peut y faire (4 sur 5)'])
+    expect(filtresActifs({ categories: [1, 2, 3, 0], favorisSeulement: false, sansOsm: false })).toEqual(['sans « Consommer sur place seulement »'])
   })
 })
 

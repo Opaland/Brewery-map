@@ -74,9 +74,27 @@ describe('S729 (#60) : les brasseries mal étiquetées dans OSM', () => {
     expect(noms([lieu(3, brasse), lieu(3, brasse)])).toEqual(['La Cuve'])
   })
 
+  it('S738 CA4 : au même point qu’une fiche (50 m au plus), le lieu est signalé, pas retiré', () => {
+    // 0,0004° de latitude ≈ 44 m ; 0,0005° ≈ 56 m.
+    const lus = lister([
+      lieu(1, { name: 'BMC', microbrewery: 'yes' }, { lat: 45.6744, lon: 4.754 }),
+      lieu(2, { name: 'Atelier Zéphyr', microbrewery: 'yes' }, { lat: 45.6745, lon: 4.754 }),
+    ])
+    expect(lus.map((c) => [c.nom, c.voisine])).toEqual([
+      ['Atelier Zéphyr', undefined],
+      ['BMC', { fiche: 'Brasserie du Garon', metres: 44 }],
+    ])
+    const md = compteRenduDesCandidates(lus, { lot: 'veille-2027-01', base: '2027-01-02T00:00:00Z' })
+    expect(md).toContain('### Peut-être déjà une fiche, au même point (1)')
+    expect(md).toMatch(/\| BMC \|.*\| Brasserie du Garon, à 44 m \|/)
+    expect(md).toContain('### Une étiquette dit qu’on y brasse (1)')
+    expect(md.match(/\| BMC \|/g)).toHaveLength(1)
+  })
+
   it('CA3 : le compte rendu a sa section « Candidates », les deux signaux à part, sans casser le tableau', () => {
+    const loin = { lat: 45.7, lon: 4.754 }
     const md = compteRenduDesCandidates(
-      lister([lieu(1, { name: 'Le | [Comptoir](x)', microbrewery: 'yes' }), lieu(4, { name: 'Brasserie Zéphyr', shop: 'alcohol' })]),
+      lister([lieu(1, { name: 'Le | [Comptoir](x)', microbrewery: 'yes' }, loin), lieu(4, { name: 'Brasserie Zéphyr', shop: 'alcohol' }, loin)]),
       { lot: 'veille-2027-01', base: '2027-01-02T00:00:00Z' },
     )
     expect(md).toContain('## Candidates')

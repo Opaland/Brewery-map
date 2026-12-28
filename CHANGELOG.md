@@ -20,11 +20,14 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 
 #### Nouveauté feature
 
+- S739 : version 1.0.3, avec ses trois points.
 - S730 : version 1.0.1, avec ses trois points.
 - S724 : version 1.0.0 ; le pied de page la dit, avec ses trois points au clic.
 
 #### Nouveauté bug
 
+- S735 : le carnet n’est demandé qu’une fois au site à l’ouverture.
+- S737 : couleurs forcées, petit écran et phrases des filtres.
 - S734 : défiler aussitôt après un changement d'écran n'est plus défait.
 - S733 : au retour du carnet, la liste revient à la ligne près.
 - S750 : une nouvelle version s’annonce aussi sur l’application restée ouverte ou installée, et dans l’onglet voisin de celui qui l’a activée.
@@ -45,6 +48,8 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 
 #### Nouveauté technical enabler
 
+- S736 : les fichiers publiés portent une attestation de provenance.
+- S738 : mot du mois reformaté et doublons de la veille.
 - Les PR Dependabot vertes se mergent seules, puis la page se publie (S732).
 - S760 : version 1.0.2 ; les bibliothèques npm à jour (MapLibre 6.23, SDK Anthropic 1.25, Playwright 1.66, Vite 8.4).
 - S761 : `parse5` et `semver` à jour ; `npm audit` ne signale plus rien.
