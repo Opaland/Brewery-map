@@ -203,6 +203,15 @@ pourquoi.
   même si un autre outil le lit.
 
 ## Le dépôt et la CI
+- **Des agents en parallèle partagent le port des tests** (28/12, cinq lots) :
+  `tests/e2e/dist-a-jour.ts` et huit specs écrivent `localhost:4317` en dur,
+  et un serveur déjà lancé est réutilisé. Parade : une copie du dépôt par
+  agent (`git worktree`), sans commit ; l'intégration et la porte se font une
+  seule fois, dans la branche.
+- **Le proxy d'une session cloud refuse de supprimer une branche et de
+  pousser une étiquette** (28/12, erreur 403, API comme `git push`). Parade :
+  donner les commandes à Cédric, ne pas chercher d'autre voie. Le dépôt
+  supprime déjà la branche d'une PR au merge.
 
 - **Ne jamais mettre `git add` dans la même commande que `git commit`** : le
   crochet tourne avant la commande et la bloque entière (28/10).
