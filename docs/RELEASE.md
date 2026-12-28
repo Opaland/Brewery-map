@@ -17,16 +17,21 @@ précédente. Rien de mergé : pas de release.
 1. Choisir le numéro ; l'écrire dans `package.json`, `package-lock.json` et
    `src/core/releases.ts` (`tests/unit/releases.test.ts` les tient d'accord).
 2. Choisir trois points, dits simplement, vrais, traduits (`src/textes/en.ts`).
-3. Documentation : `CHANGELOG.md`, `docs/SPRINTS.md`, `docs/ETAT.md`, l'état
+3. Notes de la page « Releases » : `docs/releases/vX.Y.Z.md`, pour un
+   humain : « Application » puis « Moteur », et dessous « Nouvelles
+   possibilités », « Préparation de nouveautés », « Corrections »,
+   « Technique », chaque ligne avec ses tickets `(#n)`, sans numéro de sprint.
+4. Documentation : `CHANGELOG.md`, `docs/SPRINTS.md`, `docs/ETAT.md`, l'état
    de `CLAUDE.md`.
-4. Issues : fermer ce qui est fait ; pour ce qui l'est en partie, réécrire la
+5. Issues : fermer ce qui est fait ; pour ce qui l'est en partie, réécrire la
    description (ce qui reste) et les étiquettes.
-5. PR, CI verte, merge, sonde.
-6. Étiqueter le commit mergé : `git tag vX.Y.Z <sha> && git push origin vX.Y.Z`.
-7. Ménage : `git worktree prune`, retirer les worktrees finis ; lister les
+6. PR, CI verte, merge, sonde.
+7. L'étiquette `vX.Y.Z` : la CI la pose sur `main` après la sonde (job
+   `etiquette`, S731). La CI publie aussi la Release avec ses notes. Vérifier
+   qu'elles y sont.
+8. Ménage : `git worktree prune`, retirer les worktrees finis ; lister les
    branches dont la PR est mergée au même commit. Une branche sans PR, ou
    dont la PR n'est pas mergée, ne se supprime pas sans Cédric.
 
 Dans une session cloud, le proxy refuse de supprimer une branche par l'API
-(vu le 28/12) : la liste va à Cédric. Il refuse de même de pousser une étiquette :
-Cédric la pose depuis son poste.
+(vu le 28/12) : la liste va à Cédric.

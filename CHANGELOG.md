@@ -25,6 +25,7 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 
 #### Nouveauté bug
 
+- S750 : une nouvelle version s’annonce aussi sur l’application restée ouverte ou installée, et dans l’onglet voisin de celui qui l’a activée.
 - S727 : sans point de départ, la touche Entrée propose la ville même quand une brasserie en porte le nom ; « Aix » ne présélectionne plus la Corrèze.
 - S726 : la liste renvoie à la fiche devant des horaires muets ; « Mon carnet » rappelle une position approximative ; « avance », le double toucher et les avis sur les favoris ne gênent plus.
 - S725 : sur ordinateur, la liste des communes tient dans une fenêtre basse, les filtres et la carte descendent jusqu'en bas, « Y aller » ne propose plus l'application d'Android.
@@ -33,12 +34,19 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 
 - S728 : les pages par département donnent aux moteurs l’adresse en champs, le téléphone, le site et les horaires établis ; le nom d’une brasserie s’y touche sur 44 px.
 
+#### Nouveauté technical enabler
+
+- S752 : `llms.txt` indique les données ouvertes aux assistants.
+- S751 : le manifeste dit son identité et montre trois captures à l’installation.
+
 ### Moteur
 
 #### Nouveauté technical enabler
 
 - Les PR Dependabot vertes se mergent seules, puis la page se publie (S732).
 - Quinze dépendances montées d'une version mineure ou d'un correctif (S732).
+- S752 : skills `publier`, `release`, `verifier-pwa` et agent `verificateur-de-pwa`.
+- S731 : la CI pose l'étiquette de version sur `main`, après la sonde, et publie ses notes dans la page « Releases ».
 - S729 : la veille liste les brasseries peut-être mal étiquetées dans OpenStreetMap ; un mot du mois périmé ne passe plus la CI de sa PR.
 - S723 : relance de la Charente, sans nouvelle fiche.
 
