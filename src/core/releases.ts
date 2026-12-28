@@ -17,7 +17,7 @@ export const RELEASES: readonly [Release, ...Release[]] = [
     date: '2026-12-28',
     points: [
       'Au retour du carnet, la liste revient où vous l’aviez laissée.',
-      'Sur un petit écran, le bouton qui élargit la recherche se touche sans faire défiler.',
+      'Quand rien n’est à portée, le bouton qui élargit la recherche passe avant les explications.',
       'Après « Tout afficher », la page dit que vos favoris, visites et notes sont gardés.',
     ],
   },

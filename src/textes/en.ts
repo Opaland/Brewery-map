@@ -133,7 +133,7 @@ export const EN: Readonly<Record<string, string>> = {
   "Brasseries arrivées, fermées ou déménagées, mois par mois et par région": "Breweries added, closed or moved, by month and region (in French)",
   "Version {version}": "Version {version}",
   "Au retour du carnet, la liste revient où vous l’aviez laissée.": "Coming back from your logbook, the list returns to where you left it.",
-  "Sur un petit écran, le bouton qui élargit la recherche se touche sans faire défiler.": "On a small screen, the button that widens the search can be tapped without scrolling.",
+  "Quand rien n’est à portée, le bouton qui élargit la recherche passe avant les explications.": "When nothing is within reach, the button that widens the search comes before the explanations.",
   "Après « Tout afficher », la page dit que vos favoris, visites et notes sont gardés.": "After “Show all”, the page says your favourites, visits and notes are kept.",
   "Sans point de départ, une ville cachée par le nom d’une brasserie se propose à la touche Entrée.": "With no starting point, a town hidden behind a brewery name is offered when you press Enter.",
   "La carte utilise une version plus récente de son moteur, MapLibre.": "The map uses a newer version of its engine, MapLibre.",

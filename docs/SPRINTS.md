@@ -3937,3 +3937,7 @@ Un mot du mois au contenu inchangé n'est plus rejugé ; la liste des brasseries
 ## S739 — Version 1.0.3 *(28/12)*
 
 La release du soir : les corrections de S733 à S738.
+
+## S761 — Le contrôle de nuit des dépendances repasse au vert *(28/12)*
+
+`parse5` et `semver`, deux dépendances de développement, mises à jour dans le verrou. Rien de livré ne change.
