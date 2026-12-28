@@ -3888,3 +3888,7 @@ Les corrections de S725 à S729, et une PR par routine.
 
 Sur `main`, après la sonde, le job `etiquette` pose les `vX.Y.Z` qui manquent, chacune sur le commit qui a porté le numéro en premier.
 Elle publie aussi la Release de chaque version avec `docs/releases/vX.Y.Z.md` : l'application à part du moteur, les tickets par type.
+
+## S760 — Les dépendances à jour, les branches rangées *(28/12)*
+
+La mise à jour groupée de Dependabot (#561) entre avec ses quatre corrections de lint et de types ; version 1.0.2. `docs/AUDIT-VIRAGE-2026-12-26.md`, resté sur une branche fermée en doublon, rejoint `main`.

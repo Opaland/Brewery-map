@@ -13,6 +13,15 @@ export interface Release {
 
 export const RELEASES: readonly [Release, ...Release[]] = [
   {
+    version: '1.0.2',
+    date: '2026-12-28',
+    points: [
+      'La carte utilise une version plus récente de son moteur, MapLibre.',
+      'Les polices et la liste officielle des départements sont mises à jour.',
+      'Les outils qui construisent et vérifient l’application sont à jour.',
+    ],
+  },
+  {
     version: '1.0.1',
     date: '2026-12-28',
     points: [

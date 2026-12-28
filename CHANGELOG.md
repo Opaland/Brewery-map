@@ -37,6 +37,7 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 
 #### Nouveauté technical enabler
 
+- S760 : version 1.0.2 ; les bibliothèques npm à jour (MapLibre 6.23, SDK Anthropic 1.25, Playwright 1.66, Vite 8.4).
 - S731 : la CI pose l'étiquette de version sur `main`, après la sonde, et publie ses notes dans la page « Releases ».
 - S729 : la veille liste les brasseries peut-être mal étiquetées dans OpenStreetMap ; un mot du mois périmé ne passe plus la CI de sa PR.
 - S723 : relance de la Charente, sans nouvelle fiche.

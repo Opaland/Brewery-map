@@ -736,7 +736,7 @@ export function horairesSurLaPage(bloc: Readonly<Record<string, unknown>>, page:
   // « Fermé en janvier » ne dit pas « du 1er février au 31 décembre » : la
   // borne d'une saison se déduit de la fermeture contiguë, si la page dit
   // cette fermeture (S558).
-  const fermetures = autres.filter((x) => x.nature === bloc.nature).flatMap((x) => fermetureDatee(x as Parameters<typeof fermetureDatee>[0]) ?? [])
+  const fermetures = autres.filter((x) => x.nature === bloc.nature).flatMap((x) => fermetureDatee(x) ?? [])
   const lues = fermetures.filter((f) => moisSurLaPage(f.du, texte) && moisSurLaPage(f.au, texte))
   const duDit = (du: string) => moisSurLaPage(du, texte) || lues.some((f) => seSuivent(f.au, du))
   const auDit = (au: string) => moisSurLaPage(au, texte) || lues.some((f) => seSuivent(au, f.du))

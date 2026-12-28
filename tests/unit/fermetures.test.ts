@@ -23,7 +23,7 @@ const fiche = (horaires: H) => ({ ...LIGNES_REELLES[0], id: 'x', note: 'Une note
 
 describe('une fermeture datée (S558, #302)', () => {
   it('se reconnaît à ses sept jours fermés et à sa période', () => {
-    expect(fermetureDatee(janvier as unknown as H[number])).toEqual({ du: '01-01', au: '01-31' })
+    expect(fermetureDatee(janvier)).toEqual({ du: '01-01', au: '01-31' })
     expect(fermetureDatee(reste as unknown as H[number])).toBeUndefined()
     expect(fermetureDatee({ ...janvier, dim: undefined })).toBeUndefined()
     // Fermée toute l'année sans période : ce n'est pas une fermeture datée.
