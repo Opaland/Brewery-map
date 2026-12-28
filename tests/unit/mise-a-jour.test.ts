@@ -141,6 +141,20 @@ describe('chercher une nouvelle version sans rechargement (S750)', () => {
     expect(n.annonces).toHaveBeenCalledOnce()
   })
 
+  // Vu sous WebKit le 28/12 : à la première visite, « installed » arrive quand
+  // le travailleur contrôle déjà la page, et `waiting` le montre encore.
+  it('première visite sous WebKit : « installed » en retard n’annonce rien', () => {
+    const n = navigateur({ controleur: null })
+    const premier = Object.assign(new EventTarget(), { state: 'installing' })
+    n.reg.installing = premier
+    n.surveiller()
+    n.sw.controller = premier
+    n.reg.waiting = premier
+    premier.state = 'installed'
+    premier.dispatchEvent(new Event('statechange'))
+    expect(n.annonces).not.toHaveBeenCalled()
+  })
+
   it('un autre onglet active la version : on l’annonce, sans recharger', () => {
     const n = navigateur()
     n.surveiller()
