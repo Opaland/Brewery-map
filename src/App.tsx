@@ -480,9 +480,16 @@ export function App({
   useLayoutEffect(() => {
     if (ecranPeint.current === ecran) return
     ecranPeint.current = ecran
-    window.scrollTo(0, defilements.current[ecran])
+    const voulu = defilements.current[ecran]
+    window.scrollTo(0, voulu)
     if (!focusApresEcran.current) return
     focusApresEcran.current = false
+    // Retour par la barre ou le geste, pas vers une fiche : le reste d'un
+    // défilement animé (la fiche qui arrivait) peut encore ajouter un pas,
+    // 18 px vus sur la CI. Reposé à l'image suivante (S733).
+    requestAnimationFrame(() => {
+      if (ecranPeint.current === ecran) window.scrollTo(0, voulu)
+    })
     const id = ecran === 'liste' ? 'titre-liste' : ecran === 'carte' ? 'titre-carte' : 'titre-carnet'
     document.getElementById(id)?.focus({ preventScroll: true })
   }, [ecran])

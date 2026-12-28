@@ -581,6 +581,30 @@ test('CA4 : « Revenir au carnet » ramène au carnet, et la liste est restée t
   await expect.poll(() => page.url()).toBe('about:blank')
 })
 
+test('CA4 : un pas de défilement en retard ne déplace pas la liste rendue (S733)', async ({ page }) => {
+  await listeFiltree(page)
+  const quittee = await quitterLoin(page)
+  await page.getByTestId('carnet-voir').click()
+  await expect(page.getByTestId('fiche')).toBeVisible()
+  await page.getByTestId('revenir-carnet').click()
+  await expect(page.locator('#titre-carnet')).toBeFocused()
+  // Le pas vu sur la CI (682 au lieu de 700), rejoué à coup sûr : juste après la
+  // pose, comme le reste d'un défilement animé, la page remonte de 18 px.
+  await page.evaluate((y) => {
+    const vrai = window.scrollTo.bind(window)
+    let fait = false
+    window.scrollTo = ((x: number, haut: number) => {
+      vrai(x, haut)
+      if (fait || haut !== y) return
+      fait = true
+      queueMicrotask(() => { vrai(0, y - 18) })
+    }) as typeof window.scrollTo
+  }, quittee)
+  await page.goBack()
+  await expect(page.getByTestId('ecran-liste')).toHaveAttribute('aria-current', 'page')
+  await expect.poll(() => page.evaluate(() => Math.round(window.scrollY))).toBe(quittee)
+})
+
 for (const [geste, id] of [
   ['« Voir toute la liste »', 'rendre-la-liste'],
   ['« Liste » dans la barre', 'ecran-liste'],
