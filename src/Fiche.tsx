@@ -196,7 +196,12 @@ export function Provenance({ brasserie, sansConfiance = false }: { brasserie: Br
               // de phrase qui ne dit qu'un trou (revue Marie S308).
               const datees = g.lectures.filter((l) => l.date !== undefined)
               const dates = new Set(datees.map((l) => l.date))
-              const lien = <LienExterne href={g.url}>{g.hote}</LienExterne>
+              const lien = (
+                <>
+                  <LienExterne href={g.url}>{g.hote}</LienExterne>
+                  {g.office === true && t(' (office de tourisme)')}
+                </>
+              )
               // Une seule date pour tout ce qui a été lu sur ce site : dite une
               // fois. Sinon, chaque lecture, avec sa date si elle en a une ;
               // une lecture sans date n'en reçoit pas d'une autre (revue adverse S312).
@@ -434,7 +439,9 @@ export function Fiche({
           sans liste d'offices à tenir (S560, #257, Bernard). */}
       {origine !== undefined && (
         <p className="fiche-aide" data-testid="origine-du-numero">
-          {t('Numéro lu sur {hote}.', { hote: origine })}
+          {brasserie.contact?.officeDeTourisme === true
+            ? t('Numéro lu sur {hote}, un office de tourisme.', { hote: origine })
+            : t('Numéro lu sur {hote}.', { hote: origine })}
         </p>
       )}
       <EnBref brasserie={brasserie} sansCategorie />

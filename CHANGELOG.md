@@ -22,6 +22,10 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 
 - S764 : « blonde Lyon » ou « ipa Ardèche » : le type et le lieu en un geste.
 - S740 : trois brasseries de plus en Charente-Maritime.
+- S742 : bar fermé et boutique, la fiche dit les deux.
+- S743, S744 : le titre des ouvertes dit « accueil ou vente » ; les jours fériés sont annoncés.
+- S745 : un numéro lu sur un office de tourisme le dit (27 fiches).
+- S747 : le point de 3 Mâts (Strasbourg), en liquidation, retiré de la carte.
 - S741 : les trois zones dès 900 px de large sur ordinateur.
 - S739 : version 1.0.3, avec ses trois points.
 - S730 : version 1.0.1, avec ses trois points.
@@ -53,6 +57,7 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 
 #### Nouveauté technical enabler
 
+- S746 : la veille des brasseries mal étiquetées ne montre que les nouvelles.
 - S736 : les fichiers publiés portent une attestation de provenance.
 - S738 : mot du mois reformaté et doublons de la veille.
 - Les PR Dependabot vertes se mergent seules, puis la page se publie (S732).

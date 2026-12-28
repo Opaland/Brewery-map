@@ -121,7 +121,7 @@ test('CA6 : avec un moment, un titre par groupe non vide, avec son nombre et le 
   const liste = page.getByTestId('liste')
   // De vrais titres pour le lecteur d'écran, dans l'ordre de lecture.
   const titres = liste.getByRole('heading', { level: 3 }).filter({ hasText: /\(\d+\)$/ })
-  await expect(titres).toHaveText([/^Ouvertes samedi 24 octobre \(\d+\)$/, /^Horaires inconnus pour ce moment \(\d+\)$/, /^À confirmer \(\d+\)$/])
+  await expect(titres).toHaveText([/^Ouvertes samedi 24 octobre, accueil ou vente \(\d+\)$/, /^Horaires inconnus pour ce moment \(\d+\)$/, /^À confirmer \(\d+\)$/])
   // L'ordre, dit à qui ne voit pas les distances : il ne vaut que dans chaque groupe (Inès).
   await expect(page.getByTestId('liste-ordre')).toHaveText('Dans chaque groupe, de la plus proche à la plus lointaine.')
   expect(
@@ -154,7 +154,7 @@ test('CA6 : avec un moment, un titre par groupe non vide, avec son nombre et le 
 
   // Dimanche : le jour change dans le titre. Ce soir, maintenant : sans date.
   await page.getByTestId('moment-dim').check()
-  await expect(page.getByTestId('groupe-ouvertes')).toHaveText(/^Ouvertes dimanche 25 octobre \(\d+\)$/)
+  await expect(page.getByTestId('groupe-ouvertes')).toHaveText(/^Ouvertes dimanche 25 octobre, accueil ou vente \(\d+\)$/)
   // Un groupe vide n'a pas de titre : une fiche sans horaires seule ne laisse que le sien.
   await page.getByTestId('recherche').fill('bière des loups')
   await expect(liste.getByRole('heading', { level: 3 })).toHaveText([/^Horaires inconnus pour ce moment \(1\)$/])
@@ -307,7 +307,7 @@ test('« Maintenant » : les ouvertes à cette heure en tête, une fiche sans ho
   await ouvrir(page, SAMEDI_16H)
   await page.getByTestId('moment-maintenant').check()
   await expect(page.getByTestId('plus-de-filtres-resume')).toContainText('1 filtre actif : quand : maintenant')
-  await expect(page.getByTestId('groupe-ouvertes')).toHaveText(/^Ouvertes maintenant \(\d+\)$/)
+  await expect(page.getByTestId('groupe-ouvertes')).toHaveText(/^Ouvertes maintenant, accueil ou vente \(\d+\)$/)
   await expect(page.getByTestId('compte-moment')).toHaveText(/^, dont \d+ ouvertes maintenant(, et \d+ à confirmer qui annoncent? ouvrir)?$/)
   // Chaque ligne du premier groupe dit qu'elle est ouverte : le juge et la ligne lisent la même règle.
   const ouvertes = lignesDu(page, 'groupe-ouvertes')
@@ -389,6 +389,8 @@ test('CA9 : Annecy, « Boire sur place », « Samedi » : La Rochoise n’est pa
   await expect(rochoise.getByTestId('ligne-ouvert')).toHaveText('Samedi, vente : 10 h – 12 h 30, 13 h 30 – 19 h, sous réserve')
   await expect.poll(() => peint(rochoise)).toBe(true)
   expect(await lignesDu(page, 'groupe-ouvertes').count()).toBeLessThan(avant)
+  // S743 : ici tout le groupe est jugé sur l'accueil, le titre ne dit pas « vente ».
+  await expect(page.getByTestId('groupe-ouvertes')).toHaveText(/^Ouvertes samedi 24 octobre \(\d+\)$/)
   // Les fiches sans horaires ne sont pas retirées (S70 les écartait toutes) : elles sont sous le même titre.
   const sansHoraires = lignesDu(page, 'groupe-inconnus').filter({ hasNot: page.getByTestId('ligne-ouvert') })
   expect(await sansHoraires.count()).toBeGreaterThan(0)
@@ -466,7 +468,7 @@ test.describe('en anglais', () => {
     await ouvrir(page, LUNDI_MIDI)
     await expect(page.getByRole('group', { name: 'When?' }).locator('label')).toHaveText(['Any time', 'Now', 'Tonight', 'Saturday', 'Sunday'])
     await page.getByTestId('moment-sam').check()
-    await expect(page.getByTestId('groupe-ouvertes')).toHaveText(/^Open on Saturday 24 October \(\d+\)$/)
+    await expect(page.getByTestId('groupe-ouvertes')).toHaveText(/^Open on Saturday 24 October, visits or sales \(\d+\)$/)
     await expect(page.getByTestId('groupe-inconnus')).toHaveText(/^Hours unknown for this time \(\d+\)$/)
     await expect(page.getByTestId('compte-moment')).toHaveText(/^, \d+ of them open on Saturday(, and \d+ to be confirmed that lists? opening hours)?$/)
     await expect(page.getByTestId('plus-de-filtres-resume')).toContainText('when: on Saturday')

@@ -149,6 +149,7 @@ n'a que ce bloc compte toujours comme sans horaires.
   "tel": "04 72 50 88 53",
   "site": "https://…",
   "untappd": "https://untappd.com/…",
+  "officeDeTourisme": true,
   "source": "https://… (la page où tout cela a été lu)",
   "verifieLe": "2026-10-15"
 }
@@ -160,6 +161,11 @@ n'a que ce bloc compte toujours comme sans horaires.
   « Appeler » (`tel:+33…`). Seul un numéro que la brasserie publie pour ses
   clients y entre ; quand une page en affiche plusieurs, on retient celui du
   lieu d'accueil et on le dit.
+- `officeDeTourisme` (S745, #257) : facultatif, `true` seulement, avec un
+  `tel`. La page `source` est celle d'un office de tourisme ou d'un organisme
+  public du tourisme (comité, agence) ; la fiche et sa page le disent après le
+  nom du site. Posé après lecture de la page ou de ses mentions légales,
+  jamais déduit du nom de domaine.
 - `untappd` : une page d'untappd.com, rien d'autre. On lie, on ne recopie ni
   notes ni avis.
 - Absent : la fiche le dit une fois, en tête, avec le reste de ce qui

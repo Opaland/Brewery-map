@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import type { CommuneFrance, Rectangle } from '../../src/core/communes'
-import { candidatesMalEtiquetees, compteRenduDesCandidates } from '../../src/core/mal-etiquetees'
+import { candidatesMalEtiquetees, compteRenduDesCandidates, passageDeVeille } from '../../src/core/mal-etiquetees'
 import type { ElementOverpass } from '../../src/core/osm-france'
 import { OSM_ECARTES } from '../../src/core/osm-france'
 import type { Brasserie } from '../../src/core/schema'
@@ -106,9 +106,58 @@ describe('S729 (#60) : les brasseries mal étiquetées dans OSM', () => {
 
   it('CA3 : l’outil n’écrit que dans curation/, n’écrase rien, et la veille le lance', () => {
     const outil = readFileSync('outils/mal-etiquetees.ts', 'utf8')
-    expect(outil.match(/writeFileSync\([^,]+,/g)).toEqual(['writeFileSync(sortie,'])
+    expect(outil.match(/writeFileSync\([^,]+,/g)).toEqual(['writeFileSync(sortie,', 'writeFileSync(TOUTES,', 'writeFileSync(MEMOIRE,'])
+    expect(outil).toContain("const TOUTES = 'curation/mal-etiquetees/toutes.md'")
+    expect(outil).toContain("const MEMOIRE = 'curation/mal-etiquetees/montrees.json'")
     expect(outil).toContain('const sortie = `curation/${lot}-candidates.md`')
     expect(outil).toContain('existsSync(sortie)')
-    expect(readFileSync('.claude/skills/veille/SKILL.md', 'utf8')).toContain('npx tsx outils/mal-etiquetees.ts')
+    const veille = readFileSync('.claude/skills/veille/SKILL.md', 'utf8')
+    expect(veille).toContain('npx tsx outils/mal-etiquetees.ts')
+    expect(veille).toContain('curation/mal-etiquetees/toutes.md')
+    expect(veille).toContain('curation/mal-etiquetees/montrees.json')
+  })
+})
+
+describe('S746 (#563) : la veille ne montre que les lignes jamais montrées', () => {
+  const ailleurs = { lat: 45.7, lon: 4.754 }
+  const brasse = (id: number, name: string) => lieu(id, { name, microbrewery: 'yes' }, ailleurs)
+  const passage = (elements: ElementOverpass[], memoire: string | undefined) =>
+    passageDeVeille(lister(elements), memoire, { lot: 'veille-2027-02', base: '2027-02-02T00:00:00Z', toutes: 'curation/x/toutes.md' })
+
+  it('CA1 : sans mémoire tout est montré ; ensuite, seuls les objets nouveaux', () => {
+    const premier = passage([brasse(1, 'Zéphyr'), brasse(2, 'Mistral')], undefined)
+    expect(premier.nouvelles).toBe(2)
+    expect(premier.compteRendu).toContain('| Zéphyr |')
+
+    const second = passage([brasse(1, 'Zéphyr renommé'), brasse(2, 'Mistral'), brasse(3, 'Autan')], premier.memoire)
+    expect(second.nouvelles).toBe(1)
+    expect(second.compteRendu).toContain('| Autan |')
+    expect(second.compteRendu).not.toContain('Zéphyr')
+    expect(second.compteRendu).not.toContain('| Mistral |')
+  })
+
+  it('CA2 : la liste complète garde les déjà montrés, et le compte rendu la nomme avec les deux nombres', () => {
+    const premier = passage([brasse(1, 'Zéphyr')], undefined)
+    const second = passage([brasse(1, 'Zéphyr'), brasse(3, 'Autan')], premier.memoire)
+    expect(second.complete).toContain('| Zéphyr |')
+    expect(second.complete).toContain('| Autan |')
+    expect(second.complete).toContain('liste complète')
+    expect(second.compteRendu).toContain('1 nouvelle sur 2')
+    expect(second.compteRendu).toContain('curation/x/toutes.md')
+  })
+
+  it('CA3 : un lieu absent d’un passage n’est pas remontré ; la mémoire est triée, un objet par ligne', () => {
+    const premier = passage([brasse(2, 'Mistral'), brasse(1, 'Zéphyr')], undefined)
+    const vide = passage([], premier.memoire)
+    expect(vide.nouvelles).toBe(0)
+    expect(vide.memoire).toBe(premier.memoire)
+    expect(passage([brasse(1, 'Zéphyr')], vide.memoire).nouvelles).toBe(0)
+    expect(premier.memoire).toBe('{\n "montrees": [\n  "node/1",\n  "node/2"\n ]\n}\n')
+  })
+
+  it('CA4 : une mémoire illisible arrête tout au lieu de passer pour vide', () => {
+    for (const memoire of ['', '{', '{}', '{"montrees":"node/1"}', '{"montrees":["1"]}']) {
+      expect(() => passage([brasse(1, 'Zéphyr')], memoire), memoire).toThrow()
+    }
   })
 })

@@ -43,17 +43,16 @@ est dans `docs/SPRINTS.md` (un paragraphe par sprint), `CHANGELOG.md`,
 - Lancer à la main : `grilles-horaires.yml` (17 fiches prêtes),
   `relecture-ia.yml` (catégories et bières), le mot du mois.
 - Déclarer le plan du site (`sitemap.xml`) dans la Search Console.
-- Une adresse de contact hors GitHub (#38) ; le logo (#340) ; dire qu'un
-  numéro vient d'un office (#257) ; les deux brasseries du Territoire de
+- Une adresse de contact hors GitHub (#38) ; le logo (#340) ;
+  les deux brasseries du Territoire de
   Belfort (#308) ; Paname (#400) ; les essais d'agents (#216).
 - Envoyer (ou jeter) le brouillon de courriel pour Projet Amertume ; les trois
   questions de `docs/ETUDE-NETATMO.md` ; la liste `curation/A-MONTRER.md` ;
   garder ou non les deux portables lus sur un office (Flavigny, La
   Bistraille).
 - Dérouler `docs/LIVRAISON.md` sur un vrai téléphone (#58).
-- Ce que disent « ouvert » et « sous réserve » (questions de #551 et #552) ;
-  les retraits (3 Mâts #447, doublon Sagesse / Dam Bière).
-- Réunir les champs de la commune et de la recherche en un seul (#344) ?
+- Quelles remarques d'horaires donnent « sous réserve » (#552, mesure
+  publiée) ; le retrait du doublon Sagesse / Dam Bière.
 - Les questions marquées « Question à Cédric » dans `BACKLOG.md`.
 
 **Suites**

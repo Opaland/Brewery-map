@@ -4,6 +4,7 @@
  * lu d'autre, en **candidates** pour la veille : jamais une fiche, jamais un
  * point de la carte.
  */
+import { z } from './zod'
 import type { CommuneFrance, Rectangle } from './communes'
 import {
   dejaDansLeFichier,
@@ -105,7 +106,14 @@ export function candidatesMalEtiquetees(
 /** Ce qu'OSM écrit est une donnée : rien ne doit y ouvrir un lien ni casser le tableau. */
 const cellule = (texte: string) => texte.replace(/\s+/g, ' ').replace(/[\\|[\]<>`*_]/g, '\\$&')
 
-export function compteRenduDesCandidates(liste: readonly Candidate[], { lot, base }: { lot: string; base: string }): string {
+/**
+ * `portee` dit ce que le tableau contient (S746) : la phrase en tête du
+ * compte rendu, et le titre de la liste complète.
+ */
+export function compteRenduDesCandidates(
+  liste: readonly Candidate[],
+  { lot, base, portee }: { lot: string; base: string; portee?: { titre?: string; phrase: string } },
+): string {
   const section = (titre: string, lues: readonly Candidate[], avecFiche = false) => [
     `### ${titre} (${String(lues.length)})`,
     '',
@@ -121,16 +129,50 @@ export function compteRenduDesCandidates(liste: readonly Candidate[], { lot, bas
   ]
   const seules = liste.filter((c) => c.voisine === undefined)
   return [
-    `# ${lot} — brasseries peut-être mal étiquetées dans OpenStreetMap`,
+    `# ${lot} — brasseries peut-être mal étiquetées dans OpenStreetMap${portee?.titre === undefined ? '' : `, ${portee.titre}`}`,
     '',
     `Base OpenStreetMap du ${base}, sans \`craft=brewery\` (\`outils/mal-etiquetees.ts\`, S729).`,
     '',
     '## Candidates',
     '',
+    ...(portee === undefined ? [] : [portee.phrase, '']),
     'Aucune n’est vérifiée, et aucune n’entre dans `data/` ni sur la carte sans la décision de Cédric. Une « commune déduite » près d’une frontière peut être à l’étranger.',
     '',
     ...section('Peut-être déjà une fiche, au même point', liste.filter((c) => c.voisine !== undefined), true),
     ...section('Une étiquette dit qu’on y brasse', seules.filter((c) => c.signal === 'etiquette')),
     ...section('Le nom seul le dit', seules.filter((c) => c.signal === 'nom')),
   ].join('\n')
+}
+
+const memoireSchema = z.object({ montrees: z.array(z.string().regex(/^(node|way|relation)\/\d+$/)) })
+
+/**
+ * Un passage de la veille (S746, #563, « les nouvelles seules ») : le compte
+ * rendu ne porte que les objets jamais montrés, la liste complète va à part, et
+ * la mémoire ne perd rien. `memoire` est le texte du fichier, absent au premier
+ * passage ; illisible, il lève : le prendre pour vide l'écraserait.
+ */
+export function passageDeVeille(
+  liste: readonly Candidate[],
+  memoire: string | undefined,
+  { lot, base, toutes }: { lot: string; base: string; toutes: string },
+): { nouvelles: number; compteRendu: string; complete: string; memoire: string } {
+  const montrees = new Set(memoire === undefined ? [] : memoireSchema.parse(JSON.parse(memoire)).montrees)
+  const nouvelles = liste.filter((c) => !montrees.has(c.osm))
+  const combien = `${String(nouvelles.length)} nouvelle${nouvelles.length > 1 ? 's' : ''} sur ${String(liste.length)}`
+  for (const c of liste) montrees.add(c.osm)
+  return {
+    nouvelles: nouvelles.length,
+    compteRendu: compteRenduDesCandidates(nouvelles, {
+      lot,
+      base,
+      portee: { phrase: `Seulement les lieux jamais montrés : ${combien}. La liste complète est dans \`${toutes}\`.` },
+    }),
+    complete: compteRenduDesCandidates(liste, {
+      lot,
+      base,
+      portee: { titre: 'liste complète', phrase: `Tous les lieux de ce passage, déjà montrés compris : ${combien}.` },
+    }),
+    memoire: `${JSON.stringify({ montrees: [...montrees].sort() }, null, 1)}\n`,
+  }
 }

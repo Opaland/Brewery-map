@@ -8,7 +8,7 @@ import { etatDeLaLigne } from './core/horaires'
 import { renvoiALaFiche } from './core/etat-du-carnet'
 import { idFiche, libelleVerification } from './core/fiche'
 import { noteCitee, noteDeLigne } from './core/osm-france'
-import { GROUPES, titreDuGroupe, type Groupe, type Moment, type Resultat } from './core/recherche'
+import { GROUPES, phraseFerieDuGroupe, titreDuGroupe, type Groupe, type Moment, type Resultat } from './core/recherche'
 import type { Visite } from './core/preferences'
 import type { Brasserie } from './core/schema'
 import { useMinute } from './crochets'
@@ -295,11 +295,17 @@ export function Liste({
         const lignes = resultats.filter((r) => r.groupe === groupe)
         if (lignes.length === 0) return null
         const id = `titre-${TESTID_GROUPE[groupe]}`
+        const ferie = groupe === 'ouvertes' ? phraseFerieDuGroupe(moment, lignes) : undefined
         return (
           <section key={groupe} className="liste-groupe">
             <h3 id={id} className="liste-groupe-titre" data-testid={TESTID_GROUPE[groupe]}>
-              {titreDuGroupe(groupe, moment)} <span className="liste-groupe-nombre">({lignes.length})</span>
+              {titreDuGroupe(groupe, moment, lignes)} <span className="liste-groupe-nombre">({lignes.length})</span>
             </h3>
+            {ferie !== undefined && (
+              <p className="fiche-aide" data-testid="groupe-ferie">
+                {ferie}
+              </p>
+            )}
             <ol className="liste" aria-labelledby={id}>
               {lignes.map(ligne)}
             </ol>

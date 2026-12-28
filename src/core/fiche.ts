@@ -183,6 +183,8 @@ export interface LecturesDUnSite {
   hote: string
   url: string
   lectures: Lecture[]
+  /** Le numéro a été lu sur ce site, et c'est celui d'un office de tourisme (S745, #257). */
+  office?: true
 }
 
 /**
@@ -203,6 +205,7 @@ export function lecturesDeLaFiche(b: Pick<Brasserie, 'src' | 'verifieLe' | 'cont
       groupe = { hote, url: l.url, lectures: [] }
       groupes.push(groupe)
     }
+    if (l.quoi === 'coordonnees' && b.contact?.officeDeTourisme === true) groupe.office = true
     // Deux blocs d'horaires lus le même jour sur le même site : une lecture.
     if (groupe.lectures.some((x) => x.quoi === l.quoi && x.date === l.date)) continue
     groupe.lectures.push(l.date === undefined ? { quoi: l.quoi, url: l.url } : { quoi: l.quoi, url: l.url, date: l.date })
