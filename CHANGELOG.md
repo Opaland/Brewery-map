@@ -20,6 +20,7 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 
 #### Nouveauté feature
 
+- S764 : « blonde Lyon » ou « ipa Ardèche » : le type et le lieu en un geste.
 - S740 : trois brasseries de plus en Charente-Maritime.
 - S742 : bar fermé et boutique, la fiche dit les deux.
 - S743, S744 : le titre des ouvertes dit « accueil ou vente » ; les jours fériés sont annoncés.
