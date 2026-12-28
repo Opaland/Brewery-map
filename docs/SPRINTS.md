@@ -3883,3 +3883,8 @@ La liste renvoie à la fiche devant une grille muette, le carnet redit la préci
 ## S730 — Version 1.0.1 *(28/12)*
 
 Les corrections de S725 à S729, et une PR par routine.
+
+## S731 — La CI pose l'étiquette de version et ses notes *(28/12)*
+
+Sur `main`, après la sonde, le job `etiquette` pose les `vX.Y.Z` qui manquent, chacune sur le commit qui a porté le numéro en premier.
+Elle publie aussi la Release de chaque version avec `docs/releases/vX.Y.Z.md` : l'application à part du moteur, les tickets par type.

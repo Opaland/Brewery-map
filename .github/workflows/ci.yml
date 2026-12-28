@@ -235,3 +235,65 @@ jobs:
           MOUSSE_URL: ${{ needs.deploiement.outputs.page_url }}
           CI: 'true'
         run: npx playwright test tests/e2e/page-deployee.spec.ts
+
+  # S731 (Cédric, 28/12) : l'étiquette de version, posée après la sonde. Le
+  # proxy des sessions cloud refuse de la pousser. Ce job écrit dans le dépôt :
+  # il ne lit que l'historique et n'exécute rien de ce qui s'y trouve.
+  etiquette:
+    needs: page-publiee
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          # Tout l'historique et les étiquettes : chaque version sur son commit.
+          fetch-depth: 0
+      - name: Poser les étiquettes de version qui manquent
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          courante=$(git show HEAD:package.json | jq -r .version)
+          deja=' '
+          echecs=0
+          for c in $(git log --first-parent --reverse --format=%H -- package.json); do
+            v=$(git show "$c:package.json" | jq -r .version)
+            [[ "$v" =~ ^[1-9][0-9]*\.[0-9]+\.[0-9]+$ ]] || continue
+            [[ "$deja" == *" $v "* ]] && continue
+            deja+="$v "
+            git rev-parse -q --verify "refs/tags/v$v" >/dev/null && continue
+            if gh api "repos/$GITHUB_REPOSITORY/git/refs" -f "ref=refs/tags/v$v" -f "sha=$c" >/dev/null; then
+              echo "v$v posée sur $c"
+            elif [ "$v" = "$courante" ]; then
+              echo "::error::Étiquette v$v refusée pour $c."
+              echecs=1
+            else
+              echo "::warning::Étiquette v$v refusée : git tag v$v $c && git push origin v$v"
+            fi
+          done
+          exit "$echecs"
+      # La page « Releases » : des notes écrites pour un humain, l'application à
+      # part du moteur (Cédric, 28/12). Sans étiquette, pas de Release.
+      - name: Publier les notes de chaque version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          courante=$(git show HEAD:package.json | jq -r .version)
+          for f in docs/releases/v*.md; do
+            t=$(basename "$f" .md)
+            gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$t" >/dev/null 2>&1 || continue
+            derniere=false
+            [ "$t" = "v$courante" ] && derniere=true
+            if id=$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/$t" --jq .id 2>/dev/null); then
+              gh api -X PATCH "repos/$GITHUB_REPOSITORY/releases/$id" -F "body=@$f" >/dev/null
+            else
+              gh api "repos/$GITHUB_REPOSITORY/releases" -f "tag_name=$t" -f "name=Version ${t#v}" \
+                -F "body=@$f" -f "make_latest=$derniere" >/dev/null
+              echo "Release $t publiée"
+            fi
+          done
