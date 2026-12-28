@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import { type Page } from '@playwright/test'
 import { expect, test } from './position'
 import { sansTuiles, versLeCarnet } from './reseau'
@@ -63,4 +64,21 @@ test('S398 : aucune icône sans libellé, sur des fiches réelles', async ({ pag
   for (const nom of ['favori-vide', 'favori', 'lieu', 'visite', 'note', 'partager', 'refermer', 'itineraire', 'appeler', 'site', 'liste', 'carte', 'carnet']) {
     expect([...vues], nom).toContain(nom)
   }
+})
+
+test('S737 (CA7) : le lien Untappd d’une fiche porte son icône et son libellé', async ({ page }) => {
+  // La première fiche qui a ce lien, lue dans les données : écrite en dur, elle mentirait à un lot.
+  const fiche = (JSON.parse(readFileSync('data/breweries.json', 'utf8')) as { n: string; contact?: { untappd?: string } }[]).find(
+    (b) => b.contact?.untappd !== undefined,
+  )
+  expect(fiche).toBeDefined()
+  await sansTuiles(page)
+  await page.goto('/')
+  await page.getByTestId('recherche').fill(fiche?.n ?? '')
+  await page.locator(`button.ligne[data-nom="${fiche?.n ?? ''}"]`).click()
+  const lien = page.getByRole('link', { name: /^Untappd/ })
+  await expect(lien.locator('svg[data-icone="bieres"]')).toHaveCount(1)
+  const vues = new Set<string>()
+  await relever(page, vues)
+  expect([...vues]).toContain('bieres')
 })

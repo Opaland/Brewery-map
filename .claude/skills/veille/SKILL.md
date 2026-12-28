@@ -28,6 +28,7 @@ une PR qui propose quelque chose, fermer une issue sans y répondre
    `npx tsx outils/mal-etiquetees.ts veille-AAAA-MM` écrit la section
    « Candidates » dans `curation/veille-AAAA-MM-candidates.md` : des lieux
    sans `craft=brewery`, à vérifier avant tout, jamais ajoutés sans Cédric.
+   Ceux qui sont au même point qu'une fiche sont à part, en tête (S738).
    La liste est longue (691 à son premier passage, le 28/12) : elle ne compte
    pas dans les 20 fiches, la PR en donne le nombre.
 

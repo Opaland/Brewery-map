@@ -35,17 +35,45 @@ test('S393 : « Tout afficher » lève les filtres, garde le favori et la distan
   await page.getByTestId('categorie-1').uncheck()
   await page.getByTestId('favoris-seulement').check()
   const resume = page.getByTestId('plus-de-filtres-resume')
-  await expect(resume).toContainText('2 filtres actifs : ce qu’on peut y faire (4 sur 5), seulement mes favoris')
+  await expect(resume).toContainText('2 filtres actifs : sans « Acheter et consommer sur place », seulement mes favoris')
 
   const bouton = page.getByTestId('tout-afficher')
   await expect(bouton).toBeVisible()
   await bouton.click()
   await expect.poll(() => nombre(page)).toBe(total)
+  // S737 (CA5) : le geste dit ce qu'il a épargné, et le geste suivant efface la phrase.
+  const annonce = page.getByTestId('annonce')
+  await expect(annonce).toHaveText('Filtres levés : vos favoris, visites et notes sont gardés.')
   await expect(resume).toHaveText('Plus de filtres et mes favoris · 1 favori')
   await expect(page.getByTestId('tout-afficher')).toHaveCount(0)
   // Le carnet et la distance n'ont pas bougé.
   await expect(page.locator(`button.ligne[data-nom="${nom ?? ''}"]`).getByTestId('marque-favori')).toHaveCount(1)
   await expect(rayon).toHaveValue(distance)
+  await rayon.fill(String(Number(distance) - 5))
+  await expect(annonce).toHaveCount(0)
+  // Revenir aux mêmes critères ne la fait pas reparaître : rien n'a été levé.
+  await rayon.fill(distance)
+  await expect.poll(() => nombre(page)).toBe(total)
+  await expect(annonce).toHaveCount(0)
+})
+
+test('S737 (CA4) : aucun favori ne correspond sous d’autres filtres, le compte le dit', async ({ page }) => {
+  await sansTuiles(page)
+  await page.goto('/')
+  await page.locator('button.ligne').first().click()
+  await page.getByTestId('bouton-favori').click()
+  await ouvrirFiltres(page)
+  await page.getByTestId('favoris-seulement').check()
+  const compte = page.getByTestId('compte')
+  for (const c of [1, 2, 3, 4, 0]) await page.getByTestId(`categorie-${String(c)}`).uncheck()
+  // Aucune case : la cause est connue, et dite comme avant.
+  await expect(compte).toContainText('Aucune catégorie n’est cochée')
+  // Une seule case, qui n'est pas celle du favori.
+  await page.getByTestId('categorie-3').check()
+  await expect(compte).toContainText(
+    'Aucun de vos favoris ne correspond, et d’autres filtres jouent aussi. Levez-les, ou décochez « Afficher seulement mes favoris ».',
+  )
+  await expect(compte).not.toContainText('toutes les brasseries')
 })
 
 test.describe('en anglais', () => {
@@ -57,7 +85,7 @@ test.describe('en anglais', () => {
     await ouvrirFiltres(page)
     await page.getByTestId('categorie-1').uncheck()
     await expect(page.getByTestId('plus-de-filtres-resume')).toContainText(
-      '1 active filter: what you can do there (4 of 5)',
+      '1 active filter: without “Buy and drink on site”',
     )
     await expect(page.getByTestId('tout-afficher')).toHaveText('Show everything')
   })

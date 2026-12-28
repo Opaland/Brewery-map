@@ -1,6 +1,6 @@
 import { t } from '../i18n'
 import { TYPES_BIERE, type TypeCherche } from './bieres'
-import { ORDRE_CATEGORIES } from './categories'
+import { CATEGORIES, ORDRE_CATEGORIES } from './categories'
 import { libelleDepartement } from './departements'
 import type { Moment } from './recherche'
 import type { Categorie } from './schema'
@@ -96,9 +96,12 @@ export function filtresActifs(f: EtatFiltres): string[] {
   const actifs: string[] = []
   // « 73 · Savoie », comme le menu : un numéro seul ne dit rien à Marie (revue S393).
   if (f.departement !== undefined) actifs.push(libelleDepartement(f.departement))
-  const cochees = ORDRE_CATEGORIES.filter((c) => f.categories.includes(c)).length
-  if (cochees < ORDRE_CATEGORIES.length)
-    actifs.push(t('ce qu’on peut y faire ({n} sur {total})', { n: cochees, total: ORDRE_CATEGORIES.length }))
+  const decochees = ORDRE_CATEGORIES.filter((c) => !f.categories.includes(c))
+  const [seule, ...autres] = decochees
+  // Une seule case décochée se nomme : « 4 sur 5 » ne disait pas laquelle (S737).
+  if (seule !== undefined && autres.length === 0) actifs.push(t('sans « {categorie} »', { categorie: t(CATEGORIES[seule]) }))
+  else if (seule !== undefined)
+    actifs.push(t('ce qu’on peut y faire ({n} sur {total})', { n: ORDRE_CATEGORIES.length - decochees.length, total: ORDRE_CATEGORIES.length }))
   if (f.type !== undefined) {
     const libelle = TYPES_BIERE.find((b) => b.type === f.type)?.libelle ?? f.type
     actifs.push(t('type de bière : {type}', { type: t(libelle) }))

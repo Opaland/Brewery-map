@@ -30,6 +30,32 @@ page piégée dans une issue ou une PR.
 - `SHA256SUMS`, l'empreinte de chaque fichier servi ;
 - `build.json`, le commit, la date, le run et l'empreinte de `SHA256SUMS`.
 
+### La preuve signée : l'attestation de provenance
+
+La CI atteste chaque fichier servi (GitHub et Sigstore signent son empreinte).
+Avec [`gh`](https://cli.github.com/) connecté à un compte GitHub, depuis un
+dossier vide :
+
+```bash
+base=https://opaland.github.io/Brewery-map
+curl -sO $base/index.html -sO $base/sw.js
+for f in index.html sw.js; do
+  gh attestation verify "$f" --repo Opaland/Brewery-map \
+    --signer-workflow Opaland/Brewery-map/.github/workflows/ci.yml \
+    --source-ref refs/heads/main
+done
+```
+
+La commande vaut pour tout fichier téléchargé de la page, les scripts
+`assets/` compris. Elle doit réussir : les octets reçus sortent alors de
+`ci.yml`, lancé sur `main`. Un échec juste après une publication peut venir du
+cache de la page, qui sert encore l'ancienne version, ou d'une attestation qui
+a échoué (run rouge) : la publication ne l'attend pas. `--format json` dit de
+quel commit et de quel run. L'attestation ne dit pas que le code est sans
+faille, ni qu'une autre machine retrouverait les mêmes octets.
+
+### Les empreintes, sans la signature
+
 Ce que le serveur dit de lui-même, depuis un dossier vide :
 
 ```bash
@@ -51,5 +77,5 @@ grep -E '  (index.html|sw.js|assets/)' dist/SHA256SUMS   # à comparer au SHA256
 Les pages `departements/` et `brasseries/` dépendent du jour de la
 construction (fermetures passées) : construites un autre jour, elles peuvent
 différer. Ces empreintes ne sont pas des signatures : qui publierait une autre
-page publierait aussi ses empreintes. L'attestation de provenance reste à faire
-(issue #277).
+page publierait aussi ses empreintes ; la signature, c'est l'attestation
+ci-dessus.
