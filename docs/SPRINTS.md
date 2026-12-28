@@ -3891,8 +3891,7 @@ Elle publie aussi la Release de chaque version avec `docs/releases/vX.Y.Z.md` : 
 
 ## S732 — Les PR Dependabot se mergent seules *(28/12)*
 
-`docs/stories/S732.md`. Les quinze mises à jour de #561, deux corrections de
-type et deux de lint ; `dependabot-merge.yml` merge une PR de Dependabot
+`docs/stories/S732.md`. `dependabot-merge.yml` merge une PR de Dependabot
 verte puis relance la CI de `main`.
 
 ## S750 — La nouvelle version arrive aussi sur l'application restée ouverte *(28/12, demande de Cédric)*
@@ -3906,3 +3905,7 @@ Le manifeste dit son `id` (l'adresse publiée, celle qu'il avait par défaut) et
 ## S752 — L'agentic du projet *(28/12)*
 
 Audit dans `docs/AUDIT-AGENTIC-2026-12-28.md` : skills `publier`, `release`, `verifier-pwa`, agent `verificateur-de-pwa`, et `llms.txt` pour les assistants extérieurs.
+
+## S760 — Les dépendances à jour, les branches rangées *(28/12)*
+
+La mise à jour groupée de Dependabot (#561) entre avec ses quatre corrections de lint et de types ; version 1.0.2. `docs/AUDIT-VIRAGE-2026-12-26.md`, resté sur une branche fermée en doublon, rejoint `main`.
