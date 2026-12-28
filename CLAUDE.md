@@ -79,8 +79,9 @@ est dans `docs/SPRINTS.md` (un paragraphe par sprint), `CHANGELOG.md`,
   par `tests/e2e/position.ts`) ; `test.use({ depart: 'aucun' })` pour la
   première visite.
 - Le premier écran a un budget d'octets et de hauteur
-  (`docs/PREMIER-ECRAN.md`, `tests/e2e/premier-ecran-lignes.spec.ts`). Il
-  restait environ 23 octets le 27/12 : tout ajout doit d'abord en sortir.
+  (`docs/PREMIER-ECRAN.md`, `tests/e2e/premier-ecran-lignes.spec.ts`).
+  Depuis S721 (carnet chargé à part), la marge est de quelques milliers
+  d'octets ; `tests/e2e/poids.spec.ts` la mesure.
 - `navigateurs (webkit)` et `navigateurs (firefox)` sont informatifs (#250) et ne
   tournent que sur `main` (S621) ;
   S503 a lancé la suite sous WebKit dans le conteneur (`docs/stories/S503.md`).

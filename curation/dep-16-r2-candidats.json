@@ -1,0 +1,77 @@
+[
+ {
+  "cle": "sirene:502676323",
+  "nom": "BRASSERIE DES GABARIERS",
+  "communes": [
+   "GOND-PONTOUVRE",
+   "COGNAC",
+   "ROUILLAC"
+  ],
+  "departement": "16",
+  "adresses": [
+   "156 ROUTE DES FOURS A CHAUX 16160 GOND-PONTOUVRE",
+   "39 RUE DE BELLEFONDS 16100 COGNAC",
+   "1 RUE DU SABOTIER 16170 ROUILLAC"
+  ],
+  "sources": [
+   "sirene"
+  ],
+  "personne": false,
+  "siren": "502676323",
+  "sirets": [
+   "50267632300012",
+   "50267632300038",
+   "50267632300046"
+  ],
+  "osm": [],
+  "lat": 45.677355309,
+  "lon": 0.1623662578,
+  "statut": "nouveau"
+ },
+ {
+  "cle": "sirene:843229626",
+  "nom": "BRASSERIE BIG HOP",
+  "communes": [
+   "CHATEAUBERNARD"
+  ],
+  "departement": "16",
+  "adresses": [
+   "4 RUE DE LA GRANGE 16100 CHATEAUBERNARD"
+  ],
+  "sources": [
+   "sirene"
+  ],
+  "personne": false,
+  "siren": "843229626",
+  "sirets": [
+   "84322962600034"
+  ],
+  "osm": [],
+  "lat": 45.691107814,
+  "lon": -0.297706618,
+  "statut": "nouveau"
+ },
+ {
+  "cle": "way/58903884",
+  "nom": "Brasserie la Rainette",
+  "communes": [
+   "Chazelles"
+  ],
+  "departement": "16",
+  "adresses": [
+   "Rue du Moulin, 16380 Chazelles"
+  ],
+  "sources": [
+   "osm"
+  ],
+  "personne": false,
+  "sirets": [],
+  "osm": [
+   "way/58903884"
+  ],
+  "lat": 45.64586,
+  "lon": 0.36688,
+  "site": "https://brasserie-larainette.fr/",
+  "statut": "nouveau"
+ }
+]
