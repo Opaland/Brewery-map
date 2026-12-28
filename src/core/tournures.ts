@@ -6,7 +6,7 @@
  */
 
 /** Ce qui précède le lieu sans rien en dire. */
-const AVANT =
+export const AVANT =
   /^(?:(?:une?|des|les?|la|petite?s?|bonnes?|bons?|sympas?|chouettes?|o[uù]|j['’]aimerais|je|veux|voudrais|cherche|visite|d[ée]gustation|trouver|aller|boire|acheter|manger|visiter|brasseries?|microbrasseries?|bars?|pubs?|bi[eè]res?|artisanales?)\s+)+(?=\S)/iu
 /** Les prépositions sans équivoque, une seule liste pour les deux motifs (§4ter). */
 const PRES = String.raw`(?:tout\s+)?(?:pr[eèé]s|proches?|autour|[àa]\s+c[ôo]t[ée]|[àa]\s+proximit[ée]|aux?\s+(?:alentours?|environs?)|pas\s+loin)`
@@ -17,12 +17,15 @@ const PRES = String.raw`(?:tout\s+)?(?:pr[eèé]s|proches?|autour|[àa]\s+c[ôo]
  */
 const AVANT_PRES = new RegExp(String.raw`^.*?\s(?=${PRES}\s+(?:(?:de|du|des)\s|d['’]))`, 'iu')
 const PRES_DE = new RegExp(String.raw`^${PRES}\s+(?:(de|du|des)\s+|d['’]\s*)?`, 'iu')
-const A = /^(?:[àa]|vers)\s+/iu
+/** « Ipa near Lyon », « in Lyon » : l'application se lit aussi en anglais (S764). */
+const A = /^(?:[àa]|vers|near|around|in)\s+/iu
 const DANS = /^(?:dans|en)\s+/iu
 const ARTICLE = /^(?:le\s+|la\s+|les\s+|l['’]\s*)/iu
 const APRES = /\s+(?:et\s+(?:ses\s+|les\s+)?(?:alentours?|environs?)|centre(?:[-\s]ville)?|ville)$/iu
 /** « Autour de moi » n'est pas un lieu : le bouton du même nom est à côté. « La gare » n'est pas La Garde, ni « à la ferme » La Fère. Liste fermée. */
 const PAS_UN_LIEU = /^(?:chez\s+)?(?:moi|nous|ici|(?:l[ae]\s+|une?\s+)?(?:maison|gare|mer|plage|montagne|campagne|fronti[èe]re|ferme|port|centre|march[ée]|pied|v[ée]lo|voiture|train|no[ëe]l|p[âa]ques|midi|table|plusieurs|deux)|l['’]\s*(?:oc[ée]an|autoroute|h[ôo]tel)|chez\s+.*|emporter|bi[èe]res?(?:\s.*)?|ligne|boire|manger|d[ée]guster)$/iu
+
+export const estUnLieu = (reste: string): boolean => reste !== '' && !PAS_UN_LIEU.test(reste)
 
 export interface LieuTape {
   /** Les formes possibles du nom, la plus longue d'abord ; vide si le texte n'est pas une tournure. */

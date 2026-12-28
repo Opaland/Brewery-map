@@ -11,6 +11,7 @@ import type { LieuTape } from './tournures'
  */
 export { texteProche } from './proches'
 export { lieuTape } from './tournures'
+export { styleEtLieu } from './style-et-lieu'
 
 /** Des mots de la bière, pas des communes mal écrites (« porter » n'est pas Portes). Liste fermée. */
 const MOTS_DE_LA_BIERE: ReadonlySet<string> = new Set([

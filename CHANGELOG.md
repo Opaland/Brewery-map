@@ -20,6 +20,7 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 
 #### Nouveauté feature
 
+- S764 : « blonde Lyon » ou « ipa Ardèche » : le type et le lieu en un geste.
 - S740 : trois brasseries de plus en Charente-Maritime.
 - S741 : les trois zones dès 900 px de large sur ordinateur.
 - S739 : version 1.0.3, avec ses trois points.

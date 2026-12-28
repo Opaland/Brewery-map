@@ -3957,3 +3957,7 @@ Défaut de S750 : WebKit livre « installed » quand le travailleur contrôle d�
 ## S763 — Un style se tape aussi « sans alcool », et en anglais *(28/12, #549)*
 
 S721 menait « ipa » au filtre par type ; « sans alcool » et presque tous les mots anglais n'y menaient pas, vu en essayant le site publié. Les libellés du filtre et leurs mots courants y mènent maintenant dans les deux langues, et aucun nom de brasserie n'est pris pour un style : deux tests passent les listes entières.
+
+## S764 — « Blonde Lyon » : un style et un lieu ensemble *(28/12, demande de Cédric)*
+
+« Ipa » menait au filtre par type, « près de Lyon » à la ville ; les deux ensemble ne donnaient rien, ou la ville sans le style. « Blonde · Partir de Lyon (69) » se propose maintenant, et pose les deux ; de même avec un département, et en anglais. Le style n'est annoncé que si le geste en montre. Le champ unique (#344) reste à faire, à part.

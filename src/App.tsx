@@ -833,16 +833,22 @@ export function App({
     // Sans réseau ni copie : rien ne se propose, la recherche reste telle quelle.
     import('./core/propositions').then(setPropositions, () => undefined)
   }, [rienTrouve, propositions])
-  const lieu = useMemo(() => (rienTrouve ? propositions?.lieuTape(texte) : undefined) ?? SANS_LIEU, [rienTrouve, propositions, texte])
+  // « Blonde Lyon » (S764) : le style se lit à part, et le reste nomme le lieu.
+  const styleLieu = useMemo(() => (rienTrouve ? propositions?.styleEtLieu(texte) : undefined), [rienTrouve, propositions, texte])
+  const typeDuLieu = TYPES_BIERE.find((ty) => ty.type === styleLieu?.type)
+  const lieu = useMemo(() => (rienTrouve ? (styleLieu?.lieu ?? propositions?.lieuTape(texte)) : undefined) ?? SANS_LIEU, [rienTrouve, propositions, styleLieu, texte])
   // Le département que la recherche nomme, s'il n'est pas déjà choisi (S462).
   // « brasseries Ardèche », « dans le Morbihan » aussi (S622).
   const departementNomme = [texte, ...(lieu.departement ? lieu.formes : [])]
     .map((l) => departementTape(l, parDepartement.keys()))
     .find((d) => d !== undefined)
-  const departementCherche = departementNomme === departement ? undefined : departementNomme
+  // Le style n'est annoncé que si le geste en montre (S764).
+  const typeDuDepartement =
+    typeDuLieu !== undefined && departementNomme !== undefined && rechercher(cherchees, { ...criteres, texte: '', departement: departementNomme, type: typeDuLieu.type }).length > 0 ? typeDuLieu : undefined
+  const departementCherche = departementNomme === departement && typeDuDepartement === undefined ? undefined : departementNomme
   // Le département déjà choisi, retapé : son nom ne trouve aucune brasserie,
   // et le compte accusait les filtres (revues adverse et Marie, S462).
-  const departementRetape = departementNomme !== undefined && departementNomme === departement ? departementNomme : undefined
+  const departementRetape = departementNomme !== undefined && departementNomme === departement && departementCherche === undefined ? departementNomme : undefined
   // « Par où commencer ? » seul (S488), sauf une fiche vue depuis le carnet (S495).
   const departementLieEnAttente = suite.etat === 'attente' && departementLie !== undefined && departementChoisi === departementLie
   const accueil = sansDepartNiRecherche(criteres) && !departementLieEnAttente && !enVue
@@ -968,14 +974,18 @@ export function App({
         // sans brasserie à portée du curseur, pas de proposition ; au-delà du
         // rayon choisi, le geste l'élargit jusqu'à la plus proche.
         .flatMap((commune: CommuneFrance) => {
-          const trouvees = rechercher(cherchees, { ...partoutEnFrance, texte: '', origine: { lat: commune[2], lon: commune[3] }, rayonKm: RAYON.max })
-          const rayon = rayonPourInclure(Math.min(...trouvees.map((r) => r.distanceKm ?? Infinity)))
-          return rayon === undefined ? [] : [{ commune, rayon }]
+          const depuis = { ...partoutEnFrance, texte: '', origine: { lat: commune[2], lon: commune[3] }, rayonKm: RAYON.max }
+          const rayonAvec = (c: Criteres) => rayonPourInclure(Math.min(...rechercher(cherchees, c).map((r) => r.distanceKm ?? Infinity)))
+          // Le style tapé, s'il s'en trouve à portée ; sinon le lieu seul (S764).
+          const avecStyle = typeDuLieu === undefined ? undefined : rayonAvec({ ...depuis, type: typeDuLieu.type })
+          if (avecStyle !== undefined) return [{ commune, rayon: avecStyle, style: typeDuLieu }]
+          const rayon = rayonAvec(depuis)
+          return rayon === undefined ? [] : [{ commune, rayon, style: undefined }]
         }),
-    [chercherUnLieu, communesFrance, propositions, texte, lieu, communesNommees, cherchees, partoutEnFrance],
+    [chercherUnLieu, communesFrance, propositions, texte, lieu, typeDuLieu, communesNommees, cherchees, partoutEnFrance],
   )
   // « proche Lyon » n'est pas « roche Lyon » mal tapé (Marie, S622).
-  const lieuTrouve = lieu.sur && communesProposees.length > 0
+  const lieuTrouve = (lieu.sur || typeDuLieu !== undefined) && communesProposees.length > 0
   const proche =
     !lieuTrouve && candidatProche !== undefined && !communeTapee && exacte === undefined && communesFrance !== undefined && !communeCommencePar(communesFrance, texte)
       ? candidatProche
@@ -1717,12 +1727,14 @@ export function App({
                   className={exacte === undefined ? 'bouton-principal' : undefined}
                   onClick={() => {
                     setDepartement(departementCherche)
+                    if (typeDuDepartement !== undefined) setType(typeDuDepartement.type)
                     setTexte('')
                     // Le bouton disparaît : le focus revient à la recherche.
                     focusApresGeste(recherche.current)
                   }}
                   data-testid="voir-departement"
                 >
+                  {typeDuDepartement !== undefined && `${t(typeDuDepartement.libelle)} · `}
                   {t('Voir le département {dep}', { dep: libelleDepartement(departementCherche) })}
                 </button>
               </div>
@@ -1747,7 +1759,7 @@ export function App({
           {communesProposees.length > 0 && proche === undefined && (
             <div className="champ-aide" data-testid="communes-proposees">
               <div className="depart-actions">
-                {communesProposees.map(({ commune, rayon }) => {
+                {communesProposees.map(({ commune, rayon, style }) => {
                   const o = origineDeCommuneFrance(commune)
                   return (
                     <button
@@ -1757,10 +1769,12 @@ export function App({
                       onClick={() => {
                         setTexte('')
                         partirDeLa(o)
+                        if (style !== undefined) setType(style.type)
                         if (rayon > rayonKm) setRayonKm(rayon)
                         focusApresGeste(recherche.current)
                       }}
                     >
+                      {style !== undefined && `${t(style.libelle)} · `}
                       {libellePartirDe(o)}
                     </button>
                   )
