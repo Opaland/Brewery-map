@@ -256,3 +256,16 @@ describe('aucun sélecteur écrit deux fois (S397)', () => {
   })
 })
 
+
+/** S725 (#474) : un arrondi se prend aux jetons, comme les tailles et les espaces. */
+describe('les arrondis vivent dans les jetons (S725)', () => {
+  it('border-radius ne prend que les --rayon-*, 0 ou 50 %', () => {
+    const fautives = declarations(sansCommentaires).flatMap((r) =>
+      r.decl
+        .filter((d) => /^border[\w-]*radius\s*:/.test(d))
+        .filter((d) => !/^[\w-]+\s*:(\s*(var\(--rayon-[\w-]+\)|0|50%|inherit))+$/.test(d))
+        .map((d) => `${r.selecteur} { ${d} }`),
+    )
+    expect(fautives).toEqual([])
+  })
+})

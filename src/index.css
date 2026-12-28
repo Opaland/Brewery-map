@@ -246,6 +246,9 @@ a { color: inherit; }
     column-gap: var(--espace-7);
     align-items: start;
   }
+  /* L'en-tête passé, sa hauteur ne compte plus : les deux zones collées
+     descendent jusqu'à la marge du bas, au lieu de laisser 80 px vides (S725). */
+  :root[data-entete-sortie] .zones { --hauteur-zone: max(20rem, calc(100vh - 2 * var(--espace-7))); }
   .zones > .contenu { display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; margin-top: var(--espace-7); }
   .page .zones > .filtres {
     columns: auto;
@@ -274,6 +277,10 @@ a { color: inherit; }
   .page .zones > .filtres > * { margin: 0; }
   .zones .depart { padding: var(--espace-6); }
   .zones .categories { grid-template-columns: minmax(0, 1fr); }
+  /* Sur une fenêtre basse, la liste des communes défile chez elle : avec son
+     champ et sa phrase, elle dépassait la zone (S725, #536). 13rem : le champ,
+     sa phrase sur trois lignes et le voile du bas ; trois communes au moins. */
+  .zones .choix-commune-liste { max-height: max(8.25rem, calc(var(--hauteur-zone) - 13rem)); overflow-y: auto; }
   /* La carte et sa légende dans la hauteur de la zone. */
   .zones .carte-cadre { display: flex; flex-direction: column; height: var(--hauteur-zone); }
   /* Sur une fenêtre basse, la légende descend plutôt que d'écraser la carte. */
@@ -732,7 +739,7 @@ summary { display: list-item; min-height: 44px; padding: var(--espace-6) 0; line
   color: var(--texte-sur-entete);
 }
 .entete .marque { display: flex; align-items: center; gap: var(--espace-6); }
-.entete .logo { width: 48px; height: 48px; border-radius: 12px; flex: none; }
+.entete .logo { width: 48px; height: 48px; border-radius: var(--rayon-md); flex: none; }
 .entete h1 { font-family: var(--font-titre); font-weight: 700; font-size: var(--taille-6); line-height: 1.1; margin: 0; letter-spacing: -0.01em; }
 .entete .sous-titre { color: var(--texte-sur-entete); opacity: 1; margin-top: var(--espace-4); font-size: var(--taille-3); }
 .entete .champ-aide, .entete a, .entete button { color: var(--texte-sur-entete); }

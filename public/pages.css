@@ -106,6 +106,8 @@ h3 { font-size: 1.05rem; margin: 0; }
 /* Le nom et le retour aux communes : 44 px de cible (S728, #466). Le
    remplissage d'un lien en ligne l'élargit sans écarter les lignes. */
 h3 a, a[href="#communes"] { padding-block: 0.875rem; }
+/* La ligne qui suit peignait par-dessus le bas du nom (revue adverse S728). */
+h3 a { position: relative; }
 .douce { color: var(--encre-douce); font-size: 0.9rem; }
 /* La pastille de la catégorie, celle de l'application (S485) : 12 px, devant
    le libellé. « À confirmer » est un anneau creux, la forme le distingue

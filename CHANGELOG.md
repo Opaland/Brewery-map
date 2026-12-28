@@ -20,7 +20,14 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 
 #### Nouveauté feature
 
+- S730 : version 1.0.1, avec ses trois points.
 - S724 : version 1.0.0 ; le pied de page la dit, avec ses trois points au clic.
+
+#### Nouveauté bug
+
+- S727 : sans point de départ, la touche Entrée propose la ville même quand une brasserie en porte le nom ; « Aix » ne présélectionne plus la Corrèze.
+- S726 : la liste renvoie à la fiche devant des horaires muets ; « Mon carnet » rappelle une position approximative ; « avance », le double toucher et les avis sur les favoris ne gênent plus.
+- S725 : sur ordinateur, la liste des communes tient dans une fenêtre basse, les filtres et la carte descendent jusqu'en bas, « Y aller » ne propose plus l'application d'Android.
 
 #### Nouveauté enabler
 
@@ -30,6 +37,7 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 
 #### Nouveauté technical enabler
 
+- S729 : la veille liste les brasseries peut-être mal étiquetées dans OpenStreetMap ; un mot du mois périmé ne passe plus la CI de sa PR.
 - S723 : relance de la Charente, sans nouvelle fiche.
 
 ## 2026-12-27

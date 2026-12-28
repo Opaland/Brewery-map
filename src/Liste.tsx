@@ -5,7 +5,8 @@ import { EnFrancais } from './EnFrancais'
 import { useEffect, useMemo, useRef } from 'react'
 import { formaterDistance } from './core/distance'
 import { etatDeLaLigne } from './core/horaires'
-import { horairesALireEnFiche, idFiche, libelleVerification } from './core/fiche'
+import { renvoiALaFiche } from './core/etat-du-carnet'
+import { idFiche, libelleVerification } from './core/fiche'
 import { noteCitee, noteDeLigne } from './core/osm-france'
 import { GROUPES, titreDuGroupe, type Groupe, type Moment, type Resultat } from './core/recherche'
 import type { Visite } from './core/preferences'
@@ -208,11 +209,11 @@ export function Liste({
               </span>
             </>
           )}
-          {etats.get(brasserie.n) === undefined && horairesALireEnFiche(brasserie) && (
+          {etats.get(brasserie.n) === undefined && renvoiALaFiche(brasserie) !== undefined && (
             <>
               <span className="lecteur-seul">, </span>
               <span className="ligne-ouvert" data-testid="ligne-horaires-en-fiche">
-                {t('Horaires à lire dans la fiche')}
+                {renvoiALaFiche(brasserie)}
               </span>
             </>
           )}

@@ -221,6 +221,8 @@ describe('données structurées (CA5)', () => {
     expect(donneesStructurees(fiche(), 'u')?.address).toMatchObject({ streetAddress: '3 rue du Port', postalCode: '29000', addressLocality: 'Quimper' })
     expect(donneesStructurees(fiche({ addr: 'Quimper' }), 'u')?.address).not.toHaveProperty('streetAddress')
     // S728 (#466) : le code seul, sans voie, n'en invente pas une ; sans code postal, l'adresse reste entière.
+    // La commune de l'adresse l'emporte sur celle de la fiche (revue adverse S728).
+    expect(donneesStructurees(fiche({ addr: '1 rue X, 01130 Nantua' }), 'u')?.address).toMatchObject({ postalCode: '01130', addressLocality: 'Nantua' })
     expect(donneesStructurees(fiche({ addr: '29000 Quimper' }), 'u')?.address).toEqual({ '@type': 'PostalAddress', postalCode: '29000', addressLocality: 'Quimper', addressCountry: 'FR' })
     expect(donneesStructurees(fiche({ addr: 'Lieu-dit Kerveguen' }), 'u')?.address).toEqual({ '@type': 'PostalAddress', streetAddress: 'Lieu-dit Kerveguen', addressLocality: 'Quimper', addressCountry: 'FR' })
   })

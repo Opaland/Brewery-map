@@ -523,3 +523,10 @@ Cédric, le 28/12, mot pour mot :
 > Refacto code 29 »
 
 La marche à suivre : `docs/RELEASE.md` et `docs/MAINTENANCE.md`.
+
+## Une PR par routine (28/12)
+
+Cédric, le 28/12 : « Il faut faire 1 PR par routine ». Une routine ouvre une
+seule PR, qui porte tous ses lots, sa release et les corrections de sa code
+review ; la code review passe donc avant le merge (elle passait après, avec
+ses corrections dans une PR à part, demande du 03/12).

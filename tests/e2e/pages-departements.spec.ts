@@ -321,7 +321,18 @@ test('S700 : un département mène à ses voisins ; axe, sans débordement', asy
 test('S728 (CA3) : au téléphone, le nom d’une brasserie et le retour aux communes offrent 44 px', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   await page.goto('/departements/69/')
-  const hauteurs = (selecteur: string) => page.locator(selecteur).evaluateAll((liens) => liens.map((a) => a.getBoundingClientRect().height))
+  // Ce qui répond au doigt, pas la boîte du lien (§1bis) : la ligne suivante la recouvrait.
+  const hauteurs = (selecteur: string) =>
+    page.locator(selecteur).evaluateAll((liens) =>
+      liens.map((a) => {
+        a.scrollIntoView({ block: 'center' })
+        const r = a.getBoundingClientRect()
+        const x = r.left + 4
+        let n = 0
+        for (let y = Math.floor(r.top) - 2; y <= Math.ceil(r.bottom) + 2; y++) if (document.elementFromPoint(x, y + 0.5) === a) n++
+        return n
+      }),
+    )
   for (const selecteur of ['article h3 a', 'section a[href="#communes"]']) {
     const vues = await hauteurs(selecteur)
     expect(vues.length, selecteur).toBeGreaterThan(5)

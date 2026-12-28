@@ -310,6 +310,27 @@ export function useHauteurEcrans(presente: boolean): RefObject<HTMLElement> {
   return nav
 }
 
+/**
+ * L'en-tête est-il sorti de l'écran (S725, #536) ? Dit sur la racine, pour la
+ * hauteur des zones collées. Un seul changement au passage, pas un suivi du
+ * défilement : la carte ne se redessine qu'une fois.
+ */
+export function useEnteteSortie(): void {
+  useEffect(() => {
+    const entete = document.querySelector('.entete')
+    if (entete === null || typeof IntersectionObserver === 'undefined') return
+    const racine = document.documentElement
+    const suivre = new IntersectionObserver((entrees) => {
+      racine.toggleAttribute('data-entete-sortie', entrees.at(-1)?.isIntersecting === false)
+    })
+    suivre.observe(entete)
+    return () => {
+      suivre.disconnect()
+      racine.removeAttribute('data-entete-sortie')
+    }
+  }, [])
+}
+
 /** L'espace au-dessus de la liste ramenée à son début : celui des zones collées (`--espace-7`). */
 const MARGE_HAUT_LISTE_PX = 16
 

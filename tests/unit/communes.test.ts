@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { readFileSync } from 'node:fs'
 import {
+  abregee,
   communeCommencePar,
   exactDAbord,
   nomExact,
@@ -184,5 +185,24 @@ describe('S437 (#463) : un texte tapé commence-t-il le nom d’une commune ?', 
     expect(communeCommencePar(index, 'Vannes 56')).toBe(true)
     expect(communeCommencePar(index, '56000 Vannes')).toBe(true)
     expect(communeCommencePar(index, 'Vannes 29')).toBe(false)
+  })
+})
+
+describe('abregee (S727, #478) : un nom composé qu’on abrège', () => {
+  const index = indexerCommunes([
+    ['Aix-en-Provence', '13', 43.5, 5.4],
+    ['Lyon', '69', 45.7, 4.8],
+    ['Aix', '19', 45.6, 2.4],
+    ['Lyons-la-Forêt', '27', 49.4, 1.5],
+    ['Vienne', '38', 45.5, 4.9],
+    ['Vienne-en-Val', '45', 47.8, 2.1],
+    ['Mont-de-Marsan', '40', 43.9, -0.5],
+    ['Mont', '64', 43.4, -0.6],
+  ])
+  it('la commune plus peuplée que l’homonyme exact', () => {
+    expect(abregee(index, 'aix')?.[0]).toBe('Aix-en-Provence')
+  })
+  it('rien quand l’exacte est la plus peuplée, qu’un département la désigne, ou pour un début vague', () => {
+    for (const texte of ['lyon', 'vienne', 'aix 19', 'mont', 'ai', '']) expect(abregee(index, texte), texte).toBeUndefined()
   })
 })

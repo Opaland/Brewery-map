@@ -4,11 +4,21 @@
  * par ici, comme le test de la porte : une seule liste (§4ter).
  *
  *   npx tsx outils/valider-ia.ts curation/ia/<fichier>.json
+ *   npx tsx outils/valider-ia.ts --ajoutes origin/main   (CI de PR, S729)
  */
 import { basename } from 'node:path'
-import { VALIDATEURS_IA } from './validateurs-ia'
+import { motsAjoutesPerimes, VALIDATEURS_IA } from './validateurs-ia'
 
 const chemin = process.argv[2] ?? ''
+if (chemin === '--ajoutes') {
+  const perimes = motsAjoutesPerimes(process.argv[3] ?? 'origin/main')
+  if (perimes.length > 0) {
+    console.error(`Mot du mois à refaire : ${perimes.join(' ; ')}. Le dépôt a changé depuis sa rédaction : relancer le workflow « mot du mois » (un appel à Claude).`)
+    process.exit(1)
+  }
+  console.log('Aucun mot du mois ajouté à refaire.')
+  process.exit(0)
+}
 if (!/^curation\/ia\/[a-z0-9-]+\.json$/.test(chemin)) {
   console.error('Chemin refusé : seul curation/ia/<nom>.json est accepté.')
   process.exit(1)

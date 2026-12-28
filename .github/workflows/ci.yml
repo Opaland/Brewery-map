@@ -59,6 +59,13 @@ jobs:
         run: npx tsc -b --noEmit
       - name: Tests unitaires (dont data/breweries.json contre le schéma)
         run: npx vitest run
+      # S729 (#398) : la porte relit un mot du mois à son commit (archive) ; une
+      # PR qui l'ajoute le compare au dépôt fusionné avec `main`.
+      - name: Mot du mois ajouté par la PR, faits du jour
+        if: github.event_name == 'pull_request'
+        env:
+          BASE: ${{ github.base_ref }}
+        run: npx tsx outils/valider-ia.ts --ajoutes "origin/$BASE"
       - name: Build (échoue si les données importées sont invalides)
         run: npm run build
       # S363 (#221) : apt télécharge parfois à 44 ko/s (environ 590 s, mesuré le

@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import liste from '@etalab/decoupage-administratif/data/departements.json'
 import regions from '@etalab/decoupage-administratif/data/regions.json'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { DOSSIER, echapper, jsonPourBalise, nomDuDepartement, ORIGINE_PUBLIEE, pagesDepartements, parRegion, parDepartement, resume, SEUIL_DU_SOMMAIRE } from '../../build/pages-departements'
 import { CATEGORIES } from '../../src/core/categories'
 import { libelleVerification, phraseConfiance } from '../../src/core/fiche'
@@ -357,5 +357,19 @@ describe('S728 : la liste JSON-LD d’un département', () => {
       })
     }
     expect(vues).toBeGreaterThan(100)
+  })
+
+  // Après les fêtes, les grilles de fin d'année sont passées : la liste perdait les horaires (revue adverse S728).
+  it('CA2 : après une grille passée, les horaires restent ceux de la page', () => {
+    vi.useFakeTimers({ now: new Date('2027-01-05T12:00:00Z') })
+    try {
+      const nord = pagesDepartements(FICHES).find((p) => p.chemin === `${DOSSIER}/59/index.html`)?.contenu ?? ''
+      const fives = FICHES.find((b) => b.n === 'Brasserie Fives Cail')
+      expect(fives).toBeDefined()
+      const item = liste(nord).map((x) => x.item).find((x) => x['name'] === fives?.n)
+      expect(item?.['openingHoursSpecification']).toBeDefined()
+    } finally {
+      vi.useRealTimers()
+    }
   })
 })

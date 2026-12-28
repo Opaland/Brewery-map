@@ -54,13 +54,12 @@ paragraphe de `docs/SPRINTS.md` suffisent. L'état se tient **ici**, pas dans
 8. **Au dixième essai raté sur un même département** : ouvrir une issue
    « Département bloqué » qui dit ce qui échoue et ce qui a été tenté, et
    passer au suivant. Rien n'est appliqué d'un lot qui n'a pas passé la CI.
-9. **La code review de fin** *(demande de Cédric du 03/12)*, une fois la PR
-   mergée : le skill `code-review` sur tout ce que la routine a mergé ce
-   jour-là. Chaque retour **high** et **medium** se corrige le jour même,
-   dans une PR à part, CI verte et sonde comprises. Les retours **low** et ce
-   qui reste à faire vont dans **une issue** « Code review du <date> : reste à
-   faire », étiquetée `code-review`. Sans retour low ni reste à faire, pas
-   d'issue.
+9. **La code review** *(demande de Cédric du 03/12)*, **avant le merge** : le
+   skill `code-review` sur la PR. Chaque retour **high** et **medium** se
+   corrige dans la même PR, la seule de la routine (Cédric, 28/12). Les retours
+   **low** et ce qui reste à faire vont dans **une issue** « Code review du
+   <date> : reste à faire », étiquetée `code-review`. Sans retour low ni reste
+   à faire, pas d'issue.
 10. **Ajouter à `docs/APPRENTISSAGES.md`** chaque erreur nouvelle du jour,
    avec sa parade.
 11. **Ajouter les changements du jour à `CHANGELOG.md`** (application ou

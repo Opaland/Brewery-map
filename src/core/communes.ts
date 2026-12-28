@@ -129,6 +129,27 @@ export function communeLaPlusProche(
   return meilleure
 }
 
+/** Ce qui commence trop de noms pour en désigner un. Liste fermée, de présentation (§2). */
+export const DEBUTS_VAGUES: ReadonlySet<string> = new Set(['saint', 'sainte', 'les', 'val', 'mont', 'ville', 'villers', 'sur'])
+
+/**
+ * La commune qu'on abrège par ce texte, quand elle est plus peuplée que
+ * l'homonyme exact : « Aix » est Aix-en-Provence avant Aix (19) (S727, #478).
+ * L'index est celui de toute la France, rangé par population.
+ */
+export function abregee(index: readonly CommuneIndexee[], texte: string): CommuneFrance | undefined {
+  const { mots, dep } = lire(texte)
+  const nom = mots.join(' ')
+  if (nom.length < 3 || DEBUTS_VAGUES.has(nom)) return undefined
+  // Les formes déjà calculées, pas `nomExact` : 35 000 communes à chaque frappe.
+  for (const { commune, forme, sansApostrophe } of index) {
+    if (dep !== undefined && commune[1] !== dep) continue
+    if (sansApostrophe === nom || forme.slice(1) === nom) return undefined
+    if (sansApostrophe.startsWith(`${nom} `)) return commune
+  }
+  return undefined
+}
+
 /**
  * S390 (#334, audit du 02/12) : la commune porte-t-elle exactement le nom
  * tapé ? Accents, casse, tirets et apostrophes ne comptent pas ; un

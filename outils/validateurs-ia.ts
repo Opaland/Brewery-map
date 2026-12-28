@@ -196,6 +196,19 @@ function nouveautesDuSource(source: string): typeof NOUVEAUTES {
   return liste as typeof NOUVEAUTES
 }
 
+/**
+ * Les mots du mois que la branche ajoute ou réécrit par rapport à `base`, jugés en
+ * `redaction` (S729, #398) : en CI de PR, l'arbre est la branche fusionnée
+ * avec `main`. Jugés en `archive`, à leur commit, des faits périmés entre la
+ * rédaction et le merge passaient.
+ */
+export function motsAjoutesPerimes(base: string, racine = '.'): string[] {
+  return git(racine, ['diff', '--name-only', '--diff-filter=AM', '--no-renames', `${base}...HEAD`, '--', 'curation/ia'])
+    .split('\n')
+    .filter((f) => /\/mot-du-mois-\d{4}-\d{2}\.json$/.test(f))
+    .flatMap((f) => validerMotDuMois(join(racine, f), 'redaction', racine).map((e) => `${f} : ${e}`))
+}
+
 export const VALIDATEURS_IA: readonly ValidateurIa[] = [
   { motif: /^mot-du-mois-\d{4}-\d{2}\.json$/, valider: validerMotDuMois },
   { motif: /^grilles-horaires-\d{4}-\d{2}-\d{2}\.json$/, valider: validerGrilles },

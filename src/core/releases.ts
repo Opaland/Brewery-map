@@ -13,6 +13,15 @@ export interface Release {
 
 export const RELEASES: readonly [Release, ...Release[]] = [
   {
+    version: '1.0.1',
+    date: '2026-12-28',
+    points: [
+      'Sans point de départ, une ville cachée par le nom d’une brasserie se propose à la touche Entrée.',
+      'Sur ordinateur, les filtres et la carte descendent jusqu’au bas de la fenêtre.',
+      'Devant des horaires muets, la liste renvoie à la fiche.',
+    ],
+  },
+  {
     version: '1.0.0',
     date: '2026-12-28',
     points: [

@@ -27,6 +27,8 @@ interface Props {
   demander?: boolean
   /** Une commune tapée dans la recherche, proposée comme départ (S295). */
   suggestion?: { texte: string; n: number } | undefined
+  /** La réserve sur la position, pour qui la redit ailleurs : le carnet (S726). */
+  onPrecision?: (precision: string | null) => void
 }
 
 /**
@@ -38,9 +40,12 @@ interface Props {
  * distances **dans le téléphone** et n'est envoyée nulle part ; ce qui part
  * sur le réseau est dit tel quel (les images de la carte).
  */
-export function PointDeDepart({ origine, onChange, departement, relocaliser = false, demander = false, suggestion }: Props) {
+export function PointDeDepart({ origine, onChange, departement, relocaliser = false, demander = false, suggestion, onPrecision }: Props) {
   const [message, setMessage] = useState<string | null>(null)
   const [precision, setPrecision] = useState<string | null>(null)
+  useEffect(() => {
+    onPrecision?.(precision)
+  }, [precision, onPrecision])
   const [enCours, setEnCours] = useState(false)
   const [reprendre, setReprendre] = useState(false)
   // Un départ choisi tient sur une ligne (S642) : son nom et « Changer ». Les

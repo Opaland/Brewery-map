@@ -24,8 +24,8 @@ consultable hors connexion.
 - **Filtrer** par distance, par ce qu'on peut y faire, par type de bière ;
   chercher une brasserie par son nom, à toute distance.
 - **Une fiche par brasserie** : ce que dit la source et avec quelle
-  confiance, l'adresse, « Y aller » (Google Maps, Waze, Plans d'Apple, autre
-  application), et ce qui n'est pas connu, dit tel quel.
+  confiance, l'adresse, « Y aller » (Google Maps, Waze, Plans d'Apple ou autre
+  application, selon l'appareil), et ce qui n'est pas connu, dit tel quel.
 - **Mon carnet** : favoris, visites et notes, gardés sur l'appareil, avec ce
   qui est ouvert et la distance.
 - **Signaler une erreur**, par une issue GitHub préremplie.
