@@ -18,7 +18,7 @@ export const RELEASES: readonly [Release, ...Release[]] = [
     points: [
       'La carte utilise une version plus récente de son moteur, MapLibre.',
       'Les polices et la liste officielle des départements sont mises à jour.',
-      'Les outils qui construisent et vérifient l’application sont à jour.',
+      'Laissée ouverte ou installée, l’application annonce aussi la nouvelle version.',
     ],
   },
   {

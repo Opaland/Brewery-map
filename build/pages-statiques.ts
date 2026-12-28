@@ -4,6 +4,7 @@ import type { Plugin } from 'vite'
 import { nouveautesDuDepot } from './nouveautes.ts'
 import { DOSSIER_DE_LA_COUVERTURE, pageDeCouverture } from '../src/core/couverture.ts'
 import { fichiersDesDonnees } from '../src/core/donnees-ouvertes.ts'
+import { fichierLlms } from '../src/core/llms.ts'
 import { pageIntrouvable, pagesDeBrasseries } from '../src/core/pages.ts'
 import type { Brasserie } from '../src/core/schema.ts'
 
@@ -31,6 +32,9 @@ export function pagesStatiques(): Plugin {
       this.emitFile({ type: 'asset', fileName: introuvable.chemin, source: introuvable.contenu })
       // Les données ouvertes (S408, #377) : trois fichiers et leur page, hors du précache eux aussi.
       for (const f of fichiersDesDonnees(fiches)) this.emitFile({ type: 'asset', fileName: f.chemin, source: f.contenu })
+      // Le plan pour les assistants (S752).
+      const llms = fichierLlms()
+      this.emitFile({ type: 'asset', fileName: llms.chemin, source: llms.contenu })
       // La couverture par département (S406, #375).
       this.emitFile({ type: 'asset', fileName: `${DOSSIER_DE_LA_COUVERTURE}/index.html`, source: pageDeCouverture(fiches) })
       // Les nouveautés du mois, par région (S617, #49).
