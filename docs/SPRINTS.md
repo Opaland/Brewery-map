@@ -3866,7 +3866,7 @@ La liste JSON-LD d'un département reprend la donnée de la page de chaque brass
 
 ## S725 — Sur ordinateur, les restes d'écran *(28/12, #536, #474)*
 
-Sur une fenêtre basse, la liste des communes défile chez elle et le panneau des filtres la montre. Une fois l'en-tête passé, les filtres et la carte prennent sa place. Sans écran tactile, « Y aller » ne propose plus « Autre application (Android) ». L'arrondi du logo passe aux jetons. Restent : la disposition de 900 à 959 px et les pas de texte.
+Sur une fenêtre basse, la liste des communes défile chez elle et le panneau des filtres la montre. Une fois l'en-tête passé, les filtres et la carte prennent sa place. Sans écran tactile, « Y aller » ne propose plus « Autre application (Android) ». L'arrondi du logo passe aux jetons (12 px à 10 px : références visuelles refaites). Restent : la disposition de 900 à 959 px et les pas de texte.
 
 ## S726 — Le carnet et la barre du bas, les restes *(28/12, #531, #525)*
 
