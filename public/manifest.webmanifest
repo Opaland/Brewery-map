@@ -3,6 +3,7 @@
   "short_name": "Mousse de Poche",
   "description": "Les brasseries artisanales autour de vous, et ce qu'on peut y faire. Les distances se calculent dans votre appareil.",
   "lang": "fr",
+  "id": "/Brewery-map/",
   "start_url": ".",
   "scope": ".",
   "display": "standalone",
@@ -32,6 +33,29 @@
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "captures-pwa/telephone-liste.jpg",
+      "sizes": "780x1688",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "Les brasseries autour du point de départ"
+    },
+    {
+      "src": "captures-pwa/telephone-fiche.jpg",
+      "sizes": "780x1688",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "Une fiche : horaires, adresse, comment y aller"
+    },
+    {
+      "src": "captures-pwa/ordinateur.jpg",
+      "sizes": "1280x800",
+      "type": "image/jpeg",
+      "form_factor": "wide",
+      "label": "Filtres, liste et carte côte à côte"
     }
   ],
   "shortcuts": [

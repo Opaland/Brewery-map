@@ -3888,3 +3888,15 @@ Les corrections de S725 à S729, et une PR par routine.
 
 Sur `main`, après la sonde, le job `etiquette` pose les `vX.Y.Z` qui manquent, chacune sur le commit qui a porté le numéro en premier.
 Elle publie aussi la Release de chaque version avec `docs/releases/vX.Y.Z.md` : l'application à part du moteur, les tickets par type.
+
+## S750 — La nouvelle version arrive aussi sur l'application restée ouverte *(28/12, demande de Cédric)*
+
+L'application cherche une version au retour au premier plan, au retour du réseau et chaque heure, au plus une fois par 5 minutes. Elle suit une installation déjà commencée, et prévient quand un autre onglet a activé la version. Elle ne recharge jamais sans qu'on le demande.
+
+## S751 — L'installation montre ce qu'on installe *(28/12)*
+
+Le manifeste dit son `id` (l'adresse publiée, celle qu'il avait par défaut) et trois captures. Un test demande à Chromium ce qu'il reproche à l'installation.
+
+## S752 — L'agentic du projet *(28/12)*
+
+Audit dans `docs/AUDIT-AGENTIC-2026-12-28.md` : skills `publier`, `release`, `verifier-pwa`, agent `verificateur-de-pwa`, et `llms.txt` pour les assistants extérieurs.
