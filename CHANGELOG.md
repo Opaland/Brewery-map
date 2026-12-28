@@ -47,6 +47,7 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 
 - Les PR Dependabot vertes se mergent seules, puis la page se publie (S732).
 - S760 : version 1.0.2 ; les bibliothèques npm à jour (MapLibre 6.23, SDK Anthropic 1.25, Playwright 1.66, Vite 8.4).
+- S761 : `parse5` et `semver` à jour ; `npm audit` ne signale plus rien.
 - S752 : skills `publier`, `release`, `verifier-pwa` et agent `verificateur-de-pwa`.
 - S731 : la CI pose l'étiquette de version sur `main`, après la sonde, et publie ses notes dans la page « Releases ».
 - S729 : la veille liste les brasseries peut-être mal étiquetées dans OpenStreetMap ; un mot du mois périmé ne passe plus la CI de sa PR.
