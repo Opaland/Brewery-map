@@ -3942,6 +3942,14 @@ La release du soir : les corrections de S733 à S738.
 
 `parse5` et `semver`, deux dépendances de développement, mises à jour dans le verrou. Rien de livré ne change.
 
+## S740 — La Charente-Maritime, seconde passe *(28/12)*
+
+Sept candidats relancés, trois fiches : la brasserie Georgette, la brasserie Fort Boyard et La Rieuse. La persona Cédric a fait réécrire la note de Fort Boyard (boutique fermée le samedi en hiver) et sortir Science Infuse, dont rien n'établissait l'accueil ni l'adresse. Thiéfine est fermée ; son point OpenStreetMap reste à corriger.
+
+## S741 — Les trois zones dès 900 px *(28/12)*
+
+Le seuil passe de 60em à 54em : les filtres, la liste et la carte se voient ensemble dès 900 px de large, et à 1280 px avec 150 % de texte (#536).
+
 ## S762 — La première visite sous Safari n'annonce plus de version *(28/12)*
 
 Défaut de S750 : WebKit livre « installed » quand le travailleur contrôle déjà la page, et le bandeau s'affichait. On n'annonce plus que s'il attend derrière un autre. Vu par le job WebKit, informatif.

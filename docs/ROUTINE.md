@@ -14,7 +14,7 @@ où reprendre.
 | Département en cours | relances, la plus ancienne d'abord : la prochaine est la suivante des autres « à relancer » (la plus ancienne d'abord) |
 | Essais sur ce département | 0 |
 | Issue du département | aucune ouverte pour les relances sans fiche ; #311 (Jura) et #308 (le 90) attendent Cédric |
-| Dernier département terminé | relance de la Charente, 16-r2 (28/12) : aucune fiche ; Big Hop « à relancer » (boutique en 403 au contrôle) ; avant elle, les Vosges, 88-r2 (27/12) ; **981 fiches dans 94 départements**, OSM à 520. « À relancer » aussi : Le Van à Bières (Dinozé), dont le site refuse la lecture. Suivante : la relance d'après la Charente dans l'ordre des campagnes de `docs/SPRINTS.md` |
+| Dernier département terminé | relance de la Charente-Maritime, 17-r2 (28/12, S740) : 3 fiches ; Garvoul, Brasserie Autrement et Science Infuse « à relancer » ; avant elle, la Charente, 16-r2 (Big Hop « à relancer ») ; **984 fiches dans 94 départements**, OSM à 520. « À relancer » aussi : Le Van à Bières (Dinozé), dont le site refuse la lecture. Suivante : la relance d'après la Charente-Maritime dans l'ordre des campagnes de `docs/SPRINTS.md` |
 
 **File** : les relances « à relancer », un département par jour, puis
 compléter les fiches existantes (téléphones, horaires, bières).

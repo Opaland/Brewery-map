@@ -31,12 +31,9 @@ const zones = (page: Page) =>
     }
   })
 
-test('CA1 : à l’ouverture, trois brasseries au moins et la carte entière, avec sa légende', async ({ page }) => {
-  const z = await zones(page)
-  expect(z.trois).toBe(true)
-  expect(z.deborde).toBe(false)
-  // Le nom de chaque ligne, peint là où il est : ni caché, ni sous le compte.
-  const peints = await page.locator('button.ligne .ligne-nom').evaluateAll(
+/** Les noms de brasserie peints là où ils sont : ni cachés, ni sous le compte. */
+const nomsPeints = (page: Page) =>
+  page.locator('button.ligne .ligne-nom').evaluateAll(
     (noms) =>
       noms.filter((n) => {
         const r = n.getBoundingClientRect()
@@ -45,7 +42,12 @@ test('CA1 : à l’ouverture, trois brasseries au moins et la carte entière, av
         return vu !== null && n.contains(vu)
       }).length,
   )
-  expect(peints).toBeGreaterThanOrEqual(3)
+
+test('CA1 : à l’ouverture, trois brasseries au moins et la carte entière, avec sa légende', async ({ page }) => {
+  const z = await zones(page)
+  expect(z.trois).toBe(true)
+  expect(z.deborde).toBe(false)
+  expect(await nomsPeints(page)).toBeGreaterThanOrEqual(3)
   const [carte, legende] = await Promise.all([page.getByTestId('carte').boundingBox(), page.locator('.legende-carte').boundingBox()])
   if (carte === null || legende === null) throw new Error('carte ou légende absente')
   expect(carte.height).toBeGreaterThan(400)
@@ -195,17 +197,58 @@ test('CA8 : imprimés, les filtres sont entiers', async ({ page }) => {
   expect(f.coupe).toBeLessThanOrEqual(1)
 })
 
-test('CA4 : à 900 px, et à 200 % de texte, la disposition d’avant, sans débordement', async ({ page }) => {
-  await page.setViewportSize({ width: 900, height: 800 })
-  await expect.poll(async () => (await zones(page)).trois).toBe(false)
-  expect((await zones(page)).deborde).toBe(false)
-  await page.setViewportSize({ width: 1280, height: 800 })
-  await expect.poll(async () => (await zones(page)).trois).toBe(true)
-  await page.evaluate(() => {
-    document.documentElement.style.fontSize = '200%'
+/** Le seuil de S741 (#536) : des largeurs qui gardaient la disposition d'avant. */
+for (const [largeur, texte] of [
+  [900, '100%'],
+  // 1280 px moins la barre de défilement de Windows, que ce Chromium n'a pas.
+  [1263, '150%'],
+] as const) {
+  test(`S741 (CA1) : à ${String(largeur)} px et ${texte} de texte, trois zones, des brasseries et la carte à l’ouverture`, async ({ page }) => {
+    await page.setViewportSize({ width: largeur, height: 800 })
+    await page.evaluate((t) => {
+      document.documentElement.style.fontSize = t
+    }, texte)
+    await expect.poll(async () => (await zones(page)).trois).toBe(true)
+    expect((await zones(page)).deborde).toBe(false)
+    await expect.poll(() => nomsPeints(page)).toBeGreaterThanOrEqual(3)
+    const legende = await page.locator('.legende-carte').boundingBox()
+    if (legende === null) throw new Error('légende absente')
+    expect(legende.y + legende.height).toBeLessThanOrEqual(800)
   })
-  await expect.poll(async () => (await zones(page)).trois).toBe(false)
+}
+
+test('S741 (CA2) : à 900 px, une fiche ouverte et dépliée tient dans la colonne de la liste', async ({ page }) => {
+  await page.setViewportSize({ width: 900, height: 800 })
+  await expect.poll(async () => (await zones(page)).trois).toBe(true)
+  await page.locator('button.ligne').first().click()
+  await expect(page.getByTestId('fiche-y-aller')).toBeVisible()
+  for (const repli of await page.locator('[data-testid="liste"] details:not([open]) > summary').all()) await repli.click()
+  const dehors = await page.locator('.liste-conteneur').evaluate((zone) => {
+    const r = zone.getBoundingClientRect()
+    return [...zone.querySelectorAll('li *')]
+      .filter((e) => {
+        const b = e.getBoundingClientRect()
+        // Ce que la ligne coupe d'une ellipse n'est pas peint dehors.
+        return b.width > 1 && (b.left < r.left - 1 || b.right > r.right + 1) && e.closest('.ligne-note, .lecteur-seul') === null
+      })
+      .map((e) => `${e.tagName}.${e.className}`)
+  })
+  expect(dehors).toEqual([])
   expect((await zones(page)).deborde).toBe(false)
+})
+
+test('CA4 : à 900 px et 125 % de texte, et à 200 %, la disposition d’avant, sans débordement', async ({ page }) => {
+  for (const [largeur, texte] of [
+    [900, '125%'],
+    [1280, '200%'],
+  ] as const) {
+    await page.setViewportSize({ width: largeur, height: 800 })
+    await page.evaluate((t) => {
+      document.documentElement.style.fontSize = t
+    }, texte)
+    await expect.poll(async () => (await zones(page)).trois).toBe(false)
+    expect((await zones(page)).deborde).toBe(false)
+  }
 })
 
 test('CA5 : la lecture va des filtres à la liste, puis à la carte, puis au compte', async ({ page }) => {

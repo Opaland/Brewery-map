@@ -1,0 +1,162 @@
+[
+ {
+  "cle": "sirene:849414610",
+  "nom": "BRASSERIE GEORGETTE",
+  "communes": [
+   "SAINT-GEORGES-DE-DIDONNE"
+  ],
+  "departement": "17",
+  "adresses": [
+   "6 RUE AMPERE 17110 SAINT-GEORGES-DE-DIDONNE"
+  ],
+  "sources": [
+   "sirene"
+  ],
+  "personne": false,
+  "siren": "849414610",
+  "sirets": [
+   "84941461000014"
+  ],
+  "osm": [],
+  "lat": 45.60697179,
+  "lon": -0.973108754,
+  "statut": "nouveau"
+ },
+ {
+  "cle": "sirene:513362657",
+  "nom": "BRASSERIE FORT BOYARD",
+  "communes": [
+   "DOLUS-D'OLERON"
+  ],
+  "departement": "17",
+  "adresses": [
+   "LA JARRIE 6 RUE THOMAS EDISON 17550 DOLUS-D'OLERON"
+  ],
+  "sources": [
+   "sirene"
+  ],
+  "personne": false,
+  "siren": "513362657",
+  "sirets": [
+   "51336265700050"
+  ],
+  "osm": [],
+  "lat": 45.905282093,
+  "lon": -1.261052349,
+  "statut": "nouveau"
+ },
+ {
+  "cle": "node/12101944206",
+  "nom": "Garvoul",
+  "communes": [
+   "Chamouillac"
+  ],
+  "departement": "17",
+  "adresses": [
+   ""
+  ],
+  "sources": [
+   "osm"
+  ],
+  "personne": false,
+  "sirets": [],
+  "osm": [
+   "node/12101944206"
+  ],
+  "lat": 45.30462,
+  "lon": -0.4498,
+  "statut": "nouveau"
+ },
+ {
+  "cle": "node/7389055917",
+  "nom": "Science Infuse",
+  "communes": [
+   "La Rochelle"
+  ],
+  "departement": "17",
+  "adresses": [
+   "Avenue Michel Crépeau, 17000 La Rochelle"
+  ],
+  "sources": [
+   "osm"
+  ],
+  "personne": false,
+  "sirets": [],
+  "osm": [
+   "node/7389055917"
+  ],
+  "lat": 46.1469,
+  "lon": -1.15549,
+  "site": "https://science-infuse.univ-lr.fr/",
+  "statut": "nouveau"
+ },
+ {
+  "cle": "node/7410540248",
+  "nom": "Brasserie Thiéfine",
+  "communes": [
+   "Breuil-la-Réorte"
+  ],
+  "departement": "17",
+  "adresses": [
+   "91 Rue des Cytises, 17700 Breuil-la-Réorte"
+  ],
+  "sources": [
+   "osm"
+  ],
+  "personne": false,
+  "sirets": [],
+  "osm": [
+   "node/7410540248"
+  ],
+  "lat": 46.06374,
+  "lon": -0.72225,
+  "site": "https://www.bieres-thiefine.com/",
+  "statut": "nouveau"
+ },
+ {
+  "cle": "node/7947592803",
+  "nom": "La Rieuse",
+  "communes": [
+   "Nuaillé-d'Aunis"
+  ],
+  "departement": "17",
+  "adresses": [
+   ""
+  ],
+  "sources": [
+   "osm"
+  ],
+  "personne": false,
+  "sirets": [],
+  "osm": [
+   "node/7947592803"
+  ],
+  "lat": 46.25032,
+  "lon": -0.93274,
+  "site": "http://brasserie-larieuse.net",
+  "statut": "nouveau"
+ },
+ {
+  "cle": "node/9201769201",
+  "nom": "Brasserie Autrement",
+  "communes": [
+   "La Jarrie"
+  ],
+  "departement": "17",
+  "adresses": [
+   "22 Rue des Ratonnières"
+  ],
+  "sources": [
+   "osm"
+  ],
+  "personne": false,
+  "sirets": [],
+  "osm": [
+   "node/9201769201"
+  ],
+  "lat": 46.13728,
+  "lon": -1.00832,
+  "site": "https://biereautrement.com",
+  "statut": "nouveau"
+ }
+]
