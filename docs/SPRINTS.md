@@ -3953,3 +3953,7 @@ Le seuil passe de 60em à 54em : les filtres, la liste et la carte se voient ens
 ## S762 — La première visite sous Safari n'annonce plus de version *(28/12)*
 
 Défaut de S750 : WebKit livre « installed » quand le travailleur contrôle déjà la page, et le bandeau s'affichait. On n'annonce plus que s'il attend derrière un autre. Vu par le job WebKit, informatif.
+
+## S763 — Un style se tape aussi « sans alcool », et en anglais *(28/12, #549)*
+
+S721 menait « ipa » au filtre par type ; « sans alcool » et presque tous les mots anglais n'y menaient pas, vu en essayant le site publié. Chaque libellé du filtre, tapé tel quel dans une des deux langues, y mène maintenant : un test passe toute la liste.
