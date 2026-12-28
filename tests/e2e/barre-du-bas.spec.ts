@@ -605,6 +605,35 @@ test('CA4 : un pas de défilement en retard ne déplace pas la liste rendue (S73
   await expect.poll(() => page.evaluate(() => Math.round(window.scrollY))).toBe(quittee)
 })
 
+for (const filtree of [false, true]) {
+  test(`CA4 : « avance » vers une fiche du carnet ${filtree ? 'cachée par les filtres la rouvre' : 'la montre, sans reprendre la position de la liste'} (S733)`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await listeFiltree(page)
+    if (!filtree) {
+      await page.getByTestId('recherche').fill('')
+      await page.getByTestId('pas-visitees').uncheck()
+    }
+    await quitterLoin(page)
+    await page.getByTestId('carnet-voir').click()
+    await expect(page.getByTestId('revenir-carnet')).toBeVisible()
+    await page.goBack()
+    await expect(page.locator('#titre-carnet')).toBeFocused()
+    await page.goForward()
+    // Un recul fautif, ou la position reposée, arrivent après la fiche : rien à attendre qui les annonce.
+    await page.waitForTimeout(400)
+    await expect(page.getByTestId('revenir-carnet')).toBeAttached()
+    await expect
+      .poll(() =>
+        page.evaluate(() => {
+          const r = document.querySelector('li.ouverte > .ligne')?.getBoundingClientRect()
+          if (r === undefined) return false
+          return document.elementFromPoint(r.x + r.width / 2, r.y + 8)?.closest('li.ouverte') != null
+        }),
+      )
+      .toBe(true)
+  })
+}
+
 for (const [geste, id] of [
   ['« Voir toute la liste »', 'rendre-la-liste'],
   ['« Liste » dans la barre', 'ecran-liste'],
