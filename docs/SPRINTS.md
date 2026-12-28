@@ -3953,3 +3953,7 @@ Le seuil passe de 60em à 54em : les filtres, la liste et la carte se voient ens
 ## S742 à S747 — Les décisions du 28/12 *(mode plan)*
 
 Cédric a tranché huit questions (`docs/DECISIONS.md`). La fiche dit le bar et la boutique (S742) ; le titre des ouvertes dit « accueil ou vente » (S743) ; un jour férié s'annonce au-dessus d'elles (S744) ; 27 numéros lus sur un office le disent, 14 fiches non marquées : page illisible ou disparue, pas un office, ou site de la brasserie ; trois pages d'agences de tourisme restent à relire (Entre 2 Mondes, Shakespeare, Akerbeltz) (S745) ; la veille ne montre que les lieux jamais montrés (S746) ; 3 Mâts quitte la carte (S747). « Sous réserve » : mesuré sur #552, rien de changé. La recherche en un champ (#344) suit, à part.
+
+## S762 — La première visite sous Safari n'annonce plus de version *(28/12)*
+
+Défaut de S750 : WebKit livre « installed » quand le travailleur contrôle déjà la page, et le bandeau s'affichait. On n'annonce plus que s'il attend derrière un autre. Vu par le job WebKit, informatif.

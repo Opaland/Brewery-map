@@ -44,8 +44,12 @@ export function surveillerMiseAJour(reg: ServiceWorkerRegistration | undefined):
   const dire = () => window.dispatchEvent(new Event(EVENEMENT_NOUVELLE_VERSION))
   // Une version qui attend ne s'annonce que s'il y a déjà une version en
   // service : à la première visite, il n'y a rien à remplacer.
+  // Celle qui attend n'est pas celle en service : WebKit livre « installed »
+  // en retard à la première visite, le travailleur contrôlant déjà la page
+  // (vu en CI le 28/12, bandeau à tort).
   const annoncer = () => {
-    if (reg.waiting !== null && navigator.serviceWorker.controller !== null) dire()
+    const enService = navigator.serviceWorker.controller
+    if (reg.waiting !== null && enService !== null && reg.waiting !== enService) dire()
   }
   const suivre = (nouveau: ServiceWorker | null) => {
     nouveau?.addEventListener('statechange', () => {
