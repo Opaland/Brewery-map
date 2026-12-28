@@ -3900,3 +3900,7 @@ Le manifeste dit son `id` (l'adresse publiée, celle qu'il avait par défaut) et
 ## S752 — L'agentic du projet *(28/12)*
 
 Audit dans `docs/AUDIT-AGENTIC-2026-12-28.md` : skills `publier`, `release`, `verifier-pwa`, agent `verificateur-de-pwa`, et `llms.txt` pour les assistants extérieurs.
+
+## S760 — Les dépendances à jour, les branches rangées *(28/12)*
+
+La mise à jour groupée de Dependabot (#561) entre avec ses quatre corrections de lint et de types ; version 1.0.2. `docs/AUDIT-VIRAGE-2026-12-26.md`, resté sur une branche fermée en doublon, rejoint `main`.

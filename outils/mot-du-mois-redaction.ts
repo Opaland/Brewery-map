@@ -46,6 +46,9 @@ export type Resultat =
     }
   | { statut: 'refus'; raison: string; usage: Usage }
 
+/** Seul un refus porte une catégorie : depuis le SDK 1.25, les autres arrêts n'en ont pas. */
+const raisonDuRefus = (d: Anthropic.Beta.BetaMessage['stop_details']) => (d?.type === 'refusal' ? d.category : null) ?? 'non précisée'
+
 const texteDe = (m: Anthropic.Beta.BetaMessage) =>
   m.content
     .filter((b): b is Anthropic.Beta.BetaTextBlock => b.type === 'text')
@@ -87,7 +90,7 @@ export async function rediger(creer: Creer, faits: Faits, fiches: readonly Fiche
 
   let reponse = await demander()
   if (reponse.stop_reason === 'refusal') {
-    return { statut: 'refus', raison: reponse.stop_details?.category ?? 'non précisée', usage }
+    return { statut: 'refus', raison: raisonDuRefus(reponse.stop_details), usage }
   }
   let texte = texteDe(reponse)
   let e = ecarts(texte, faits, fiches)
@@ -105,7 +108,7 @@ export async function rediger(creer: Creer, faits: Faits, fiches: readonly Fiche
     })
     reponse = await demander()
     if (reponse.stop_reason === 'refusal') {
-      return { statut: 'refus', raison: reponse.stop_details?.category ?? 'non précisée', usage }
+      return { statut: 'refus', raison: raisonDuRefus(reponse.stop_details), usage }
     }
     texte = texteDe(reponse)
     e = ecarts(texte, faits, fiches)
