@@ -29,8 +29,13 @@ une PR qui propose quelque chose, fermer une issue sans y répondre
    « Candidates » dans `curation/veille-AAAA-MM-candidates.md` : des lieux
    sans `craft=brewery`, à vérifier avant tout, jamais ajoutés sans Cédric.
    Ceux qui sont au même point qu'une fiche sont à part, en tête (S738).
-   La liste est longue (691 à son premier passage, le 28/12) : elle ne compte
-   pas dans les 20 fiches, la PR en donne le nombre.
+   **Seuls les lieux jamais montrés** y sont (S746) : la liste complète est
+   dans `curation/mal-etiquetees/toutes.md`, la mémoire des lieux montrés dans
+   `curation/mal-etiquetees/montrees.json`. Committer les trois fichiers
+   ensemble, sans retoucher la mémoire à la main ; tant que la PR n'est pas
+   mergée, le passage suivant redonne les mêmes lignes.
+   Le premier passage montre tout (691 le 28/12) : la liste ne compte pas dans
+   les 20 fiches, la PR donne le nombre de nouvelles et le total.
 
 6. **Les sources mortes** (S550) : `npx tsx outils/recontrole.ts --ecrire`
    relit chaque source déjà notée (une requête par source, sans agent) et

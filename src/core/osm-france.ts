@@ -338,8 +338,15 @@ const MOTS_FERMEE = /\b(ancienne?|incertaine?|fermee?|desaffectee?)\b/
  * S556 : le second est un restaurant de Pompey, d'après le SIRET que porte son
  * objet OSM (SIRENE, activité 56.10A, relu le 27/12) ; `raisonDEcarter` ne le
  * voit pas, rien dans ses étiquettes ne dit la restauration.
+ *
+ * S747 : le troisième a cessé son activité (3 Mâts, Strasbourg).
  */
-export const OSM_ECARTES: ReadonlySet<string> = new Set(['node/13098373138', 'node/1432918673'])
+export const OSM_ECARTES: ReadonlySet<string> = new Set([
+  'node/13098373138',
+  'node/1432918673',
+  // S747 (#447, décision de Cédric du 28/12) : liquidation judiciaire (BODACC du 13/10).
+  'node/13644756121',
+])
 
 /**
  * Pourquoi écarter un objet `craft=brewery`, ou `undefined` (revue persona

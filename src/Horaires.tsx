@@ -8,7 +8,7 @@ import {
   heureDeParis,
   JOURS,
   libellePeriode,
-  natureEnTete,
+  naturesEnBref,
   ouvertMaintenant,
   phraseProchaine,
   grillesAMontrer,
@@ -133,7 +133,7 @@ export function Horaires({
   if (toutes === undefined || !enActivite(brasserie)) return null
   // Le calcul lit toutes les grilles ; l'écran ne montre pas une fermeture passée (S578).
   const blocs = grillesAMontrer(toutes, instant)
-  const enTete = natureEnTete(toutes, instant, brasserie.d)
+  const dites = naturesEnBref(toutes, instant, brasserie.d)
   return (
     <div className="fiche-horaires" data-testid="fiche-horaires">
       <Titre partie className="fiche-titre">{t('Horaires')}</Titre>
@@ -149,8 +149,8 @@ export function Horaires({
             bloc={b}
             maintenant={instant}
             departement={brasserie.d}
-            // L'état de la nature en tête est déjà dit par « En bref » (S312).
-            avecMaintenant={b.nature !== enTete && (duJour === undefined ? premier : duJour === b)}
+            // Les états qu'« En bref » dit déjà ne se redisent pas (S312, S742).
+            avecMaintenant={!dites.includes(b.nature) && (duJour === undefined ? premier : duJour === b)}
           />
         )
       })}

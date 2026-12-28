@@ -778,6 +778,19 @@ export function natureEnTete(horaires: Horaires | undefined, instant: Date, depa
   return etat === 'ouvert' || etat === 'sous-reserve' || (accueil.perimeLe !== undefined && etat !== 'inconnu') ? autre : 'accueil'
 }
 
+/**
+ * Les natures dont « En bref » dit l'état : celle en tête, et la vente quand
+ * le bar est dit fermé à cet instant et que la boutique a une grille ce
+ * jour-là (S742, #551, « Les deux », 28/12). Lu aussi par le tableau des
+ * horaires, qui ne redit pas ces états (S312, §4).
+ */
+export function naturesEnBref(horaires: Horaires | undefined, instant: Date, departement?: string): Bloc['nature'][] {
+  const enTete = natureEnTete(horaires, instant, departement)
+  if (enTete === undefined) return []
+  if (enTete !== 'accueil' || ouvertMaintenant(horaires, instant, 'accueil', departement).etat !== 'ferme') return [enTete]
+  return blocDuJour(horaires, 'vente', dateDeParis(instant)).bloc === undefined ? [enTete] : [enTete, 'vente']
+}
+
 /** « samedi » en français, « Saturday » en anglais : les jours anglais prennent une majuscule. */
 export function nomDuJour(cle: CleJour): string {
   const nom = t(JOURS.find((j) => j.cle === cle)?.nom ?? '')

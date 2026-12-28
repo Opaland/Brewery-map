@@ -12,7 +12,7 @@ chaque déploiement, `tests/e2e/page-deployee.spec.ts`).
   hors connexion, anglais, accessibilité mesurée, carnet (S1 → S761).
 - 984 fiches dans `data/` (Auvergne-Rhône-Alpes, Bourgogne-Franche-Comté, Normandie,
   Bretagne, Pays de la Loire, Centre-Val de Loire, Provence-Alpes-Côte d'Azur,
-  Corse, Hauts-de-France, Île-de-France, Grand Est, Nouvelle-Aquitaine et une partie de l'Occitanie), et 520 points OpenStreetMap « À confirmer ».
+  Corse, Hauts-de-France, Île-de-France, Grand Est, Nouvelle-Aquitaine et une partie de l'Occitanie), et 519 points OpenStreetMap « À confirmer ».
 - La règle du 18/10 (« site officiel + contrôlé ») appliquée :
   `docs/DECISIONS.md`.
 

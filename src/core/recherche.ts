@@ -4,6 +4,7 @@ import type { TypeCherche } from './bieres'
 import { typeCherche } from './styles-de-biere'
 import { enActivite } from './activite'
 import { seulementSurPlace } from './categories'
+import { jourFerie, nommerFerie } from './feries'
 import { ceSoir, dateEnMots, nomDuJour, ouvertLe, ouvertLeSoir, ouvertMaintenant, prochainJour, type MomentDuJour, type Ouverture } from './horaires'
 import type { Brasserie, Categorie } from './schema'
 
@@ -312,10 +313,23 @@ export function ouvertesAuMoment(resultats: readonly Resultat[], criteres: Pick<
  * jour en mots pour samedi et dimanche (« Ouvertes samedi 24 octobre » : le
  * jour même comme celui de la semaine suivante se lisent sans calcul).
  */
-export function titreDuGroupe(groupe: Groupe, moment: Moment): string {
+export function titreDuGroupe(groupe: Groupe, moment: Moment, lignes: readonly Resultat[] = []): string {
   if (groupe === 'inconnus') return t('Horaires inconnus pour ce moment')
   if (groupe === 'a-confirmer') return t('À confirmer')
   if (groupe === 'fermees') return t('Fermées définitivement')
+  const titre = titreDuMoment(moment)
+  // S743 (#552, 28/12) : une boutique sans bar, ou dont le bar est fermé à ce
+  // moment, est sous ce titre pour sa vente seule : il le dit.
+  return lignes.some((r) => !ouvreLeBar(r.brasserie, moment)) ? t('{titre}, accueil ou vente', { titre }) : titre
+}
+
+/** L'accueil est-il annoncé ouvert à ce moment, sous réserve comprise ? */
+function ouvreLeBar(brasserie: Brasserie, moment: Moment): boolean {
+  const o = ouvertureAuMoment(brasserie, moment, 'accueil')
+  return o === 'oui' || o === 'sous-reserve'
+}
+
+function titreDuMoment(moment: Moment): string {
   switch (moment.quand) {
     case 'maintenant':
       return t('Ouvertes maintenant')
@@ -328,6 +342,31 @@ export function titreDuGroupe(groupe: Groupe, moment: Moment): string {
     case 'dim':
       return t('Ouvertes dimanche {date}', { date: dateEnMots(moment.jour.mmjj) })
   }
+}
+
+/**
+ * La phrase en tête des ouvertes un jour férié (S744, #552, 28/12) : leurs
+ * « sous réserve » viennent de là, et la ligne ne le dit pas. Le férié se lit
+ * par brasserie (26 décembre et Vendredi saint en Alsace-Moselle) ; pour
+ * « maintenant », c'est celui qui met le créneau en cours sous réserve.
+ */
+export function phraseFerieDuGroupe(moment: Moment, lignes: readonly Resultat[]): string | undefined {
+  const feries = lignes.map((r) => ferieDeLaLigne(r.brasserie, moment))
+  const nom = feries.find((f) => f !== undefined)
+  if (nom === undefined) return undefined
+  const dit = nommerFerie(nom)
+  const ferie = dit.charAt(0).toUpperCase() + dit.slice(1)
+  return feries.every((f) => f !== undefined)
+    ? t('{ferie} : les horaires de ces brasseries sont sous réserve, à confirmer avant de venir.', { ferie })
+    : t('{ferie} : les horaires de certaines brasseries sont sous réserve, à confirmer avant de venir.', { ferie })
+}
+
+function ferieDeLaLigne(brasserie: Brasserie, moment: Moment): string | undefined {
+  if (moment.quand === 'maintenant') {
+    return DEUX_NATURES.map((nature) => ouvertMaintenant(brasserie.horaires, moment.instant, nature, brasserie.d)).find((m) => m.etat === 'sous-reserve' && m.ferie !== undefined)?.ferie
+  }
+  const jour = moment.quand === 'soir' ? moment.soir.jour : moment.jour
+  return jourFerie(jour.annee, jour.mmjj, brasserie.d)
 }
 
 /**

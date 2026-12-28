@@ -283,7 +283,9 @@ export function pastilleDeCategorie(cat: Brasserie['cat']): string {
 /** D'où vient le numéro, comme sur la fiche (S560, revue adverse) : la page disait « Lu sur » le site de la note, pas le sien. */
 export function luSur(b: Brasserie): string {
   const hote = origineDuNumero(b)
-  return hote === undefined || b.contact === undefined ? '' : `. Numéro lu sur ${lienSortant(b.contact.source, hote)}.`
+  if (hote === undefined || b.contact === undefined) return ''
+  const office = b.contact.officeDeTourisme === true ? ', un office de tourisme' : ''
+  return `. Numéro lu sur ${lienSortant(b.contact.source, hote)}${office}.`
 }
 
 /** La page d'une brasserie. `id` est son identifiant figé (S492), qui fait son adresse. */

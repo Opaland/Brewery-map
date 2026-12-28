@@ -1,0 +1,505 @@
+{
+  "lot": "s745-offices",
+  "propositions": [
+    {
+      "n": "Brasserie Bacquet et Cie",
+      "changements": {
+        "contact": {
+          "tel": "02 37 20 92 94",
+          "officeDeTourisme": true,
+          "source": "https://www.chartres-tourisme.com/en/live-the-city/shopping/local-specialities/where-to-find-our-specialities/brasserie-bacquet-et-cie-3678543",
+          "verifieLe": "2026-12-28"
+        }
+      },
+      "verifieLe": "2026-12-28",
+      "sources": [
+        "https://www.chartres-tourisme.com/en/live-the-city/shopping/local-specialities/where-to-find-our-specialities/brasserie-bacquet-et-cie-3678543"
+      ],
+      "extrait": "« 02 37 20 92 94 »",
+      "choix": "Éditeur de la page : Office de Tourisme de Chartres Métropole (mentions légales)."
+    },
+    {
+      "n": "Brasserie de Flavigny",
+      "changements": {
+        "contact": {
+          "tel": "06 16 26 51 22",
+          "officeDeTourisme": true,
+          "source": "https://www.burgundy-tourism.com/regional-products/brasserie-de-flavigny-4",
+          "verifieLe": "2026-12-28"
+        }
+      },
+      "verifieLe": "2026-12-28",
+      "sources": [
+        "https://www.burgundy-tourism.com/regional-products/brasserie-de-flavigny-4"
+      ],
+      "extrait": "« 06 16 26 51 22 »",
+      "choix": "Éditeur de la page : Comité Régional du Tourisme de Bourgogne-Franche-Comté (mentions légales)."
+    },
+    {
+      "n": "La Bistraille",
+      "changements": {
+        "contact": {
+          "tel": "06 20 14 37 03",
+          "officeDeTourisme": true,
+          "source": "https://www.jura-tourism.com/produit-regional/la-bistraille/",
+          "verifieLe": "2026-12-28"
+        }
+      },
+      "verifieLe": "2026-12-28",
+      "sources": [
+        "https://www.jura-tourism.com/produit-regional/la-bistraille/"
+      ],
+      "extrait": "« 06 20 14 37 03 »",
+      "choix": "Éditeur de la page : Jura Tourisme & Attractivité (mentions légales)."
+    },
+    {
+      "n": "Brasserie du Lizon",
+      "changements": {
+        "contact": {
+          "tel": "09 53 94 02 29",
+          "officeDeTourisme": true,
+          "source": "https://www.jura-tourism.com/produit-regional/brasserie-du-lizon/",
+          "verifieLe": "2026-12-28"
+        }
+      },
+      "verifieLe": "2026-12-28",
+      "sources": [
+        "https://www.jura-tourism.com/produit-regional/brasserie-du-lizon/"
+      ],
+      "extrait": "« 09 53 94 02 29 »",
+      "choix": "Éditeur de la page : Jura Tourisme & Attractivité (mentions légales)."
+    },
+    {
+      "n": "Brasserie d'Ancelle",
+      "changements": {
+        "contact": {
+          "tel": "04 92 52 31 62",
+          "officeDeTourisme": true,
+          "source": "https://www.champsaur-valgaudemar.com/offres/brasserie-dancelle-ancelle-fr-2686805",
+          "verifieLe": "2026-12-28"
+        }
+      },
+      "verifieLe": "2026-12-28",
+      "sources": [
+        "https://www.champsaur-valgaudemar.com/offres/brasserie-dancelle-ancelle-fr-2686805"
+      ],
+      "extrait": "« 04 92 52 31 62 »",
+      "choix": "Éditeur de la page : Office de Tourisme du Champsaur Valgaudemar (auteur de la page)."
+    },
+    {
+      "n": "Brasserie Butcher's",
+      "changements": {
+        "contact": {
+          "tel": "04 92 46 13 73",
+          "site": "https://brasserie-butchers.com",
+          "officeDeTourisme": true,
+          "source": "https://provence-alpes-cotedazur.com/en/plan-your-stay/useful-information/all-practical-services/brasserie-butchers-guillestre-en-4094643/",
+          "verifieLe": "2026-12-28"
+        }
+      },
+      "verifieLe": "2026-12-28",
+      "sources": [
+        "https://provence-alpes-cotedazur.com/en/plan-your-stay/useful-information/all-practical-services/brasserie-butchers-guillestre-en-4094643/"
+      ],
+      "extrait": "« 04 92 46 13 73 »",
+      "choix": "Éditeur de la page : Comité Régional de Tourisme Provence-Alpes-Côte d’Azur (pied de page) ; page mise à jour par l’Office de tourisme du Guillestrois et du Queyras."
+    },
+    {
+      "n": "Brasserie des Ligures",
+      "changements": {
+        "contact": {
+          "tel": "04 93 53 96 95",
+          "site": "https://brasseriedesligures.com/",
+          "officeDeTourisme": true,
+          "source": "https://cotedazurfrance.fr/offres/brasserie-des-ligures-peille-fr-4709527",
+          "verifieLe": "2026-12-28"
+        }
+      },
+      "verifieLe": "2026-12-28",
+      "sources": [
+        "https://cotedazurfrance.fr/offres/brasserie-des-ligures-peille-fr-4709527"
+      ],
+      "extrait": "« 04 93 53 96 95 »",
+      "choix": "Éditeur de la page : Côte d’Azur France Tourisme (mentions légales)."
+    },
+    {
+      "n": "Le Brassitorium",
+      "changements": {
+        "contact": {
+          "tel": "04 84 11 40 98",
+          "officeDeTourisme": true,
+          "source": "https://cotedazurfrance.fr/offres/le-brassitorium-callian-fr-6095019/",
+          "verifieLe": "2026-12-28"
+        }
+      },
+      "verifieLe": "2026-12-28",
+      "sources": [
+        "https://cotedazurfrance.fr/offres/le-brassitorium-callian-fr-6095019/"
+      ],
+      "extrait": "« 04 84 11 40 98 »",
+      "choix": "Éditeur de la page : Côte d’Azur France Tourisme (mentions légales)."
+    },
+    {
+      "n": "Brasserie Lub'",
+      "changements": {
+        "contact": {
+          "tel": "04 90 74 43 99",
+          "officeDeTourisme": true,
+          "source": "https://www.provenceguide.com/producteurs/luberon/brasserie-lub/provence-4930578-1.html",
+          "verifieLe": "2026-12-28"
+        }
+      },
+      "verifieLe": "2026-12-28",
+      "sources": [
+        "https://www.provenceguide.com/producteurs/luberon/brasserie-lub/provence-4930578-1.html"
+      ],
+      "extrait": "« +33 (0)4 90 74 43 99 »",
+      "choix": "Éditeur de la page : Vaucluse Provence Attractivité (pied de page)."
+    },
+    {
+      "n": "Brasserie L&L Alphand",
+      "changements": {
+        "contact": {
+          "tel": "04 92 23 20 00",
+          "officeDeTourisme": true,
+          "source": "https://provence-alpes-cotedazur.com/que-faire/vin-et-gastronomie/toutes-les-activites-vin-et-gastronomie/brasserie-ll-alphand-vallouise-pelvoux-fr-2879108/",
+          "verifieLe": "2026-12-28"
+        }
+      },
+      "verifieLe": "2026-12-28",
+      "sources": [
+        "https://provence-alpes-cotedazur.com/que-faire/vin-et-gastronomie/toutes-les-activites-vin-et-gastronomie/brasserie-ll-alphand-vallouise-pelvoux-fr-2879108/"
+      ],
+      "extrait": "« 04 92 23 20 00 »",
+      "choix": "Éditeur de la page : Comité Régional de Tourisme Provence-Alpes-Côte d’Azur (pied de page)."
+    },
+    {
+      "n": "Brasserie de Sulauze",
+      "changements": {
+        "contact": {
+          "tel": "09 71 72 65 91",
+          "officeDeTourisme": true,
+          "source": "https://provence-alpes-cotedazur.com/que-faire/vin-et-gastronomie/toutes-les-activites-vin-et-gastronomie/brasserie-de-sulauze-istres-fr-2886893/",
+          "verifieLe": "2026-12-28"
+        }
+      },
+      "verifieLe": "2026-12-28",
+      "sources": [
+        "https://provence-alpes-cotedazur.com/que-faire/vin-et-gastronomie/toutes-les-activites-vin-et-gastronomie/brasserie-de-sulauze-istres-fr-2886893/"
+      ],
+      "extrait": "« 09 71 72 65 91 »",
+      "choix": "Éditeur de la page : Comité Régional de Tourisme Provence-Alpes-Côte d’Azur (pied de page)."
+    },
+    {
+      "n": "Brasserie d'Arthur",
+      "changements": {
+        "contact": {
+          "tel": "03 24 59 52 10",
+          "site": "http://brasseriedarthur.fr/",
+          "officeDeTourisme": true,
+          "source": "https://www.ardennes.com/en/producer/Arthur%27s-Brewery/",
+          "verifieLe": "2026-12-28"
+        }
+      },
+      "verifieLe": "2026-12-28",
+      "sources": [
+        "https://www.ardennes.com/en/producer/Arthur%27s-Brewery/"
+      ],
+      "extrait": "« 03 24 59 52 10 »",
+      "choix": "Éditeur de la page : Agence de Développement Touristique des Ardennes (mentions légales)."
+    },
+    {
+      "n": "Zythomaniacs La Doncourt",
+      "changements": {
+        "contact": {
+          "tel": "09 61 34 39 01",
+          "site": "http://www.bieres-ladoncourt.fr",
+          "officeDeTourisme": true,
+          "source": "https://www.tourisme-meurtheetmoselle.fr/accueil/lessentiel/gastronomie/et-pour-accompagner/1286000322-micro-brasserie-zythomaniac-la-doncourt",
+          "verifieLe": "2026-12-28"
+        }
+      },
+      "verifieLe": "2026-12-28",
+      "sources": [
+        "https://www.tourisme-meurtheetmoselle.fr/accueil/lessentiel/gastronomie/et-pour-accompagner/1286000322-micro-brasserie-zythomaniac-la-doncourt"
+      ],
+      "extrait": "« 0961343901 »",
+      "choix": "Éditeur de la page : Comité Départemental du Tourisme de Meurthe-et-Moselle (pied de page)."
+    },
+    {
+      "n": "Brasserie TNT",
+      "changements": {
+        "contact": {
+          "tel": "05 87 49 55 48",
+          "officeDeTourisme": true,
+          "source": "https://www.brive-tourisme.com/en/fiche/degustations-tous-produits/brasserie-tnt-brive-la-gaillarde_TFODEGAQU019V5001E8",
+          "verifieLe": "2026-12-28"
+        }
+      },
+      "verifieLe": "2026-12-28",
+      "sources": [
+        "https://www.brive-tourisme.com/en/fiche/degustations-tous-produits/brasserie-tnt-brive-la-gaillarde_TFODEGAQU019V5001E8"
+      ],
+      "extrait": "« +33 5 87 49 55 48 »",
+      "choix": "Éditeur de la page : Brive Tourisme, office de tourisme (en-tête de la page)."
+    },
+    {
+      "n": "La Lutine de Limeuil",
+      "changements": {
+        "contact": {
+          "tel": "05 53 57 47 80",
+          "site": "https://www.lalutine.com",
+          "officeDeTourisme": true,
+          "source": "https://www.dordogne-perigord-tourisme.fr/offres/brasserie-la-lutine-limeuil-fr-2941105/",
+          "verifieLe": "2026-12-28"
+        }
+      },
+      "verifieLe": "2026-12-28",
+      "sources": [
+        "https://www.dordogne-perigord-tourisme.fr/offres/brasserie-la-lutine-limeuil-fr-2941105/"
+      ],
+      "extrait": "« +33 5 53 57 47 80 »",
+      "choix": "Éditeur de la page : Comité Départemental du Tourisme de la Dordogne (mentions légales)."
+    },
+    {
+      "n": "Brasserie de Bel Air (La Bergère)",
+      "changements": {
+        "contact": {
+          "tel": "05 55 68 26 93",
+          "site": "https://www.brasseriedebelair.fr/",
+          "officeDeTourisme": true,
+          "source": "https://en.visitlimousin.com/discover-en/tasty-limousin-specialities/biere-bio-brasserie-de-bel-air-saint-bonnet-de-bellac-en-4130739/",
+          "verifieLe": "2026-12-28"
+        }
+      },
+      "verifieLe": "2026-12-28",
+      "sources": [
+        "https://en.visitlimousin.com/discover-en/tasty-limousin-specialities/biere-bio-brasserie-de-bel-air-saint-bonnet-de-bellac-en-4130739/"
+      ],
+      "extrait": "« +33 5 55 68 26 93 »",
+      "choix": "Éditeur de la page : SPL Terres de Limousin, organisme de tourisme de la Haute-Vienne (mentions légales)."
+    },
+    {
+      "n": "Les 3 Brasseurs Lescar",
+      "changements": {
+        "contact": {
+          "tel": "05 59 00 09 27",
+          "officeDeTourisme": true,
+          "source": "https://en.tourismepau.com/offers/les-3-brasseurs-lescar-en-4904531",
+          "verifieLe": "2026-12-28"
+        }
+      },
+      "verifieLe": "2026-12-28",
+      "sources": [
+        "https://en.tourismepau.com/offers/les-3-brasseurs-lescar-en-4904531"
+      ],
+      "extrait": "« +33 5 59 00 09 27 »",
+      "choix": "Éditeur de la page : Office de Tourisme de Pau Pyrénées (formulaire de la page)."
+    },
+    {
+      "n": "Brasserie Basty",
+      "changements": {
+        "contact": {
+          "tel": "04 66 39 33 36",
+          "site": "https://chateaudebastet.fr/",
+          "officeDeTourisme": true,
+          "source": "https://www.tourismegard.com/fr/fiche/degustation/chateau-de-bastet-brasserie-basty-sabran_TFO7738657/",
+          "verifieLe": "2026-12-28"
+        }
+      },
+      "verifieLe": "2026-12-28",
+      "sources": [
+        "https://www.tourismegard.com/fr/fiche/degustation/chateau-de-bastet-brasserie-basty-sabran_TFO7738657/"
+      ],
+      "extrait": "« 04 66 39 33 36 »",
+      "choix": "Éditeur de la page : Gard Tourisme, agence de développement touristique (mentions légales)."
+    },
+    {
+      "n": "Hoppycampe",
+      "changements": {
+        "contact": {
+          "tel": "05 61 59 76 03",
+          "site": "https://hoppycampe.fr/",
+          "officeDeTourisme": true,
+          "source": "https://www.tourisme-occitanie.com/fr/fiche/degustation/brasserie-hoppycampe-plaisance-du-touch_TFODEGMID031V50WA9X/",
+          "verifieLe": "2026-12-28"
+        }
+      },
+      "verifieLe": "2026-12-28",
+      "sources": [
+        "https://www.tourisme-occitanie.com/fr/fiche/degustation/brasserie-hoppycampe-plaisance-du-touch_TFODEGMID031V50WA9X/"
+      ],
+      "extrait": "« 05 61 59 76 03 »",
+      "choix": "Éditeur de la page : AD’OCC, agence régionale d’attractivité d’Occitanie (mentions légales)."
+    },
+    {
+      "n": "Brasserie Moehau",
+      "changements": {
+        "contact": {
+          "tel": "09 86 30 71 12",
+          "officeDeTourisme": true,
+          "source": "https://www.tourisme-occitanie.com/fr/fiche/degustation/brasserie-moehau-pointis-inard_TFODEGMID031V510U53/",
+          "verifieLe": "2026-12-28"
+        }
+      },
+      "verifieLe": "2026-12-28",
+      "sources": [
+        "https://www.tourisme-occitanie.com/fr/fiche/degustation/brasserie-moehau-pointis-inard_TFODEGMID031V510U53/"
+      ],
+      "extrait": "« 09 86 30 71 12 »",
+      "choix": "Éditeur de la page : AD’OCC, agence régionale d’attractivité d’Occitanie (mentions légales)."
+    },
+    {
+      "n": "La Bierataise",
+      "changements": {
+        "contact": {
+          "tel": "05 62 14 71 05",
+          "site": "https://www.bierataise.com",
+          "officeDeTourisme": true,
+          "source": "https://www.tourisme-occitanie.com/fr/fiche/patrimoine-culturel/brasserie-la-bierataise-berat_TFOPCUMID031FS00991/",
+          "verifieLe": "2026-12-28"
+        }
+      },
+      "verifieLe": "2026-12-28",
+      "sources": [
+        "https://www.tourisme-occitanie.com/fr/fiche/patrimoine-culturel/brasserie-la-bierataise-berat_TFOPCUMID031FS00991/"
+      ],
+      "extrait": "« 05 62 14 71 05 »",
+      "choix": "Éditeur de la page : AD’OCC, agence régionale d’attractivité d’Occitanie (mentions légales)."
+    },
+    {
+      "n": "Brasserie Brescou",
+      "changements": {
+        "contact": {
+          "tel": "04 67 37 64 04",
+          "site": "https://brasserie-brescou.com",
+          "officeDeTourisme": true,
+          "source": "https://www.tourisme-occitanie.com/fr/fiche/degustation/la-brasserie-brescou-agde_TFOSITRA2_DEG_7569946/",
+          "verifieLe": "2026-12-28"
+        }
+      },
+      "verifieLe": "2026-12-28",
+      "sources": [
+        "https://www.tourisme-occitanie.com/fr/fiche/degustation/la-brasserie-brescou-agde_TFOSITRA2_DEG_7569946/"
+      ],
+      "extrait": "« 04 67 37 64 04 »",
+      "choix": "Éditeur de la page : AD’OCC, agence régionale d’attractivité d’Occitanie (mentions légales)."
+    },
+    {
+      "n": "Brasserie Oc'Ale",
+      "changements": {
+        "contact": {
+          "tel": "09 50 33 54 90",
+          "site": "https://www.bieres-ocale.fr",
+          "officeDeTourisme": true,
+          "source": "https://www.montauban-tourisme.com/en/offers/brasserie-ocale-bressols-en-3474815",
+          "verifieLe": "2026-12-28"
+        }
+      },
+      "verifieLe": "2026-12-28",
+      "sources": [
+        "https://www.montauban-tourisme.com/en/offers/brasserie-ocale-bressols-en-3474815"
+      ],
+      "extrait": "« 09 50 33 54 90 »",
+      "choix": "Éditeur de la page : Montauban Tourisme ; page mise à jour par l’Office de Tourisme du Grand Montauban."
+    },
+    {
+      "n": "Brasserie Escumosa (Domaine de la Tucayne)",
+      "changements": {
+        "contact": {
+          "tel": "05 63 27 70 43",
+          "site": "https://www.latucayne.fr/",
+          "officeDeTourisme": true,
+          "source": "https://www.tourisme-occitanie.com/fr/fiche/degustation/brasserie-escumosa-bouillac_TFOSITRA2_DEG_6597355/",
+          "verifieLe": "2026-12-28"
+        }
+      },
+      "verifieLe": "2026-12-28",
+      "sources": [
+        "https://www.tourisme-occitanie.com/fr/fiche/degustation/brasserie-escumosa-bouillac_TFOSITRA2_DEG_6597355/"
+      ],
+      "extrait": "« 05 63 27 70 43 »",
+      "choix": "Éditeur de la page : AD’OCC, agence régionale d’attractivité d’Occitanie (mentions légales)."
+    },
+    {
+      "n": "HopDuck Brewery",
+      "changements": {
+        "contact": {
+          "tel": "06 68 54 29 20",
+          "officeDeTourisme": true,
+          "source": "https://www.tourisme-occitanie.com/fr/fiche/degustation/brasserie-hopduk-campsas_TFOSITRA2_DEG_6599807/",
+          "verifieLe": "2026-12-28"
+        }
+      },
+      "verifieLe": "2026-12-28",
+      "sources": [
+        "https://www.tourisme-occitanie.com/fr/fiche/degustation/brasserie-hopduk-campsas_TFOSITRA2_DEG_6599807/"
+      ],
+      "extrait": "« 06 68 54 29 20 »",
+      "choix": "Éditeur de la page : AD’OCC, agence régionale d’attractivité d’Occitanie (mentions légales)."
+    },
+    {
+      "n": "La Margoulette",
+      "changements": {
+        "contact": {
+          "tel": "03 24 38 17 81",
+          "officeDeTourisme": true,
+          "source": "https://www.ardennes.com/producteur/la-margoulette/",
+          "verifieLe": "2026-12-28"
+        }
+      },
+      "verifieLe": "2026-12-28",
+      "sources": [
+        "https://www.ardennes.com/producteur/la-margoulette/"
+      ],
+      "extrait": "« 03 24 38 17 81 »",
+      "choix": "Éditeur de la page : Agence de Développement Touristique des Ardennes (mentions légales)."
+    },
+    {
+      "n": "Les Brasseurs de Lorraine",
+      "changements": {
+        "contact": {
+          "tel": "03 83 80 02 64",
+          "officeDeTourisme": true,
+          "source": "https://tourisme-meurtheetmoselle.fr/accueil/lessentiel/gastronomie/boutique-et-degustation/1284000080-les-brasseurs-de-lorraine",
+          "verifieLe": "2026-12-28"
+        }
+      },
+      "verifieLe": "2026-12-28",
+      "sources": [
+        "https://tourisme-meurtheetmoselle.fr/accueil/lessentiel/gastronomie/boutique-et-degustation/1284000080-les-brasseurs-de-lorraine"
+      ],
+      "extrait": "« 03 83 80 02 64 »",
+      "choix": "Éditeur de la page : Comité Départemental du Tourisme de Meurthe-et-Moselle (pied de page)."
+    }
+  ],
+  "revues": [
+    "Brasserie Bacquet et Cie",
+    "Brasserie de Flavigny",
+    "La Bistraille",
+    "Brasserie du Lizon",
+    "Brasserie d'Ancelle",
+    "Brasserie Butcher's",
+    "Brasserie des Ligures",
+    "Le Brassitorium",
+    "Brasserie Lub'",
+    "Brasserie L&L Alphand",
+    "Brasserie de Sulauze",
+    "Brasserie d'Arthur",
+    "Zythomaniacs La Doncourt",
+    "Brasserie TNT",
+    "La Lutine de Limeuil",
+    "Brasserie de Bel Air (La Bergère)",
+    "Les 3 Brasseurs Lescar",
+    "Brasserie Basty",
+    "Hoppycampe",
+    "Brasserie Moehau",
+    "La Bierataise",
+    "Brasserie Brescou",
+    "Brasserie Oc'Ale",
+    "Brasserie Escumosa (Domaine de la Tucayne)",
+    "HopDuck Brewery",
+    "La Margoulette",
+    "Les Brasseurs de Lorraine"
+  ]
+}

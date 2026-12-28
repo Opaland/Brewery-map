@@ -1,7 +1,7 @@
 import { enActivite } from './core/activite'
 import { CATEGORIES } from './core/categories'
 import { adresseDeRue } from './core/fiche'
-import { formaterHeure, heureDeParis, natureEnTete, ouvertMaintenant, phraseEtatInconnu, phraseFerme, phraseFinProche, phraseProchaine, phraseSousReserve, type Bloc } from './core/horaires'
+import { formaterHeure, heureDeParis, naturesEnBref, ouvertMaintenant, phraseEtatInconnu, phraseFerme, phraseFinProche, phraseProchaine, phraseSousReserve, type Bloc } from './core/horaires'
 import type { Brasserie } from './core/schema'
 import { useMinute } from './crochets'
 import { t } from './i18n'
@@ -10,7 +10,7 @@ import { t } from './i18n'
  * « En bref », en tête de fiche (S295, la fiche face à la concurrence :
  * Google Maps et Untappd ouvrent sur ce qu'on peut faire, l'état et le
  * lieu ; la nôtre ouvrait sur une zone de saisie pour soi). Au plus trois
- * lignes, rien de nouveau calculé : la catégorie, l'état d'après les
+ * rubriques (deux états sous « Maintenant » quand le bar est fermé, S742), rien de nouveau calculé : la catégorie, l'état d'après les
  * horaires publiés, l'adresse — chacune seulement si elle est connue (S308).
  */
 export function EnBref({
@@ -24,8 +24,8 @@ export function EnBref({
 }) {
   const horloge = useMinute()
   const instant = maintenant ?? horloge
-  const bloc = blocPrincipal(brasserie, instant)
-  if (sansCategorie && bloc === undefined && !adresseDeRue(brasserie)) return null
+  const blocs = blocsDits(brasserie, instant)
+  if (sansCategorie && blocs.length === 0 && !adresseDeRue(brasserie)) return null
   return (
     <dl className="fiche-en-bref" data-testid="fiche-en-bref">
       {/* Dans la fiche, la ligne juste au-dessus dit déjà la catégorie, et
@@ -44,10 +44,14 @@ export function EnBref({
       )}
       {/* S308 : ce qui n'est pas connu n'a pas de ligne ; la fiche le dit
           une fois, juste dessous (`CeQuiManque`). */}
-      {bloc !== undefined && (
+      {blocs.length > 0 && (
         <>
           <dt>{t('Maintenant')}</dt>
-          <dd data-testid="en-bref-maintenant">{[etat(brasserie, bloc, instant), phraseFinProche(brasserie.horaires, bloc.nature, instant)].filter((x) => x !== undefined).join(' ')}</dd>
+          {blocs.map((bloc, i) => (
+            <dd key={bloc.nature} data-testid={i === 0 ? 'en-bref-maintenant' : 'en-bref-maintenant-vente'}>
+              {[etat(brasserie, bloc, instant), phraseFinProche(brasserie.horaires, bloc.nature, instant)].filter((x) => x !== undefined).join(' ')}
+            </dd>
+          ))}
         </>
       )}
       {adresseDeRue(brasserie) && (
@@ -61,17 +65,16 @@ export function EnBref({
 }
 
 /**
- * Le bloc de la nature en tête (`natureEnTete` : l'accueil, sinon la vente) ;
- * aucun pour une brasserie fermée, qui ne dit pas d'état (S424, #413).
+ * Un bloc par nature dite (`naturesEnBref` : l'accueil, sinon la vente ; les
+ * deux quand le bar est fermé) ; aucun pour une brasserie fermée, qui ne dit
+ * pas d'état (S424, #413).
  */
-function blocPrincipal(b: Brasserie, instant: Date): Bloc | undefined {
-  if (!enActivite(b)) return undefined
-  const nature = natureEnTete(b.horaires, instant, b.d)
-  return b.horaires?.find((x) => x.nature === nature)
+function blocsDits(b: Brasserie, instant: Date): Bloc[] {
+  if (!enActivite(b)) return []
+  return naturesEnBref(b.horaires, instant, b.d).flatMap((nature) => b.horaires?.find((x) => x.nature === nature) ?? [])
 }
 
 function etat(b: Brasserie, bloc: Bloc, instant: Date): string {
-
   // Les mêmes phrases que le tableau des horaires (`Horaires.tsx`).
   // L'heure de référence est écrite : une fiche restée ouverte ne prétend
   // pas dire « maintenant » une heure plus tard (revue code S19). Le tableau

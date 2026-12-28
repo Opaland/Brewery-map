@@ -990,6 +990,7 @@ input[type='search']::-webkit-search-cancel-button {
 .liste-groupe { display: grid; gap: var(--espace-6); min-width: 0; }
 .liste-groupe-titre { margin: 0; padding-bottom: var(--espace-2); border-bottom: 1px solid var(--encre); font-family: var(--font-titre); font-size: var(--taille-3); font-weight: 650; line-height: 1.25; overflow-wrap: anywhere; }
 .liste-groupe-nombre { font-weight: 500; color: var(--encre-douce); }
+.liste-groupe > p { margin: 0; }
 .ligne {
   width: 100%;
   min-width: 0;

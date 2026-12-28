@@ -124,6 +124,12 @@ export const contactSchema = z
       .optional(),
     site: lienSchema.optional(),
     untappd: lienUntappdSchema.optional(),
+    /**
+     * La page lue est celle d'un office de tourisme ou d'un organisme public
+     * du tourisme (S745, #257, Cédric le 28/12). Posé après lecture de la
+     * page, jamais déduit de son nom de domaine.
+     */
+    officeDeTourisme: z.literal(true).optional(),
     /** La page où ces informations ont été lues. */
     source: lienSchema,
     verifieLe: z.iso.date(),
@@ -132,6 +138,10 @@ export const contactSchema = z
   // Un contact vide afficherait « coordonnées lues le … » sur rien.
   .refine((c) => c.tel !== undefined || c.site !== undefined || c.untappd !== undefined, {
     error: 'un contact donne au moins un téléphone, un site ou un lien Untappd',
+  })
+  // La marque dit d'où vient le numéro : sans numéro, elle ne dit rien.
+  .refine((c) => c.officeDeTourisme === undefined || c.tel !== undefined, {
+    error: '« officeDeTourisme » ne se pose que sur un contact avec un téléphone',
   })
 
 const HEURE = /^([01]\d|2[0-3]):[0-5]\d$/

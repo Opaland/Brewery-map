@@ -306,6 +306,12 @@ describe('les points écartés de la couche (S372, #247)', () => {
     expect(publiee.brasseries.some((b) => b[1] === 'node/12000605246')).toBe(true)
     expect(OSM_ECARTES.has('node/1432918673')).toBe(true)
   })
+
+  it('S747 : 3 Mâts (Strasbourg), en liquidation, est écartée (décision de Cédric du 28/12, #447)', () => {
+    const publiee = JSON.parse(readFileSync('src/donnees-osm/brasseries-osm.json', 'utf8')) as { brasseries: unknown[][] }
+    expect(OSM_ECARTES.has('node/13644756121')).toBe(true)
+    expect(publiee.brasseries.some((b) => b[1] === 'node/13644756121')).toBe(false)
+  })
 })
 
 describe('raisonDEcarter (revue persona S25 : « brasserie » est aussi un restaurant)', () => {
