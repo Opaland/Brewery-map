@@ -20,6 +20,8 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 
 #### Nouveauté feature
 
+- S740 : trois brasseries de plus en Charente-Maritime.
+- S741 : les trois zones dès 900 px de large sur ordinateur.
 - S739 : version 1.0.3, avec ses trois points.
 - S730 : version 1.0.1, avec ses trois points.
 - S724 : version 1.0.0 ; le pied de page la dit, avec ses trois points au clic.

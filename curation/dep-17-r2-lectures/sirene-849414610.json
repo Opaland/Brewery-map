@@ -1,0 +1,66 @@
+{
+ "candidat": "sirene:849414610",
+ "ajout": {
+  "fiche": {
+   "n": "Brasserie Georgette",
+   "c": "Saint-Georges-de-Didonne",
+   "d": "17",
+   "lat": 45.60691,
+   "lon": -0.97311,
+   "km": 445.2,
+   "cat": 1,
+   "conf": "solide",
+   "note": "Le site de la brasserie annonce la fabrication et la dégustation sur place et à emporter.",
+   "addr": "6 rue Ampère, 17110 Saint-Georges-de-Didonne",
+   "src": "https://www.brasseriegeorgette.com/",
+   "coordPrecision": "address",
+   "beers": [
+    {
+     "type": "blonde",
+     "url": "https://untappd.com/BrasserieGeorgette/beer"
+    },
+    {
+     "type": "lager",
+     "url": "https://untappd.com/BrasserieGeorgette/beer"
+    },
+    {
+     "type": "blanche",
+     "url": "https://untappd.com/BrasserieGeorgette/beer"
+    },
+    {
+     "type": "ipa",
+     "url": "https://untappd.com/BrasserieGeorgette/beer"
+    },
+    {
+     "type": "ambree",
+     "url": "https://untappd.com/BrasserieGeorgette/beer"
+    },
+    {
+     "type": "brune",
+     "url": "https://untappd.com/BrasserieGeorgette/beer"
+    },
+    {
+     "type": "sour",
+     "url": "https://untappd.com/BrasserieGeorgette/beer"
+    },
+    {
+     "type": "autre",
+     "libelle": "Belgian Tripel",
+     "url": "https://untappd.com/BrasserieGeorgette/beer"
+    }
+   ],
+   "contact": {
+    "tel": "09 84 30 20 11",
+    "site": "https://www.brasseriegeorgette.com/",
+    "source": "https://www.brasseriegeorgette.com/",
+    "verifieLe": "2026-12-28"
+   }
+  },
+  "verifieLe": "2026-12-28",
+  "sources": [
+   "https://www.brasseriegeorgette.com/",
+   "https://data.geopf.fr/geocodage/search?q=6+rue+Amp%C3%A8re%2C+17110+Saint-Georges-de-Didonne&limit=5"
+  ],
+  "extrait": "Fabrication & Dégustation sur place et à emporter"
+ }
+}

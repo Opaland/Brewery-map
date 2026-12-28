@@ -1,0 +1,143 @@
+[
+ {
+  "cle": "sirene:849414610",
+  "n": "Brasserie Georgette",
+  "c": "Saint-Georges-de-Didonne",
+  "adresse": "6 rue Ampère, 17110 Saint-Georges-de-Didonne",
+  "cat": 1,
+  "conf": "solide",
+  "note": "Le site de la brasserie annonce la fabrication et la dégustation sur place et à emporter.",
+  "src": "https://www.brasseriegeorgette.com/",
+  "extrait": "Fabrication & Dégustation sur place et à emporter",
+  "beers": [
+   {
+    "type": "blonde",
+    "url": "https://untappd.com/BrasserieGeorgette/beer"
+   },
+   {
+    "type": "lager",
+    "url": "https://untappd.com/BrasserieGeorgette/beer"
+   },
+   {
+    "type": "blanche",
+    "url": "https://untappd.com/BrasserieGeorgette/beer"
+   },
+   {
+    "type": "ipa",
+    "url": "https://untappd.com/BrasserieGeorgette/beer"
+   },
+   {
+    "type": "ambree",
+    "url": "https://untappd.com/BrasserieGeorgette/beer"
+   },
+   {
+    "type": "brune",
+    "url": "https://untappd.com/BrasserieGeorgette/beer"
+   },
+   {
+    "type": "sour",
+    "url": "https://untappd.com/BrasserieGeorgette/beer"
+   },
+   {
+    "type": "autre",
+    "libelle": "Belgian Tripel",
+    "url": "https://untappd.com/BrasserieGeorgette/beer"
+   }
+  ],
+  "contact": {
+   "tel": "09 84 30 20 11",
+   "site": "https://www.brasseriegeorgette.com/",
+   "source": "https://www.brasseriegeorgette.com/"
+  }
+ },
+ {
+  "cle": "sirene:513362657",
+  "n": "Brasserie Fort Boyard",
+  "c": "Dolus-d'Oléron",
+  "adresse": "6 rue Thomas Edison, 17550 Dolus-d'Oléron",
+  "cat": 2,
+  "conf": "moyenne",
+  "note": "Boutique à la brasserie. Le site annonce une fermeture le samedi et le dimanche en horaires d'hiver ; en été, ouverture le samedi.",
+  "src": "https://www.brasseriefortboyard.com/nous-situer.html",
+  "extrait": "Fermeture les Samedis, Dimanches  et jours fériés.",
+  "beers": [
+   {
+    "type": "blonde",
+    "url": "https://untappd.com/w/brasserie-artisanale-fort-boyard/66640/beer"
+   },
+   {
+    "type": "blanche",
+    "url": "https://untappd.com/w/brasserie-artisanale-fort-boyard/66640/beer"
+   },
+   {
+    "type": "ambree",
+    "url": "https://untappd.com/w/brasserie-artisanale-fort-boyard/66640/beer"
+   },
+   {
+    "type": "ipa",
+    "url": "https://untappd.com/w/brasserie-artisanale-fort-boyard/66640/beer"
+   },
+   {
+    "type": "stout",
+    "url": "https://untappd.com/w/brasserie-artisanale-fort-boyard/66640/beer"
+   },
+   {
+    "type": "autre",
+    "libelle": "Belgian Tripel",
+    "url": "https://untappd.com/w/brasserie-artisanale-fort-boyard/66640/beer"
+   }
+  ],
+  "contact": {
+   "tel": "06 12 78 32 08",
+   "site": "https://www.brasseriefortboyard.com/",
+   "source": "https://www.brasseriefortboyard.com/nous-contacter.html"
+  }
+ },
+ {
+  "cle": "node/7947592803",
+  "n": "La Rieuse",
+  "c": "Vouhé",
+  "adresse": "4 rue du Breuil, 17700 Vouhé",
+  "cat": 2,
+  "conf": "moyenne",
+  "note": "L'office de tourisme Aunis Marais Poitevin annonce une vente à la brasserie sur rendez-vous.",
+  "src": "https://www.aunis-maraispoitevin.com/popote-locale/producteurs-locaux/5823552_brasserie-la-rieuse/",
+  "extrait": "Vente à la brasserie sur rendez-vous",
+  "beers": [
+   {
+    "type": "blonde",
+    "url": "https://untappd.com/w/brasserie-la-rieuse/205545/beer"
+   },
+   {
+    "type": "blanche",
+    "url": "https://untappd.com/w/brasserie-la-rieuse/205545/beer"
+   },
+   {
+    "type": "ambree",
+    "url": "https://untappd.com/w/brasserie-la-rieuse/205545/beer"
+   },
+   {
+    "type": "brune",
+    "url": "https://untappd.com/w/brasserie-la-rieuse/205545/beer"
+   },
+   {
+    "type": "ipa",
+    "url": "https://untappd.com/w/brasserie-la-rieuse/205545/beer"
+   },
+   {
+    "type": "lager",
+    "url": "https://untappd.com/w/brasserie-la-rieuse/205545/beer"
+   },
+   {
+    "type": "autre",
+    "libelle": "Belgian Tripel",
+    "url": "https://untappd.com/w/brasserie-la-rieuse/205545/beer"
+   }
+  ],
+  "contact": {
+   "tel": "06 63 80 71 54",
+   "site": "https://brasserie-larieuse.fr/",
+   "source": "https://brasserie-larieuse.fr/contact/"
+  }
+ }
+]

@@ -52781,5 +52781,164 @@
    "source": "https://acceslibre.beta.gouv.fr/app/88-laveline-devant-bruyeres/a/cafeteria/erp/la-brasspotes/",
    "verifieLe": "2026-12-27"
   }
+ },
+ {
+  "id": "17-vouhe-la-rieuse",
+  "n": "La Rieuse",
+  "c": "Vouhé",
+  "d": "17",
+  "lat": 46.15278,
+  "lon": -0.8018,
+  "km": 433.0,
+  "cat": 2,
+  "conf": "moyenne",
+  "note": "L'office de tourisme Aunis Marais Poitevin annonce une vente à la brasserie sur rendez-vous.",
+  "addr": "4 rue du Breuil, 17700 Vouhé",
+  "src": "https://www.aunis-maraispoitevin.com/popote-locale/producteurs-locaux/5823552_brasserie-la-rieuse/",
+  "coordPrecision": "address",
+  "beers": [
+   {
+    "type": "blonde",
+    "url": "https://untappd.com/w/brasserie-la-rieuse/205545/beer"
+   },
+   {
+    "type": "blanche",
+    "url": "https://untappd.com/w/brasserie-la-rieuse/205545/beer"
+   },
+   {
+    "type": "ambree",
+    "url": "https://untappd.com/w/brasserie-la-rieuse/205545/beer"
+   },
+   {
+    "type": "brune",
+    "url": "https://untappd.com/w/brasserie-la-rieuse/205545/beer"
+   },
+   {
+    "type": "ipa",
+    "url": "https://untappd.com/w/brasserie-la-rieuse/205545/beer"
+   },
+   {
+    "type": "lager",
+    "url": "https://untappd.com/w/brasserie-la-rieuse/205545/beer"
+   },
+   {
+    "type": "autre",
+    "libelle": "Belgian Tripel",
+    "url": "https://untappd.com/w/brasserie-la-rieuse/205545/beer"
+   }
+  ],
+  "verifieLe": "2026-12-28",
+  "contact": {
+   "tel": "06 63 80 71 54",
+   "site": "https://brasserie-larieuse.fr/",
+   "source": "https://brasserie-larieuse.fr/contact/",
+   "verifieLe": "2026-12-28"
+  }
+ },
+ {
+  "id": "17-dolus-d-oleron-brasserie-fort-boyard",
+  "n": "Brasserie Fort Boyard",
+  "c": "Dolus-d'Oléron",
+  "d": "17",
+  "lat": 45.90544,
+  "lon": -1.26109,
+  "km": 467.0,
+  "cat": 2,
+  "conf": "moyenne",
+  "note": "Boutique à la brasserie. Le site annonce une fermeture le samedi et le dimanche en horaires d'hiver ; en été, ouverture le samedi.",
+  "addr": "6 rue Thomas Edison, 17550 Dolus-d'Oléron",
+  "src": "https://www.brasseriefortboyard.com/nous-situer.html",
+  "coordPrecision": "address",
+  "beers": [
+   {
+    "type": "blonde",
+    "url": "https://untappd.com/w/brasserie-artisanale-fort-boyard/66640/beer"
+   },
+   {
+    "type": "blanche",
+    "url": "https://untappd.com/w/brasserie-artisanale-fort-boyard/66640/beer"
+   },
+   {
+    "type": "ambree",
+    "url": "https://untappd.com/w/brasserie-artisanale-fort-boyard/66640/beer"
+   },
+   {
+    "type": "ipa",
+    "url": "https://untappd.com/w/brasserie-artisanale-fort-boyard/66640/beer"
+   },
+   {
+    "type": "stout",
+    "url": "https://untappd.com/w/brasserie-artisanale-fort-boyard/66640/beer"
+   },
+   {
+    "type": "autre",
+    "libelle": "Belgian Tripel",
+    "url": "https://untappd.com/w/brasserie-artisanale-fort-boyard/66640/beer"
+   }
+  ],
+  "verifieLe": "2026-12-28",
+  "contact": {
+   "tel": "06 12 78 32 08",
+   "site": "https://www.brasseriefortboyard.com/",
+   "source": "https://www.brasseriefortboyard.com/nous-contacter.html",
+   "verifieLe": "2026-12-28"
+  }
+ },
+ {
+  "id": "17-saint-georges-de-didonne-brasserie-georgette",
+  "n": "Brasserie Georgette",
+  "c": "Saint-Georges-de-Didonne",
+  "d": "17",
+  "lat": 45.60691,
+  "lon": -0.97311,
+  "km": 445.2,
+  "cat": 1,
+  "conf": "solide",
+  "note": "Le site de la brasserie annonce la fabrication et la dégustation sur place et à emporter.",
+  "addr": "6 rue Ampère, 17110 Saint-Georges-de-Didonne",
+  "src": "https://www.brasseriegeorgette.com/",
+  "coordPrecision": "address",
+  "beers": [
+   {
+    "type": "blonde",
+    "url": "https://untappd.com/BrasserieGeorgette/beer"
+   },
+   {
+    "type": "lager",
+    "url": "https://untappd.com/BrasserieGeorgette/beer"
+   },
+   {
+    "type": "blanche",
+    "url": "https://untappd.com/BrasserieGeorgette/beer"
+   },
+   {
+    "type": "ipa",
+    "url": "https://untappd.com/BrasserieGeorgette/beer"
+   },
+   {
+    "type": "ambree",
+    "url": "https://untappd.com/BrasserieGeorgette/beer"
+   },
+   {
+    "type": "brune",
+    "url": "https://untappd.com/BrasserieGeorgette/beer"
+   },
+   {
+    "type": "sour",
+    "url": "https://untappd.com/BrasserieGeorgette/beer"
+   },
+   {
+    "type": "autre",
+    "libelle": "Belgian Tripel",
+    "url": "https://untappd.com/BrasserieGeorgette/beer"
+   }
+  ],
+  "verifieLe": "2026-12-28",
+  "contact": {
+   "tel": "09 84 30 20 11",
+   "site": "https://www.brasseriegeorgette.com/",
+   "source": "https://www.brasseriegeorgette.com/",
+   "verifieLe": "2026-12-28"
+  }
  }
 ]
