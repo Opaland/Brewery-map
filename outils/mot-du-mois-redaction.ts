@@ -87,7 +87,7 @@ export async function rediger(creer: Creer, faits: Faits, fiches: readonly Fiche
 
   let reponse = await demander()
   if (reponse.stop_reason === 'refusal') {
-    return { statut: 'refus', raison: reponse.stop_details?.category ?? 'non précisée', usage }
+    return { statut: 'refus', raison: (reponse.stop_details?.type === 'refusal' ? reponse.stop_details.category : null) ?? 'non précisée', usage }
   }
   let texte = texteDe(reponse)
   let e = ecarts(texte, faits, fiches)
@@ -105,7 +105,7 @@ export async function rediger(creer: Creer, faits: Faits, fiches: readonly Fiche
     })
     reponse = await demander()
     if (reponse.stop_reason === 'refusal') {
-      return { statut: 'refus', raison: reponse.stop_details?.category ?? 'non précisée', usage }
+      return { statut: 'refus', raison: (reponse.stop_details?.type === 'refusal' ? reponse.stop_details.category : null) ?? 'non précisée', usage }
     }
     texte = texteDe(reponse)
     e = ecarts(texte, faits, fiches)

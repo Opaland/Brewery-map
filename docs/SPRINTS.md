@@ -3883,3 +3883,9 @@ La liste renvoie à la fiche devant une grille muette, le carnet redit la préci
 ## S730 — Version 1.0.1 *(28/12)*
 
 Les corrections de S725 à S729, et une PR par routine.
+
+## S732 — Les PR Dependabot se mergent seules *(28/12)*
+
+`docs/stories/S732.md`. Les quinze mises à jour de #561, deux corrections de
+type et deux de lint ; `dependabot-merge.yml` merge une PR de Dependabot
+verte puis relance la CI de `main`.

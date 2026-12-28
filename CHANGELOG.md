@@ -37,6 +37,8 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 
 #### Nouveauté technical enabler
 
+- Les PR Dependabot vertes se mergent seules, puis la page se publie (S732).
+- Quinze dépendances montées d'une version mineure ou d'un correctif (S732).
 - S729 : la veille liste les brasseries peut-être mal étiquetées dans OpenStreetMap ; un mot du mois périmé ne passe plus la CI de sa PR.
 - S723 : relance de la Charente, sans nouvelle fiche.
 

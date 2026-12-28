@@ -33,6 +33,7 @@ est dans `docs/SPRINTS.md` (un paragraphe par sprint), `CHANGELOG.md`,
 
 - Merger une PR verte et sans conflit, puis vérifier le déploiement et la
   sonde (décision du 15/10).
+- Merger les PR Dependabot vertes, sans go (28/12, `docs/DECISIONS.md`).
 - Écrire dans `data/` ce que ses règles du 18/10 et du 21/10 couvrent, la PR
   listant ses lignes ; le retrait d'une fiche reste à lui.
 - Sinon, le démarrage d'un sprint attend son go.

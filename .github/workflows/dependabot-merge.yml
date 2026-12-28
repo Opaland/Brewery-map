@@ -1,0 +1,61 @@
+name: Merger les PR Dependabot
+
+# S732 (Cédric, 28/12 : « si y a des PR Dependabot alors merge les
+# automatiquement »). Part après la CI d'une PR de Dependabot ; ne récupère
+# aucun code de la PR, qui tournerait avec un jeton d'écriture.
+on:
+  workflow_run:
+    workflows: ['CI et déploiement']
+    types: [completed]
+
+permissions: {}
+
+jobs:
+  merger:
+    if: >-
+      github.event.workflow_run.event == 'pull_request' &&
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.actor.login == 'dependabot[bot]' &&
+      github.event.workflow_run.head_repository.full_name == github.repository
+    # Sur le job, pas sur le workflow : un run écarté par le `if` ne doit pas
+    # prendre la place en attente d'un merge.
+    concurrency:
+      group: dependabot-merge
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
+      actions: write
+    steps:
+      - name: Merger si porte et visuel sont vertes, puis publier
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DEPOT: ${{ github.repository }}
+          PROPRIETAIRE: ${{ github.repository_owner }}
+          BRANCHE: ${{ github.event.workflow_run.head_branch }}
+          SHA: ${{ github.event.workflow_run.head_sha }}
+          RUN: ${{ github.event.workflow_run.id }}
+        run: |
+          set -euo pipefail
+          PR=$(gh api "repos/$DEPOT/pulls?state=open&base=main&head=$PROPRIETAIRE:$BRANCHE" \
+            --jq '.[] | select(.user.login == "dependabot[bot]" and .head.sha == env.SHA) | .number')
+          if [ -z "$PR" ]; then echo "Aucune PR de Dependabot à ce commit."; exit 0; fi
+          # `visuel` est en continue-on-error : le run réussit même s'il est
+          # rouge. On lit donc les deux jobs.
+          VERTS=$(gh api "repos/$DEPOT/actions/runs/$RUN/jobs?per_page=100" \
+            --jq '[.jobs[] | select((.name == "porte" or .name == "visuel") and .conclusion == "success")] | length')
+          if [ "$VERTS" != 2 ]; then echo "porte et visuel ne sont pas vertes toutes les deux."; exit 0; fi
+          # `main` exige une branche à jour : le dire, plutôt qu'un refus muet.
+          RETARD=$(gh api "repos/$DEPOT/compare/main...$SHA" --jq .behind_by)
+          if [ "$RETARD" != 0 ]; then
+            echo "::error::PR $PR en retard sur main : la mettre à jour, puis la merger à la main."
+            exit 1
+          fi
+          gh api -X PUT "repos/$DEPOT/pulls/$PR/merge" -f sha="$SHA" -f merge_method=squash
+          # Un merge fait avec ce jeton ne déclenche pas la CI de `main`.
+          gh workflow run ci.yml --repo "$DEPOT" --ref main || {
+            echo "::error::PR $PR mergée mais pas publiée : lancer ci.yml sur main."
+            exit 1
+          }

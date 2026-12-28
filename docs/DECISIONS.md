@@ -530,3 +530,11 @@ Cédric, le 28/12 : « Il faut faire 1 PR par routine ». Une routine ouvre une
 seule PR, qui porte tous ses lots, sa release et les corrections de sa code
 review ; la code review passe donc avant le merge (elle passait après, avec
 ses corrections dans une PR à part, demande du 03/12).
+
+## Les PR Dependabot (28/12)
+
+Cédric, le 28/12 : « si y a des PR Dependabot alors merge les
+automatiquement ». Une PR de Dependabot verte (`porte` et `visuel`) se merge
+sans go : par `dependabot-merge.yml` (S732), ou par la session quand le
+workflow ne le peut pas (mise à jour d'une action, PR en retard). Rouge, elle se corrige
+d'abord.
