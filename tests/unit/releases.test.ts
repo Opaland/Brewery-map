@@ -9,6 +9,19 @@ describe('les versions publiées (S724)', () => {
     expect(RELEASES[0].version).toBe(paquet.version)
   })
 
+  it('ont des notes lisibles : l’application puis le moteur, les tickets rangés par type (S731)', () => {
+    const types = ['Nouvelles possibilités', 'Préparation de nouveautés', 'Corrections', 'Technique']
+    for (const r of RELEASES) {
+      const notes = readFileSync(`docs/releases/v${r.version}.md`, 'utf8')
+      const parties = [...notes.matchAll(/^## (.+)$/gm)].map((m) => m[1])
+      expect(['Application', 'Moteur'].filter((p) => parties.includes(p))).toEqual(parties)
+      expect(parties.length).toBeGreaterThan(0)
+      for (const [, t] of notes.matchAll(/^### (.+)$/gm)) expect(types).toContain(t)
+      // Des phrases, pas nos numéros de sprint.
+      expect(notes).not.toMatch(/\bS\d{2,}\b/)
+    }
+  })
+
   it('ont un numéro X.Y.Z, trois points distincts, la plus récente d’abord', () => {
     for (const r of RELEASES) {
       expect(r.version).toMatch(/^\d+\.\d+\.\d+$/)

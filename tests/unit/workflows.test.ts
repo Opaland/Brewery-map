@@ -379,3 +379,126 @@ describe('S722 (#277) : les empreintes partent avec la page', () => {
     expect(ecrites).toBeLessThan(ci.indexOf('actions/upload-pages-artifact'))
   })
 })
+
+describe('S731 : la CI pose l’étiquette de version', () => {
+  const ci = readFileSync('.github/workflows/ci.yml', 'utf8')
+  const job = /\n {2}etiquette:\n([\s\S]*?)(?=\n {2}[\w-]+:\n|$)/.exec(ci)?.[1] ?? ''
+  const script = (/\n {8}run: \|\n((?: {10}.*\n|\n)+)/.exec(job)?.[1] ?? '').replace(/^ {10}/gm, '')
+
+  /** Un dépôt jetable et un `gh` de façade qui note ce qu’on lui demande. */
+  const jouer = (versions: string[], { etiquettes = [] as string[], refus = [] as string[] } = {}) => {
+    const d = mkdtempSync(join(tmpdir(), 'etiquette-'))
+    const git = (...a: string[]) => execFileSync('git', a, { cwd: d, encoding: 'utf8' }).trim()
+    git('init', '-q')
+    const shas = versions.map((v, i) => {
+      writeFileSync(join(d, 'package.json'), JSON.stringify({ version: v, i }))
+      git('add', 'package.json')
+      git('-c', 'user.name=t', '-c', 'user.email=t@t', '-c', 'commit.gpgsign=false', 'commit', '-qm', v)
+      return git('rev-parse', 'HEAD')
+    })
+    for (const e of etiquettes) git('tag', e)
+    const gh = `#!/bin/bash
+for a in "$@"; do case "$a" in ref=*) r="\${a#ref=refs/tags/}";; sha=*) s="\${a#sha=}";; esac; done
+[ -z "$r" ] && exit 1
+case " ${refus.join(' ')} " in *" $r "*) exit 1;; esac
+echo "$r $s" >> poses
+`
+    writeFileSync(join(d, 'gh'), gh, { mode: 0o755 })
+    let code = 0
+    let sortie: string
+    try {
+      sortie = execFileSync('bash', ['-c', script], {
+        cwd: d,
+        encoding: 'utf8',
+        env: { ...process.env, PATH: `${d}:${process.env['PATH'] ?? ''}`, GITHUB_REPOSITORY: 'o/r' },
+      })
+    } catch (e) {
+      const err = e as { status: number; stdout: string }
+      code = err.status
+      sortie = err.stdout
+    }
+    let poses: string[] = []
+    try {
+      poses = readFileSync(join(d, 'poses'), 'utf8').trim().split('\n')
+    } catch {
+      // Rien de posé.
+    }
+    rmSync(d, { recursive: true, force: true })
+    return { code, sortie, poses, shas }
+  }
+
+  it('le script de l’étape est bien trouvé', () => {
+    expect(script).toContain('git/refs')
+  })
+
+  it('CA1 : chaque version ≥ 1.0.0 sur le commit qui l’a portée en premier', () => {
+    const r = jouer(['0.1.0', '1.0.0', '1.0.0', '1.0.1'])
+    expect(r.code).toBe(0)
+    expect(r.poses).toEqual([`v1.0.0 ${r.shas[1] ?? ''}`, `v1.0.1 ${r.shas[3] ?? ''}`])
+  })
+
+  it('CA2 : les étiquettes déjà là ne sont pas refaites', () => {
+    const r = jouer(['1.0.0', '1.0.1'], { etiquettes: ['v1.0.0', 'v1.0.1'] })
+    expect(r).toMatchObject({ code: 0, poses: [] })
+  })
+
+  it('CA3 : un refus sur une ancienne avertit, un refus sur celle du jour échoue', () => {
+    const ancienne = jouer(['1.0.0', '1.0.1'], { refus: ['v1.0.0'] })
+    expect(ancienne.code).toBe(0)
+    expect(ancienne.sortie).toContain('::warning::')
+    expect(ancienne.poses).toEqual([`v1.0.1 ${ancienne.shas[1] ?? ''}`])
+    const duJour = jouer(['1.0.0', '1.0.1'], { refus: ['v1.0.1'] })
+    expect(duJour.code).toBe(1)
+    expect(duJour.sortie).toContain('::error::')
+  })
+
+  it('CA4 : de main, après la sonde, seul à écrire, sans rien exécuter du dépôt', () => {
+    expect(job).toMatch(/^ {4}needs: page-publiee$/m)
+    expect(job).toMatch(/^ {4}if: github\.ref == 'refs\/heads\/main'$/m)
+    expect(job).toMatch(/contents: write/)
+    expect(ci.match(/contents: write/g)).toHaveLength(1)
+    expect(job).toMatch(/persist-credentials: false/)
+    expect(job).not.toMatch(/npm |npx |node /)
+  })
+})
+
+describe('S731 : la page « Releases » se lit', () => {
+  const ci = readFileSync('.github/workflows/ci.yml', 'utf8')
+  const bloc = ci.slice(ci.indexOf('- name: Publier les notes de chaque version'))
+  const script = (/\n {8}run: \|\n((?: {10}.*\n|\n)+)/.exec(bloc)?.[1] ?? '').replace(/^ {10}/gm, '')
+
+  it('CA5 : une Release par version étiquetée, l’ancienne sans le titre de dernière, mise à jour si elle existe', () => {
+    const d = mkdtempSync(join(tmpdir(), 'release-'))
+    const git = (...a: string[]) => execFileSync('git', a, { cwd: d, encoding: 'utf8' })
+    git('init', '-q')
+    writeFileSync(join(d, 'package.json'), '{"version":"1.0.2"}')
+    mkdirSync(join(d, 'docs/releases'), { recursive: true })
+    for (const v of ['1.0.0', '1.0.1', '1.0.2', '1.0.3']) writeFileSync(join(d, `docs/releases/v${v}.md`), v)
+    git('add', '.')
+    git('-c', 'user.name=t', '-c', 'user.email=t@t', '-c', 'commit.gpgsign=false', 'commit', '-qm', 'v')
+    // v1.0.0 a déjà sa Release ; v1.0.3 n’a pas d’étiquette.
+    const gh = `#!/bin/bash
+a="$*"
+case "$a" in
+  *git/ref/tags/v1.0.3*) exit 1;;
+  *git/ref/tags/*) exit 0;;
+  *releases/tags/v1.0.0*) echo 7;;
+  *releases/tags/*) exit 1;;
+  *PATCH*) echo "maj $4" >> vu;;
+  *) echo "$a" | grep -o 'tag_name=[^ ]*\\|make_latest=[^ ]*' | tr '\\n' ' ' >> vu; echo >> vu;;
+esac
+`
+    writeFileSync(join(d, 'gh'), gh, { mode: 0o755 })
+    execFileSync('bash', ['-c', script], {
+      cwd: d,
+      env: { ...process.env, PATH: `${d}:${process.env['PATH'] ?? ''}`, GITHUB_REPOSITORY: 'o/r' },
+    })
+    const vu = readFileSync(join(d, 'vu'), 'utf8').trim().split('\n').map((l) => l.trim())
+    rmSync(d, { recursive: true, force: true })
+    expect(vu).toEqual([
+      'maj repos/o/r/releases/7',
+      'tag_name=v1.0.1 make_latest=false',
+      'tag_name=v1.0.2 make_latest=true',
+    ])
+  })
+})

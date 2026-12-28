@@ -37,6 +37,7 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 
 #### Nouveauté technical enabler
 
+- S731 : la CI pose l'étiquette de version sur `main`, après la sonde, et publie ses notes dans la page « Releases ».
 - S729 : la veille liste les brasseries peut-être mal étiquetées dans OpenStreetMap ; un mot du mois périmé ne passe plus la CI de sa PR.
 - S723 : relance de la Charente, sans nouvelle fiche.
 
