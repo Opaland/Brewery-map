@@ -7,7 +7,7 @@ import { CATEGORIES } from '../../src/core/categories'
 import { libelleVerification, phraseConfiance } from '../../src/core/fiche'
 import { departementDuLien } from '../../src/core/departements'
 import type { Brasserie } from '../../src/core/schema'
-import { cheminDeBrasserie, pageDeBrasserie, POLITIQUE_DES_PAGES } from '../../src/core/pages'
+import { cheminDeBrasserie, donneesStructurees, pageDeBrasserie, POLITIQUE_DES_PAGES } from '../../src/core/pages'
 
 /** S432 : une page par département, lisible sans JavaScript. */
 const FICHES = JSON.parse(readFileSync('data/breweries.json', 'utf8')) as Brasserie[]
@@ -336,5 +336,26 @@ describe('S720 : ce que la page d’un département dit en plus', () => {
     expect(ailleurs).toContain(`Appeler ${tel}</a>. Numéro lu sur <a`)
     expect(une({ contact: undefined })).not.toContain('class="appeler"')
     expect(readFileSync('public/pages.css', 'utf8')).toMatch(/\.appeler \{[^}]*min-height: 44px/)
+  })
+})
+
+describe('S728 : la liste JSON-LD d’un département', () => {
+  const liste = (html: string) =>
+    (JSON.parse(/<script type="application\/ld\+json">(.*?)<\/script>/s.exec(html)?.[1] ?? '{}') as { itemListElement?: { item: Record<string, unknown> }[] }).itemListElement ?? []
+
+  it('CA2 : chaque brasserie y est la même donnée que sur sa page', () => {
+    let vues = 0
+    for (const [code, fiches] of parDepartement(FICHES)) {
+      const etablies = fiches.filter((b) => b.cat !== 0)
+      const items = liste(page(`${DOSSIER}/${code}/index.html`)).map((x) => x.item)
+      expect(items.length, code).toBe(etablies.length)
+      etablies.forEach((b, i) => {
+        const attendu = { ...donneesStructurees(b, `${ORIGINE_PUBLIEE}${cheminDeBrasserie(b)}`) }
+        delete attendu['@context']
+        expect(items[i], b.n).toEqual(JSON.parse(JSON.stringify(attendu)))
+        vues++
+      })
+    }
+    expect(vues).toBeGreaterThan(100)
   })
 })

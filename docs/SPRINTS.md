@@ -3859,3 +3859,7 @@ Trois candidats relancés, aucune fiche. Les Gabariers ont déjà la leur ; La R
 ## S724 — La release *(28/12, demande de Cédric)*
 
 Version 1.0.0 : le pied de page la dit, avec trois points au clic. La marche à suivre est dans `docs/RELEASE.md` ; quatre maintenances mensuelles (`docs/MAINTENANCE.md`) : CI le 5, code le 15, tests le 25, refacto le 29.
+
+## S728 — Les pages par département : la donnée aux moteurs *(28/12, #466)*
+
+La liste JSON-LD d'un département reprend la donnée de la page de chaque brasserie (une seule fonction) ; `PostalAddress` sépare la voie et le code postal quand l'adresse finit par un code et une commune ; le nom d'une brasserie et le retour aux communes font 44 px. Restent à Cédric : la langue de l'accueil vue par un moteur, et le plan du site à déclarer.

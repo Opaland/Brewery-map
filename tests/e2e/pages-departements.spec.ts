@@ -317,3 +317,14 @@ test('S700 : un département mène à ses voisins ; axe, sans débordement', asy
   await page.getByRole('link', { name: 'Morbihan (56)' }).click()
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Brasseries artisanales : Morbihan (56)')
 })
+
+test('S728 (CA3) : au téléphone, le nom d’une brasserie et le retour aux communes offrent 44 px', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto('/departements/69/')
+  const hauteurs = (selecteur: string) => page.locator(selecteur).evaluateAll((liens) => liens.map((a) => a.getBoundingClientRect().height))
+  for (const selecteur of ['article h3 a', 'section a[href="#communes"]']) {
+    const vues = await hauteurs(selecteur)
+    expect(vues.length, selecteur).toBeGreaterThan(5)
+    expect(Math.min(...vues), selecteur).toBeGreaterThanOrEqual(44)
+  }
+})

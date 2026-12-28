@@ -103,6 +103,9 @@ footer { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--gris
 article { background: var(--blanc-carte); border: 1px solid var(--gris-vert-clair); border-radius: 10px; padding: 0.75rem 1rem; margin: 0.75rem 0; }
 article p, article ul { margin: 0.35rem 0; }
 h3 { font-size: 1.05rem; margin: 0; }
+/* Le nom et le retour aux communes : 44 px de cible (S728, #466). Le
+   remplissage d'un lien en ligne l'élargit sans écarter les lignes. */
+h3 a, a[href="#communes"] { padding-block: 0.875rem; }
 .douce { color: var(--encre-douce); font-size: 0.9rem; }
 /* La pastille de la catégorie, celle de l'application (S485) : 12 px, devant
    le libellé. « À confirmer » est un anneau creux, la forme le distingue

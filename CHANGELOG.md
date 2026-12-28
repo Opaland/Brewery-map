@@ -22,6 +22,10 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 
 - S724 : version 1.0.0 ; le pied de page la dit, avec ses trois points au clic.
 
+#### Nouveauté enabler
+
+- S728 : les pages par département donnent aux moteurs l’adresse en champs, le téléphone, le site et les horaires établis ; le nom d’une brasserie s’y touche sur 44 px.
+
 ### Moteur
 
 #### Nouveauté technical enabler
