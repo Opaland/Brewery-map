@@ -21,8 +21,14 @@ describe('S501 (#298) : la fiche nomme le jour férié où la source la dit ferm
     expect(screen.getByTestId('en-bref-maintenant').textContent).toContain(PHRASE)
   })
 
-  it('dans le tableau, pour la vente', () => {
-    render(<Horaires brasserie={B} maintenant={JOUR_DE_L_AN} />)
+  it('dans « En bref », pour la vente, le bar fermé (S742)', () => {
+    render(<EnBref brasserie={B} maintenant={JOUR_DE_L_AN} />)
+    expect(screen.getByTestId('en-bref-maintenant-vente').textContent).toContain(PHRASE)
+  })
+
+  it('dans le tableau, pour la vente, le bar ouvert', () => {
+    const barOuvert = { ...B, horaires: [{ ...bloc('accueil'), remarque: undefined }, bloc('vente')] } as unknown as Brasserie
+    render(<Horaires brasserie={barOuvert} maintenant={JOUR_DE_L_AN} />)
     expect(screen.getByTestId('horaires-maintenant').textContent).toContain(PHRASE)
   })
 })

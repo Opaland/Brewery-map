@@ -4,12 +4,14 @@
  *
  *   npx tsx outils/mal-etiquetees.ts veille-2027-01
  *
- * Écrit `curation/<lot>-candidates.md`, sans écraser. N'écrit jamais `data/`
- * ni la couche de la carte (CLAUDE.md §0).
+ * Écrit `curation/<lot>-candidates.md`, sans écraser : les seuls lieux jamais
+ * montrés (S746, #563). La liste complète et la mémoire des lieux montrés, sous
+ * `curation/mal-etiquetees/`, sont réécrites à chaque passage. N'écrit jamais
+ * `data/` ni la couche de la carte (CLAUDE.md §0).
  */
-import { existsSync, readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import type { CommuneFrance, Rectangle } from '../src/core/communes'
-import { candidatesMalEtiquetees, CLES_DU_NOM, compteRenduDesCandidates } from '../src/core/mal-etiquetees'
+import { candidatesMalEtiquetees, CLES_DU_NOM, passageDeVeille } from '../src/core/mal-etiquetees'
 import { fichierOsmSchema } from '../src/core/osm-france'
 import { brasseriesSchema } from '../src/core/schema'
 import { demanderOverpass } from './overpass'
@@ -24,6 +26,8 @@ if (existsSync(sortie)) {
   console.error(`${sortie} existe déjà : choisir un autre nom de lot.`)
   process.exit(1)
 }
+const TOUTES = 'curation/mal-etiquetees/toutes.md'
+const MEMOIRE = 'curation/mal-etiquetees/montrees.json'
 const lire = (chemin: string) => JSON.parse(readFileSync(chemin, 'utf8')) as unknown
 
 /** Métropole et Corse, le rectangle de `osm-france.ts` ; les DROM ne sont pas lus. */
@@ -43,5 +47,12 @@ const liste = candidatesMalEtiquetees(elements, {
   communes: lire('public/communes-france.json') as CommuneFrance[],
   rectangles: lire('public/communes/departements.json') as Record<string, Rectangle>,
 })
-writeFileSync(sortie, compteRenduDesCandidates(liste, { lot, base }))
-console.log(`${String(elements.length)} éléments lus, ${String(liste.length)} candidates → ${sortie}`)
+const memoire = existsSync(MEMOIRE) ? readFileSync(MEMOIRE, 'utf8') : undefined
+const passage = passageDeVeille(liste, memoire, { lot, base, toutes: TOUTES })
+mkdirSync('curation/mal-etiquetees', { recursive: true })
+writeFileSync(sortie, passage.compteRendu)
+writeFileSync(TOUTES, passage.complete)
+writeFileSync(MEMOIRE, passage.memoire)
+console.log(
+  `${String(elements.length)} éléments lus, ${String(liste.length)} candidates dont ${String(passage.nouvelles)} jamais montrées → ${sortie}`,
+)

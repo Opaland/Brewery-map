@@ -538,3 +538,20 @@ automatiquement ». Une PR de Dependabot verte (`porte` et `visuel`) se merge
 sans go : par `dependabot-merge.yml` (S732), ou par la session quand le
 workflow ne le peut pas (mise à jour d'une action, PR en retard). Rouge, elle se corrige
 d'abord.
+
+## Huit décisions, en mode plan (28/12)
+
+Cédric a demandé « passe en mode plan pour les questions », puis a choisi,
+parmi les réponses proposées (les libellés sont ceux qu'il a cochés), et
+approuvé le plan qui les met en œuvre.
+
+| Question | Sa réponse |
+|---|---|
+| #551, bar fermé et boutique ouverte : que dit « En bref » ? | « Les deux » |
+| #552, « sous réserve » presque partout | « Mesurer d'abord » |
+| #447, le point OSM de 3 Mâts, en liquidation | « Retirer le point » |
+| #344, un seul champ « Où ? Quoi ? » | « Oui, le faire » |
+| #552, des boutiques sous « Ouvertes » | « Titre « accueil ou vente » » |
+| #552, les jours fériés | « Une phrase en tête » |
+| #257, un numéro lu sur un office | « Dans la source » |
+| #563, la veille redonne les mêmes lignes | « Les nouvelles seules » |
