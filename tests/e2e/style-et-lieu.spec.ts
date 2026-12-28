@@ -58,6 +58,18 @@ test('le style n’est annoncé que si le geste en montre', async ({ page }) => 
   // Aucune sans alcool dans le Cantal : le département seul.
   await chercher(page, 'sans alcool Cantal')
   await expect(page.getByTestId('voir-departement')).toHaveText('Voir le département 15 · Cantal')
+  // Le type posé avant ne vide pas la liste derrière un bouton qui n'en dit rien.
+  await page.getByTestId('voir-departement').click()
+  await expect(page.locator('button.ligne').first()).toBeVisible()
+  await expect(page.getByTestId('type')).toHaveValue('')
+})
+
+test('« ipa Vienne » propose la ville et le département', async ({ page }) => {
+  await sansTuiles(page)
+  await page.goto('/')
+  await chercher(page, 'ipa Vienne')
+  await expect(proposees(page).getByRole('button')).toHaveText(['IPA · Partir de Vienne (38)'])
+  await expect(page.getByTestId('voir-departement')).toHaveText('IPA · Voir le département 86 · Vienne')
 })
 
 test.describe('en anglais', () => {
@@ -67,5 +79,7 @@ test.describe('en anglais', () => {
     await page.goto('/')
     await chercher(page, 'wheat beer near Lyon')
     await expect(proposees(page).getByRole('button')).toHaveText(['Wheat beer · Start from Lyon (69)'])
+    await chercher(page, 'ipa in Ardèche')
+    await expect(page.getByTestId('voir-departement')).toContainText('IPA · ')
   })
 })

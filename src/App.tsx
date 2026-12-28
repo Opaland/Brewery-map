@@ -842,7 +842,8 @@ export function App({
   const departementNomme = [texte, ...(lieu.departement ? lieu.formes : [])]
     .map((l) => departementTape(l, parDepartement.keys()))
     .find((d) => d !== undefined)
-  // Le style n'est annoncé que si le geste en montre (S764).
+  // Le style n'est annoncé que si le geste en montre ; sinon le lieu seul, et
+  // le type posé avant tombe : il viderait la liste sans un mot (S764).
   const typeDuDepartement =
     typeDuLieu !== undefined && departementNomme !== undefined && rechercher(cherchees, { ...criteres, texte: '', departement: departementNomme, type: typeDuLieu.type }).length > 0 ? typeDuLieu : undefined
   const departementCherche = departementNomme === departement && typeDuDepartement === undefined ? undefined : departementNomme
@@ -919,7 +920,8 @@ export function App({
   const texteIntrouvable = useMemo(() => rienTrouve && videParLeTexte(cherchees, partoutEnFrance), [rienTrouve, cherchees, partoutEnFrance])
   const chercherUnLieu =
     rienTrouve &&
-    departementNomme === undefined &&
+    // « Ipa Vienne » : la ville et le département, aucun n'est deviné (S764).
+    (departementNomme === undefined || typeDuLieu !== undefined) &&
     (lieu.formes.length > 0 || texteCompare.length >= 5) &&
     // Un nom de brasserie juste, caché par un filtre ou hors du département
     // choisi, n'est pas une ville mal écrite (relecture adverse S622).
@@ -969,20 +971,21 @@ export function App({
     [nommable, communesFrance, texte],
   )
   const communesProposees = useMemo(
-    () => (chercherUnLieu && communesFrance !== undefined && propositions !== undefined ? propositions.communesAProposer(communesFrance, texte, lieu) : communesNommees)
+    () => (chercherUnLieu && communesFrance !== undefined && propositions !== undefined ? propositions.communesAProposer(communesFrance, texte, departementNomme === undefined ? lieu : { ...lieu, sur: false }) : communesNommees)
         // Partir de là doit montrer quelque chose, filtres compris (S605, CA2) :
         // sans brasserie à portée du curseur, pas de proposition ; au-delà du
         // rayon choisi, le geste l'élargit jusqu'à la plus proche.
         .flatMap((commune: CommuneFrance) => {
-          const depuis = { ...partoutEnFrance, texte: '', origine: { lat: commune[2], lon: commune[3] }, rayonKm: RAYON.max }
+          const depuis: Criteres = { ...partoutEnFrance, texte: '', origine: { lat: commune[2], lon: commune[3] }, rayonKm: RAYON.max }
           const rayonAvec = (c: Criteres) => rayonPourInclure(Math.min(...rechercher(cherchees, c).map((r) => r.distanceKm ?? Infinity)))
           // Le style tapé, s'il s'en trouve à portée ; sinon le lieu seul (S764).
           const avecStyle = typeDuLieu === undefined ? undefined : rayonAvec({ ...depuis, type: typeDuLieu.type })
           if (avecStyle !== undefined) return [{ commune, rayon: avecStyle, style: typeDuLieu }]
+          if (typeDuLieu !== undefined) delete depuis.type
           const rayon = rayonAvec(depuis)
           return rayon === undefined ? [] : [{ commune, rayon, style: undefined }]
         }),
-    [chercherUnLieu, communesFrance, propositions, texte, lieu, typeDuLieu, communesNommees, cherchees, partoutEnFrance],
+    [chercherUnLieu, communesFrance, propositions, texte, lieu, typeDuLieu, departementNomme, communesNommees, cherchees, partoutEnFrance],
   )
   // « proche Lyon » n'est pas « roche Lyon » mal tapé (Marie, S622).
   const lieuTrouve = (lieu.sur || typeDuLieu !== undefined) && communesProposees.length > 0
@@ -1727,7 +1730,7 @@ export function App({
                   className={exacte === undefined ? 'bouton-principal' : undefined}
                   onClick={() => {
                     setDepartement(departementCherche)
-                    if (typeDuDepartement !== undefined) setType(typeDuDepartement.type)
+                    if (typeDuLieu !== undefined) setType(typeDuDepartement?.type)
                     setTexte('')
                     // Le bouton disparaît : le focus revient à la recherche.
                     focusApresGeste(recherche.current)
@@ -1769,7 +1772,7 @@ export function App({
                       onClick={() => {
                         setTexte('')
                         partirDeLa(o)
-                        if (style !== undefined) setType(style.type)
+                        if (typeDuLieu !== undefined) setType(style?.type)
                         if (rayon > rayonKm) setRayonKm(rayon)
                         focusApresGeste(recherche.current)
                       }}

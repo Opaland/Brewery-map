@@ -20,6 +20,22 @@ describe('un style et un lieu tapés ensemble (S764)', () => {
     ['ipa dans l’Ardèche', 'ipa', 'l’Ardèche'],
     ['wheat beer near Lyon', 'blanche', 'Lyon'],
     ['an ipa in Lyon', 'ipa', 'Lyon'],
+    ['stout around Lyon', 'stout', 'Lyon'],
+    ['the best ipa in Lyon', 'ipa', 'Lyon'],
+    ['craft ipa Lyon', 'ipa', 'Lyon'],
+    ['la meilleure ipa de Lyon', 'ipa', 'Lyon'],
+    ['La Rochelle blonde', 'blonde', 'La Rochelle'],
+    ['Le Mans ipa', 'ipa', 'Le Mans'],
+    ['blonde-Lyon', 'blonde', 'Lyon'],
+    ['blonde, Lyon', 'blonde', 'Lyon'],
+    ['ipa/Lyon', 'ipa', 'Lyon'],
+    ['ipa - Lyon', 'ipa', 'Lyon'],
+    ['ipa Saint-Étienne', 'ipa', 'Saint-Étienne'],
+    ['ipa au Mans', 'ipa', 'Le Mans'],
+    ['ipa du Mans', 'ipa', 'Le Mans'],
+    ['ipa aux Sables d’Olonne', 'ipa', 'Les Sables d’Olonne'],
+    ['ipa Paris 11e', 'ipa', 'Paris'],
+    ['ipa Lyon 3ème', 'ipa', 'Lyon'],
   ])('« %s »', (texte, type, lieu) => {
     const lu = styleEtLieu(texte)
     expect(lu?.type).toBe(type)
@@ -29,8 +45,10 @@ describe('un style et un lieu tapés ensemble (S764)', () => {
     expect(styleEtLieu('ipa près de Vienne')?.lieu.departement).toBe(false)
     expect(styleEtLieu('ipa Ardèche')?.lieu.departement).toBe(true)
     expect(styleEtLieu('ipa dans l’Ardèche')?.lieu.formes).toContain('Ardèche')
+    // « In » vaut « à » et « dans ».
+    expect(styleEtLieu('ipa in Ardèche')?.lieu).toEqual({ formes: ['Ardèche'], departement: true, sur: true })
   })
-  it.each(['ipa', 'pale ale', 'double ipa', 'bière blonde', 'sans alcool', 'Lyon', 'près de Lyon', 'La Rochelle', 'Ninkasi', 'ipa bio', 'blonde forte', 'ipa pression', 'ipa autour de moi', 'ipa près de moi', 'blonde à emporter', 'ipa blonde', ''])(
+  it.each(['ipa', 'pale ale', 'double ipa', 'bière blonde', 'sans alcool', 'Lyon', 'près de Lyon', 'La Rochelle', 'Ninkasi', 'ipa bio', 'blonde forte', 'ipa pression', 'ipa autour de moi', 'ipa près de moi', 'blonde à emporter', 'ipa aux alentours', 'ipa au marché', 'ipa en Bretagne', 'ipa in Corsica', 'ipa Corse', 'blonde cassis', 'blanche cerise', 'ipa rouge', 'ipa blonde', ''])(
     '« %s » n’en est pas un',
     (texte) => {
       expect(styleEtLieu(texte)).toBeUndefined()
