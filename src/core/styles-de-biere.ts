@@ -55,10 +55,19 @@ export function typeCherche(biere: Brasserie['beers'][number]): TypeCherche {
   return types.size === 1 ? ([...types][0] ?? 'autre') : 'autre'
 }
 
-/** Des mots qu'on tape et que nulle bière lue n'emploie (S763) : hors de `STYLES_NOMMES`, qui classe. */
+/**
+ * Des mots pour la recherche seule (S763). Pas dans `STYLES_NOMMES` : il lit
+ * aussi le texte des sources (`bieres-ia.ts`), où « red », « white » ou
+ * « porter » ne disent pas toujours un style.
+ */
 const MOTS_TAPES: readonly (readonly [RegExp, TypeCherche])[] = [
-  [/sans alcool|alcohol free|non alcoholic|no alcohol/, 'sans-alcool'],
-  [/brown/, 'brune'],
+  [/(?:sans|zero|0) alcools?|(?:non |des)alcoolisees?|(?:non|no|low|zero|0) ?alcohol(?:ic)?|alcohol free|0 ?%|0[.,]0 ?%?/, 'sans-alcool'],
+  [/blonds?|golden (?:beer|ale)s?/, 'blonde'],
+  [/white (?:beer|ale)s?/, 'blanche'],
+  [/red (?:beer|ale)s?/, 'ambree'],
+  [/brown|porter/, 'brune'],
+  [/pilseners?/, 'lager'],
+  [/(?:double|triple) ipas?/, 'ipa'],
 ]
 
 /**
@@ -67,7 +76,7 @@ const MOTS_TAPES: readonly (readonly [RegExp, TypeCherche])[] = [
  * blonde du coin » reste un nom qu'on cherche.
  */
 export function typeTape(texte: string): TypeCherche | undefined {
-  const reste = sansAccent(texte).trim().replace(/[-\s]+/g, ' ').replace(/^(?:(?:une?|des|de la|la|les?|an?) )?(?:bieres? )?/, '')
+  const reste = sansAccent(texte).trim().replace(/[-\s]+/g, ' ').replace(/^(?:(?:une?|des|de la|la|les?|an?|the) |l['’])?(?:bieres? )?/, '')
   // Entier d'abord : « pale ale » n'est pas « pale ».
   for (const mot of [reste, reste.replace(/ (?:beer|ale)s?$/, '')]) {
     for (const [motif, type] of [...STYLES_DU_FILTRE, ...STYLES_NOMMES, ...MOTS_TAPES]) {

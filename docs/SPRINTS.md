@@ -3956,4 +3956,4 @@ Défaut de S750 : WebKit livre « installed » quand le travailleur contrôle d�
 
 ## S763 — Un style se tape aussi « sans alcool », et en anglais *(28/12, #549)*
 
-S721 menait « ipa » au filtre par type ; « sans alcool » et presque tous les mots anglais n'y menaient pas, vu en essayant le site publié. Chaque libellé du filtre, tapé tel quel dans une des deux langues, y mène maintenant : un test passe toute la liste.
+S721 menait « ipa » au filtre par type ; « sans alcool » et presque tous les mots anglais n'y menaient pas, vu en essayant le site publié. Les libellés du filtre et leurs mots courants y mènent maintenant dans les deux langues, et aucun nom de brasserie n'est pris pour un style : deux tests passent les listes entières.

@@ -28,7 +28,7 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 
 #### Nouveauté bug
 
-- S763 : « sans alcool », « wheat beer » ou « an ipa », tapés dans la recherche, proposent le filtre par type, comme « ipa » le faisait déjà.
+- S763 : « sans alcool », « 0 % », « porter », « wheat beer » ou « an ipa », tapés dans la recherche, proposent le filtre par type, comme « ipa » le faisait déjà.
 - S762 : à la première visite sous Safari, le bandeau « nouvelle version » ne s'affiche plus à tort.
 - S735 : le carnet n’est demandé qu’une fois au site à l’ouverture.
 - S737 : couleurs forcées, petit écran et phrases des filtres.
