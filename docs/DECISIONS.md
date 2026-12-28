@@ -497,3 +497,29 @@ aujourd'hui tu définis la taille d'une issue. »
 
 Appliqué ainsi : chaque jour, au plus 1 L, 2 M, 4 S et 8 XS ; les tailles sont
 définies dans `docs/BACKLOG-AUTONOME.md`.
+
+## La release quotidienne et la maintenance mensuelle (28/12)
+
+Cédric, le 28/12, mot pour mot :
+
+> « On va construire une release avec la quotidienne
+> Dans la release
+> Tag de version
+> X.0.0 majeur
+> X.X.0 mineur et/ou petite majeur
+> X.X.X mineur
+> Tu choisira le numéro en fonction des tâches
+> Mise a jour doc
+> Mise a jour issue (description+ etat)
+> Nettoyage worktree et branche inactive
+> Tag de version sera dispo sur l'application
+> Au cliic mini changelog 3 points
+> Tu choisi les points
+> ---
+> Autre tâche maintenance de l'application 1x / mois
+> Maintenance CI 05
+> Maintenance code 15
+> Maintenance test 25
+> Refacto code 29 »
+
+La marche à suivre : `docs/RELEASE.md` et `docs/MAINTENANCE.md`.

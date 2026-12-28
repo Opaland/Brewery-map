@@ -53,6 +53,7 @@ import { departementTape, libelleDepartement, departementDuLien } from './core/d
 import { filtresActifs, filtresTus, phraseCarnetCacheParOsm, phraseOuvertesAuMoment, phraseToutesFermeesAuMoment, resumeDesFiltres, type EtatFiltres } from './core/filtres'
 import { libelleVerification } from './core/fiche'
 import { DONNEES, NOUVEAUTES } from './core/nouveautes'
+import { RELEASES } from './core/releases'
 import motDuMois from 'virtual:mot-du-mois'
 import { MotDuMois } from './MotDuMois'
 import { lireRaccourci } from './core/raccourcis'
@@ -2331,6 +2332,15 @@ export function App({
           </p>
           {/* S381 : après la liste, séparé d'un filet (Emma). */}
           <MotDuMois mot={motDuMois} />
+        </details>
+        {/* S724 : la version de ce code, et ses trois points. */}
+        <details className="quoi-de-neuf" data-testid="version">
+          <summary>{t('Version {version}', { version: RELEASES[0].version })}</summary>
+          <ul>
+            {RELEASES[0].points.map((point) => (
+              <li key={point}>{t(point)}</li>
+            ))}
+          </ul>
         </details>
         <p data-testid="etat-hors-ligne">
           {pretHorsLigne

@@ -16,6 +16,12 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 
 ## 2026-12-28
 
+### Application
+
+#### Nouveauté feature
+
+- S724 : version 1.0.0 ; le pied de page la dit, avec ses trois points au clic.
+
 ### Moteur
 
 #### Nouveauté technical enabler
