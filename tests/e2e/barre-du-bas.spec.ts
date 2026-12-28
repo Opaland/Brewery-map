@@ -401,6 +401,28 @@ test('CA2 : d’un écran à l’autre par la barre, chacun retrouve son défile
   await expect.poll(() => page.evaluate(() => Math.round(window.scrollY))).toBe(240)
 })
 
+test('CA2 : défiler aussitôt l’écran changé n’est pas défait à l’image suivante (S734)', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 480 })
+  await attendreSuite(page)
+  for (const i of [0, 1, 2]) {
+    await page.locator('button.ligne').nth(i).click()
+    await page.getByTestId('bouton-favori').click()
+  }
+  // Carte puis carnet : l'écran change pendant le geste, sans recul d'historique.
+  await page.getByTestId('ecran-carte').click()
+  await expect(page.getByTestId('ecran-carte')).toHaveAttribute('aria-current', 'page')
+  const y = await page.evaluate(async () => {
+    document.querySelector<HTMLElement>('[data-testid="ecran-carnet"]')?.click()
+    // L'écran se pose dans la microtâche qui suit ; le défilement vient après, avant toute image.
+    await Promise.resolve()
+    window.scrollTo(0, 240)
+    return new Promise<number>((fini) => {
+      requestAnimationFrame(() => requestAnimationFrame(() => { fini(Math.round(window.scrollY)) }))
+    })
+  })
+  expect(y).toBe(240)
+})
+
 test('CA5 : sur le carnet, l’effacement est dit à l’écran et la région d’annonce reste dans l’arbre', async ({ page }) => {
   await page.locator('button.ligne').first().click()
   await page.getByTestId('bouton-favori').click()

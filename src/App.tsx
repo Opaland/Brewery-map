@@ -490,7 +490,9 @@ export function App({
     // fiche (« avance », lien), qui se met elle-même à l'écran.
     if (vueDeLEtat(window.history.state) === undefined && ficheDuLien(window.location.hash) === undefined) {
       requestAnimationFrame(() => {
-        if (ecranPeint.current === ecran) window.scrollTo(0, voulu)
+        // Un petit écart seulement (9 à 33 px mesurés) : au-delà, quelqu'un a
+        // défilé entre-temps, et on ne le défait pas (S734, main rouge).
+        if (ecranPeint.current === ecran && Math.abs(window.scrollY - voulu) <= 50) window.scrollTo(0, voulu)
       })
     }
     const id = ecran === 'liste' ? 'titre-liste' : ecran === 'carte' ? 'titre-carte' : 'titre-carnet'
