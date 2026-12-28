@@ -480,9 +480,19 @@ export function App({
   useLayoutEffect(() => {
     if (ecranPeint.current === ecran) return
     ecranPeint.current = ecran
-    window.scrollTo(0, defilements.current[ecran])
+    const voulu = defilements.current[ecran]
+    window.scrollTo(0, voulu)
     if (!focusApresEcran.current) return
     focusApresEcran.current = false
+    // Retour par la barre ou le geste : le reste d'un défilement animé (la
+    // fiche qui arrivait) peut encore ajouter un pas, 18 px vus sur la CI.
+    // Reposé à l'image suivante (S733), sauf si l'entrée d'arrivée ouvre une
+    // fiche (« avance », lien), qui se met elle-même à l'écran.
+    if (vueDeLEtat(window.history.state) === undefined && ficheDuLien(window.location.hash) === undefined) {
+      requestAnimationFrame(() => {
+        if (ecranPeint.current === ecran) window.scrollTo(0, voulu)
+      })
+    }
     const id = ecran === 'liste' ? 'titre-liste' : ecran === 'carte' ? 'titre-carte' : 'titre-carnet'
     document.getElementById(id)?.focus({ preventScroll: true })
   }, [ecran])
@@ -843,9 +853,13 @@ export function App({
   // une autre fiche restée ouverte passait pour sortie (revue adverse S495).
   const selectionSortie = !enVue && selection !== null && !resultats.some((r) => r.brasserie.n === selection)
   useEffect(() => {
-    // Reculer suffit : `popstate`, plus haut, referme la fiche.
+    // Reculer suffit : `popstate`, plus haut, referme la fiche. Jamais sur
+    // l'entrée d'une fiche du carnet : au retour par « avance », la vue n'est
+    // pas encore posée et une fiche cachée par les filtres passait pour
+    // sortie (S733).
     if (
       selectionSortie &&
+      vueDeLEtat(window.history.state) === undefined &&
       ficheDeLEtat(window.history.state) !== undefined &&
       ficheDuLien(window.location.hash) === undefined
     )

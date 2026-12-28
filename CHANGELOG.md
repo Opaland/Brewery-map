@@ -25,6 +25,7 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 
 #### Nouveauté bug
 
+- S733 : au retour du carnet, la liste revient à la ligne près.
 - S750 : une nouvelle version s’annonce aussi sur l’application restée ouverte ou installée, et dans l’onglet voisin de celui qui l’a activée.
 - S727 : sans point de départ, la touche Entrée propose la ville même quand une brasserie en porte le nom ; « Aix » ne présélectionne plus la Corrèze.
 - S726 : la liste renvoie à la fiche devant des horaires muets ; « Mon carnet » rappelle une position approximative ; « avance », le double toucher et les avis sur les favoris ne gênent plus.

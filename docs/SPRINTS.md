@@ -3909,3 +3909,7 @@ Audit dans `docs/AUDIT-AGENTIC-2026-12-28.md` : skills `publier`, `release`, `ve
 ## S760 — Les dépendances à jour, les branches rangées *(28/12)*
 
 La mise à jour groupée de Dependabot (#561) entre avec ses quatre corrections de lint et de types ; version 1.0.2. `docs/AUDIT-VIRAGE-2026-12-26.md`, resté sur une branche fermée en doublon, rejoint `main`.
+
+## S733 — La liste revient où on l'avait laissée *(28/12)*
+
+`main` rouge par un test instable : au retour d'un écran, la position est reposée à l'image suivante, au cas où le défilement animé de la fiche ajoute un pas en retard.
