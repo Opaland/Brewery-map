@@ -3889,6 +3889,11 @@ Les corrections de S725 à S729, et une PR par routine.
 Sur `main`, après la sonde, le job `etiquette` pose les `vX.Y.Z` qui manquent, chacune sur le commit qui a porté le numéro en premier.
 Elle publie aussi la Release de chaque version avec `docs/releases/vX.Y.Z.md` : l'application à part du moteur, les tickets par type.
 
+## S732 — Les PR Dependabot se mergent seules *(28/12)*
+
+`docs/stories/S732.md`. `dependabot-merge.yml` merge une PR de Dependabot
+verte puis relance la CI de `main`.
+
 ## S750 — La nouvelle version arrive aussi sur l'application restée ouverte *(28/12, demande de Cédric)*
 
 L'application cherche une version au retour au premier plan, au retour du réseau et chaque heure, au plus une fois par 5 minutes. Elle suit une installation déjà commencée, et prévient quand un autre onglet a activé la version. Elle ne recharge jamais sans qu'on le demande.
