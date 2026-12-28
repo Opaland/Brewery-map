@@ -14,7 +14,7 @@ d’accueil. La définition revient à Cédric (`docs/DECISIONS.md`).
 
 | | Fiches | Complètes | Sans source | À confirmer | Sans site | Sans adresse vérifiée | Sans téléphone | Sans horaires | Sans bières |
 |---|---|---|---|---|---|---|---|---|---|
-| **Total** | 981 | 196 (20 %) | 41 | 309 | 264 | 328 | 379 | 568 | 448 |
+| **Total** | 984 | 196 (20 %) | 41 | 309 | 264 | 328 | 379 | 571 | 448 |
 | 01 · Ain | 14 | 0 (0 %) | 5 | 8 | 9 | 12 | 10 | 13 | 10 |
 | 02 · Aisne | 3 | 0 (0 %) | 0 | 0 | 0 | 1 | 0 | 1 | 1 |
 | 03 · Allier | 4 | 4 (100 %) | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -31,7 +31,7 @@ d’accueil. La définition revient à Cédric (`docs/DECISIONS.md`).
 | 14 · Calvados | 10 | 2 (20 %) | 0 | 5 | 3 | 5 | 4 | 6 | 2 |
 | 15 · Cantal | 2 | 1 (50 %) | 0 | 0 | 1 | 0 | 1 | 1 | 1 |
 | 16 · Charente | 6 | 2 (33 %) | 0 | 3 | 1 | 1 | 1 | 4 | 1 |
-| 17 · Charente-Maritime | 7 | 0 (0 %) | 0 | 3 | 3 | 3 | 4 | 6 | 5 |
+| 17 · Charente-Maritime | 10 | 0 (0 %) | 0 | 3 | 3 | 3 | 4 | 9 | 5 |
 | 18 · Cher | 4 | 1 (25 %) | 0 | 1 | 0 | 0 | 2 | 1 | 1 |
 | 19 · Corrèze | 5 | 1 (20 %) | 0 | 2 | 2 | 2 | 1 | 4 | 3 |
 | 21 · Côte-d'Or | 14 | 3 (21 %) | 0 | 4 | 2 | 3 | 4 | 8 | 7 |

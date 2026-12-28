@@ -1,0 +1,63 @@
+{
+ "candidat": "node/7947592803",
+ "ajout": {
+  "fiche": {
+   "n": "La Rieuse",
+   "c": "Vouhé",
+   "d": "17",
+   "lat": 46.15278,
+   "lon": -0.8018,
+   "km": 433,
+   "cat": 2,
+   "conf": "moyenne",
+   "note": "L'office de tourisme Aunis Marais Poitevin annonce une vente à la brasserie sur rendez-vous.",
+   "addr": "4 rue du Breuil, 17700 Vouhé",
+   "src": "https://www.aunis-maraispoitevin.com/popote-locale/producteurs-locaux/5823552_brasserie-la-rieuse/",
+   "coordPrecision": "address",
+   "beers": [
+    {
+     "type": "blonde",
+     "url": "https://untappd.com/w/brasserie-la-rieuse/205545/beer"
+    },
+    {
+     "type": "blanche",
+     "url": "https://untappd.com/w/brasserie-la-rieuse/205545/beer"
+    },
+    {
+     "type": "ambree",
+     "url": "https://untappd.com/w/brasserie-la-rieuse/205545/beer"
+    },
+    {
+     "type": "brune",
+     "url": "https://untappd.com/w/brasserie-la-rieuse/205545/beer"
+    },
+    {
+     "type": "ipa",
+     "url": "https://untappd.com/w/brasserie-la-rieuse/205545/beer"
+    },
+    {
+     "type": "lager",
+     "url": "https://untappd.com/w/brasserie-la-rieuse/205545/beer"
+    },
+    {
+     "type": "autre",
+     "libelle": "Belgian Tripel",
+     "url": "https://untappd.com/w/brasserie-la-rieuse/205545/beer"
+    }
+   ],
+   "contact": {
+    "tel": "06 63 80 71 54",
+    "site": "https://brasserie-larieuse.fr/",
+    "source": "https://brasserie-larieuse.fr/contact/",
+    "verifieLe": "2026-12-28"
+   }
+  },
+  "verifieLe": "2026-12-28",
+  "sources": [
+   "https://www.aunis-maraispoitevin.com/popote-locale/producteurs-locaux/5823552_brasserie-la-rieuse/",
+   "https://brasserie-larieuse.fr/contact/",
+   "https://data.geopf.fr/geocodage/search?q=4+rue+du+Breuil%2C+17700+Vouh%C3%A9&limit=5"
+  ],
+  "extrait": "Vente à la brasserie sur rendez-vous"
+ }
+}

@@ -1,0 +1,111 @@
+[
+ [
+  {
+   "cle": "sirene:849414610",
+   "enseigne": "BRASSERIE GEORGETTE",
+   "dep": "17",
+   "communes": [
+    "SAINT-GEORGES-DE-DIDONNE"
+   ],
+   "adresses": [
+    "6 RUE AMPERE 17110 SAINT-GEORGES-DE-DIDONNE"
+   ],
+   "osm": [],
+   "statut": "nouveau"
+  },
+  {
+   "cle": "sirene:513362657",
+   "enseigne": "BRASSERIE FORT BOYARD",
+   "dep": "17",
+   "communes": [
+    "DOLUS-D'OLERON"
+   ],
+   "adresses": [
+    "LA JARRIE 6 RUE THOMAS EDISON 17550 DOLUS-D'OLERON"
+   ],
+   "osm": [],
+   "statut": "nouveau"
+  },
+  {
+   "cle": "node/12101944206",
+   "enseigne": "Garvoul",
+   "dep": "17",
+   "communes": [
+    "Chamouillac"
+   ],
+   "adresses": [
+    ""
+   ],
+   "osm": [
+    "node/12101944206"
+   ],
+   "statut": "nouveau"
+  },
+  {
+   "cle": "node/7389055917",
+   "enseigne": "Science Infuse",
+   "dep": "17",
+   "communes": [
+    "La Rochelle"
+   ],
+   "adresses": [
+    "Avenue Michel Crépeau, 17000 La Rochelle"
+   ],
+   "osm": [
+    "node/7389055917"
+   ],
+   "site": "https://science-infuse.univ-lr.fr/",
+   "statut": "nouveau"
+  },
+  {
+   "cle": "node/7410540248",
+   "enseigne": "Brasserie Thiéfine",
+   "dep": "17",
+   "communes": [
+    "Breuil-la-Réorte"
+   ],
+   "adresses": [
+    "91 Rue des Cytises, 17700 Breuil-la-Réorte"
+   ],
+   "osm": [
+    "node/7410540248"
+   ],
+   "site": "https://www.bieres-thiefine.com/",
+   "statut": "nouveau"
+  }
+ ],
+ [
+  {
+   "cle": "node/7947592803",
+   "enseigne": "La Rieuse",
+   "dep": "17",
+   "communes": [
+    "Nuaillé-d'Aunis"
+   ],
+   "adresses": [
+    ""
+   ],
+   "osm": [
+    "node/7947592803"
+   ],
+   "site": "http://brasserie-larieuse.net",
+   "statut": "nouveau"
+  },
+  {
+   "cle": "node/9201769201",
+   "enseigne": "Brasserie Autrement",
+   "dep": "17",
+   "communes": [
+    "La Jarrie"
+   ],
+   "adresses": [
+    "22 Rue des Ratonnières"
+   ],
+   "osm": [
+    "node/9201769201"
+   ],
+   "site": "https://biereautrement.com",
+   "statut": "nouveau"
+  }
+ ]
+]

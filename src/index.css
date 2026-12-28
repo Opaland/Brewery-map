@@ -226,13 +226,19 @@ a { color: inherit; }
 
 /* Trois zones sur ordinateur (S565, #346) : filtres, liste, carte. Un seuil de
    la page, pas de l'écran : le point de rupture reste unique (S274). En em :
-   à 200 % de texte, 1280 px n'en font que 39, et la disposition d'avant
-   reste. La liste défile avec la page, les deux autres zones restent. */
+   à 200 % de texte, 1280 px n'en font que 41, et la disposition d'avant
+   reste. 54em, soit 810 px à 15 px de texte (S741, #536) : les trois zones
+   dès 900 px, et à 1280 px avec 150 % de texte, barre de défilement de
+   Windows comprise ; la liste garde 15em environ. Écartés : 60em (S565), où
+   la liste commençait sous le premier écran de 900 à 931 px et à 150 % ;
+   55em, manqué de 4 px à 150 % avec la barre ; 57em, 900 px seulement ; des
+   filtres rétrécis sous 960 px, une seconde règle.
+   La liste défile avec la page, les deux autres zones restent. */
 @media (min-width: 900px) {
   /* Nommé : la carte est elle-même un conteneur (S563), et répondait à sa place. */
   .page { max-width: 96rem; container: page / inline-size; }
 }
-@container page (min-width: 60em) {
+@container page (min-width: 54em) {
   .zones {
     /* L'en-tête (5rem) et une marge en haut et en bas : à l'ouverture, les
        deux zones collées finissent dans la fenêtre. */

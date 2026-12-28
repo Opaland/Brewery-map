@@ -1,0 +1,59 @@
+{
+ "candidat": "sirene:513362657",
+ "ajout": {
+  "fiche": {
+   "n": "Brasserie Fort Boyard",
+   "c": "Dolus-d'Oléron",
+   "d": "17",
+   "lat": 45.90544,
+   "lon": -1.26109,
+   "km": 467,
+   "cat": 2,
+   "conf": "moyenne",
+   "note": "Boutique à la brasserie. Le site annonce une fermeture le samedi et le dimanche en horaires d'hiver ; en été, ouverture le samedi.",
+   "addr": "6 rue Thomas Edison, 17550 Dolus-d'Oléron",
+   "src": "https://www.brasseriefortboyard.com/nous-situer.html",
+   "coordPrecision": "address",
+   "beers": [
+    {
+     "type": "blonde",
+     "url": "https://untappd.com/w/brasserie-artisanale-fort-boyard/66640/beer"
+    },
+    {
+     "type": "blanche",
+     "url": "https://untappd.com/w/brasserie-artisanale-fort-boyard/66640/beer"
+    },
+    {
+     "type": "ambree",
+     "url": "https://untappd.com/w/brasserie-artisanale-fort-boyard/66640/beer"
+    },
+    {
+     "type": "ipa",
+     "url": "https://untappd.com/w/brasserie-artisanale-fort-boyard/66640/beer"
+    },
+    {
+     "type": "stout",
+     "url": "https://untappd.com/w/brasserie-artisanale-fort-boyard/66640/beer"
+    },
+    {
+     "type": "autre",
+     "libelle": "Belgian Tripel",
+     "url": "https://untappd.com/w/brasserie-artisanale-fort-boyard/66640/beer"
+    }
+   ],
+   "contact": {
+    "tel": "06 12 78 32 08",
+    "site": "https://www.brasseriefortboyard.com/",
+    "source": "https://www.brasseriefortboyard.com/nous-contacter.html",
+    "verifieLe": "2026-12-28"
+   }
+  },
+  "verifieLe": "2026-12-28",
+  "sources": [
+   "https://www.brasseriefortboyard.com/nous-situer.html",
+   "https://www.brasseriefortboyard.com/nous-contacter.html",
+   "https://data.geopf.fr/geocodage/search?q=6+rue+Thomas+Edison%2C+17550+Dolus-d%27Ol%C3%A9ron&limit=5"
+  ],
+  "extrait": "Fermeture les Samedis, Dimanches  et jours fériés."
+ }
+}
