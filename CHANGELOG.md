@@ -25,6 +25,7 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 
 #### Nouveauté bug
 
+- S762 : à la première visite sous Safari, le bandeau « nouvelle version » ne s'affiche plus à tort.
 - S734 : défiler aussitôt après un changement d'écran n'est plus défait.
 - S733 : au retour du carnet, la liste revient à la ligne près.
 - S750 : une nouvelle version s’annonce aussi sur l’application restée ouverte ou installée, et dans l’onglet voisin de celui qui l’a activée.

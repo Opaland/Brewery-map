@@ -3921,3 +3921,7 @@ S733 ramenait la page même après un défilement : `main` rouge par un test ins
 ## S761 — Le contrôle de nuit des dépendances repasse au vert *(28/12)*
 
 `parse5` et `semver`, deux dépendances de développement, mises à jour dans le verrou. Rien de livré ne change.
+
+## S762 — La première visite sous Safari n'annonce plus de version *(28/12)*
+
+Défaut de S750 : WebKit livre « installed » quand le travailleur contrôle déjà la page, et le bandeau s'affichait. On n'annonce plus que s'il attend derrière un autre. Vu par le job WebKit, informatif.
