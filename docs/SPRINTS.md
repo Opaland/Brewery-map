@@ -3917,3 +3917,7 @@ La mise à jour groupée de Dependabot (#561) entre avec ses quatre corrections 
 ## S734 — La reprise de position ne défait plus un défilement voulu *(28/12)*
 
 S733 ramenait la page même après un défilement : `main` rouge par un test instable. La position n'est reposée que si l'écart reste de 50 px au plus.
+
+## S761 — Le contrôle de nuit des dépendances repasse au vert *(28/12)*
+
+`parse5` et `semver`, deux dépendances de développement, mises à jour dans le verrou. Rien de livré ne change.
