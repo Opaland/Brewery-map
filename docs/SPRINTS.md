@@ -3949,3 +3949,7 @@ Sept candidats relancés, trois fiches : la brasserie Georgette, la brasserie Fo
 ## S741 — Les trois zones dès 900 px *(28/12)*
 
 Le seuil passe de 60em à 54em : les filtres, la liste et la carte se voient ensemble dès 900 px de large, et à 1280 px avec 150 % de texte (#536).
+
+## S762 — La première visite sous Safari n'annonce plus de version *(28/12)*
+
+Défaut de S750 : WebKit livre « installed » quand le travailleur contrôle déjà la page, et le bandeau s'affichait. On n'annonce plus que s'il attend derrière un autre. Vu par le job WebKit, informatif.
