@@ -52,7 +52,7 @@ test.afterEach(async () => {
   rmSync(dossier, { recursive: true, force: true })
 })
 
-test('une publication faite pendant que l’application est ouverte est annoncée au retour', async ({ page }) => {
+for (const essai of [1, 2, 3, 4, 5, 6, 7, 8]) test(`une publication faite pendant que l’application est ouverte est annoncée au retour ${String(essai)}`, async ({ page }) => {
   await page.route('https://tile.openstreetmap.org/**', (route) => route.abort())
   await page.clock.install()
   // DIAGNOSTIC temporaire : ce qui précède le bandeau sous WebKit.
