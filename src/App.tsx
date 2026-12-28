@@ -4,7 +4,7 @@ import { compterApercu } from './core/apercu'
 import { AideDifferee } from './AideDifferee'
 import { flushSync } from 'react-dom'
 import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
-import { ecranLarge, useCarnetEntreOnglets, useConnexion, useEcranLarge, useHauteurBarre, useHauteurEcrans, useListeApresFiltre, useMinute } from './crochets'
+import { ecranLarge, useCarnetEntreOnglets, useConnexion, useEcranLarge, useEnteteSortie, useHauteurBarre, useHauteurEcrans, useListeApresFiltre, useMinute } from './crochets'
 import { compterTypes, TYPES_BIERE, type TypeCherche } from './core/bieres'
 import { typeTape } from './core/styles-de-biere'
 import { CATEGORIES, ORDRE_CATEGORIES, RACCOURCIS, RACCOURCIS_CATEGORIES, raccourciActif, seulementSurPlace, type Raccourci } from './core/categories'
@@ -62,9 +62,9 @@ import { Groupe } from './Groupe'
 import { LienExterne } from './LienExterne'
 import { favorisSuivis, notesSuivies, visitesSuivies, type NomsDevenus } from './core/noms-devenus'
 import { ficheDuLien } from './core/partage'
-import { ecranDeLEtat, etatDEcran, etatDeFiche, ficheDeLEtat, gesteDEcran, gesteHistorique, type Ecran } from './core/retour'
+import { ecranDeLEtat, etatDEcran, etatDeFiche, etatDeVue, ficheDeLEtat, vueDeLEtat, gesteDEcran, gesteHistorique, type Ecran } from './core/retour'
 import { entreesDuCarnet } from './core/carnet'
-import { communeCommencePar, type CommuneIndexee } from './core/communes'
+import { communeCommencePar, DEBUTS_VAGUES, nomExact, type CommuneFrance, type CommuneIndexee } from './core/communes'
 import { communesDeFrance } from './communesFrance'
 import { lienTournee, ordonnerTournee } from './core/tournee'
 import { distanceKm, formaterDistance } from './core/distance'
@@ -287,6 +287,8 @@ export function App({
   // commencer ? » (`accueil`, plus bas).
   const sansDep = sansDepart(origine)
   const depart = pointDeDepart(origine)
+  // Ce que « Autour de moi » dit de sa précision, redit dans le carnet (#531).
+  const [precision, setPrecision] = useState<string | null>(null)
   // Le départ du premier rendu, pour savoir si la personne en a changé.
   const origineInitiale = useRef(origine)
   // « Autour de moi » gardé mais pas encore relocalisé (permission non
@@ -822,10 +824,12 @@ export function App({
   const departementLieEnAttente = suite.etat === 'attente' && departementLie !== undefined && departementChoisi === departementLie
   const accueil = sansDepartNiRecherche(criteres) && !departementLieEnAttente && !enVue
   const barre = useHauteurBarre(!accueil, telephone)
+  useEnteteSortie()
   // « Par où commencer ? » vient seul : pas de barre des écrans, et le carnet
   // est dans son repli.
   const cache = (e: Ecran) => telephone && !accueil && ecran !== e
   const barreEcrans = useHauteurEcrans(telephone && !accueil)
+  const surLeCarnet = telephone && ecran === 'carnet'
   const listeApresFiltre = useListeApresFiltre(
     useMemo(() => resultats.map((r) => r.brasserie.n).join('\n'), [resultats]),
     barre,
@@ -890,8 +894,11 @@ export function App({
     suite.etat !== 'attente' &&
     osm.etat !== 'attente'
   const [communesFrance, setCommunesFrance] = useState<readonly CommuneIndexee[]>()
+  // Le texte validé par Entrée, ou la touche « Rechercher » du clavier (S727).
+  const [texteValide, setTexteValide] = useState<string>()
+  const villeValidee = peutProposerUnDepart && texteValide === texte && resultats.length > 0
   useEffect(() => {
-    if ((!chercherEnFrance && !chercherUnLieu && candidatProche === undefined) || communesFrance !== undefined) return
+    if ((!chercherEnFrance && !chercherUnLieu && !villeValidee && candidatProche === undefined) || communesFrance !== undefined) return
     let attendu = true
     communesDeFrance().then(
       (index) => {
@@ -903,29 +910,42 @@ export function App({
     return () => {
       attendu = false
     }
-  }, [chercherEnFrance, chercherUnLieu, candidatProche, communesFrance])
+  }, [chercherEnFrance, chercherUnLieu, villeValidee, candidatProche, communesFrance])
   const communeDeFrance = useMemo(
     () => chercherEnFrance && communesFrance !== undefined && communeCommencePar(communesFrance, texte),
     [chercherEnFrance, communesFrance, texte],
   )
-  // « bar » ou « pub » nomment un lieu où boire, pas une ville (S720, #478).
-  // Présentation seulement : une liste courte, écrite ici ; « Bar-le-Duc » tapé
-  // en entier se propose toujours.
-  const communeTapee = !['bar', 'pub'].includes(texteCompare) && (communeDUneBrasserie || communeDeFrance)
+  // « bar » ou « pub » nomment un lieu où boire, pas une ville (S720, #478) ;
+  // « mont », « saint » ou « ville » commencent trop de noms, et un style
+  // (« sour ») n'est une ville qu'écrit comme elle (« Les Rousses ») (S727).
+  // Présentation seulement ; « Bar-le-Duc » tapé en entier se propose toujours.
+  const motCommun =
+    ['bar', 'pub'].includes(texteCompare) ||
+    DEBUTS_VAGUES.has(texteCompare) ||
+    (typeNomme !== undefined && !cherchees.some((b) => normaliser(b.c) === texteCompare))
+  const communeTapee = !motCommun && (communeDUneBrasserie || communeDeFrance)
   // « Calais » n'est pas « palais » mal tapé : un texte qui commence le nom
   // d'une commune de France n'est jamais corrigé. Sans le fichier des
   // communes, rien ne se propose (revue adverse S605).
+  // « Laval » rend Saint-Germain-Laval : la liste n'est pas vide, et le fichier
+  // des communes n'est pas lu. À la touche Entrée, il l'est (S727, #478) ; à
+  // chaque nom de brasserie tapé, il resterait 1,2 Mo pour rien (S437).
+  const nommable = villeValidee && !motCommun && !communeDUneBrasserie && exacte === undefined
+  const communesNommees = useMemo(
+    () => (nommable && communesFrance !== undefined ? communesFrance.map((c) => c.commune).filter((c) => nomExact(c, texte)).slice(0, 3) : []),
+    [nommable, communesFrance, texte],
+  )
   const communesProposees = useMemo(
-    () => (chercherUnLieu && communesFrance !== undefined && propositions !== undefined ? propositions.communesAProposer(communesFrance, texte, lieu) : [])
+    () => (chercherUnLieu && communesFrance !== undefined && propositions !== undefined ? propositions.communesAProposer(communesFrance, texte, lieu) : communesNommees)
         // Partir de là doit montrer quelque chose, filtres compris (S605, CA2) :
         // sans brasserie à portée du curseur, pas de proposition ; au-delà du
         // rayon choisi, le geste l'élargit jusqu'à la plus proche.
-        .flatMap((commune) => {
+        .flatMap((commune: CommuneFrance) => {
           const trouvees = rechercher(cherchees, { ...partoutEnFrance, texte: '', origine: { lat: commune[2], lon: commune[3] }, rayonKm: RAYON.max })
           const rayon = rayonPourInclure(Math.min(...trouvees.map((r) => r.distanceKm ?? Infinity)))
           return rayon === undefined ? [] : [{ commune, rayon }]
         }),
-    [chercherUnLieu, communesFrance, propositions, texte, lieu, cherchees, partoutEnFrance],
+    [chercherUnLieu, communesFrance, propositions, texte, lieu, communesNommees, cherchees, partoutEnFrance],
   )
   // « proche Lyon » n'est pas « roche Lyon » mal tapé (Marie, S622).
   const lieuTrouve = lieu.sur && communesProposees.length > 0
@@ -1311,13 +1331,14 @@ export function App({
   const voirDepuisLeCarnet = (nom: string) => {
     if (vueDuCarnet !== null) {
       // Sur ordinateur, le carnet reste sous la vue : une fiche après l'autre, une seule entrée.
-      window.history.replaceState(etatDeFiche(nom), '')
+      window.history.replaceState(etatDeVue(nom, vueDuCarnet.entrees), '')
       setVueDuCarnet({ ...vueDuCarnet, nom })
     } else {
       window.history.scrollRestoration = 'manual'
-      window.history.pushState(etatDeFiche(nom), '')
       // Depuis l'accueil ou sur ordinateur, le carnet n'a pas d'entrée à lui.
-      setVueDuCarnet({ nom, entrees: telephone && !accueil ? 2 : 1 })
+      const entrees = telephone && !accueil ? 2 : 1
+      window.history.pushState(etatDeVue(nom, entrees), '')
+      setVueDuCarnet({ nom, entrees })
     }
     if (telephone) {
       defilements.current.carnet = window.scrollY
@@ -1329,6 +1350,10 @@ export function App({
   /** Où mener la personne une fois la vue quittée ; le carnet, sauf demande. */
   const apresLaVue = useRef<Ecran>('carnet')
   const recule = useRef(false)
+  // « Voir toute la liste » rend la liste sous le doigt : le second toucher
+  // d'un double toucher ouvrait la ligne apparue là (#525). 500 ms, seuil de
+  // présentation au jugé (§2) : plus long qu'un double toucher (300 ms).
+  const listeRendueA = useRef(-Infinity)
   const quitterLaVue = (vers: Ecran) => {
     // Deux touchers avant que le navigateur ait reculé : un seul recul.
     if (recule.current) return
@@ -1338,7 +1363,15 @@ export function App({
   }
   const surRetourDeLaVue = () => {
     recule.current = false
-    if (vueDuCarnet === null) return
+    const entree = vueDeLEtat(window.history.state)
+    if (vueDuCarnet === null) {
+      // « Avance » revient sur la fiche du carnet : la vue avec (S726).
+      if (entree === undefined) return
+      setVueDuCarnet(entree)
+      setSelection(entree.nom)
+      setFocaliser((n) => n + 1)
+      return
+    }
     const vers = apresLaVue.current
     apresLaVue.current = 'carnet'
     const { nom } = vueDuCarnet
@@ -1358,6 +1391,7 @@ export function App({
       window.history.replaceState(etatDEcran('carte', nom), '')
       setSelection(nom)
     } else if (vers === 'liste') {
+      listeRendueA.current = performance.now()
       document.getElementById('titre-liste')?.focus({ preventScroll: true })
       if (!telephone) return
       window.scrollTo(0, defilement)
@@ -1366,7 +1400,8 @@ export function App({
       requestAnimationFrame(() => {
         window.scrollTo(0, defilement)
       })
-    } else if (vueDuCarnet.entrees === 1) {
+    } else if (vueDuCarnet.entrees === 1 || (telephone && ecranDeLEtat(window.history.state) !== 'carnet')) {
+      // Après « Carte » puis « avance », l'entrée d'en dessous n'est plus le carnet (revue adverse S726).
       // La fenêtre a pu passer sous 900 px entre-temps : le carnet est alors un écran.
       if (telephone && !sansDepartNiRecherche(criteres)) montrer('carnet')
       else viser('titre-carnet')
@@ -1433,6 +1468,7 @@ export function App({
             entrees: entreesCarnet,
             moment,
             depart: sansDep ? undefined : libelleOrigine(origine),
+            precision: origine.type === 'position' ? precision : null,
             // Un chargement en échec n'attend plus rien : sinon « Votre carnet arrive… » restait pour toujours.
             pret: suite.etat !== 'attente' && osm.etat !== 'attente',
             titre: titreCarnet,
@@ -1580,6 +1616,7 @@ export function App({
           relocaliser={ini.depart.type === 'autour'}
           demander={raccourci === 'autour'}
           suggestion={suggestion}
+          onPrecision={setPrecision}
         />
 
         {/* Sans départ (S488), le département se choisit ici : « Plus de
@@ -1618,6 +1655,9 @@ export function App({
             value={texte}
             onChange={(e) => {
               setTexte(e.target.value)
+            }}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter') setTexteValide(texte)
             }}
             placeholder={t('ex. Lille, Quimper, Ninkasi…')}
             ref={recherche}
@@ -1681,7 +1721,7 @@ export function App({
                     <button
                       key={o.cle}
                       type="button"
-                      className={communesProposees.length === 1 ? 'bouton-principal' : undefined}
+                      className={communesProposees.length === 1 && departementCherche === undefined ? 'bouton-principal' : undefined}
                       onClick={() => {
                         setTexte('')
                         partirDeLa(o)
@@ -1788,7 +1828,8 @@ export function App({
                 }}
                 data-testid="effacer-recherche"
               >
-                {sansDep ? t('Choisir un point de départ') : t('Voir les brasseries autour du départ')}
+                {/* Sans départ, « Par où commencer ? » est juste au-dessus : le bouton dit ce qu'il fait (S727, #549). */}
+                {sansDep ? t('Effacer la recherche') : t('Voir les brasseries autour du départ')}
               </button>
             </div>
           </div>
@@ -2111,7 +2152,7 @@ export function App({
       {/* Près du compte, et pas seulement sous le menu replié : choisir
           « Blanche » ne garde que les fiches aux bières renseignées, ce que
           la liste vidée ne disait pas (S295, Marie). */}
-      {type !== undefined && !enVue && (
+      {type !== undefined && !enVue && !surLeCarnet && (
         <p className="champ-aide" data-testid="type-actif">
           {t('Filtre par type : seules les {n} fiches dont les bières sont renseignées, sur {total}, peuvent apparaître.', {
             n: nbRenseignees,
@@ -2119,7 +2160,8 @@ export function App({
           })}
         </p>
       )}
-      {caches.length > 0 && !enVue && (
+      {/* Des avis sur la liste : sur « Mon carnet », ils passaient avant son titre (#525). */}
+      {caches.length > 0 && !enVue && !surLeCarnet && (
         <p className="champ-aide" data-testid="favoris-caches">
           {caches.length === 1
             ? t('Un favori n’est pas dans la liste : {liste}.', { liste: listeCourte(caches) })
@@ -2129,7 +2171,7 @@ export function App({
               })}
         </p>
       )}
-      {fermes.length > 0 && (
+      {fermes.length > 0 && !surLeCarnet && (
         <p className="champ-aide" data-testid="favoris-fermes">
           {fermes.length === 1
             ? t('Un favori est fermé : {nom}. Il ne paraît plus dans la liste autour du départ ni dans la tournée. Sa fiche s’ouvre depuis « Mon carnet ».', { nom: fermes[0] ?? '' })
@@ -2179,6 +2221,7 @@ export function App({
               setAffichette((avant) => ({ brasserie: b, n: (avant?.n ?? 0) + 1 }))
             }}
             onChoisir={(nom) => {
+              if (performance.now() - listeRendueA.current < 500) return
               // Un second toucher sur la ligne ouverte la referme.
               if (enVue) quitterLaVue('carnet')
               else setSelection((avant) => (avant === nom ? null : nom))

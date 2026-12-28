@@ -16,6 +16,8 @@ interface Props {
   pret: boolean
   /** Le départ choisi, en mots ; absent, aucune distance n'est dite (S562). */
   depart?: string | undefined
+  /** La réserve sur la position, quand elle est approximative (S726, #531). */
+  precision?: string | null
   /** Le moment choisi sous « Quand ? » (S721) : le carnet le suit, comme la liste. */
   moment?: Moment | undefined
   /** Ouvre la fiche dans la liste. */
@@ -42,7 +44,7 @@ function Etat({ fiche, instant, moment }: { fiche: Brasserie; instant: Date; mom
  * L'écran « Mon carnet » (S495, #342) : ce que la personne a gardé, relu d'un
  * coup, sans rouvrir chaque fiche. Tout vient de l'appareil ; rien ne part.
  */
-export function MonCarnet({ entrees, pret, depart, moment, onVoir, titre, onListe, children }: Props) {
+export function MonCarnet({ entrees, pret, depart, precision, moment, onVoir, titre, onListe, children }: Props) {
   const instant = useMinute()
   return (
     <section className="carnet" aria-labelledby="titre-carnet" data-testid="mon-carnet">
@@ -68,6 +70,11 @@ export function MonCarnet({ entrees, pret, depart, moment, onVoir, titre, onList
           {resumeDuCarnet(entrees)}
           {ordreDuCarnet(entrees.length, depart) !== undefined && <span data-testid="carnet-ordre">{ordreDuCarnet(entrees.length, depart)}</span>}
         </p>
+        {precision != null && (
+          <p className="champ-aide" data-testid="carnet-precision">
+            {precision}
+          </p>
+        )}
         <ul className="carnet-liste" data-testid="carnet-liste" aria-labelledby="titre-carnet">
           {entrees.map((e) => (
             <li key={e.fiche.n} className="carnet-entree" data-testid="carnet-entree">

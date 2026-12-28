@@ -7,7 +7,7 @@ import { POLITIQUE } from '../../build/csp'
 import { fichiersAvecFuite, fuitesDeCle } from '../../build/sans-cle'
 import { versAnthropic } from '../setup-ia'
 import { avecPlafond, coutUsd, LIEN_CLE, messageSansCle, PLAFOND_USD, type Creer } from '../../outils/claude'
-import { ARCHIVES_AVANT_GRILLE, ARCHIVES_FERMEES_COMPRISES, empreinteDuTexte, VALIDATEURS_IA, validerMotDuMois } from '../../outils/validateurs-ia'
+import { ARCHIVES_AVANT_GRILLE, ARCHIVES_FERMEES_COMPRISES, empreinteDuTexte, VALIDATEURS_IA, validerMotDuMois, motsAjoutesPerimes } from '../../outils/validateurs-ia'
 import { MENTION_SANITAIRE } from '../../src/core/registre-evin'
 import { faitsDuMois, type FicheDuMois } from '../../src/core/mot-du-mois'
 import { NOUVEAUTES } from '../../src/core/nouveautes'
@@ -257,6 +257,36 @@ describe('CA6 : ce que l’IA écrit passe par son validateur', () => {
     it('CA1 : une archive dont le dépôt a changé depuis son commit reste valide', () => {
       const { d, chemin } = redigeHierPuisChange(motDuMois(faitsHier, texteHier))
       expect(validerMotDuMois(chemin, 'archive', d)).toEqual([])
+    })
+    it('S729 (#398) : un mot du mois qu’une branche ajoute est jugé sur le dépôt fusionné avec `main`', () => {
+      const { d, commit } = depot()
+      const g = (...a: string[]) => execFileSync('git', ['-C', d, ...a], { stdio: 'ignore' })
+      writeFileSync(join(d, 'data/breweries.json'), JSON.stringify(hier))
+      commit('avant la branche')
+      g('branch', '-M', 'main')
+      g('switch', '-q', '-c', 'mot')
+      writeFileSync(join(d, 'curation/ia/mot-du-mois-2026-12.json'), motDuMois(faitsHier, texteHier))
+      commit('le mot du mois')
+      expect(motsAjoutesPerimes('main', d)).toEqual([])
+      // Des fiches entrent sur `main` après la branche, avant le merge.
+      g('switch', '-q', 'main')
+      writeFileSync(join(d, 'data/breweries.json'), JSON.stringify(fiches))
+      commit('des fiches')
+      g('switch', '-q', 'mot')
+      g('merge', '-q', '--no-edit', 'main')
+      expect(motsAjoutesPerimes('main', d)).toContain('curation/ia/mot-du-mois-2026-12.json : les faits du fichier ne sont pas ceux que le dépôt donne pour ce mois')
+      // Déjà sur `main`, c’est une archive : elle n’est plus rejugée.
+      g('switch', '-q', 'main')
+      g('merge', '-q', '--no-edit', 'mot')
+      expect(motsAjoutesPerimes('main', d)).toEqual([])
+      // Réécrit par une nouvelle branche (le workflow relancé sur le même mois), il est rejugé.
+      g('switch', '-q', '-c', 'mot-bis')
+      writeFileSync(join(d, 'curation/ia/mot-du-mois-2026-12.json'), motDuMois(faitsHier, texteHier) + '\n')
+      commit('le mot réécrit')
+      expect(motsAjoutesPerimes('main', d)).not.toEqual([])
+    })
+    it('S729 : la CI le lance sur chaque PR', () => {
+      expect(readFileSync('.github/workflows/ci.yml', 'utf8')).toMatch(/if: github\.event_name == 'pull_request'\n\s+env:\n\s+BASE: \$\{\{ github\.base_ref \}\}\n\s+run: npx tsx outils\/valider-ia\.ts --ajoutes "origin\/\$BASE"/)
     })
     it('S424 CA5 : seule l’archive relue de décembre se recalcule fermées comprises ; toute autre suit la règle', () => {
       expect(ARCHIVES_FERMEES_COMPRISES['2026-12']).toBe(ARCHIVES_AVANT_GRILLE['2026-12'])

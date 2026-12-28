@@ -45,14 +45,14 @@ fichier, puis les notifications.
    - La persona que la story désigne.
    - Ce qu'elles trouvent dans le périmètre se corrige avant la PR ; le
      reste devient une issue.
-6. **La PR.**
+6. **La PR**, une seule pour toute la routine (Cédric, 28/12).
    - `Closes #n` quand une issue existe.
    - Merge en squash quand `porte` et `visuel` sont verts, aucune ligne en attente
      (§7bis ; décision de Cédric du 15/10 : autonome dans les PR).
    - Vérifier ensuite le déploiement et la sonde `page-publiee`.
-7. **La code review de fin** *(demande de Cédric du 03/12)*. Elle se déclenche à la fin de chaque routine, une fois la PR mergée :
-   - lancer le skill `code-review` sur tout ce que la routine a mergé ce jour-là (`git diff <main du début>..origin/main`) ;
-   - corriger chaque retour **high** et **medium** dans une PR à part (story, tests vus rouges, CI verte, merge, sonde), avant le bilan ;
+7. **La code review** *(demande de Cédric du 03/12)*, **avant le merge** :
+   - lancer le skill `code-review` sur toute la PR ;
+   - corriger chaque retour **high** et **medium** dans la même PR (tests vus rouges) ;
    - ouvrir **une issue** « Code review du <date> : reste à faire », étiquetée `code-review`, avec deux listes : ce qui reste à faire (un high ou un medium qui n'a pas pu être corrigé, avec la raison) et les retours **low** ;
    - sans retour low ni reste à faire, pas d'issue : le bilan le dit.
 8. **La trace.**
@@ -81,7 +81,7 @@ sont définies par Claude, à sa demande (« tu définis la taille d'une issue �
 Les issues portent l'étiquette `taille:…`, et `attend-Cédric` quand elles ne
 sont pas codables. Une case d'une issue « restes » compte comme un item, à sa
 propre taille. Aucun item n'est inventé pour remplir un quota. L'ordre d'un
-jour : XS, S, M puis L ; une PR par lot.
+jour : XS, S, M puis L ; une seule PR pour la journée.
 
 ## Ce qui ne bouge pas
 

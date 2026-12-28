@@ -1,4 +1,4 @@
-import { communeCommencePar, lire, type CommuneFrance, type CommuneIndexee } from './communes'
+import { communeCommencePar, DEBUTS_VAGUES, lire, type CommuneFrance, type CommuneIndexee } from './communes'
 import { TYPES_BIERE } from './bieres'
 import { distanceDeFrappe } from './proches'
 import { normaliser } from './recherche'
@@ -11,9 +11,6 @@ import type { LieuTape } from './tournures'
  */
 export { texteProche } from './proches'
 export { lieuTape } from './tournures'
-
-/** Ce qui commence trop de noms pour en désigner un. */
-const DEBUTS_VAGUES: ReadonlySet<string> = new Set(['saint', 'sainte', 'les', 'val', 'mont', 'villers', 'sur'])
 
 /** Des mots de la bière, pas des communes mal écrites (« porter » n'est pas Portes). Liste fermée. */
 const MOTS_DE_LA_BIERE: ReadonlySet<string> = new Set([

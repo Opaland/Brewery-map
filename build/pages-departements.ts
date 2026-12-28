@@ -9,7 +9,7 @@ import { libelleVerification, lienTelephone, phraseConfiance } from '../src/core
 import { DOSSIER_DE_LA_COUVERTURE } from '../src/core/couverture.ts'
 import { dateDesDonnees, DOSSIER_DES_DONNEES } from '../src/core/donnees-ouvertes.ts'
 import { formaterCreneaux, grillesAMontrer, JOURS, libellePeriode, phraseFermeture, type Bloc } from '../src/core/horaires.ts'
-import { ADRESSE_PUBLIQUE, cheminDeBrasserie, gabaritDePage, identifiantDAdresse, luSur, pastilleDeCategorie } from '../src/core/pages.ts'
+import { ADRESSE_PUBLIQUE, cheminDeBrasserie, donneesStructurees, gabaritDePage, identifiantDAdresse, luSur, pastilleDeCategorie } from '../src/core/pages.ts'
 import { lienDeFiche } from '../src/core/partage.ts'
 import { regionConnue } from '../src/core/regions.ts'
 import type { FichierOsm } from '../src/core/osm-france.ts'
@@ -247,7 +247,8 @@ function pageDuDepartement(code: string, fiches: readonly Brasserie[], groupes: 
               itemListElement: etablies.map((b, i) => ({
                 '@type': 'ListItem',
                 position: i + 1,
-                item: { '@type': 'Brewery', name: b.n, address: b.addr, url: `${ORIGINE_PUBLIEE}${cheminDeBrasserie(b)}` },
+                // La donnée de la page de la brasserie, sans son contexte (S728, #466, §4ter).
+                item: { ...donneesStructurees(b, `${ORIGINE_PUBLIEE}${cheminDeBrasserie(b)}`), '@context': undefined },
               })),
             },
           }),

@@ -3859,3 +3859,27 @@ Trois candidats relancés, aucune fiche. Les Gabariers ont déjà la leur ; La R
 ## S724 — La release *(28/12, demande de Cédric)*
 
 Version 1.0.0 : le pied de page la dit, avec trois points au clic. La marche à suivre est dans `docs/RELEASE.md` ; quatre maintenances mensuelles (`docs/MAINTENANCE.md`) : CI le 5, code le 15, tests le 25, refacto le 29.
+
+## S728 — Les pages par département : la donnée aux moteurs *(28/12, #466)*
+
+La liste JSON-LD d'un département reprend la donnée de la page de chaque brasserie (une seule fonction) ; `PostalAddress` sépare la voie et le code postal quand l'adresse finit par un code et une commune ; le nom d'une brasserie et le retour aux communes font 44 px. Restent à Cédric : la langue de l'accueil vue par un moteur, et le plan du site à déclarer.
+
+## S725 — Sur ordinateur, les restes d'écran *(28/12, #536, #474)*
+
+Sur une fenêtre basse, la liste des communes défile chez elle et le panneau des filtres la montre. Une fois l'en-tête passé, les filtres et la carte prennent sa place. Sans écran tactile, « Y aller » ne propose plus « Autre application (Android) ». L'arrondi du logo passe aux jetons (12 px à 10 px : références visuelles refaites). Restent : la disposition de 900 à 959 px et les pas de texte.
+
+## S726 — Le carnet et la barre du bas, les restes *(28/12, #531, #525)*
+
+La liste renvoie à la fiche devant une grille muette, le carnet redit la précision de la position, « avance » rouvre la fiche du carnet avec son retour, un double toucher sur « Voir toute la liste » n'ouvre plus de ligne, et les avis sur les favoris et le type ne passent plus avant le titre du carnet. Le « retour » après un lien partagé n'a pas été reproduit.
+
+## S727 — La ville tapée, les derniers cas *(28/12, #478, #549)*
+
+À la touche Entrée, une ville cachée par le nom d'une fiche (« Laval ») se propose. Sans départ, « Aix » met Aix-en-Provence en tête sans rien présélectionner. Quelques mots ne passent plus pour des villes, et le bouton d'un lien partagé sans départ dit ce qu'il fait.
+
+## S729 — La veille voit les brasseries mal étiquetées, un mot du mois périmé ne passe plus *(28/12, #60, #398)*
+
+`outils/mal-etiquetees.ts` écrit, pour la veille, les lieux d'OpenStreetMap qui disent brasser sans `craft=brewery` ; rien n'entre dans `data/` ni sur la carte. En CI de PR, un mot du mois ajouté ou réécrit est rejugé sur le dépôt fusionné avec `main`.
+
+## S730 — Version 1.0.1 *(28/12)*
+
+Les corrections de S725 à S729, et une PR par routine.

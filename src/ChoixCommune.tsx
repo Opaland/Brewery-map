@@ -1,6 +1,6 @@
 import { t } from './i18n'
 import { useEffect, useId, useMemo, useRef, useState } from 'react'
-import { chercherCommunes, exactDAbord, nomExact, type CommuneFrance, type CommuneIndexee } from './core/communes'
+import { abregee, chercherCommunes, exactDAbord, nomExact, type CommuneFrance, type CommuneIndexee } from './core/communes'
 import type { Point } from './core/distance'
 import { communesDeFrance, communesProches, RAYON_PRES_KM } from './communesFrance'
 
@@ -127,14 +127,18 @@ export function ChoixCommune({ depuis, depuisPosition, sansDepart = false, onCho
     }
   }, [chercherPartout, toutes, texte])
 
+  // « Aix » : Aix-en-Provence avant Aix (19), et rien de présélectionné (S727,
+  // #478). Seulement avec le fichier entier, rangé par population.
+  const composee = useMemo(() => (sansDepart ? abregee(proches, texte) : undefined), [sansDepart, proches, texte])
   const resultatsBruts = useMemo(() => {
+    if (composee !== undefined) return [composee, ...exactDAbord(pres, texte).filter((c) => c !== composee)].slice(0, 8)
     if (!chercherPartout || toutes === null) return exactDAbord(pres, texte)
     const loin = chercherCommunes(toutes, texte, 8)
     const deja = new Set(pres.map((c) => `${c[0]}|${c[1]}`))
     const tous = [...pres, ...loin.filter((c) => !deja.has(`${c[0]}|${c[1]}`))]
     // Le nom exact d'abord, d'où qu'il soit : « Lyon » avant Lyons-la-Forêt.
     return exactDAbord(tous, texte).slice(0, 8)
-  }, [chercherPartout, toutes, pres, texte])
+  }, [composee, chercherPartout, toutes, pres, texte])
   const resultats = resultatsBruts
   // S390 (#334) : une commune n'est présélectionnée que si elle porte
   // exactement le nom tapé ; sinon aucune (-1), et Entrée cherche partout
@@ -148,6 +152,19 @@ export function ChoixCommune({ depuis, depuisPosition, sansDepart = false, onCho
   // sous le pli et sous le compte collant (revue adverse UI/UX, 320 px). Le
   // défilement respecte la marge du bas (`scroll-padding-bottom`).
   const montree = ouvert && texte.trim().length >= 2 && resultats.length > 0
+  // Sur ordinateur, les filtres défilent dans leur zone : sur une fenêtre
+  // basse, la liste s'ouvrait sous son bord (S725, #536). La zone défile de ce
+  // qu'il faut, sans faire sortir le champ.
+  useEffect(() => {
+    const zone = champ.current?.closest<HTMLElement>('.filtres')
+    const bloc = champ.current?.closest('.choix-commune')
+    if (!montree || !zone || !bloc || getComputedStyle(zone).overflowY !== 'auto') return
+    const { top, bottom } = zone.getBoundingClientRect()
+    // Le bas de la zone est estompé sur cette hauteur.
+    const voile = parseFloat(getComputedStyle(zone).scrollPaddingBottom) || 0
+    const manque = bloc.getBoundingClientRect().bottom - Math.min(bottom, window.innerHeight) + voile
+    if (manque > 0) zone.scrollTop += Math.min(manque, bloc.getBoundingClientRect().top - top)
+  }, [montree, resultats])
   useEffect(() => {
     if (!montree || actif < 0) return
     document.getElementById(`${id}-option-${String(actif)}`)?.scrollIntoView({ block: 'nearest' })
@@ -162,6 +179,11 @@ export function ChoixCommune({ depuis, depuisPosition, sansDepart = false, onCho
 
   const montrer = ouvert && texte.trim().length >= 2
   const idListe = `${id}-liste`
+  // Une liste qui défile chez elle repart du haut quand la saisie change (revue adverse S725).
+  useEffect(() => {
+    const liste = document.getElementById(idListe)
+    if (liste !== null) liste.scrollTop = 0
+  }, [idListe, resultats])
   const idOption = (i: number) => `${id}-option-${String(i)}`
 
   let statut = ''
@@ -182,8 +204,10 @@ export function ChoixCommune({ depuis, depuisPosition, sansDepart = false, onCho
             // Villefranche de l'Allier en est, à 150 km (vu en S23).
             t('dans les départements à moins de {km} km', { km: RAYON_PRES_KM })
       }.${
+        composee !== undefined && actif < 0 && resultats.length > 1 ? ` ${t('Plusieurs communes commencent par « {texte} » : choisissez dans la liste.', { texte: texte.trim() })}` : ''
+      }${
         // Une option active (flèches) : Entrée la choisit, elle ne cherche plus ailleurs (S623).
-        exact || actif >= 0
+        (composee !== undefined && resultats.length > 1) || exact || actif >= 0
           ? ''
           : ` ${
               // Persona Emma : dire ce que fait Entrée quand le nom exact peut être plus loin.
@@ -245,7 +269,7 @@ export function ChoixCommune({ depuis, depuisPosition, sansDepart = false, onCho
         {statut}
       </p>
       {montrer && resultats.length > 0 && (
-        <ul className="choix-commune-liste" role="listbox" id={idListe} aria-label={t('Communes')}>
+        <ul className="choix-commune-liste" role="listbox" tabIndex={-1} id={idListe} aria-label={t('Communes')}>
           {resultats.map((c, i) => (
             <li
               key={`${c[0]}|${c[1]}`}

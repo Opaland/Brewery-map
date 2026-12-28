@@ -63,6 +63,16 @@ describe('les liens « Y aller »', () => {
     ])
   })
 
+  it('sur un ordinateur, ne proposent pas l’application d’Android (S725, #474)', () => {
+    expect(liensItineraire(avecAdresse, 'ordinateur').map((l) => l.appli)).toEqual(['Google Maps', 'Plans (Apple)', 'Waze'])
+    const linux = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36'
+    expect(plateformeDe(linux, 0)).toBe('ordinateur')
+    // Dans le doute (écran tactile, iPad qui se dit Mac, rien de connu) : les quatre.
+    expect(plateformeDe('Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)', 5)).toBe('autre')
+    expect(plateformeDe(linux)).toBe('autre')
+    expect(plateformeDe('Mozilla/5.0 (Linux; Android 14)', 0)).toBe('android')
+  })
+
   it('ne montrent pas un lien qui ne marche pas sur ce téléphone (revue Hugo S19)', () => {
     // iPhone : pas de `geo:` ; Android : Plans (Apple) n'est qu'une page web.
     expect(liensItineraire(avecAdresse, 'ios').map((l) => l.appli)).toEqual([

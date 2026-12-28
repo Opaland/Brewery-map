@@ -83,8 +83,8 @@ export function citeDesHoraires(texte: string): boolean {
 /**
  * Sans grille, mais la citation dit des heures : la ligne ne les porte plus,
  * elle dit où les lire, sans rien promettre de l'ouverture (Hugo, revue
- * S486). La même règle dans la liste et dans le carnet (S562) ; le carnet renvoie aussi
- * à la fiche devant une grille muette (S721, `etat-du-carnet.ts`).
+ * S486). Devant une grille muette, la liste et le carnet y renvoient aussi
+ * (S721, S726 : `renvoiALaFiche`).
  */
 export function horairesALireEnFiche(b: Pick<Brasserie, 'cat' | 'horaires' | 'fermee' | 'note'>): boolean {
   return b.cat !== 0 && !aDesHoraires(b) && b.fermee === undefined && citeDesHoraires(b.note)

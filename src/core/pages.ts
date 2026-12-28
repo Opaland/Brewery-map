@@ -138,11 +138,32 @@ function heuresStructurees(b: Brasserie): object[] | undefined {
 }
 
 /**
+ * L'adresse en champs (S728, #466) : « 2A route de Lyon, 69530 Brignais » donne
+ * la voie et le code postal. Sans code postal suivi d'une commune à la fin,
+ * l'adresse reste entière : rien n'est deviné.
+ */
+function adresseStructuree(b: Brasserie): Record<string, unknown> {
+  const fin = /^(.*?),?\s*(\d{5})\s+([^,]+)$/.exec(b.addr)
+  const rue = fin === null ? (adresseDeRue(b) ? b.addr : '') : (fin[1] ?? '').trim()
+  return {
+    '@type': 'PostalAddress',
+    ...(rue === '' ? {} : { streetAddress: rue }),
+    ...(fin === null ? {} : { postalCode: fin[2] }),
+    // La commune écrite après le code postal, quand l'adresse la dit : elle peut
+    // différer de celle de la fiche (Nantua, Belleydoux ; revue adverse S728).
+    addressLocality: fin?.[3]?.replace(/\s+cedex.*$/i, '').trim() ?? b.c,
+    addressCountry: 'FR',
+  }
+}
+
+/**
  * La fiche en `Brewery` de schema.org : ce qu'elle porte, rien d'autre. Rien
  * du tout pour une fiche fermée : ce format ne sait pas dire « fermée », et
  * un moteur la présenterait comme un lieu en activité (revue adverse S411).
  */
-export function donneesStructurees(b: Brasserie, adresse: string): Record<string, unknown> | undefined {
+export function donneesStructurees(fiche: Brasserie, adresse: string, le: Date = new Date()): Record<string, unknown> | undefined {
+  // Une grille passée n'y compte plus, sur la page comme dans la liste d'un département (S578, S728).
+  const b = sansGrillesPassees(fiche, le)
   if (!enActivite(b)) return undefined
   // Un moteur ne lirait pas « non vérifié sur place » : le point d'OpenStreetMap n'y va pas (S557).
   const precis = b.coordPrecision === 'address'
@@ -153,12 +174,7 @@ export function donneesStructurees(b: Brasserie, adresse: string): Record<string
     '@type': 'Brewery',
     name: b.n,
     url: adresse,
-    address: {
-      '@type': 'PostalAddress',
-      ...(adresseDeRue(b) ? { streetAddress: b.addr } : {}),
-      addressLocality: b.c,
-      addressCountry: 'FR',
-    },
+    address: adresseStructuree(b),
     ...(precis ? { geo: { '@type': 'GeoCoordinates', latitude: b.lat, longitude: b.lon } } : {}),
     ...(b.contact?.tel !== undefined ? { telephone: lienTelephone(b.contact.tel).replace(/^tel:/, '') } : {}),
     ...(memes.length > 0 ? { sameAs: memes } : {}),
@@ -325,7 +341,7 @@ export function pageDeBrasserie(fiche: Brasserie, id: string, le: Date = new Dat
     titre: `${b.n}, brasserie à ${b.c} (${b.d}) · Mousse de Poche`,
     description: descriptionDe(b),
     corps: parties.join('\n'),
-    donnees: donneesStructurees(b, `${ADRESSE_PUBLIQUE}${chemin}`),
+    donnees: donneesStructurees(b, `${ADRESSE_PUBLIQUE}${chemin}`, le),
   })
 }
 

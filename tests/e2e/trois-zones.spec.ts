@@ -247,3 +247,68 @@ for (const largeur of [1000, 1280]) {
     expect(couverts).toEqual([])
   })
 }
+
+test('S725 (CA1) : sur une fenêtre basse, les communes proposées tiennent dans le panneau des filtres, sous leur champ', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 560 })
+  await page.getByTestId('changer-depart').click()
+  const champ = page.getByTestId('commune-depart')
+  // Un début de nom : rien n'est présélectionné, donc rien ne défilait.
+  await champ.pressSequentially('vil')
+  await expect(page.getByRole('option').nth(7)).toBeAttached()
+  await expect
+    .poll(() =>
+      page.evaluate(() => {
+        const p = document.querySelector('.filtres')?.getBoundingClientRect()
+        const l = document.querySelector('.choix-commune-liste')?.getBoundingClientRect()
+        const c = document.querySelector('[data-testid="commune-depart"]')
+        if (p === undefined || l === undefined || c === null) return 'absent'
+        const r = c.getBoundingClientRect()
+        return {
+          listeDedans: l.bottom <= Math.min(p.bottom, window.innerHeight) + 1,
+          champPeint: document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2) === c,
+        }
+      }),
+    )
+    .toEqual({ listeDedans: true, champPeint: true })
+  // La dernière commune s'atteint au clavier, peinte.
+  await champ.press('ArrowUp')
+  await expect
+    .poll(() =>
+      page.getByRole('option').nth(7).evaluate((e) => {
+        const r = e.getBoundingClientRect()
+        return e.contains(document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2))
+      }),
+    )
+    .toBe(true)
+  // La liste qui défile n'est pas un arrêt de tabulation (revue adverse S725).
+  await champ.press('Tab')
+  expect(await page.evaluate(() => document.activeElement?.tagName)).not.toBe('UL')
+})
+
+test('S725 (CA2) : l’en-tête passé, filtres et carte vont jusqu’au bas de la fenêtre ; en haut, ils y finissent aussi', async ({ page }) => {
+  const vides = () =>
+    page.evaluate(() =>
+      ['.filtres', '.carte-cadre'].map((s) => Math.round(window.innerHeight - (document.querySelector(s)?.getBoundingClientRect().bottom ?? -9999))),
+    )
+  await page.locator('button.ligne').nth(15).evaluate((e) => {
+    e.scrollIntoView({ block: 'center' })
+  })
+  // La marge du bas vaut celle du haut (`--espace-7`, 16 px).
+  await expect.poll(vides).toEqual([16, 16])
+  await page.evaluate(() => {
+    window.scrollTo({ top: 0, behavior: 'instant' })
+  })
+  await expect.poll(async () => (await vides()).every((v) => v >= 0)).toBe(true)
+})
+
+test.describe('sur un ordinateur', () => {
+  test.use({ userAgent: 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0 Safari/537.36' })
+
+  test('S725 (CA3) : « Y aller » ne propose pas l’application d’Android', async ({ page }) => {
+    await page.locator('button.ligne').first().click()
+    const liens = page.getByTestId('fiche-y-aller').locator('.fiche-liens a')
+    await expect(liens.first()).toContainText('Google Maps')
+    await expect(liens.filter({ hasText: 'Plans (Apple)' })).toHaveCount(1)
+    await expect(liens.filter({ hasText: 'Autre application' })).toHaveCount(0)
+  })
+})

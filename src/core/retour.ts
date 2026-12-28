@@ -18,6 +18,22 @@ export function etatDeFiche(nom: string): { fiche: string } {
 }
 
 /**
+ * La fiche vue depuis « Mon carnet » : son entrée le dit, pour qu'« avance »
+ * la rouvre seule, avec « Revenir au carnet » (S726, #525). `entrees` : ce
+ * qu'il faut reculer pour retrouver la liste.
+ */
+export function etatDeVue(nom: string, entrees: 1 | 2): { fiche: string; vue: 1 | 2 } {
+  return { fiche: nom, vue: entrees }
+}
+
+export function vueDeLEtat(etat: unknown): { nom: string; entrees: 1 | 2 } | undefined {
+  const nom = ficheDeLEtat(etat)
+  if (nom === undefined) return undefined
+  const { vue } = etat as { vue?: unknown }
+  return vue === 1 || vue === 2 ? { nom, entrees: vue } : undefined
+}
+
+/**
  * Ce que l'historique doit devenir quand la fiche ouverte change.
  * - Tant que l'adresse porte un lien partagé (`#fiche=…`), rien : cette
  *   entrée appartient au lien (S27), et la retirer ferait quitter la page.

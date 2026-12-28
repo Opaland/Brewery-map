@@ -28,4 +28,5 @@ précédente. Rien de mergé : pas de release.
    dont la PR n'est pas mergée, ne se supprime pas sans Cédric.
 
 Dans une session cloud, le proxy refuse de supprimer une branche par l'API
-(vu le 28/12) : la liste va à Cédric.
+(vu le 28/12) : la liste va à Cédric. Il refuse de même de pousser une étiquette :
+Cédric la pose depuis son poste.

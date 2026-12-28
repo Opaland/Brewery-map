@@ -37,17 +37,19 @@ export function destination(b: Brasserie): Destination {
     : { mode: 'commune', lat: b.lat, lon: b.lon }
 }
 
-export type Plateforme = 'ios' | 'android' | 'autre'
+export type Plateforme = 'ios' | 'android' | 'ordinateur' | 'autre'
 
 /**
  * Lu dans l'agent du navigateur, jamais envoyé. iPhone : pas de `geo:` ;
- * Android : Plans (Apple) n'y est qu'une page web (revue Hugo S19). Ailleurs
- * ou en cas de doute, les quatre liens.
+ * Android : Plans (Apple) n'y est qu'une page web (revue Hugo S19). Ni l'un
+ * ni l'autre et aucun point de contact : un ordinateur, où `geo:` n'ouvre rien
+ * (S725, #474). En cas de doute (un iPad qui se dit Mac, un écran tactile),
+ * les quatre liens.
  */
-export function plateformeDe(agent: string): Plateforme {
+export function plateformeDe(agent: string, pointsDeContact?: number): Plateforme {
   if (/iPhone|iPad|iPod/.test(agent)) return 'ios'
   if (/Android/.test(agent)) return 'android'
-  return 'autre'
+  return pointsDeContact === 0 ? 'ordinateur' : 'autre'
 }
 
 /**
@@ -108,6 +110,7 @@ export function liensItineraire(b: Brasserie, plateforme: Plateforme = 'autre', 
   const enVoiture = trajet === undefined || trajet === 'voiture' ? [waze] : []
   if (plateforme === 'ios') return [apple, google, ...enVoiture]
   if (plateforme === 'android') return [google, ...enVoiture, { appli: t('Autre application'), url: geo, ...muet }]
+  if (plateforme === 'ordinateur') return [google, apple, ...enVoiture]
   return [google, apple, ...enVoiture, { appli: t('Autre application (Android)'), url: geo, ...muet }]
 }
 

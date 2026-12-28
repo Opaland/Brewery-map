@@ -16,7 +16,7 @@ import { LienExterne } from './LienExterne'
 export function YAller({ brasserie }: { brasserie: Brasserie }) {
   const position = phrasePosition(brasserie)
   const [trajet, setTrajet] = useState<Trajet>()
-  const liens = liensItineraire(brasserie, plateformeDe(navigator.userAgent), trajet)
+  const liens = liensItineraire(brasserie, plateformeDe(navigator.userAgent, navigator.maxTouchPoints), trajet)
   const muets = liens.filter((l) => l.sansTrajet === true).map((l) => l.appli)
   return (
     <div className="fiche-y-aller" data-testid="fiche-y-aller">

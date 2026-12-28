@@ -1,13 +1,13 @@
 import { readFileSync } from 'node:fs'
 import liste from '@etalab/decoupage-administratif/data/departements.json'
 import regions from '@etalab/decoupage-administratif/data/regions.json'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { DOSSIER, echapper, jsonPourBalise, nomDuDepartement, ORIGINE_PUBLIEE, pagesDepartements, parRegion, parDepartement, resume, SEUIL_DU_SOMMAIRE } from '../../build/pages-departements'
 import { CATEGORIES } from '../../src/core/categories'
 import { libelleVerification, phraseConfiance } from '../../src/core/fiche'
 import { departementDuLien } from '../../src/core/departements'
 import type { Brasserie } from '../../src/core/schema'
-import { cheminDeBrasserie, pageDeBrasserie, POLITIQUE_DES_PAGES } from '../../src/core/pages'
+import { cheminDeBrasserie, donneesStructurees, pageDeBrasserie, POLITIQUE_DES_PAGES } from '../../src/core/pages'
 
 /** S432 : une page par département, lisible sans JavaScript. */
 const FICHES = JSON.parse(readFileSync('data/breweries.json', 'utf8')) as Brasserie[]
@@ -336,5 +336,40 @@ describe('S720 : ce que la page d’un département dit en plus', () => {
     expect(ailleurs).toContain(`Appeler ${tel}</a>. Numéro lu sur <a`)
     expect(une({ contact: undefined })).not.toContain('class="appeler"')
     expect(readFileSync('public/pages.css', 'utf8')).toMatch(/\.appeler \{[^}]*min-height: 44px/)
+  })
+})
+
+describe('S728 : la liste JSON-LD d’un département', () => {
+  const liste = (html: string) =>
+    (JSON.parse(/<script type="application\/ld\+json">(.*?)<\/script>/s.exec(html)?.[1] ?? '{}') as { itemListElement?: { item: Record<string, unknown> }[] }).itemListElement ?? []
+
+  it('CA2 : chaque brasserie y est la même donnée que sur sa page', () => {
+    let vues = 0
+    for (const [code, fiches] of parDepartement(FICHES)) {
+      const etablies = fiches.filter((b) => b.cat !== 0)
+      const items = liste(page(`${DOSSIER}/${code}/index.html`)).map((x) => x.item)
+      expect(items.length, code).toBe(etablies.length)
+      etablies.forEach((b, i) => {
+        const attendu = { ...donneesStructurees(b, `${ORIGINE_PUBLIEE}${cheminDeBrasserie(b)}`) }
+        delete attendu['@context']
+        expect(items[i], b.n).toEqual(JSON.parse(JSON.stringify(attendu)))
+        vues++
+      })
+    }
+    expect(vues).toBeGreaterThan(100)
+  })
+
+  // Après les fêtes, les grilles de fin d'année sont passées : la liste perdait les horaires (revue adverse S728).
+  it('CA2 : après une grille passée, les horaires restent ceux de la page', () => {
+    vi.useFakeTimers({ now: new Date('2027-01-05T12:00:00Z') })
+    try {
+      const nord = pagesDepartements(FICHES).find((p) => p.chemin === `${DOSSIER}/59/index.html`)?.contenu ?? ''
+      const fives = FICHES.find((b) => b.n === 'Brasserie Fives Cail')
+      expect(fives).toBeDefined()
+      const item = liste(nord).map((x) => x.item).find((x) => x['name'] === fives?.n)
+      expect(item?.['openingHoursSpecification']).toBeDefined()
+    } finally {
+      vi.useRealTimers()
+    }
   })
 })

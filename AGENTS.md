@@ -239,7 +239,9 @@ Cédric : « je veux que tu appliques les même règles dans ce projet ».
 - **Un problème = une issue** GitHub (constat, scénario reproductible,
   impact attendu), quand il ne se corrige pas dans le sprint en cours.
 - **Un correctif = une PR** : une branche partie de `main` à jour, un seul
-  sujet, et `Closes #n` dans la description quand une issue existe.
+  sujet, et `Closes #n` dans la description quand une issue existe. Exception :
+  une routine quotidienne n'ouvre qu'une PR, avec tous ses lots (Cédric,
+  28/12, « 1 PR par routine »).
   **Jamais de commit direct sur `main`.**
 - Juste avant de fusionner (c'est le travail de qui fusionne, pas de la
   contributrice) : `main` à jour fusionné dans la branche, puis la CI verte
