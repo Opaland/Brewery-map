@@ -3851,3 +3851,7 @@ Un style tapé seul propose le filtre ; le carnet suit « Quand ? » ; un signal
 ## S722 — La page publiée dit d'où elle vient *(27/12, #277)*
 
 `SHA256SUMS` et `build.json` à côté de la page, vérifiés par la sonde ; l'aide nomme la dernière version publiée ; `SECURITY.md` dit comment comparer. L'attestation de provenance reste dans l'issue.
+
+## S723 — La Charente, seconde passe *(28/12, routine « Département du jour »)*
+
+Trois candidats relancés, aucune fiche. Les Gabariers ont déjà la leur ; La Rainette ne brasse plus à Chazelles (#558 pour son point OpenStreetMap) ; la boutique de Big Hop refuse le contrôle (403) : à relancer.

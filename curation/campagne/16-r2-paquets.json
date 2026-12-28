@@ -1,0 +1,50 @@
+[
+ [
+  {
+   "cle": "sirene:502676323",
+   "enseigne": "BRASSERIE DES GABARIERS",
+   "dep": "16",
+   "communes": [
+    "GOND-PONTOUVRE",
+    "COGNAC",
+    "ROUILLAC"
+   ],
+   "adresses": [
+    "156 ROUTE DES FOURS A CHAUX 16160 GOND-PONTOUVRE",
+    "39 RUE DE BELLEFONDS 16100 COGNAC",
+    "1 RUE DU SABOTIER 16170 ROUILLAC"
+   ],
+   "osm": [],
+   "statut": "nouveau"
+  },
+  {
+   "cle": "sirene:843229626",
+   "enseigne": "BRASSERIE BIG HOP",
+   "dep": "16",
+   "communes": [
+    "CHATEAUBERNARD"
+   ],
+   "adresses": [
+    "4 RUE DE LA GRANGE 16100 CHATEAUBERNARD"
+   ],
+   "osm": [],
+   "statut": "nouveau"
+  },
+  {
+   "cle": "way/58903884",
+   "enseigne": "Brasserie la Rainette",
+   "dep": "16",
+   "communes": [
+    "Chazelles"
+   ],
+   "adresses": [
+    "Rue du Moulin, 16380 Chazelles"
+   ],
+   "osm": [
+    "way/58903884"
+   ],
+   "site": "https://brasserie-larainette.fr/",
+   "statut": "nouveau"
+  }
+ ]
+]

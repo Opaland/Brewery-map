@@ -195,6 +195,13 @@ pourquoi.
   position retenue à celle de SIRENE et, s'il y en a un, au point
   OpenStreetMap ; au-delà de 200 m, lire les autres réponses du géocodeur.
 
+- **La boutique d'une brasserie peut porter ses phrases dans un bloc de données**
+  (28/12, Big Hop, square.site : le lecteur n'y voyait que des titres de menu,
+  la page brute disait où retirer ses commandes ; persona Cédric). Parade :
+  chercher dans le HTML brut avant de dire une page vide. Et passer par
+  `controler` avant d'appliquer : ce site lui répond 403, ce qui vaut refus,
+  même si un autre outil le lit.
+
 ## Le dépôt et la CI
 
 - **Ne jamais mettre `git add` dans la même commande que `git commit`** : le
