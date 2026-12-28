@@ -15,6 +15,25 @@ test('« ipa » propose le filtre par type, qui le choisit et vide la recherche'
   await expect(page.getByTestId('type-actif')).toBeVisible()
 })
 
+test('S763 : « sans alcool » propose son filtre', async ({ page }) => {
+  await sansTuiles(page)
+  await page.goto('/')
+  await page.getByTestId('recherche').fill('sans alcool')
+  await page.getByRole('button', { name: 'Filtrer par type : Sans alcool' }).click()
+  await ouvrirFiltres(page)
+  await expect(page.getByTestId('type')).toHaveValue('sans-alcool')
+})
+
+test.describe('en anglais', () => {
+  test.use({ locale: 'en-US' })
+  test('S763 : « wheat beer » propose le filtre, dans ses mots', async ({ page }) => {
+    await sansTuiles(page)
+    await page.goto('/')
+    await page.getByTestId('recherche').fill('wheat beer')
+    await expect(page.getByRole('button', { name: 'Filter by type: Wheat beer' })).toBeVisible()
+  })
+})
+
 test('un nom de brasserie ne propose aucun filtre', async ({ page }) => {
   await sansTuiles(page)
   await page.goto('/')
