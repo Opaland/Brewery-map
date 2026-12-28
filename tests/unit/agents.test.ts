@@ -51,7 +51,7 @@ function fiches(): { titre: string; critere: string }[] {
   })
 }
 const PERSONAS = NOMS.filter((n) => lire(n).corps.includes('Ta fiche : `docs/PERSONAS.md`'))
-const RELECTEURS = ['chasseur-de-jumeaux', 'relecteur-adverse', 'relecteur-de-promesses', ...PERSONAS]
+const RELECTEURS = ['chasseur-de-jumeaux', 'relecteur-adverse', 'relecteur-de-promesses', 'verificateur-de-pwa', ...PERSONAS]
 
 describe('les en-têtes des agents (S353)', () => {
   it.each(NOMS)('%s : name, description, tools, disallowedTools, model', (nom) => {

@@ -20,10 +20,12 @@ observé ici**, daté, comme les autres, ou à la demande écrite de Cédric (§
 ## Où est la méthode
 
 - **Skills** (`.claude/skills/`) : `porte`, `preparer-story`, `revue-sprint`,
-  `revue-globale`, `lot-de-curation`, `campagne-departement`, `veille`.
+  `revue-globale`, `lot-de-curation`, `campagne-departement`, `veille`,
+  `publier`, `release`, `verifier-pwa`.
 - **Agents** (`.claude/agents/`) : les relecteurs (`relecteur-adverse`,
   `relecteur-de-promesses`, `chasseur-de-jumeaux`), les vérificateurs
-  (`verificateur-de-brasserie`, `verificateur-de-tests`) et **un agent par
+  (`verificateur-de-brasserie`, `verificateur-de-tests`,
+  `verificateur-de-pwa`) et **un agent par
   persona** de `docs/PERSONAS.md` (§12) :
 
   | Agent | Fiche | Ce qu'il juge |
