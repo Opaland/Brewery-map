@@ -6,7 +6,7 @@ import { enActivite } from './activite'
 import { departementDuMot } from './code-postal'
 import { seulementSurPlace } from './categories'
 import { jourFerie, nommerFerie } from './feries'
-import { ceSoir, dateEnMots, nomDuJour, ouvertLe, ouvertLeSoir, ouvertMaintenant, prochainJour, type MomentDuJour, type Ouverture } from './horaires'
+import { ceSoir, dateEnMots, jourDeParis, nomDuJour, ouvertLe, ouvertLeSoir, ouvertMaintenant, prochainJour, type MomentDuJour, type Ouverture } from './horaires'
 import type { Brasserie, Categorie } from './schema'
 
 export interface Criteres {
@@ -379,6 +379,16 @@ export function phraseFerieDuGroupe(moment: Moment, lignes: readonly Resultat[])
   return feries.every((f) => f !== undefined)
     ? t('{ferie} : les horaires de ces brasseries sont sous réserve, à confirmer avant de venir.', { ferie })
     : t('{ferie} : les horaires de certaines brasseries sont sous réserve, à confirmer avant de venir.', { ferie })
+}
+
+/**
+ * Du 24 décembre au 3 janvier (choix de Cédric du 29/12, S786, #614) : bien
+ * des lieux ferment sans que leur page le dise. Le jour visé compte, pas celui
+ * où l'on demande.
+ */
+export function phraseDesFetes(moment: Moment): string | undefined {
+  const { mmjj } = moment.quand === 'maintenant' ? jourDeParis(moment.instant) : moment.quand === 'soir' ? moment.soir.jour : moment.jour
+  return mmjj >= '12-24' || mmjj <= '01-03' ? t('Pendant les fêtes, beaucoup ferment sans l’annoncer : appelez avant.') : undefined
 }
 
 function ferieDeLaLigne(brasserie: Brasserie, moment: Moment): string | undefined {

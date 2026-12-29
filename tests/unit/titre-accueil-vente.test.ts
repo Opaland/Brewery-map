@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { phraseFerieDuGroupe, titreDuGroupe, momentDemande, type Resultat } from '../../src/core/recherche'
+import { phraseDesFetes, phraseFerieDuGroupe, titreDuGroupe, momentDemande, type Resultat } from '../../src/core/recherche'
 import type { Brasserie } from '../../src/core/schema'
 
 const source = 'https://exemple.test/'
@@ -64,5 +64,26 @@ describe('S744 (#552) : un jour férié, une phrase en tête du groupe', () => {
     expect(phraseFerieDuGroupe(m, [BAR, fiche(['accueil'], '67')])).toBe(
       'Saint-Étienne, jour férié : les horaires de certaines brasseries sont sous réserve, à confirmer avant de venir.',
     )
+  })
+})
+
+describe('S786 (#614) : du 24 décembre au 3 janvier, une phrase prévient', () => {
+  const PHRASE = 'Pendant les fêtes, beaucoup ferment sans l’annoncer : appelez avant.'
+  it('CA1 : le premier et le dernier jour, à l’heure de Paris', () => {
+    // 0 h 30 à Paris le 24 ; 23 h 30 à Paris le 3.
+    expect(phraseDesFetes(moment('maintenant', '2026-12-23T23:30:00Z'))).toBe(PHRASE)
+    expect(phraseDesFetes(moment('maintenant', '2027-01-03T22:30:00Z'))).toBe(PHRASE)
+    expect(phraseDesFetes(moment('soir', '2026-12-31T11:00:00Z'))).toBe(PHRASE)
+  })
+  it('CA2 : la veille et le lendemain, rien', () => {
+    expect(phraseDesFetes(moment('maintenant', '2026-12-23T22:30:00Z'))).toBeUndefined()
+    expect(phraseDesFetes(moment('maintenant', '2027-01-03T23:30:00Z'))).toBeUndefined()
+  })
+  it('CA2 : le jour visé compte, pas celui où l’on demande', () => {
+    // Le lundi 21 décembre 2026, « samedi » est le 26 ; le lundi 28, le 2 janvier.
+    expect(phraseDesFetes(moment('sam', '2026-12-21T11:00:00Z'))).toBe(PHRASE)
+    expect(phraseDesFetes(moment('sam', '2026-12-28T11:00:00Z'))).toBe(PHRASE)
+    // Le dimanche 3 janvier 2027, « samedi » est le 9.
+    expect(phraseDesFetes(moment('sam', '2027-01-03T11:00:00Z'))).toBeUndefined()
   })
 })

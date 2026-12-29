@@ -4057,3 +4057,7 @@ Cédric : « Oui, élargir toute seule ». Une seule règle, dans `App.tsx`, pou
 ## S785 — Version 1.2.0, et le test WebKit du département lié *(29/12, routine « Backlog autonome »)*
 
 #596, #598, #600 et #624 étaient sortis après la 1.1.0. Le test CA3 de S772 attendait `load`, que WebKit ne donne pas tant qu'il retient un fichier : `waitUntil: 'commit'`. Les trois passages du matin avaient déjà pris le quota du jour ; rien d'autre n'a été codé.
+
+## S786 — Pendant les fêtes, prévenir au-dessus des « Ouvertes » *(29/12, #614)*
+
+Cédric : « Oui, une phrase en tête ». Quand le jour visé tombe du 24 décembre au 3 janvier, « Pendant les fêtes, beaucoup ferment sans l'annoncer : appelez avant. » vient sous le titre des ouvertes, avant celle du jour férié.

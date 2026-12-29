@@ -37,6 +37,11 @@ test('un jour férié, une phrase en tête des ouvertes', async ({ page }) => {
   const phrase = page.getByTestId('groupe-ferie')
   await expect(phrase).toHaveText(/^Jour de l’an, jour férié : les horaires de ces brasseries sont sous réserve/)
   await expect.poll(() => peint(phrase)).toBe(true)
+  // S786 (#614) : pendant les fêtes, l'autre phrase vient avant.
+  const fetes = page.getByTestId('groupe-fetes')
+  await expect(fetes).toHaveText('Pendant les fêtes, beaucoup ferment sans l’annoncer : appelez avant.')
+  await expect.poll(() => peint(fetes)).toBe(true)
+  await expect(page.locator('[data-testid="groupe-fetes"] + [data-testid="groupe-ferie"]')).toHaveCount(1)
 })
 
 test('un jour ordinaire, aucune phrase de férié', async ({ page }) => {
@@ -47,4 +52,5 @@ test('un jour ordinaire, aucune phrase de férié', async ({ page }) => {
   await page.getByTestId('moment-maintenant').check()
   await expect(page.getByTestId('groupe-ouvertes')).toBeVisible()
   await expect(page.getByTestId('groupe-ferie')).toHaveCount(0)
+  await expect(page.getByTestId('groupe-fetes')).toHaveCount(0)
 })
