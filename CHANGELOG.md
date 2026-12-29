@@ -27,6 +27,10 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 - S766 : une brasserie de plus en Corrèze (Petit Monde, Bassignac-le-Bas).
 - S765 : un seul champ « Où ? Quoi ? » propose les villes, les départements et les brasseries (#344).
 
+#### Nouveauté bug
+
+- S772 : « st etienne » se cherche comme « saint etienne » (#586) ; un type de bière sans résultat dans le département tapé, ou choisi à l'accueil, est retiré, et l'écran le dit (#577) ; le bloc du départ suit la couche OpenStreetMap (#585) ; la liste des favoris cachés finit en anglais (#584).
+
 ### Moteur
 
 #### Nouveauté enabler
