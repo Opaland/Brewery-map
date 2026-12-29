@@ -1,8 +1,9 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { CATEGORIES } from '../../src/core/categories'
-import { candidatsARelancer, compteRenduDuLot, estFichierDeLotDepartemental, LIBELLES, lotDepartemental, paquetsDeCandidats, passageDAvant, PAROLE_REGLE_21_10 } from '../../src/core/campagne'
+import { candidatsARelancer, candidatsTrouves, compteRenduDuLot, estFichierDeLotDepartemental, LIBELLES, lotDepartemental, paquetsDeCandidats, passageDAvant, PAROLE_REGLE_21_10 } from '../../src/core/campagne'
 import type { CandidatEnCause } from '../../src/core/candidats'
+import { validerBrasseries } from '../../src/core/schema'
 
 /** S340 — l'outil de campagne départementale (E36). */
 const candidat = (cle: string, autre: Partial<CandidatEnCause> = {}): CandidatEnCause =>
@@ -174,5 +175,82 @@ describe('les libellés du compte rendu (S425, P2)', () => {
   it('chaque code de CATEGORIES a son libellé, une fois', () => {
     const codes = LIBELLES.map(([cat]) => cat)
     expect([...codes].sort()).toEqual(Object.keys(CATEGORIES).map(Number).sort())
+  })
+})
+
+/** S770 (#308, #400) — une brasserie trouvée sur sa page, sans registre ni point OSM. */
+describe('candidatsTrouves', () => {
+  const trouvee = {
+    nom: 'Microbrasserie & compagnie',
+    commune: 'Belfort',
+    adresse: '20 rue Dreyfus Schmidt 90000 Belfort',
+    page: 'https://www.belfort-tourisme.com/restaurant/microbrasserie-compagnie/',
+  }
+  const lu = validerBrasseries(JSON.parse(readFileSync('data/breweries.json', 'utf8')))
+  const fiches = lu.ok ? lu.brasseries : []
+  const lire = (brut: unknown, dep = '90', deja: CandidatEnCause[] = []) => candidatsTrouves(brut, dep, fiches, deja)
+
+  it('devient un candidat : une clé web:, sa page pour source, ni registre ni position', () => {
+    expect(lire([trouvee])).toEqual([
+      {
+        cle: 'web:belfort-microbrasserie-compagnie',
+        nom: 'Microbrasserie & compagnie',
+        communes: ['Belfort'],
+        departement: '90',
+        adresses: ['20 rue Dreyfus Schmidt 90000 Belfort'],
+        sources: ['page'],
+        page: trouvee.page,
+        personne: false,
+        sirets: [],
+        osm: [],
+        statut: 'nouveau',
+      },
+    ])
+  })
+
+  it('sans adresse : une liste vide, jamais une adresse inventée', () => {
+    expect(lire([{ ...trouvee, adresse: null }])[0]?.adresses).toEqual([])
+  })
+
+  it('sa page part vers le lecteur, et le compte rendu la nomme', () => {
+    const candidats = lire([trouvee])
+    expect(paquetsDeCandidats(candidats).paquets[0]?.[0]?.page).toBe(trouvee.page)
+    const rendu = (c: CandidatEnCause[]) =>
+      compteRenduDuLot({ dep: '90-r2', nomDuDepartement: 'le Territoire de Belfort', sprint: 'S770', candidats: c, lus: [], categories: [], raisons: Object.fromEntries(c.map((x) => [x.cle, 'x'])), diff: '' })
+    expect(rendu(candidats)).toContain(`trouvés sur leur page : \`web:belfort-microbrasserie-compagnie\` (${trouvee.page})`)
+    expect(rendu(candidats)).not.toContain('registre SIRENE')
+    expect(rendu([...candidats, candidat('sirene:1')])).toContain('candidats du registre SIRENE et de la couche OpenStreetMap, et d’autres trouvés sur leur page ;')
+    expect(rendu([candidat('sirene:1')])).toContain('candidats du registre SIRENE et de la couche OpenStreetMap ; lecture')
+    expect(rendu([candidat('sirene:1')])).not.toContain('trouvés sur leur page')
+  })
+
+  it('un réseau social, un annuaire de plateforme ou une page non https ne suffit pas', () => {
+    for (const page of ['https://www.facebook.com/microbrasserie', 'https://m.facebook.com/x', 'https://untappd.com/w/x/1', 'https://fb.com/x', 'https://www.facebook.com./x', 'https://untp.beer/x', 'http://exemple.fr/', 'javascript:alert(1)', 'https://'])
+      expect(() => lire([{ ...trouvee, page }]), page).toThrow(/page/)
+  })
+
+  it('un champ inconnu, un nom vide ou trop long pour sa clé sont refusés', () => {
+    expect(() => lire([{ ...trouvee, cat: 1 }])).toThrow(/cat/)
+    expect(() => lire([{ ...trouvee, nom: ' ' }])).toThrow(/nom/)
+    expect(() => lire([{ ...trouvee, nom: 'x'.repeat(61) }])).toThrow(/nom/)
+    expect(lire([{ ...trouvee, nom: 'x'.repeat(60), commune: 'y'.repeat(50) }])[0]?.cle.length).toBeLessThanOrEqual(120)
+    expect(() => lire([])).toThrow(/vide/)
+  })
+
+  it('deux fois la même, ou déjà parmi les candidats à relancer : refusée', () => {
+    expect(() => lire([trouvee, { ...trouvee, nom: 'MICROBRASSERIE ET COMPAGNIE' }, trouvee])).toThrow(/déjà/)
+    expect(() => lire([trouvee], '90', [candidat('sirene:1', { nom: 'MICROBRASSERIE & COMPAGNIE', communes: ['BELFORT'] })])).toThrow(/sirene:1/)
+  })
+
+  it('une fiche de la même commune et du même nom existe : refusée, sa fiche nommée', () => {
+    const f = fiches.find((b) => b.n === 'Brasserie Petit Monde')
+    expect(f).toBeDefined()
+    if (f === undefined) return
+    expect(() => lire([{ ...trouvee, nom: f.n, commune: f.c }], f.d)).toThrow(/Brasserie Petit Monde/)
+  })
+
+  it('les trois de Cédric (#308, #400) se lisent : 90-r2 et 75-r3', () => {
+    const noms = ['90-r2', '75-r3'].flatMap((id) => candidatsTrouves(JSON.parse(readFileSync(`curation/campagne/${id}-trouves.json`, 'utf8')), id.slice(0, 2), [], []).map((c) => c.nom))
+    expect(noms).toEqual(['Microbrasserie & compagnie', 'Brasserie des Belles Filles', 'Paname Brewing Company'])
   })
 })

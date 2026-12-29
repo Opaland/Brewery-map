@@ -27,6 +27,10 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 
 ### Moteur
 
+#### Nouveauté enabler
+
+- S770 : l'outil des départements accepte une brasserie trouvée sur sa page, sans registre ni point OSM (#308, #400).
+
 #### Nouveauté bug
 
 - S767 : le décompte d'un lot départemental s'accorde avec ses nombres (#582).
