@@ -1,0 +1,72 @@
+{
+ "lot": "dep-90-r2",
+ "propositions": [],
+ "ajouts": [
+  {
+   "fiche": {
+    "n": "Microbrasserie & compagnie",
+    "c": "Belfort",
+    "d": "90",
+    "lat": 47.63857,
+    "lon": 6.85933,
+    "km": 271.1,
+    "cat": 4,
+    "conf": "moyenne",
+    "note": "Microbrasserie avec bar et terrasse à Belfort, où l'on boit des bières produites sur place, d'après l'office de tourisme. Il ne cite pas de vente à emporter.",
+    "addr": "20 rue Pierre et Michel Dreyfus Schmidt, 90000 Belfort",
+    "src": "https://www.belfort-tourisme.com/restaurant/microbrasserie-compagnie/",
+    "coordPrecision": "address",
+    "beers": [
+     {
+      "type": "ipa",
+      "url": "https://untappd.com/w/microbrasserie-cie/413778"
+     },
+     {
+      "type": "blonde",
+      "url": "https://untappd.com/w/microbrasserie-cie/413778"
+     },
+     {
+      "type": "sour",
+      "url": "https://untappd.com/w/microbrasserie-cie/413778"
+     }
+    ],
+    "contact": {
+     "tel": "03 84 19 03 03",
+     "source": "https://www.belfort-tourisme.com/restaurant/microbrasserie-compagnie/",
+     "verifieLe": "2026-12-29"
+    }
+   },
+   "verifieLe": "2026-12-29",
+   "sources": [
+    "https://www.belfort-tourisme.com/restaurant/microbrasserie-compagnie/",
+    "https://data.geopf.fr/geocodage/search?q=20+rue+Pierre+et+Michel+Dreyfus+Schmidt%2C+90000+Belfort&limit=5"
+   ],
+   "extrait": "La première microbrasserie de Belfort vous propose de déguster des bières artisanales produites sur place ou provenant d'artisans brasseurs français !",
+   "choix": "Catégorie 4 par la règle du 26/12 : on y boit, aucune vente à emporter citée. Office de tourisme seul : confiance moyenne. Page brute relue le 29/12. L'office écrit « rue Dreyfus Schmidt » ; le nom entier de la rue vient de la Base Adresse Nationale et de la page Untappd du lieu. Types de bière lus sur Untappd."
+  },
+  {
+   "fiche": {
+    "n": "Brasserie des Belles Filles",
+    "c": "Lepuix",
+    "d": "90",
+    "lat": 47.76856,
+    "lon": 6.82083,
+    "km": 281.1,
+    "cat": 0,
+    "conf": "",
+    "note": "Brasserie de Lepuix, au pied du Ballon d'Alsace. L'office de tourisme dit que ses bières se trouvent au bar le QG, à Giromagny ; il ne dit pas qu'on puisse boire ou acheter à la brasserie.",
+    "addr": "90200 Lepuix",
+    "src": "https://www.belfort-tourisme.com/produits-terroir/brasserie-des-belles-filles/",
+    "coordPrecision": "centre",
+    "beers": []
+   },
+   "verifieLe": "2026-12-29",
+   "sources": [
+    "https://www.belfort-tourisme.com/produits-terroir/brasserie-des-belles-filles/",
+    "https://data.geopf.fr/geocodage/search?q=Lepuix&type=municipality&limit=5"
+   ],
+   "extrait": "À retrouver en pression et en bouteille au bar familial le QG à Giromagny.",
+   "choix": "À confirmer : la vente décrite est dans un autre lieu, à Giromagny. Le seul numéro de la page est celui de l'office, non repris. Page brute relue le 29/12."
+  }
+ ]
+}

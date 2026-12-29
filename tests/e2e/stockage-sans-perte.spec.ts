@@ -60,8 +60,15 @@ test('A16 : une visite et une note sur une brasserie disparue sont dites, et ret
   await page.reload()
   await versLeCarnet(page)
   await expect(page.getByTestId('carnet-orphelins')).toContainText('Brasserie disparue')
+  // Ce qui va se perdre se lit, et un toucher seul n'efface rien (S790, #605).
+  await expect(page.getByTestId('carnet-orphelins')).toContainText('Visitée le 1 octobre 2026')
+  await expect(page.getByTestId('carnet-orphelins')).toContainText('Fermée ?')
   await page.getByTestId('retirer-carnet-orphelins').click()
+  await expect(page.getByTestId('annuler-carnet-orphelins')).toBeFocused()
+  expect(await lireGarde(page)).toMatchObject({ notes: [{ nom: 'Brasserie disparue', texte: 'Fermée ?' }] })
+  await page.getByTestId('confirmer-carnet-orphelins').click()
   await expect(page.getByTestId('carnet-orphelins')).toHaveCount(0)
+  await expect(page.getByTestId('carnet-orphelins-dit')).toBeFocused()
   await attendreGarde(page, { visites: [], notes: [] })
 })
 

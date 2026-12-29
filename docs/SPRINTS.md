@@ -4073,3 +4073,15 @@ La commune suit toujours l'adresse envoyée au guidage et au GPX ; l'anglais dem
 ## S789 — WebKit et Firefox lus dans les rapports de la CI, et l'outillage *(29/12, #595, #619)*
 
 Un vrai défaut (à 320 × 568, le bas de la légende de la carte passait de 2 px sous le compte), cinq causes de test, une saisie perdue non expliquée (`elargir-seul:103`). Un port par arbre de travail, des plafonds sur les captures reçues, un lot validé avant toute requête, plus de `curl` dans les outils. WebKit et Firefox se confirment sur `main`.
+
+## S790 — Une sauvegarde reprise ne perd plus de note *(29/12, #605)*
+
+Seconde série de trois lots (S790 à S792), une seule PR. Reprendre une sauvegarde réunit les notes, garde la visite la plus récente et nomme ce qui diffère ; une écriture ratée ne se dit plus « ajoutée » (reproduit le 29/12) ; effacer les notes d'une brasserie disparue les montre et se confirme ; le fichier est daté ; le carnet vide et l'aide disent où reprendre une sauvegarde.
+
+## S791 — Les pages de brasserie aussi franches que la fiche, et des données ouvertes stables *(29/12, #604, #610)*
+
+Les pages disent la confiance, les horaires et l'accès inconnus, et où mènent les liens de bières, par les fonctions de la fiche ; l'erreur s'y signale. Données ouvertes : version 2, format figé par un test, règle écrite, `fiches-csv.json`. Reste l'attribution d'acceslibre, à Cédric.
+
+## S792 — Version 1.3.0, et quatre brasseries *(29/12, #308, #400)*
+
+Relances 90-r2 et 75-r3 : Microbrasserie & compagnie (Belfort), Brasserie des Belles Filles (Lepuix), Brasserie de la Goutte d'Or et Paname Brewing Company (Paris). Kintsugi reste à relancer. Le point OpenStreetMap de Paname à Pantin, son ancien site de production, quitte la carte. Notes : `docs/releases/v1.3.0.md`.

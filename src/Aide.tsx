@@ -32,6 +32,7 @@ const CORPS: Readonly<Record<SujetAide, () => ReactNode>> = {
       <p>{t('Mousse de Poche montre les brasseries artisanales autour d’un point de départ, la plus proche d’abord. Choisissez « Autour de moi » ou une commune, puis touchez une brasserie pour ouvrir sa fiche.')}</p>
       <p>{t('Distances à vol d’oiseau, depuis le point de chaque fiche. Sauf adresse vérifiée, ce point n’est pas l’adresse et peut en être à plusieurs kilomètres ; pour les fiches d’OpenStreetMap, c’est le point de la carte.')}</p>
       <p>{t('Vos favoris, vos visites et vos notes sont dans « Mon carnet ».')}</p>
+      <p data-testid="aide-sauvegarde">{t('Vous changez de téléphone ? Dans « Mon carnet », dépliez « Gardés sur cet appareil seulement » : enregistrez une sauvegarde, envoyez-vous ce fichier, puis ouvrez-le au même endroit sur l’autre téléphone.')}</p>
     </>
   ),
   categories: () => (

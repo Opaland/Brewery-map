@@ -53017,5 +53017,206 @@
    "source": "https://www.origine.correze.fr/brasserie-petit-monde",
    "verifieLe": "2026-12-29"
   }
+ },
+ {
+  "id": "90-belfort-microbrasserie-et-compagnie",
+  "n": "Microbrasserie & compagnie",
+  "c": "Belfort",
+  "d": "90",
+  "lat": 47.63857,
+  "lon": 6.85933,
+  "km": 271.1,
+  "cat": 4,
+  "conf": "moyenne",
+  "note": "Microbrasserie avec bar et terrasse à Belfort, où l'on boit des bières produites sur place, d'après l'office de tourisme. Il ne cite pas de vente à emporter.",
+  "addr": "20 rue Pierre et Michel Dreyfus Schmidt, 90000 Belfort",
+  "src": "https://www.belfort-tourisme.com/restaurant/microbrasserie-compagnie/",
+  "coordPrecision": "address",
+  "beers": [
+   {
+    "type": "ipa",
+    "url": "https://untappd.com/w/microbrasserie-cie/413778"
+   },
+   {
+    "type": "blonde",
+    "url": "https://untappd.com/w/microbrasserie-cie/413778"
+   },
+   {
+    "type": "sour",
+    "url": "https://untappd.com/w/microbrasserie-cie/413778"
+   }
+  ],
+  "verifieLe": "2026-12-29",
+  "contact": {
+   "tel": "03 84 19 03 03",
+   "source": "https://www.belfort-tourisme.com/restaurant/microbrasserie-compagnie/",
+   "verifieLe": "2026-12-29"
+  }
+ },
+ {
+  "id": "90-lepuix-brasserie-des-belles-filles",
+  "n": "Brasserie des Belles Filles",
+  "c": "Lepuix",
+  "d": "90",
+  "lat": 47.76856,
+  "lon": 6.82083,
+  "km": 281.1,
+  "cat": 0,
+  "conf": "",
+  "note": "Brasserie de Lepuix, au pied du Ballon d'Alsace. L'office de tourisme dit que ses bières se trouvent au bar le QG, à Giromagny ; il ne dit pas qu'on puisse boire ou acheter à la brasserie.",
+  "addr": "90200 Lepuix",
+  "src": "https://www.belfort-tourisme.com/produits-terroir/brasserie-des-belles-filles/",
+  "coordPrecision": "centre",
+  "beers": [],
+  "verifieLe": "2026-12-29"
+ },
+ {
+  "id": "75-paris-brasserie-de-la-goutte-d-or",
+  "n": "Brasserie de la Goutte d'Or",
+  "c": "Paris",
+  "d": "75",
+  "lat": 48.88509,
+  "lon": 2.3524,
+  "km": 400.3,
+  "cat": 1,
+  "conf": "solide",
+  "note": "Microbrasserie avec une tap room : bouteilles et pression, sur place ou à emporter, d'après son site. Ouverte du mercredi au samedi de 17 h à 23 h, parfois plus tard les soirs spéciaux ; une autre page du site ajoute le dimanche : appelez avant.",
+  "addr": "28 rue de la Goutte d'Or, 75018 Paris",
+  "src": "https://brasserielagouttedor.com/",
+  "coordPrecision": "address",
+  "beers": [],
+  "verifieLe": "2026-12-29",
+  "contact": {
+   "tel": "09 80 64 23 51",
+   "site": "https://brasserielagouttedor.com/",
+   "source": "https://brasserielagouttedor.com/taproom/",
+   "verifieLe": "2026-12-29"
+  },
+  "horaires": [
+   {
+    "nature": "accueil",
+    "mer": [
+     [
+      "17:00",
+      "23:00"
+     ]
+    ],
+    "jeu": [
+     [
+      "17:00",
+      "23:00"
+     ]
+    ],
+    "ven": [
+     [
+      "17:00",
+      "23:00"
+     ]
+    ],
+    "sam": [
+     [
+      "17:00",
+      "23:00"
+     ]
+    ],
+    "source": "https://brasserielagouttedor.com/",
+    "verifieLe": "2026-12-29"
+   }
+  ]
+ },
+ {
+  "id": "75-paris-paname-brewing-company",
+  "n": "Paname Brewing Company",
+  "c": "Paris",
+  "d": "75",
+  "lat": 48.859,
+  "lon": 2.347,
+  "km": 397.9,
+  "cat": 1,
+  "conf": "solide",
+  "note": "Brasserie artisanale au bord du canal de l'Ourcq, qui brasse sur place : on y boit et on y achète ses bières, tous les jours de 11 h à 1 h, jours fériés inclus, restauration jusqu'à 23 h, d'après son site.",
+  "addr": "41 bis quai de la Loire, 75019 Paris",
+  "src": "https://www.panamebrewingcompany.com/faq/",
+  "coordPrecision": "centre",
+  "beers": [
+   {
+    "type": "ipa",
+    "url": "https://untappd.com/Paname-Brewing-Company"
+   },
+   {
+    "type": "blonde",
+    "url": "https://untappd.com/Paname-Brewing-Company"
+   },
+   {
+    "type": "blanche",
+    "url": "https://untappd.com/Paname-Brewing-Company"
+   },
+   {
+    "type": "autre",
+    "libelle": "Saison",
+    "url": "https://untappd.com/Paname-Brewing-Company"
+   },
+   {
+    "type": "autre",
+    "libelle": "Porter",
+    "url": "https://untappd.com/Paname-Brewing-Company"
+   }
+  ],
+  "verifieLe": "2026-12-29",
+  "contact": {
+   "site": "https://www.panamebrewingcompany.com/",
+   "untappd": "https://untappd.com/Paname-Brewing-Company",
+   "source": "https://www.panamebrewingcompany.com/contact/",
+   "verifieLe": "2026-12-29"
+  },
+  "horaires": [
+   {
+    "nature": "accueil",
+    "lun": [
+     [
+      "11:00",
+      "01:00"
+     ]
+    ],
+    "mar": [
+     [
+      "11:00",
+      "01:00"
+     ]
+    ],
+    "mer": [
+     [
+      "11:00",
+      "01:00"
+     ]
+    ],
+    "jeu": [
+     [
+      "11:00",
+      "01:00"
+     ]
+    ],
+    "ven": [
+     [
+      "11:00",
+      "01:00"
+     ]
+    ],
+    "sam": [
+     [
+      "11:00",
+      "01:00"
+     ]
+    ],
+    "dim": [
+     [
+      "11:00",
+      "01:00"
+     ]
+    ],
+    "source": "https://www.panamebrewingcompany.com/contact/",
+    "verifieLe": "2026-12-29"
+   }
+  ]
  }
 ]

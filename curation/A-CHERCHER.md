@@ -14,7 +14,7 @@ d’accueil. La définition revient à Cédric (`docs/DECISIONS.md`).
 
 | | Fiches | Complètes | Sans source | À confirmer | Sans site | Sans adresse vérifiée | Sans téléphone | Sans horaires | Sans bières |
 |---|---|---|---|---|---|---|---|---|---|
-| **Total** | 985 | 196 (20 %) | 41 | 310 | 264 | 328 | 379 | 572 | 448 |
+| **Total** | 989 | 196 (20 %) | 41 | 311 | 266 | 330 | 381 | 574 | 450 |
 | 01 · Ain | 14 | 0 (0 %) | 5 | 8 | 9 | 12 | 10 | 13 | 10 |
 | 02 · Aisne | 3 | 0 (0 %) | 0 | 0 | 0 | 1 | 0 | 1 | 1 |
 | 03 · Allier | 4 | 4 (100 %) | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -89,7 +89,7 @@ d’accueil. La définition revient à Cédric (`docs/DECISIONS.md`).
 | 72 · Sarthe | 7 | 2 (29 %) | 0 | 1 | 0 | 3 | 2 | 2 | 2 |
 | 73 · Savoie | 15 | 3 (20 %) | 3 | 6 | 5 | 8 | 6 | 8 | 5 |
 | 74 · Haute-Savoie | 23 | 5 (22 %) | 0 | 3 | 1 | 1 | 7 | 12 | 11 |
-| 75 · Paris | 3 | 0 (0 %) | 0 | 2 | 0 | 0 | 0 | 1 | 1 |
+| 75 · Paris | 5 | 0 (0 %) | 0 | 2 | 0 | 1 | 1 | 1 | 2 |
 | 76 · Seine-Maritime | 10 | 0 (0 %) | 0 | 4 | 3 | 6 | 6 | 8 | 6 |
 | 77 · Seine-et-Marne | 11 | 2 (18 %) | 0 | 1 | 1 | 0 | 4 | 3 | 5 |
 | 78 · Yvelines | 9 | 4 (44 %) | 0 | 1 | 0 | 0 | 0 | 2 | 3 |
@@ -104,6 +104,7 @@ d’accueil. La définition revient à Cédric (`docs/DECISIONS.md`).
 | 87 · Haute-Vienne | 5 | 0 (0 %) | 0 | 0 | 3 | 2 | 3 | 5 | 3 |
 | 88 · Vosges | 10 | 4 (40 %) | 0 | 2 | 1 | 0 | 1 | 6 | 2 |
 | 89 · Yonne | 9 | 2 (22 %) | 0 | 4 | 1 | 2 | 1 | 4 | 3 |
+| 90 · Territoire de Belfort | 2 | 0 (0 %) | 0 | 1 | 2 | 1 | 1 | 2 | 1 |
 | 91 · Essonne | 4 | 1 (25 %) | 0 | 1 | 0 | 1 | 1 | 2 | 2 |
 | 92 · Hauts-de-Seine | 3 | 0 (0 %) | 0 | 1 | 1 | 2 | 2 | 1 | 1 |
 | 93 · Seine-Saint-Denis | 4 | 1 (25 %) | 0 | 1 | 0 | 0 | 2 | 3 | 2 |
@@ -112,7 +113,7 @@ d’accueil. La définition revient à Cédric (`docs/DECISIONS.md`).
 
 ## Les « À confirmer » à chercher
 
-310 fiches, par département, puis par ce qui manque en premier. Chacune manque de ce qu’on peut y faire ; la ligne dit le reste.
+311 fiches, par département, puis par ce qui manque en premier. Chacune manque de ce qu’on peut y faire ; la ligne dit le reste.
 
 ### 01 · Ain
 
@@ -644,6 +645,10 @@ d’accueil. La définition revient à Cédric (`docs/DECISIONS.md`).
 - Brasserie de Chablis (Maddam) (Chablis) : sans horaires
 - Grand Duc Microbrasserie (Sormery) : sans horaires
 - La Vaugermaine (Saint-Cyr-les-Colons) : sans horaires
+
+### 90 · Territoire de Belfort
+
+- Brasserie des Belles Filles (Lepuix) : sans site, sans adresse vérifiée, sans téléphone, sans horaires, sans bières
 
 ### 91 · Essonne
 

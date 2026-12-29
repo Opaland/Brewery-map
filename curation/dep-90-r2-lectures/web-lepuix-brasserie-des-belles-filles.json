@@ -1,0 +1,27 @@
+{
+ "candidat": "web:lepuix-brasserie-des-belles-filles",
+ "ajout": {
+  "fiche": {
+   "n": "Brasserie des Belles Filles",
+   "c": "Lepuix",
+   "d": "90",
+   "lat": 47.76856,
+   "lon": 6.82083,
+   "km": 281.1,
+   "cat": 0,
+   "conf": "",
+   "note": "Brasserie de Lepuix, au pied du Ballon d'Alsace. L'office de tourisme dit que ses bières se trouvent au bar le QG, à Giromagny ; il ne dit pas qu'on puisse boire ou acheter à la brasserie.",
+   "addr": "90200 Lepuix",
+   "src": "https://www.belfort-tourisme.com/produits-terroir/brasserie-des-belles-filles/",
+   "coordPrecision": "centre",
+   "beers": []
+  },
+  "verifieLe": "2026-12-29",
+  "sources": [
+   "https://www.belfort-tourisme.com/produits-terroir/brasserie-des-belles-filles/",
+   "https://data.geopf.fr/geocodage/search?q=Lepuix&type=municipality&limit=5"
+  ],
+  "extrait": "À retrouver en pression et en bouteille au bar familial le QG à Giromagny.",
+  "choix": "À confirmer : la vente décrite est dans un autre lieu, à Giromagny. Le seul numéro de la page est celui de l'office, non repris. Page brute relue le 29/12."
+ }
+}

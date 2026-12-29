@@ -58,8 +58,6 @@ est dans `docs/SPRINTS.md` (un paragraphe par sprint), `CHANGELOG.md`,
   par règle (S493). Ses restes sont dans les issues ouvertes.
 - Avant Noël et chaque pont : relire les annonces de fermeture des sites et en
   faire un lot de grilles datées (modèle : `docs/stories/S578.md`).
-- Relire les brasseries trouvées sur leur page (90-r2 et 75-r3, #308, #400) :
-  `campagne.ts relancer`, puis la suite ordinaire.
 - Relances de départements « à relancer », la plus ancienne d'abord :
   l'état et la suivante sont dans `docs/ROUTINE.md`.
 - Puis l'ordre de `docs/BACKLOG-AUTONOME.md`, et les « Restes de S… » de

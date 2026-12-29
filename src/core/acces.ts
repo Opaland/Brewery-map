@@ -1,4 +1,5 @@
 import { t } from '../i18n'
+import { enActivite } from './activite'
 import type { Brasserie } from './schema'
 
 export type Acces = NonNullable<Brasserie['acces']>
@@ -20,6 +21,16 @@ export function phraseAcces(a: Acces): string {
   const morceaux = [entree, ...(a.rampe === undefined ? [] : [a.rampe === 'fixe' ? t('une rampe') : t('une rampe amovible, à demander')])]
   const phrase = morceaux.join(', ')
   return `${phrase.charAt(0).toUpperCase()}${phrase.slice(1)}. ${a.toilettes === undefined ? t('Toilettes : à confirmer.') : TOILETTES[a.toilettes]()}`
+}
+
+/**
+ * Aucune source ne dit l'entrée : le silence laissait chercher (Nadia, S701).
+ * Vide quand il n'y a rien à dire : l'entrée est connue, la brasserie fermée,
+ * ou en catégorie 0, dont « À confirmer » dit déjà tout. La fiche et sa page
+ * statique la lisent ici (S791, §4ter).
+ */
+export function phraseAccesInconnu(b: Pick<Brasserie, 'acces' | 'cat' | 'fermee'>): string {
+  return b.acces !== undefined || b.cat === 0 || !enActivite(b) ? '' : t('L’entrée et les toilettes : à confirmer auprès de la brasserie.')
 }
 
 const TOILETTES = {

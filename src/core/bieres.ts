@@ -2,6 +2,7 @@ import type { z } from './zod'
 import type { Brasserie, typeChercheSchema } from './schema'
 import { typeCherche } from './styles-de-biere'
 import { normaliser } from './recherche'
+import { t } from '../i18n'
 
 type Biere = Brasserie['beers'][number]
 export type TypeDeBiere = Biere['type']
@@ -56,11 +57,42 @@ export function lienDeBiere(
   return null
 }
 
+type LienDeBiere = ReturnType<typeof lienDeBiere>
+
+/**
+ * Le lien de chaque bière et, quand toutes partagent la même page des bières,
+ * cette page : un seul lien, plutôt que le même sous chaque nom (S295).
+ */
+export function liensDesBieres(brasserie: Brasserie): { liens: LienDeBiere[]; catalogue: string | undefined } {
+  const liens = brasserie.beers.map((b) => lienDeBiere(b, brasserie))
+  const premier = liens[0]
+  const commune = premier?.nature === 'catalogue' && liens.every((l) => l?.url === premier.url)
+  return { liens, catalogue: commune ? premier.url : undefined }
+}
+
+/** Le texte du lien unique : où il mène vraiment (S572, Karim). */
+export function phraseDuCatalogue(url: string): string {
+  return estUnAccueil(url) ? t('Le site de la brasserie, où elle présente ses bières') : t('La page des bières de la brasserie')
+}
+
+/**
+ * Ce qu'il faut savoir du lien d'une bière, à la suite de son nom ; vide quand
+ * il mène à la page de cette bière. Pour la fiche et sa page statique (S791).
+ */
+export function mentionDuLien(lien: LienDeBiere): string {
+  if (lien === null) return t('(non référencé)')
+  if (lien.nature === 'annuaire') return t(' (page de la brasserie dans un annuaire, pas de cette bière)')
+  if (lien.nature === 'produit') return ''
+  return estUnAccueil(lien.url)
+    ? t(' (page d’accueil de la brasserie, pas de cette seule bière)')
+    : t(' (page des bières de la brasserie, pas de cette seule bière)')
+}
+
 /** Nombre de brasseries qui proposent chaque type du filtre (une fois par brasserie). */
 export function compterTypes(brasseries: readonly Brasserie[]): Map<TypeCherche, number> {
-  const n = new Map<TypeCherche, number>(TYPES_BIERE.map((t) => [t.type, 0]))
+  const n = new Map<TypeCherche, number>(TYPES_BIERE.map((x) => [x.type, 0]))
   for (const b of brasseries) {
-    for (const t of new Set(b.beers.map(typeCherche))) n.set(t, (n.get(t) ?? 0) + 1)
+    for (const type of new Set(b.beers.map(typeCherche))) n.set(type, (n.get(type) ?? 0) + 1)
   }
   return n
 }

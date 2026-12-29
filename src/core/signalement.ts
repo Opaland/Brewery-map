@@ -1,5 +1,6 @@
 import { TYPES_BIERE, typeADire } from './bieres'
 import { CATEGORIES } from './categories'
+import { t } from '../i18n'
 import { numerosAppelables, phraseConfiance, sansNumeros } from './fiche'
 import type { Brasserie } from './schema'
 
@@ -27,6 +28,19 @@ export const SUITE_SIGNALEMENT =
 
 /** Dit tel quel faute d'autre voie : aucune adresse de contact n'a été décidée (BACKLOG). */
 export const SANS_COMPTE = 'Pas de compte GitHub ? Il n’y a pas d’autre moyen pour l’instant.'
+
+/**
+ * Ce qu'un signalement implique, dit avant le geste (S10), dans la langue de
+ * l'interface (S49). Pour la fiche et sa page statique (S791). Celle-ci, en
+ * français seulement, garde le lien dans l'onglet : la phrase ne passe pas par
+ * `t()`, aucun écran anglais ne la montre.
+ */
+export function mentionSignalement(nouvelOnglet: boolean): string {
+  const ouvre = nouvelOnglet
+    ? t('Ouvre GitHub dans un nouvel onglet, avec la fiche déjà recopiée. Il faut un compte GitHub (gratuit).')
+    : 'Ouvre GitHub, avec la fiche déjà recopiée. Il faut un compte GitHub (gratuit).'
+  return `${ouvre} ${t(SANS_COMPTE)} ${t('Votre signalement sera public, sous votre nom de compte. Seule la fiche est transmise : ni votre position, ni vos favoris.')} ${t(SUITE_SIGNALEMENT)}`
+}
 
 /**
  * Pas une limite connue de GitHub (non mesurée) : 2 000 caractères, sous

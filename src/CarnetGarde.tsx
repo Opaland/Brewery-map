@@ -9,11 +9,16 @@ import { AideGpx, GpxTournee, JoursDeTournee } from './GpxTournee'
 import { ImageTournee } from './ImageTournee'
 import { texteDesFavoris } from './core/favoris-texte'
 import { usePartage } from './partager'
+import { libelleVerification } from './core/fiche'
+import type { Preferences } from './core/preferences'
 import type { Brasserie } from './core/schema'
 import { etapesAVerifier } from './core/tournee'
 
 /** Seuil de présentation (AGENTS.md §2) : plus long qu'un double toucher (300 ms au plus sur Android), trop court pour gêner. */
 const DELAI_AVANT_OUI_MS = 700
+
+/** Les visites et les notes gardées. */
+type Contenu = Pick<Preferences, 'visites' | 'notes'>
 
 interface PropsGarde {
   /** Les fiches favorites en activité, une fois toutes les fiches arrivées (S482). */
@@ -23,7 +28,9 @@ interface PropsGarde {
   onRetirerOrphelins: () => void
   /** Les brasseries de visites ou de notes qui ne sont plus dans les données (A16). */
   carnetOrphelins: readonly string[]
-  onRetirerCarnetOrphelins: () => void
+  /** Rend faux quand l'appareil n'a pas pu l'écrire. */
+  onRetirerCarnetOrphelins: () => Promise<boolean>
+  contenu: Contenu
   /** Vrai quand ce navigateur ne laisse rien garder (navigation privée…). */
   stockageDisponible: boolean
   versionFuture: boolean
@@ -72,31 +79,30 @@ function FavorisEnTexte({ fiches }: { fiches: readonly Brasserie[] }) {
 }
 
 /**
- * Ce que le carnet garde et permet (S9, S27, S37, S482) : le partage des
- * favoris, la tournée, les noms disparus, et ce qui est gardé sur l'appareil.
- * La phrase dit où vivent ces choix : sur l'appareil, nulle part ailleurs —
- * et comment les effacer.
+ * Un effacement qui se confirme : un toucher de travers ne doit rien coûter
+ * (revue Marie S9). Le même pour tout le carnet et pour les notes d'une
+ * brasserie disparue (S790, #605).
  */
-export function CarnetGarde({
-  fichesFavorites,
-  orphelins,
-  onRetirerOrphelins,
-  carnetOrphelins,
-  onRetirerCarnetOrphelins,
-  stockageDisponible,
-  versionFuture,
+function EffacerAvecAccord({
+  id,
+  libelle,
+  question,
+  oui,
   montre,
-  onEffacer,
-  tournee,
-  children,
-}: PropsGarde) {
-  // Effacer se confirme : un toucher de travers ne doit pas coûter tous les
-  // favoris (revue Marie S9).
+  onOui,
+}: {
+  id: { bouton: string; annuler: string; confirmer: string; question: string }
+  libelle: string
+  question: string
+  oui: string
+  /** Faux quand le bouton quitte l'écran : la question ne reste pas posée (S24, S563). */
+  montre: boolean
+  onOui: () => void
+}) {
   const [confirmer, setConfirmer] = useState(false)
-  const aVerifier = etapesAVerifier(tournee?.fiches ?? [])
-  // « Oui, tout effacer » attend un instant (S563) : au doigt, le navigateur
-  // recale le toucher sur le bouton voisin, et le second d'un double toucher
-  // effaçait tout.
+  // « Oui » attend un instant (S563) : au doigt, le navigateur recale le
+  // toucher sur le bouton voisin, et le second d'un double toucher effaçait
+  // tout.
   const [arme, setArme] = useState(false)
   useEffect(() => {
     if (!confirmer) return
@@ -108,7 +114,6 @@ export function CarnetGarde({
       setArme(false)
     }
   }, [confirmer])
-  // On quitte l'écran : la question ne reste pas posée (S24, S563).
   const [montreVu, setMontreVu] = useState(montre)
   if (montreVu !== montre) {
     setMontreVu(montre)
@@ -116,6 +121,150 @@ export function CarnetGarde({
   }
   const boutonEffacer = useRef<HTMLButtonElement>(null)
   const boutonAnnuler = useRef<HTMLButtonElement>(null)
+  return (
+    <div className="depart-actions carnet-effacer">
+      {confirmer ? (
+        <>
+          <p className="champ-aide" id={id.question}>
+            {question}
+          </p>
+          {/* « Annuler » d'abord, avec le focus (S563) : un double
+              toucher ou deux « Entrée » n'effacent rien. */}
+          <button
+            type="button"
+            ref={boutonAnnuler}
+            aria-describedby={id.question}
+            onClick={() => {
+              flushSync(() => {
+                setConfirmer(false)
+              })
+              boutonEffacer.current?.focus()
+            }}
+            data-testid={id.annuler}
+          >
+            {t('Annuler')}
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              setConfirmer(false)
+              onOui()
+            }}
+            disabled={!arme}
+            data-testid={id.confirmer}
+          >
+            {oui}
+          </button>
+        </>
+      ) : (
+        <button
+          type="button"
+          ref={boutonEffacer}
+          onClick={() => {
+            // Le focus fait défiler : les deux réponses ne restent pas sous la barre du bas.
+            flushSync(() => {
+              setConfirmer(true)
+            })
+            boutonAnnuler.current?.focus()
+          }}
+          data-testid={id.bouton}
+        >
+          {libelle}
+        </button>
+      )}
+    </div>
+  )
+}
+
+/**
+ * Les visites et les notes de brasseries disparues, montrées avant de
+ * pouvoir s'effacer (S790, #605) : l'écran n'en disait que le nom.
+ */
+function CarnetDisparu({ noms, contenu, montre, onRetirer }: { noms: readonly string[]; contenu: Contenu; montre: boolean; onRetirer: () => Promise<boolean> }) {
+  const [garde, setGarde] = useState<boolean>()
+  const dit = useRef<HTMLParagraphElement>(null)
+  const [montreVu, setMontreVu] = useState(montre)
+  if (montreVu !== montre) {
+    setMontreVu(montre)
+    setGarde(undefined)
+  }
+  const effacer = async () => {
+    const ecrit = await onRetirer()
+    flushSync(() => {
+      setGarde(ecrit)
+    })
+    // Le bouton est parti avec le bloc : le focus tombait sur `body`.
+    dit.current?.focus()
+  }
+  if (noms.length === 0)
+    return garde === undefined ? null : (
+      <p className="champ-aide" tabIndex={-1} ref={dit} data-testid="carnet-orphelins-dit">
+        {garde
+          ? t('Ces visites et ces notes sont effacées de cet appareil.')
+          : t('Cet appareil n’a pas pu enregistrer l’effacement : ces visites et ces notes reviendront à la prochaine ouverture.')}
+      </p>
+    )
+  return (
+    <div className="champ-aide" data-testid="carnet-orphelins">
+      <p>
+        {noms.length === 1
+          ? t('Votre carnet garde une visite ou une note sur une brasserie qui n’est plus dans l’application (renommée ou retirée). Elle ne s’affiche plus qu’ici :')
+          : t('Votre carnet garde des visites ou des notes sur {n} brasseries qui ne sont plus dans l’application (renommées ou retirées). Elles ne s’affichent plus qu’ici :', { n: noms.length })}
+      </p>
+      <ul>
+        {noms.map((nom) => {
+          const visite = contenu.visites.find((v) => v.nom === nom)
+          const note = contenu.notes.find((n) => n.nom === nom)
+          return (
+            <li key={nom}>
+              <strong>{nom}</strong>
+              {visite !== undefined && <p>{t('Visitée le {date}', { date: libelleVerification(visite.date) })}</p>}
+              {note !== undefined && (
+                <p className="carnet-note">
+                  {t('Ma note : ')}
+                  {note.texte}
+                </p>
+              )}
+            </li>
+          )
+        })}
+      </ul>
+      <EffacerAvecAccord
+        id={{ bouton: 'retirer-carnet-orphelins', annuler: 'annuler-carnet-orphelins', confirmer: 'confirmer-carnet-orphelins', question: 'orphelins-consequence' }}
+        libelle={t('Effacer ces visites et ces notes')}
+        question={t('Effacer ces visites et ces notes de cet appareil ? Sans sauvegarde, elles ne pourront pas être retrouvées.')}
+        oui={t('Oui, les effacer')}
+        montre={montre}
+        onOui={() => {
+          void effacer()
+        }}
+      />
+    </div>
+  )
+}
+
+/**
+ * Ce que le carnet garde et permet (S9, S27, S37, S482) : le partage des
+ * favoris, la tournée, les noms disparus, et ce qui est gardé sur l'appareil.
+ * La phrase dit où vivent ces choix : sur l'appareil, nulle part ailleurs —
+ * et comment les effacer.
+ */
+export function CarnetGarde({
+  fichesFavorites,
+  orphelins,
+  onRetirerOrphelins,
+  carnetOrphelins,
+  onRetirerCarnetOrphelins,
+  contenu,
+  stockageDisponible,
+  versionFuture,
+  montre,
+  onEffacer,
+  tournee,
+  children,
+}: PropsGarde) {
+  const aVerifier = etapesAVerifier(tournee?.fiches ?? [])
+  const [deplie, setDeplie] = useState(false)
   return (
     <div className="carnet-garde" data-testid="carnet-garde">
       {/* Les favoris en texte (S482) : adresses et liens, ce que l'image de
@@ -191,25 +340,7 @@ export function CarnetGarde({
           </div>
         </div>
       )}
-      {carnetOrphelins.length > 0 && (
-        <div className="champ-aide" data-testid="carnet-orphelins">
-          <p>
-            {carnetOrphelins.length === 1
-              ? t('Votre carnet garde une visite ou une note sur une brasserie qui n’est plus dans l’application (renommée ou retirée) : {liste}. Elles ne s’affichent plus nulle part.', {
-                  liste: carnetOrphelins.join(', '),
-                })
-              : t('Votre carnet garde des visites ou des notes sur {n} brasseries qui ne sont plus dans l’application (renommées ou retirées) : {liste}. Elles ne s’affichent plus nulle part.', {
-                  n: carnetOrphelins.length,
-                  liste: carnetOrphelins.join(', '),
-                })}
-          </p>
-          <div className="depart-actions">
-            <button type="button" onClick={onRetirerCarnetOrphelins} data-testid="retirer-carnet-orphelins">
-              {t('Effacer ces visites et ces notes')}
-            </button>
-          </div>
-        </div>
-      )}
+      <CarnetDisparu noms={carnetOrphelins} contenu={contenu} montre={montre} onRetirer={onRetirerCarnetOrphelins} />
       {/* Replié derrière une phrase : déplié, ce bloc faisait 294 px avant la
           liste sur téléphone (S24). Sans stockage, l'avertissement reste
           visible : il change ce que la personne doit savoir. */}
@@ -220,7 +351,7 @@ export function CarnetGarde({
           // Refermé, il ne garde pas « Oui, tout effacer » prêt à un toucher
           // (revue adverse S24).
           onToggle={(e) => {
-            if (!e.currentTarget.open) setConfirmer(false)
+            setDeplie(e.currentTarget.open)
           }}
         >
           <summary>{t('Gardés sur cet appareil seulement')}</summary>
@@ -238,57 +369,14 @@ export function CarnetGarde({
             </button>
           </p>
           {children}
-          <div className="depart-actions carnet-effacer">
-            {confirmer ? (
-              <>
-                <p className="champ-aide" id="effacer-consequence">
-                  {t('Tout effacer de cet appareil ? Sans sauvegarde, rien ne pourra être retrouvé.')}
-                </p>
-                {/* « Annuler » d'abord, avec le focus (S563) : un double
-                    toucher ou deux « Entrée » n'effacent rien. */}
-                <button
-                  type="button"
-                  ref={boutonAnnuler}
-                  aria-describedby="effacer-consequence"
-                  onClick={() => {
-                    flushSync(() => {
-                      setConfirmer(false)
-                    })
-                    boutonEffacer.current?.focus()
-                  }}
-                  data-testid="annuler-effacer"
-                >
-                  {t('Annuler')}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setConfirmer(false)
-                    onEffacer()
-                  }}
-                  disabled={!arme}
-                  data-testid="confirmer-effacer"
-                >
-                  {t('Oui, tout effacer')}
-                </button>
-              </>
-            ) : (
-              <button
-                type="button"
-                ref={boutonEffacer}
-                onClick={() => {
-                  // Le focus fait défiler : les deux réponses ne restent pas sous la barre du bas.
-                  flushSync(() => {
-                    setConfirmer(true)
-                  })
-                  boutonAnnuler.current?.focus()
-                }}
-                data-testid="tout-effacer"
-              >
-                {t('Effacer favoris, visites, notes et réglages')}
-              </button>
-            )}
-          </div>
+          <EffacerAvecAccord
+            id={{ bouton: 'tout-effacer', annuler: 'annuler-effacer', confirmer: 'confirmer-effacer', question: 'effacer-consequence' }}
+            libelle={t('Effacer favoris, visites, notes et réglages')}
+            question={t('Tout effacer de cet appareil ? Sans sauvegarde, rien ne pourra être retrouvé.')}
+            oui={t('Oui, tout effacer')}
+            montre={montre && deplie}
+            onOui={onEffacer}
+          />
         </details>
       ) : versionFuture ? (
         <div className="confidentialite">
