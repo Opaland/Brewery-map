@@ -570,3 +570,5 @@ Des cartes de décision dans le projet ; les libellés sont ceux qu'il a choisis
 | #525, « Quand ? » sur l'écran de la carte, au téléphone ? | « Oui, sur la carte » | S779 |
 | #61, dire qu'une brasserie fait à manger ? | « Oui, dans la fiche seule » : « Cuisine sur place » quand son site le dit, avec sa source ; rien sinon, et pas de filtre | S780, puis des lots |
 | #525, dater un favori dans « Mon carnet » ? | « Non, laisser sans date » | rien à faire |
+| #525, faire ressortir sur la carte les brasseries ouvertes au moment choisi ? | « Oui, les autres pâlissent » | S782 |
+| #474, garder les textes de 13,6, 15 et 16 px ? | « Oui, les garder et fermer » | issue fermée |

@@ -93,6 +93,7 @@ Ces couleurs ne suivent pas le thème.
 | `--carte-encre` | `#241c14` | texte et anneaux sur la carte (l'encre de la v2, gardée : la carte a son propre fond, #364) |
 | `--carte-focus` | `#7a3410` | marqueur choisi |
 | `--marqueur-bord` | `#fff` | bord des marqueurs et des pastilles |
+| `--fond-pale` | `#fff` | fond d'un marqueur pâle : pas annoncée ouverte au moment choisi |
 | `--ombre-marqueur` | ombre noire | marqueurs |
 | `--groupe-fond`, `--texte-sur-groupe` | `#7a3410`, `#fff` | marqueur d'un groupe |
 | `--depart-fond`, `--depart-bord` | `#fff`, `#1e2b23` | point de départ : un anneau sous les marqueurs, qui les déborde (S564) |
