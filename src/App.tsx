@@ -731,7 +731,9 @@ export function App({
    * les départements lointains n'ont que des points OpenStreetMap, sans bières,
    * et un type juste tombait (revue adverse S772).
    */
-  const poserDepartement = (code: string, voulu: typeof type = type) => {
+  // `voulu` sans défaut : `undefined` veut dire « aucun type », pas « le type
+  // en cours » (revue adverse S773).
+  const poserDepartement = (code: string, voulu: typeof type) => {
     const montre = (ty: typeof type) => {
       const c: Criteres = { ...criteres, texte: '', departement: code }
       delete c.type
@@ -746,7 +748,7 @@ export function App({
       annoncerAvecLesCriteres(t('Filtre par type « {type} » retiré : il ne laissait aucune brasserie à montrer dans le département {dep}.', { type: t(libelle), dep: libelleDepartement(code) }))
     }
   }
-  const allerAuDepartement = (code: string, voulu: typeof type = type) => {
+  const allerAuDepartement = (code: string, voulu: typeof type) => {
     poserDepartement(code, voulu)
     // Le bouton ou la liste disparaît : le focus revient à la recherche.
     focusApresGeste(recherche.current)
@@ -1595,7 +1597,7 @@ export function App({
             document.querySelector<HTMLElement>('[data-testid="changer-depart"]')?.focus({ preventScroll: true })
           }}
           onDepartement={(code) => {
-            allerAuDepartement(code)
+            allerAuDepartement(code, type)
           }}
           onBrasserie={(nom) => {
             // Son nom dans le champ la montre à toute distance ; sa fiche s'ouvre.
@@ -1766,7 +1768,7 @@ export function App({
                 <button
                   type="button"
                   onClick={() => {
-                    poserDepartement(departementAVoir)
+                    poserDepartement(departementAVoir, type)
                     setDepartementAVoir('')
                   }}
                   data-testid="voir-ce-departement"

@@ -107,3 +107,16 @@ test('CA4 : avant l’arrivée de toutes les fiches, le type reste', async ({ pa
   await expect(page.getByTestId('type')).toHaveValue('ipa')
   await expect(page.locator('button.ligne').first()).toBeVisible()
 })
+
+test('CA4 : un style tapé que le département n’a pas lève le type posé avant, même s’il y montrait des brasseries', async ({ page }) => {
+  await page.goto('/')
+  await attendreSuite(page)
+  await ouvrirFiltres(page)
+  await page.getByTestId('type').selectOption('blonde')
+  await chercher(page, 'sans alcool Bas-Rhin')
+  await expect(page.getByTestId('voir-departement')).toHaveText('Voir le département 67 · Bas-Rhin')
+  await page.getByTestId('voir-departement').click()
+  await expect(page.getByTestId('departement')).toHaveValue('67')
+  await expect(page.getByTestId('type')).toHaveValue('')
+  await expect(page.locator('button.ligne').first()).toBeVisible()
+})
