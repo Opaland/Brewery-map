@@ -29,6 +29,7 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 - S765 : un seul champ « Où ? Quoi ? » propose les villes, les départements et les brasseries (#344).
 - S773 : une région tapée (« Bretagne », « ipa en Alsace ») propose ses départements, un code postal le sien (#578).
 - S781 : version 1.1.0, avec ses trois points.
+- S782 : version 1.2.0, avec ses trois points.
 - S774 : la fin proche des horaires se lit aussi au-dessus de leur tableau (#552).
 
 #### Nouveauté bug
@@ -38,6 +39,10 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 - S772 : « st etienne » se cherche comme « saint etienne » (#586) ; un type de bière sans résultat dans le département tapé, ou choisi à l'accueil, est retiré, et l'écran le dit (#577) ; le bloc du départ suit la couche OpenStreetMap (#585) ; la liste des favoris cachés finit en anglais (#584).
 
 ### Moteur
+
+#### Nouveauté technical enabler
+
+- S782 : le test du département lié passe aussi sous WebKit (#595).
 
 #### Nouveauté enabler
 

@@ -4037,3 +4037,7 @@ Cédric : « Oui, dans la fiche seule ». Le champ `cuisine` recopie les mots du
 ## S781 — Version 1.1.0 *(29/12)*
 
 Des possibilités nouvelles depuis la 1.0.3 : numéro mineur. Notes : `docs/releases/v1.1.0.md`.
+
+## S782 — Version 1.2.0, et le test WebKit du département lié *(29/12, routine « Backlog autonome »)*
+
+« Quand ? » sur la carte et « Cuisine sur place » (#596) étaient sortis après la 1.1.0. Le test CA3 de S772 attendait `load`, que WebKit ne donne pas tant qu'il retient un fichier : `waitUntil: 'commit'`. Les trois passages du matin avaient déjà pris le quota du jour ; rien d'autre n'a été codé.

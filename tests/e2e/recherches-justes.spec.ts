@@ -76,7 +76,8 @@ test.describe('sans départ choisi', () => {
       await attente
       await route.continue()
     })
-    await page.goto('/?dep=47')
+    // « commit » : WebKit n'émet pas `load` tant que le test retient ce fichier (#595).
+    await page.goto('/?dep=47', { waitUntil: 'commit' })
     await attendreSuite(page)
     // Le bloc garde le département lié tant que ses points n'arrivent pas.
     await page.getByTestId('changer-depart').click()
