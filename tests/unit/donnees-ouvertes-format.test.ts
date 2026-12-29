@@ -10,6 +10,7 @@ import {
   fichiersDesDonnees,
   LICENCE,
   LICENCE_D_ACCESLIBRE,
+  MENTION_ACCES,
   pageDesDonnees,
   VERSION_DU_SCHEMA,
 } from '../../src/core/donnees-ouvertes'
@@ -115,9 +116,11 @@ describe('CA8 : la page des données', () => {
     expect(['12-23', '12-24', '12-31', '01-03', '01-04'].map((j) => dansLaPeriode(fetes, j))).toEqual([false, true, true, true, false])
   })
 
-  it('lie la licence d’acceslibre, sans rien ajouter à la phrase à recopier', () => {
+  it('lie la licence d’acceslibre, et demande sa mention à qui reprend l’accès, à eux seuls', () => {
     expect(page).toContain(`<a href="${LICENCE_D_ACCESLIBRE.url}"`)
     expect(readFileSync('data/LICENCE.md', 'utf8')).toContain(LICENCE_D_ACCESLIBRE.url)
+    expect(page).toContain(`si vous reprenez ces champs, ajoutez « ${MENTION_ACCES} »`)
+    expect(readFileSync('data/LICENCE.md', 'utf8')).toContain(`« ${MENTION_ACCES} »`)
     expect(ATTRIBUTION).not.toMatch(/acceslibre/)
   })
 })

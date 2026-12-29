@@ -4080,7 +4080,7 @@ Seconde série de trois lots (S790 à S792), une seule PR. Reprendre une sauvega
 
 ## S791 — Les pages de brasserie aussi franches que la fiche, et des données ouvertes stables *(29/12, #604, #610)*
 
-Les pages disent la confiance, les horaires et l'accès inconnus, et où mènent les liens de bières, par les fonctions de la fiche ; l'erreur s'y signale. Données ouvertes : version 2, format figé par un test, règle écrite, `fiches-csv.json`. Reste l'attribution d'acceslibre, à Cédric.
+Les pages disent la confiance, les horaires et l'accès inconnus, et où mènent les liens de bières, par les fonctions de la fiche ; l'erreur s'y signale. Données ouvertes : version 2, format figé par un test, règle écrite, `fiches-csv.json`. La mention d'acceslibre est demandée à qui reprend les champs d'accès ; à confirmer par Cédric (#610).
 
 ## S792 — Version 1.3.0, et quatre brasseries *(29/12, #308, #400)*
 
