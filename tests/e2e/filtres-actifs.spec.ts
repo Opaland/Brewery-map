@@ -77,7 +77,7 @@ test('S737 (CA4) : aucun favori ne correspond sous d’autres filtres, le compte
 })
 
 test.describe('en anglais', () => {
-  test.use({ locale: 'en-US' })
+  test.use({ locale: 'en-US', langue: 'en' })
   test('S393 : « Show everything »', async ({ page }) => {
     await sansTuiles(page)
     await page.goto('/')

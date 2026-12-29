@@ -116,7 +116,7 @@ test.describe('sur téléphone', () => {
 })
 
 test.describe('en anglais', () => {
-  test.use({ locale: 'en-US' })
+  test.use({ locale: 'en-US', langue: 'en' })
   test('CA6 : le champ, ses groupes et son statut', async ({ page }) => {
     await page.goto('/')
     await expect(page.locator('.page')).toHaveAttribute('data-suite', 'pret')

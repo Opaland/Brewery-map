@@ -83,6 +83,7 @@ import { Liste } from './Liste'
 import { MesFavoris } from './MesFavoris'
 import { PointDeDepart } from './PointDeDepart'
 import { ChampOuQuoi } from './ChampOuQuoi'
+import { changerDeLangue, oublierLangue, useLangue } from './langue'
 import { appliquerTheme } from './theme'
 import { oublierLesTuiles } from './cacheTuiles'
 import type { Stockage } from './stockage'
@@ -148,6 +149,8 @@ export function App({
   coucheTardive?: Promise<Couche>
 }) {
   const ini = stockage.initiales
+  const langue = useLangue()
+  const [anglaisAbsent, setAnglaisAbsent] = useState(false)
   // Une fiche partagée (S27, `#fiche=…`) : son nom dans la recherche, et la
   // fiche ouverte — trouvée à toute distance, comme un nom tapé.
   const [ficheOuverte, setFicheOuverte] = useState(() => ficheDuLien(window.location.hash))
@@ -1107,7 +1110,7 @@ export function App({
     // Une fiche vue depuis le carnet est seule à l'écran : c'est elle que l'on lit (#525).
     const montre = nomEnVue ?? nom
     document.title = montre === undefined ? base : `${montre} · Mousse de Poche`
-  }, [telephone, accueil, ecran, nomEnVue])
+  }, [telephone, accueil, ecran, nomEnVue, langue])
   const etatFiltres: EtatFiltres = {
     categories,
     favorisSeulement,
@@ -1177,6 +1180,7 @@ export function App({
     stockage
       .effacer()
       .then(() => {
+        oublierLangue()
         flushSync(remettreAZero)
         annoncerEffacement()
         // Déjà sans départ, l'écran ne change pas : l'effet d'`accueil` ne
@@ -1356,7 +1360,12 @@ export function App({
       // Après « Carte » puis « avance », l'entrée d'en dessous n'est plus le carnet (revue adverse S726).
       // La fenêtre a pu passer sous 900 px entre-temps : le carnet est alors un écran.
       if (telephone && !sansDepartNiRecherche(criteres)) montrer('carnet')
-      else viser('titre-carnet')
+      else {
+        viser('titre-carnet')
+        // La même arrivée animée, sur ordinateur : elle emportait le titre
+        // jusqu'à 372 px plus loin (mesuré le 29/12) ; visé à nouveau.
+        requestAnimationFrame(() => { viser('titre-carnet') })
+      }
     }
   }
   // Après les deux `popstate` d'au-dessus, qui posent la fiche et l'écran de l'entrée.
@@ -1478,17 +1487,32 @@ export function App({
               (S33). Décoratif : le titre dit déjà le nom. Mêmes tracés que
               `public/icon.svg`. */}
           <svg className="logo" viewBox="0 0 512 512" width={48} height={48} aria-hidden="true" focusable="false">
-            <rect width="512" height="512" rx="96" fill="#1e2b23" />
-            <path d="M150 170h170v210a40 40 0 0 1-40 40h-90a40 40 0 0 1-40-40z" fill="#e8a33d" />
-            <path
-              d="M320 210h40a40 40 0 0 1 40 40v50a40 40 0 0 1-40 40h-40v-30h35a15 15 0 0 0 15-15v-40a15 15 0 0 0-15-15h-35z"
-              fill="#e8a33d"
-            />
-            <path className="mousse" d="M140 175c0-40 30-65 65-60 15-30 70-35 90-5 35-5 55 25 45 65z" fill="#faf7f2" />
+            <rect width="512" height="512" rx="96" fill="#fdf3e3" />
+            <path d="M345 225h30a45 45 0 0 1 45 45v55a45 45 0 0 1-45 45h-30" fill="none" stroke="#9c4a17" strokeWidth="34" />
+            <path d="M130 190h215v200a40 40 0 0 1-40 40H170a40 40 0 0 1-40-40z" fill="#9c4a17" />
+            <path d="M190 250v120M238 250v120M286 250v120" stroke="#fdf3e3" strokeWidth="18" strokeLinecap="round" />
+            <path className="mousse" d="M125 215a48 48 0 0 1 5-93 62 62 0 0 1 108-28 58 58 0 0 1 97 32 46 46 0 0 1 12 89z" fill="#fdf3e3" stroke="#9c4a17" strokeWidth="18" strokeLinejoin="round" />
           </svg>
           <h1>Mousse de Poche</h1>
         </div>
         <p className="sous-titre">{t('Les brasseries artisanales autour de vous, et ce qu’on peut y faire.')}</p>
+        {/* Le nom de l'autre langue, dans cette langue (S777, #466). */}
+        <button
+          type="button"
+          className="bouton-langue"
+          lang={langue === 'fr' ? 'en' : 'fr'}
+          onClick={() => {
+            void changerDeLangue(langue === 'fr' ? 'en' : 'fr').then((fait) => {
+              setAnglaisAbsent(!fait)
+              // Une annonce déjà écrite resterait dans l'autre langue.
+              if (fait) setAnnonce('')
+            })
+          }}
+          data-testid="changer-langue"
+        >
+          <span className="langue-longue">{langue === 'fr' ? 'English' : 'Français'}</span>
+          <span className="langue-courte" aria-hidden="true">{langue === 'fr' ? 'EN' : 'FR'}</span>
+        </button>
         <button
           type="button"
           className="bouton-aide"
@@ -1501,6 +1525,11 @@ export function App({
           {t('Aide')}
         </button>
         <Installer />
+        {anglaisAbsent && (
+          <p className="champ-aide langue-absente" role="alert" lang="en" data-testid="anglais-absent">
+            English could not be loaded. Check your connection and try again.
+          </p>
+        )}
       </header>
 
       <MiseAJour />
@@ -1575,6 +1604,7 @@ export function App({
           champ={(boutonAutour) => (
         <div className="recherche-et-proposition">
         <ChampOuQuoi
+          key={langue}
           texte={texte}
           onTexte={setTexte}
           champ={recherche}
@@ -2229,6 +2259,7 @@ export function App({
             {t('Carte')}
           </h2>
           <CarteDifferee
+            key={langue}
             resultats={resultats}
             cadrerSurResultats={(partout || enVue || depart === undefined) && resultats.length > 0}
             origine={depart}

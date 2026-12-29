@@ -5,6 +5,7 @@ import { Titre } from './Titre'
 import { enActivite } from './core/activite'
 import { t } from './i18n'
 import { EnFrancais } from './EnFrancais'
+import { changerDeLangue, proposerAnglais } from './langue'
 import { LienExterne } from './LienExterne'
 import { Icone } from './Icone'
 import { mouvementReduit } from './mouvement'
@@ -317,6 +318,20 @@ export function Fiche({
       <Titre className="lecteur-seul" id={titre}>
         {t('Fiche de {nom}', { nom: brasserie.n })}
       </Titre>
+      {proposerAnglais() && (
+        <p lang="en">
+          <button
+            type="button"
+            className="lien-bouton"
+            onClick={() => {
+              void changerDeLangue('en')
+            }}
+            data-testid="fiche-en-anglais"
+          >
+            Read this in English
+          </button>
+        </p>
+      )}
       {/* Une fiche fermée le dit avant « Y aller » (code review du 03/12 :
           sous les actions, on partait sans l'avoir vu). */}
       {brasserie.fermee !== undefined && (

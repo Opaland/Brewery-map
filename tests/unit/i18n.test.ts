@@ -1,7 +1,7 @@
 import { PHRASE_DU_RETOUR, TRAJETS } from '../../src/core/itineraire'
 import { readdirSync, readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { choisirLangue, langueDe, t } from '../../src/i18n'
+import { choisirLangue, t } from '../../src/i18n'
 import { EN } from '../../src/textes/en'
 import { DONNEES, NOUVEAUTES } from '../../src/core/nouveautes'
 import { RELEASES } from '../../src/core/releases'
@@ -61,13 +61,6 @@ describe('l’interface en anglais (S48)', () => {
   it('les paramètres d’un texte sont les mêmes dans les deux langues', () => {
     const params = (s: string) => [...s.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort()
     for (const [fr, en] of Object.entries(EN)) expect(params(en), fr).toEqual(params(fr))
-  })
-
-  it('la langue : le français d’abord, l’anglais seulement quand il est prêt', () => {
-    expect(langueDe(['en-US', 'fr-FR'], false)).toBe('fr')
-    expect(langueDe(['en-US'], true)).toBe('en')
-    expect(langueDe(['de-DE', 'fr-FR'], true)).toBe('fr')
-    expect(langueDe(['de-DE'], true)).toBe('fr')
   })
 
   it('t remplace les paramètres, et rend le français quand la langue l’est', () => {

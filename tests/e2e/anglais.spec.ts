@@ -1,11 +1,11 @@
 import { type Page } from '@playwright/test'
-import { expect, test } from './position'
+import { CLE_LANGUE_DES_TESTS, expect, test } from './position'
 import { ouvrirRepliFinal, sansTuiles, versLaCarte } from './reseau'
 
 /**
  * S50 — l'interface en anglais, pour une visiteuse étrangère (epic E10).
  * Les fiches restent des citations françaises de leurs sources ; tout le
- * reste parle la langue du navigateur.
+ * reste parle la langue choisie, le français d'abord (S777).
  */
 
 /** Ce qui est peint, sans les notes citées (françaises par nature). */
@@ -22,15 +22,21 @@ async function texteSansCitations(page: Page, testId: string): Promise<string> {
 /** Des mots français d'interface, qui ne doivent pas rester en anglais. */
 const FRANCAIS = /\b(vous|votre|vos|les|des|une|pas|avec|sans|pour|sur|dans|brasseries?|fiche|carte)\b|[éèàùç]/i
 
-test('S559 : un navigateur en français ne demande pas le dictionnaire anglais ; coupé, l’anglais part en français', async ({ browser }) => {
-  for (const [locale, coupe, demande, lang] of [
-    ['fr-FR', false, false, 'fr'],
-    ['en-US', false, true, 'en'],
-    ['en-US', true, true, 'fr'],
+test('S559, S777 : sans choix, tout navigateur reçoit le français et ne demande pas le dictionnaire anglais ; choisi mais coupé, l’anglais part en français', async ({ browser }) => {
+  for (const [locale, choisi, coupe, demande, lang] of [
+    ['fr-FR', false, false, false, 'fr'],
+    ['en-US', false, false, false, 'fr'],
+    ['en-US', true, false, true, 'en'],
+    ['en-US', true, true, true, 'fr'],
   ] as const) {
     const contexte = await browser.newContext({ locale, serviceWorkers: 'block' })
     const page = await contexte.newPage()
     await sansTuiles(page)
+    if (choisi) {
+      await page.addInitScript((cle) => {
+        localStorage.setItem(cle, 'en')
+      }, CLE_LANGUE_DES_TESTS)
+    }
     let demandes = 0
     await page.route(/\/assets\/en-[^/]+\.js$/, (route) => {
       demandes++
@@ -39,13 +45,124 @@ test('S559 : un navigateur en français ne demande pas le dictionnaire anglais ;
     await page.goto('/')
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
     await expect(page.locator('html')).toHaveAttribute('lang', lang)
-    expect(demandes > 0, `${locale}, dictionnaire demandé`).toBe(demande)
+    expect(demandes > 0, `${locale}, ${choisi ? 'choisi' : 'sans choix'}, dictionnaire demandé`).toBe(demande)
     await contexte.close()
   }
 })
 
-test.describe('navigateur en anglais', () => {
+test.describe('S777 (#466) : « English » dans l’en-tête', () => {
   test.use({ locale: 'en-US' })
+
+  test('un toucher passe en anglais, le choix reste, « Français » en revient', async ({ page }) => {
+    await sansTuiles(page)
+    await page.goto('/')
+    const bouton = page.getByTestId('changer-langue')
+    await expect(bouton).toHaveAccessibleName('English')
+    await expect(bouton).toHaveAttribute('lang', 'en')
+    await bouton.click()
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en')
+    await expect(page.getByTestId('autour-de-moi')).toHaveText(/Around me/)
+    // Le départ choisi est revenu avec la page.
+    await expect(page.getByTestId('compte')).toContainText('Brignais')
+    await page.reload()
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en')
+    await expect(bouton).toHaveAccessibleName('Français')
+    await expect(bouton).toHaveAttribute('lang', 'fr')
+    await bouton.click()
+    await expect(page.locator('html')).toHaveAttribute('lang', 'fr')
+    await expect(page.getByTestId('autour-de-moi')).toHaveText(/Autour de moi/)
+  })
+
+  test('changer de langue garde la recherche et la fiche ouverte', async ({ page }) => {
+    await sansTuiles(page)
+    await page.goto('/')
+    await page.getByTestId('recherche').fill('Ninkasi')
+    await page.locator('button.ligne').first().click()
+    await expect(page.getByTestId('fiche')).toContainText('Y aller')
+    await page.getByTestId('changer-langue').click()
+    await expect(page.getByTestId('fiche')).toContainText('Get there')
+    await expect(page.getByTestId('recherche')).toHaveValue('Ninkasi')
+    await expect(page).toHaveTitle('Mousse de Poche — craft breweries')
+  })
+
+  test('un lien partagé vers une fiche y propose l’anglais, peint à l’arrivée', async ({ page }) => {
+    await sansTuiles(page)
+    await page.goto('/#fiche=Ninkasi%20Brignais')
+    const bouton = page.getByTestId('fiche-en-anglais')
+    await expect
+      .poll(() =>
+        bouton.evaluate((e) => {
+          const r = e.getBoundingClientRect()
+          return r.height >= 24 && e.contains(document.elementFromPoint(r.left + 10, r.top + r.height / 2))
+        }),
+      )
+      .toBe(true)
+    await bouton.click()
+    await expect(page.getByTestId('fiche')).toContainText('Get there')
+    await expect(bouton).toHaveCount(0)
+  })
+
+  test('« Tout effacer » oublie la langue', async ({ page }) => {
+    await sansTuiles(page)
+    await page.goto('/')
+    await page.getByTestId('changer-langue').click()
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en')
+    await page.getByTestId('ecran-carnet').click()
+    await page.getByTestId('stockage-details').locator('summary').click()
+    await page.getByTestId('tout-effacer').click()
+    await page.getByTestId('confirmer-effacer').click()
+    await expect.poll(() => page.evaluate((cle) => localStorage.getItem(cle), CLE_LANGUE_DES_TESTS)).toBeNull()
+    await page.reload()
+    await expect(page.locator('html')).toHaveAttribute('lang', 'fr')
+  })
+
+  test('l’anglais qui ne vient pas se dit, et rien ne bouge', async ({ browser }) => {
+    const contexte = await browser.newContext({ locale: 'en-US', serviceWorkers: 'block' })
+    const page = await contexte.newPage()
+    await sansTuiles(page)
+    await page.route(/\/assets\/en-[^/]+\.js$/, (route) => route.abort())
+    await page.goto('/')
+    await page.getByTestId('changer-langue').click()
+    await expect(page.getByTestId('anglais-absent')).toBeVisible()
+    await expect(page.locator('html')).toHaveAttribute('lang', 'fr')
+    await contexte.close()
+  })
+
+  for (const depart of ['brignais', 'aucun'] as const) {
+    for (const largeur of [320, 360, 390]) {
+      test.describe(`départ ${depart}, ${String(largeur)} px`, () => {
+        test.use({ depart, viewport: { width: largeur, height: 844 } })
+        for (const langue of ['fr', 'en'] as const) {
+          test.describe(langue, () => {
+            test.use({ langue })
+            test('le bouton est peint, assez grand, sans déborder', async ({ page }) => {
+              await sansTuiles(page)
+              await page.goto('/')
+              const bouton = page.getByTestId('changer-langue')
+              await expect(bouton).toHaveAccessibleName(langue === 'fr' ? 'English' : 'Français')
+              await expect
+                .poll(() =>
+                  bouton.evaluate((e) => {
+                    const r = e.getBoundingClientRect()
+                    const vu = [r.left + 4, r.left + r.width / 2, r.right - 4].every((x) => e.contains(document.elementFromPoint(x, r.top + r.height / 2)))
+                    return vu && r.height >= 24 && r.width >= 24
+                  }),
+                )
+                .toBe(true)
+              expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(largeur)
+              if (depart === 'brignais' && largeur >= 360) {
+                expect(await page.locator('.entete').evaluate((e) => e.getBoundingClientRect().height)).toBeLessThanOrEqual(72)
+              }
+            })
+          })
+        }
+      })
+    }
+  }
+})
+
+test.describe('navigateur en anglais', () => {
+  test.use({ locale: 'en-US', langue: 'en' })
 
   test.beforeEach(async ({ page }) => {
     await sansTuiles(page)

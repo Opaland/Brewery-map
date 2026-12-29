@@ -3999,3 +3999,11 @@ Cédric : « Oui, avec leur page comme source ». `campagne.ts relancer` lit `cu
 Backlog autonome, premier de trois passages demandés par Cédric. « St etienne » ouvre la recherche à toute la France comme « saint etienne » : une seule règle reconnaît une commune (`communeDeBrasseries`, celle de `nomExact`). Un type de bière qui ne montre rien dans le département tapé, ou choisi à l'accueil, tombe, et l'écran le dit. Le bloc du départ lit le département qui filtre, pas le choix brut. La liste des favoris cachés finit par « and 2 more » en anglais.
 
 Revue adverse : le type tombait à tort avant l'arrivée de toutes les fiches (corrigé, avec son test) ; « Voir ses brasseries » de l'accueil avait le même trou (corrigé). Marie : « st etienne 42 » propose la ville mais vide la liste, repris par #578. Restent en issue : le lien `?dep=` avec un type gardé, et l'annonce hors de l'écran quand les filtres sont ouverts.
+
+## S777 — L'accueil en français d'abord, « English » dans l'en-tête *(29/12, #466)*
+
+Cédric : « Oui, français d'abord ». La langue ne suit plus le navigateur : un moteur lit l'accueil en français, et l'anglais se choisit d'un toucher, gardé sur l'appareil. Sur la liste au téléphone, le bouton s'écrit « EN » pour garder l'en-tête sur une rangée dès 360 px.
+
+## S778 — Le logo « chope » en cuivre et crème *(29/12, #340)*
+
+Cédric : « A, la chope ». En-tête, favicon, icônes d'installation et image de partage. Les captures d'écran du README et de l'installation montrent encore l'ancien.

@@ -463,7 +463,7 @@ test('la case longue (couche OSM) prend toute la largeur', async ({ page }) => {
 })
 
 test.describe('en anglais', () => {
-  test.use({ locale: 'en-US' })
+  test.use({ locale: 'en-US', langue: 'en' })
   test('CA10 : le choix, les titres et le compte sont traduits', async ({ page }) => {
     await ouvrir(page, LUNDI_MIDI)
     await expect(page.getByRole('group', { name: 'When?' }).locator('label')).toHaveText(['Any time', 'Now', 'Tonight', 'Saturday', 'Sunday'])
