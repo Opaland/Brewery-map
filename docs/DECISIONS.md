@@ -574,3 +574,9 @@ Des cartes de décision dans le projet ; les libellés sont ceux qu'il a choisis
 | #474, garder les textes de 13,6, 15 et 16 px ? | « Oui, les garder et fermer » | issue fermée |
 | #587, élargir la distance quand la commune choisie n'a aucune brasserie autour ? | « Oui, élargir toute seule » | S783 |
 | #525, garder la carte resserrée sur la brasserie que l'on vient de regarder ? | « Oui, la garder là » | rien à changer |
+
+## Personas et issues (29/12)
+
+Cédric, le 29/12 : « Lance une étude en // de tes taches pour compléter les
+issues (ajout/modficaiton) fait une revue des personna aussi si il en manque
+complète la liste ». Fait par S784 : cinq fiches de plus, chacune avec son agent.

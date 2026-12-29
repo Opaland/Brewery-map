@@ -53,6 +53,7 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 
 #### Nouveauté technical enabler
 
+- S784 : quatre personas de plus (Nora, Solange, Samir, Odile) et un angle, le réutilisateur des données, chacun avec son agent ; 22 issues ouvertes et 21 mises à jour par leur étude.
 - S776 : les filtres gardés, leur remise à zéro, le thème, le rectangle des outils et leur nom ne s'écrivent plus deux fois sans garde (#588).
 - S775 : le test de `DESIGN.md` compare la valeur de chaque jeton (#367).
 - S771 : la phrase du compte sort d'`App.tsx` ; le menu des départements compte avec les critères de la liste.

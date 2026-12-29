@@ -9,7 +9,7 @@ chaque déploiement, `tests/e2e/page-deployee.spec.ts`).
 ## Ce qui est fait
 
 - L'application : liste, carte, fiche, filtres, favoris, carnet, notes,
-  hors connexion, anglais, accessibilité mesurée, carnet (S1 → S783).
+  hors connexion, anglais, accessibilité mesurée, carnet (S1 → S784).
 - 985 fiches dans `data/` (Auvergne-Rhône-Alpes, Bourgogne-Franche-Comté, Normandie,
   Bretagne, Pays de la Loire, Centre-Val de Loire, Provence-Alpes-Côte d'Azur,
   Corse, Hauts-de-France, Île-de-France, Grand Est, Nouvelle-Aquitaine et une partie de l'Occitanie), et 518 points OpenStreetMap « À confirmer ».
@@ -48,23 +48,16 @@ autre commune).
 
 ## Ce qui t'attend, Cédric
 
-1. **Les décisions en issues** (revue globale du 22/10) : la protection de
-   `main` (#209), sept fiches d'origine « solide » sur un office de tourisme
-   (#214), la première campagne d'essais des agents (#216). Tous les lots de propositions sont appliqués (le 20, le
-   21 et le 22/10) ; seules restent, exprès, les notes périmées de s311 et
-   s314 sur des fiches fermées ou déménagées.
+1. **Les décisions en issues** : celles qui portent l'étiquette
+   `attend-Cédric`, chacune avec ses choix et une recommandation.
 2. `curation/A-MONTRER.md` : onze groupes, une réponse par groupe (le
    tableau en tête).
 3. `docs/DECISIONS.md`, « Reste à Cédric » : la définition d'une fiche
-   « complète », la licence de `data/` (#34), l'adresse de signalement
-   (#38), la veille (#33), l'identifiant stable (S231).
+   « complète », et l'adresse de signalement (#38).
 4. Un essai sur un vrai téléphone : `docs/LIVRAISON.md`.
 
 ## Ce qui attend un agent
 
-- E31 à E35 sont faits le 21/10 (S329 à S334). La suite vient du BACKLOG,
-  dont les sections « Revue du 21/10 », et des réponses de Cédric.
+- L'ordre de `docs/BACKLOG-AUTONOME.md`, « Étude du 29/12 » (S784).
 - Les fiches, par lots, une fois les lots en attente tranchés ; une PR de
   données à la fois (revue d'architecture, AR5).
-- Avant 600 fiches : S231 (un identifiant stable, décision de Cédric) et
-  S296 (les bases d'étape de la garde).

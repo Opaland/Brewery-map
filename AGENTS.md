@@ -40,8 +40,13 @@ observé ici**, daté, comme les autres, ou à la demande écrite de Cédric (§
   | `hugo` | Hugo | ouvert maintenant, itinéraire |
   | `nadia` | Nadia | l'entrée et les toilettes, sans fausse promesse |
   | `emma` | Emma | l'application en anglais |
+  | `nora` | Nora | l'arrivée par un moteur ou un lien reçu |
+  | `solange` | Solange | texte à 200 %, contraste, couleurs forcées |
+  | `samir` | Samir | une tournée à plusieurs qui se tient |
+  | `odile` | Odile | un carnet qui dure et change de téléphone |
   | `relecteur-de-workflows` | Le relecteur de workflows | les workflows de CI |
   | `contributrice-externe` | La contributrice externe | contribuer depuis le README |
+  | `reutilisateur-des-donnees` | Le réutilisateur des données | les fichiers ouverts, leurs champs, leur licence |
 - **Crochets** (`.claude/hooks/crochet.mjs`) : la porte avant chaque commit,
   `dist/` à jour avant les e2e, l'état de `main` au démarrage.
 - **Méthode** : `docs/METHODE.md` (BMAD adaptée), `docs/DECISIONS.md` (les
