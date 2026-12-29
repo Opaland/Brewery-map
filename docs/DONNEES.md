@@ -115,7 +115,7 @@ Le filtre va plus loin (S609, #50) : une bière « autre » dont le libellé nom
 un style se cherche sous ce style (`typesCherches`,
 `src/core/styles-de-biere.ts`), dont trois que `data/` n'a pas : triple, pale
 ale, saison. Une bière déjà typée dont le libellé nomme l'un de ces trois se
-cherche sous les deux (S790, #608). Le type écrit dans
+cherche sous les deux (S793, #608). Le type écrit dans
 `data/` et le libellé de la fiche restent ceux de la source.
 
 ## Identifiant (`id`, figé)

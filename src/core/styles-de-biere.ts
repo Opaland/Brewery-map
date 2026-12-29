@@ -32,7 +32,7 @@ const STYLES_DU_FILTRE: readonly (readonly [RegExp, Exclude<TypeCherche, TypeDeB
   [/\b(?<!indian? )(?:pale ales?|apa)\b/, 'pale-ale'],
   // « Bière de saison » dit le moment de l'année, pas le style ; « Briarde
   // saison » n'est pas « de saison » (S788, #607). « La belle saison » et « La
-  // Saison des Amours » sont des noms (S790).
+  // Saison des Amours » sont des noms (S793).
   [/\b(?<!\b(?:de|belle) )saisons?\b(?! des\b)/, 'saison'],
 ]
 
@@ -42,7 +42,7 @@ const sansAccent = (texte: string) => texte.normalize('NFD').replace(/[\u0300-\u
 /**
  * Les types sous lesquels une bière se cherche (S609, #50). Celui que la source
  * donne, et le style du filtre que son libellé nomme : une « blonde » nommée
- * « Triple » se trouve sous les deux (S790, #608, choix de Cédric du 29/12).
+ * « Triple » se trouve sous les deux (S793, #608, choix de Cédric du 29/12).
  * Une « autre » : ce style, sinon l'unique couleur nommée. Aucune, ou
  * plusieurs (« blonde-ambrée ») : elle reste « autre ». Ne sert qu'au filtre :
  * `data/` et la fiche gardent le type et le libellé de la source.

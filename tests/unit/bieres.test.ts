@@ -137,7 +137,7 @@ describe('S609 (#50) : le style que le libellé d’une bière « autre » nomme
     },
   )
 
-  // S790 (#608) : le type de la source, et le style du filtre que le libellé nomme.
+  // S793 (#608) : le type de la source, et le style du filtre que le libellé nomme.
   it.each([
     ['blonde', 'Lancelot Triple', ['blonde', 'triple']],
     ['brune', 'Crat’R Triple Brune', ['brune', 'triple']],
