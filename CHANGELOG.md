@@ -23,6 +23,12 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 - S766 : une brasserie de plus en Corrèze (Petit Monde, Bassignac-le-Bas).
 - S765 : un seul champ « Où ? Quoi ? » propose les villes, les départements et les brasseries (#344).
 
+### Moteur
+
+#### Nouveauté bug
+
+- S767 : le décompte d'un lot départemental s'accorde avec ses nombres (#582).
+
 ## 2026-12-28
 
 ### Application
