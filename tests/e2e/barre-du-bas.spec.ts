@@ -508,7 +508,9 @@ for (const [geste, refermer] of [
       await expect(page.locator('#titre-carnet')).toBeFocused()
       // Le navigateur rend un défilement après `popstate`, pas tout de suite.
       await page.waitForTimeout(500)
-      expect(await peint(page.locator('#titre-carnet'))).toBe(true)
+      // Rouge deux fois en CI, jamais ici (29/12) : le message dit où est le titre.
+      const place = await page.locator('#titre-carnet').evaluate((e) => `titre à ${String(Math.round(e.getBoundingClientRect().top))} px, défilement ${String(Math.round(window.scrollY))}, page de ${String(document.documentElement.scrollHeight)}`)
+      expect(await peint(page.locator('#titre-carnet')), place).toBe(true)
     })
   }
 }
@@ -584,6 +586,27 @@ async function quitterLoin(page: Page): Promise<number> {
   expect(quittee).toBeGreaterThan(600)
   return quittee
 }
+
+test('CA4 : une fiche ouverte depuis le carnet arrive sans animation, qui durait encore au retour', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 839 })
+  await attendreSuite(page)
+  const ligne = page.locator('button.ligne').nth(9)
+  await ligne.click()
+  await page.getByTestId('bouton-favori').click()
+  await ligne.click()
+  await page.evaluate(() => {
+    const vus: string[] = []
+    Object.assign(window, { arrivees: vus })
+    const avant = Element.prototype.scrollIntoView
+    Element.prototype.scrollIntoView = function (o) {
+      if (this.matches('li.ouverte')) vus.push(typeof o === 'object' ? (o.behavior ?? 'auto') : 'auto')
+      avant.call(this, o)
+    }
+  })
+  await page.getByTestId('carnet-voir').click()
+  await expect(page.getByTestId('fiche')).toBeVisible()
+  await expect.poll(() => page.evaluate(() => (window as unknown as { arrivees: string[] }).arrivees)).toEqual(['auto'])
+})
 
 // Le 29/12, la CI a vu le titre hors de l'écran : l'arrivée animée de la fiche,
 // encore en cours, ajoutait son défilement au retour. Le délai est posé dans la
