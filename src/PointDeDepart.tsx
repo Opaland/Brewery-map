@@ -63,6 +63,8 @@ export function PointDeDepart({ origine, onChange, departement, relocaliser = fa
     setMessage(null)
   }, [])
   const boutonChanger = useRef<HTMLButtonElement>(null)
+  // Hors du groupe depuis S765 : il se compte à part pour le retour du focus.
+  const boutonAutour = useRef<HTMLButtonElement>(null)
   // Le focus après un geste qui change le bloc (S488) : « Changer » n'existe
   // qu'une fois le départ choisi, et « Effacer ce départ » disparaît avec lui.
   // Posé après le rendu qui suit le geste.
@@ -139,7 +141,7 @@ export function PointDeDepart({ origine, onChange, departement, relocaliser = fa
         // Le bouton touché disparaît avec le bloc déplié : le focus passe à
         // « Changer », sauf si la personne est partie ailleurs entre-temps.
         const actif = document.activeElement
-        if (parGeste && (actif === null || actif === document.body || bloc.current?.contains(actif) === true)) focusApres.current = 'changer'
+        if (parGeste && (actif === null || actif === document.body || actif === boutonAutour.current || bloc.current?.contains(actif) === true)) focusApres.current = 'changer'
         replier()
         poser({ type: 'position', point }, parGeste && departementVu.current === departementAuGeste)
         // « Près de … » : la commune la plus proche, calculée ici. Le fichier
@@ -265,6 +267,7 @@ export function PointDeDepart({ origine, onChange, departement, relocaliser = fa
           <div className="depart-actions" hidden={!ouverte}>
             <button
               type="button"
+              ref={boutonAutour}
               className="bouton-principal"
               onClick={() => {
                 autourDeMoi(true)
