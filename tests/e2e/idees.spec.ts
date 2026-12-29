@@ -119,17 +119,20 @@ test('un lien partagé ouvre la fiche, même hors du rayon', async ({ page }) =>
 })
 
 test.describe('partager sans menu de partage : le lien est copié', () => {
-  test('le lien copié ne porte que le nom', async ({ page }) => {
+  test('le lien copié est la page de la brasserie, et elle existe (S796)', async ({ page }) => {
     await page.addInitScript(() => {
       Object.defineProperty(navigator, 'share', { value: undefined })
     })
     await page.goto('/')
     await releverCopies(page)
+    const nom = (await page.locator('button.ligne').first().getAttribute('data-nom')) ?? '?'
     await page.locator('button.ligne').first().click()
     await page.getByTestId('bouton-partager').click()
     await expect(page.getByTestId('partage-etat')).toHaveText('Lien copié.')
     const copie = await derniereCopie(page)
-    expect(copie).toMatch(new RegExp(`^${ADRESSE_LOCALE}/#fiche=[^&?]+$`))
+    expect(copie).toMatch(new RegExp(`^${ADRESSE_LOCALE}/brasseries/[a-z0-9-]+/$`))
+    await page.goto(copie)
+    await expect(page.locator('h1')).toHaveText(nom)
   })
 })
 
@@ -167,7 +170,7 @@ test('S483 (#509) : le menu de partage refuse ; le lien se replie sur la copie, 
   const etat = page.getByTestId('partage-etat')
   await page.getByTestId('bouton-partager').click()
   await expect(etat).toHaveText('Lien copié.')
-  expect(await derniereCopie(page)).toMatch(new RegExp(`^${ADRESSE_LOCALE}/#fiche=[^&?]+$`))
+  expect(await derniereCopie(page)).toMatch(new RegExp(`^${ADRESSE_LOCALE}/brasseries/[a-z0-9-]+/$`))
   // Second geste : un nouveau nœud, que la région vivante redit (S317).
   await etat.evaluate((e) => {
     ;(window as unknown as { redit: number }).redit = 0

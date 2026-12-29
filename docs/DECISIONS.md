@@ -579,6 +579,7 @@ Des cartes de décision dans le projet ; les libellés sont ceux qu'il a choisis
 | #608, trouver sous « Triple » une blonde nommée « Triple » ? | « Oui, sous les deux » | S793 |
 | #612, choisir soi-même les étapes de la tournée ? | « Oui, les cocher » : parmi ses favoris, les quatre plus proches cochés d'avance | S794 |
 | #612, envoyer la tournée au groupe comme un texte ? | « Oui, par ordre alphabétique » : adresses et liens, « Pensez au retour » compris | S795 |
+| #615, « Partager » envoie quoi ? | « Oui, la page de la brasserie » ; un point OpenStreetMap, sans page, garde le lien de sa fiche | S796 |
 | #382, « Signaler sur OpenStreetMap » seulement sur les brasseries venues d'OpenStreetMap ? | « Oui, seulement sur celles-là » | S413, à son rang du backlog autonome |
 | Reste de S347 (#188), retirer de `curation/campagne/`, public, les enseignes d'entrepreneurs individuels recopiées de SIRENE, parfois un nom de personne ? | « Non, garder tel quel » | rien à changer (S789) |
 

@@ -4097,3 +4097,7 @@ Cédric : « Oui, les cocher ». Dans « Ma tournée », « Choisir les étapes 
 ## S795 — Envoyer la tournée au groupe en texte *(29/12, #612)*
 
 Cédric : « Oui, par ordre alphabétique ». « Envoyer la tournée en texte » reprend le texte des favoris (S482) pour les seules étapes, avec « Pensez au retour » ; l'ordre de la route, qui laisse deviner le départ, n'y est pas.
+
+## S796 — « Partager » envoie la page de la brasserie *(29/12, #615)*
+
+Cédric : « Oui, la page de la brasserie ». Le serveur ne voit pas ce qui suit `#` : l'aperçu était celui de l'accueil. L'adresse se retrouve depuis le département, la commune et le nom ; l'`id` ne part dans les données que pour les 5 fiches où il en diffère (déménagements). Un point OpenStreetMap n'a pas de page et garde son lien.

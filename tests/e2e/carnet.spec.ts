@@ -173,7 +173,9 @@ test('la date d’une visite ne part ni dans le signalement ni dans le partage (
   await page.getByTestId('bouton-partager').click()
   await expect(page.getByTestId('partage-etat')).toHaveText('Lien copié.')
   const copie = await derniereCopie(page)
-  expect(copie).toContain('#fiche=')
+  // La page de la brasserie (S796), et rien derrière.
+  expect(new URL(copie).pathname).toMatch(/^\/brasseries\/[a-z0-9-]+\/$/)
+  expect(new URL(copie).search + new URL(copie).hash).toBe('')
   expect(decodeURIComponent(copie)).not.toMatch(/2026-10-17|17 octobre|visit|carnet/i)
 })
 
