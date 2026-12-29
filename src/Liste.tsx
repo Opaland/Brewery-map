@@ -38,6 +38,12 @@ interface Props {
   focaliser?: number
   /** Incrémenté pour amener la partie « Y aller » de la fiche ouverte (S461). */
   versYAller?: number
+  /**
+   * La fiche vue depuis le carnet arrive sans animation : seule dans la liste,
+   * elle n'a rien à y situer, et l'animation, encore en cours au retour,
+   * emportait le titre du carnet hors de l'écran (CI du 29/12).
+   */
+  sansAnimation?: boolean
   onChoisir: (nom: string) => void
   favoris: ReadonlySet<string>
   onBasculerFavori: (nom: string) => void
@@ -59,6 +65,7 @@ export function Liste({
   selection,
   focaliser = 0,
   versYAller = 0,
+  sansAnimation = false,
   onChoisir,
   favoris,
   onBasculerFavori,
@@ -90,13 +97,19 @@ export function Liste({
   // et focus hors de l'écran (revue globale du 19/10, A5). Aussi quand la
   // ligne n'arrive qu'après le choix : un lien partagé vers une fiche de la
   // suite (S294) l'ouvrait hors de l'écran (revue adverse S294).
+  // Une référence, pas une dépendance : quitter la vue du carnet ne doit pas
+  // ramener une seconde fois une fiche restée ouverte dans la liste.
+  const immobile = useRef(sansAnimation)
+  useEffect(() => {
+    immobile.current = sansAnimation
+  }, [sansAnimation])
   const selectionPresente = selection !== null && resultats.some((r) => r.brasserie.n === selection)
   useEffect(() => {
     if (!selectionPresente) return
     const ligne = liste.current?.querySelector('li.ouverte')
     if (ligne === null || ligne === undefined) return
     const tropHaute = ligne.getBoundingClientRect().height > window.innerHeight
-    ligne.scrollIntoView({ block: tropHaute ? 'start' : 'nearest', behavior: mouvementReduit() ? 'auto' : 'smooth' })
+    ligne.scrollIntoView({ block: tropHaute ? 'start' : 'nearest', behavior: immobile.current || mouvementReduit() ? 'auto' : 'smooth' })
     // `focaliser` : la fiche déjà ouverte, demandée de nouveau depuis la carte
     // ou le carnet, restait hors de l’écran, focus compris (S495).
   }, [selection, selectionPresente, focaliser])

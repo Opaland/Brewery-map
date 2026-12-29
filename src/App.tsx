@@ -1371,7 +1371,7 @@ export function App({
       if (telephone && !sansDepartNiRecherche(criteres)) montrer('carnet')
       else {
         viser('titre-carnet')
-        // La même arrivée animée, sur ordinateur : elle emportait le titre
+        // Une arrivée animée (par « avance », encore) emportait le titre
         // jusqu'à 372 px plus loin (mesuré le 29/12) ; visé à nouveau.
         requestAnimationFrame(() => { viser('titre-carnet') })
       }
@@ -2251,6 +2251,7 @@ export function App({
             selection={selection}
             focaliser={focaliser}
             versYAller={versYAller}
+            sansAnimation={enVue}
             favoris={ensembleFavoris}
             onBasculerFavori={basculerUnFavori}
             visites={datesDeVisite}
