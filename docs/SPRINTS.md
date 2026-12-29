@@ -4046,6 +4046,10 @@ La publication de S779 et S780 a buté sur le même test instable que S777 : apr
 
 Cédric : « Oui, les autres pâlissent ». La carte reprend le groupe de la liste : « Ouvertes » garde sa couleur, le reste passe sur fond blanc, dessin et bord à la couleur. Un groupe de marqueurs est plein s'il contient une ouverte, et son nom dit combien. La légende explique le pâle quand il y en a.
 
+## S783 — La distance s'élargit toute seule autour d'une commune sans brasserie *(29/12, #587)*
+
+Cédric : « Oui, élargir toute seule ». Une seule règle, dans `App.tsx`, pour le champ, une proposition et « Partir de… » : les brasseries arrivées, une liste vide autour de la commune choisie fait passer la distance à la plus proche, filtres compris, et le compte le dit. Le curseur bougé à la main l'emporte.
+
 ## S784 — Les personas relues, et celles qui manquaient *(29/12, demande de Cédric)*
 
 `docs/stories/S784.md`. Quatre personas de plus, Nora (arrivée par un moteur ou un lien), Solange (texte à 200 %, contraste), Samir (tournée à plusieurs) et Odile (carnet dans la durée), et un angle, le réutilisateur des données ; chacun a son agent. Les quinze relecteurs ont relu l'application en parallèle, et `BACKLOG.md` a été comparé aux issues : 22 issues ouvertes (#601 à #623, sauf #621), 21 mises à jour. Le plus grave : hors ligne après une publication arrivée à moitié, la page est blanche (#601, reproduit).

@@ -20,6 +20,7 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 
 #### Nouveauté feature
 
+- S783 : une commune choisie sans brasserie à portée élargit la distance jusqu’à la plus proche, et l’écran le dit (#587).
 - S782 : un moment choisi, les brasseries annoncées ouvertes gardent leur couleur sur la carte, les autres pâlissent (#525).
 - S779 : sur l'écran de la carte du téléphone, « Quand ? » se choisit sans revenir à la liste, et l'aperçu d'une brasserie dit ses heures à ce moment-là (#525).
 - S778 : un logo « chope » en cuivre et crème, à la place de la tuile verte (#340).
