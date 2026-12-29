@@ -1325,7 +1325,12 @@ export function App({
       // Après « Carte » puis « avance », l'entrée d'en dessous n'est plus le carnet (revue adverse S726).
       // La fenêtre a pu passer sous 900 px entre-temps : le carnet est alors un écran.
       if (telephone && !sansDepartNiRecherche(criteres)) montrer('carnet')
-      else viser('titre-carnet')
+      else {
+        viser('titre-carnet')
+        // La même arrivée animée, sur ordinateur : elle emportait le titre
+        // jusqu'à 372 px plus loin (mesuré le 29/12) ; visé à nouveau.
+        requestAnimationFrame(() => { viser('titre-carnet') })
+      }
     }
   }
   // Après les deux `popstate` d'au-dessus, qui posent la fiche et l'écran de l'entrée.
@@ -1456,7 +1461,7 @@ export function App({
           <h1>Mousse de Poche</h1>
         </div>
         <p className="sous-titre">{t('Les brasseries artisanales autour de vous, et ce qu’on peut y faire.')}</p>
-        {/* Le nom de l'autre langue, dans cette langue (S772, #466). */}
+        {/* Le nom de l'autre langue, dans cette langue (S777, #466). */}
         <button
           type="button"
           className="bouton-langue"

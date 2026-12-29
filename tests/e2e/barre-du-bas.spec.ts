@@ -585,6 +585,27 @@ async function quitterLoin(page: Page): Promise<number> {
   return quittee
 }
 
+// Le 29/12, la CI a vu le titre hors de l'écran : l'arrivée animée de la fiche,
+// encore en cours, ajoutait son défilement au retour. Le délai est posé dans la
+// page : 130 ms après le clic, l'animation dure encore (287 px d'écart mesurés).
+test('CA4 : sur ordinateur, « retour » pendant l’arrivée de la fiche ramène quand même au titre du carnet', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 839 })
+  await attendreSuite(page)
+  const ligne = page.locator('button.ligne').nth(9)
+  await ligne.click()
+  await page.getByTestId('bouton-favori').click()
+  await ligne.click()
+  await page.evaluate(() => {
+    window.scrollTo(0, document.documentElement.scrollHeight)
+    document.querySelector<HTMLElement>('[data-testid="carnet-voir"]')?.click()
+    setTimeout(() => { history.back() }, 130)
+  })
+  await expect(page.locator('#titre-carnet')).toBeFocused()
+  // L'animation finie, le titre est en haut de l'écran.
+  await page.waitForTimeout(1000)
+  expect(Math.abs(await page.locator('#titre-carnet').evaluate((e) => e.getBoundingClientRect().top))).toBeLessThan(5)
+})
+
 test('CA4 : « Revenir au carnet » ramène au carnet, et la liste est restée telle quelle', async ({ page }) => {
   const lignes = await listeFiltree(page)
   const quittee = await quitterLoin(page)

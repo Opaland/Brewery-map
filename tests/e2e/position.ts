@@ -33,7 +33,7 @@ export const test = base.extend<{ gardePosition: undefined; depart: 'brignais' |
   /** `test.use({ depart: 'aucun' })` : la première visite, sans départ choisi. */
   depart: ['brignais', { option: true }],
   /**
-   * `test.use({ langue: 'en' })` (S772) : l'anglais déjà choisi. Posé une fois
+   * `test.use({ langue: 'en' })` (S777) : l'anglais déjà choisi. Posé une fois
    * par onglet : un test qui revient au français n'est pas contredit au
    * rechargement. La clé est celle de `src/langue.ts`, tenue d'accord par
    * `tests/unit/e2e-fixture.test.ts` (§4ter).

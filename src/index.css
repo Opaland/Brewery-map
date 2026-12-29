@@ -641,7 +641,7 @@ summary { display: list-item; min-height: 44px; padding: var(--espace-6) 0; line
   --taille-4: 1.25rem;
   /* De 360 à 400 px, le nom suit la largeur : logo, nom, « Aide » et « Installer » sur une rangée. */
   --taille-5: clamp(1.25rem, 10vw - 1rem, 1.5rem);
-  /* De 900 à 1060 px, le nom suit la largeur : « Aide » (S640) et la langue (S772) tiennent sur la même rangée. */
+  /* De 900 à 1060 px, le nom suit la largeur : « Aide » (S640) et la langue (S777) tiennent sur la même rangée. */
   --taille-6: clamp(1.5rem, 5vw - 1.3125rem, 2rem);
   /* S395 (#339) : les couleurs qui ne suivent pas le thème, nommées par leur
      rôle plutôt qu'écrites en dur (mêmes valeurs qu'avant). */
@@ -759,7 +759,7 @@ summary { display: list-item; min-height: 44px; padding: var(--espace-6) 0; line
   font-weight: 600;
   cursor: pointer;
 }
-/* Des liens, pas des pastilles, comme au téléphone : tout reste sur une rangée à 900 px (S772). */
+/* Des liens, pas des pastilles, comme au téléphone : tout reste sur une rangée à 900 px (S777). */
 .entete .bouton-langue, .entete .bouton-aide { min-width: 44px; padding: 0; background: none; border: 0; text-decoration: underline; }
 
 /* Cartes : départ, catégories, favoris, fiches. */
@@ -1347,14 +1347,14 @@ html:has(.retour-carnet) { scroll-padding-top: 4rem; }
   .entete .marque { gap: var(--espace-4); margin-right: auto; }
   /* Logo, nom, « Aide » et « Installer » sur une rangée dès 360 px (S640).
      Plus étroit, « Installer » passe dessous, comme avant. « Aide » et la
-     langue (S772) font 44 px de haut sans épaissir la rangée : leur marge
+     langue (S777) font 44 px de haut sans épaissir la rangée : leur marge
      négative mord sur le vide au-dessus et au-dessous, jamais l'une sur
      l'autre. */
   .entete .logo { width: 32px; height: 32px; }
   .entete h1 { font-size: var(--taille-5); }
   .entete .bouton-langue, .entete .bouton-aide { margin: calc(-1 * var(--espace-2)) 0; font-size: var(--taille-1); }
   /* La liste garde sa rangée unique dès 360 px, les blancs partagés entre les
-     quatre : « EN » y suffit, lu « English » (S772).
+     quatre : « EN » y suffit, lu « English » (S777).
      « Par où commencer ? », où l'on arrive, l'écrit en entier. */
   .entete:not(.entete-accueil) .langue-longue { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .entete:not(.entete-accueil) .langue-courte { display: inline; }
@@ -1382,7 +1382,7 @@ html:has(.retour-carnet) { scroll-padding-top: 4rem; }
     white-space: nowrap;
   }
   .entete .installer-repli summary { margin-top: 0; }
-  /* Sans triangle, « Installer » est un lien de plus : il fait la place à la langue (S772). */
+  /* Sans triangle, « Installer » est un lien de plus : il fait la place à la langue (S777). */
   .entete:not(.entete-accueil) .installer-repli summary { list-style: none; text-decoration: underline; }
   .entete:not(.entete-accueil) .installer-repli summary::-webkit-details-marker { display: none; }
   .entete .installer-repli[open] { flex-basis: 100%; }

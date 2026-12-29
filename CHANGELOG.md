@@ -20,8 +20,8 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 
 #### Nouveauté feature
 
-- S773 : un logo « chope » en cuivre et crème, à la place de la tuile verte (#340).
-- S772 : l'application s'ouvre en français pour tous ; « English », dans l'en-tête, la passe en anglais (#466).
+- S778 : un logo « chope » en cuivre et crème, à la place de la tuile verte (#340).
+- S777 : l'application s'ouvre en français pour tous ; « English », dans l'en-tête, la passe en anglais (#466).
 - S768 : « sous réserve » seulement quand la remarque met les heures en doute (#552).
 - S769 : le point de La Rainette (Chazelles), où l'on ne brasse plus, retiré de la carte (#558).
 - S766 : une brasserie de plus en Corrèze (Petit Monde, Bassignac-le-Bas).

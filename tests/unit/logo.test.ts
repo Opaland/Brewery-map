@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 
 /**
- * S773 (#340, choix de Cédric du 29/12 : « A, la chope »). Le logo est écrit
+ * S778 (#340, choix de Cédric du 29/12 : « A, la chope »). Le logo est écrit
  * deux fois, dans l'en-tête et dans `public/icon.svg` : la page n'attend pas un
  * fichier pour l'afficher. Ce test tient les deux d'accord (AGENTS.md §4ter).
  */

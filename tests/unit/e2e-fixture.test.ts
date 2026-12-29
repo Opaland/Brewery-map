@@ -42,8 +42,8 @@ describe('le départ posé par la fixture des e2e (S488)', () => {
   })
 })
 
-/** S772 : la clé de la langue est recopiée dans la fixture, pour la même raison. */
-describe('la langue posée par la fixture des e2e (S772)', () => {
+/** S777 : la clé de la langue est recopiée dans la fixture, pour la même raison. */
+describe('la langue posée par la fixture des e2e (S777)', () => {
   it('sous la clé que lit l’application', () => {
     expect(readFileSync('tests/e2e/position.ts', 'utf8')).toContain(`CLE_LANGUE_DES_TESTS = '${CLE_LANGUE}'`)
   })

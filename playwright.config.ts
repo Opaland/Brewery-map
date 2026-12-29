@@ -70,7 +70,7 @@ export default defineConfig({
       : {}),
   },
   // En français : le profil Pixel 7 parle anglais par défaut, et l'interface
-  // s’ouvre en français (S772) : `test.use({ langue: "en" })` pour l’anglais.
+  // s’ouvre en français (S777) : `test.use({ langue: "en" })` pour l’anglais.
   //
   // S234 : `PW_NAVIGATEUR` choisit un autre moteur, en CI seulement (le
   // conteneur n'a que Chromium) : Safari d'iPhone (WebKit) ou Firefox pour

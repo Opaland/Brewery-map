@@ -3994,10 +3994,10 @@ Cédric : « Oui, avec leur page comme source ». `campagne.ts relancer` lit `cu
 
 `texteDuCompte` vit dans `src/core/compte.ts`, et le menu des départements compte avec les `criteres` de la liste au lieu de les recopier. `App.tsx` passe de 2523 à 2390 lignes. Aucun test modifié. La chasse aux règles en double a donné quatre désaccords (#584 à #587), qui changent le comportement et attendent leur PR, et des restes (#588).
 
-## S772 — L'accueil en français d'abord, « English » dans l'en-tête *(29/12, #466)*
+## S777 — L'accueil en français d'abord, « English » dans l'en-tête *(29/12, #466)*
 
 Cédric : « Oui, français d'abord ». La langue ne suit plus le navigateur : un moteur lit l'accueil en français, et l'anglais se choisit d'un toucher, gardé sur l'appareil. Sur la liste au téléphone, le bouton s'écrit « EN » pour garder l'en-tête sur une rangée dès 360 px.
 
-## S773 — Le logo « chope » en cuivre et crème *(29/12, #340)*
+## S778 — Le logo « chope » en cuivre et crème *(29/12, #340)*
 
 Cédric : « A, la chope ». En-tête, favicon, icônes d'installation et image de partage. Les captures d'écran du README et de l'installation montrent encore l'ancien.

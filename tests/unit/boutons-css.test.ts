@@ -47,7 +47,7 @@ describe('S463 : les allures de bouton', () => {
       // L'en-tête, à part : en voile sur le cuivre.
       '.entete .champ-aide, .entete a, .entete button',
       '.entete button',
-      // La langue (S772) et « Aide » : des liens.
+      // La langue (S777) et « Aide » : des liens.
       '.entete .bouton-langue, .entete .bouton-aide',
       // Le secondaire, son survol.
       SECONDAIRE,

@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { choisirLangue, langueCourante } from '../../src/i18n'
 import { changerDeLangue, langueGardee, oublierLangue, proposerAnglais } from '../../src/langue'
 
-/** S772 (#466) — le français d'abord, l'anglais choisi. */
+/** S777 (#466) — le français d'abord, l'anglais choisi. */
 describe('la langue choisie', () => {
   const garde = new Map<string, string>()
   const venu = () => Promise.resolve()

@@ -5,7 +5,7 @@ import { ouvrirRepliFinal, sansTuiles, versLaCarte } from './reseau'
 /**
  * S50 — l'interface en anglais, pour une visiteuse étrangère (epic E10).
  * Les fiches restent des citations françaises de leurs sources ; tout le
- * reste parle la langue choisie, le français d'abord (S772).
+ * reste parle la langue choisie, le français d'abord (S777).
  */
 
 /** Ce qui est peint, sans les notes citées (françaises par nature). */
@@ -22,7 +22,7 @@ async function texteSansCitations(page: Page, testId: string): Promise<string> {
 /** Des mots français d'interface, qui ne doivent pas rester en anglais. */
 const FRANCAIS = /\b(vous|votre|vos|les|des|une|pas|avec|sans|pour|sur|dans|brasseries?|fiche|carte)\b|[éèàùç]/i
 
-test('S559, S772 : sans choix, tout navigateur reçoit le français et ne demande pas le dictionnaire anglais ; choisi mais coupé, l’anglais part en français', async ({ browser }) => {
+test('S559, S777 : sans choix, tout navigateur reçoit le français et ne demande pas le dictionnaire anglais ; choisi mais coupé, l’anglais part en français', async ({ browser }) => {
   for (const [locale, choisi, coupe, demande, lang] of [
     ['fr-FR', false, false, false, 'fr'],
     ['en-US', false, false, false, 'fr'],
@@ -50,7 +50,7 @@ test('S559, S772 : sans choix, tout navigateur reçoit le français et ne demand
   }
 })
 
-test.describe('S772 (#466) : « English » dans l’en-tête', () => {
+test.describe('S777 (#466) : « English » dans l’en-tête', () => {
   test.use({ locale: 'en-US' })
 
   test('un toucher passe en anglais, le choix reste, « Français » en revient', async ({ page }) => {

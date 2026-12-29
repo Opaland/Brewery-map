@@ -2,7 +2,7 @@ import { useSyncExternalStore } from 'react'
 import { chargerAnglais, choisirLangue, langueCourante, type Langue } from './i18n'
 
 /**
- * La langue choisie (S772, #466). Le français d'abord, quelle que soit la
+ * La langue choisie (S777, #466). Le français d'abord, quelle que soit la
  * langue du navigateur : le robot d'un moteur lisait l'accueil en anglais
  * (décision de Cédric du 29/12, « Oui, français d'abord »). L'anglais se
  * choisit d'un toucher, dans l'en-tête, et reste sur cet appareil.
@@ -46,7 +46,7 @@ const abonner = (f: () => void) => {
 
 /**
  * Change de langue sans recharger : la recherche, la fiche ouverte et un
- * départ « Autour de moi » seraient perdus (revues S772). Les textes sont lus
+ * départ « Autour de moi » seraient perdus (revues S777). Les textes sont lus
  * à chaque rendu par `t()` : redessiner suffit. Faux si l'anglais n'est pas
  * venu : rien n'a changé, à dire.
  */
@@ -71,7 +71,7 @@ export function useLangue(): Langue {
 
 /**
  * Faut-il proposer l'anglais dans la fiche ? Un lien partagé y mène, l'en-tête
- * hors de l'écran (Emma, S772) : à qui lit l'application en français sans
+ * hors de l'écran (Emma, S777) : à qui lit l'application en français sans
  * l'avoir choisi, sur un navigateur qui ne demande pas le français.
  */
 export function proposerAnglais(langues: readonly string[] = navigator.languages): boolean {
