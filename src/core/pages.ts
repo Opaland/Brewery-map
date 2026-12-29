@@ -325,6 +325,12 @@ export function pageDeBrasserie(fiche: Brasserie, id: string, le: Date = new Dat
     )
   }
   if (actif && b.horaires !== undefined) parties.push('<h2>Horaires</h2>', ...b.horaires.map(blocEnHtml))
+  if (actif && b.cuisine !== undefined) {
+    parties.push(
+      '<h2>Cuisine sur place</h2>',
+      `<p>« ${echapper(b.cuisine.extrait)} »</p><p class="aide">D’après ${lienSortant(b.cuisine.source, hoteDeSource(b.cuisine.source) ?? b.cuisine.source)}, lu le ${dateEnMots(b.cuisine.verifieLe)}.</p>`,
+    )
+  }
   if (b.beers.length > 0) parties.push('<h2>Bières</h2>', `<ul>${b.beers.map(biereEnHtml).join('')}</ul>`)
   const hote = hoteDeSource(b.src)
   const quand = b.verifieLe === undefined ? '' : ` le ${dateEnMots(b.verifieLe)}`

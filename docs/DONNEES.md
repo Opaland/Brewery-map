@@ -65,6 +65,13 @@ vérifié sur place, et l'écran le dit ; il n'écrit jamais « accessible ». N
 pas repris : la largeur de la porte et les places « à proximité », identiques
 sur la plupart des lignes d'acceslibre.
 
+**« Cuisine sur place » (S780, #61).** `cuisine` recopie les mots du site de la
+brasserie, avec leur page et le jour, et seulement s'il dit que des plats se
+préparent sur place. La page est sur le site de `contact.site`, jamais un
+annuaire. Une planche de charcuterie, un camion de passage ou « apportez votre
+pique-nique » n'en sont pas. Sans ces mots, la fiche n'en dit rien, et une
+absence n'est pas un « non ». `controler` relit les mots sur la page.
+
 **La confiance porte sur la catégorie, jamais sur les horaires.** La fiche
 le dit sous des horaires (« Les horaires ne sont pas garantis… »). La première définition (15/10) disait « avec
 des horaires » pour `solide` ; la revue métier de S3 a trouvé cinq lignes

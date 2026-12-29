@@ -33,6 +33,7 @@ import { rechercheUntappd } from './core/untappd'
 import { Bieres } from './Bieres'
 import { Contact } from './Contact'
 import { Acces } from './Acces'
+import { Cuisine } from './Cuisine'
 import { EnBref } from './EnBref'
 import { Horaires } from './Horaires'
 import { YAller } from './YAller'
@@ -490,6 +491,7 @@ export function Fiche({
           aller (revue Hugo S19). */}
       <Contact brasserie={brasserie} horsActions />
       <Horaires brasserie={brasserie} />
+      <Cuisine brasserie={brasserie} />
       <Titre partie className="fiche-titre" id={idYAller} tabIndex={-1} data-testid="fiche-y-aller-titre">
         {t('Y aller')}
       </Titre>

@@ -23,7 +23,7 @@ import { empriseDesPoints, type Emprise } from './core/emprise'
 import { ECRAN_ETROIT } from './core/ecran'
 import { etatDeLaLigne } from './core/horaires'
 import { estDeOsm } from './core/osm-france'
-import type { Resultat } from './core/recherche'
+import type { Moment, Resultat } from './core/recherche'
 import type { Categorie } from './core/schema'
 
 // Repris de Sentiers (`src/lib/maplibreSetup.ts`) : MapLibre 6 cherche son
@@ -44,6 +44,13 @@ interface Props {
    * à toute distance, plutôt que sur le rayon qu'elles ignorent.
    */
   cadrerSurResultats?: boolean
+  /**
+   * Combien de fois « Quand ? » a été choisi sur l'écran de la carte (S779) :
+   * ce choix change les marqueurs, jamais le cadre qu'on est en train de lire.
+   */
+  choixSurLaCarte?: number
+  /** Le moment choisi : l'aperçu en dit l'état, comme la ligne de la liste (S487, CA7). */
+  moment?: Moment | undefined
   selection: string | null
   onChoisir: (nom: string) => void
   /** Ouvre la fiche sur sa partie « Y aller » (S461, #469). */
@@ -194,12 +201,25 @@ function picto(cat: Categorie | 'fermee'): SVGSVGElement {
   return svg
 }
 
+/**
+ * Le cadre des brasseries trouvées ne touche pas ce que la carte montre. Une
+ * vue zoomée entre deux points reste donc en place : la personne l'a choisie.
+ */
+function toutHorsDeVue(cadre: Emprise | null, map: CarteMapLibre | null): boolean {
+  if (cadre === null || map === null) return false
+  const [[ouest, sud], [est, nord]] = cadre
+  const vu = map.getBounds()
+  return ouest > vu.getEast() || est < vu.getWest() || sud > vu.getNorth() || nord < vu.getSouth()
+}
+
 export default function Carte({
   resultats,
   origine,
   libelleOrigine,
   rayonKm,
   cadrerSurResultats = false,
+  choixSurLaCarte = 0,
+  moment,
   selection,
   onChoisir,
   onYAller,
@@ -214,6 +234,7 @@ export default function Carte({
   const repere = useRef<Marker | null>(null)
   /** Le cadre posé par l'application, tant que rien ni personne n'a bougé la carte depuis. */
   const cadrage = useRef<Emprise | null>(null)
+  const choixVus = useRef(choixSurLaCarte)
   const [prete, setPrete] = useState(false)
   // Le fond de carte n'a pas pu charger (hors connexion, serveur de tuiles
   // indisponible) : on le dit, au lieu d'un fond vide sans explication.
@@ -510,13 +531,20 @@ export default function Carte({
     if (el !== undefined) el.hidden = origine === undefined
     if (origine !== undefined) repere.current?.setLngLat([origine.lon, origine.lat])
     el?.setAttribute('aria-label', t('Point de départ : {origine}', { origine: libelleOrigine }))
+    // Un choix fait avant que la carte soit prête ne retient pas son premier
+    // cadre (revue adverse S779).
+    const choisiIci = choixVus.current !== choixSurLaCarte
+    choixVus.current = choixSurLaCarte
     if (!prete) return
+    // Sauf si les brasseries trouvées sont ailleurs : après un choix qui n'en
+    // laissait aucune, la carte restait vide.
+    if (choisiIci && !toutHorsDeVue(cadreDesResultats, carte.current)) return
     const cadre = cadreDesResultats ?? emprise(origine, rayonKm)
     cadrage.current = cadre
     carte.current?.fitBounds(cadre, {
       duration: mouvementReduit() ? 0 : 300,
     })
-  }, [prete, origine, libelleOrigine, rayonKm, cadreDesResultats])
+  }, [prete, origine, libelleOrigine, rayonKm, cadreDesResultats, choixSurLaCarte])
 
   // La brasserie choisie est marquée, et la carte la centre — une fois, au
   // choix. Dépendre aussi des résultats recentrait la carte à chaque frappe
@@ -582,6 +610,7 @@ export default function Carte({
     )
   }
   const vue = apercu === null ? undefined : resultats.find((r) => r.brasserie.n === apercu)
+  const etatDeLApercu = vue === undefined ? undefined : etatDeLaLigne(vue.brasserie, instant, moment?.quand === 'maintenant' ? undefined : moment)
   return (
     <div className="carte-cadre">
       <div className="carte-zone">
@@ -611,9 +640,9 @@ export default function Carte({
             {/* La même phrase que la ligne de liste (S434) : rien pour une
                 fiche sans horaires ni pour une fermée, qui dit « Fermée »
                 (S467, #418, choix de Cédric du 26/12). */}
-            {etatDeLaLigne(vue.brasserie, instant) !== undefined && (
+            {etatDeLApercu !== undefined && (
               <p className="ligne-ouvert" data-testid="apercu-etat">
-                {etatDeLaLigne(vue.brasserie, instant)}
+                {etatDeLApercu}
               </p>
             )}
             {vue.brasserie.fermee !== undefined && (
