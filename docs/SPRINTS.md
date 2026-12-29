@@ -4000,6 +4000,14 @@ Backlog autonome, premier de trois passages demandés par Cédric. « St etienne
 
 Revue adverse : le type tombait à tort avant l'arrivée de toutes les fiches (corrigé, avec son test) ; « Voir ses brasseries » de l'accueil avait le même trou (corrigé). Marie : « st etienne 42 » propose la ville mais vide la liste, repris par #578. Restent en issue : le lien `?dep=` avec un type gardé, et l'annonce hors de l'écran quand les filtres sont ouverts.
 
+## S773 — Une région, un code postal, « st etienne 42 » *(29/12, #578)*
+
+Backlog autonome, deuxième passage. « Bretagne » ou « ipa en Bretagne » proposent les départements de la région qui ont des brasseries ; « 69003 » propose le Rhône ; « st etienne 42 » montre les brasseries de la commune, « brasserie » devant ou non. Pas de filtre par région (piste écartée dans la story). Le compte dit « Choisissez un département pour voir ses brasseries. » quand seul un département répond, le reste noté par S765. Marie et la revue adverse ont trouvé quatre défauts moyens, corrigés avec leurs tests.
+
+## S774 — La fin proche des horaires se lit dans leur tableau *(29/12, #552)*
+
+« Ces horaires s'arrêtent le 31 décembre 2026. » passe au-dessus du tableau dans les sept derniers jours. La ligne de la liste ne change pas : son état tient déjà compte de la date. Reste de #552 : la fermeture d'hiver de L'Amalthée, une ligne de `data/`, dont la page est à relire.
+
 ## S777 — L'accueil en français d'abord, « English » dans l'en-tête *(29/12, #466)*
 
 Cédric : « Oui, français d'abord ». La langue ne suit plus le navigateur : un moteur lit l'accueil en français, et l'anglais se choisit d'un toucher, gardé sur l'appareil. Sur la liste au téléphone, le bouton s'écrit « EN » pour garder l'en-tête sur une rangée dès 360 px.

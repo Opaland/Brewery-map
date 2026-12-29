@@ -1,4 +1,5 @@
 import liste from '@etalab/decoupage-administratif/data/departements.json'
+import { departementDuMot } from './code-postal'
 import { normaliser } from './recherche'
 
 /**
@@ -21,13 +22,16 @@ export function libelleDepartement(code: string): string {
  * « 56 » ne donnaient que « Aucune brasserie ne correspond »). L'égalité
  * seule, après la normalisation de la recherche : aucun seuil de
  * ressemblance, qui changerait ce qui est calculé (§2). Seulement parmi les
- * départements que l'appelant donne : ceux qui ont des brasseries.
+ * départements que l'appelant donne : ceux qui ont des brasseries. Un code
+ * postal vaut son numéro (S773, #578) : la commune, elle, ne se déduit pas,
+ * les communes du dépôt n'ont pas leur code postal.
  */
 export function departementTape(texte: string, codes: Iterable<string>): string | undefined {
   const cherche = normaliser(texte).trim()
   if (cherche === '') return undefined
+  const numero = departementDuMot(cherche)
   for (const code of codes) {
-    if (code.toLowerCase() === cherche) return code
+    if (code === numero) return code
     const nom = NOMS_DEPARTEMENTS[code]
     if (nom !== undefined && normaliser(nom).trim() === cherche) return code
   }

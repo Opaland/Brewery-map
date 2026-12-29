@@ -46,3 +46,16 @@ describe('S466 : le département d’un lien `?dep=`', () => {
       expect(departementDuLien(recherche), recherche).toBeUndefined()
   })
 })
+
+describe('un code postal nomme son département (S773, #578)', () => {
+  it('« 69003 » vaut « 69 », la Corse et l’outre-mer comprises', () => {
+    const connus = ['2A', '2B', '69', '974']
+    expect(departementTape('69003', connus)).toBe('69')
+    expect(departementTape(' 20000 ', connus)).toBe('2A')
+    expect(departementTape('20200', connus)).toBe('2B')
+    expect(departementTape('97400', connus)).toBe('974')
+  })
+  it('rien pour un code incomplet, trop long, ou d’un département sans brasserie', () => {
+    for (const texte of ['6900', '690033', '75001', '69003 Lyon']) expect(departementTape(texte, ['69']), texte).toBeUndefined()
+  })
+})

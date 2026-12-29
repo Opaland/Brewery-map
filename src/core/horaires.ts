@@ -377,7 +377,7 @@ export function dateDeParis(instant: Date): string {
   return dateDecalee(instant, 0)
 }
 
-/** Les jours avant la fin d'une grille où « En bref » le dit (S702) : l'horizon de « Samedi » et « Dimanche ». */
+/** Les jours avant la fin d'une grille où « En bref » (S702) et le tableau (S774) le disent : l'horizon de « Samedi » et « Dimanche ». */
 const JOURS_AVANT_LA_FIN = 7
 
 /**

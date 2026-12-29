@@ -1,6 +1,6 @@
 import { distanceKm, type Point } from './distance'
 import { ABREVIATIONS, APOSTROPHES, normaliser } from './recherche'
-import { departementDuCodePostal } from './code-postal'
+import { departementDuMot } from './code-postal'
 
 /**
  * Une commune de France : nom, département, latitude, longitude. Le fichier
@@ -15,8 +15,8 @@ export function lire(texte: string): { mots: string[]; dep: string | undefined }
   const mots: string[] = []
   let dep: string | undefined
   for (const mot of normaliser(texte.replace(APOSTROPHES, '')).split(' ')) {
-    if (/^\d{5}$/.test(mot)) dep = departementDuCodePostal(mot)
-    else if (/^(\d{2,3}|2a|2b)$/.test(mot)) dep = mot.toUpperCase()
+    const duMot = departementDuMot(mot)
+    if (duMot !== undefined) dep = duMot
     else if (mot !== '') mots.push(ABREVIATIONS[mot] ?? mot)
   }
   return { mots, dep }

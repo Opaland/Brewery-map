@@ -882,3 +882,43 @@ describe('S488 : sans départ choisi', () => {
     }
   })
 })
+
+describe('une commune et son département (S773, #578)', () => {
+  const vraies = JSON.parse(readFileSync('data/breweries.json', 'utf8')) as Brasserie[]
+  const trouver = (texte: string) =>
+    rechercher(vraies, { origine: undefined, rayonKm: 30, texte, categories: ORDRE_CATEGORIES }).map((r) => r.brasserie)
+
+  it.each([
+    ['st etienne 42', 'Saint-Étienne', '42'],
+    ['Saint-Étienne (42)', 'Saint-Étienne', '42'],
+    ['42 saint etienne', 'Saint-Étienne', '42'],
+    ['lille 59', 'Lille', '59'],
+    ['Lyon 69003', 'Lyon', '69'],
+    ['69003 Lyon', 'Lyon', '69'],
+  ])('« %s »', (texte, commune, dep) => {
+    const trouvees = trouver(texte)
+    // Toutes celles de la commune, et aucune d'un autre département.
+    expect(trouvees.map((b) => b.n)).toEqual(expect.arrayContaining(vraies.filter((b) => b.c === commune && b.d === dep && b.fermee === undefined).map((b) => b.n)))
+    expect(new Set(trouvees.map((b) => b.d))).toEqual(new Set([dep]))
+  })
+
+  it('le mot du métier devant ne réduit pas la commune (Marie)', () => {
+    const noms = (texte: string) => trouver(texte).map((b) => b.n)
+    for (const texte of ['brasserie st etienne 42', 'brasseries saint etienne 42', 'les brasseries de saint etienne 42']) expect(noms(texte), texte).toEqual(noms('st etienne 42'))
+    for (const texte of ['brasseries à Lyon 69', 'à Lyon 69003', 'breweries in Lyon 69']) expect(noms(texte), texte).toEqual(noms('lyon 69'))
+    // « Près de » n'est pas « à » : la liste reste vide, et « Partir de Lyon » se propose.
+    expect(noms('près de lyon 69')).toEqual([])
+    // Sans numéro, « brasserie » trie toujours sur le nom.
+    expect(noms('brasserie lyon').length).toBeLessThan(noms('brasserie lyon 69').length)
+  })
+
+  it('un nombre du nom compte toujours', () => {
+    expect(trouver('vol 56').map((b) => b.n)).toEqual(['Microbrasserie VOL 56'])
+    expect(trouver('page 24').map((b) => b.n)).toEqual(['Brasserie Saint-Germain (Page 24)'])
+    expect(trouver('1989 saint etienne').map((b) => b.n)).toEqual(['1989 Brewing'])
+  })
+
+  it('sans commune tapée, il reste un mot : « brasserie 42 » n’en montre pas une partie', () => {
+    for (const texte of ['42', 'brasserie 42', 'la 42', '69003', 'saint etienne 69']) expect(trouver(texte).filter((b) => !b.n.includes(texte.split(' ').at(-1) ?? '')), texte).toEqual([])
+  })
+})

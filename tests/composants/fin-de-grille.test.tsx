@@ -3,6 +3,7 @@ import { cleanup, render, screen } from '@testing-library/react'
 import { afterEach, describe, expect, it } from 'vitest'
 import type { Brasserie } from '../../src/core/schema'
 import { EnBref } from '../../src/EnBref'
+import { Horaires } from '../../src/Horaires'
 
 afterEach(() => {
   cleanup()
@@ -35,5 +36,54 @@ describe('S702 (#432) : la grille s’arrête bientôt', () => {
       expect(lire(b, jour)).not.toContain('Ces horaires s’arrêtent')
       cleanup()
     }
+  })
+})
+
+describe('S774 (#552) : le tableau des horaires le dit aussi', () => {
+  const FIN_2026 = { jusquau: '2026-12-31' }
+  const tableau = (b: Brasserie, jour: string) => {
+    render(<Horaires brasserie={b} maintenant={midi(jour)} />)
+  }
+
+  it('CA1, CA2 : au-dessus du tableau, et la date une seule fois', () => {
+    for (const jour of ['2026-12-24', '2026-12-31']) {
+      tableau(fiche(bloc(FIN_2026)), jour)
+      const phrase = screen.getByTestId('horaires-fin-proche')
+      expect(phrase.textContent).toBe(FIN)
+      expect(phrase.compareDocumentPosition(screen.getByRole('table')) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+      expect(screen.getByTestId('fiche-horaires').textContent.split('31 décembre 2026')).toHaveLength(2)
+      cleanup()
+    }
+  })
+
+  it('CA3 : à huit jours, sans date, avec une suite ou une fois finie, le tableau est comme avant', () => {
+    const cas: [Brasserie, string, string][] = [
+      [fiche(bloc(FIN_2026)), '2026-12-23', 'D’après la source, ils valent jusqu’au 31 décembre 2026.'],
+      [fiche(bloc({})), '2026-12-29', 'Ils peuvent avoir changé depuis : la source ne dit pas jusqu’à quand ils valent.'],
+      [fiche(bloc(FIN_2026), bloc({})), '2026-12-29', 'D’après la source, ils valent jusqu’au 31 décembre 2026.'],
+      [fiche(bloc(FIN_2026)), '2027-01-02', 'La source les donnait jusqu’au 31 décembre 2026 : ils ne valent peut-être plus.'],
+    ]
+    for (const [b, jour, bas] of cas) {
+      tableau(b, jour)
+      expect(screen.queryByTestId('horaires-fin-proche')).toBeNull()
+      expect(screen.getAllByTestId('horaires-validite')[0]?.textContent).toBe(bas)
+      cleanup()
+    }
+  })
+
+  it('CA4 : la vente s’arrête, l’accueil continue : un seul des deux blocs le dit', () => {
+    tableau(fiche(bloc({}), bloc({ nature: 'vente', ...FIN_2026 })), '2026-12-29')
+    const phrases = screen.getAllByTestId('horaires-fin-proche')
+    expect(phrases).toHaveLength(1)
+    expect(phrases[0]?.closest('.horaires-bloc')?.querySelector('caption')?.textContent).toBe('Horaires de vente')
+  })
+
+  it('CA4 : une autre saison de la même nature ne reprend pas la phrase', () => {
+    const hiver = bloc({ periode: { du: '10-01', au: '12-31' }, ...FIN_2026 })
+    const ete = bloc({ periode: { du: '05-01', au: '09-30' } })
+    tableau(fiche(ete, hiver), '2026-12-29')
+    const phrases = screen.getAllByTestId('horaires-fin-proche')
+    expect(phrases).toHaveLength(1)
+    expect(phrases[0]?.closest('.horaires-bloc')?.querySelector('caption')?.textContent).toContain('1er octobre')
   })
 })

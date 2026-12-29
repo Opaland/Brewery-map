@@ -47,7 +47,9 @@ se relisent sur la page de la source (`horairesSurLaPage`). Le lendemain, le
 bloc ne compte plus : la fiche ne dit plus « ouvert », « fermé » ni
 « Prochaine ouverture » ; « En bref » dit que la source ne donnait ses
 horaires que jusqu'à cette date, et le tableau qu'ils ne valent peut-être
-plus. Sans `jusquau`, le tableau dit que la source ne précise pas
+plus. Dans les sept derniers jours, sans autre grille pour la suite, « En
+bref » et le tableau disent, avant les heures, que ces horaires s'arrêtent
+(S702, S774). Sans `jusquau`, le tableau dit que la source ne précise pas
 jusqu'à quand ils valent.
 
 **Une remarque, et « sous réserve » (S768, #552).** Une `remarque` met les

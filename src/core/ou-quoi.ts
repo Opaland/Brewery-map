@@ -2,6 +2,7 @@ import { abregee, chercherCommunes, exactDAbord, nomExact, type CommuneFrance, t
 import { departementTape, NOMS_DEPARTEMENTS } from './departements'
 import type { Point } from './distance'
 import { motsCherches, normaliser, repondAuxMots } from './recherche'
+import { regionTapee } from './tournures'
 
 /**
  * Ce que propose le champ unique « Où ? Quoi ? » (S765, #344) : des
@@ -56,9 +57,13 @@ export function chercherPourLeChamp({
   return { communes: communes.slice(0, 8), pres: pres.length, procheExacte: pres.some((c) => nomExact(c, texte)), composee: composee !== undefined }
 }
 
-/** Le département nommé ou numéroté en entier, puis, dès trois lettres, ceux dont le nom commence ainsi. */
-function departements(texte: string, codes: Iterable<string>): Proposition[] {
+/**
+ * Le département nommé ou numéroté en entier, puis, dès trois lettres, ceux dont le nom commence ainsi ;
+ * pour une région, les siens (S773).
+ */
+function departements(texte: string, codes: Iterable<string>, region: readonly string[] | undefined): Proposition[] {
   const liste = [...codes].sort()
+  if (region !== undefined) return liste.filter((c) => region.includes(c)).map((code) => ({ genre: 'departement', code, exact: false }))
   const exact = departementTape(texte, liste)
   const debut = normaliser(texte)
   const commencent = debut.length < 3 ? [] : liste.filter((c) => c !== exact && normaliser(NOMS_DEPARTEMENTS[c] ?? '').startsWith(debut))
@@ -84,7 +89,9 @@ function brasseries(texte: string, liste: readonly { n: string; c: string; d: st
 /**
  * Les groupes à montrer. Un groupe dont la première option porte exactement
  * ce qui est tapé passe devant : « Gers » est d'abord le département, pas
- * Gerstheim. À égalité, communes, départements, brasseries.
+ * Gerstheim. À égalité, communes, départements, brasseries. Une région (S773)
+ * passe devant le village du même nom, et montre tous ses départements ; une
+ * brasserie au nom exact passe devant elle.
  */
 export function proposer(entree: {
   texte: string
@@ -96,12 +103,18 @@ export function proposer(entree: {
 }): GroupePropose[] {
   const { texte } = entree
   if (texte.trim().length < 2) return []
+  const region = regionTapee(texte)
   const tous: GroupePropose[] = [
     { genre: 'commune', options: entree.communes.map((commune) => ({ genre: 'commune', commune, exact: nomExact(commune, texte) })) },
-    { genre: 'departement', options: departements(texte, entree.departements).filter((o) => o.genre !== 'departement' || o.code !== entree.departementChoisi) },
+    { genre: 'departement', options: departements(texte, entree.departements, region).filter((o) => o.genre !== 'departement' || o.code !== entree.departementChoisi) },
     { genre: 'brasserie', options: brasseries(texte, entree.brasseries) },
   ]
-  const groupes = tous.map((g) => ({ ...g, options: g.options.slice(0, MAX[g.genre]) })).filter((g) => g.options.length > 0)
-  const rang = (g: GroupePropose) => (g.options[0]?.exact === true ? 0 : 1)
+  const groupes = tous.map((g) => ({ ...g, options: region !== undefined && g.genre === 'departement' ? g.options : g.options.slice(0, MAX[g.genre]) })).filter((g) => g.options.length > 0)
+  // « Brasserie de Bretagne » est une brasserie avant d'être la région (revue adverse S773).
+  const uneBrasserie = groupes.some((g) => g.genre === 'brasserie' && g.options[0]?.exact === true)
+  const rang = (g: GroupePropose) => {
+    if (uneBrasserie && region !== undefined) return g.genre === 'brasserie' ? -1 : 0
+    return region !== undefined && g.genre === 'departement' ? -1 : g.options[0]?.exact === true ? 0 : 1
+  }
   return groupes.sort((a, b) => rang(a) - rang(b))
 }

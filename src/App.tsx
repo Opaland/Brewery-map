@@ -705,14 +705,23 @@ export function App({
   const rienTrouve = resultats.length === 0 && texteCompare !== ''
   const [propositions, setPropositions] = useState<typeof import('./core/propositions')>()
   useEffect(() => {
-    if (!rienTrouve || propositions !== undefined) return
+    // Une région (S773) se propose aussi quand son nom trouve quelque chose :
+    // les brasseries de Bain-de-Bretagne ne sont pas celles de la Bretagne.
+    if ((!rienTrouve && texteCompare.length < 3) || propositions !== undefined) return
     // Sans réseau ni copie : rien ne se propose, la recherche reste telle quelle.
     import('./core/propositions').then(setPropositions, () => undefined)
-  }, [rienTrouve, propositions])
+  }, [rienTrouve, texteCompare, propositions])
   // « Blonde Lyon » (S764) : le style se lit à part, et le reste nomme le lieu.
   const styleLieu = useMemo(() => (rienTrouve ? propositions?.styleEtLieu(texte) : undefined), [rienTrouve, propositions, texte])
   const typeDuLieu = TYPES_BIERE.find((ty) => ty.type === styleLieu?.type)
   const lieu = useMemo(() => (rienTrouve ? (styleLieu?.lieu ?? propositions?.lieuTape(texte)) : undefined) ?? SANS_LIEU, [rienTrouve, propositions, styleLieu, texte])
+  // « Bretagne », « ipa en Bretagne » (S773, #578) : ses départements.
+  // Avant toutes les fiches, un style sans résultat ne se juge pas : le geste
+  // l'aurait perdu sans un mot (code review).
+  const region = useMemo(() => {
+    const r = propositions?.regionAProposer(texte, cherchees, filtres)
+    return r?.styleTape === true && r.style === undefined && suite.etat === 'attente' ? undefined : r
+  }, [propositions, texte, cherchees, filtres, suite.etat])
   // Le département que la recherche nomme, s'il n'est pas déjà choisi (S462).
   // « brasseries Ardèche », « dans le Morbihan » aussi (S622).
   const departementNomme = [texte, ...(lieu.departement ? lieu.formes : [])]
@@ -809,11 +818,11 @@ export function App({
   // pas ne sert à rien (revue adverse).
   const candidatProche = useMemo(() => {
     if (propositions === undefined || resultats.length > 0 || suite.etat === 'attente' || osm.etat === 'attente') return undefined
-    if (departementNomme !== undefined || !videParLeTexte(cherchees, criteres)) return undefined
+    if (departementNomme !== undefined || region !== undefined || !videParLeTexte(cherchees, criteres)) return undefined
     const lieu = criteres.departement === undefined ? cherchees : cherchees.filter((b) => b.d === criteres.departement)
     const corrige = propositions.texteProche(lieu, texte)
     return corrige !== undefined && rechercher(cherchees, { ...criteres, texte: corrige }).length > 0 ? corrige : undefined
-  }, [propositions, resultats, suite.etat, osm.etat, cherchees, criteres, texte, departementNomme])
+  }, [propositions, resultats, suite.etat, osm.etat, cherchees, criteres, texte, departementNomme, region])
   const chercherEnFrance =
     peutProposerUnDepart &&
     !communeDUneBrasserie &&
@@ -830,6 +839,7 @@ export function App({
   const texteIntrouvable = useMemo(() => rienTrouve && videParLeTexte(cherchees, partoutEnFrance), [rienTrouve, cherchees, partoutEnFrance])
   const chercherUnLieu =
     rienTrouve &&
+    region === undefined &&
     // « Ipa Vienne » : la ville et le département, aucun n'est deviné (S764).
     (departementNomme === undefined || typeDuLieu !== undefined) &&
     (lieu.formes.length > 0 || texteCompare.length >= 5) &&
@@ -1669,6 +1679,27 @@ export function App({
               </div>
             </div>
           )}
+          {region !== undefined && (region.styleTape || !montre.has('departement')) && (
+            <div className="champ-aide" data-testid="region-tapee">
+              <p>
+                {region.style !== undefined && `${t(TYPES_BIERE.find((ty) => ty.type === region.style)?.libelle ?? '')} · `}
+                {t('Voir un département de cette région :')}
+              </p>
+              <div className="depart-actions">
+                {region.codes.map((code) => (
+                  <button
+                    key={code}
+                    type="button"
+                    onClick={() => {
+                      allerAuDepartement(code, region.styleTape ? region.style : type)
+                    }}
+                  >
+                    {libelleDepartement(code)}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
           {typePropose !== undefined && (
             <div className="champ-aide" data-testid="type-tape">
               <div className="depart-actions">
@@ -2310,6 +2341,7 @@ export function App({
             videParTexte,
             accueilSeul,
             filtresActifs({ ...etatFiltres, favorisSeulement: false }).length > 0,
+            (region !== undefined || departementCherche !== undefined) && communesProposees.length === 0,
           )}
           {/* Le moment choisi (S487) : combien s'annoncent ouvertes, parmi celles qui restent. */}
           {quand !== 'tout' && resultats.length > 0 && <span data-testid="compte-moment">, {phraseOuvertesAuMoment(auMoment.ouvertes, quand, { aConfirmer: auMoment.aConfirmer, accueilSeul })}</span>}

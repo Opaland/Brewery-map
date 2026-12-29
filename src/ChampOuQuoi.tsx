@@ -349,7 +349,7 @@ export function ChampOuQuoi({ texte, onTexte, champ, depuis, depuisPosition, san
           {bouton}
         </div>
         <span id={`${id}-aide`} className="lecteur-seul">
-          {t('Une ville, un département ou une brasserie.')}
+          {t('Une ville, un département, une région ou une brasserie.')}
         </span>
         <p className="champ-aide" role="status" data-testid="commune-statut">
           {statut}
