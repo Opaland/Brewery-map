@@ -54,6 +54,42 @@ test.describe('sans départ choisi', () => {
     await expect(page.locator('button.ligne').first()).toBeVisible()
     await expect(page.getByTestId('annonce')).toContainText('Filtre par type « Sans alcool » retiré')
   })
+
+  test('CA3 : « Autour de moi » lève un département lié dont les points arrivent pendant la localisation', async ({ page }) => {
+    // Le GPS répond quand le test le dit.
+    await page.addInitScript(() => {
+      Object.defineProperty(navigator, 'geolocation', {
+        value: {
+          getCurrentPosition: (ok: PositionCallback) => {
+            ;(window as unknown as { repondre: () => void }).repondre = () => {
+              ok({ coords: { latitude: 45.764, longitude: 4.8357, accuracy: 10 } } as GeolocationPosition)
+            }
+          },
+        },
+      })
+    })
+    let lacher = () => {}
+    const attente = new Promise<void>((ok) => {
+      lacher = ok
+    })
+    await page.route(/assets\/brasseries-osm-[^/]*\.js$/, async (route) => {
+      await attente
+      await route.continue()
+    })
+    await page.goto('/?dep=47')
+    await attendreSuite(page)
+    // Le bloc garde le département lié tant que ses points n'arrivent pas.
+    await page.getByTestId('changer-depart').click()
+    await page.getByRole('button', { name: 'Autour de moi' }).click()
+    lacher()
+    await expect(page.locator('button.ligne').first()).toBeVisible()
+    await page.evaluate(() => {
+      ;(window as unknown as { repondre: () => void }).repondre()
+    })
+    await expect(page.getByTestId('depart').locator('.groupe-titre')).toContainText('Lyon')
+    await ouvrirFiltres(page)
+    await expect(page.getByTestId('departement')).toHaveValue('')
+  })
 })
 
 for (const parLaListe of [true, false]) {
@@ -102,6 +138,12 @@ test('CA4 : avant l’arrivée de toutes les fiches, le type reste', async ({ pa
   await page.getByRole('option', { name: '29 · Finistère', exact: true }).click()
   await expect(page.getByTestId('departement')).toHaveValue('29')
   await expect(page.getByTestId('type')).toHaveValue('ipa')
+  // Un autre style tapé : rien ne dit encore que le Morbihan n'a pas d'IPA.
+  await chercher(page, 'blonde Morbihan')
+  await page.getByTestId('voir-departement').click()
+  await expect(page.getByTestId('recherche')).toHaveValue('')
+  await expect(page.getByTestId('annonce')).toHaveCount(0)
+  await page.getByTestId('type').selectOption('ipa')
   lacher()
   await attendreSuite(page)
   await expect(page.getByTestId('type')).toHaveValue('ipa')

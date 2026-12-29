@@ -743,7 +743,7 @@ export function App({
     setDepartement(code)
     setType(garde)
     setTexte('')
-    if (type !== undefined && garde === undefined && !montre(type)) {
+    if (suite.etat === 'pret' && type !== undefined && garde === undefined && !montre(type)) {
       const libelle = TYPES_BIERE.find((ty) => ty.type === type)?.libelle ?? ''
       annoncerAvecLesCriteres(t('Filtre par type « {type} » retiré : il ne laissait aucune brasserie à montrer dans le département {dep}.', { type: t(libelle), dep: libelleDepartement(code) }))
     }
@@ -1565,8 +1565,10 @@ export function App({
             else choisirOrigine(o)
           }}
           // Celui qui filtre, pas le choix brut : la couche décochée, il ne filtre
-          // plus (#585). Brut le temps qu'un département lié arrive (S466).
-          departement={departementLieEnAttente ? departementChoisi : departement}
+          // plus (#585). Brut le temps qu'un département lié arrive (S466), par la
+          // couche aussi : arrivé pendant une localisation, il passait pour un
+          // geste plus récent, et la position ne le levait plus (code review).
+          departement={departementChoisi === departementLie && (suite.etat === 'attente' || osm.etat === 'attente') ? departementChoisi : departement}
           relocaliser={ini.depart.type === 'autour'}
           demander={raccourci === 'autour'}
           onPrecision={setPrecision}
