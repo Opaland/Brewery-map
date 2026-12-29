@@ -169,14 +169,17 @@ a { color: inherit; }
 .ligne-lieu { color: var(--encre-douce); font-size: var(--taille-1); }
 .ligne-note { font-size: var(--taille-1); }
 /* S486 (#472, choix de Cédric du 26/12) : fermée, une ligne « À confirmer »
-   peint sa raison sur une ligne de texte ; ouverte, ou imprimée, en entier.
+   peint sa raison sur deux lignes de texte (S798, #622 : sur une, elle perdait
+   souvent sa réserve) ; ouverte, ou imprimée, en entier.
    `min-width: 0` : sans lui, la cellule de grille s'élargit au texte. */
 @media screen {
   .ligne[aria-expanded='false'] .ligne-note {
     min-width: 0;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
     overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    overflow-wrap: anywhere;
   }
 }
 .badge-osm { color: var(--encre-douce); }

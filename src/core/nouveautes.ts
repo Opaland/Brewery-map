@@ -23,6 +23,7 @@ export interface Nouveaute {
 
 /** Les plus récentes d'abord. */
 export const NOUVEAUTES: readonly Nouveaute[] = [
+  { date: '2026-12-29', texte: 'Dans la liste, la raison d’un « À confirmer » se lit sur deux lignes : elle est moins souvent coupée.' },
   { date: '2026-12-29', texte: 'Les pages web des brasseries et des départements disent, en anglais, que l’application se lit aussi en anglais.' },
   { date: '2026-12-29', texte: '« Partager » envoie la page web de la brasserie, quand elle en a une : l’aperçu du lien peut porter son nom.' },
   { date: '2026-12-29', texte: 'Votre tournée s’envoie au groupe en texte, avec les adresses et les liens de ses étapes.' },

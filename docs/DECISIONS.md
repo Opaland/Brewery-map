@@ -581,6 +581,7 @@ Des cartes de décision dans le projet ; les libellés sont ceux qu'il a choisis
 | #612, envoyer la tournée au groupe comme un texte ? | « Oui, par ordre alphabétique » : adresses et liens, « Pensez au retour » compris | S795 |
 | #615, « Partager » envoie quoi ? | « Oui, la page de la brasserie » ; un point OpenStreetMap, sans page, garde le lien de sa fiche | S796 |
 | #615, une ligne en anglais sur ces pages ? | « Oui, une ligne avec un lien », sur chaque page de brasserie et de département | S797 |
+| #622, la raison d'un « À confirmer » sur deux lignes ? | « Oui, deux lignes » | S798 |
 | #382, « Signaler sur OpenStreetMap » seulement sur les brasseries venues d'OpenStreetMap ? | « Oui, seulement sur celles-là » | S413, à son rang du backlog autonome |
 | Reste de S347 (#188), retirer de `curation/campagne/`, public, les enseignes d'entrepreneurs individuels recopiées de SIRENE, parfois un nom de personne ? | « Non, garder tel quel » | rien à changer (S789) |
 
