@@ -6,7 +6,7 @@ import { ouvrirFiltres, sansTuiles } from './reseau'
 /**
  * S486 (#472, choix de Cédric du 26/12 : « Raison courte seule ») : la
  * citation quitte la ligne pour la fiche ; la raison d'un « À confirmer »
- * reste sur la ligne, peinte sur une ligne de texte ; un filtre touché amène
+ * reste sur la ligne, peinte sur deux lignes de texte (S798, #622) ; un filtre touché amène
  * la première ligne à l'écran.
  */
 test.beforeEach(async ({ page }) => {
@@ -93,17 +93,17 @@ test('une ligne sans grille dont la citation dit des heures renvoie à la fiche 
   await expect(caribrew.getByTestId('ligne-horaires-en-fiche')).toHaveCount(0)
 })
 
-test('CA3 : la raison d’un « À confirmer » tient sur une ligne fermée, entière dans le nom lu, puis ouverte et à l’impression', async ({ page }) => {
-  // Une raison assez longue pour passer à la ligne sur un téléphone.
+test('CA3 : la raison d’un « À confirmer » tient sur deux lignes de texte, entière dans le nom lu, puis ouverte et à l’impression', async ({ page }) => {
+  // Une raison assez longue pour dépasser deux lignes sur un téléphone.
   const lignes = page.locator('button.ligne.cat-0')
   await expect(lignes.first()).toBeVisible()
   const n = await lignes.count()
   let longue: Locator | undefined
   for (let i = 0; i < n && longue === undefined; i += 1) {
-    if (((await lignes.nth(i).locator('.ligne-note').textContent()) ?? '').length > 90) longue = lignes.nth(i)
+    if (((await lignes.nth(i).locator('.ligne-note').textContent()) ?? '').length > 150) longue = lignes.nth(i)
   }
   if (longue === undefined) throw new Error('aucune raison longue dans cette liste')
-  await expect.poll(() => lire(longue)).toEqual({ lignes: 1, coupee: true })
+  await expect.poll(() => lire(longue)).toEqual({ lignes: 2, coupee: true })
   const entiere = ((await longue.locator('.ligne-note').textContent()) ?? '').replace(/\s+/g, ' ').trim()
   await expect(longue).toHaveAccessibleName(new RegExp(entiere.slice(-40).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')))
   await page.emulateMedia({ media: 'print' })
@@ -113,7 +113,15 @@ test('CA3 : la raison d’un « À confirmer » tient sur une ligne fermée, ent
   await longue.click()
   await expect(longue).toHaveAttribute('aria-expanded', 'true')
   await expect.poll(() => lire(longue)).toMatchObject({ coupee: false })
-  expect((await lire(longue)).lignes).toBeGreaterThan(1)
+  expect((await lire(longue)).lignes).toBeGreaterThan(2)
+})
+
+test('S798 (#622) : à 320 px et 200 % de texte, la raison dit plus qu’un mot, sans déborder', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 700 })
+  await page.evaluate(() => (document.documentElement.style.fontSize = '200%'))
+  const note = page.locator('button.ligne.cat-0 .ligne-note').first()
+  await expect.poll(() => lire(page.locator('button.ligne.cat-0').first())).toMatchObject({ lignes: 2 })
+  expect(await note.evaluate((e) => e.scrollWidth <= e.clientWidth + 1 && e.getBoundingClientRect().right <= 320)).toBe(true)
 })
 
 test.describe('un filtre touché amène la première ligne à l’écran', () => {

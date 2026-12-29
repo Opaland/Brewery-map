@@ -24,7 +24,7 @@ Une étiquette de bouteille imprimée : du papier, de l'encre, un seul cuivre.
 - Rayons : 10 et 14 px, la pilule pour les puces et les boutons.
 
 Les lignes compactes sont livrées (S486 : la citation dans la fiche, la raison
-d'un « À confirmer » sur une ligne), la barre du bas aussi (S495). Le reste de la proposition (tailles de texte en quatre pas,
+d'un « À confirmer » sur deux lignes depuis S798), la barre du bas aussi (S495). Le reste de la proposition (tailles de texte en quatre pas,
 sélecteur de moment) est dans
 `docs/AUDIT-DESIGN-UX-2026-12-26.md` et viendra par stories.
 

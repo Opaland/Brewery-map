@@ -876,4 +876,5 @@ export const EN: Readonly<Record<string, string>> = {
   "Votre tournée s’envoie au groupe en texte, avec les adresses et les liens de ses étapes.": "Send your tour to the group as text, with the addresses and links of its stops.",
   "« Partager » envoie la page web de la brasserie, quand elle en a une : l’aperçu du lien peut porter son nom.": "“Share” sends the brewery’s own web page (in French), when it has one: the link preview can carry its name.",
   "Les pages web des brasseries et des départements disent, en anglais, que l’application se lit aussi en anglais.": "The web pages of breweries and départements now say, in English, that the app is available in English.",
+  "Dans la liste, la raison d’un « À confirmer » se lit sur deux lignes : elle est moins souvent coupée.": "In the list, the reason for a “To be confirmed” now takes two lines: it is cut off less often.",
 }

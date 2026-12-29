@@ -4105,3 +4105,7 @@ Cédric : « Oui, la page de la brasserie ». Le serveur ne voit pas ce qui suit
 ## S797 — Une ligne en anglais sur les pages web *(29/12, #615)*
 
 Cédric : « Oui, une ligne avec un lien ». Chaque page de brasserie et de département dit en anglais qu'elle est en français, et mène à l'application, avec le nom du bouton à toucher.
+
+## S798 — La raison d'un « À confirmer » sur deux lignes *(29/12, #622)*
+
+Cédric : « Oui, deux lignes ». Mesuré autour de Brignais à 412 px : 6 raisons coupées sur 22, contre 22 sur 22 ; une ligne « À confirmer » passe de 132 à 153 px en moyenne. À 320 px et 200 % de texte, les 22 restent coupées, mais disent plus qu'un mot.

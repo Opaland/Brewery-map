@@ -176,8 +176,8 @@ couleurs de son système, sans rien perdre, ni devoir distinguer deux choses
 par leur seule couleur.
 
 *Constats du 29/12/2026.* Liste, filtres et fiche tiennent à 200 % (tests).
-La raison d'un « À confirmer » se coupe, et un marqueur sur une autoroute est
-sous 3:1 (#622).
+La raison d'un « À confirmer » tient sur deux lignes depuis S798 ; un marqueur
+sur une autoroute est sous 3:1 (#622).
 
 *Inès juge le lecteur d'écran et le clavier ; personne ne jugeait l'écran
 agrandi ni les couleurs forcées.

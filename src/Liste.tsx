@@ -237,8 +237,8 @@ export function Liste({
             la citation « Ce que dit la source » n'est plus sur la ligne,
             la fiche la dit. La raison d'un « À confirmer » y reste
             (AGENTS.md §0 : « avec sa raison »), entière dans le DOM,
-            donc dans le nom lu ; le CSS n'en peint qu'une ligne tant que
-            la ligne est fermée. Pas sur une brasserie fermée : la raison
+            donc dans le nom lu ; le CSS n'en peint que deux lignes tant
+            que la ligne est fermée (S798). Pas sur une brasserie fermée : la raison
             d'un « À confirmer » n'y a plus de sens (S600), et la fiche
             donne la source de la fermeture.
           */}
