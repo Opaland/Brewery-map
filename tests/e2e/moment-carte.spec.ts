@@ -104,8 +104,6 @@ test('CA6 : choisir un moment sur la carte ne déplace pas la carte', async ({ p
   await ouvrirFiltres(page)
   await page.getByTestId('departement').selectOption('73')
   await versLaCarte(page)
-  // Le bouton « Zoomer » : la personne regarde de plus près.
-  await page.getByRole('button', { name: /^(Zoom|Agrandir)/ }).first().click()
   // La place de chaque marqueur depuis le milieu de la carte : la légende et le
   // compte, plus longs avec un moment (S782), lui prennent un peu de hauteur.
   const place = () =>
@@ -119,15 +117,25 @@ test('CA6 : choisir un moment sur la carte ne déplace pas la carte', async ({ p
         })
         .sort()
     })
-  let avant: string[] = []
-  await expect
-    .poll(async () => {
-      const lu = await place()
-      const stable = lu.length > 0 && lu.join() === avant.join()
-      avant = lu
-      return stable
-    }, { intervals: [500] })
-    .toBe(true)
+  /** Les places, une fois les marqueurs immobiles. */
+  const immobiles = async (sauf = '') => {
+    let avant: string[] = []
+    await expect
+      .poll(async () => {
+        const lu = await place()
+        const stable = lu.length > 0 && lu.join() === avant.join() && lu.join() !== sauf
+        avant = lu
+        return stable ? 'immobile' : `${String(lu.length)} marqueurs, ${lu.slice(0, 3).join(' ')}`
+      }, { intervals: [500] })
+      .toBe('immobile')
+    return avant
+  }
+  // Zoomer pendant que la carte se cadre arrête ce cadrage en route, et le
+  // cadre dépendait de la vitesse de la machine (rouge sur `main` le 29/12).
+  const cadre = await immobiles()
+  // Le bouton « Zoomer » : la personne regarde de plus près.
+  await page.getByRole('button', { name: /^(Zoom|Agrandir)/ }).first().click()
+  const avant = await immobiles(cadre.join())
   await page.getByTestId('moment-carte').selectOption('sam')
   await expect(page.getByTestId('compte-moment')).toContainText('samedi')
   // Un recadrage dure 300 ms : lu avant, son départ passerait pour l'immobilité.
