@@ -4089,3 +4089,7 @@ Relances 90-r2 et 75-r3 : Microbrasserie & compagnie (Belfort), Brasserie des Be
 ## S793 — « Triple », « Pale ale » et « Saison » trouvent aussi les bières rangées par leur couleur *(29/12, #608)*
 
 Cédric : « Oui, sous les deux ». `typesCherches` rend le type de la source et le style du filtre que le libellé nomme. « Triple Grain », « La belle saison » et « La Saison des Amours » n'y entrent pas : ce sont des noms, lus en relevant les bières concernées.
+
+## S794 — Cocher les étapes de sa tournée *(29/12, #612)*
+
+Cédric : « Oui, les cocher ». Dans « Ma tournée », « Choisir les étapes » montre les favoris, les quatre plus proches cochés d'avance ; quatre au plus, la limite de Google Maps au téléphone. Le choix se garde sur l'appareil, suit un favori renommé, et « Reprendre les plus proches » y met fin.

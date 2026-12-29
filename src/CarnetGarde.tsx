@@ -12,13 +12,67 @@ import { usePartage } from './partager'
 import { libelleVerification } from './core/fiche'
 import type { Preferences } from './core/preferences'
 import type { Brasserie } from './core/schema'
-import { etapesAVerifier, preparerTournee } from './core/tournee'
+import { ETAPES_MAX, etapesAVerifier, preparerTournee } from './core/tournee'
 
 /** Seuil de présentation (AGENTS.md §2) : plus long qu'un double toucher (300 ms au plus sur Android), trop court pour gêner. */
 const DELAI_AVANT_OUI_MS = 700
 
 /** Les visites et les notes gardées. */
 type Contenu = Pick<Preferences, 'visites' | 'notes'>
+
+interface ChoixDesEtapes {
+  depart: Point | undefined
+  /** Absentes : ce sont les plus proches. */
+  cochees: readonly string[] | undefined
+  onChoisir: (etapes: readonly string[] | undefined) => void
+}
+
+/** Cocher les étapes parmi ses favoris (S794, #612), sans en retirer un. */
+function ChoisirLesEtapes({ etapes, parmi, choix }: { etapes: readonly string[]; parmi: readonly Brasserie[]; choix: ChoixDesEtapes }) {
+  const plein = etapes.length >= ETAPES_MAX
+  return (
+    <details className="tournee-detail" data-testid="tournee-choix">
+      <summary>{t('Choisir les étapes ({n} sur {total})', { n: etapes.length, total: parmi.length })}</summary>
+      <div role="group" aria-label={t('Étapes de la tournée')}>
+        {parmi.map(({ n: nom, c: commune }) => {
+          const cochee = etapes.includes(nom)
+          return (
+            <label key={nom} className="case">
+              <input
+                type="checkbox"
+                checked={cochee}
+                disabled={plein && !cochee}
+                onChange={() => {
+                  // Par nom : l'ordre gardé ne dit rien du départ (revue adverse S794).
+                  choix.onChoisir((cochee ? etapes.filter((e) => e !== nom) : [...etapes, nom]).sort())
+                }}
+              />
+              {commune === '' ? nom : `${nom} · ${commune}`}
+            </label>
+          )
+        })}
+      </div>
+      {plein && parmi.length > ETAPES_MAX && (
+        <p className="champ-aide" data-testid="tournee-plein">
+          {t('Quatre étapes au plus : décochez-en une pour en choisir une autre.')}
+        </p>
+      )}
+      {choix.cochees !== undefined && (
+        <button
+          type="button"
+          onClick={(e) => {
+            // Le bouton disparaît : le focus revient au titre du repli.
+            e.currentTarget.closest('details')?.querySelector('summary')?.focus()
+            choix.onChoisir(undefined)
+          }}
+          data-testid="tournee-proches"
+        >
+          {t('Reprendre les plus proches')}
+        </button>
+      )}
+    </details>
+  )
+}
 
 interface PropsGarde {
   /** Les fiches favorites en activité, une fois toutes les fiches arrivées (S482). */
@@ -37,8 +91,8 @@ interface PropsGarde {
   /** Le carnet est à l'écran : ni sur un autre écran du téléphone, ni replié. */
   montre: boolean
   onEffacer: () => void
-  /** Le départ de ma tournée (S27) ; absent, pas de tournée. */
-  depart: Point | undefined
+  /** Ma tournée (S27, S794) : son départ, et les étapes cochées. */
+  choix: ChoixDesEtapes
   /** Ce qui suit l'effacement dans le repli « gardés sur cet appareil » (S37 : la sauvegarde). */
   children?: ReactNode
 }
@@ -262,10 +316,10 @@ export function CarnetGarde({
   versionFuture,
   montre,
   onEffacer,
-  depart,
+  choix,
   children,
 }: PropsGarde) {
-  const tournee = useMemo(() => preparerTournee(fichesFavorites, depart), [fichesFavorites, depart])
+  const tournee = useMemo(() => preparerTournee(fichesFavorites, choix.depart, choix.cochees), [fichesFavorites, choix.depart, choix.cochees])
   const aVerifier = etapesAVerifier(tournee.fiches)
   const [deplie, setDeplie] = useState(false)
   return (
@@ -276,22 +330,30 @@ export function CarnetGarde({
       {/* Ma tournée (S27 ; idée vue sur les circuits des distilleries
           écossaises et la route du cidre). */}
       {/* Sans départ (S488), pas de tournée : le dire, plutôt que de la cacher. */}
-      {tournee.sansDepart && tournee.total >= 2 && (
+      {choix.depart === undefined && fichesFavorites.length >= 2 && (
         <p className="champ-aide" data-testid="tournee-sans-depart">
           {t('Choisissez un point de départ pour préparer une tournée de vos favoris.')}
         </p>
       )}
-      {tournee.etapes.length >= 2 && (
+      {tournee.parmi.length >= 2 && (
         <div className="tournee carnet-bloc" data-testid="tournee">
           <h3>{t('Ma tournée')}</h3>
+          {/* Le choix garde sa place quand il reste une étape : ni replié, ni sans focus (S794). */}
+          {tournee.etapes.length < 2 ? (
+            <p className="champ-aide" data-testid="tournee-trop-court">{t('Cochez au moins deux étapes pour préparer la tournée.')}</p>
+          ) : (
           <p className="champ-aide">
             {t('Ma tournée :')}{' '}
             {tournee.etapes.join(' → ')}
-            {tournee.total > tournee.etapes.length
-              ? ` ${t('(les {n} plus proches sur {total} : Google Maps n’en ouvre pas plus d’un coup sur téléphone)', { n: tournee.etapes.length, total: tournee.total })}`
+            {tournee.parmi.length > tournee.etapes.length && !tournee.aLaMain
+              ? ` ${t('(les {n} plus proches sur {total} : Google Maps n’en ouvre pas plus d’un coup sur téléphone)', { n: tournee.etapes.length, total: tournee.parmi.length })}`
               : ''}
             .
           </p>
+          )}
+          {tournee.parmi.length > 2 && <ChoisirLesEtapes etapes={tournee.etapes} parmi={tournee.parmi} choix={choix} />}
+          {tournee.etapes.length >= 2 && (
+          <>
           {/* Une tournée enchaîne plusieurs brasseries : penser au retour (S410, #379). */}
           <p className="champ-aide" data-testid="tournee-retour">
             {t(PHRASE_DU_RETOUR)}
@@ -309,7 +371,9 @@ export function CarnetGarde({
           <JoursDeTournee etapes={tournee.fiches} />
           {/* Dit avant les gestes, à la vue (Léa, S34, S407) ; le détail se replie (S649). */}
           <p className="champ-aide" data-testid="tournee-vie-privee">
-            {t('Rien de ce que vous emportez n’écrit votre départ ni votre position, mais il se devine : ce sont les étapes les plus proches, la plus proche d’abord. Google Maps, lui, part de votre position s’il y a accès. Vérifiez avant de partir que chaque brasserie vous accueille.')}
+            {tournee.aLaMain
+              ? t('Rien de ce que vous emportez n’écrit votre départ ni votre position, mais il se devine : la première étape est la plus proche de lui. Google Maps, lui, part de votre position s’il y a accès. Vérifiez avant de partir que chaque brasserie vous accueille.')
+              : t('Rien de ce que vous emportez n’écrit votre départ ni votre position, mais il se devine : ce sont les étapes les plus proches, la plus proche d’abord. Google Maps, lui, part de votre position s’il y a accès. Vérifiez avant de partir que chaque brasserie vous accueille.')}
           </p>
           <details className="tournee-detail" data-testid="tournee-detail">
             <summary>{t('Ce que contiennent le lien, l’image et le fichier')}</summary>
@@ -324,6 +388,8 @@ export function CarnetGarde({
             {/* Le même trajet pour une application de vélo ou de randonnée (S407). */}
             <GpxTournee etapes={tournee.fiches} />
           </div>
+          </>
+          )}
         </div>
       )}
       {orphelins.length > 0 && (

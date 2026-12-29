@@ -101,6 +101,14 @@ const RIEN = { ajouts: { favoris: 0, visites: 0, notes: 0 }, notesReunies: [], n
 const avec = (p: Partial<Preferences>): Preferences => ({ ...PREFERENCES_DEFAUT, ...p })
 const note = (texte: string, nom = 'A') => avec({ notes: [{ nom, texte }] })
 
+describe('S794 : les étapes cochées', () => {
+  it('ne partent pas dans la sauvegarde', () => {
+    const f = versSauvegarde({ ...PREFERENCES_DEFAUT, favoris: ['A', 'B', 'C'], etapes: ['A', 'C'] }, '2026-12-29')
+    expect(f.preferences).not.toHaveProperty('etapes')
+    expect(f.preferences.favoris).toEqual(['A', 'B', 'C'])
+  })
+})
+
 describe('deux carnets qui diffèrent (S790, #605)', () => {
   it('deux notes différentes sont réunies, et nommées', () => {
     const { preferences, bilan } = reunir(note('octobre'), note('novembre'))

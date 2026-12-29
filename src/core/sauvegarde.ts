@@ -38,7 +38,9 @@ export const TAILLE_MAX = 1_000_000
 export const ELEMENTS_MAX = 5_000
 
 export function versSauvegarde(p: Preferences, aujourdhui: string): FichierSauvegarde {
-  const sansDepart = Object.fromEntries(Object.entries(p).filter(([cle]) => cle !== 'depart')) as Omit<
+  // Ni les étapes cochées (S794) : la tournée d'un jour, que la reprise
+  // n'appliquerait pas, et qui dirait quels favoris vont ensemble.
+  const sansDepart = Object.fromEntries(Object.entries(p).filter(([cle]) => cle !== 'depart' && cle !== 'etapes')) as Omit<
     Preferences,
     'depart'
   >

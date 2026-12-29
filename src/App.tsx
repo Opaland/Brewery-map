@@ -317,6 +317,8 @@ export function App({
   const [affichette, setAffichette] = useState<{ brasserie: Brasserie; n: number } | null>(null)
   // Mes notes (S36) : une par brasserie, pour soi, sur l'appareil.
   const [notes, setNotes] = useState(ini.notes)
+  // Les étapes cochées de la tournée (S794, #612) ; rien : les plus proches.
+  const [etapesCochees, setEtapesCochees] = useState<readonly string[] | undefined>(ini.etapes)
   // Le thème au choix (S45).
   const [theme, setTheme] = useState(ini.theme)
   useEffect(() => {
@@ -505,6 +507,7 @@ export function App({
         ...(type === undefined ? {} : { type }),
         depart: autourEnAttente && sansDep ? { type: 'autour' } : origine,
         favoris: [...favoris],
+        ...(etapesCochees === undefined ? {} : { etapes: [...etapesCochees] }),
         favorisSeulement: favorisParRaccourci ? ini.favorisSeulement : favorisSeulement,
         avecOsm,
         visites: [...visites],
@@ -513,7 +516,7 @@ export function App({
         notes: [...notes],
         theme,
       }),
-    [rayonKm, categories, type, origine, sansDep, autourEnAttente, favoris, favorisSeulement, favorisParRaccourci, ini.favorisSeulement, avecOsm, visites, pasVisitees, carnetSeulement, notes, theme],
+    [rayonKm, categories, type, origine, sansDep, autourEnAttente, favoris, etapesCochees, favorisSeulement, favorisParRaccourci, ini.favorisSeulement, avecOsm, visites, pasVisitees, carnetSeulement, notes, theme],
   )
   useEffect(() => {
     const texte = JSON.stringify(garde)
@@ -977,10 +980,9 @@ export function App({
     [resultats, cherchees, criteres],
   )
 
-  // Ma tournée (S27) : les favoris encore présents, de proche en proche. Pas
+  // Pour la tournée (S27) et le texte à partager (S482). Pas
   // de tournée sans toutes les fiches : les favoris de la suite en seraient
   // absents, sans le dire (S294, revue adverse).
-  // Les mêmes fiches pour le texte à partager (S482).
   const fichesFavorites = useMemo(
     () => (suite.etat === 'pret' ? fichesEnActivite(toutes).filter((b) => ensembleFavoris.has(b.n)) : []),
     [toutes, ensembleFavoris, suite.etat],
@@ -1065,6 +1067,8 @@ export function App({
     if (f !== favoris) setFavoris(f)
     if (v !== visites) setVisites(v)
     if (n !== notes) setNotes(n)
+    const e = etapesCochees === undefined ? undefined : favorisSuivis(etapesCochees, actuels)
+    if (e !== etapesCochees) setEtapesCochees(e)
     const ouverte = selection === null ? undefined : actuels.get(selection)
     if (ouverte !== undefined) setSelection(ouverte)
     const liee = ficheOuverte === undefined ? undefined : actuels.get(ficheOuverte)
@@ -1206,6 +1210,7 @@ export function App({
     setFavoris(d.favoris)
     setVisites(d.visites)
     setNotes(d.notes)
+    setEtapesCochees(d.etapes)
     setTheme(d.theme)
     setVueDuCarnet(null)
   }, [remettreLesFiltres, tenirPourPartage])
@@ -1481,7 +1486,8 @@ export function App({
             versionFuture: stockage.versionFuture,
             montre: accueil ? carnetDeplie : !cache('carnet'),
             onEffacer: toutEffacer,
-            depart,
+            // Calculée dans le carnet, chargé à part : le premier écran n'en porte rien (S794).
+            choix: { depart, cochees: etapesCochees, onChoisir: setEtapesCochees },
             fichesFavorites,
           }}
           sauvegarde={{

@@ -41,22 +41,33 @@ export function ordonnerTournee(etapes: readonly Brasserie[], depart: Point): Br
 }
 
 /**
- * Ce que l'écran dit et remet de la tournée. Appelé par le carnet, chargé à
- * part : le premier écran n'en porte rien (S793, son budget était dépassé).
+ * Les étapes de la tournée (S794, #612) : les favoris cochés, sinon les plus
+ * proches. Un favori retiré depuis n'en est plus.
  */
-export function preparerTournee(favoris: readonly Brasserie[], depart: Point | undefined) {
-  // Sans départ (S488), pas de tournée : « de proche en proche depuis
-  // votre départ » partirait d'un point que la personne n'a pas choisi.
-  const ordre = depart === undefined ? [] : ordonnerTournee(favoris, depart)
+export function etapesDeLaTournee(favoris: readonly Brasserie[], depart: Point, cochees: readonly string[] | undefined): Brasserie[] {
+  return ordonnerTournee(cochees === undefined ? favoris : favoris.filter((b) => cochees.includes(b.n)), depart)
+}
+
+/**
+ * Tout ce que l'écran dit et remet de la tournée (S27, S34, S407, S794).
+ * Sans départ (S488), pas d'étape : « de proche en proche depuis votre
+ * départ » partirait d'un point que la personne n'a pas choisi.
+ */
+export function preparerTournee(favoris: readonly Brasserie[], depart: Point | undefined, cochees: readonly string[] | undefined) {
+  // À deux favoris, rien à choisir : un choix fait quand il y en avait
+  // davantage ne raccourcit pas la tournée (revue adverse S794).
+  const choisies = favoris.length > 2 ? cochees : undefined
+  const ordre = depart === undefined ? [] : etapesDeLaTournee(favoris, depart, choisies)
   return {
     etapes: ordre.map((b) => b.n),
+    aLaMain: choisies !== undefined,
     // Pour l'image à partager (S34) : nom et commune, rien du départ.
     image: ordre.map((b) => ({ nom: b.n, commune: b.c, departement: b.d })),
     lien: lienTournee(ordre),
     // Pour le fichier GPX et les jours communs (S407).
     fiches: ordre,
-    total: favoris.length,
-    sansDepart: depart === undefined,
+    /** Tous les favoris, du plus proche au plus loin, pour les cocher (S794). */
+    parmi: depart === undefined ? [] : [...favoris].sort((a, b) => distanceKm(depart, a) - distanceKm(depart, b)),
   }
 }
 

@@ -194,7 +194,7 @@ choisi, l'envoyer au groupe, et savoir comment rentrer sans conduire après
 avoir bu.
 
 *Constats du 29/12/2026.* L'application dit les jours communs. Elle ne nomme
-pas l'étape qui bloque (#611), ne laisse pas choisir les étapes, et n'envoie
+pas l'étape qui bloque (#611), et n'envoie
 au groupe qu'une image sans adresse (#612).
 
 *Léa jugeait la tournée pour la vie privée ; personne ne jugeait si elle

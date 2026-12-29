@@ -577,6 +577,7 @@ Des cartes de décision dans le projet ; les libellés sont ceux qu'il a choisis
 | #614, prévenir du 24 décembre au 3 janvier que beaucoup ferment sans l'annoncer ? | « Oui, une phrase en tête » | S786 |
 | #614, écrire sous le tableau la date où les horaires ont été lus ? | « Non, la laisser en bas » | rien à changer |
 | #608, trouver sous « Triple » une blonde nommée « Triple » ? | « Oui, sous les deux » | S793 |
+| #612, choisir soi-même les étapes de la tournée ? | « Oui, les cocher » : parmi ses favoris, les quatre plus proches cochés d'avance | S794 |
 | #382, « Signaler sur OpenStreetMap » seulement sur les brasseries venues d'OpenStreetMap ? | « Oui, seulement sur celles-là » | S413, à son rang du backlog autonome |
 | Reste de S347 (#188), retirer de `curation/campagne/`, public, les enseignes d'entrepreneurs individuels recopiées de SIRENE, parfois un nom de personne ? | « Non, garder tel quel » | rien à changer (S789) |
 
