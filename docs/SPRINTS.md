@@ -4093,3 +4093,7 @@ Cédric : « Oui, sous les deux ». `typesCherches` rend le type de la source et
 ## S794 — Cocher les étapes de sa tournée *(29/12, #612)*
 
 Cédric : « Oui, les cocher ». Dans « Ma tournée », « Choisir les étapes » montre les favoris, les quatre plus proches cochés d'avance ; quatre au plus, la limite de Google Maps au téléphone. Le choix se garde sur l'appareil, suit un favori renommé, et « Reprendre les plus proches » y met fin.
+
+## S795 — Envoyer la tournée au groupe en texte *(29/12, #612)*
+
+Cédric : « Oui, par ordre alphabétique ». « Envoyer la tournée en texte » reprend le texte des favoris (S482) pour les seules étapes, avec « Pensez au retour » ; l'ordre de la route, qui laisse deviner le départ, n'y est pas.

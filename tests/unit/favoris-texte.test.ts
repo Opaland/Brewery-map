@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it } from 'vitest'
-import { texteDesFavoris } from '../../src/core/favoris-texte'
+import { texteDeLaTournee, texteDesFavoris } from '../../src/core/favoris-texte'
 import { choisirLangue } from '../../src/i18n'
 import type { Brasserie } from '../../src/core/schema'
 import { LIGNES_REELLES } from './lignes-reelles'
@@ -77,5 +77,19 @@ describe('S482 : mes favoris en texte', () => {
     expect(texte.split('\n')[0]).toBe('My favourite breweries (Mousse de Poche)')
     expect(texte).toContain('12 rue du Lac, 74000 Annecy')
     expect(texte).not.toContain('L’abus')
+  })
+})
+
+describe('S795 (#612) : la tournée en texte, pour le groupe', () => {
+  it('CA1, CA2 : les étapes par ordre alphabétique, le retour, la mention', () => {
+    const texte = texteDeLaTournee([zeta, alpha], BASE)
+    expect(texte.split('\n\n')).toEqual([
+      'Notre tournée de brasseries, par ordre alphabétique (Mousse de Poche)',
+      `alpha\nBrignais (69)\n${BASE}#fiche=alpha`,
+      `Zeta & Fils\nAnnecy (74)\n12 rue du Lac, 74000 Annecy\n${BASE}#fiche=Zeta%20%26%20Fils`,
+      'Pensez au retour : prévoyez qui conduit, ou prenez les transports.',
+      'L’abus d’alcool est dangereux pour la santé, à consommer avec modération.',
+    ])
+    expect(texteDeLaTournee([alpha, zeta], BASE)).toBe(texte)
   })
 })

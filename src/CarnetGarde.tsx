@@ -7,7 +7,7 @@ import { PHRASE_DU_RETOUR } from './core/itineraire'
 import type { Point } from './core/distance'
 import { AideGpx, GpxTournee, JoursDeTournee } from './GpxTournee'
 import { ImageTournee } from './ImageTournee'
-import { texteDesFavoris } from './core/favoris-texte'
+import { texteDeLaTournee, texteDesFavoris } from './core/favoris-texte'
 import { usePartage } from './partager'
 import { libelleVerification } from './core/fiche'
 import type { Preferences } from './core/preferences'
@@ -101,23 +101,21 @@ interface PropsGarde {
  * Le menu de partage du téléphone, ou le presse-papiers. Le texte se
  * compose dans l'appareil, au geste ; rien ne part d'ici.
  */
-function FavorisEnTexte({ fiches }: { fiches: readonly Brasserie[] }) {
-  const { etat, partager: remettre } = usePartage()
-  const partager = () => {
-    const text = texteDesFavoris(fiches, window.location.href)
-    remettre({ text }, text)
-  }
+function EnvoyerEnTexte({ composer, testid, children }: { composer: () => string; testid: string; children: string }) {
+  const { etat, partager } = usePartage()
   return (
-    <div className="depart-actions carnet-bloc">
-      <h3>{t('Partager mes favoris')}</h3>
-      {/* Dit avant le geste ce qui part, et ce qui ne part pas (Léa, S482). */}
-      <p className="fiche-aide" data-testid="favoris-texte-aide">
-        {t('Noms, communes, adresses et liens de vos favoris ; ni votre départ, ni vos visites, ni vos notes.')}
-      </p>
-      <button type="button" onClick={partager} data-testid="favoris-texte">
-        {t('Partager la liste en texte')}
+    <>
+      <button
+        type="button"
+        onClick={() => {
+          const text = composer()
+          partager({ text }, text)
+        }}
+        data-testid={testid}
+      >
+        {children}
       </button>
-      <span className="champ-aide" role="status" data-testid="favoris-texte-etat">
+      <span className="champ-aide" role="status" data-testid={`${testid}-etat`}>
         {etat.dit !== '' && (
           <span key={etat.n}>
             {etat.dit === 'partage'
@@ -128,6 +126,21 @@ function FavorisEnTexte({ fiches }: { fiches: readonly Brasserie[] }) {
           </span>
         )}
       </span>
+    </>
+  )
+}
+
+function FavorisEnTexte({ fiches }: { fiches: readonly Brasserie[] }) {
+  return (
+    <div className="depart-actions carnet-bloc">
+      <h3>{t('Partager mes favoris')}</h3>
+      {/* Dit avant le geste ce qui part, et ce qui ne part pas (Léa, S482). */}
+      <p className="fiche-aide" data-testid="favoris-texte-aide">
+        {t('Noms, communes, adresses et liens de vos favoris ; ni votre départ, ni vos visites, ni vos notes.')}
+      </p>
+      <EnvoyerEnTexte composer={() => texteDesFavoris(fiches, window.location.href)} testid="favoris-texte">
+        {t('Partager la liste en texte')}
+      </EnvoyerEnTexte>
     </div>
   )
 }
@@ -372,8 +385,8 @@ export function CarnetGarde({
           {/* Dit avant les gestes, à la vue (Léa, S34, S407) ; le détail se replie (S649). */}
           <p className="champ-aide" data-testid="tournee-vie-privee">
             {tournee.aLaMain
-              ? t('Rien de ce que vous emportez n’écrit votre départ ni votre position, mais il se devine : la première étape est la plus proche de lui. Google Maps, lui, part de votre position s’il y a accès. Vérifiez avant de partir que chaque brasserie vous accueille.')
-              : t('Rien de ce que vous emportez n’écrit votre départ ni votre position, mais il se devine : ce sont les étapes les plus proches, la plus proche d’abord. Google Maps, lui, part de votre position s’il y a accès. Vérifiez avant de partir que chaque brasserie vous accueille.')}
+              ? t('Rien de ce que vous emportez n’écrit votre départ ni votre position, mais il se devine : la première étape, sauf dans le texte, est la plus proche de lui. Google Maps, lui, part de votre position s’il y a accès. Vérifiez avant de partir que chaque brasserie vous accueille.')
+              : t('Rien de ce que vous emportez n’écrit votre départ ni votre position, mais il se devine : ce sont les étapes les plus proches, la plus proche d’abord sauf dans le texte. Google Maps, lui, part de votre position s’il y a accès. Vérifiez avant de partir que chaque brasserie vous accueille.')}
           </p>
           <details className="tournee-detail" data-testid="tournee-detail">
             <summary>{t('Ce que contiennent le lien, l’image et le fichier')}</summary>
@@ -382,6 +395,15 @@ export function CarnetGarde({
             </p>
             <AideGpx etapes={tournee.fiches} />
           </details>
+          {/* Pour le groupe (S795, #612) : l'image n'a ni adresse ni lien. */}
+          <div className="depart-actions">
+            <p className="fiche-aide" data-testid="tournee-texte-aide">
+              {t('Pour le groupe : noms, adresses et liens des étapes, par ordre alphabétique ; ni votre départ, ni l’ordre de la route.')}
+            </p>
+            <EnvoyerEnTexte composer={() => texteDeLaTournee(tournee.fiches, window.location.href)} testid="tournee-texte">
+              {t('Envoyer la tournée en texte')}
+            </EnvoyerEnTexte>
+          </div>
           <div className="depart-actions">
             {/* L'image de la tournée (S34), composée dans ce téléphone. */}
             <ImageTournee etapes={tournee.image} />

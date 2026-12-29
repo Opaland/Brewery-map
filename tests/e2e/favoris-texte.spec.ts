@@ -101,3 +101,21 @@ test('le menu de partage refermé : rien n’est dit, rien n’est copié', asyn
   await expect(page.getByTestId('favoris-texte-etat')).toHaveText('')
   expect(await page.evaluate(() => (window as unknown as { copie?: string }).copie)).toBeUndefined()
 })
+
+test('S795 : la tournée s’envoie en texte, sans requête, et l’écran le dit avant', async ({ page }) => {
+  for (const rang of [0, 1]) {
+    await page.locator('button.ligne').nth(rang).click()
+    await page.getByTestId('bouton-favori').click()
+    await page.locator('button.ligne').nth(rang).click()
+  }
+  await versLeCarnet(page)
+  await expect(page.getByTestId('tournee-texte-aide')).toContainText('ni votre départ, ni l’ordre de la route')
+  const requetes: string[] = []
+  page.on('request', (r) => requetes.push(r.url()))
+  await page.getByTestId('tournee-texte').click()
+  await expect(page.getByTestId('tournee-texte-etat')).toHaveText('Liste copiée.')
+  const copie = await page.evaluate(() => (window as unknown as { copie: string }).copie)
+  expect(copie).toContain('Pensez au retour')
+  expect(copie.match(/#fiche=/g)).toHaveLength(2)
+  expect(requetes).toEqual([])
+})

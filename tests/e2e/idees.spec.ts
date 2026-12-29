@@ -66,7 +66,7 @@ test('ma tournée : deux favoris, un lien Google Maps sans le départ', async ({
   const [image, gpxB, reserve] = await Promise.all(['tournee-image', 'tournee-gpx', 'tournee-vie-privee'].map((id) => page.getByTestId(id).boundingBox()))
   expect(image?.y).toBe(gpxB?.y)
   expect((reserve?.y ?? Infinity) + (reserve?.height ?? 0)).toBeLessThan(image?.y ?? 0)
-  await expect(page.getByTestId('tournee-vie-privee')).toContainText('il se devine : ce sont les étapes les plus proches, la plus proche d’abord. Google Maps, lui, part de votre position s’il y a accès.')
+  await expect(page.getByTestId('tournee-vie-privee')).toContainText('il se devine : ce sont les étapes les plus proches, la plus proche d’abord sauf dans le texte. Google Maps, lui, part de votre position s’il y a accès.')
   // Le détail est replié, avant les boutons ; ouvert, il dit les étapes approchées.
   const detail = page.getByTestId('tournee-detail')
   await expect(page.getByTestId('tournee-gpx-aide')).toBeHidden()

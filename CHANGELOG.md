@@ -20,6 +20,7 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 
 #### Nouveauté feature
 
+- S795 : la tournée s'envoie au groupe en texte, avec adresses et liens (#612).
 - S794 : les étapes de la tournée se cochent parmi les favoris (#612).
 - S793 : les filtres « Triple », « Pale ale » et « Saison » trouvent aussi les bières que leur source range par couleur (#608).
 - S792 : version 1.3.0, avec ses trois points ; quatre brasseries de plus, à Paris, Belfort et Lepuix (#308, #400).

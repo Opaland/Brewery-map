@@ -51,7 +51,7 @@ test('CA1, CA2, CA3 : quatre cochées d’avance, on en change, les favoris rest
   await expect(phrase).not.toContainText(noms[otee] ?? '?')
   await expect(phrase).not.toContainText('plus proches sur')
   expect(await etapesDuLien(page)).toBe(4)
-  await expect(page.getByTestId('tournee-vie-privee')).toContainText('la première étape est la plus proche de lui')
+  await expect(page.getByTestId('tournee-vie-privee')).toContainText('la première étape, sauf dans le texte, est la plus proche de lui')
   await expect.poll(async () => ((await lireGarde(page)) as { favoris: string[] }).favoris.length).toBe(5)
 })
 
