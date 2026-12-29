@@ -629,9 +629,13 @@ export function App({
   // Un départ choisi lève le département : le dernier geste dit où l'on
   // cherche (S507, #501). Gardé, il laissait une liste à 585 km sous
   // « Distance maximale depuis Lyon : 30 km ».
+  // Une commune sans brasserie à portée élargit la distance, une fois les
+  // fiches arrivées (S783, #587) ; le curseur bougé entre-temps l'emporte.
+  const [aElargir, setAElargir] = useState<string>()
   const partirDeLa = (o: Origine) => {
     setDepartement(undefined)
     choisirOrigine(o)
+    setAElargir(o.type === 'commune' ? o.cle : undefined)
   }
   const partirDe = (c: NonNullable<typeof exacte>) => {
     const [nom = c.nom, dep = ''] = c.cle.split('|')
@@ -890,16 +894,15 @@ export function App({
     () => (chercherUnLieu && communesFrance !== undefined && propositions !== undefined ? propositions.communesAProposer(communesFrance, texte, departementNomme === undefined ? lieu : { ...lieu, sur: false }) : communesNommees)
         // Partir de là doit montrer quelque chose, filtres compris (S605, CA2) :
         // sans brasserie à portée du curseur, pas de proposition ; au-delà du
-        // rayon choisi, le geste l'élargit jusqu'à la plus proche.
+        // rayon choisi, `partirDeLa` l'élargit jusqu'à la plus proche.
         .flatMap((commune: CommuneFrance) => {
           const depuis: Criteres = { ...partoutEnFrance, texte: '', origine: { lat: commune[2], lon: commune[3] }, rayonKm: RAYON.max }
           const rayonAvec = (c: Criteres) => rayonPourInclure(Math.min(...rechercher(cherchees, c).map((r) => r.distanceKm ?? Infinity)))
           // Le style tapé, s'il s'en trouve à portée ; sinon le lieu seul (S764).
           const avecStyle = typeDuLieu === undefined ? undefined : rayonAvec({ ...depuis, type: typeDuLieu.type })
-          if (avecStyle !== undefined) return [{ commune, rayon: avecStyle, style: typeDuLieu }]
+          if (avecStyle !== undefined) return [{ commune, style: typeDuLieu }]
           if (typeDuLieu !== undefined) delete depuis.type
-          const rayon = rayonAvec(depuis)
-          return rayon === undefined ? [] : [{ commune, rayon, style: undefined }]
+          return rayonAvec(depuis) === undefined ? [] : [{ commune, style: undefined }]
         }),
     [chercherUnLieu, communesFrance, propositions, texte, lieu, typeDuLieu, departementNomme, communesNommees, cherchees, partoutEnFrance],
   )
@@ -911,7 +914,8 @@ export function App({
       : undefined
   // Pas `criteres` en entier : marquer une visite change `exclure`, mettre
   // en favori change `seulement`, et l'annonce de ce geste s'effaçait aussitôt.
-  const signatureCriteres = JSON.stringify([origine, rayonKm, texte, categories, type, favorisSeulement, pasVisitees, carnetSeulement, departement, quand, avecOsm, vueDuCarnet?.nom])
+  // Une commune par sa clé : son point se précise après le geste (S441, S783).
+  const signatureCriteres = JSON.stringify([origine.type === 'commune' ? origine.cle : origine, rayonKm, texte, categories, type, favorisSeulement, pasVisitees, carnetSeulement, departement, quand, avecOsm, vueDuCarnet?.nom])
   // Ajusté au rendu (motif React « état dérivé »), une seule fois par geste.
   if (annonce.aFiger === true) setAnnonceCompte({ texte: annonce.texte, n: annonce.n, criteres: signatureCriteres })
   const annonceVisible = annonce.criteres === undefined || annonce.criteres === signatureCriteres
@@ -978,6 +982,21 @@ export function App({
     }
   }, [fichesFavorites, depart])
   const partout = rechercherPartout({ texte, ...(departement === undefined ? {} : { departement }), ...(carnet === undefined ? {} : { carnet }) })
+  // Ajusté au rendu (motif React « état dérivé »), une fois par commune
+  // choisie : la liste vide ne se peint pas (S783).
+  if (aElargir !== undefined && suite.etat !== 'attente' && osm.etat !== 'attente') {
+    setAElargir(undefined)
+    const ici = origine.type === 'commune' && origine.cle === aElargir
+    // Sans la suite des fiches, « la plus proche » serait fausse.
+    if (ici && depart !== undefined && suite.etat === 'pret' && resultats.length === 0 && !partout) {
+      const p = plusProche(cherchees, depart, criteres)
+      const r = p === undefined ? undefined : rayonPourInclure(p.distanceKm)
+      if (r !== undefined && r > rayonKm) {
+        setRayonKm(r)
+        annoncerAvecLesCriteres(t('Distance élargie à {n} km : rien ne correspond à moins de {avant} km.', { n: r, avant: rayonKm }))
+      }
+    }
+  }
   // Un département venu d'un lien (S466) dont les fiches arrivent encore :
   // ni compte partiel, ni écran « Par où commencer ? » le temps qu'elles viennent.
   // « Par où commencer ? » seul (S488) : la même règle que `rechercher`, qui
@@ -1718,7 +1737,7 @@ export function App({
           {communesProposees.length > 0 && proche === undefined && (
             <div className="champ-aide" data-testid="communes-proposees">
               <div className="depart-actions">
-                {communesProposees.map(({ commune, rayon, style }) => {
+                {communesProposees.map(({ commune, style }) => {
                   const o = origineDeCommuneFrance(commune)
                   return (
                     <button
@@ -1729,7 +1748,6 @@ export function App({
                         setTexte('')
                         partirDeLa(o)
                         if (typeDuLieu !== undefined) setType(style?.type)
-                        if (rayon > rayonKm) setRayonKm(rayon)
                         focusApresGeste(recherche.current)
                       }}
                     >
@@ -1929,6 +1947,7 @@ export function App({
             value={rayonKm}
             onChange={(e) => {
               setRayonKm(Number(e.target.value))
+              setAElargir(undefined)
             }}
             // La valeur lue avec son unité : « 30 » seul ne disait pas quoi
             // (revue Inès S18).

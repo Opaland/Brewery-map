@@ -17,8 +17,8 @@ export const RELEASES: readonly [Release, ...Release[]] = [
     date: '2026-12-29',
     points: [
       '« Quand ? » se choisit aussi sur la carte du téléphone, sans revenir à la liste.',
-      'Sur la carte, l’aperçu d’une brasserie dit ses heures au moment choisi.',
-      'Une fiche peut désormais dire « Cuisine sur place » ; aucune ne le dit encore.',
+      'Sur la carte, les brasseries annoncées ouvertes au moment choisi ressortent.',
+      'Une commune sans brasserie à portée élargit la distance toute seule.',
     ],
   },
   {

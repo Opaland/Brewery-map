@@ -106,10 +106,18 @@ test('CA6 : choisir un moment sur la carte ne déplace pas la carte', async ({ p
   await versLaCarte(page)
   // Le bouton « Zoomer » : la personne regarde de plus près.
   await page.getByRole('button', { name: /^(Zoom|Agrandir)/ }).first().click()
+  // La place de chaque marqueur depuis le milieu de la carte : la légende et le
+  // compte, plus longs avec un moment (S782), lui prennent un peu de hauteur.
   const place = () =>
     page.evaluate(() => {
-      // Une brasserie qui reste d'un moment à l'autre, à sa place à l'écran.
-      return [...document.querySelectorAll<HTMLElement>('.maplibregl-marker.marqueur')].map((m) => `${m.getAttribute('aria-label') ?? ''} @ ${m.style.transform.replace(/(\d+)\.\d+/g, '$1')}`).sort()
+      const c = document.querySelector('[data-testid="carte"]')?.getBoundingClientRect()
+      if (c === undefined) return []
+      return [...document.querySelectorAll('.maplibregl-marker.marqueur')]
+        .map((m) => {
+          const r = m.getBoundingClientRect()
+          return `${String(Math.round((r.left + r.width / 2 - c.left - c.width / 2) / 4))};${String(Math.round((r.top + r.height / 2 - c.top - c.height / 2) / 4))}`
+        })
+        .sort()
     })
   let avant: string[] = []
   await expect

@@ -213,7 +213,7 @@ pourquoi.
   refacto a pris S768, déjà pris par la PR #589 d’une autre session, puis S770, pris par la #591). Parade :
   lister les PR ouvertes juste avant d’écrire la story, pas seulement `main`.
 
-- **Un test qui retient une ressource n'attend pas `load`** (29/12, S782 :
+- **Un test qui retient une ressource n'attend pas `load`** (29/12, S785 :
   `page.goto` dépassait 30 s sous WebKit seulement, vu sur `main` après le
   merge). Parade : `page.goto(url, { waitUntil: 'commit' })` quand une route
   est retenue.

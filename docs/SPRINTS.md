@@ -4042,6 +4042,14 @@ Des possibilités nouvelles depuis la 1.0.3 : numéro mineur. Notes : `docs/rele
 
 La publication de S779 et S780 a buté sur le même test instable que S777 : après « retour », le titre du carnet n'était pas toujours à l'écran. Non reproduit ici en 64 essais (processeur bridé, couche OpenStreetMap retardée) ; la cause est donc déduite, pas vue : l'animation de la fiche, que S777 corrigeait à l'image suivante. Une fiche vue depuis le carnet arrive désormais sans animation. Sous Firefox, le test de la carte retenue lâche le fond au lieu d'attendre un délai par tuile.
 
-## S782 — Version 1.2.0, et le test WebKit du département lié *(29/12, routine « Backlog autonome »)*
+## S782 — Sur la carte, les brasseries ouvertes au moment choisi ressortent *(29/12, #525)*
 
-« Quand ? » sur la carte et « Cuisine sur place » (#596) étaient sortis après la 1.1.0. Le test CA3 de S772 attendait `load`, que WebKit ne donne pas tant qu'il retient un fichier : `waitUntil: 'commit'`. Les trois passages du matin avaient déjà pris le quota du jour ; rien d'autre n'a été codé.
+Cédric : « Oui, les autres pâlissent ». La carte reprend le groupe de la liste : « Ouvertes » garde sa couleur, le reste passe sur fond blanc, dessin et bord à la couleur. Un groupe de marqueurs est plein s'il contient une ouverte, et son nom dit combien. La légende explique le pâle quand il y en a.
+
+## S783 — La distance s'élargit toute seule autour d'une commune sans brasserie *(29/12, #587)*
+
+Cédric : « Oui, élargir toute seule ». Une seule règle, dans `App.tsx`, pour le champ, une proposition et « Partir de… » : les brasseries arrivées, une liste vide autour de la commune choisie fait passer la distance à la plus proche, filtres compris, et le compte le dit. Le curseur bougé à la main l'emporte.
+
+## S785 — Version 1.2.0, et le test WebKit du département lié *(29/12, routine « Backlog autonome »)*
+
+#596, #598, #600 et #624 étaient sortis après la 1.1.0. Le test CA3 de S772 attendait `load`, que WebKit ne donne pas tant qu'il retient un fichier : `waitUntil: 'commit'`. Les trois passages du matin avaient déjà pris le quota du jour ; rien d'autre n'a été codé.

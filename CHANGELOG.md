@@ -20,6 +20,8 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 
 #### Nouveauté feature
 
+- S783 : une commune choisie sans brasserie à portée élargit la distance jusqu’à la plus proche, et l’écran le dit (#587).
+- S782 : un moment choisi, les brasseries annoncées ouvertes gardent leur couleur sur la carte, les autres pâlissent (#525).
 - S779 : sur l'écran de la carte du téléphone, « Quand ? » se choisit sans revenir à la liste, et l'aperçu d'une brasserie dit ses heures à ce moment-là (#525).
 - S778 : un logo « chope » en cuivre et crème, à la place de la tuile verte (#340).
 - S777 : l'application s'ouvre en français pour tous ; « English », dans l'en-tête, la passe en anglais (#466).
@@ -29,7 +31,7 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 - S765 : un seul champ « Où ? Quoi ? » propose les villes, les départements et les brasseries (#344).
 - S773 : une région tapée (« Bretagne », « ipa en Alsace ») propose ses départements, un code postal le sien (#578).
 - S781 : version 1.1.0, avec ses trois points.
-- S782 : version 1.2.0, avec ses trois points.
+- S785 : version 1.2.0, avec ses trois points.
 - S774 : la fin proche des horaires se lit aussi au-dessus de leur tableau (#552).
 
 #### Nouveauté bug
@@ -52,7 +54,7 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 
 #### Nouveauté technical enabler
 
-- S782 : le test du département lié n'attend plus un chargement complet que WebKit ne signale pas (#595).
+- S785 : le test du département lié n'attend plus un chargement complet que WebKit ne signale pas (#595).
 - S776 : les filtres gardés, leur remise à zéro, le thème, le rectangle des outils et leur nom ne s'écrivent plus deux fois sans garde (#588).
 - S775 : le test de `DESIGN.md` compare la valeur de chaque jeton (#367).
 - S771 : la phrase du compte sort d'`App.tsx` ; le menu des départements compte avec les critères de la liste.
