@@ -572,3 +572,9 @@ Des cartes de décision dans le projet ; les libellés sont ceux qu'il a choisis
 | #525, dater un favori dans « Mon carnet » ? | « Non, laisser sans date » | rien à faire |
 | #525, faire ressortir sur la carte les brasseries ouvertes au moment choisi ? | « Oui, les autres pâlissent » | S782 |
 | #474, garder les textes de 13,6, 15 et 16 px ? | « Oui, les garder et fermer » | issue fermée |
+
+## Personas et issues (29/12)
+
+Cédric, le 29/12 : « Lance une étude en // de tes taches pour compléter les
+issues (ajout/modficaiton) fait une revue des personna aussi si il en manque
+complète la liste ». Fait par S784 : cinq fiches de plus, chacune avec son agent.

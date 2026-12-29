@@ -61,8 +61,9 @@ d'accord ?
 
 ### Les workflows et la contribution
 
-Lancer les agents des deux angles de revue de `docs/PERSONAS.md` (S288) :
-`relecteur-de-workflows` et `contributrice-externe`.
+Lancer les agents des trois angles de revue de `docs/PERSONAS.md` (S288,
+S784) : `relecteur-de-workflows`, `contributrice-externe` et
+`reutilisateur-des-donnees`.
 
 ### Personas contre le livré
 
