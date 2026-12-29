@@ -41,7 +41,7 @@ const espaces = (t: string) => t.replace(/\s+/g, ' ').trim()
 /** Les fiches de `docs/PERSONAS.md` : titre et critère (S353). */
 function fiches(): { titre: string; critere: string }[] {
   const texte = readFileSync('docs/PERSONAS.md', 'utf8').replace(/\r\n/g, '\n')
-  const titres = [...texte.matchAll(/^(#{2,3}) (.+)$/gm)].filter((m) => !/^Deux angles/.test(m[2]))
+  const titres = [...texte.matchAll(/^(#{2,3}) (.+)$/gm)].filter((m) => !/^Trois angles/.test(m[2]))
   return titres.flatMap((m, i) => {
     const debut = m.index + m[0].length
     const suivant = i + 1 < titres.length ? titres[i + 1].index : texte.length
@@ -120,7 +120,7 @@ describe('une fiche de PERSONAS.md, un agent (S353)', () => {
   const FICHES = fiches()
 
   it('chaque fiche a son agent, qui recopie son critère mot pour mot', () => {
-    expect(FICHES.length).toBeGreaterThanOrEqual(11)
+    expect(FICHES.length).toBeGreaterThanOrEqual(17)
     const sans = FICHES.filter(
       (f) =>
         !PERSONAS.some((n) => {

@@ -181,21 +181,35 @@ Ordre : après #322, un item par déclenchement. D'abord les défauts réparable
 
 Estimation du 02/12, au rythme d'alors (un item sur deux jours) : un mois. Les plus gros (D3, D5, D6) peuvent demander deux déclenchements : la story le dit, et le premier livre une partie utile seule.
 
- (à revérifier à chaque déclenchement)
+## Étude du 29/12 : l'ordre proposé
+
+Issues ouvertes par S784. D'abord ce que l'écran dit ou fait de faux.
+
+| Ordre | Issue | Taille |
+|---|---|---|
+| 1 | #601, page blanche hors ligne après une publication | S |
+| 2 | #603, « Y aller » sans la commune ; #606, focus perdu ; #607, bières ; #616, « Savoy » | XS |
+| 3 | #602, lien vers une fiche absente ; #609, « Tout effacer » | S |
+| 4 | #605, sauvegarde du carnet ; #604, pages de brasserie | M |
+| 5 | #611, #610, #619 | S |
+| 6 | #613, #618, #620 | M |
+| 7 | #617, hors ligne, après #601 | L |
+| — | #44, #257, #623 : de quoi compléter un jour | XS |
+
+## Bloqués (à revérifier à chaque déclenchement)
+
+L'étiquette `attend-Cédric` fait foi ; ce tableau dit pourquoi.
 
 | Issue | Ce qui bloque |
 |---|---|
+| #608, #612, #614, #615, #622 | Une question à choix, avec une recommandation (S784) |
 | #273 | Les stores : seulement quand le projet sera terminé |
-| #257, #38 | Une question posée à Cédric (étiquette `question`) |
+| #38, #439 | Le canal hors GitHub ; où mettre « signaler » |
 | #216 | Son verdict sur la première campagne d'essais des agents |
 | #58 | Une séance sur un vrai téléphone, avec un vrai lecteur d'écran |
-| #286 (point 1), #292 | Le texte à afficher attend son choix |
-| #189 | L'issue du département en cours : la routine du matin |
-| S380 | La clé est en place (02/12) ; reste la case « Allow GitHub Actions to create and approve pull requests » et l'avis de Cédric sur #320 |
-| #274 | Reprendre le point OSM quand l'IGN échoue : la précision `osm` est réservée aux fiches venues d'OpenStreetMap (revue adverse S54) ; en nommer une autre, ou lever la réserve, est à Cédric |
-| #294, #298, #302, #311 | Les pistes écrites dans l'issue attendent son choix |
-| #387 | #192, l'identifiant stable (décision de Cédric du 04/12) |
-| #389 | #376, l'export GPX de la tournée |
+| #325 | La règle de fédération d'identité, à créer par lui |
+| #382, #389 | Confirmer la lecture de sa réponse ; accepter chaque circuit |
+| #410 | Le premier lancement de `grilles-horaires.yml` |
 | #391 | « Plus tard » (Cédric, 04/12) |
 
 ## État
