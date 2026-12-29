@@ -20,6 +20,7 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 
 #### Nouveauté feature
 
+- S779 : sur l'écran de la carte du téléphone, « Quand ? » se choisit sans revenir à la liste, et l'aperçu d'une brasserie dit ses heures à ce moment-là (#525).
 - S778 : un logo « chope » en cuivre et crème, à la place de la tuile verte (#340).
 - S777 : l'application s'ouvre en français pour tous ; « English », dans l'en-tête, la passe en anglais (#466).
 - S768 : « sous réserve » seulement quand la remarque met les heures en doute (#552).
@@ -40,6 +41,7 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 
 #### Nouveauté enabler
 
+- S780 : une fiche peut dire « Cuisine sur place », dans les mots du site de la brasserie, avec sa page et le jour (#61). Aucune ne le dit encore : les fiches entrent par lots.
 - S770 : l'outil des départements accepte une brasserie trouvée sur sa page, sans registre ni point OSM (#308, #400).
 
 #### Nouveauté bug

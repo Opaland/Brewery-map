@@ -4024,6 +4024,16 @@ Cédric : « Oui, français d'abord ». La langue ne suit plus le navigateur : u
 
 Cédric : « A, la chope ». En-tête, favicon, icônes d'installation et image de partage. Les captures d'écran du README et de l'installation montrent encore l'ancien.
 
+## S779 — « Quand ? » sur l'écran de la carte *(29/12, #525)*
+
+Cédric : « Oui, sur la carte ». Au téléphone, une rangée au-dessus de la carte ; le même choix que dans les filtres de la liste. Choisir un moment n'y déplace pas la carte, sauf si les brasseries trouvées sont toutes d'un autre côté que ce qu'elle montre, et l'aperçu dit les heures à ce moment-là.
+
+Revue adverse : le choix faisait quitter la carte quand il écartait la fiche restée ouverte, perdait le premier cadre avant la fin du chargement, et laissait la carte vide après zéro résultat (corrigés, avec leurs tests). Hugo : l'aperçu ignorait le moment (corrigé) ; sur la carte, rien ne désigne encore les brasseries ouvertes, question à poser à Cédric (#525).
+
+## S780 — « Cuisine sur place », quand le site de la brasserie le dit *(29/12, #61)*
+
+Cédric : « Oui, dans la fiche seule ». Le champ `cuisine` recopie les mots du site, avec sa page et le jour ; la fiche, la page statique et les données ouvertes les montrent, `controler` les relit. Pas de filtre, et rien sur les autres fiches. Aucune donnée dans ce sprint : elles entrent par lots.
+
 ## S781 — Version 1.1.0 *(29/12)*
 
 Des possibilités nouvelles depuis la 1.0.3 : numéro mineur. Notes : `docs/releases/v1.1.0.md`.

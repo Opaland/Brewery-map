@@ -302,6 +302,7 @@ export function App({
   // au tic de la minute, la brasserie qui ferme sortait de la liste, et sa
   // fiche avec, sous les yeux de la personne (revue adverse S436).
   const [quand, setQuand] = useState<Quand>('tout')
+  const [choixSurLaCarte, setChoixSurLaCarte] = useState(0)
   const minute = useMinute()
   const [instantJuge, setInstantJuge] = useState(minute)
   if (selection === null && instantJuge !== minute) setInstantJuge(minute)
@@ -783,6 +784,9 @@ export function App({
   // Pas pendant la vue d'une fiche du carnet : elle est seule dans la liste, et
   // une autre fiche restée ouverte passait pour sortie (revue adverse S495).
   const selectionSortie = !enVue && selection !== null && !resultats.some((r) => r.brasserie.n === selection)
+  // Sur la carte, l'entrée est celle de l'écran : reculer en faisait sortir
+  // (revue adverse S779). La fiche se referme dans cette entrée, sans reculer.
+  if (selectionSortie && telephone && ecran === 'carte' && !lienPartage) setSelection(null)
   useEffect(() => {
     // Reculer suffit : `popstate`, plus haut, referme la fiche. Jamais sur
     // l'entrée d'une fiche du carnet : au retour par « avance », la vue n'est
@@ -1067,6 +1071,11 @@ export function App({
   // « Ou parcourir un département » (S27 ; idée vue sur biere-tourisme.fr) :
   // découvrir une région sans donner sa position. Dans « Plus de filtres »,
   // ou dans « Par où commencer ? » tant qu'aucun départ n'est choisi (S488).
+  /** Choisir un moment juge à l'heure qu'il est, d'où qu'on le choisisse. */
+  const choisirMoment = (q: Quand) => {
+    setInstantJuge(minute)
+    setQuand(q)
+  }
   const choixDepartement = (valeur: string, choisir: (code: string) => void, nombres: ReadonlyMap<string, number>) => (
     <label className="champ">
       <span>{t('Ou parcourir un département')}</span>
@@ -1941,8 +1950,7 @@ export function App({
               // Le libellé court tient sur la rangée à 360 px ; le nom entier commence par lui (WCAG 2.5.3).
               aria-label={t('Ouvert maintenant')}
               onClick={() => {
-                setInstantJuge(minute)
-                setQuand(quand === 'maintenant' ? 'tout' : 'maintenant')
+                choisirMoment(quand === 'maintenant' ? 'tout' : 'maintenant')
               }}
               data-testid="raccourci-ouvert"
             >
@@ -2012,10 +2020,7 @@ export function App({
                     type="radio"
                     name="moment"
                     checked={quand === q}
-                    onChange={() => {
-                      setInstantJuge(minute)
-                      setQuand(q)
-                    }}
+                    onChange={() => { choisirMoment(q) }}
                     data-testid={TESTID_MOMENT[q]}
                   />
                   {LIBELLE_MOMENT[q]()}
@@ -2279,10 +2284,34 @@ export function App({
           <h2 id="titre-carte" className="lecteur-seul" tabIndex={-1} ref={titreCarte}>
             {t('Carte')}
           </h2>
+          {/* S779 (#525, choix de Cédric du 29/12) : le moment se choisit sans
+              quitter la carte. Au téléphone seulement : ailleurs, les filtres
+              se voient avec elle. Le même choix que « Quand ? » de la liste. */}
+          {telephone && ecran === 'carte' && !enVue && (
+            <label className="champ moment-carte">
+              <span>{t('Quand ?')}</span>
+              <select
+                value={quand}
+                onChange={(e) => {
+                  const q = QUANDS.find((x) => x === e.target.value)
+                  if (q === undefined) return
+                  setChoixSurLaCarte((n) => n + 1)
+                  choisirMoment(q)
+                }}
+                data-testid="moment-carte"
+              >
+                {QUANDS.map((q) => (
+                  <option key={q} value={q}>{LIBELLE_MOMENT[q]()}</option>
+                ))}
+              </select>
+            </label>
+          )}
           <CarteDifferee
             key={langue}
             resultats={resultats}
             cadrerSurResultats={(partout || enVue || depart === undefined) && resultats.length > 0}
+            choixSurLaCarte={choixSurLaCarte}
+            moment={enVue ? undefined : moment}
             origine={depart}
             libelleOrigine={libelleOrigine(origine)}
             rayonKm={rayonKm}

@@ -20,9 +20,9 @@
  */
 import { estSiteDeTourisme } from './site-de-tourisme'
 import { estFichierDeLotDepartemental } from './campagne'
-import { estUneRequeteDeCommune, PLATEFORMES, type Lot } from './curation'
+import { estUneRequeteDeCommune, type Lot } from './curation'
 import { estUnMobile } from './osm-etiquettes'
-import type { Brasserie } from './schema'
+import { PLATEFORMES, type Brasserie } from './schema'
 
 export interface LotNomme {
   nom: string

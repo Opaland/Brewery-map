@@ -63,7 +63,7 @@ import { apercuDuNumero } from '../src/apercu'
 import * as React from 'react'
 import { centreConfirme } from '../src/core/candidats'
 import { BRIGNAIS } from '../src/core/distance'
-import { validerBrasseries } from '../src/core/schema'
+import { validerBrasseries, type Brasserie } from '../src/core/schema'
 
 import { empreinte, fichiersDeLots, lireTexte } from './lots'
 import { sansLesAppliquees, trierParRegle, type LotNomme } from '../src/core/regle'
@@ -144,6 +144,13 @@ function relireAcces(n: string, acces: Acces, page: string): number {
   const defauts = accesSurLaPage(acces, page)
   console.log(`${n} — accès sur ${acces.source} : ${defauts.length === 0 ? 'trouvé' : `ÉCART (${defauts.join(', ')})`}`)
   return defauts.length
+}
+
+/** Les mots de la cuisine relus sur leur page (S780), pour une proposition comme pour une fiche nouvelle. */
+function relireCuisine(n: string, cuisine: NonNullable<Brasserie['cuisine']>, page: string): number {
+  const lu = extraitSurLaPage(cuisine.extrait, page)
+  console.log(`${n} — cuisine sur ${cuisine.source} : ${lu ? 'trouvée' : 'ABSENTE'}`)
+  return lu ? 0 : 1
 }
 
 async function controler(chemin: string | undefined) {
@@ -254,6 +261,9 @@ async function controler(chemin: string | undefined) {
     if (acces !== undefined) {
       echecs += relireAcces(`${String(i + 1)}. ${p.n}`, acces, pages.get(acces.source) ?? '')
     }
+    // S780 : « Cuisine sur place », dans les mots du site.
+    const { cuisine } = p.changements
+    if (cuisine !== undefined) echecs += relireCuisine(`${String(i + 1)}. ${p.n}`, cuisine, pages.get(cuisine.source) ?? '')
     // S63 : les horaires proposés pour une fiche existante se relisent aussi
     // sur la page de leur bloc ; seuls ceux des fiches nouvelles l'étaient (S262).
     for (const bloc of p.changements.horaires ?? []) {
@@ -290,6 +300,7 @@ async function controler(chemin: string | undefined) {
             echecs += absents.length
           }
           if (a.fiche.acces?.source === url) echecs += relireAcces(n, a.fiche.acces, page)
+          if (a.fiche.cuisine?.source === url) echecs += relireCuisine(n, a.fiche.cuisine, page)
           // S262 : chaque heure d'un bloc d'horaires se relit sur la page du bloc.
           for (const bloc of (a.fiche.horaires ?? []).filter((b) => b.source === url)) {
             const absentes = horairesSurLaPage(bloc, page, a.fiche.horaires)
