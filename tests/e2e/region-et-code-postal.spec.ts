@@ -1,6 +1,6 @@
 import type { Page } from '@playwright/test'
 import { expect, test } from './position'
-import { attendreSuite, ouvrirFiltres, sansTuiles } from './reseau'
+import { attendreSuite, fermerLaListe, ouvrirFiltres, sansTuiles } from './reseau'
 
 /** S773 (#578) : une région, un code postal, « st etienne 42 » donnaient une liste vide et rien à faire. */
 test.beforeEach(async ({ page }) => {
@@ -121,7 +121,8 @@ test('CA5 : avant toutes les fiches, « ipa en Bretagne » ne propose rien qui p
   await page.goto('/', { waitUntil: 'commit' })
   // Le témoin : les propositions sont là, sur les seuls points OpenStreetMap.
   await chercher(page, 'Bretagne')
-  await page.getByTestId('recherche').press('Escape')
+  // La liste se charge à part : pressé avant elle, Échap viderait le champ.
+  await fermerLaListe(page)
   await expect(page.getByTestId('region-tapee')).toBeVisible()
   await chercher(page, 'ipa en Bretagne')
   await expect(page.getByTestId('region-tapee')).toHaveCount(0)

@@ -1,6 +1,6 @@
 import type { Page } from '@playwright/test'
 import { expect, test } from './position'
-import { attendreSuite, ouvrirFiltres, sansTuiles } from './reseau'
+import { attendreSuite, fermerLaListe, ouvrirFiltres, sansTuiles } from './reseau'
 
 /** S772 : quatre recherches qui disaient ou faisaient faux (#577, #584, #585, #586). */
 test.beforeEach(async ({ page }) => {
@@ -105,7 +105,7 @@ for (const parLaListe of [true, false]) {
         await page.getByRole('option', { name: option, exact: true }).click()
         return
       }
-      await page.getByTestId('recherche').press('Escape')
+      await fermerLaListe(page)
       await page.getByTestId('voir-departement').click()
     }
     await page.getByTestId('type').selectOption('sans-alcool')
