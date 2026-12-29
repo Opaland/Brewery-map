@@ -86,7 +86,7 @@ test('S400, S454 : une case cochée a le bord à l’encre, sa pastille dit la c
 })
 
 test.describe('en anglais', () => {
-  test.use({ locale: 'en-US' })
+  test.use({ locale: 'en-US', langue: 'en' })
   test('S400 : « Drink on site » et « Buy »', async ({ page }) => {
     await sansTuiles(page)
     await page.goto('/')

@@ -20,7 +20,7 @@ import { expect, test } from './position'
  * 208 000, à la baisse.
  *
  * S559 (27/12) : le dictionnaire anglais sort à son tour (22 Ko gzip, que
- * seuls les navigateurs en anglais demandent). Budget refixé par la même
+ * seul demande qui lit l'application en anglais). Budget refixé par la même
  * règle, à la baisse encore : 205 000.
  */
 const BUDGETS = { premierEcran: 205_000, carte: 310_000, travailleur: 158_000 }

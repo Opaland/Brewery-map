@@ -8,24 +8,8 @@
  *
  * Les fiches (justifications, notes, adresses) restent en français : ce
  * sont des citations de leurs sources, pas des textes de l'application.
- *
- * L'anglais ne s'allume qu'une fois tous les écrans traduits
- * (`ANGLAIS_PRET`, S50) : une interface à moitié traduite serait pire
- * qu'une interface française.
  */
 export type Langue = 'fr' | 'en'
-
-export const ANGLAIS_PRET = true
-
-/** La langue de l'interface : la première langue du navigateur que l'on sait parler. */
-export function langueDe(langues: readonly string[], anglaisPret: boolean = ANGLAIS_PRET): Langue {
-  for (const l of langues) {
-    const code = l.toLowerCase().slice(0, 2)
-    if (code === 'fr') return 'fr'
-    if (code === 'en' && anglaisPret) return 'en'
-  }
-  return 'fr'
-}
 
 let langue: Langue = 'fr'
 

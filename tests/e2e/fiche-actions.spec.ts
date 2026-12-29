@@ -109,7 +109,7 @@ test.describe('S646 : deux rangées', () => {
   for (const langue of ['fr-FR', 'en-US']) {
     for (const largeur of [360, 375, 390]) {
       test.describe(`${langue}, ${String(largeur)} px`, () => {
-        test.use({ locale: langue, viewport: { width: largeur, height: 844 } })
+        test.use({ locale: langue, langue: langue === 'en-US' ? 'en' : 'fr', viewport: { width: largeur, height: 844 } })
         test('CA1 : deux rangées, avant et après favori, visite et partage ; aucun mot coupé, rien ne saute', async ({ page }) => {
           await page.addInitScript(() => {
             Object.defineProperty(navigator, 'share', { value: undefined })
@@ -339,7 +339,7 @@ test('S399 : sans téléphone ni site, ni « Appeler » ni « Site »', async ({
 })
 
 test.describe('en anglais', () => {
-  test.use({ locale: 'en-US' })
+  test.use({ locale: 'en-US', langue: 'en' })
   test('S399 : the same actions', async ({ page }) => {
     await ouvrir(page, 'georges', NOM)
     await expect(page.getByTestId('fiche-actions')).toHaveAccessibleName(`Actions for ${NOM}`)

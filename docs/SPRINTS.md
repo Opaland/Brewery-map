@@ -3989,3 +3989,11 @@ Cédric : « Retirer le point ». On ne brasse plus au moulin de Chazelles d'apr
 ## S770 — L'outil des départements accepte une brasserie trouvée sur sa page *(29/12, #308, #400)*
 
 Cédric : « Oui, avec leur page comme source ». `campagne.ts relancer` lit `curation/campagne/<relance>-trouves.json` et en fait des candidats `web:` ; réseau social, doublon et fiche existante sont refusés. Les trois brasseries en attente sont prêtes à relire (90-r2, 75-r3) ; aucune fiche n'est encore ajoutée.
+
+## S772 — L'accueil en français d'abord, « English » dans l'en-tête *(29/12, #466)*
+
+Cédric : « Oui, français d'abord ». La langue ne suit plus le navigateur : un moteur lit l'accueil en français, et l'anglais se choisit d'un toucher, gardé sur l'appareil. Sur la liste au téléphone, le bouton s'écrit « EN » pour garder l'en-tête sur une rangée dès 360 px.
+
+## S773 — Le logo « chope » en cuivre et crème *(29/12, #340)*
+
+Cédric : « A, la chope ». En-tête, favicon, icônes d'installation et image de partage. Les captures d'écran du README et de l'installation montrent encore l'ancien.

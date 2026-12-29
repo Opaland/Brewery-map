@@ -27,9 +27,31 @@ function ecritures(x: number): string[] {
  */
 export const DEPART_DES_TESTS = { type: 'commune', cle: 'Brignais|69', nom: 'Brignais', lat: 45.6745, lon: 4.7545 } as const
 
-export const test = base.extend<{ gardePosition: undefined; depart: 'brignais' | 'aucun'; departPose: undefined }>({
+export const CLE_LANGUE_DES_TESTS = 'mousse-de-poche-langue'
+
+export const test = base.extend<{ gardePosition: undefined; depart: 'brignais' | 'aucun'; langue: 'fr' | 'en'; languePosee: undefined; departPose: undefined }>({
   /** `test.use({ depart: 'aucun' })` : la première visite, sans départ choisi. */
   depart: ['brignais', { option: true }],
+  /**
+   * `test.use({ langue: 'en' })` (S772) : l'anglais déjà choisi. Posé une fois
+   * par onglet : un test qui revient au français n'est pas contredit au
+   * rechargement. La clé est celle de `src/langue.ts`, tenue d'accord par
+   * `tests/unit/e2e-fixture.test.ts` (§4ter).
+   */
+  langue: ['fr', { option: true }],
+  languePosee: [
+    async ({ page, langue }, use) => {
+      if (langue === 'en') {
+        await page.addInitScript((cle) => {
+          if (sessionStorage.getItem('langue-posee') !== null) return
+          sessionStorage.setItem('langue-posee', '1')
+          localStorage.setItem(cle, 'en')
+        }, CLE_LANGUE_DES_TESTS)
+      }
+      await use(undefined)
+    },
+    { auto: true },
+  ],
   departPose: [
     async ({ page, depart }, use) => {
       if (depart === 'brignais') {
