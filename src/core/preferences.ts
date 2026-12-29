@@ -66,6 +66,8 @@ const CHAMPS = {
   depart: departSchema,
   /** Par nom : les noms sont uniques (`brasseriesSchema`). */
   favoris: z.array(z.string().min(1)).refine(sansDoublon),
+  /** Les étapes cochées de la tournée (S794) ; absentes, les plus proches. */
+  etapes: z.array(z.string().min(1)).refine(sansDoublon).optional(),
   favorisSeulement: z.boolean(),
   /** Les brasseries repérées sur OpenStreetMap, montrées ou non (S25). */
   avecOsm: z.boolean(),
@@ -128,6 +130,7 @@ export interface Preferences {
   type?: TypeCherche
   depart: DepartGarde
   favoris: string[]
+  etapes?: string[]
   favorisSeulement: boolean
   avecOsm: boolean
   visites: Visite[]
@@ -176,6 +179,7 @@ export function lirePreferences(brut: unknown): Preferences {
     ? [...new Set(g.favoris.filter((f): f is string => typeof f === 'string' && f !== ''))]
     : d.favoris
   const type = lire(CHAMPS.type, g.type, undefined)
+  const etapes = lire(CHAMPS.etapes, g.etapes, undefined)
   return {
     version: VERSION_PREFERENCES,
     rayonKm: lire(CHAMPS.rayonKm, g.rayonKm, d.rayonKm),
@@ -186,6 +190,7 @@ export function lirePreferences(brut: unknown): Preferences {
     ...(type === undefined ? {} : { type }),
     depart: lire(CHAMPS.depart, g.depart, d.depart),
     favoris,
+    ...(etapes === undefined ? {} : { etapes }),
     favorisSeulement: lire(CHAMPS.favorisSeulement, g.favorisSeulement, d.favorisSeulement),
     avecOsm: lire(CHAMPS.avecOsm, g.avecOsm, d.avecOsm),
     visites: lireVisites(g.visites),

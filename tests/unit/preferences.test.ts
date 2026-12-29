@@ -252,3 +252,12 @@ describe('le thème au choix (S45)', () => {
     expect(p.favoris).toEqual(['A'])
   })
 })
+
+describe('S794 (#612) : les étapes cochées de la tournée', () => {
+  it('se relisent telles quelles ; absentes ou illisibles, ce sont les plus proches', () => {
+    expect(lirePreferences({ ...PREFERENCES_DEFAUT, etapes: ['A', 'B'] }).etapes).toEqual(['A', 'B'])
+    expect(lirePreferences({ ...PREFERENCES_DEFAUT, etapes: [] }).etapes).toEqual([])
+    expect(lirePreferences(PREFERENCES_DEFAUT)).not.toHaveProperty('etapes')
+    expect(lirePreferences({ ...PREFERENCES_DEFAUT, etapes: ['A', 3] })).not.toHaveProperty('etapes')
+  })
+})

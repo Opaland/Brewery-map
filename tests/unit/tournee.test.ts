@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { Brasserie } from '../../src/core/schema'
-import { ETAPES_MAX, etapesAVerifier, joursDeLaTournee, lienTournee, ordonnerTournee } from '../../src/core/tournee'
+import { ETAPES_MAX, etapesAVerifier, etapesDeLaTournee, joursDeLaTournee, preparerTournee, lienTournee, ordonnerTournee } from '../../src/core/tournee'
 import { LIGNES_REELLES } from './lignes-reelles'
 
 const base = (LIGNES_REELLES as unknown as Brasserie[])[0]
@@ -168,5 +168,28 @@ describe('S407 (#376) : les jours où toute la tournée est annoncée ouverte', 
     const a = etape('A', [bloc('accueil', { jeu: ouvert, sam: ouvert }, { jusquau: '2026-10-16' })])
     const c = etape('C', [bloc('accueil', { jeu: ouvert, sam: ouvert })])
     expect(joursDeLaTournee([a, c], instant)).toMatchObject({ etat: 'jours', jours: [{ cle: 'jeu', mmjj: '10-15' }] })
+  })
+})
+
+describe('S794 (#612) : les étapes cochées parmi les favoris', () => {
+  const depart = { lat: 45.7, lon: 4.8 }
+  const favoris = [4, 1, 3, 2, 5].map((i) => b(`F${String(i)}`, 45.7 + i / 10, 4.8))
+  const noms = (cochees?: string[]) => etapesDeLaTournee(favoris, depart, cochees).map((x) => x.n)
+
+  it('CA1 : rien de coché, les quatre plus proches', () => {
+    expect(noms()).toEqual(['F1', 'F2', 'F3', 'F4'])
+  })
+  it('CA2 : les cochées seules, la plus proche du départ d’abord', () => {
+    expect(noms(['F5', 'F2'])).toEqual(['F2', 'F5'])
+    expect(noms([])).toEqual([])
+  })
+  it('à deux favoris, un choix d’avant ne raccourcit pas la tournée', () => {
+    const t = preparerTournee(favoris.slice(0, 2), depart, ['F4'])
+    expect([t.etapes, t.aLaMain]).toEqual([['F1', 'F4'], false])
+    expect(preparerTournee(favoris, depart, ['F4']).aLaMain).toBe(true)
+    expect(preparerTournee(favoris, undefined, ['F4']).etapes).toEqual([])
+  })
+  it('CA6 : une étape qui n’est plus un favori sort de la tournée', () => {
+    expect(noms(['F2', 'Partie', 'F3'])).toEqual(['F2', 'F3'])
   })
 })

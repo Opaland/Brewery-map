@@ -22,7 +22,7 @@ function Ecran({ ecrit = true, disparues = [DISPARUE], stockage = true, onRetire
       carnet={{ entrees: [], pret: true, titre: createRef<HTMLHeadingElement>(), onVoir: () => undefined }}
       garde={{
         fichesFavorites: [],
-        depart: undefined,
+        choix: { depart: undefined, cochees: undefined, onChoisir: () => undefined },
         orphelins: [],
         onRetirerOrphelins: () => undefined,
         carnetOrphelins: noms,
