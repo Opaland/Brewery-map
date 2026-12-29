@@ -127,8 +127,8 @@ comprendre ce qui est vérifié et ce qui ne l'est pas, sans lire le français
 — les citations des sources mises à part, qui restent telles quelles.
 
 *Constats du 29/12/2026.* L'application s'ouvre en français, « English » est
-dans l'en-tête (S777). Les pages de brasserie n'ont pas un mot d'anglais
-(#615), et « Savoy » ne trouve pas la Savoie (#616). Les notes des fiches
+dans l'en-tête (S777). Les pages de brasserie ont une ligne en anglais
+depuis S797 ; « Savoy » ne trouve pas la Savoie (#616). Les notes des fiches
 restent en français (choix de Cédric, #326). Personnage ajouté au plan v4,
 sans entretien ; ses besoins sont supposés, pas observés.
 
@@ -159,8 +159,8 @@ endroit, sans rien installer.
 
 *Constats du 29/12/2026.* La page d'une brasserie tait la confiance faible et
 les horaires inconnus (#604). Un lien vers une fiche absente annonce « Fiche
-ouverte », reproduit (#602). L'aperçu d'un lien partagé ne nomme pas le lieu
-(#615).
+ouverte », reproduit (#602). « Partager » envoie la page de la
+brasserie, à son nom, depuis S796.
 
 *Aucune persona ne jugeait les pages statiques ni un lien partagé.
 Personnage ajouté à la demande de Cédric (29/12, « si il en manque complète

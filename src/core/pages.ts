@@ -21,7 +21,8 @@ import { lienSignalement, mentionSignalement } from './signalement'
  * ce que la fiche porte (§0) ; l'application reste l'endroit où l'on
  * cherche, où l'on voit « ouvert maintenant » et où l'on tient son carnet.
  *
- * Pages en français seulement : les fiches sont des citations de leurs
+ * Pages en français seulement, sauf une ligne qui mène à l'application en
+ * anglais (S797, #615) : les fiches sont des citations de leurs
  * sources (`src/i18n.ts`). Rien ici ne passe par `t()`, sauf les phrases
  * partagées avec la fiche (S791), que le build lit en français.
  */
@@ -270,6 +271,17 @@ export function pageIntrouvable(): PageEcrite {
   }
 }
 
+/**
+ * La seule ligne en anglais d'une page de brasserie ou de département (S797,
+ * #615, choix de Cédric du 29/12) : arrivée d'un moteur ou d'un lien reçu, une
+ * personne ne savait pas que l'application se lit en anglais. `vers` y mène.
+ * Sur une fiche ouverte par un lien, l'en-tête est hors écran : la fiche a son
+ * propre bouton (S788), pour un navigateur qui n'est pas en français (Emma).
+ */
+export function ligneEnAnglais(vers: string, uneFiche = false): string {
+  return `<p class="aide" lang="en">This page is in French. ${lien(vers, 'Open it in the app')}, then choose ${uneFiche ? '“Read this in English”, or ' : ''}“English” (or “EN”) at the top of the screen.</p>`
+}
+
 /** « Acheter et consommer sur place », en minuscule dans une phrase. */
 const enPhrase = (texte: string) => texte.charAt(0).toLowerCase() + texte.slice(1)
 
@@ -320,6 +332,7 @@ export function pageDeBrasserie(fiche: Brasserie, id: string, le: Date = new Dat
   }
   parties.push(
     `<p><a class="bouton" href="${echapper(lienVersLApplication(racine, b.n))}">Ouvrir dans l’application</a></p>`,
+    ligneEnAnglais(lienVersLApplication(racine, b.n), true),
     // Fermée : l'application ne dit plus son état d'ouverture (S424).
     // Sans horaires, elle ne le dit pas non plus (S791).
     actif
