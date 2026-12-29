@@ -18,10 +18,12 @@ test('« Lille » tapé dans la recherche : un geste pour en partir (CA2, CA5)',
   const demandes: string[] = []
   page.on('request', (r) => demandes.push(r.url()))
   await page.getByTestId('recherche').fill('Lille')
+  // La liste ouverte retire le bouton (S765) : la fermer d'abord, sans
+  // supposer lequel des deux arrive en premier (§6ter).
+  await fermerLaListe(page)
   // Les fiches du Nord arrivent avec la suite (S294) : le bouton les attend.
   const bouton = page.getByTestId('partir-de')
   await expect(bouton).toHaveText('Partir de Lille (59)')
-  await fermerLaListe(page)
   const avant = demandes.length
   await bouton.click()
   await expect(page.getByTestId('depart').locator('.groupe-titre')).toContainText('Point de départ : Lille (59)')
