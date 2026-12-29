@@ -595,6 +595,17 @@ describe('S426 (#429) : des horaires qui valent jusqu’à une date', () => {
     // Samedi 26/12/2026, 23 h : jeudi 31 à 18 h, dernier jour de la grille.
     expect(prochaineOuverture(h, a('2026-12-26T22:00:00Z'))).toMatchObject({ etat: 'connue', jour: 'jeu', dansJours: 5 })
   })
+
+  it('S774 CA5 : la ligne de la liste ne promet rien après le dernier jour, à la minute comme pour samedi', () => {
+    const b = { horaires: h, d: '51' }
+    // Jeudi 31/12/2026, 22 h à Paris : sans date, « ouvre demain à 18 h ».
+    const soir = a('2026-12-31T21:00:00Z')
+    expect(etatDeLaLigne({ ...b, horaires: [accueil] as unknown as Horaires }, soir)).toContain('ouvre')
+    expect(etatDeLaLigne(b, soir)).not.toContain('ouvre')
+    const samedi = { quand: 'sam', jour: { cle: 'sam', mmjj: '01-02', annee: 2027 } } as const
+    expect(etatDeLaLigne({ ...b, horaires: [accueil] as unknown as Horaires }, soir, samedi)).toContain('Samedi')
+    expect(etatDeLaLigne(b, soir, samedi)).toBeUndefined()
+  })
 })
 
 describe('S427 (#432) : la fin de la grille dite le dernier soir, la vente quand l’accueil a expiré', () => {

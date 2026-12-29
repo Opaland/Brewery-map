@@ -204,7 +204,8 @@ describe('S426 (#429) : le tableau dit jusqu’à quand valent les horaires', ()
 
   it('avant la date, le jour même, puis le lendemain ; sans date, la phrase d’avant', () => {
     expect(validite(avecDate, '2026-12-16T10:00:00Z')).toBe('D’après la source, ils valent jusqu’au 31 décembre 2026.')
-    expect(validite(avecDate, '2026-12-31T22:30:00Z')).toBe('D’après la source, ils valent jusqu’au 31 décembre 2026.')
+    // Dans la dernière semaine, la date passe au-dessus du tableau (S774).
+    expect(validite(avecDate, '2026-12-31T22:30:00Z')).toBeUndefined()
     expect(validite(avecDate, '2026-12-31T23:30:00Z')).toBe('La source les donnait jusqu’au 31 décembre 2026 : ils ne valent peut-être plus.')
     expect(validite(complete, '2027-01-02T10:00:00Z')).toBe('Ils peuvent avoir changé depuis : la source ne dit pas jusqu’à quand ils valent.')
   })

@@ -21,8 +21,8 @@ consultable hors connexion.
   affichées « À confirmer », sur une liste et une carte.
 - **Partir de n'importe où** : « Autour de moi », ou une commune tapée parmi
   les 34 968 communes de France ; les distances se comptent depuis là.
-- **Un seul champ « Où ? Quoi ? »** : une commune, un département (nom ou
-  numéro) ou une brasserie.
+- **Un seul champ « Où ? Quoi ? »** : une commune, un département (nom,
+  numéro ou code postal), une région ou une brasserie.
 - **Filtrer** par distance, par ce qu'on peut y faire, par type de bière ;
   un nom cherché l'est à toute distance.
 - **Une fiche par brasserie** : ce que dit la source et avec quelle

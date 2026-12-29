@@ -33,6 +33,8 @@ export function texteDuCompte(
   videParTexte = false,
   accueilSeul = false,
   autresFiltres = false,
+  /** Un département ou une région tapés se proposent au-dessus, et rien d'autre ne répond. */
+  departementPropose = false,
 ): string {
   // Toutes catégories décochées : c'est la seule cause, la dire (revue
   // globale du 19/10, A6 : « aucune brasserie à moins de 30 km » trompait).
@@ -116,6 +118,8 @@ export function texteDuCompte(
         dep: libelleDepartement(departement),
       })
     }
+    // « Aucune brasserie ne correspond » sous les départements bretons : laquelle croire ? (Marie, S765, S773)
+    if (n === 0 && departementPropose) return t('Choisissez un département pour voir ses brasseries.')
     if (n === 0) return partout || origine === undefined ? t('Aucune brasserie ne correspond.') : t('Aucune brasserie {ou}.', { ou })
     return n > 1 ? t('{n} brasseries {ou}', { n, ou }) : t('{n} brasserie {ou}', { n, ou })
   }

@@ -24,9 +24,12 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 - S769 : le point de La Rainette (Chazelles), où l'on ne brasse plus, retiré de la carte (#558).
 - S766 : une brasserie de plus en Corrèze (Petit Monde, Bassignac-le-Bas).
 - S765 : un seul champ « Où ? Quoi ? » propose les villes, les départements et les brasseries (#344).
+- S773 : une région tapée (« Bretagne », « ipa en Alsace ») propose ses départements, un code postal le sien (#578).
+- S774 : la fin proche des horaires se lit aussi au-dessus de leur tableau (#552).
 
 #### Nouveauté bug
 
+- S773 : « st etienne 42 » ou « Lyon 69003 » montrent les brasseries de la commune, au lieu d'une liste vide (#578).
 - S772 : « st etienne » se cherche comme « saint etienne » (#586) ; un type de bière sans résultat dans le département tapé, ou choisi à l'accueil, est retiré, et l'écran le dit (#577) ; le bloc du départ suit la couche OpenStreetMap (#585) ; la liste des favoris cachés finit en anglais (#584).
 
 ### Moteur

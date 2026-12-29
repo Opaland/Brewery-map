@@ -3999,3 +3999,11 @@ Cédric : « Oui, avec leur page comme source ». `campagne.ts relancer` lit `cu
 Backlog autonome, premier de trois passages demandés par Cédric. « St etienne » ouvre la recherche à toute la France comme « saint etienne » : une seule règle reconnaît une commune (`communeDeBrasseries`, celle de `nomExact`). Un type de bière qui ne montre rien dans le département tapé, ou choisi à l'accueil, tombe, et l'écran le dit. Le bloc du départ lit le département qui filtre, pas le choix brut. La liste des favoris cachés finit par « and 2 more » en anglais.
 
 Revue adverse : le type tombait à tort avant l'arrivée de toutes les fiches (corrigé, avec son test) ; « Voir ses brasseries » de l'accueil avait le même trou (corrigé). Marie : « st etienne 42 » propose la ville mais vide la liste, repris par #578. Restent en issue : le lien `?dep=` avec un type gardé, et l'annonce hors de l'écran quand les filtres sont ouverts.
+
+## S773 — Une région, un code postal, « st etienne 42 » *(29/12, #578)*
+
+Backlog autonome, deuxième passage. « Bretagne » ou « ipa en Bretagne » proposent les départements de la région qui ont des brasseries ; « 69003 » propose le Rhône ; « st etienne 42 » montre les brasseries de la commune, « brasserie » devant ou non. Pas de filtre par région (piste écartée dans la story). Le compte dit « Choisissez un département pour voir ses brasseries. » quand seul un département répond, le reste noté par S765. Marie et la revue adverse ont trouvé quatre défauts moyens, corrigés avec leurs tests.
+
+## S774 — La fin proche des horaires se lit dans leur tableau *(29/12, #552)*
+
+« Ces horaires s'arrêtent le 31 décembre 2026. » passe au-dessus du tableau dans les sept derniers jours. La ligne de la liste ne change pas : son état tient déjà compte de la date. Reste de #552 : la fermeture d'hiver de L'Amalthée, une ligne de `data/`, dont la page est à relire.
