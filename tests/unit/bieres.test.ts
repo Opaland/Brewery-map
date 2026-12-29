@@ -3,7 +3,7 @@ import { ORDRE_CATEGORIES } from '../../src/core/categories'
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { compterTypes, lienDeBiere, TYPES_BIERE } from '../../src/core/bieres'
-import { typeCherche } from '../../src/core/styles-de-biere'
+import { typesCherches } from '../../src/core/styles-de-biere'
 import { BRIGNAIS } from '../../src/core/distance'
 import { rechercher } from '../../src/core/recherche'
 import { typeChercheSchema, type Brasserie } from '../../src/core/schema'
@@ -100,7 +100,7 @@ describe('rechercher par type', () => {
 })
 
 describe('S609 (#50) : le style que le libellé d’une bière « autre » nomme', () => {
-  const de = (libelle: string) => typeCherche({ type: 'autre', libelle })
+  const de = (libelle: string) => typesCherches({ type: 'autre', libelle }).join()
   it.each([
     ['Triple', 'triple'],
     ['La Belgian Tripel', 'triple'],
@@ -137,8 +137,34 @@ describe('S609 (#50) : le style que le libellé d’une bière « autre » nomme
     },
   )
 
-  it('le type dit par la source l’emporte sur le libellé', () => {
-    expect(typeCherche({ type: 'blonde', libelle: 'Triple' })).toBe('blonde')
+  // S793 (#608) : le type de la source, et le style du filtre que le libellé nomme.
+  it.each([
+    ['blonde', 'Lancelot Triple', ['blonde', 'triple']],
+    ['brune', 'Crat’R Triple Brune', ['brune', 'triple']],
+    ['blonde', 'La Pale Ale', ['blonde', 'pale-ale']],
+    ['ambree', 'Saison', ['ambree', 'saison']],
+    ['blonde', 'Meduz Triple Grain', ['blonde']],
+    ['blonde', 'La belle saison', ['blonde']],
+    ['ambree', 'La Saison des Amours', ['ambree']],
+    ['ipa', 'Triple IPA', ['ipa']],
+    // Une couleur nommée n'ajoute rien : seuls les trois styles du filtre.
+    ['lager', 'Atlantic Blonde', ['lager']],
+  ] as const)('« %s », « %s » → %j', (type, libelle, types) => {
+    expect(typesCherches({ type, libelle })).toEqual(types)
+  })
+
+  it('sans libellé, le type de la source seul', () => {
+    expect(typesCherches({ type: 'blonde' })).toEqual(['blonde'])
+  })
+
+  it('une blonde nommée « Triple » : comptée et trouvée sous les deux, une fois chacun', () => {
+    const b = avecBieres('A', [{ type: 'blonde', libelle: 'La Triple' }, { type: 'blonde', libelle: 'Triple' }])
+    const criteres = { origine: BRIGNAIS, rayonKm: 100, texte: '', categories: ORDRE_CATEGORIES }
+    for (const type of ['blonde', 'triple'] as const) {
+      expect(compterTypes([b]).get(type)).toBe(1)
+      expect(rechercher([b], { ...criteres, type })).toHaveLength(1)
+    }
+    expect(rechercher([b], { ...criteres, type: 'saison' })).toHaveLength(0)
   })
 
   it('le compte du filtre et la recherche lisent la même règle', () => {

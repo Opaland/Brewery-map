@@ -69,8 +69,8 @@ Amateur de bière. Filtre par type et veut la page de la bière.
 « non référencé ».
 
 *Constats du 29/12/2026.* 537 fiches sur 985 ont des bières (aucune le 15/10).
-Cinq pages d'accueil passent pour la page d'une bière (#607), et le filtre
-« Triple » manque celles que la source dit blondes (#608).
+Cinq pages d'accueil passent pour la page d'une bière (#607). Le filtre
+« Triple » trouve aussi celles que la source dit blondes (S793, #608).
 
 ## Léa — juge S8 (plan v2)
 

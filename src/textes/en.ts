@@ -274,6 +274,7 @@ export const EN: Readonly<Record<string, string>> = {
   "{n} départements.": "{n} departments.",
   "« Sous réserve » ne s’affiche plus quand la remarque ne fait que nommer le bar ou la boutique.": "“Subject to the note” no longer shows when the note only names the bar or the shop.",
   "1 brasserie de plus en Corrèze, d’après son site.": "1 more brewery in Corrèze, from its own website.",
+  'Les filtres « Triple », « Pale ale » et « Saison » trouvent plus de bières : une blonde nommée « Triple » est sous les deux.': 'The “Triple”, “Pale ale” and “Saison” filters find more beers: a blonde called “Triple” is under both.',
   '2 brasseries de plus à Paris et 2 dans le Territoire de Belfort, d’après leur site ou l’office de tourisme.': '2 more breweries in Paris and 2 in the Territoire de Belfort, from their website or the tourist office.',
   'Reprendre une sauvegarde réunit vos notes au lieu d’en écarter une, et dit ce qui a changé.': 'Restoring a backup merges your notes instead of dropping one, and says what changed.',
   'La page web de chaque brasserie dit ce qui n’est pas sûr, et permet de signaler une erreur.': 'Each brewery’s web page says what is not certain, and lets you report a mistake.',

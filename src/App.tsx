@@ -71,7 +71,6 @@ import { ecranDeLEtat, etatDEcran, etatDeFiche, etatDeVue, ficheDeLEtat, vueDeLE
 import { entreesDuCarnet } from './core/carnet'
 import { communeCommencePar, communeDeBrasseries, DEBUTS_VAGUES, nomExact, type CommuneFrance, type CommuneIndexee } from './core/communes'
 import { communesDeFrance } from './communesFrance'
-import { lienTournee, ordonnerTournee } from './core/tournee'
 import { distanceKm, formaterDistance } from './core/distance'
 import { lienAjout } from './core/signalement'
 import type { Brasserie, Categorie } from './core/schema'
@@ -986,22 +985,6 @@ export function App({
     () => (suite.etat === 'pret' ? fichesEnActivite(toutes).filter((b) => ensembleFavoris.has(b.n)) : []),
     [toutes, ensembleFavoris, suite.etat],
   )
-  const tournee = useMemo(() => {
-    const etapes = fichesFavorites
-    // Sans départ (S488), pas de tournée : « de proche en proche depuis
-    // votre départ » partirait d'un point que la personne n'a pas choisi.
-    const ordre = depart === undefined ? [] : ordonnerTournee(etapes, depart)
-    return {
-      etapes: ordre.map((b) => b.n),
-      // Pour l'image à partager (S34) : nom et commune, rien du départ.
-      image: ordre.map((b) => ({ nom: b.n, commune: b.c, departement: b.d })),
-      lien: lienTournee(ordre),
-      // Pour le fichier GPX et les jours communs (S407).
-      fiches: ordre,
-      total: etapes.length,
-      sansDepart: depart === undefined,
-    }
-  }, [fichesFavorites, depart])
   const partout = rechercherPartout({ texte, ...(departement === undefined ? {} : { departement }), ...(carnet === undefined ? {} : { carnet }) })
   // Ajusté au rendu (motif React « état dérivé »), une fois par commune
   // choisie : la liste vide ne se peint pas (S783).
@@ -1498,7 +1481,7 @@ export function App({
             versionFuture: stockage.versionFuture,
             montre: accueil ? carnetDeplie : !cache('carnet'),
             onEffacer: toutEffacer,
-            tournee,
+            depart,
             fichesFavorites,
           }}
           sauvegarde={{

@@ -40,6 +40,26 @@ export function ordonnerTournee(etapes: readonly Brasserie[], depart: Point): Br
   return ordre
 }
 
+/**
+ * Ce que l'écran dit et remet de la tournée. Appelé par le carnet, chargé à
+ * part : le premier écran n'en porte rien (S793, son budget était dépassé).
+ */
+export function preparerTournee(favoris: readonly Brasserie[], depart: Point | undefined) {
+  // Sans départ (S488), pas de tournée : « de proche en proche depuis
+  // votre départ » partirait d'un point que la personne n'a pas choisi.
+  const ordre = depart === undefined ? [] : ordonnerTournee(favoris, depart)
+  return {
+    etapes: ordre.map((b) => b.n),
+    // Pour l'image à partager (S34) : nom et commune, rien du départ.
+    image: ordre.map((b) => ({ nom: b.n, commune: b.c, departement: b.d })),
+    lien: lienTournee(ordre),
+    // Pour le fichier GPX et les jours communs (S407).
+    fiches: ordre,
+    total: favoris.length,
+    sansDepart: depart === undefined,
+  }
+}
+
 function lieu(b: Brasserie): string {
   const d = destination(b)
   return d.mode === 'adresse' ? d.adresse : `${String(d.lat)},${String(d.lon)}`

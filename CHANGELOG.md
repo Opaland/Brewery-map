@@ -20,6 +20,7 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 
 #### Nouveauté feature
 
+- S793 : les filtres « Triple », « Pale ale » et « Saison » trouvent aussi les bières que leur source range par couleur (#608).
 - S792 : version 1.3.0, avec ses trois points ; quatre brasseries de plus, à Paris, Belfort et Lepuix (#308, #400).
 - S791 : les pages de brasserie disent ce qui n'est pas sûr ou pas connu, et permettent de signaler une erreur (#604).
 - S786 : du 24 décembre au 3 janvier, une phrase au-dessus des ouvertes conseille d’appeler avant (#614).

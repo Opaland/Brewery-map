@@ -4085,3 +4085,7 @@ Les pages disent la confiance, les horaires et l'accès inconnus, et où mènent
 ## S792 — Version 1.3.0, et quatre brasseries *(29/12, #308, #400)*
 
 Relances 90-r2 et 75-r3 : Microbrasserie & compagnie (Belfort), Brasserie des Belles Filles (Lepuix), Brasserie de la Goutte d'Or et Paname Brewing Company (Paris). Kintsugi reste à relancer. Le point OpenStreetMap de Paname à Pantin, son ancien site de production, quitte la carte. Notes : `docs/releases/v1.3.0.md`.
+
+## S793 — « Triple », « Pale ale » et « Saison » trouvent aussi les bières rangées par leur couleur *(29/12, #608)*
+
+Cédric : « Oui, sous les deux ». `typesCherches` rend le type de la source et le style du filtre que le libellé nomme. « Triple Grain », « La belle saison » et « La Saison des Amours » n'y entrent pas : ce sont des noms, lus en relevant les bières concernées.
