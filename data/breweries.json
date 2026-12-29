@@ -52967,5 +52967,55 @@
    "source": "https://www.brasseriegeorgette.com/",
    "verifieLe": "2026-12-28"
   }
+ },
+ {
+  "id": "19-bassignac-le-bas-brasserie-petit-monde",
+  "n": "Brasserie Petit Monde",
+  "c": "Bassignac-le-Bas",
+  "d": "19",
+  "lat": 45.01196,
+  "lon": 1.87489,
+  "km": 236.8,
+  "cat": 0,
+  "conf": "",
+  "note": "Le site annonce des livraisons et des fûts pour la pression ; les pages lues ne disent pas si l'on peut acheter ou boire à la brasserie.",
+  "addr": "10 Brette, 19430 Bassignac-le-Bas",
+  "src": "https://brasseriepetitmonde.fr/",
+  "coordPrecision": "address",
+  "beers": [
+   {
+    "type": "blonde",
+    "url": "https://brasseriepetitmonde.fr/"
+   },
+   {
+    "type": "ambree",
+    "url": "https://brasseriepetitmonde.fr/"
+   },
+   {
+    "type": "blanche",
+    "url": "https://brasseriepetitmonde.fr/"
+   },
+   {
+    "type": "ipa",
+    "url": "https://brasseriepetitmonde.fr/"
+   },
+   {
+    "type": "autre",
+    "libelle": "Bière noire de style irlandais",
+    "url": "https://brasseriepetitmonde.fr/"
+   },
+   {
+    "type": "autre",
+    "libelle": "Bière forte d’inspiration belge",
+    "url": "https://brasseriepetitmonde.fr/"
+   }
+  ],
+  "verifieLe": "2026-12-29",
+  "contact": {
+   "tel": "06 08 63 47 47",
+   "site": "https://brasseriepetitmonde.fr",
+   "source": "https://www.origine.correze.fr/brasserie-petit-monde",
+   "verifieLe": "2026-12-29"
+  }
  }
 ]

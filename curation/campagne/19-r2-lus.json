@@ -1,0 +1,47 @@
+[
+ {
+  "cle": "sirene:933952731",
+  "n": "Brasserie Petit Monde",
+  "c": "Bassignac-le-Bas",
+  "adresse": "10 Brette, 19430 Bassignac-le-Bas",
+  "cat": 0,
+  "conf": "",
+  "note": "Le site annonce des livraisons et des fûts pour la pression ; les pages lues ne disent pas si l'on peut acheter ou boire à la brasserie.",
+  "src": "https://brasseriepetitmonde.fr/",
+  "extrait": "Bières et boissons du pays d'Argentat et des Xaintries",
+  "beers": [
+   {
+    "type": "blonde",
+    "url": "https://brasseriepetitmonde.fr/"
+   },
+   {
+    "type": "ambree",
+    "url": "https://brasseriepetitmonde.fr/"
+   },
+   {
+    "type": "blanche",
+    "url": "https://brasseriepetitmonde.fr/"
+   },
+   {
+    "type": "ipa",
+    "url": "https://brasseriepetitmonde.fr/"
+   },
+   {
+    "type": "autre",
+    "libelle": "Bière noire de style irlandais",
+    "url": "https://brasseriepetitmonde.fr/"
+   },
+   {
+    "type": "autre",
+    "libelle": "Bière forte d’inspiration belge",
+    "url": "https://brasseriepetitmonde.fr/"
+   }
+  ],
+  "choix": "Catégorie 0 : la livraison n'est pas une vente sur place, et aucune page lue ne dit qu'on n'y vend rien. Seul numéro lu : un portable, publié par la brasserie (lien d'appel de son site) ; écrit en clair sur la page Origine Corrèze, source du contact. « Chez votre distributeur » désigne un grossiste, pas un lieu de la brasserie. Types de bières lus sur l'accueil du site.",
+  "contact": {
+   "tel": "06 08 63 47 47",
+   "site": "https://brasseriepetitmonde.fr",
+   "source": "https://www.origine.correze.fr/brasserie-petit-monde"
+  }
+ }
+]
