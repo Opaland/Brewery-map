@@ -29,7 +29,7 @@ import { estDeOsm, noteCitee, noteDeFiche, siteOsm } from './core/osm-france'
 import { lienDeFiche } from './core/partage'
 import { NOTE_MAX } from './core/preferences'
 import type { Brasserie } from './core/schema'
-import { lienSignalement, SANS_COMPTE, SUITE_SIGNALEMENT } from './core/signalement'
+import { lienSignalement, mentionSignalement } from './core/signalement'
 import { rechercheUntappd } from './core/untappd'
 import { Bieres } from './Bieres'
 import { Contact } from './Contact'
@@ -38,14 +38,6 @@ import { Cuisine } from './Cuisine'
 import { EnBref } from './EnBref'
 import { Horaires } from './Horaires'
 import { YAller } from './YAller'
-
-/**
- * Ce qu'un signalement implique, dit avant le geste (S10), dans la langue de
- * l'interface (S49). Le lien n'emporte que la fiche, déjà publique ;
- * `noreferrer` : GitHub ne reçoit pas l'adresse de la page d'où l'on vient.
- */
-const aideSignalement = () =>
-  `${t('Ouvre GitHub dans un nouvel onglet, avec la fiche déjà recopiée. Il faut un compte GitHub (gratuit).')} ${t(SANS_COMPTE)} ${t('Votre signalement sera public, sous votre nom de compte. Seule la fiche est transmise : ni votre position, ni vos favoris.')} ${t(SUITE_SIGNALEMENT)}`
 
 /** À combien de caractères de la fin la note prévient (S670) : une demi-phrase, au jugé. */
 const NOTE_PREVIENT = 50
@@ -585,7 +577,7 @@ export function Fiche({
           <LienExterne href={lienSignalement(brasserie)}>
             {t('Signaler une erreur sur cette fiche')}
           </LienExterne>
-          <span className="fiche-aide">{aideSignalement()}</span>
+          <span className="fiche-aide">{mentionSignalement(true)}</span>
           {/* Corrigée ici seulement, l'erreur reviendrait à la lecture
               suivante (S560, #292). */}
           {(brasserie.src !== '' || brasserie.fermee !== undefined) && !estDeOsm(brasserie) && (

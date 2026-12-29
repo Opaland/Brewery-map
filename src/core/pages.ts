@@ -1,14 +1,16 @@
-import { phraseAcces } from './acces'
+import { phraseAcces, phraseAccesInconnu } from './acces'
 import { enActivite } from './activite'
-import { TYPES_BIERE, typeADire } from './bieres'
+import { liensDesBieres, mentionDuLien, phraseDuCatalogue, TYPES_BIERE, typeADire } from './bieres'
 import { CATEGORIES } from './categories'
 import { NOMS_DEPARTEMENTS } from './departements'
 import { POLITIQUE_DES_PAGES, identifiantDAdresse } from './adresse-de-page'
-import { adresseDeRue, hoteDeSource, origineDuNumero, lienTelephone } from './fiche'
+import { aDesHoraires } from './fermetures'
+import { adresseDeRue, ceQuiManque, hoteDeSource, origineDuNumero, lienTelephone, phraseConfiance, phraseDuManque } from './fiche'
 import { JOURS, phraseFermeture, sansGrillesPassees, type Bloc, type CleJour } from './horaires'
 import { MENTION_SANITAIRE } from './registre-evin'
 import { estLienWeb } from './lien'
 import type { Brasserie } from './schema'
+import { lienSignalement, mentionSignalement } from './signalement'
 
 /**
  * Les pages de brasserie (S411, #380) : une par fiche, écrites au build
@@ -20,7 +22,8 @@ import type { Brasserie } from './schema'
  * cherche, où l'on voit « ouvert maintenant » et où l'on tient son carnet.
  *
  * Pages en français seulement : les fiches sont des citations de leurs
- * sources (`src/i18n.ts`). Rien ici ne passe par `t()`.
+ * sources (`src/i18n.ts`). Rien ici ne passe par `t()`, sauf les phrases
+ * partagées avec la fiche (S791), que le build lit en français.
  */
 
 /** L'adresse publique de l'application ; `index.html` la porte aussi (`og:url`), un test les tient d'accord. */
@@ -93,11 +96,19 @@ function blocEnHtml(bloc: Bloc): string {
   return `${remarque}<table><caption>${titre}${echapper(periode)}</caption><tbody>${lignes}</tbody></table><p class="aide">${lus} ${validite}</p>`
 }
 
-function biereEnHtml(b: Brasserie['beers'][number]): string {
-  const type = TYPES_BIERE.find((x) => x.type === b.type)?.libelle ?? b.type
-  const nom = b.libelle ?? type
-  const texte = b.libelle !== undefined && typeADire(b) ? `${nom} (${type})` : nom
-  return `<li>${b.url === undefined ? echapper(texte) : lienSortant(b.url, texte)}</li>`
+/** Les bières, et où mène chaque lien, dans les mots de la fiche (`src/Bieres.tsx`, S791). */
+function bieresEnHtml(b: Brasserie): string {
+  const { liens, catalogue } = liensDesBieres(b)
+  const lignes = b.beers.map((biere, i) => {
+    const type = TYPES_BIERE.find((x) => x.type === biere.type)?.libelle ?? biere.type
+    const nom = biere.libelle ?? type
+    const texte = biere.libelle !== undefined && typeADire(biere) ? `${nom} (${type})` : nom
+    if (catalogue !== undefined) return `<li>${echapper(texte)}</li>`
+    const lien = liens[i] ?? null
+    if (lien === null) return `<li>${echapper(texte)} <span class="aide">${echapper(mentionDuLien(lien))}</span></li>`
+    return `<li>${lienSortant(lien.url, `${texte}${mentionDuLien(lien)}`)}</li>`
+  })
+  return `${catalogue === undefined ? '' : `<p>${lienSortant(catalogue, phraseDuCatalogue(catalogue))}</p>`}<ul>${lignes.join('')}</ul>`
 }
 
 const JOUR_SCHEMA: Readonly<Record<CleJour, string>> = {
@@ -228,7 +239,7 @@ ${corps}
 <footer>
 <p>${lien(`${racine}departements/`, 'Toutes les brasseries, par département')} · ${lien(racine, 'Ouvrir l’application')} · ${lien(`${racine}couverture/`, 'Ce que la carte sait')} · ${lien(`${racine}donnees/`, 'Données ouvertes')} · ${lien(`${racine}nouveautes/`, 'Nouveautés')}</p>
 <p>Mousse de Poche dit, quand une source l’établit, si l’on peut acheter ou boire sur place dans une brasserie artisanale, et cite cette source. Sans compte, sans traceur.</p>
-<p>Ce qui n’est pas établi est marqué « À confirmer ». Une erreur ? Ouvrez la fiche dans l’application : elle dit comment la signaler. ${lien('https://github.com/Opaland/Brewery-map', 'Code source')}</p>
+<p>Ce qui n’est pas établi est marqué « À confirmer ». Une erreur ? Elle se signale depuis la page de la brasserie, ou depuis sa fiche dans l’application. ${lien('https://github.com/Opaland/Brewery-map', 'Code source')}</p>
 <p class="mention">${echapper(MENTION_SANITAIRE)}</p>
 </footer>
 </body>
@@ -266,6 +277,8 @@ function descriptionDe(b: Brasserie): string {
   const lieu = `${b.c} (${b.d})`
   if (!enActivite(b)) return `${b.n}, brasserie à ${lieu} : fermée, d’après sa source.`
   if (b.cat === 0) return `${b.n}, brasserie à ${lieu} : ce qu’on peut y faire reste à confirmer.`
+  // Un moteur ne montre que cette phrase : la réserve de la fiche y tient aussi (S791, Nora).
+  if (b.conf === 'faible') return `${b.n}, brasserie à ${lieu} : ${enPhrase(CATEGORIES[b.cat])}, probable mais pas établi par sa source.`
   // Une catégorie affirmée a toujours une source (`brasserieSchema`) ; sa date, pas toujours.
   return `${b.n}, brasserie à ${lieu} : ${enPhrase(CATEGORIES[b.cat])}, d’après sa source.`
 }
@@ -303,15 +316,19 @@ export function pageDeBrasserie(fiche: Brasserie, id: string, le: Date = new Dat
   } else if (b.cat === 0) {
     parties.push(`<p class="etat">${pastilleDeCategorie(0)}<strong>${CATEGORIES[0]}</strong> : ce qu’on peut y faire n’est pas encore établi.</p>`, `<p><strong>Pourquoi :</strong> ${echapper(b.note)}</p>`)
   } else {
-    parties.push(`<p class="etat">${pastilleDeCategorie(b.cat)}Ce qu’on peut y faire : <strong>${CATEGORIES[b.cat]}</strong></p>`)
+    parties.push(`<p class="etat">${pastilleDeCategorie(b.cat)}Ce qu’on peut y faire : <strong>${CATEGORIES[b.cat]}</strong></p>`, `<p class="aide">${echapper(phraseConfiance(b))}</p>`)
   }
   parties.push(
     `<p><a class="bouton" href="${echapper(lienVersLApplication(racine, b.n))}">Ouvrir dans l’application</a></p>`,
     // Fermée : l'application ne dit plus son état d'ouverture (S424).
+    // Sans horaires, elle ne le dit pas non plus (S791).
     actif
-      ? '<p class="aide">Dans l’application : la carte, « ouvert maintenant », l’itinéraire et votre carnet.</p>'
+      ? `<p class="aide">Dans l’application : la carte, ${aDesHoraires(b) ? '« ouvert maintenant », ' : ''}l’itinéraire et votre carnet.</p>`
       : '<p class="aide">Dans l’application : la carte et votre carnet.</p>',
   )
+  // Ce que la fiche ne sait pas, dit une fois, dans ses mots (S791) ; vide pour une fermée.
+  const manque = phraseDuManque(ceQuiManque(b))
+  if (manque !== '') parties.push(`<p>${echapper(manque)}</p>`)
   if (b.cat !== 0) parties.push('<h2>Ce que dit la source</h2>', `<p>${echapper(b.note)}</p>`)
   // Fermée et « À confirmer » : la note n'est pas une raison d'attendre, mais elle reste dite.
   else if (!actif) parties.push('<h2>Ce que dit la fiche</h2>', `<p>${echapper(b.note)}</p>`)
@@ -324,6 +341,8 @@ export function pageDeBrasserie(fiche: Brasserie, id: string, le: Date = new Dat
       `<p>${echapper(phraseAcces(b.acces))}</p><p class="aide">D’après ${lienSortant(b.acces.source, 'acceslibre')}, lu le ${dateEnMots(b.acces.verifieLe)}. Nous ne savons pas qui l’a relevé, et ne l’avons pas vérifié sur place : en cas de doute, demandez à la brasserie.</p>`,
     )
   }
+  const accesInconnu = phraseAccesInconnu(b)
+  if (accesInconnu !== '') parties.push(`<p>${echapper(accesInconnu)}</p>`)
   if (actif && b.horaires !== undefined) parties.push('<h2>Horaires</h2>', ...b.horaires.map(blocEnHtml))
   if (actif && b.cuisine !== undefined) {
     parties.push(
@@ -331,7 +350,7 @@ export function pageDeBrasserie(fiche: Brasserie, id: string, le: Date = new Dat
       `<p>« ${echapper(b.cuisine.extrait)} »</p><p class="aide">D’après ${lienSortant(b.cuisine.source, hoteDeSource(b.cuisine.source) ?? b.cuisine.source)}, lu le ${dateEnMots(b.cuisine.verifieLe)}.</p>`,
     )
   }
-  if (b.beers.length > 0) parties.push('<h2>Bières</h2>', `<ul>${b.beers.map(biereEnHtml).join('')}</ul>`)
+  if (b.beers.length > 0) parties.push('<h2>Bières</h2>', bieresEnHtml(b))
   const hote = hoteDeSource(b.src)
   const quand = b.verifieLe === undefined ? '' : ` le ${dateEnMots(b.verifieLe)}`
   parties.push(
@@ -341,7 +360,10 @@ export function pageDeBrasserie(fiche: Brasserie, id: string, le: Date = new Dat
       : b.fermee !== undefined
         ? `<p>Sa fermeture est lue sur ${lienSortant(b.fermee.source, hoteDeSource(b.fermee.source) ?? b.fermee.source)} ; aucune autre source n’a été lue.</p>`
         : '<p>Aucune source n’a encore été lue pour cette brasserie.</p>',
-    `<p>Une erreur, ou c’est votre brasserie ? ${lien(lienVersLApplication(racine, b.n), 'Ouvrez la fiche dans l’application')} : elle dit comment la signaler ou la compléter.</p>`,
+    // L'issue préremplie de la fiche (S791) ; `noreferrer` : GitHub ne reçoit pas l'adresse de cette page.
+    '<h2>Une erreur, ou c’est votre brasserie&nbsp;?</h2>',
+    `<p class="signaler">${lien(lienSignalement(fiche), 'Signaler une erreur sur cette fiche', ' rel="noopener noreferrer nofollow"')}</p>`,
+    `<p class="aide">${echapper(mentionSignalement(false))}</p>`,
   )
   return gabaritDePage({
     chemin,

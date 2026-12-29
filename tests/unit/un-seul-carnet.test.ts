@@ -14,10 +14,11 @@ const textes = Object.entries(EN)
  * interdites laissait passer les autres (revue adverse S561).
  */
 const RELUS = [
+  'Reprendre une sauvegarde du carnet ne perd plus de note, et dit ce qui a changé.',
   'Mon carnet, une sauvegarde',
   'Votre carnet n’a pas pu se charger (connexion, ou nouvelle version publiée) : rechargez la page.',
-  'Votre carnet garde une visite ou une note sur une brasserie qui n’est plus dans l’application (renommée ou retirée) : {liste}. Elles ne s’affichent plus nulle part.',
-  'Votre carnet garde des visites ou des notes sur {n} brasseries qui ne sont plus dans l’application (renommées ou retirées) : {liste}. Elles ne s’affichent plus nulle part.',
+  'Votre carnet garde une visite ou une note sur une brasserie qui n’est plus dans l’application (renommée ou retirée). Elle ne s’affiche plus qu’ici :',
+  'Votre carnet garde des visites ou des notes sur {n} brasseries qui ne sont plus dans l’application (renommées ou retirées). Elles ne s’affichent plus qu’ici :',
   'Mon carnet',
   'Votre carnet est vide. Ouvrez une brasserie de la liste, puis « Favori », « J’y suis allé·e » ou écrivez une note : elle apparaîtra ici.',
   'Votre carnet arrive avec les fiches…',
@@ -32,6 +33,8 @@ const RELUS = [
   'Un favori est fermé : {nom}. Il ne paraît plus dans la liste autour du départ ni dans la tournée. Sa fiche s’ouvre depuis « Mon carnet ».',
   '{n} favoris sont fermés : {liste}. Ils ne paraissent plus dans la liste autour du départ ni dans la tournée. Leurs fiches s’ouvrent depuis « Mon carnet ».',
   'Vos favoris, vos visites et vos notes sont dans « Mon carnet ».',
+  // S790 : changer de téléphone, dans l'aide.
+  'Vous changez de téléphone ? Dans « Mon carnet », dépliez « Gardés sur cet appareil seulement » : enregistrez une sauvegarde, envoyez-vous ce fichier, puis ouvrez-le au même endroit sur l’autre téléphone.',
   'Vos favoris, vos visites (le nom et le jour, rien d’autre), vos notes et vos réglages (distance, départ, filtres, apparence, langue) sont gardés sur cet appareil seulement, quand le navigateur le permet. L’application ne les envoie à personne. Pour « Autour de moi », seul ce choix est gardé, jamais la position : elle se redemande au retour, sans fenêtre si le navigateur l’a déjà permise. Le fond de carte déjà vu est gardé aussi, pour servir sans connexion. « Mon carnet » permet de tout effacer.',
 ]
 

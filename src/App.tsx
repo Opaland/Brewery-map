@@ -520,7 +520,7 @@ export function App({
     const texte = JSON.stringify(garde)
     if (texte === dejaGarde.current) return
     dejaGarde.current = texte
-    stockage.garder(garde)
+    void stockage.garder(garde)
   }, [stockage, garde])
 
   // Le carnet passe d'un onglet à l'autre (S24, S35 ; crochet sorti en S237).
@@ -1267,9 +1267,12 @@ export function App({
   const retirerOrphelins = () => {
     setFavoris((avant) => avant.filter((f) => nomsConnus.has(f)))
   }
-  const retirerCarnetOrphelins = () => {
-    setVisites((avant) => avant.filter((v) => nomsConnus.has(v.nom)))
-    setNotes((avant) => avant.filter((n) => nomsConnus.has(n.nom)))
+  /** Écrit sans attendre l'effet : l'écran doit savoir si c'est gardé avant de le dire (S790, #605). */
+  const poserCarnet = (p: Preferences) => {
+    setFavoris(p.favoris)
+    setVisites(p.visites)
+    setNotes(p.notes)
+    return stockage.garder(p)
   }
 
   const basculer = (cat: Categorie) => {
@@ -1489,7 +1492,8 @@ export function App({
             orphelins,
             onRetirerOrphelins: retirerOrphelins,
             carnetOrphelins,
-            onRetirerCarnetOrphelins: retirerCarnetOrphelins,
+            onRetirerCarnetOrphelins: () =>
+              poserCarnet({ ...garde, visites: visites.filter((v) => nomsConnus.has(v.nom)), notes: notes.filter((n) => nomsConnus.has(n.nom)) }),
             stockageDisponible: stockage.disponible,
             versionFuture: stockage.versionFuture,
             montre: accueil ? carnetDeplie : !cache('carnet'),
@@ -1499,11 +1503,10 @@ export function App({
           }}
           sauvegarde={{
             actuelles: garde,
+            actuels,
             onReprendre: (p) => {
-              setFavoris(p.favoris)
-              setVisites(p.visites)
-              setNotes(p.notes)
               if (aDesDonneesPersonnelles(p)) stockage.proteger()
+              return poserCarnet(p)
             },
           }}
         />

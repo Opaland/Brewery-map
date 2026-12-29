@@ -90,6 +90,6 @@ it('CA5 : la page de la brasserie le dit, avec sa source ; pas celle d’une fer
   expect(page).toContain('Entrée de plain-pied. Toilettes adaptées.')
   expect(page).toContain(`href="${SOURCE}"`)
   expect(page).toContain('ne l’avons pas vérifié sur place')
-  expect(pageDeBrasserie(FICHE, '69-lyon-essai')).not.toContain('L’entrée et les toilettes')
+  expect(pageDeBrasserie(FICHE, '69-lyon-essai')).not.toContain('<h2>L’entrée et les toilettes</h2>')
   expect(pageDeBrasserie({ ...FICHE, acces: PLAIN_PIED, fermee: { source: SOURCE, verifieLe: '2026-12-27' } }, '69-lyon-essai')).not.toContain('plain-pied')
 })

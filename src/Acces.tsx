@@ -1,4 +1,4 @@
-import { phraseAcces } from './core/acces'
+import { phraseAcces, phraseAccesInconnu } from './core/acces'
 import { enActivite } from './core/activite'
 import { libelleVerification } from './core/fiche'
 import type { Brasserie } from './core/schema'
@@ -11,10 +11,10 @@ export function Acces({ brasserie }: { brasserie: Brasserie }) {
   const { acces } = brasserie
   if (!enActivite(brasserie)) return null
   if (acces === undefined) {
-    // Le silence laissait chercher (Nadia, S701) ; « À confirmer » dit déjà tout d'une fiche de catégorie 0.
-    return brasserie.cat === 0 ? null : (
+    const phrase = phraseAccesInconnu(brasserie)
+    return phrase === '' ? null : (
       <p className="fiche-aide" data-testid="fiche-acces-inconnu">
-        {t('L’entrée et les toilettes : à confirmer auprès de la brasserie.')}
+        {phrase}
       </p>
     )
   }

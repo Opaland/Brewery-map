@@ -79,7 +79,7 @@ ${lignes.map((l) => `<tr><th scope="row"><a href="../departements/${l.d}/">${ech
 </table>
 </div>
 <h2>Aider à compléter</h2>
-<p>Une fiche se trompe, ou vous êtes la brasserie ? Ouvrez sa fiche dans l’application : « Signaler une erreur » dit comment l’écrire, avec un lien vers votre source. Une brasserie manque ? Tout en bas de l’application, « Une brasserie manque ? » mène à « La signaler ». Une fiche n’affirme rien qu’une page publique ne dise.</p>
+<p>Une fiche se trompe, ou vous êtes la brasserie ? Sur sa page ou sa fiche dans l’application, « Signaler une erreur » dit comment l’écrire, avec un lien vers votre source. Une brasserie manque ? Tout en bas de l’application, « Une brasserie manque ? » mène à « La signaler ». Une fiche n’affirme rien qu’une page publique ne dise.</p>
 <p>Les fiches elles-mêmes se téléchargent : <a href="../donnees/">données ouvertes</a>.</p>`
   return gabaritDePage({
     chemin: `${DOSSIER_DE_LA_COUVERTURE}/`,

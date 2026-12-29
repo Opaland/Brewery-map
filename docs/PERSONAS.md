@@ -212,8 +212,7 @@ jour, le renommage d'une brasserie ou un changement de téléphone, et choisir
 où retourner, sans compte et sans perte silencieuse.
 
 *Constats du 29/12/2026.* Le transfert vers un appareil neuf marche (tests).
-Une seconde reprise écarte les notes plus récentes en disant « rien de
-nouveau » (#605). Un renommage de fiche n'est pas suivi (#192).
+Une seconde reprise réunit les notes et dit ce qui diffère (S790). Un renommage de fiche n'est pas suivi (#192).
 
 *Bernard jugeait le carnet hors connexion ; personne ne jugeait sa durée.
 Personnage ajouté à la demande de Cédric (29/12, « si il en manque complète

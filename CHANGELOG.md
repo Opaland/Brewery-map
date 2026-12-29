@@ -21,6 +21,8 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 #### Nouveauté feature
 
 - S793 : les filtres « Triple », « Pale ale » et « Saison » trouvent aussi les bières que leur source range par couleur (#608).
+- S792 : version 1.3.0, avec ses trois points ; quatre brasseries de plus, à Paris, Belfort et Lepuix (#308, #400).
+- S791 : les pages de brasserie disent ce qui n'est pas sûr ou pas connu, et permettent de signaler une erreur (#604).
 - S786 : du 24 décembre au 3 janvier, une phrase au-dessus des ouvertes conseille d’appeler avant (#614).
 - S788 : une tournée sans jour commun dit le meilleur jour et les étapes qui y manquent (#611).
 - S783 : une commune choisie sans brasserie à portée élargit la distance jusqu’à la plus proche, et l’écran le dit (#587).
@@ -39,6 +41,7 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 
 #### Nouveauté bug
 
+- S790 : reprendre une sauvegarde du carnet ne perd plus de note sans le dire, et l'écran prévient quand l'appareil n'a pas pu la garder (#605).
 - S787 : hors ligne, une publication arrivée à moitié ne donne plus de page blanche (#601) ; « Tout effacer » retire aussi les communes et les pages de la région consultée (#609) ; un lien vers une fiche absente le dit, et une fiche que des filtres gardés cachaient s'ouvre avec la raison (#602).
 - S788 : « Y aller » et le GPX donnent toujours la commune (#603) ; « Read this in English », dans la fiche, garde le focus et dit son échec (#606) ; une page d'accueil n'est plus dite page de la bière, et « La Briarde saison » est une saison (#607) ; « savoy » propose la Savoie et la Haute-Savoie (#616).
 - S789 : sur un petit téléphone (320 × 568), la légende de la carte ne passe plus sous le compte (#595).
@@ -51,6 +54,7 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 
 #### Nouveauté enabler
 
+- S791 : données ouvertes en version 2, au format figé par un test, avec un fichier qui accompagne le CSV (#610).
 - S780 : une fiche peut dire « Cuisine sur place », dans les mots du site de la brasserie, avec sa page et le jour (#61). Aucune ne le dit encore : les fiches entrent par lots.
 - S770 : l'outil des départements accepte une brasserie trouvée sur sa page, sans registre ni point OSM (#308, #400).
 
@@ -73,6 +77,8 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 
 #### Nouveauté feature
 
+- S792 : version 1.3.0, avec ses trois points ; quatre brasseries de plus, à Paris, Belfort et Lepuix (#308, #400).
+- S791 : les pages de brasserie disent ce qui n'est pas sûr ou pas connu, et permettent de signaler une erreur (#604).
 - S764 : « blonde Lyon » ou « ipa Ardèche » : le type et le lieu en un geste.
 - S740 : trois brasseries de plus en Charente-Maritime.
 - S742 : bar fermé et boutique, la fiche dit les deux.
@@ -127,6 +133,8 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 
 #### Nouveauté feature
 
+- S792 : version 1.3.0, avec ses trois points ; quatre brasseries de plus, à Paris, Belfort et Lepuix (#308, #400).
+- S791 : les pages de brasserie disent ce qui n'est pas sûr ou pas connu, et permettent de signaler une erreur (#604).
 - S722 : « Votre vie privée » nomme la dernière version publiée ; la page publie les empreintes de ses fichiers.
 - S721 : un style de bière tapé seul propose de filtrer par ce type ; le carnet suit « Quand ? » ; un signalement recopie la note et la source des horaires.
 - S671 : sur ordinateur, l'annonce d'un favori ne couvre plus la fin du carnet ; dans un département, le choix du départ tient sur une ligne ; pendant une recherche, la distance maximale, sans effet, n'est plus affichée. En anglais, « sous réserve » se dit « subject to change ».
@@ -221,6 +229,8 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 
 #### Nouveauté feature
 
+- S792 : version 1.3.0, avec ses trois points ; quatre brasseries de plus, à Paris, Belfort et Lepuix (#308, #400).
+- S791 : les pages de brasserie disent ce qui n'est pas sûr ou pas connu, et permettent de signaler une erreur (#604).
 - S505 : qui demande plus de contraste à son appareil lit chaque texte à 7:1 ; en couleurs forcées, les catégories gardent leur couleur.
 - S405 : « Y aller » à pied, à vélo, en transports ou en voiture.
 - S500 : une fiche « À confirmer » invite la brasserie à dire ce qu'on peut faire chez elle ; le signalement recopie les bières de la fiche.

@@ -423,11 +423,6 @@ chacun demande une décision ou une vérification de source.
     `data/` à la couche OSM « non vérifiée ». Proposer un mot juste
     (« fiches relues », « sélection ») à Cédric, puis toutes les surfaces
     (§3).
-  - **« Sauvegarde lue : rien de nouveau, tout était déjà sur cet
-    appareil »** (`src/Sauvegarde.tsx:57`) quand une note ou une date de
-    visite différente du fichier a été écartée au profit de celle de
-    l'appareil (`reunir`) : le dire (« 1 note différente gardée telle que
-    sur cet appareil »).
   - **À préciser** : « vos coordonnées ne sont envoyées à personne » vaut
     pour ce site, pas pour le service de localisation du navigateur (« ce
     site ne les envoie à personne ») ; « seul ce choix est gardé, jamais la

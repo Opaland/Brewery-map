@@ -1,4 +1,6 @@
-import { lirePreferences, type Preferences } from './preferences'
+import { favorisSuivis, joindreNotes, notesSuivies, visitesSuivies } from './noms-devenus'
+import { lirePreferences, type Note, type Preferences } from './preferences'
+import { z } from './zod'
 
 /**
  * Sauvegarder et transférer son carnet (S37) : un fichier que la personne
@@ -43,6 +45,9 @@ export function versSauvegarde(p: Preferences, aujourdhui: string): FichierSauve
   return { application: 'mousse-de-poche', version: 1, enregistreeLe: aujourdhui, preferences: sansDepart }
 }
 
+/** Daté (S790, #605) : le même nom chaque fois, on ne savait plus lequel ouvrir. */
+export const nomDuFichier = (jour: string) => `mousse-de-poche-sauvegarde-${jour}.json`
+
 /** La taille en octets (UTF-8), pas en unités de texte (revue adverse S37). */
 export const octets = (texte: string) => new TextEncoder().encode(texte).length
 
@@ -54,7 +59,7 @@ export const RAISONS = {
   tropDElements: 'Ce fichier contient bien plus de brasseries que l’application n’en connaît : il n’est pas repris.',
 } as const
 
-export type Lecture = { ok: true; preferences: Preferences } | { ok: false; raison: string }
+export type Lecture = { ok: true; preferences: Preferences; enregistreeLe?: string } | { ok: false; raison: string }
 
 export function lireSauvegarde(texte: string): Lecture {
   if (octets(texte) > TAILLE_MAX) {
@@ -78,30 +83,66 @@ export function lireSauvegarde(texte: string): Lecture {
   ) {
     return { ok: false, raison: RAISONS.tropDElements }
   }
-  return { ok: true, preferences }
+  // Une date illisible ne fait pas refuser le carnet : elle se tait.
+  const jour = z.iso.date().safeParse(f.enregistreeLe)
+  return { ok: true, preferences, ...(jour.success ? { enregistreeLe: jour.data } : {}) }
+}
+
+/** Ce qu'une reprise a fait, pour le dire : les listes portent des noms de brasseries. */
+export interface Bilan {
+  /** Ce que l'appareil n'avait pas du tout. */
+  ajouts: { favoris: number; visites: number; notes: number }
+  notesReunies: string[]
+  /** Les notes du fichier qui ne tiennent pas avec celle de l'appareil, qui reste. */
+  notesTropLongues: Note[]
+  /** Deux dates pour une visite : la plus récente était dans le fichier, ou sur l'appareil. */
+  visitesDuFichier: string[]
+  visitesDeLAppareil: string[]
 }
 
 /**
- * Ajouter une sauvegarde à ce qui est sur l'appareil, sans rien effacer en
- * silence : favoris et visites réunis ; pour une visite ou une note
- * présente des deux côtés, celle de l'appareil reste. Les réglages de
- * l'appareil restent aussi. Rend ce qui a été ajouté, pour le dire.
+ * Ajouter une sauvegarde à ce qui est sur l'appareil, sans rien perdre en
+ * silence (S790, #605) : favoris réunis, visite la plus récente gardée,
+ * textes des notes réunis comme pour un renommage (`joindreNotes`). Les
+ * réglages de l'appareil restent.
+ *
+ * `actuels` : les noms devenus depuis (S553). Sans eux, une brasserie
+ * renommée depuis la sauvegarde se comptait « en plus ».
  */
 export function reunir(
   present: Preferences,
   lue: Preferences,
-): { preferences: Preferences; ajouts: { favoris: number; visites: number; notes: number } } {
-  const favoris = [...present.favoris, ...lue.favoris.filter((f) => !present.favoris.includes(f))]
-  const visitesPresentes = new Set(present.visites.map((v) => v.nom))
-  const visites = [...present.visites, ...lue.visites.filter((v) => !visitesPresentes.has(v.nom))]
-  const notesPresentes = new Set(present.notes.map((n) => n.nom))
-  const notes = [...present.notes, ...lue.notes.filter((n) => !notesPresentes.has(n.nom))]
-  return {
-    preferences: { ...present, favoris, visites, notes },
-    ajouts: {
-      favoris: favoris.length - present.favoris.length,
-      visites: visites.length - present.visites.length,
-      notes: notes.length - present.notes.length,
-    },
+  actuels: ReadonlyMap<string, string> = new Map(),
+): { preferences: Preferences; bilan: Bilan } {
+  const bilan: Bilan = { ajouts: { favoris: 0, visites: 0, notes: 0 }, notesReunies: [], notesTropLongues: [], visitesDuFichier: [], visitesDeLAppareil: [] }
+  const favoris = [...new Set([...present.favoris, ...favorisSuivis(lue.favoris, actuels)])]
+  bilan.ajouts.favoris = favoris.length - present.favoris.length
+
+  const visites = new Map(present.visites.map((v) => [v.nom, v]))
+  for (const v of visitesSuivies(lue.visites, actuels)) {
+    const ici = visites.get(v.nom)
+    if (ici === undefined) bilan.ajouts.visites++
+    else if (v.date > ici.date) bilan.visitesDuFichier.push(v.nom)
+    else if (v.date < ici.date) bilan.visitesDeLAppareil.push(v.nom)
+    if (ici === undefined || v.date > ici.date) visites.set(v.nom, v)
   }
+
+  const notes = new Map(present.notes.map((n) => [n.nom, n]))
+  for (const n of notesSuivies(lue.notes, actuels)) {
+    const ici = notes.get(n.nom)
+    if (ici === undefined) {
+      bilan.ajouts.notes++
+      notes.set(n.nom, n)
+      continue
+    }
+    // Une note n'a pas de date. L'ordre alphabétique est le même sur les deux
+    // téléphones : échanger leurs sauvegardes ne double rien.
+    const texte = n.texte < ici.texte ? joindreNotes(n.texte, ici.texte) : joindreNotes(ici.texte, n.texte)
+    if (texte === undefined) bilan.notesTropLongues.push(n)
+    else if (texte.trim() !== ici.texte.trim()) {
+      bilan.notesReunies.push(n.nom)
+      notes.set(n.nom, { nom: n.nom, texte })
+    }
+  }
+  return { preferences: { ...present, favoris, visites: [...visites.values()], notes: [...notes.values()] }, bilan }
 }

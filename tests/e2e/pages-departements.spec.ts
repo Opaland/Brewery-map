@@ -229,18 +229,20 @@ test('S442 : le sommaire et la page d’un département tiennent dans 320 px, le
 test.describe('S408 (#377) : les données ouvertes, JavaScript coupé', () => {
   test.use({ javaScriptEnabled: false })
 
-  test('la page dit la licence, et ses trois fichiers répondent sans un seul téléphone', async ({ page, request }) => {
+  test('la page dit la licence, et ses fichiers répondent sans un seul téléphone', async ({ page, request }) => {
     await page.goto('donnees/')
     await expect(page.getByRole('heading', { level: 1, name: 'Les données ouvertes' })).toBeVisible()
     await expect(page.getByRole('link', { name: 'Open Database License (ODbL) 1.0' })).toBeVisible()
     await expect(page.locator('main')).toContainText('contributeurs OpenStreetMap')
     const liens = await page.locator('main a[download]').evaluateAll((as) => as.map((a) => a.getAttribute('href')))
-    expect(liens).toEqual(['fiches.json', 'fiches.csv', 'fiches.geojson'])
+    expect(liens).toEqual(['fiches.json', 'fiches.csv', 'fiches-csv.json', 'fiches.geojson'])
     for (const f of liens) {
       const r = await request.get(`donnees/${f ?? ''}`)
       expect(r.status(), f ?? '').toBe(200)
       const texte = await r.text()
-      expect(texte.length, f ?? '').toBeGreaterThan(100_000)
+      // Le compagnon du CSV (S791) n'a pas de fiches : ses colonnes sont celles du CSV publié.
+      if (f === 'fiches-csv.json') expect((JSON.parse(texte) as { colonnes: string[] }).colonnes.join(',')).toBe((await (await request.get('donnees/fiches.csv')).text()).replace(/^\uFEFF/, '').split('\r\n')[0])
+      else expect(texte.length, f ?? '').toBeGreaterThan(100_000)
       expect(texte.match(/(?<!\d)0[1-9]([ .]?)\d{2}(?:\1\d{2}){3}(?!\d)/g) ?? [], f ?? '').toEqual([])
     }
     // La page tient dans 390 px (§1bis : comparée à la largeur posée).

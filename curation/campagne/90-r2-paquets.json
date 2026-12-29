@@ -1,0 +1,30 @@
+[
+ [
+  {
+   "cle": "web:belfort-microbrasserie-compagnie",
+   "enseigne": "Microbrasserie & compagnie",
+   "dep": "90",
+   "communes": [
+    "Belfort"
+   ],
+   "adresses": [
+    "20 rue Dreyfus Schmidt 90000 Belfort"
+   ],
+   "osm": [],
+   "page": "https://www.belfort-tourisme.com/restaurant/microbrasserie-compagnie/",
+   "statut": "nouveau"
+  },
+  {
+   "cle": "web:lepuix-brasserie-des-belles-filles",
+   "enseigne": "Brasserie des Belles Filles",
+   "dep": "90",
+   "communes": [
+    "Lepuix"
+   ],
+   "adresses": [],
+   "osm": [],
+   "page": "https://www.belfort-tourisme.com/produits-terroir/brasserie-des-belles-filles/",
+   "statut": "nouveau"
+  }
+ ]
+]

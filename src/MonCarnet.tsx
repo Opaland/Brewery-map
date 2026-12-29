@@ -25,6 +25,8 @@ interface Props {
   titre: RefObject<HTMLHeadingElement>
   /** Sur téléphone : le bouton du carnet vide, qui mène à la liste. */
   onListe?: (() => void) | undefined
+  /** Du carnet vide à « Ouvrir une sauvegarde » (S790) ; absent quand ce navigateur ne garde rien. */
+  onReprendre?: (() => void) | undefined
   /** Ce que le carnet garde et permet : tournée, partage, sauvegarde, effacement. */
   children: ReactNode
 }
@@ -44,7 +46,7 @@ function Etat({ fiche, instant, moment }: { fiche: Brasserie; instant: Date; mom
  * L'écran « Mon carnet » (S495, #342) : ce que la personne a gardé, relu d'un
  * coup, sans rouvrir chaque fiche. Tout vient de l'appareil ; rien ne part.
  */
-export function MonCarnet({ entrees, pret, depart, precision, moment, onVoir, titre, onListe, children }: Props) {
+export function MonCarnet({ entrees, pret, depart, precision, moment, onVoir, titre, onListe, onReprendre, children }: Props) {
   const instant = useMinute()
   return (
     <section className="carnet" aria-labelledby="titre-carnet" data-testid="mon-carnet">
@@ -52,6 +54,7 @@ export function MonCarnet({ entrees, pret, depart, precision, moment, onVoir, ti
         {t('Mon carnet')}
       </h2>
       {entrees.length === 0 ? (
+        <>
         <p className="champ-aide carnet-vide" data-testid="carnet-vide">
           {pret
             ? t('Votre carnet est vide. Ouvrez une brasserie de la liste, puis « Favori », « J’y suis allé·e » ou écrivez une note : elle apparaîtra ici.')
@@ -64,6 +67,17 @@ export function MonCarnet({ entrees, pret, depart, precision, moment, onVoir, ti
             </span>
           )}
         </p>
+        {onReprendre !== undefined && (
+          <div className="champ-aide carnet-vide" data-testid="carnet-reprise">
+            {t('Vos favoris, visites et notes sont sur un autre appareil ? Enregistrez-y une sauvegarde, puis ouvrez-la ici.')}
+            <span className="depart-actions">
+              <button type="button" onClick={onReprendre} data-testid="carnet-vers-sauvegarde">
+                {t('Reprendre une sauvegarde')}
+              </button>
+            </span>
+          </div>
+        )}
+        </>
       ) : (
         <>
         <p className="champ-aide carnet-resume" data-testid="carnet-resume">

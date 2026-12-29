@@ -10,9 +10,9 @@
  */
 export const DONNEES = {
   /** Les 16 premiers caractères du SHA-256 de `data/breweries.json`. */
-  empreinte: '24ebc56ca807a533',
+  empreinte: '8807127e0b132c6e',
   phrase:
-    'Fiches vérifiées : 151 complétées les 18 et 19 octobre 2026, d’après leur propre site ; 90 placées sur leur point OpenStreetMap et, faute d’adresse vérifiée, 227 placées au centre de leur commune selon l’IGN ; 829 brasseries ajoutées en Normandie, en Bretagne, dans les Pays de la Loire, en Centre-Val de Loire, en Auvergne-Rhône-Alpes, en Bourgogne-Franche-Comté, en Provence-Alpes-Côte d’Azur, en Corse, dans les Hauts-de-France, en Île-de-France, dans le Grand Est, en Nouvelle-Aquitaine et en Occitanie.',
+    'Fiches vérifiées : 151 complétées les 18 et 19 octobre 2026, d’après leur propre site ; 90 placées sur leur point OpenStreetMap et, faute d’adresse vérifiée, 229 placées au centre de leur commune selon l’IGN ; 833 brasseries ajoutées en Normandie, en Bretagne, dans les Pays de la Loire, en Centre-Val de Loire, en Auvergne-Rhône-Alpes, en Bourgogne-Franche-Comté, en Provence-Alpes-Côte d’Azur, en Corse, dans les Hauts-de-France, en Île-de-France, dans le Grand Est, en Nouvelle-Aquitaine et en Occitanie.',
 } as const
 
 export interface Nouveaute {
@@ -24,6 +24,9 @@ export interface Nouveaute {
 /** Les plus récentes d'abord. */
 export const NOUVEAUTES: readonly Nouveaute[] = [
   { date: '2026-12-29', texte: 'Les filtres « Triple », « Pale ale » et « Saison » trouvent plus de bières : une blonde nommée « Triple » est sous les deux.' },
+  { date: '2026-12-29', texte: '2 brasseries de plus à Paris et 2 dans le Territoire de Belfort, d’après leur site ou l’office de tourisme.' },
+  { date: '2026-12-29', texte: 'Reprendre une sauvegarde réunit vos notes au lieu d’en écarter une, et dit ce qui a changé.' },
+  { date: '2026-12-29', texte: 'La page web de chaque brasserie dit ce qui n’est pas sûr, et permet de signaler une erreur.' },
   { date: '2026-12-29', texte: 'Du 24 décembre au 3 janvier, la liste des ouvertes conseille d’appeler avant de venir.' },
   { date: '2026-12-29', texte: 'Hors connexion, l’application s’ouvre même si une mise à jour n’est arrivée qu’à moitié.' },
   { date: '2026-12-29', texte: 'Un lien partagé ouvre sa fiche malgré vos filtres, ou dit qu’elle n’est pas là.' },

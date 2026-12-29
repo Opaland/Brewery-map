@@ -1,0 +1,106 @@
+{
+ "candidat": "web:paris-paname-brewing-company",
+ "ajout": {
+  "fiche": {
+   "n": "Paname Brewing Company",
+   "c": "Paris",
+   "d": "75",
+   "lat": 48.859,
+   "lon": 2.347,
+   "km": 397.9,
+   "cat": 1,
+   "conf": "solide",
+   "note": "Brasserie artisanale au bord du canal de l'Ourcq, qui brasse sur place : on y boit et on y achète ses bières, tous les jours de 11 h à 1 h, jours fériés inclus, restauration jusqu'à 23 h, d'après son site.",
+   "addr": "41 bis quai de la Loire, 75019 Paris",
+   "src": "https://www.panamebrewingcompany.com/faq/",
+   "coordPrecision": "centre",
+   "beers": [
+    {
+     "type": "ipa",
+     "url": "https://untappd.com/Paname-Brewing-Company"
+    },
+    {
+     "type": "blonde",
+     "url": "https://untappd.com/Paname-Brewing-Company"
+    },
+    {
+     "type": "blanche",
+     "url": "https://untappd.com/Paname-Brewing-Company"
+    },
+    {
+     "type": "autre",
+     "libelle": "Saison",
+     "url": "https://untappd.com/Paname-Brewing-Company"
+    },
+    {
+     "type": "autre",
+     "libelle": "Porter",
+     "url": "https://untappd.com/Paname-Brewing-Company"
+    }
+   ],
+   "contact": {
+    "site": "https://www.panamebrewingcompany.com/",
+    "untappd": "https://untappd.com/Paname-Brewing-Company",
+    "source": "https://www.panamebrewingcompany.com/contact/",
+    "verifieLe": "2026-12-29"
+   },
+   "horaires": [
+    {
+     "nature": "accueil",
+     "source": "https://www.panamebrewingcompany.com/contact/",
+     "lun": [
+      [
+       "11:00",
+       "01:00"
+      ]
+     ],
+     "mar": [
+      [
+       "11:00",
+       "01:00"
+      ]
+     ],
+     "mer": [
+      [
+       "11:00",
+       "01:00"
+      ]
+     ],
+     "jeu": [
+      [
+       "11:00",
+       "01:00"
+      ]
+     ],
+     "ven": [
+      [
+       "11:00",
+       "01:00"
+      ]
+     ],
+     "sam": [
+      [
+       "11:00",
+       "01:00"
+      ]
+     ],
+     "dim": [
+      [
+       "11:00",
+       "01:00"
+      ]
+     ],
+     "verifieLe": "2026-12-29"
+    }
+   ]
+  },
+  "verifieLe": "2026-12-29",
+  "sources": [
+   "https://www.panamebrewingcompany.com/faq/",
+   "https://www.panamebrewingcompany.com/contact/",
+   "https://data.geopf.fr/geocodage/search?q=Paris&type=municipality&limit=5"
+  ],
+  "extrait": "Il est possible d’acheter de la bière Paname directement à la tap house, dans le 19e arrondissement de Paris",
+  "choix": "La FAQ du site dit la vente à la tap house du 19e et le brassage au 41 bis quai de la Loire ; la page contact dit les heures. Aucun téléphone publié. Pages brutes relues le 29/12. Types de bière lus sur Untappd. L'IGN ne connaît pas le « 41 bis » : fiche au centre de la commune (règle de S509)."
+ }
+}

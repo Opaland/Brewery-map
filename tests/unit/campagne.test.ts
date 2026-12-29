@@ -187,7 +187,8 @@ describe('candidatsTrouves', () => {
     page: 'https://www.belfort-tourisme.com/restaurant/microbrasserie-compagnie/',
   }
   const lu = validerBrasseries(JSON.parse(readFileSync('data/breweries.json', 'utf8')))
-  const fiches = lu.ok ? lu.brasseries : []
+  // Sans le 90 : l'exemple y est entré depuis (S792).
+  const fiches = lu.ok ? lu.brasseries.filter((b) => b.d !== '90') : []
   const lire = (brut: unknown, dep = '90', deja: CandidatEnCause[] = []) => candidatsTrouves(brut, dep, fiches, deja)
 
   it('devient un candidat : une clé web:, sa page pour source, ni registre ni position', () => {
