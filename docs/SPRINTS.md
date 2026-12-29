@@ -4010,7 +4010,7 @@ Cédric : « A, la chope ». En-tête, favicon, icônes d'installation et image 
 
 ## S779 — « Quand ? » sur l'écran de la carte *(29/12, #525)*
 
-Cédric : « Oui, sur la carte ». Au téléphone, une rangée au-dessus de la carte ; le même choix que dans les filtres de la liste. Choisir un moment n'y déplace pas la carte, sauf si plus aucune brasserie trouvée n'est à l'écran, et l'aperçu dit les heures à ce moment-là.
+Cédric : « Oui, sur la carte ». Au téléphone, une rangée au-dessus de la carte ; le même choix que dans les filtres de la liste. Choisir un moment n'y déplace pas la carte, sauf si les brasseries trouvées sont toutes d'un autre côté que ce qu'elle montre, et l'aperçu dit les heures à ce moment-là.
 
 Revue adverse : le choix faisait quitter la carte quand il écartait la fiche restée ouverte, perdait le premier cadre avant la fin du chargement, et laissait la carte vide après zéro résultat (corrigés, avec leurs tests). Hugo : l'aperçu ignorait le moment (corrigé) ; sur la carte, rien ne désigne encore les brasseries ouvertes, question à poser à Cédric (#525).
 

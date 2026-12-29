@@ -201,7 +201,10 @@ function picto(cat: Categorie | 'fermee'): SVGSVGElement {
   return svg
 }
 
-/** Le cadre des brasseries trouvées ne touche pas ce que la carte montre. */
+/**
+ * Le cadre des brasseries trouvées ne touche pas ce que la carte montre. Une
+ * vue zoomée entre deux points reste donc en place : la personne l'a choisie.
+ */
 function toutHorsDeVue(cadre: Emprise | null, map: CarteMapLibre | null): boolean {
   if (cadre === null || map === null) return false
   const [[ouest, sud], [est, nord]] = cadre
@@ -533,8 +536,8 @@ export default function Carte({
     const choisiIci = choixVus.current !== choixSurLaCarte
     choixVus.current = choixSurLaCarte
     if (!prete) return
-    // Sauf si les brasseries trouvées sont toutes hors de l'écran : après un
-    // choix qui n'en laissait aucune, la carte restait vide.
+    // Sauf si les brasseries trouvées sont ailleurs : après un choix qui n'en
+    // laissait aucune, la carte restait vide.
     if (choisiIci && !toutHorsDeVue(cadreDesResultats, carte.current)) return
     const cadre = cadreDesResultats ?? emprise(origine, rayonKm)
     cadrage.current = cadre

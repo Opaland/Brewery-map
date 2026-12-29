@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { ajoutSchema, appliquerLot, lireLot } from '../../src/core/curation'
+import { ajoutSchema, appliquerLot, extraitSurLaPage, lireLot } from '../../src/core/curation'
 import { dateDesDonnees, exportCsv, ficheOuverte } from '../../src/core/donnees-ouvertes'
 import { pageDeBrasserie } from '../../src/core/pages'
 import { brasserieSchema, type Brasserie } from '../../src/core/schema'
@@ -28,6 +28,17 @@ describe('S780 : le champ `cuisine`', () => {
   it('CA1 : refuse une page qui n’est pas sur le site de la brasserie', () => {
     expect(valide({ ...FICHE, cuisine: { ...CUISINE, source: 'https://annuaire.fr/essai' } })).toBe(false)
     expect(valide({ ...FICHE, contact: undefined, cuisine: CUISINE })).toBe(false)
+  })
+
+  it('CA1 : refuse une page d’un réseau partagé, où l’hôte ne dit pas à qui est la page', () => {
+    const contact = { ...FICHE.contact, site: 'https://www.facebook.com/essai' }
+    expect(valide({ ...FICHE, contact })).toBe(true)
+    expect(valide({ ...FICHE, contact, cuisine: { ...CUISINE, source: 'https://www.facebook.com/un-autre' } })).toBe(false)
+  })
+
+  it('CA3 : les mots se relisent sur la page', () => {
+    expect(extraitSurLaPage(CUISINE.extrait, '<p>Des Burgers et frites maison, tous les soirs.</p>')).toBe(true)
+    expect(extraitSurLaPage(CUISINE.extrait, '<p>Un food-truck le samedi.</p>')).toBe(false)
   })
 
   it('CA1 : refuse là où l’on ne consomme pas', () => {

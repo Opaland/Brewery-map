@@ -1,9 +1,8 @@
 import { CATEGORIES } from './categories'
 import { classerDuDepartement, type Candidat, type CandidatEnCause } from './candidats'
-import { PLATEFORMES } from './curation'
 import { coeurDuNom } from './decouverte'
 import { normaliser } from './recherche'
-import { MOTIF_DEPARTEMENT, type Brasserie } from './schema'
+import { MOTIF_DEPARTEMENT, PLATEFORMES, type Brasserie } from './schema'
 import { z } from './zod'
 
 /**

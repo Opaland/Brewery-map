@@ -334,6 +334,12 @@ export const cuisineSchema = z
   })
   .strict()
 
+/**
+ * Les hôtes partagés par des milliers de pages : y être ne dit pas qu'on est
+ * sur le site d'une brasserie (revue adverse S261).
+ */
+export const PLATEFORMES: ReadonlySet<string> = new Set(['facebook.com', 'instagram.com', 'untappd.com', 'linktr.ee', 'sites.google.com'])
+
 const hote = (url: string) => new URL(url).hostname.replace(/^www\./, '')
 
 export const biereSchema = z
@@ -420,7 +426,7 @@ export const brasserieSchema = brasserieObjetSchema
     error: '« cuisine » ne se pose que là où l’on consomme sur place (catégories 1 et 4)',
     path: ['cuisine'],
   })
-  .refine((b) => b.cuisine === undefined || (b.contact?.site !== undefined && hote(b.cuisine.source) === hote(b.contact.site)), {
+  .refine((b) => b.cuisine === undefined || (b.contact?.site !== undefined && hote(b.cuisine.source) === hote(b.contact.site) && !PLATEFORMES.has(hote(b.cuisine.source))), {
     error: 'la cuisine se cite sur le site de la brasserie (`contact.site`)',
     path: ['cuisine'],
   })

@@ -15,6 +15,7 @@ import {
   brasserieSchema,
   brasseriesSchema,
   lienSchema,
+  PLATEFORMES,
   validerBrasseries,
   type Brasserie,
 } from './schema'
@@ -628,12 +629,6 @@ export function numeroSurLaPage(tel: string, page: string): boolean {
   const international = `(?:\\(?\\+33\\)?|00${sep}33)${sep}(?:\\(0\\)${sep}|0)?`
   return new RegExp(`(?<![\\d+])(?:0|${international})${corps}(?!\\d)`).test(page.replace(/&nbsp;/g, ' '))
 }
-
-/**
- * Les hôtes partagés par des milliers de pages : y être ne dit pas qu'on est
- * sur le site d'une brasserie (revue adverse S261).
- */
-export const PLATEFORMES = new Set(['facebook.com', 'instagram.com', 'untappd.com', 'linktr.ee', 'sites.google.com'])
 
 type ChampContact = 'tel' | 'site' | 'untappd'
 
