@@ -33,7 +33,8 @@ sélecteur de moment) est dans
 Les couleurs ne s'écrivent que dans les jetons : une couleur littérale
 ailleurs dans `src/index.css` fait rougir `tests/unit/jetons-css.test.ts`,
 qui vérifie aussi que ce tableau cite chaque jeton de couleur du CSS, et
-aucun qui n'y soit pas (S395, #339). Depuis S396, les jetons tiennent dans
+aucun qui n'y soit pas (S395, #339), et que chaque valeur chiffrée des
+tableaux ci-dessous est celle du CSS, dans sa colonne (S775). Depuis S396, les jetons tiennent dans
 un `:root` clair et un bloc sombre, et sept composants n'ont qu'une règle
 (`.ligne`, la ligne ouverte, `.fiche`, `.compte`, `.categories` et ses
 cases) ; hors `@media`, aucun sélecteur n'ouvre deux règles (S397, #359).
@@ -143,7 +144,7 @@ Six pas : marges, retraits et écarts n'écrivent pas de longueur en dur, sauf
   les autres) : pilule à bord d'encre, fond `--blanc-carte`. **Lien** :
   souligné, sans boîte. Deux cas à part : les boutons de l'en-tête, en voile
   sur le cuivre (« Aide » y est un lien souligné sur téléphone), et un raccourci de catégorie actif, plein à l'encre (un
-  état, pas une allure). Une forme à part : la **tuile** (S646), l'icône
+  état, pas une allure ; en couleurs forcées, à l'encre du système, S775). Une forme à part : la **tuile** (S646), l'icône
   au-dessus d'un mot, pour les actions secondaires d'une fiche. Aucun bouton ne prend la couleur d'une catégorie.
 - **Repli** (S465) : une seule boîte pour le titre, écrite une fois : cible de
   44 px, triangle du navigateur, hauteur de ligne qui suit le texte (20 px au

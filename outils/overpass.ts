@@ -5,9 +5,10 @@
  * zones administratives : on lui envoie des rectangles.
  */
 import type { ElementOverpass } from '../src/core/osm-france'
-import { fetchCompte } from './requetes'
+import { AGENT, fetchCompte } from './requetes'
 
-const AGENT = 'MousseDePoche/1.0 (https://github.com/Opaland/Brewery-map)'
+/** sud, ouest, nord, est : la métropole et la Corse, sans les DROM. */
+export const RECTANGLE_METROPOLE: [number, number, number, number] = [41.3, -5.3, 51.2, 9.7]
 const SERVEUR = 'https://overpass.openstreetmap.fr/api/interpreter'
 
 export async function demanderOverpass(requete: string, quoi: string): Promise<{ elements: ElementOverpass[]; base: string }> {

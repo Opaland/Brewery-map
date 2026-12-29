@@ -508,3 +508,17 @@ pourquoi.
   GitHub recopie les messages des commits ; ni porte, ni déploiement, ni sonde
   n'ont démarré, sans erreur). Parade : donner `commit_message` au merge, et
   vérifier qu'un run existe sur le commit de `main`.
+- **Un paramètre par défaut reprend sa valeur quand on passe `undefined`**
+  (29/12, S772 : `voulu = type` gardait le type en cours là où l'appelant
+  disait « aucun type » ; revue adverse). Parade : pas de défaut quand
+  `undefined` a un sens ; et un test où l'ancienne valeur aurait montré quelque chose.
+- **Ce qui se juge sur les fiches attend toutes les fiches** (29/12, S772 et
+  S773, trois fois : un type retiré, une annonce, un style perdu, avant
+  `suite.etat === 'pret'`). Parade : pour toute règle « rien ne répond », un
+  test avec le morceau `breweries-*.js` retenu.
+- **Un test qui crée des dépôts écrit dans le vrai si `GIT_DIR` est posé**
+  (29/12, `harnais-ia.test.ts` lancé par un agent : un commit parasite local et
+  la configuration commune changée, réparés). Parade : ne jamais poser
+  `GIT_DIR` ; le dire aux agents ; relire `.git/config` après eux.
+- **Deux sessions ont pris S772 le même jour** (29/12) : annoncer ses numéros
+  à l'autre fil avant d'écrire la première story, pas après la PR.

@@ -1,6 +1,6 @@
 import { t } from '../i18n'
 import { TYPES_BIERE, type TypeCherche } from './bieres'
-import { CATEGORIES, ORDRE_CATEGORIES } from './categories'
+import { CATEGORIES, ORDRE_CATEGORIES, RACCOURCIS, raccourciActif } from './categories'
 import { libelleDepartement } from './departements'
 import type { Moment } from './recherche'
 import type { Categorie } from './schema'
@@ -112,6 +112,17 @@ export function filtresActifs(f: EtatFiltres): string[] {
   if (f.carnetSeulement === true) actifs.push(t('seulement visitées ou avec ma note'))
   if (f.quand !== undefined) actifs.push(t('quand : {moment}', { moment: nomDuMoment(f.quand) }))
   return actifs
+}
+
+/**
+ * À l'arrivée, un filtre gardé se cacherait-il dans le repli (S29) ? La règle
+ * de `filtresActifs`, sauf un raccourci : il se voit déjà, pressé, au-dessus
+ * du repli (S618). Ni département ni moment : ils ne sont pas gardés, et un
+ * département venu d'un lien est nommé par le compte (S466).
+ */
+export function unFiltreSeCache(f: Omit<EtatFiltres, 'departement' | 'quand'>): boolean {
+  const raccourciPresse = RACCOURCIS.some((r) => raccourciActif(r, f.categories))
+  return filtresActifs(raccourciPresse ? { ...f, categories: ORDRE_CATEGORIES } : f).length > 0
 }
 
 /**

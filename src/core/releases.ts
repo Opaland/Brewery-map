@@ -13,6 +13,15 @@ export interface Release {
 
 export const RELEASES: readonly [Release, ...Release[]] = [
   {
+    version: '1.1.0',
+    date: '2026-12-29',
+    points: [
+      'Une région, un code postal ou « Saint-Étienne 42 » tapés mènent aux brasseries.',
+      'Un seul champ de recherche : une ville, un département ou une brasserie, avec un type de bière si vous voulez.',
+      'Les horaires disent plus juste : jours fériés, réserves utiles, et dates de fin proches.',
+    ],
+  },
+  {
     version: '1.0.3',
     date: '2026-12-28',
     points: [

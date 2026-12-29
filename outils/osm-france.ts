@@ -35,15 +35,14 @@ import {
 import { brasseriesSchema } from '../src/core/schema'
 import { siteAGarder } from '../src/core/sites-detournes'
 import { ecrireNomsDevenus } from './noms-devenus'
-import { demanderOverpass } from './overpass'
-import { fetchCompte } from './requetes'
+import { demanderOverpass, RECTANGLE_METROPOLE } from './overpass'
+import { AGENT, fetchCompte } from './requetes'
 
-const AGENT = 'MousseDePoche/1.0 (https://github.com/Opaland/Brewery-map)'
 const SORTIE = path.resolve('src/donnees-osm/brasseries-osm.json')
 
 /** sud, ouest, nord, est */
 const RECTANGLES_REQUETE: Record<string, [number, number, number, number]> = {
-  'métropole et Corse': [41.3, -5.3, 51.2, 9.7],
+  'métropole et Corse': RECTANGLE_METROPOLE,
   Guadeloupe: [15.8, -61.9, 16.6, -61.0],
   Martinique: [14.3, -61.3, 14.95, -60.7],
   Guyane: [2.0, -54.7, 5.9, -51.5],
