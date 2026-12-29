@@ -23,6 +23,7 @@ export interface Nouveaute {
 
 /** Les plus récentes d'abord. */
 export const NOUVEAUTES: readonly Nouveaute[] = [
+  { date: '2026-12-29', texte: 'Aucune brasserie autour de la commune choisie : la distance s’élargit toute seule jusqu’à la plus proche.' },
   { date: '2026-12-29', texte: '« Quand ? » se choisit aussi sur l’écran de la carte, au téléphone, et les brasseries annoncées ouvertes y ressortent.' },
   { date: '2026-12-29', texte: 'Taper une région (« Bretagne »), un code postal ou « Saint-Étienne 42 » mène aux brasseries.' },
   { date: '2026-12-29', texte: 'Un nouveau logo, et « English » en haut de l’écran pour lire l’application en anglais.' },
