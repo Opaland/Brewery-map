@@ -4007,3 +4007,11 @@ Backlog autonome, deuxième passage. « Bretagne » ou « ipa en Bretagne » pro
 ## S774 — La fin proche des horaires se lit dans leur tableau *(29/12, #552)*
 
 « Ces horaires s'arrêtent le 31 décembre 2026. » passe au-dessus du tableau dans les sept derniers jours. La ligne de la liste ne change pas : son état tient déjà compte de la date. Reste de #552 : la fermeture d'hiver de L'Amalthée, une ligne de `data/`, dont la page est à relire.
+
+## S777 — L'accueil en français d'abord, « English » dans l'en-tête *(29/12, #466)*
+
+Cédric : « Oui, français d'abord ». La langue ne suit plus le navigateur : un moteur lit l'accueil en français, et l'anglais se choisit d'un toucher, gardé sur l'appareil. Sur la liste au téléphone, le bouton s'écrit « EN » pour garder l'en-tête sur une rangée dès 360 px.
+
+## S778 — Le logo « chope » en cuivre et crème *(29/12, #340)*
+
+Cédric : « A, la chope ». En-tête, favicon, icônes d'installation et image de partage. Les captures d'écran du README et de l'installation montrent encore l'ancien.

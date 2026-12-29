@@ -47,6 +47,8 @@ describe('S463 : les allures de bouton', () => {
       // L'en-tête, à part : en voile sur le cuivre.
       '.entete .champ-aide, .entete a, .entete button',
       '.entete button',
+      // La langue (S777) et « Aide » : des liens.
+      '.entete .bouton-langue, .entete .bouton-aide',
       // Le secondaire, son survol.
       SECONDAIRE,
       avec(SECONDAIRE, ':hover', PLEINS),
@@ -65,8 +67,6 @@ describe('S463 : les allures de bouton', () => {
       // état « écran montré ».
       '.barre-ecrans button',
       ".barre-ecrans button[aria-current='page']",
-      // Sur téléphone, « Aide » (S640) prend l'allure du lien : la rangée n'a pas la place d'une pilule.
-      '.entete .bouton-aide',
     ])
   })
 

@@ -1,3 +1,4 @@
+import { CLE_LANGUE } from '../../src/langue'
 import { readdirSync, readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { DEPART_BRIGNAIS } from '../../src/core/origine'
@@ -38,5 +39,12 @@ describe('le départ posé par la fixture des e2e (S488)', () => {
 
   it('la fixture écrit la version courante des préférences', () => {
     expect(source).toContain(`version: ${String(VERSION_PREFERENCES)}, depart: DEPART_DES_TESTS`)
+  })
+})
+
+/** S777 : la clé de la langue est recopiée dans la fixture, pour la même raison. */
+describe('la langue posée par la fixture des e2e (S777)', () => {
+  it('sous la clé que lit l’application', () => {
+    expect(readFileSync('tests/e2e/position.ts', 'utf8')).toContain(`CLE_LANGUE_DES_TESTS = '${CLE_LANGUE}'`)
   })
 })

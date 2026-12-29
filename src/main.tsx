@@ -6,7 +6,8 @@ import { brasseriesOsm } from './osmFrance'
 import { ouvrirStockage } from './stockage'
 import { surveillerMiseAJour } from './nouvelleVersion'
 import { appliquerTheme } from './theme'
-import { langueDe, preparerLangue, t } from './i18n'
+import { preparerLangue, t } from './i18n'
+import { langueGardee } from './langue'
 import { ecouterInvitationTot } from './invitationInstallation'
 
 // Les réglages gardés sont lus avant le premier rendu : sinon la carte se
@@ -27,7 +28,7 @@ ecouterInvitationTot()
 // La langue de l'interface, avant tout rendu (S48). L'anglais va chercher son
 // dictionnaire (S559), en même temps que la couche et le stockage ; il
 // n'attend pas plus que la couche.
-const langue = preparerLangue(langueDe(navigator.languages), DELAI_COUCHE_MS).then(() => {
+const langue = preparerLangue(langueGardee() ?? 'fr', DELAI_COUCHE_MS).then(() => {
   document.title = t('Mousse de Poche — brasseries artisanales')
 })
 

@@ -37,6 +37,7 @@
     "src/Horaires.tsx",
     "src/YAller.tsx",
     "src/GpxTournee.tsx",
+    "src/langue.ts",
     "src/recharger.ts",
     "src/LienExterne.tsx",
     "src/Icone.tsx",

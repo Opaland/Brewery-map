@@ -141,7 +141,7 @@ test('CA4 : treize départements ne font pas déborder un téléphone de 320 px'
 })
 
 test.describe('en anglais', () => {
-  test.use({ locale: 'en-US' })
+  test.use({ locale: 'en-US', langue: 'en' })
   test('CA6 : « ipa in Brittany »', async ({ page }) => {
     await page.goto('/')
     await attendreSuite(page)

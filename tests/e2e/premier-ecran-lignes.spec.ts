@@ -50,7 +50,7 @@ test('S401 : deux brasseries peintes dans le premier écran', async ({ page }) =
 })
 
 test.describe('en anglais', () => {
-  test.use({ locale: 'en-US' })
+  test.use({ locale: 'en-US', langue: 'en' })
   test('S401 : « Change » et « Install »', async ({ page }) => {
     await sansTuiles(page)
     await page.goto('/')

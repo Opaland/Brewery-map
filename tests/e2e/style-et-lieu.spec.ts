@@ -73,7 +73,7 @@ test('« ipa Vienne » propose la ville et le département', async ({ page }) =>
 })
 
 test.describe('en anglais', () => {
-  test.use({ locale: 'en-US' })
+  test.use({ locale: 'en-US', langue: 'en' })
   test('« wheat beer near Lyon »', async ({ page }) => {
     await sansTuiles(page)
     await page.goto('/')

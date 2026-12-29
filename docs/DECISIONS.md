@@ -314,7 +314,7 @@ Mot pour mot : « il faudra également que tu mettes en place une refonte compl�
 | Les issues pour la routine | #333 à #348, étiquette `refonte` : sept défauts réparables (R1 à R7), neuf chantiers de refonte (D1 à D9) |
 | Les développer dans la routine | `docs/BACKLOG-AUTONOME.md`, « Refonte du 02/12 », après #322 |
 
-Ce qui reste à lui : le choix du logo (#340), sur les pistes montrées dans la PR.
+Le choix du logo (#340) lui restait : tranché le 29/12, « A, la chope ».
 
 ## Demande de Cédric du 03/12 : enchaîner les issues aujourd'hui
 
@@ -565,3 +565,5 @@ Des cartes de décision dans le projet ; les libellés sont ceux qu'il a choisis
 | #552, garder « sous réserve » seulement quand une remarque met vraiment les heures en doute ? | « Oui, trier les remarques » | S768 |
 | #558, retirer le point de La Rainette, à Chazelles ? | « Retirer le point » | S769 |
 | #308 et #400, accepter une brasserie trouvée sur sa page, sans registre ni OpenStreetMap ? | « Oui, avec leur page comme source » : l'outil accepte ces candidates, puis Paname, Microbrasserie & compagnie et les Belles Filles sont relues | S770, puis les lots 75-r3 et 90-r2 |
+| #466, ouvrir l'accueil en français pour tous, avec un bouton « English » bien visible ? | « Oui, français d'abord » | S777 |
+| #340, le logo parmi trois pistes (chope, houblon, épingle) ? | « A, la chope » | S778 |

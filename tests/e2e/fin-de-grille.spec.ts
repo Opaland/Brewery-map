@@ -16,11 +16,11 @@ const NOM = 'La Bouquine'
 const GRILLE = { nature: 'accueil', jeu: [['17:00', '20:00']], jusquau: '2026-12-31', source: 'https://exemple.test/', verifieLe: '2026-12-16' }
 
 for (const { langue, phrase } of [
-  { langue: 'fr-FR', phrase: 'Ces horaires s’arrêtent le 31 décembre 2026.' },
-  { langue: 'en-US', phrase: 'These hours end on 31 December 2026.' },
-]) {
+  { langue: 'fr', phrase: 'Ces horaires s’arrêtent le 31 décembre 2026.' },
+  { langue: 'en', phrase: 'These hours end on 31 December 2026.' },
+] as const) {
   test.describe(langue, () => {
-    test.use({ locale: langue })
+    test.use({ langue })
     /** S774 (#552). */
     test('le tableau des horaires dit, avant les heures, que la grille s’arrête', async ({ page }) => {
       await sansTuiles(page)

@@ -25,7 +25,7 @@ test('S763 : « sans alcool » propose son filtre', async ({ page }) => {
 })
 
 test.describe('en anglais', () => {
-  test.use({ locale: 'en-US' })
+  test.use({ locale: 'en-US', langue: 'en' })
   test('S763 : « wheat beer » propose le filtre, dans ses mots', async ({ page }) => {
     await sansTuiles(page)
     await page.goto('/')
