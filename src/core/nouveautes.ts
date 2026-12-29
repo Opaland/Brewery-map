@@ -23,6 +23,7 @@ export interface Nouveaute {
 
 /** Les plus récentes d'abord. */
 export const NOUVEAUTES: readonly Nouveaute[] = [
+  { date: '2026-12-29', texte: 'Votre tournée s’envoie au groupe en texte, avec les adresses et les liens de ses étapes.' },
   { date: '2026-12-29', texte: 'Les étapes de votre tournée se cochent parmi vos favoris, sans en retirer un seul.' },
   { date: '2026-12-29', texte: 'Les filtres « Triple », « Pale ale » et « Saison » trouvent plus de bières : une blonde nommée « Triple » est sous les deux.' },
   { date: '2026-12-29', texte: '2 brasseries de plus à Paris et 2 dans le Territoire de Belfort, d’après leur site ou l’office de tourisme.' },

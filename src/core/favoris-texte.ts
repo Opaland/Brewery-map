@@ -1,6 +1,7 @@
 import { t } from '../i18n'
 import { enActivite } from './activite'
 import { adresseDeRue } from './fiche'
+import { PHRASE_DU_RETOUR } from './itineraire'
 import { lienDeFiche } from './partage'
 import type { Brasserie } from './schema'
 
@@ -18,7 +19,20 @@ import type { Brasserie } from './schema'
  * (S404, `tests/unit/mention-sanitaire.test.ts`).
  */
 export function texteDesFavoris(favoris: readonly Brasserie[], adresseDeLaPage: string): string {
-  const fiches = favoris.filter(enActivite).sort((a, b) => a.n.localeCompare(b.n, 'fr', { sensitivity: 'base' }))
+  return texteDUneListe(t('Mes brasseries favorites (Mousse de Poche)'), favoris, adresseDeLaPage)
+}
+
+/**
+ * La tournée pour le groupe (S795, #612, choix de Cédric du 29/12) : le même
+ * texte, ses étapes seules. L'ordre alphabétique aussi, donc, et pas celui de
+ * la route ; la phrase du retour suit les étapes, avant la mention sanitaire.
+ */
+export function texteDeLaTournee(etapes: readonly Brasserie[], adresseDeLaPage: string): string {
+  return texteDUneListe(t('Notre tournée de brasseries, par ordre alphabétique (Mousse de Poche)'), etapes, adresseDeLaPage, [t(PHRASE_DU_RETOUR)])
+}
+
+function texteDUneListe(titre: string, brasseries: readonly Brasserie[], adresseDeLaPage: string, apres: readonly string[] = []): string {
+  const fiches = brasseries.filter(enActivite).sort((a, b) => a.n.localeCompare(b.n, 'fr', { sensitivity: 'base' }))
   if (fiches.length === 0) return ''
   const blocs = fiches.map((b) =>
     [
@@ -33,8 +47,9 @@ export function texteDesFavoris(favoris: readonly Brasserie[], adresseDeLaPage: 
     ].join('\n'),
   )
   return [
-    t('Mes brasseries favorites (Mousse de Poche)'),
+    titre,
     ...blocs,
+    ...apres,
     t('L’abus d’alcool est dangereux pour la santé, à consommer avec modération.'),
   ].join('\n\n')
 }
