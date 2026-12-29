@@ -114,8 +114,12 @@ export const APOSTROPHES = /['’]/gu
  */
 export const ABREVIATIONS: Readonly<Record<string, string>> = { st: 'saint', ste: 'sainte' }
 
-/** Seuls, ils ne nomment pas une commune : « la 42 » n'est pas La Talaudière. Liste fermée. */
-const ARTICLES: ReadonlySet<string> = new Set(['le', 'la', 'les', 'l', 'de', 'du', 'des', 'd', 'en'])
+/**
+ * Seuls, ils ne nomment pas une commune : « la 42 » n'est pas La Talaudière.
+ * Devant une commune et son numéro (« à Lyon 69 »), ils ne trient rien. Liste
+ * fermée ; pas « près » : « près de Lyon 69 » propose d'en partir.
+ */
+const ARTICLES: ReadonlySet<string> = new Set(['le', 'la', 'les', 'l', 'de', 'du', 'des', 'd', 'en', 'a', 'au', 'aux', 'dans', 'in', 'the'])
 /** Devant une commune et son numéro, ils ne trient rien : « brasserie st etienne 42 » n'en montrait qu'une sur quatre (Marie, S773). Liste fermée. */
 const METIER: ReadonlySet<string> = new Set(['brasserie', 'brasseries', 'microbrasserie', 'microbrasseries', 'biere', 'bieres', 'brewery', 'breweries'])
 

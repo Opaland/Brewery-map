@@ -905,6 +905,9 @@ describe('une commune et son département (S773, #578)', () => {
   it('le mot du métier devant ne réduit pas la commune (Marie)', () => {
     const noms = (texte: string) => trouver(texte).map((b) => b.n)
     for (const texte of ['brasserie st etienne 42', 'brasseries saint etienne 42', 'les brasseries de saint etienne 42']) expect(noms(texte), texte).toEqual(noms('st etienne 42'))
+    for (const texte of ['brasseries à Lyon 69', 'à Lyon 69003', 'breweries in Lyon 69']) expect(noms(texte), texte).toEqual(noms('lyon 69'))
+    // « Près de » n'est pas « à » : la liste reste vide, et « Partir de Lyon » se propose.
+    expect(noms('près de lyon 69')).toEqual([])
     // Sans numéro, « brasserie » trie toujours sur le nom.
     expect(noms('brasserie lyon').length).toBeLessThan(noms('brasserie lyon 69').length)
   })

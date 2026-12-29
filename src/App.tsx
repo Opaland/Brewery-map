@@ -713,7 +713,12 @@ export function App({
   const typeDuLieu = TYPES_BIERE.find((ty) => ty.type === styleLieu?.type)
   const lieu = useMemo(() => (rienTrouve ? (styleLieu?.lieu ?? propositions?.lieuTape(texte)) : undefined) ?? SANS_LIEU, [rienTrouve, propositions, styleLieu, texte])
   // « Bretagne », « ipa en Bretagne » (S773, #578) : ses départements.
-  const region = useMemo(() => propositions?.regionAProposer(texte, cherchees, filtres), [propositions, texte, cherchees, filtres])
+  // Avant toutes les fiches, un style sans résultat ne se juge pas : le geste
+  // l'aurait perdu sans un mot (code review).
+  const region = useMemo(() => {
+    const r = propositions?.regionAProposer(texte, cherchees, filtres)
+    return r?.styleTape === true && r.style === undefined && suite.etat === 'attente' ? undefined : r
+  }, [propositions, texte, cherchees, filtres, suite.etat])
   // Le département que la recherche nomme, s'il n'est pas déjà choisi (S462).
   // « brasseries Ardèche », « dans le Morbihan » aussi (S622).
   const departementNomme = [texte, ...(lieu.departement ? lieu.formes : [])]

@@ -108,6 +108,27 @@ test('CA5 : un style absent de la région n’est pas annoncé, et le type posé
   await expect(page.getByTestId('type')).toHaveValue('')
 })
 
+test('CA5 : avant toutes les fiches, « ipa en Bretagne » ne propose rien qui perdrait le style', async ({ page }) => {
+  let lacher = () => {}
+  const attente = new Promise<void>((ok) => {
+    lacher = ok
+  })
+  await page.route(/assets\/breweries-[^/]*\.js$/, async (route) => {
+    await attente
+    await route.continue()
+  })
+  await page.goto('/')
+  // Le témoin : les propositions sont là, sur les seuls points OpenStreetMap.
+  await chercher(page, 'Bretagne')
+  await page.getByTestId('recherche').press('Escape')
+  await expect(page.getByTestId('region-tapee')).toBeVisible()
+  await chercher(page, 'ipa en Bretagne')
+  await expect(page.getByTestId('region-tapee')).toHaveCount(0)
+  lacher()
+  await attendreSuite(page)
+  await expect(page.getByTestId('region-tapee').locator('p')).toHaveText('IPA · Voir un département de cette région :')
+})
+
 test('CA4 : treize départements ne font pas déborder un téléphone de 320 px', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 640 })
   await page.goto('/')
