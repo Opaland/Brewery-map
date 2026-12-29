@@ -274,6 +274,7 @@ export const EN: Readonly<Record<string, string>> = {
   "{n} départements.": "{n} departments.",
   "« Sous réserve » ne s’affiche plus quand la remarque ne fait que nommer le bar ou la boutique.": "“Subject to the note” no longer shows when the note only names the bar or the shop.",
   "1 brasserie de plus en Corrèze, d’après son site.": "1 more brewery in Corrèze, from its own website.",
+  'Les filtres « Triple », « Pale ale » et « Saison » trouvent plus de bières : une blonde nommée « Triple » est sous les deux.': 'The “Triple”, “Pale ale” and “Saison” filters find more beers: a blonde called “Triple” is under both.',
   'Du 24 décembre au 3 janvier, la liste des ouvertes conseille d’appeler avant de venir.': 'From 24 December to 3 January, the list of open breweries advises you to call before going.',
   'Hors connexion, l’application s’ouvre même si une mise à jour n’est arrivée qu’à moitié.': 'Offline, the app opens even if an update only arrived halfway.',
   'Un lien partagé ouvre sa fiche malgré vos filtres, ou dit qu’elle n’est pas là.': 'A shared link opens its brewery despite your filters, or says it is not there.',

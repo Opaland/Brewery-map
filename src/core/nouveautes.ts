@@ -23,6 +23,7 @@ export interface Nouveaute {
 
 /** Les plus récentes d'abord. */
 export const NOUVEAUTES: readonly Nouveaute[] = [
+  { date: '2026-12-29', texte: 'Les filtres « Triple », « Pale ale » et « Saison » trouvent plus de bières : une blonde nommée « Triple » est sous les deux.' },
   { date: '2026-12-29', texte: 'Du 24 décembre au 3 janvier, la liste des ouvertes conseille d’appeler avant de venir.' },
   { date: '2026-12-29', texte: 'Hors connexion, l’application s’ouvre même si une mise à jour n’est arrivée qu’à moitié.' },
   { date: '2026-12-29', texte: 'Un lien partagé ouvre sa fiche malgré vos filtres, ou dit qu’elle n’est pas là.' },

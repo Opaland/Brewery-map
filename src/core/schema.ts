@@ -79,7 +79,7 @@ export const typeDeBiereSchema = z.enum([
 
 /**
  * Les types du filtre (S609, #50) : ceux de `data/`, et trois styles que les
- * libellés nomment souvent (`typeCherche`, `styles-de-biere.ts`).
+ * libellés nomment souvent (`typesCherches`, `styles-de-biere.ts`).
  */
 export const typeChercheSchema = z.enum([...typeDeBiereSchema.exclude(['autre']).options, 'triple', 'pale-ale', 'saison', 'autre'])
 

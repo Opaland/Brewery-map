@@ -1,7 +1,7 @@
 import { t } from '../i18n'
 import { distanceKm, formaterDistance, type Point } from './distance'
 import type { TypeCherche } from './bieres'
-import { typeCherche } from './styles-de-biere'
+import { typesCherches } from './styles-de-biere'
 import { enActivite } from './activite'
 import { departementDuMot } from './code-postal'
 import { seulementSurPlace } from './categories'
@@ -233,11 +233,12 @@ export type Raison =
 /** Les raisons des filtres qui ne dépendent ni du lieu ni du texte. */
 function raisonsDesFiltres(brasserie: Brasserie, f: Filtres): Raison[] {
   const raisons: Raison[] = []
+  const { type } = f
   if (!f.categories.includes(brasserie.cat)) raisons.push({ type: 'categorie' })
   if (f.seulement !== undefined && !f.seulement.has(brasserie.n)) raisons.push({ type: 'pas-favori' })
   if (f.exclure?.has(brasserie.n) === true) raisons.push({ type: 'visitee' })
   if (f.carnet !== undefined && !f.carnet.has(brasserie.n)) raisons.push({ type: 'hors-carnet' })
-  if (f.type !== undefined && !brasserie.beers.some((b) => typeCherche(b) === f.type)) raisons.push({ type: 'type' })
+  if (type !== undefined && !brasserie.beers.some((b) => typesCherches(b).includes(type))) raisons.push({ type: 'type' })
   // Une fiche fermée définitivement n'est pas écartée par le moment : la
   // décision #35 la montre à qui la cherche par son nom, et le compte disait
   // d'elle « dite fermée samedi par ses horaires publiés », ce qui est faux

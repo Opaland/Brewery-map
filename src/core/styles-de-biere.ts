@@ -24,36 +24,39 @@ export const STYLES_NOMMES: readonly (readonly [RegExp, Exclude<TypeDeBiere, 'au
  * Les trois styles que seul le filtre connaît (S609, #50), les plus fréquents
  * des bières « autre ». Ils passent avant la couleur : une « blonde (pale
  * ale) » est une pale ale. Écartés parce qu'ils ne disent pas une triple :
- * « triple fermentation », « triple hops », « triple épices », et le nom de
- * bière « Triple Salto ».
+ * « triple fermentation », « triple hops », « triple épices », « triple
+ * grain », et le nom de bière « Triple Salto ».
  */
 const STYLES_DU_FILTRE: readonly (readonly [RegExp, Exclude<TypeCherche, TypeDeBiere>])[] = [
-  [/\b(triples?|tripels?|trippels?)\b(?! (?:fermentation|hop|epice|salto|n?e?ipa|.*\bstout))/, 'triple'],
+  [/\b(triples?|tripels?|trippels?)\b(?! (?:fermentation|hop|epice|grain|salto|n?e?ipa|.*\bstout))/, 'triple'],
   [/\b(?<!indian? )(?:pale ales?|apa)\b/, 'pale-ale'],
   // « Bière de saison » dit le moment de l'année, pas le style ; « Briarde
-  // saison » n'est pas « de saison » (S788, #607).
-  [/\b(?<!\bde )saisons?\b/, 'saison'],
+  // saison » n'est pas « de saison » (S788, #607). « La belle saison » et « La
+  // Saison des Amours » sont des noms (S790).
+  [/\b(?<!\b(?:de|belle) )saisons?\b(?! des\b)/, 'saison'],
 ]
 
 /** « Tête d'or » → « tete d'or ». */
 const sansAccent = (texte: string) => texte.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
 
 /**
- * Le type sous lequel une bière se cherche (S609, #50). Celui que la source
- * donne ; pour une « autre », le style que son libellé nomme. Aucun, ou
+ * Les types sous lesquels une bière se cherche (S609, #50). Celui que la source
+ * donne, et le style du filtre que son libellé nomme : une « blonde » nommée
+ * « Triple » se trouve sous les deux (S790, #608, choix de Cédric du 29/12).
+ * Une « autre » : ce style, sinon l'unique couleur nommée. Aucune, ou
  * plusieurs (« blonde-ambrée ») : elle reste « autre ». Ne sert qu'au filtre :
- * `data/` et la fiche gardent le libellé de la source.
+ * `data/` et la fiche gardent le type et le libellé de la source.
  */
-export function typeCherche(biere: Brasserie['beers'][number]): TypeCherche {
-  if (biere.type !== 'autre') return biere.type
+export function typesCherches(biere: Brasserie['beers'][number]): readonly TypeCherche[] {
   // Dans un libellé, « porter » est un nom, jamais le verbe.
   const texte = sansAccent(biere.libelle ?? '')
     .replace(/\bporter\b/g, 'porters')
     .replace(/\bi\.p\.a\b/g, 'ipa')
-  const duFiltre = STYLES_DU_FILTRE.find(([motif]) => motif.test(texte))
-  if (duFiltre !== undefined) return duFiltre[1]
+  const duFiltre = STYLES_DU_FILTRE.find(([motif]) => motif.test(texte))?.[1]
+  if (biere.type !== 'autre') return duFiltre === undefined ? [biere.type] : [biere.type, duFiltre]
+  if (duFiltre !== undefined) return [duFiltre]
   const types = new Set(STYLES_NOMMES.filter(([motif]) => motif.test(texte)).map(([, type]) => type))
-  return types.size === 1 ? ([...types][0] ?? 'autre') : 'autre'
+  return types.size === 1 ? [...types] : ['autre']
 }
 
 /**

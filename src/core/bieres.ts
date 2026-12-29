@@ -1,6 +1,6 @@
 import type { z } from './zod'
 import type { Brasserie, typeChercheSchema } from './schema'
-import { typeCherche } from './styles-de-biere'
+import { typesCherches } from './styles-de-biere'
 import { normaliser } from './recherche'
 
 type Biere = Brasserie['beers'][number]
@@ -60,7 +60,7 @@ export function lienDeBiere(
 export function compterTypes(brasseries: readonly Brasserie[]): Map<TypeCherche, number> {
   const n = new Map<TypeCherche, number>(TYPES_BIERE.map((t) => [t.type, 0]))
   for (const b of brasseries) {
-    for (const t of new Set(b.beers.map(typeCherche))) n.set(t, (n.get(t) ?? 0) + 1)
+    for (const t of new Set(b.beers.flatMap(typesCherches))) n.set(t, (n.get(t) ?? 0) + 1)
   }
   return n
 }

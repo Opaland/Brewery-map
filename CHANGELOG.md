@@ -20,6 +20,7 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 
 #### Nouveauté feature
 
+- S790 : les filtres « Triple », « Pale ale » et « Saison » trouvent aussi les bières que leur source range par couleur (#608).
 - S786 : du 24 décembre au 3 janvier, une phrase au-dessus des ouvertes conseille d’appeler avant (#614).
 - S788 : une tournée sans jour commun dit le meilleur jour et les étapes qui y manquent (#611).
 - S783 : une commune choisie sans brasserie à portée élargit la distance jusqu’à la plus proche, et l’écran le dit (#587).

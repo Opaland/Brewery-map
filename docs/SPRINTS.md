@@ -4073,3 +4073,7 @@ La commune suit toujours l'adresse envoyée au guidage et au GPX ; l'anglais dem
 ## S789 — WebKit et Firefox lus dans les rapports de la CI, et l'outillage *(29/12, #595, #619)*
 
 Un vrai défaut (à 320 × 568, le bas de la légende de la carte passait de 2 px sous le compte), cinq causes de test, une saisie perdue non expliquée (`elargir-seul:103`). Un port par arbre de travail, des plafonds sur les captures reçues, un lot validé avant toute requête, plus de `curl` dans les outils. WebKit et Firefox se confirment sur `main`.
+
+## S790 — « Triple », « Pale ale » et « Saison » trouvent aussi les bières rangées par leur couleur *(29/12, #608)*
+
+Cédric : « Oui, sous les deux ». `typesCherches` rend le type de la source et le style du filtre que le libellé nomme. « Triple Grain », « La belle saison » et « La Saison des Amours » n'y entrent pas : ce sont des noms, lus en relevant les bières concernées.
