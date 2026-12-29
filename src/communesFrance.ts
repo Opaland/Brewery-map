@@ -20,7 +20,7 @@ import type { Point } from './core/distance'
  * fichier entier (≈ 470 Ko compressé) seulement pour chercher plus loin.
  * Le service worker garde d'avance le fichier entier et la liste des
  * départements (S42) : la recherche marche hors ligne dès l'installation.
- * Si le fichier d'un département manque, `ChoixCommune` cherche dans le
+ * Si le fichier d'un département manque, `ChampOuQuoi` cherche dans le
  * fichier entier (son repli « rien près du départ »).
  */
 const BASE = `${import.meta.env.BASE_URL}communes/`

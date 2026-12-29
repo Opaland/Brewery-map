@@ -1,0 +1,82 @@
+import { describe, expect, it } from 'vitest'
+import { indexerCommunes, type CommuneFrance } from '../../src/core/communes'
+import { chercherPourLeChamp, proposer } from '../../src/core/ou-quoi'
+
+/** S765 (#344) : les trois groupes du champ « Où ? Quoi ? ». */
+const COMMUNES: CommuneFrance[] = [
+  ['Lyon', '69', 45.758, 4.835],
+  ['Vienne', '38', 45.52, 4.87],
+  ['Gerstheim', '67', 48.38, 7.71],
+  ['Lyons-la-Forêt', '27', 49.398, 1.476],
+  ['Aix-en-Provence', '13', 43.53, 5.45],
+  ['Aix', '19', 45.6, 2.4],
+]
+const index = indexerCommunes(COMMUNES)
+const DEPS = ['32', '42', '44', '45', '49', '69', '86']
+const brasserie = (n: string, c = 'Angers', d = '49') => ({ n, c, d })
+
+const pour = (texte: string, brasseries: ReturnType<typeof brasserie>[] = [], departementChoisi?: string) =>
+  proposer({
+    texte,
+    communes: chercherPourLeChamp({ texte, proches: index, toutes: null, sansDepart: true }).communes,
+    departements: DEPS,
+    brasseries,
+    ...(departementChoisi === undefined ? {} : { departementChoisi }),
+  })
+
+describe('proposer : les départements (CA1)', () => {
+  it('« Gers » et « 32 » mettent le Gers en tête, devant Gerstheim et une brasserie d’Angers', () => {
+    for (const texte of ['Gers', 'gers', '32']) {
+      const groupes = pour(texte, [brasserie('Brasserie d’Angers')])
+      expect(groupes[0]?.genre, texte).toBe('departement')
+      expect(groupes[0]?.options[0], texte).toMatchObject({ code: '32', exact: true })
+    }
+  })
+
+  it('un début de nom propose les départements qui commencent ainsi, trois au plus, l’exact d’abord', () => {
+    expect(pour('loire')[0]?.options.map((o) => o.genre === 'departement' && o.code)).toEqual(['42', '44', '45'])
+    expect(pour('lo').some((g) => g.genre === 'departement')).toBe(false)
+  })
+
+  it('le département déjà choisi n’est pas reproposé', () => {
+    expect(pour('32', [], '32')).toEqual([])
+  })
+})
+
+describe('proposer : l’ordre des groupes et les brasseries (CA2, CA3)', () => {
+  it('commune exacte d’abord, puis département exact', () => {
+    expect(pour('Vienne').map((g) => g.genre)).toEqual(['commune', 'departement'])
+    expect(pour('lyon')[0]?.options[0]).toMatchObject({ exact: true })
+  })
+
+  it('un nom de brasserie la propose ; son nom exact passe devant ; une commune seule ne suffit pas', () => {
+    const liste = [brasserie('La Grande Ninkasi'), brasserie('Ninkasi Ampère'), brasserie('Ninkasi'), brasserie('Autre', 'Ninkasi')]
+    const groupes = pour('ninkasi', liste)
+    expect(groupes).toHaveLength(1)
+    expect(groupes[0]?.options.map((o) => o.genre === 'brasserie' && o.nom)).toEqual(['Ninkasi', 'Ninkasi Ampère', 'La Grande Ninkasi'])
+  })
+
+  it('quatre brasseries au plus', () => {
+    const liste = Array.from({ length: 9 }, (_, i) => brasserie(`Ninkasi ${String(i)}`))
+    expect(pour('ninkasi', liste)[0]?.options).toHaveLength(4)
+  })
+
+  it('rien avant deux caractères', () => {
+    expect(pour('g', [brasserie('G')])).toEqual([])
+  })
+})
+
+describe('chercherPourLeChamp : les communes, comme l’ancien champ', () => {
+  it('sans départ, « Aix » met Aix-en-Provence avant Aix (19) (S727)', () => {
+    const r = chercherPourLeChamp({ texte: 'aix', proches: index, toutes: null, sansDepart: true })
+    expect(r.communes.slice(0, 2).map((c) => c[0])).toEqual(['Aix-en-Provence', 'Aix'])
+    expect(r.composee).toBe(true)
+  })
+
+  it('toute la France complète les proches, le nom exact d’abord', () => {
+    const proches = indexerCommunes([COMMUNES[3]])
+    const r = chercherPourLeChamp({ texte: 'lyon', proches, toutes: index, depuis: { lat: 49, lon: 1 }, sansDepart: false })
+    expect(r.communes.map((c) => c[0])).toEqual(['Lyon', 'Lyons-la-Forêt'])
+    expect(r.pres).toBe(1)
+  })
+})

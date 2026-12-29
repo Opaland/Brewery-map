@@ -79,7 +79,7 @@ test('CA4 : « Boire sur place » dit ce qu’il laisse de côté, repli fermé'
 test('CA2 : quand « Ouvert » écarte tout, le message dit de le retoucher, repli fermé', async ({ page }) => {
   await page.clock.setFixedTime(SAMEDI_MATIN)
   await page.goto('/')
-  await page.getByRole('searchbox').fill(FERMEE)
+  await page.getByTestId('recherche').fill(FERMEE)
   await page.getByRole('button', { name: 'Ouvert maintenant' }).click()
   await expect(page.getByTestId('compte')).toContainText('Touchez de nouveau « Ouvert » pour les revoir.')
 })

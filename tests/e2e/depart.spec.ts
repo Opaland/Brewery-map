@@ -139,15 +139,18 @@ test('partir d’une commune, plus loin que Brignais', async ({ page }) => {
 // « Nantes-en-Ratier (38) », à moins de 100 km du départ par défaut.
 test.describe('sans départ choisi (S488)', () => {
   test.use({ depart: 'aucun' })
-  test('S433 : première visite, « Nantes » propose Nantes (44) d’abord, et Entrée la choisit', async ({ page }) => {
+  test('S433 : première visite, « Nantes » propose Nantes (44) d’abord, et se choisit au clavier', async ({ page }) => {
     await sansTuiles(page)
     await page.goto('/')
     // Le champ est ouvert d'office, sans bouton à toucher (S488).
-    const champ = page.getByTestId('commune-depart')
+    const champ = page.getByTestId('recherche')
     await champ.pressSequentially('Nantes', { delay: 30 })
-    const options = page.getByTestId('depart-commune').getByRole('option')
+    const options = page.getByRole('option')
     await expect(options.first()).toHaveText('Nantes (44)')
-    await expect(options.first()).toHaveAttribute('aria-selected', 'true')
+    // S765 : sans départ, tant que la liste montre des brasseries, rien n'est
+    // présélectionné ; Entrée propose sans partir (S727). La flèche choisit.
+    await expect(champ).not.toHaveAttribute('aria-activedescendant')
+    await champ.press('ArrowDown')
     await champ.press('Enter')
     await expect(page.getByTestId('depart').locator('.groupe-titre')).toHaveText('Point de départ : Nantes (44)')
   })

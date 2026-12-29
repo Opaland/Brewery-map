@@ -25,7 +25,7 @@ test.describe('chercher une commune de départ, partout en France', () => {
     // Lettre par lettre, comme une personne : chaque préfixe compte (revue
     // adverse S26, le remplissage d'un coup ne voyait pas les préfixes).
     await ouvrirDepart(page)
-    await page.getByTestId('commune-depart').pressSequentially('brign', { delay: 40 })
+    await page.getByTestId('recherche').pressSequentially('brign', { delay: 40 })
     await expect(page.getByRole('option').first()).toHaveText('Brignais (69)')
     await expect(page.getByTestId('commune-statut')).toContainText('à moins de 100 km')
     expect(demandes.slice(depuisLeChoix).some((p) => p.endsWith('/communes-france.json'))).toBe(false)
@@ -112,7 +112,7 @@ test.describe('chercher une commune de départ, partout en France', () => {
     // Le bouton n'existe qu'avec un départ choisi (S433).
     await choisirCommune(page, 'lyon', 'Lyon (69)')
     await ouvrirDepart(page)
-    await page.getByTestId('commune-depart').fill('saint-etienne')
+    await page.getByTestId('recherche').fill('saint-etienne')
     await expect(page.getByRole('option').first()).toBeVisible()
     await page.getByTestId('chercher-partout').click()
     await expect(page.getByTestId('commune-statut')).toContainText('en France')
@@ -133,7 +133,7 @@ test.describe('chercher une commune de départ, partout en France', () => {
   test('au clavier : flèches puis Entrée', async ({ page }) => {
     await page.goto('/')
     await ouvrirDepart(page)
-    const champ = page.getByTestId('commune-depart')
+    const champ = page.getByTestId('recherche')
     await champ.fill('bri')
     const options = page.getByRole('option')
     await expect(options.nth(1)).toBeVisible()
@@ -219,7 +219,7 @@ test.describe('« Autour de moi » ne demande rien qui dépende de la position (
       'Point de départ : votre position (près de Brest)',
     )
     await ouvrirDepart(page)
-    await page.getByTestId('commune-depart').fill('quimper')
+    await page.getByTestId('recherche').fill('quimper')
     await expect(page.getByRole('option').first()).toHaveText('Quimper (29)')
     // Les fichiers par département désigneraient la zone de la personne au
     // serveur de la page ; le fichier entier est le même pour tout le monde.
@@ -314,30 +314,28 @@ test('« Quoi de neuf ? » dit ce qui a changé, fiches comprises (S44, S266)', 
   )
 })
 
-test('S390 (#334) : « paris » puis Entrée ne part pas de Paris-l’Hôpital, Paris arrive en tête', async ({ page }) => {
+test('S390 (#334) : « paris » propose Paris en tête, jamais Paris-l’Hôpital', async ({ page }) => {
   await page.goto('/')
   // Un départ choisi : sans lui, « paris » trouve Paris d'emblée (S433).
   await choisirCommune(page, 'lyon', 'Lyon (69)')
   await ouvrirDepart(page)
-  const champ = page.getByTestId('commune-depart')
+  const champ = page.getByTestId('recherche')
   await champ.fill('paris')
-  const options = page.getByRole('option')
-  await expect(options.first()).toBeVisible()
-  // Près de Lyon, seul un nom voisin répond : rien n'est présélectionné, et l'écran le dit.
+  const options = page.getByRole('listbox', { name: 'Propositions' }).getByRole('option')
+  // S765 : des brasseries sont à Paris, la commune se cherche sans attendre.
+  await expect(options.first()).toHaveText('Paris (75)')
+  await expect(options.first()).toHaveAttribute('aria-selected', 'true')
+  // Près de Lyon, seuls des noms voisins répondent : rien n'est présélectionné, et l'écran le dit.
+  await champ.fill('villefranch')
+  await expect(options.first()).toContainText('Villefranche')
   await expect(champ).not.toHaveAttribute('aria-activedescendant')
-  await expect(page.getByTestId('commune-statut')).toContainText('Aucune ne s’appelle exactement « paris » près du départ : Entrée cherche dans toute la France.')
+  await expect(page.getByTestId('commune-statut')).toContainText('Aucune ne s’appelle exactement « villefranch » près du départ : Entrée cherche dans toute la France.')
   // Une option active : Entrée la choisirait, la phrase serait fausse (S623).
   await champ.press('ArrowDown')
   await expect(champ).toHaveAttribute('aria-activedescendant', /./)
   await expect(page.getByTestId('commune-statut')).not.toContainText('Entrée cherche')
-  await champ.fill('')
   await champ.fill('paris')
-  await expect(page.getByTestId('commune-statut')).toContainText('Entrée cherche')
-  await champ.press('Enter')
-  await expect(page.getByTestId('depart').locator('.groupe-titre')).not.toContainText('Paris-l’Hôpital')
-  // Entrée a lancé la recherche dans toute la France : Paris (75) en tête, présélectionnée.
   await expect(options.first()).toHaveText('Paris (75)')
-  await expect(options.first()).toHaveAttribute('aria-selected', 'true')
   await champ.press('Enter')
   await expect(page.getByTestId('depart').locator('.groupe-titre')).toHaveText('Point de départ : Paris (75)')
 })

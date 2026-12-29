@@ -3965,3 +3965,7 @@ S721 menait « ipa » au filtre par type ; « sans alcool » et presque tous les
 ## S764 — « Blonde Lyon » : un style et un lieu ensemble *(28/12, demande de Cédric)*
 
 « Ipa » menait au filtre par type, « près de Lyon » à la ville ; les deux ensemble ne donnaient rien, ou la ville sans le style. « Blonde · Partir de Lyon (69) » se propose maintenant, et pose les deux ; de même avec un département, et en anglais. Le style n'est annoncé que si le geste en montre. Le champ unique (#344) reste à faire, à part.
+
+## S765 — Un seul champ « Où ? Quoi ? » *(29/12, #344)*
+
+Les deux champs de recherche n'en font qu'un : il propose les villes (la choisir en fait le départ), les départements et les brasseries, « Autour de moi » à côté. « Gers » est d'abord le département. La revue adverse a reproduit cinq défauts du premier jet (communes lointaines annoncées proches, bouton « toute la France » inatteignable au clavier, Entrée qui fermait la liste avant l'arrivée des communes, pas de nouvel essai après un échec réseau, recherche annoncée sans fin sur un lien partagé) ; Marie a vu la barre du compte cacher le bas de la liste, Inès une Entrée sans effet sur un nom de brasserie. Tous corrigés, chacun avec son test. Reste : le compte dit « Aucune brasserie ne correspond » quand seul un département répond.

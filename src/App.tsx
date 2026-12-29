@@ -80,6 +80,7 @@ import { Icone } from './Icone'
 import { Liste } from './Liste'
 import { MesFavoris } from './MesFavoris'
 import { PointDeDepart } from './PointDeDepart'
+import { ChampOuQuoi } from './ChampOuQuoi'
 import { appliquerTheme } from './theme'
 import { oublierLesTuiles } from './cacheTuiles'
 import type { Stockage } from './stockage'
@@ -860,6 +861,10 @@ export function App({
   const cache = (e: Ecran) => telephone && !accueil && ecran !== e
   const barreEcrans = useHauteurEcrans(telephone && !accueil)
   const surLeCarnet = telephone && ecran === 'carnet'
+  // Pour le champ « Où ? Quoi ? » (S765) : la liste du texte, et les
+  // départements qui ont des brasseries.
+  const brasseriesDuTexte = useMemo(() => resultats.map((r) => r.brasserie), [resultats])
+  const codesDepartements = useMemo(() => [...parDepartement.keys()], [parDepartement])
   const listeApresFiltre = useListeApresFiltre(
     useMemo(() => resultats.map((r) => r.brasserie.n).join('\n'), [resultats]),
     barre,
@@ -1660,55 +1665,46 @@ export function App({
           departement={departementChoisi}
           relocaliser={ini.depart.type === 'autour'}
           demander={raccourci === 'autour'}
-          suggestion={suggestion}
           onPrecision={setPrecision}
-        />
-
-        {/* Sans départ (S488), le département se choisit ici : « Plus de
-            filtres », où il vit d'ordinaire, n'est pas montré. */}
-        {/* Le menu ne change pas l'écran à lui seul : aux flèches du clavier,
-            la première touche fermait l'accueil (WCAG 3.2.2, revue adverse
-            S488). Ses nombres ne suivent pas les filtres gardés d'une visite
-            passée, que cet écran ne montre pas. */}
-        {accueil && (
-          <div>
-            {choixDepartement(departementAVoir, setDepartementAVoir, parDepartement)}
-            {departementAVoir !== '' && (
-              <div className="depart-actions">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setDepartement(departementAVoir)
-                    setDepartementAVoir('')
-                  }}
-                  data-testid="voir-ce-departement"
-                >
-                  {t('Voir ses brasseries')}
-                </button>
-              </div>
-            )}
-          </div>
-        )}
-
+          champ={(boutonAutour) => (
         <div className="recherche-et-proposition">
-        <label className="champ">
-          {/* « Chercher une brasserie » : à côté du champ de départ, « Nom ou
-              commune » se confondait avec lui (revue globale S22). */}
-          <span>{t('Chercher une brasserie (nom ou commune)')}</span>
-          <input
-            type="search"
-            value={texte}
-            onChange={(e) => {
-              setTexte(e.target.value)
-            }}
-            onKeyDown={(e) => {
-              if (e.key === 'Enter') setTexteValide(texte)
-            }}
-            placeholder={t('ex. Lille, Quimper, Ninkasi…')}
-            ref={recherche}
-            data-testid="recherche"
-          />
-        </label>
+        <ChampOuQuoi
+          texte={texte}
+          onTexte={setTexte}
+          champ={recherche}
+          depuis={origine.point}
+          depuisPosition={origine.type === 'position'}
+          sansDepart={sansDep}
+          brasseries={brasseriesDuTexte}
+          pret={suite.etat !== 'attente' && osm.etat !== 'attente'}
+          villeConnue={texteCompare.length >= 3 && cherchees.some((b) => normaliser(b.c) === texteCompare)}
+          departements={codesDepartements}
+          departementChoisi={departement}
+          onValider={setTexteValide}
+          demande={suggestion?.n}
+          bouton={boutonAutour}
+          onCommune={(c) => {
+            // Le champ se vide, le départ change, le focus va à « Changer »,
+            // comme par l'ancien champ de la commune : le clavier se range.
+            flushSync(() => {
+              setTexte('')
+              partirDeLa(origineDeCommuneFrance(c))
+            })
+            document.querySelector<HTMLElement>('[data-testid="changer-depart"]')?.focus({ preventScroll: true })
+          }}
+          onDepartement={(code) => {
+            setDepartement(code)
+            setTexte('')
+            focusApresGeste(recherche.current)
+          }}
+          onBrasserie={(nom) => {
+            // Son nom dans le champ la montre à toute distance ; sa fiche s'ouvre.
+            setTexte(nom)
+            setSelection(nom)
+            setFocaliser((n) => n + 1)
+          }}
+          apres={(montre) => (
+        <>
         {/* « Lyon » tapé ici gardait Brignais comme départ, un nom que la
             personne ne connaît pas (S295, Marie). Si le texte commence le
             nom d'une commune, on propose d'en partir (S437) ; le choix exact
@@ -1720,7 +1716,7 @@ export function App({
         <div role="status" className="proposition-depart">
           {/* S462 (#478) : « Ardèche » ou « 56 » ne donnaient que « Aucune
               brasserie ne correspond », le filtre étant replié plus bas. */}
-          {departementCherche !== undefined && (
+          {departementCherche !== undefined && !(montre.has('departement') && typeDuDepartement === undefined) && (
             <div className="champ-aide" data-testid="departement-tape">
               <div className="depart-actions">
                 {/* Un seul bouton plein : quand le texte est aussi une commune
@@ -1820,7 +1816,7 @@ export function App({
               </div>
             </div>
           )}
-          {(communeTapee || exacte !== undefined) && (
+          {!montre.has('commune') && (communeTapee || exacte !== undefined) && (
           <div className="champ-aide" data-testid="compter-depuis">
             {/* Montré sans départ seulement (`peutProposerUnDepart`) : avant
                 S488, la phrase nommait Brignais, que personne n'avait choisi. */}
@@ -1853,7 +1849,39 @@ export function App({
           </div>
         )}
         </div>
+        </>
+          )}
+        />
         </div>
+          )}
+        />
+
+        {/* Sans départ (S488), le département se choisit ici : « Plus de
+            filtres », où il vit d'ordinaire, n'est pas montré. */}
+        {/* Le menu ne change pas l'écran à lui seul : aux flèches du clavier,
+            la première touche fermait l'accueil (WCAG 3.2.2, revue adverse
+            S488). Ses nombres ne suivent pas les filtres gardés d'une visite
+            passée, que cet écran ne montre pas. */}
+        {accueil && (
+          <div>
+            {choixDepartement(departementAVoir, setDepartementAVoir, parDepartement)}
+            {departementAVoir !== '' && (
+              <div className="depart-actions">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setDepartement(departementAVoir)
+                    setDepartementAVoir('')
+                  }}
+                  data-testid="voir-ce-departement"
+                >
+                  {t('Voir ses brasseries')}
+                </button>
+              </div>
+            )}
+          </div>
+        )}
+
         {/* Arrivée par un lien partagé : le nom reste dans la recherche, et
             rien ne disait de l'effacer pour revenir à la liste autour du
             départ (revue S27, fait en S31). */}

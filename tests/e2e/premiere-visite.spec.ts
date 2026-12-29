@@ -1,6 +1,6 @@
 import { expect, test } from './position'
 import { lireGarde } from './garde'
-import { sansTuiles, toucherDepart } from './reseau'
+import { fermerLaListe, sansTuiles, toucherDepart } from './reseau'
 
 /**
  * S441, Chloé (Lille, géolocalisation refusée) : sa commune se choisit là
@@ -21,6 +21,7 @@ test('« Lille » tapé dans la recherche : un geste pour en partir (CA2, CA5)',
   // Les fiches du Nord arrivent avec la suite (S294) : le bouton les attend.
   const bouton = page.getByTestId('partir-de')
   await expect(bouton).toHaveText('Partir de Lille (59)')
+  await fermerLaListe(page)
   const avant = demandes.length
   await bouton.click()
   await expect(page.getByTestId('depart').locator('.groupe-titre')).toContainText('Point de départ : Lille (59)')
@@ -64,6 +65,7 @@ test('accents, casse et tirets ignorés : « saint etienne » propose Saint-Éti
 test('un préfixe n’est pas un nom exact : « Compter depuis » comme avant (CA3)', async ({ page }) => {
   await page.goto('/')
   await page.getByTestId('recherche').fill('lil')
+  await fermerLaListe(page)
   const aide = page.getByTestId('compter-depuis')
   await expect(aide.getByRole('button', { name: 'Compter depuis « lil »' })).toBeVisible()
   await expect(page.getByTestId('partir-de')).toHaveCount(0)
@@ -73,6 +75,7 @@ test('le fichier des communes en échec : le départ se prend au milieu des fich
   await page.route('**/communes/59.json', (route) => route.abort())
   await page.goto('/')
   await page.getByTestId('recherche').fill('Lille')
+  await fermerLaListe(page)
   await page.getByTestId('partir-de').click()
   await expect(page.getByTestId('depart').locator('.groupe-titre')).toContainText('Point de départ : Lille (59)')
   await expect(page.locator('button.ligne').first()).toContainText('(59)')
@@ -80,7 +83,7 @@ test('le fichier des communes en échec : le départ se prend au milieu des fich
 
 test('l’exemple du champ de recherche n’est plus seulement lyonnais (CA6)', async ({ page }) => {
   await page.goto('/')
-  await expect(page.getByTestId('recherche')).toHaveAttribute('placeholder', 'ex. Lille, Quimper, Ninkasi…')
+  await expect(page.getByTestId('recherche')).toHaveAttribute('placeholder', 'Lyon, Gers…')
 })
 
 // Revue adverse S441 : « Partir de » est un geste comme les autres.
@@ -93,6 +96,7 @@ test('la réponse tardive du fichier des communes n’écrase pas un geste fait 
   })
   await page.goto('/')
   await page.getByTestId('recherche').fill('Lille')
+  await fermerLaListe(page)
   await page.getByTestId('partir-de').click()
   // Le départ change au geste, sans attendre le fichier.
   await expect(page.getByTestId('depart').locator('.groupe-titre')).toContainText('Point de départ : Lille (59)')
@@ -114,7 +118,8 @@ test.describe('position refusée', () => {
     await toucherDepart(page, 'autour-de-moi')
     await expect(page.getByTestId('localisation-erreur')).toBeVisible()
     await page.getByTestId('recherche').fill('Lille')
-    await page.getByTestId('partir-de').click()
+    await fermerLaListe(page)
+  await page.getByTestId('partir-de').click()
     await expect(page.getByTestId('depart').locator('.groupe-titre')).toContainText('Point de départ : Lille (59)')
     await expect(page.getByTestId('localisation-erreur')).toHaveCount(0)
   })
@@ -125,7 +130,8 @@ test('le département tapé suffit aussi, et une autre commune du même nom rest
   await page.getByTestId('recherche').fill('Lille 59')
   await expect(page.getByTestId('partir-de')).toHaveText('Partir de Lille (59)')
   await page.getByTestId('recherche').fill('Lille')
+  await fermerLaListe(page)
   await page.getByTestId('compter-depuis').getByRole('button', { name: 'Une autre commune nommée « Lille »' }).click()
   // La liste des communes s'ouvre sur ce texte, comme « Compter depuis » le faisait.
-  await expect(page.getByTestId('depart').getByRole('combobox')).toHaveValue('Lille')
+  await expect(page.getByRole('combobox', { name: 'Où ? Quoi ?' })).toHaveValue('Lille')
 })

@@ -14,6 +14,14 @@ Demande de Cédric du 26/12 : quatre rubriques, et l'application à part du mote
 
 Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/SPRINTS.md`.
 
+## 2026-12-29
+
+### Application
+
+#### Nouveauté feature
+
+- S765 : un seul champ « Où ? Quoi ? » propose les villes, les départements et les brasseries (#344).
+
 ## 2026-12-28
 
 ### Application

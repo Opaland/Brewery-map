@@ -123,11 +123,11 @@ test('le manifeste rend l’application installable', async ({ request }) => {
   }
 })
 
-test('sans le fichier d’un département, une commune se trouve par le fichier entier (repli de ChoixCommune, gardé d’avance depuis S42)', async ({ page }) => {
+test('sans le fichier d’un département, une commune se trouve par le fichier entier (repli de ChampOuQuoi, gardé d’avance depuis S42)', async ({ page }) => {
   await sansTuiles(page)
   await page.route(/\/communes\/\d[\dAB]\.json$/, (route) => route.abort())
   await page.goto('/')
   await ouvrirDepart(page)
-  await page.getByTestId('commune-depart').fill('lyon')
+  await page.getByTestId('recherche').fill('lyon')
   await expect(page.getByRole('option', { name: 'Lyon (69)', exact: true })).toBeVisible()
 })

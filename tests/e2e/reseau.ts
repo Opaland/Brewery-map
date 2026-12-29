@@ -91,12 +91,11 @@ export async function attendreSuite(page: Page): Promise<void> {
 }
 
 /**
- * Choisir une commune de départ (S21) : la taper, puis toucher la ligne
- * proposée. Remplace l'ancienne liste déroulante.
+ * Choisir une commune de départ (S21) : la taper dans « Où ? Quoi ? » (S765),
+ * puis toucher la ligne proposée.
  */
 export async function choisirCommune(page: Page, texte: string, libelle: string): Promise<void> {
-  await ouvrirDepart(page)
-  await page.getByTestId('commune-depart').fill(texte)
+  await page.getByTestId('recherche').fill(texte)
   await page.getByRole('option', { name: libelle, exact: true }).click()
 }
 
@@ -218,22 +217,32 @@ export function communeSeulementOsm(): { texte: string; libelle: string } {
 }
 
 /**
- * Ouvre le champ de la commune de départ, replié derrière « Changer »
- * (S401, S642, #341). Boucle sur l'état voulu (§6ter) : déjà ouvert, on n'y
- * touche pas.
+ * Ferme la liste du champ « Où ? Quoi ? » (S765) par Échap, une fois qu'elle
+ * est là : les boutons qu'elle remplace reviennent dessous.
+ */
+export async function fermerLaListe(page: Page): Promise<void> {
+  const champ = page.getByTestId('recherche')
+  await expect(champ).toHaveAttribute('aria-expanded', 'true')
+  await champ.press('Escape')
+  await expect(champ).toHaveAttribute('aria-expanded', 'false')
+}
+
+/**
+ * Déplie les façons de changer de départ (S401, S642) : « Autour de moi » à
+ * côté du champ, « Effacer ce départ ». Boucle sur l'état voulu (§6ter) :
+ * déjà déplié, on n'y touche pas.
  */
 export async function ouvrirDepart(page: Page): Promise<void> {
   const bouton = page.getByTestId('changer-depart')
-  const champ = page.getByTestId('depart-commune')
+  const autour = page.getByTestId('autour-de-moi')
   await expect
     .poll(async () => {
-      // Sans départ choisi (S488), le champ est ouvert d'office, sans bouton.
-      if (await champ.isVisible()) return true
+      // Sans départ choisi (S488), tout est ouvert d'office, sans bouton.
+      if (await autour.isVisible()) return true
       if ((await bouton.count()) > 0) await bouton.click()
-      return champ.isVisible()
+      return autour.isVisible()
     })
     .toBe(true)
-  await expect(page.getByTestId('commune-depart')).toBeVisible()
 }
 
 /** Touche un bouton du bloc du départ, déplié d'abord s'il ne l'est pas (S642). */
