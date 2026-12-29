@@ -7,6 +7,11 @@
 import { execFileSync } from 'node:child_process'
 import { bilanDesRequetes, compterRequete } from '../src/core/requetes'
 
+/** Le nom que les outils donnent aux services qu'ils interrogent, écrit une fois (S776). */
+export const AGENT = 'MousseDePoche/1.0 (https://github.com/Opaland/Brewery-map)'
+/** Celui de la découverte (Nominatim) : un autre nom, laissé tel quel (S776). */
+export const AGENT_CURATION = 'MousseDePoche-curation/1.0 (https://github.com/Opaland/Brewery-map)'
+
 const COMPTE = new Map<string, number>()
 
 process.on('exit', () => {

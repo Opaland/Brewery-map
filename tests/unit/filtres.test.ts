@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { CATEGORIES, ORDRE_CATEGORIES } from '../../src/core/categories'
-import { filtresActifs, phraseCarnetCacheParOsm, phraseOuvertesAuMoment, phraseToutesFermeesAuMoment, resumeDesFiltres } from '../../src/core/filtres'
+import { CATEGORIES, ORDRE_CATEGORIES, RACCOURCIS, RACCOURCIS_CATEGORIES } from '../../src/core/categories'
+import { filtresActifs, phraseCarnetCacheParOsm, phraseOuvertesAuMoment, phraseToutesFermeesAuMoment, resumeDesFiltres, unFiltreSeCache } from '../../src/core/filtres'
 import { choisirLangue } from '../../src/i18n'
 
 describe('« Consommer sur place seulement » (S368, demande de Cédric du 28/10)', () => {
@@ -168,5 +168,32 @@ describe('les filtres actifs se nomment (S393)', () => {
     } finally {
       choisirLangue('fr')
     }
+  })
+})
+
+/** S776 (#588) : le repli s'ouvre à l'arrivée selon la règle de `filtresActifs`, sans la recopier. */
+describe('unFiltreSeCache', () => {
+  const aucun = { categories: [...ORDRE_CATEGORIES], favorisSeulement: false, sansOsm: false }
+
+  it('rien de réglé : rien ne se cache', () => {
+    expect(unFiltreSeCache(aucun)).toBe(false)
+  })
+
+  it.each([
+    ['favoris', { favorisSeulement: true }],
+    ['OpenStreetMap décochée', { sansOsm: true }],
+    ['pas encore visitées', { pasVisitees: true }],
+    ['carnet', { carnetSeulement: true }],
+    ['type', { type: 'ipa' as const }],
+    ['une catégorie décochée', { categories: ORDRE_CATEGORIES.slice(1) }],
+    ['aucune catégorie', { categories: [] }],
+  ])('%s : se cache', (_, regle) => {
+    expect(unFiltreSeCache({ ...aucun, ...regle })).toBe(true)
+  })
+
+  it.each(RACCOURCIS)('le raccourci « %s » se voit déjà, pressé ; un autre filtre avec lui se cache', (r) => {
+    const presse = { ...aucun, categories: RACCOURCIS_CATEGORIES[r] }
+    expect(unFiltreSeCache(presse)).toBe(false)
+    expect(unFiltreSeCache({ ...presse, pasVisitees: true })).toBe(true)
   })
 })

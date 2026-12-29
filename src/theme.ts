@@ -18,4 +18,5 @@ export function appliquerTheme(theme: Theme): void {
   }
 }
 
+/** Recopiée dans `public/theme-precoce.js`, hors du paquet ; `tests/unit/jumeaux.test.ts` tient les deux. */
 export const CLE_THEME = 'mousse-de-poche-theme'

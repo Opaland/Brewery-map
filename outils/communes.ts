@@ -21,7 +21,7 @@
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { lirePointsWikidata } from '../src/core/wikidata'
-import { fetchCompte } from './requetes'
+import { AGENT, fetchCompte } from './requetes'
 
 interface CommuneEtalab {
   code: string
@@ -31,7 +31,6 @@ interface CommuneEtalab {
   population?: number
 }
 
-const AGENT = 'MousseDePoche/1.0 (https://github.com/Opaland/Brewery-map)'
 const SORTIE = path.resolve('public/communes-france.json')
 const PAR_DEPARTEMENT = path.resolve('public/communes')
 

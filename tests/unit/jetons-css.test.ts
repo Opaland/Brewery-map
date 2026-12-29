@@ -93,17 +93,30 @@ describe('les couleurs vivent dans les jetons (S395)', () => {
   const valeursDe = (jeton: string): string[] =>
     [...sansCommentaires.matchAll(new RegExp(`${jeton}\\s*:\\s*([^;{}]+)`, 'g'))].map((m) => m[1].trim().toLowerCase())
 
-  it('S425 (P3) : chaque couleur des tableaux de DESIGN.md est une valeur que le CSS donne à son jeton', () => {
-    const lignes = readFileSync('docs/DESIGN.md', 'utf8').split('\n').filter((l) => /^\| `--/.test(l))
-    const ecarts: string[] = []
-    for (const l of lignes) {
-      const [jetons = '', ...valeurs] = l.split('|').slice(1)
-      const permises = new Set([...jetons.matchAll(/`(--[\w-]+)`/g)].flatMap((m) => valeursDe(m[1])))
-      for (const m of valeurs.join('|').matchAll(/`(#[0-9a-fA-F]{3,8})`/g)) {
-        if (!permises.has(m[1].toLowerCase())) ecarts.push(`${jetons.trim()} : ${m[1]}`)
-      }
-    }
+  /**
+   * S425 (P3), puis S775 (#367) : chaque valeur chiffrée des tableaux est celle
+   * du CSS, dans sa colonne. L'ancien test se contentait d'une valeur que le
+   * jeton prenait quelque part : clair et sombre échangés passaient.
+   */
+  it('S775 (CA3) : les valeurs des tableaux de DESIGN.md sont celles du CSS, colonne par colonne', () => {
+    const { ecarts, compares } = ecartsDeDesign(readFileSync('docs/DESIGN.md', 'utf8'))
     expect(ecarts).toEqual([])
+    // Tous les jetons des tableaux, sauf les ombres, dites en mots.
+    expect(compares).toEqual(expect.arrayContaining(['--papier', '--cat-0', '--voile', '--entete-voile-bord', '--rayon-lg', '--taille-6', '--espace-8']))
+  })
+
+  it.each([
+    ['clair et sombre échangés', '| `--papier` | `#f7f1e6` | `#14100c` |', '| `--papier` | `#14100c` | `#f7f1e6` |'],
+    ['une valeur sombre tue', '| `--cuivre` | `#9c4a17` | `#e38a4c` |', '| `--cuivre` | `#9c4a17` | — |'],
+    ['un espacement faux', '| `--espace-6` | 12 px |', '| `--espace-6` | 10 px |'],
+    ['deux rayons échangés', '4 px / 10 px / 14 px', '4 px / 14 px / 10 px'],
+    ['une taille fausse', '| 0,85 rem |', '| 0,8 rem |'],
+    ['une transparence fausse', 'blanc à 14 % et 55 %', 'blanc à 14 % et 50 %'],
+    ['une valeur retirée', '| `--espace-8` | 24 px |', '| `--espace-8` | large |'],
+  ])('S775 : le test verrait %s', (_, vrai, faux) => {
+    const design = readFileSync('docs/DESIGN.md', 'utf8')
+    expect(design).toContain(vrai)
+    expect(ecartsDeDesign(design.replace(vrai, faux)).ecarts).not.toEqual([])
   })
 
   it('S425 (P4) : les couleurs de l’en-tête recopiées hors du CSS valent les jetons', () => {
@@ -157,6 +170,48 @@ describe('la palette de « L’étiquette » (S454)', () => {
     ])
   })
 })
+
+/** Ce que les tableaux de jetons de DESIGN.md disent d'autre que le CSS (S775). */
+function ecartsDeDesign(design: string): { ecarts: string[]; compares: string[] } {
+  const bloc = (condition: string, selecteur = ':root') =>
+    new Map(
+      declarations(sansCommentaires)
+        .filter((r) => r.selecteur.split(',').includes(selecteur) && r.condition === condition)
+        .flatMap((r) => r.decl.map((d): [string, string] => [d.slice(0, d.indexOf(':')).trim(), d.slice(d.indexOf(':') + 1).trim().toLowerCase()])),
+    )
+  // Deux jetons de la carte ne sont posés que sur elle.
+  const clair = new Map([...bloc('', '.carte'), ...bloc('')])
+  const sombre = bloc('@media (prefers-color-scheme: dark)')
+  /** La valeur telle que DESIGN.md l'écrit : « 0,85 rem », « 14 % » ; d'un `clamp()`, le plus grand. */
+  const enMots = (v: string): string => {
+    if (/^#|^rgba\(20/.test(v)) return `\`${v}\``
+    const blanc = /^rgba\(255, 255, 255, 0\.(\d\d)\)$/.exec(v)
+    if (blanc !== null) return `${blanc[1]} %`
+    return (/^clamp\(.*, ([^,]+)\)$/.exec(v)?.[1] ?? v).replace('.', ',').replace(/(?<=\d)(px|rem)$/, ' $1')
+  }
+  const ecarts: string[] = []
+  const compares: string[] = []
+  let deuxThemes = false
+  for (const l of design.split('\n')) {
+    if (l.startsWith('| Jeton |')) deuxThemes = l.startsWith('| Jeton | Clair | Sombre |')
+    if (!l.startsWith('| `--')) continue
+    const [tete = '', ...cellules] = l.split('|').slice(1).map((c) => c.trim())
+    const jetons = [...tete.matchAll(/`(--[\w-]+)`/g)].map((m) => m[1])
+    if (jetons.every((j) => j.startsWith('--ombre'))) continue
+    const verifier = (cellule: string, valeurs: Map<string, string>, theme: string) => {
+      // Les valeurs de la cellule, dans l'ordre des jetons de la ligne.
+      const dites = cellule.match(/`[^`]+`|\d+(?:,\d+)? (?:px|rem|%)|—/g) ?? []
+      jetons.forEach((j, i) => {
+        const attendue = valeurs.has(j) ? enMots(valeurs.get(j) ?? '') : '—'
+        if (dites[i] !== attendue) ecarts.push(`${j} (${theme}) : ${dites[i] ?? 'rien'} au lieu de ${attendue}`)
+        compares.push(j)
+      })
+    }
+    verifier(cellules[0] ?? '', clair, 'clair')
+    if (deuxThemes) verifier(cellules[1] ?? '', sombre, 'sombre')
+  }
+  return { ecarts, compares }
+}
 
 /** Les déclarations de chaque règle, avec la condition @media qui l'entoure. */
 function declarations(source: string): { selecteur: string; condition: string; decl: string[] }[] {

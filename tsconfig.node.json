@@ -59,6 +59,7 @@
     "src/LimiteDeChargement.tsx",
     "src/apercu.ts",
     "src/cacheTuiles.ts",
+    "src/theme.ts",
     "src/ChampOuQuoi.tsx",
     "src/crochets.ts",
     "src/communesFrance.ts",

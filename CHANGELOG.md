@@ -27,10 +27,12 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 - S766 : une brasserie de plus en Corrèze (Petit Monde, Bassignac-le-Bas).
 - S765 : un seul champ « Où ? Quoi ? » propose les villes, les départements et les brasseries (#344).
 - S773 : une région tapée (« Bretagne », « ipa en Alsace ») propose ses départements, un code postal le sien (#578).
+- S781 : version 1.1.0, avec ses trois points.
 - S774 : la fin proche des horaires se lit aussi au-dessus de leur tableau (#552).
 
 #### Nouveauté bug
 
+- S775 : en couleurs forcées, le raccourci actif, son contour au clavier et l'écran montré se distinguent (#367).
 - S773 : « st etienne 42 » ou « Lyon 69003 » montrent les brasseries de la commune, au lieu d'une liste vide (#578).
 - S772 : « st etienne » se cherche comme « saint etienne » (#586) ; un type de bière sans résultat dans le département tapé, ou choisi à l'accueil, est retiré, et l'écran le dit (#577) ; le bloc du départ suit la couche OpenStreetMap (#585) ; la liste des favoris cachés finit en anglais (#584).
 
@@ -46,6 +48,8 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 
 #### Nouveauté technical enabler
 
+- S776 : les filtres gardés, leur remise à zéro, le thème, le rectangle des outils et leur nom ne s'écrivent plus deux fois sans garde (#588).
+- S775 : le test de `DESIGN.md` compare la valeur de chaque jeton (#367).
 - S771 : la phrase du compte sort d'`App.tsx` ; le menu des départements compte avec les critères de la liste.
 
 ## 2026-12-28

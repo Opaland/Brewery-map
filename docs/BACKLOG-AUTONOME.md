@@ -202,6 +202,6 @@ Estimation du 02/12, au rythme d'alors (un item sur deux jours) : un mois. Les p
 
 | Champ | Valeur |
 |---|---|
-| Dernier déclenchement | 27/12 (`main` réparée : S641 #540, sa garde #541) |
-| Dernier item traité | S429, #448 (le 26 décembre férié en Moselle, Bas-Rhin et Haut-Rhin ; défaut vu par la persona Hugo, pris avant #342 parce qu'il touchait le lendemain ; le Vendredi saint attend Cédric) ; #450 ouverte ; prochain : #342 (D3) |
+| Dernier déclenchement | 29/12, trois passages demandés par Cédric (#593, #594, puis S775, S776 et la version 1.1.0) |
+| Dernier item traité | S776, #588 (seconde case) ; prochain : la première case de #588, puis l'issue des restes du 29/12 |
 | Déclenchements sans item codable d'affilée | 0 |

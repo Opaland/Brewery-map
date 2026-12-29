@@ -1,9 +1,12 @@
 import { CATEGORIES } from '../../src/core/categories'
 import { readdirSync, readFileSync } from 'node:fs'
-import { describe, expect, it } from 'vitest'
+import { runInNewContext } from 'node:vm'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { hotesTiers, POLITIQUE } from '../../build/csp'
 import { CACHE_TUILES } from '../../src/cacheTuiles'
+import { PREFERENCES_DEFAUT, type Theme } from '../../src/core/preferences'
 import { ELEMENTS_MAX } from '../../src/core/sauvegarde'
+import { appliquerTheme } from '../../src/theme'
 
 /**
  * S285 : des règles écrites à deux endroits, trouvées par l'agent
@@ -112,5 +115,61 @@ describe('les catégories : la doc et les couleurs', () => {
   it.each(codes)('src/index.css colore la catégorie %s partout où elle se montre', (c) => {
     const css = readFileSync('src/index.css', 'utf8')
     for (const regle of [`.cat-${c} .pastille`, `.marqueur.cat-${c}`, `.ligne.cat-${c}`]) expect(css).toContain(`${regle} {`)
+  })
+})
+
+/** S776 (#588) : les règles en double relevées le 29/12. */
+describe('les réglages et le thème (S776)', () => {
+  afterEach(() => {
+    vi.unstubAllGlobals()
+  })
+
+  // Tout autre réglage est un filtre : « Tout afficher » le lève aussi.
+  const PAS_DES_FILTRES = ['rayonKm', 'depart', 'favoris', 'visites', 'notes', 'theme']
+
+  // `type` n'est pas dans les défauts : son défaut est de ne pas y être.
+  it.each([...Object.keys(PREFERENCES_DEFAUT).filter((c) => c !== 'version'), 'type'])('« %s » se remet à zéro, à un seul endroit d’App.tsx', (champ) => {
+    const app = readFileSync('src/App.tsx', 'utf8')
+    const remises = app.match(new RegExp(`\\bset[A-Z]\\w*\\((?:\\w+\\()?d\\.${champ}\\b`, 'g')) ?? []
+    expect(remises, `App.tsx : écrire « set…(d.${champ}) » une fois, dans remettreLesFiltres (un filtre) ou remettreAZero (le reste)`).toHaveLength(1)
+    const filtres = /const remettreLesFiltres = useCallback\(\(\) => \{([\s\S]*?)\n {2}\}, \[/.exec(app)?.[1]
+    expect(filtres, 'App.tsx : corps de remettreLesFiltres introuvable').toBeDefined()
+    expect(filtres?.includes(remises[0] ?? '?'), `« ${champ} » : un filtre se remet dans remettreLesFiltres, le reste dans remettreAZero`).toBe(!PAS_DES_FILTRES.includes(champ))
+  })
+
+  // Un objet, pas une liste : `tsc` refuse un thème ajouté au schéma et oublié ici.
+  const POSE: Record<Theme, string | undefined> = { auto: undefined, clair: 'clair', sombre: 'sombre' }
+
+  it.each(Object.keys(POSE) as Theme[])('thème « %s » : public/theme-precoce.js relit ce que theme.ts garde', (theme) => {
+    const garde = new Map<string, string>()
+    const localStorage = {
+      getItem: (c: string) => garde.get(c) ?? null,
+      setItem: (c: string, v: string) => void garde.set(c, v),
+      removeItem: (c: string) => void garde.delete(c),
+    }
+    const page = () => ({ documentElement: { dataset: {} as Record<string, string> } })
+    vi.stubGlobal('localStorage', localStorage)
+    vi.stubGlobal('document', page())
+    // Un choix d'avant, que « auto » doit retirer.
+    appliquerTheme(theme === 'sombre' ? 'clair' : 'sombre')
+    appliquerTheme(theme)
+    const document = page()
+    runInNewContext(readFileSync('public/theme-precoce.js', 'utf8'), { localStorage, document })
+    expect(document.documentElement.dataset['theme']).toBe(POSE[theme])
+  })
+})
+
+describe('les outils (S776)', () => {
+  const quiEcrit = (motif: RegExp) =>
+    readdirSync('outils')
+      .filter((f) => f.endsWith('.ts'))
+      .filter((f) => motif.test(readFileSync(`outils/${f}`, 'utf8')))
+
+  it('le nom donné aux services n’est écrit que dans outils/requetes.ts', () => {
+    expect(quiEcrit(/MousseDePoche[\w-]*\/\d/), 'reprendre AGENT de outils/requetes.ts').toEqual(['requetes.ts'])
+  })
+
+  it('le rectangle de la métropole n’est écrit que dans outils/overpass.ts', () => {
+    expect(quiEcrit(/41\.3\s*,\s*-5\.3/), 'reprendre RECTANGLE_METROPOLE de outils/overpass.ts').toEqual(['overpass.ts'])
   })
 })
