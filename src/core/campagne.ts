@@ -117,6 +117,9 @@ export const LIBELLES: readonly (readonly [number, string])[] = [
   [4, '« consommer sur place seulement »'],
 ]
 
+/** « 1 candidat », « 3 candidats » : en français, zéro reste au singulier (#582). */
+const accorde = (nombre: number, mot: string): string => `${String(nombre)} ${mot}${nombre > 1 ? 's' : ''}`
+
 /**
  * L'en-tête du compte rendu d'un lot départemental, puis le diff de l'outil.
  * Chaque candidat est lu (`lus`, ses clés) ou expliqué (`raisons`) : un
@@ -149,13 +152,12 @@ export function compteRenduDuLot(e: {
   const compte = [0, 0, 0, 0, 0]
   for (const cat of e.categories) compte[cat] = (compte[cat] ?? 0) + 1
   const n = e.lus.length
-  const s = n > 1 ? 's' : ''
   const lignes = [
     `# Lot dep-${e.dep} — ${e.nomDuDepartement} (${e.sprint})`,
     '',
-    `Ce lot ajoute **${String(n)} fiche${s} nouvelle${s}**, par la règle de Cédric du 21/10 (\`docs/DECISIONS.md\`).`,
+    `Ce lot ajoute **${accorde(n, 'fiche')} nouvelle${n > 1 ? 's' : ''}**, par la règle de Cédric du 21/10 (\`docs/DECISIONS.md\`).`,
     '',
-    `**Décompte** : ${String(e.candidats.length)} candidats = ${String(n)} proposés + ${String(non.length)} non proposés (tableau ci-dessous).`,
+    `**Décompte** : ${accorde(e.candidats.length, 'candidat')} = ${accorde(n, 'proposé')} + ${accorde(non.length, 'non proposé')} (tableau ci-dessous).`,
     `Catégories proposées : ${LIBELLES.map(([cat, libelle]) => `${libelle} : ${String(compte[cat])}`).join(', ')}.`,
     '',
     '**Comment le lot a été fait** (`.claude/skills/campagne-departement/SKILL.md`) : candidats du registre SIRENE et de la couche OpenStreetMap ; lecture par les agents (site officiel, puis Untappd et office de tourisme, au moins deux recherches par candidat ; un annuaire, un article ou un réseau social seuls ne suffisent pas) ; chaque extrait contrôlé sur sa page par `controler` ; positions par le géocodeur de l’IGN.',

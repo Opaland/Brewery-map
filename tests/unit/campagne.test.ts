@@ -61,11 +61,23 @@ describe('compteRenduDuLot', () => {
 
   it('le décompte est juste, et chaque non-proposé a sa ligne', () => {
     const md = compteRenduDuLot({ ...base, raisons: { 'sirene:2': 'registre seul', 'personne:1': 'rien à chercher' } })
-    expect(md).toContain('**Décompte** : 3 candidats = 1 proposés + 2 non proposés')
+    expect(md).toContain('**Décompte** : 3 candidats = 1 proposé + 2 non proposés')
     expect(md).toContain('| BRASSERIE sirene:2 (`sirene:2`) | registre seul |')
     expect(md).toContain('| Entreprise individuelle (`personne:1`) | rien à chercher |')
     expect(md).toContain('Catégories proposées : « acheter et consommer » : 0, « acheter seulement » : 1')
     expect(md.endsWith('Empreinte du lot : abc\n')).toBe(true)
+  })
+})
+
+describe('le décompte s’accorde avec ses nombres (#582)', () => {
+  const lot = (cles: string[], lus: string[]) =>
+    compteRenduDuLot({ dep: '19', nomDuDepartement: 'la Corrèze', sprint: 'S767', diff: '', candidats: cles.map((c) => candidat(c)), lus, categories: lus.map(() => 1), raisons: Object.fromEntries(cles.map((c) => [c, 'registre seul'])) })
+
+  it('un candidat, un proposé : au singulier, zéro compris', () => {
+    expect(lot(['sirene:1'], ['sirene:1'])).toContain('**Décompte** : 1 candidat = 1 proposé + 0 non proposé (')
+  })
+  it('deux et plus : au pluriel', () => {
+    expect(lot(['sirene:1', 'sirene:2', 'sirene:3', 'sirene:4'], ['sirene:1', 'sirene:2'])).toContain('**Décompte** : 4 candidats = 2 proposés + 2 non proposés (')
   })
 })
 

@@ -3973,3 +3973,7 @@ Les deux champs de recherche n'en font qu'un : il propose les villes (la choisir
 ## S766 — Relance de la Corrèze : Petit Monde *(29/12, routine « Département du jour »)*
 
 Lot `curation/dep-19-r2.json`. La page de l'office répondait 503 au premier passage. 1 fiche, la Brasserie Petit Monde (Bassignac-le-Bas), « À confirmer » : le site annonce livraisons et fûts, aucune page ne dit qu'on peut acheter ou boire sur place. La relecture des pages brutes a écarté un « distributeur à Argentat » pris pour un automate (c'est un grossiste) et a repris les bières nommées sur le site. La persona Cédric n'a rien trouvé de bloquant.
+
+## S767 — Le décompte d'un lot s'accorde avec ses nombres *(29/12, #582)*
+
+Le compte rendu d'un lot d'un seul candidat écrivait « 1 candidats = 1 proposés ». Test vu rouge, phrase corrigée.
