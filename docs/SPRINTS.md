@@ -3989,3 +3989,7 @@ Cédric : « Retirer le point ». On ne brasse plus au moulin de Chazelles d'apr
 ## S770 — L'outil des départements accepte une brasserie trouvée sur sa page *(29/12, #308, #400)*
 
 Cédric : « Oui, avec leur page comme source ». `campagne.ts relancer` lit `curation/campagne/<relance>-trouves.json` et en fait des candidats `web:` ; réseau social, doublon et fiche existante sont refusés. Les trois brasseries en attente sont prêtes à relire (90-r2, 75-r3) ; aucune fiche n'est encore ajoutée.
+
+## S771 — Refactorisation mensuelle *(29/12, routine « refacto 29 »)*
+
+`texteDuCompte` vit dans `src/core/compte.ts`, et le menu des départements compte avec les `criteres` de la liste au lieu de les recopier. `App.tsx` passe de 2523 à 2390 lignes. Aucun test modifié. La chasse aux règles en double a donné quatre désaccords (#584 à #587), qui changent le comportement et attendent leur PR, et des restes (#588).

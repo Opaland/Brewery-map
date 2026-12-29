@@ -209,6 +209,10 @@ pourquoi.
   lecteur en a fait un distributeur de bière). Parade : relire la phrase et ce
   qui la suit sur la page brute avant d'écrire un lieu de vente.
 
+- **Un numéro de story se prend après avoir lu les PR ouvertes** (29/12 : la
+  refacto a pris S768, déjà pris par la PR #589 d’une autre session, puis S770, pris par la #591). Parade :
+  lister les PR ouvertes juste avant d’écrire la story, pas seulement `main`.
+
 ## Le dépôt et la CI
 - **Un correctif de défilement à l'image suivante a rendu un autre test
   instable** (28/12, S733 puis S734) : la suite locale passait, `main` a rougi.
