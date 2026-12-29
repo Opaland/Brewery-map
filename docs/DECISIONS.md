@@ -555,3 +555,12 @@ approuvé le plan qui les met en œuvre.
 | #552, les jours fériés | « Une phrase en tête » |
 | #257, un numéro lu sur un office | « Dans la source » |
 | #563, la veille redonne les mêmes lignes | « Les nouvelles seules » |
+
+## Les issues en attente, une par une (29/12)
+
+Des cartes de décision dans le projet ; les libellés sont ceux qu'il a choisis.
+
+| Question | Sa réponse | Suite |
+|---|---|---|
+| #552, garder « sous réserve » seulement quand une remarque met vraiment les heures en doute ? | « Oui, trier les remarques » | S768 |
+| #558, retirer le point de La Rainette, à Chazelles ? | « Retirer le point » | S769 |

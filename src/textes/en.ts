@@ -265,6 +265,7 @@ export const EN: Readonly<Record<string, string>> = {
   "Départements": "Departments",
   "{n} département.": "{n} department.",
   "{n} départements.": "{n} departments.",
+  "« Sous réserve » ne s’affiche plus quand la remarque ne fait que nommer le bar ou la boutique.": "“Subject to the note” no longer shows when the note only names the bar or the shop.",
   "1 brasserie de plus en Corrèze, d’après son site.": "1 more brewery in Corrèze, from its own website.",
   "Un seul champ « Où ? Quoi ? » : une ville, un département ou une brasserie.": "A single “Where? What?” field: a town, a département or a brewery.",
   "{n} brasserie proposée.": "{n} brewery suggested.",

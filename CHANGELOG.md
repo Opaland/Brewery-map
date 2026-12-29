@@ -20,6 +20,8 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 
 #### Nouveauté feature
 
+- S768 : « sous réserve » seulement quand la remarque met les heures en doute (#552).
+- S769 : le point de La Rainette (Chazelles), où l'on ne brasse plus, retiré de la carte (#558).
 - S766 : une brasserie de plus en Corrèze (Petit Monde, Bassignac-le-Bas).
 - S765 : un seul champ « Où ? Quoi ? » propose les villes, les départements et les brasseries (#344).
 
