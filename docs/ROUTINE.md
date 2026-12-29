@@ -11,10 +11,10 @@ où reprendre.
 
 | Champ | Valeur |
 |---|---|
-| Département en cours | relances, la plus ancienne d'abord : la prochaine est la suivante des autres « à relancer » (la plus ancienne d'abord) |
+| Département en cours | **d'abord 90-r2 (Belfort, Lepuix), puis 75-r3 (Paname)** : `campagne.ts relancer`, qui lit leurs `-trouves.json` (S770, décision de Cédric du 29/12) ; ensuite la suivante des autres « à relancer », la plus ancienne d'abord |
 | Essais sur ce département | 0 |
-| Issue du département | aucune ouverte pour les relances sans fiche ; #311 (Jura) et #308 (le 90) attendent Cédric |
-| Dernier département terminé | relance de la Corrèze, 19-r2 (29/12, S766) : 1 fiche (Petit Monde) ; avant elle, la Charente-Maritime, 17-r2 (3 fiches ; Garvoul, Brasserie Autrement et Science Infuse « à relancer ») et la Charente, 16-r2 (Big Hop « à relancer ») ; **985 fiches dans 94 départements**, OSM à 519. « À relancer » aussi : Le Van à Bières (Dinozé), dont le site refuse la lecture. Suivante : la Creuse (23), puis la Dordogne (24), puis la Haute-Vienne (87), dans l'ordre des campagnes |
+| Issue du département | aucune ouverte pour les relances sans fiche ; #308 (le 90) et #400 (Paname) sont décidées, à fermer avec leurs lots ; #311 (Jura) attend Cédric |
+| Dernier département terminé | relance de la Corrèze, 19-r2 (29/12, S766) : 1 fiche (Petit Monde) ; avant elle, la Charente-Maritime, 17-r2 (3 fiches ; Garvoul, Brasserie Autrement et Science Infuse « à relancer ») et la Charente, 16-r2 (Big Hop « à relancer ») ; **985 fiches dans 94 départements**, OSM à 518. « À relancer » aussi : Le Van à Bières (Dinozé), dont le site refuse la lecture. Suivante : la Creuse (23), puis la Dordogne (24), puis la Haute-Vienne (87), dans l'ordre des campagnes |
 
 **File** : les relances « à relancer », un département par jour, puis
 compléter les fiches existantes (téléphones, horaires, bières).

@@ -3985,3 +3985,7 @@ Cédric : « Oui, trier les remarques ». Les 271 remarques d'horaires relues un
 ## S769 — Le point de La Rainette retiré de la carte *(29/12, #558)*
 
 Cédric : « Retirer le point ». On ne brasse plus au moulin de Chazelles d'après chazelles.info (11/03/2026), lu par la relance 16-r2.
+
+## S770 — L'outil des départements accepte une brasserie trouvée sur sa page *(29/12, #308, #400)*
+
+Cédric : « Oui, avec leur page comme source ». `campagne.ts relancer` lit `curation/campagne/<relance>-trouves.json` et en fait des candidats `web:` ; réseau social, doublon et fiche existante sont refusés. Les trois brasseries en attente sont prêtes à relire (90-r2, 75-r3) ; aucune fiche n'est encore ajoutée.

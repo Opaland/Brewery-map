@@ -32,20 +32,23 @@ export interface EtablissementSirene {
 }
 
 export interface Candidat {
-  /** `sirene:<siren>` ou l'objet OSM : la clé que les lectures citent. */
+  /** `sirene:<siren>`, l'objet OSM ou `web:<commune>-<nom>` (S770) : la clé que les lectures citent. */
   cle: string
   /** `null` : nom à établir par la lecture — jamais le nom d'une personne (S246). */
   nom: string | null
   communes: string[]
   departement: string
   adresses: string[]
-  sources: ('sirene' | 'osm')[]
+  /** `page` (S770, #308) : trouvée sur une page, sans registre ni point OSM. */
+  sources: ('sirene' | 'osm' | 'page')[]
   /** Une personne : ni son nom, ni son SIREN, ni sa position ne se publient. */
   personne: boolean
   siren?: string
   sirets: string[]
   osm: string[]
   site?: string
+  /** La page où elle a été trouvée (S770) : à relire, ce n'est pas encore une preuve. */
+  page?: string
   lat?: number
   lon?: number
 }
