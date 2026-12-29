@@ -1,5 +1,6 @@
 import { ouvrirAide } from './ouvrirAide'
 import { AccueilApercu } from './AccueilApercu'
+import { AnglaisAbsent } from './AnglaisAbsent'
 import { demandeUnique } from './core/demandeUnique'
 import { compterApercu } from './core/apercu'
 import { AideDifferee } from './AideDifferee'
@@ -42,6 +43,7 @@ import {
   sansDepartNiRecherche,
   compterParDepartement,
   libelleRaison,
+  raisonsDEcart,
   favorisASignaler,
   fichesEnActivite,
   momentDemande,
@@ -83,9 +85,9 @@ import { Liste } from './Liste'
 import { MesFavoris } from './MesFavoris'
 import { PointDeDepart } from './PointDeDepart'
 import { ChampOuQuoi } from './ChampOuQuoi'
-import { changerDeLangue, oublierLangue, useLangue } from './langue'
+import { abonner, oublierLangue, useDemandeDeLangue, useLangue } from './langue'
 import { appliquerTheme } from './theme'
-import { oublierLesTuiles } from './cacheTuiles'
+import { oublierLesLieux } from './cacheTuiles'
 import type { Stockage } from './stockage'
 import { rechargerLaPage } from './recharger'
 
@@ -150,7 +152,7 @@ export function App({
 }) {
   const ini = stockage.initiales
   const langue = useLangue()
-  const [anglaisAbsent, setAnglaisAbsent] = useState(false)
+  const { absent: anglaisAbsent, demander: demanderLangue } = useDemandeDeLangue()
   // Une fiche partagée (S27, `#fiche=…`) : son nom dans la recherche, et la
   // fiche ouverte — trouvée à toute distance, comme un nom tapé.
   const [ficheOuverte, setFicheOuverte] = useState(() => ficheDuLien(window.location.hash))
@@ -432,6 +434,15 @@ export function App({
   const setAnnonce = useCallback((texte: string, criteres?: string) => {
     setAnnonceCompte((a) => ({ texte, n: a.n + 1, ...(criteres === undefined ? {} : { criteres }) }))
   }, [])
+  // Une annonce déjà écrite resterait dans l'autre langue, quel que soit le
+  // bouton touché (S788, #606).
+  useEffect(
+    () =>
+      abonner(() => {
+        setAnnonce('')
+      }),
+    [setAnnonce],
+  )
   // Ce geste change les critères : l'annonce prend ceux du rendu qui suit, et
   // s'efface au changement d'après, comme les autres (S737).
   const annoncerAvecLesCriteres = (texte: string) => {
@@ -607,8 +618,9 @@ export function App({
   // (revue persona S25 : « À confirmer » seul ne la séparait pas du vérifié).
   // Un lien partagé vers un point OSM l'ouvre même couche décochée (A2) :
   // sinon « Aucune brasserie ne correspond », sans dire pourquoi.
+  const lienActif = lienPartage && ficheOuverte !== undefined && texte === ficheOuverte
   const lienVersOsm =
-    lienPartage && ficheOuverte !== undefined && texte === ficheOuverte && !fiches.some((b) => b.n === ficheOuverte)
+    lienActif && !fiches.some((b) => b.n === ficheOuverte)
   const cherchees = avecOsm || lienVersOsm ? toutes : fiches
   // La phrase du compte suit la règle du juge (S468) : l'accueil seul quand
   // on ne cherche qu'à boire sur place.
@@ -692,9 +704,18 @@ export function App({
   const ficheDuCarnet = vueDuCarnet === null ? undefined : toutes.find((b) => b.n === vueDuCarnet.nom)
   const enVue = ficheDuCarnet !== undefined
   const nomEnVue = ficheDuCarnet?.n
+  // La fiche d'un lien partagé (S787, #602), tant que son nom est dans la
+  // recherche. Des filtres gardés l'écartaient et l'écran l'annonçait
+  // « ouverte » : elle est alors montrée seule, comme celle du carnet, et la
+  // raison est dite. Les filtres ne changent pas.
+  const ficheDuLienPartage = useMemo(() => (lienActif ? toutes.find((b) => b.n === ficheOuverte) : undefined), [lienActif, toutes, ficheOuverte])
+  const raisonsDuLien = useMemo(() => (ficheDuLienPartage === undefined ? [] : raisonsDEcart(ficheDuLienPartage, criteres)), [ficheDuLienPartage, criteres])
+  const lienForce = !enVue && raisonsDuLien.length > 0
+  const lienAbsent = lienActif && ficheDuLienPartage === undefined && suite.etat === 'pret' && osm.etat === 'pret'
+  const ficheSeule = ficheDuCarnet ?? (lienForce ? ficheDuLienPartage : undefined)
   const resultats = useMemo(
-    () => (ficheDuCarnet === undefined ? resultatsDesFiltres : [{ brasserie: ficheDuCarnet, ...(depart === undefined ? {} : { distanceKm: distanceKm(depart, ficheDuCarnet) }) }]),
-    [ficheDuCarnet, resultatsDesFiltres, depart],
+    () => (ficheSeule === undefined ? resultatsDesFiltres : [{ brasserie: ficheSeule, ...(depart === undefined ? {} : { distanceKm: distanceKm(depart, ficheSeule) }) }]),
+    [ficheSeule, resultatsDesFiltres, depart],
   )
   // Ce qui se propose quand rien n'est trouvé (S605, S622) : chargé à ce
   // moment-là, et lu seulement alors ; sinon le même texte proposait un
@@ -1159,7 +1180,7 @@ export function App({
     setAnnonce(retrait ? t('« {nom} » retirée de vos favoris.', { nom }) : t('« {nom} » ajoutée à vos favoris.', { nom }), signatureCriteres)
     // Retirée en mode « seulement mes favoris », la ligne disparaît avec le
     // focus dedans : sa voisine sert de repli, la suivante d'abord.
-    if (retrait && favorisSeulement && !enVue) {
+    if (retrait && favorisSeulement && !enVue && nom !== ficheDuLienPartage?.n) {
       // Dans l'ordre de toutes les lignes, groupes confondus : avec un moment
       // (S487), une ligne seule dans son groupe n'a pas de sœur, et le focus
       // tombait sur le compte (relecture adverse).
@@ -1210,7 +1231,7 @@ export function App({
   }, [remettreAZero])
 
   const toutEffacer = () => {
-    // L'un après l'autre : si seul le fond de carte résiste, la phrase dit ce
+    // L'un après l'autre : si seuls les caches résistent, la phrase dit ce
     // qui a été effacé, au lieu de « rien n'a changé » (A12).
     stockage
       .effacer()
@@ -1221,12 +1242,12 @@ export function App({
         // Déjà sans départ, l'écran ne change pas : l'effet d'`accueil` ne
         // rendait pas le focus, tombé sur `body` avec le bouton touché (S563).
         if (accueil) document.querySelector<HTMLElement>('[data-testid="depart"]')?.focus()
-        return oublierLesTuiles().then(
+        return oublierLesLieux().then(
           () => {
             setAnnonce(t('Favoris, visites, notes, réglages et fond de carte gardé effacés de cet appareil.'))
           },
           () => {
-            setAnnonce(t('Favoris, visites, notes et réglages effacés de cet appareil ; le fond de carte gardé n’a pas pu l’être : recommencez l’effacement.'))
+            setAnnonce(t('Favoris, visites, notes et réglages effacés de cet appareil ; ce qui montre la région consultée (fond de carte, communes) n’a pas pu l’être en entier : recommencez l’effacement.'))
           },
         )
       })
@@ -1530,11 +1551,7 @@ export function App({
           className="bouton-langue"
           lang={langue === 'fr' ? 'en' : 'fr'}
           onClick={() => {
-            void changerDeLangue(langue === 'fr' ? 'en' : 'fr').then((fait) => {
-              setAnglaisAbsent(!fait)
-              // Une annonce déjà écrite resterait dans l'autre langue.
-              if (fait) setAnnonce('')
-            })
+            void demanderLangue(langue === 'fr' ? 'en' : 'fr')
           }}
           data-testid="changer-langue"
         >
@@ -1553,11 +1570,7 @@ export function App({
           {t('Aide')}
         </button>
         <Installer />
-        {anglaisAbsent && (
-          <p className="champ-aide langue-absente" role="alert" lang="en" data-testid="anglais-absent">
-            English could not be loaded. Check your connection and try again.
-          </p>
-        )}
+        {anglaisAbsent && <AnglaisAbsent className="champ-aide langue-absente" />}
       </header>
 
       <MiseAJour />
@@ -1863,9 +1876,19 @@ export function App({
         {/* Arrivée par un lien partagé : le nom reste dans la recherche, et
             rien ne disait de l'effacer pour revenir à la liste autour du
             départ (revue S27, fait en S31). */}
-        {lienPartage && ficheOuverte !== undefined && texte === ficheOuverte && (
+        {lienActif && (
           <div className="champ-aide" data-testid="lien-partage-aide">
-            <p>{t('Fiche ouverte depuis un lien partagé.')}</p>
+            {/* « Absente » ne se dit qu'une fois toutes les fiches là (S787, #602).
+                « Votre version » : la fiche a pu être publiée depuis. */}
+            <p>
+              {ficheDuLienPartage !== undefined
+                ? `${t('Fiche ouverte depuis un lien partagé.')}${lienForce ? ` ${t('Vos filtres l’auraient cachée : {raisons}.', { raisons: raisonsDuLien.map(libelleRaison).join(' ; ') })}` : ''}`
+                : suite.etat === 'attente' || osm.etat === 'attente'
+                  ? t('La fiche du lien partagé arrive…')
+                  : lienAbsent
+                    ? t('La fiche de ce lien n’est pas dans votre version de l’application : elle a pu être retirée, renommée, ou ajoutée depuis.')
+                    : t('La fiche de ce lien n’est pas parmi celles qui ont pu se charger.')}
+            </p>
             <div className="depart-actions">
               <button
                 type="button"
@@ -1879,12 +1902,14 @@ export function App({
                   // Le bouton disparaît : le focus va au compte, qui dit la
                   // nouvelle liste (revue adverse S31 ; il tombait en haut),
                   // ou au champ juste au-dessus si la barre est décollée.
-                  focusApresGeste(recherche.current)
+                  // « Chercher » mène au champ.
+                  if (lienAbsent) recherche.current?.focus()
+                  else focusApresGeste(recherche.current)
                 }}
                 data-testid="effacer-recherche"
               >
                 {/* Sans départ, « Par où commencer ? » est juste au-dessus : le bouton dit ce qu'il fait (S727, #549). */}
-                {sansDep ? t('Effacer la recherche') : t('Voir les brasseries autour du départ')}
+                {lienAbsent ? t('Chercher une autre brasserie') : sansDep ? t('Effacer la recherche') : t('Voir les brasseries autour du départ')}
               </button>
             </div>
           </div>
@@ -2215,7 +2240,7 @@ export function App({
       {/* Près du compte, et pas seulement sous le menu replié : choisir
           « Blanche » ne garde que les fiches aux bières renseignées, ce que
           la liste vidée ne disait pas (S295, Marie). */}
-      {type !== undefined && !enVue && !surLeCarnet && (
+      {type !== undefined && ficheSeule === undefined && !surLeCarnet && (
         <p className="champ-aide" data-testid="type-actif">
           {t('Filtre par type : seules les {n} fiches dont les bières sont renseignées, sur {total}, peuvent apparaître.', {
             n: nbRenseignees,
@@ -2224,7 +2249,7 @@ export function App({
         </p>
       )}
       {/* Des avis sur la liste : sur « Mon carnet », ils passaient avant son titre (#525). */}
-      {caches.length > 0 && !enVue && !surLeCarnet && (
+      {caches.length > 0 && ficheSeule === undefined && !surLeCarnet && (
         <p className="champ-aide" data-testid="favoris-caches">
           {caches.length === 1
             ? t('Un favori n’est pas dans la liste : {liste}.', { liste: listeCourte(caches) })
@@ -2265,7 +2290,7 @@ export function App({
           </a>
           <Liste
             resultats={resultats}
-            moment={enVue ? undefined : moment}
+            moment={ficheSeule === undefined ? moment : undefined}
             parNom={depart === undefined}
             selection={selection}
             focaliser={focaliser}
@@ -2331,7 +2356,7 @@ export function App({
             resultats={resultats}
             cadrerSurResultats={(partout || enVue || depart === undefined) && resultats.length > 0}
             choixSurLaCarte={choixSurLaCarte}
-            moment={enVue ? undefined : moment}
+            moment={ficheSeule === undefined ? moment : undefined}
             origine={depart}
             libelleOrigine={libelleOrigine(origine)}
             rayonKm={rayonKm}
@@ -2356,7 +2381,7 @@ export function App({
           {annonce.texte !== '' && annonceVisible && <span key={annonce.n} data-testid="annonce">{annonce.texte} </span>}
           {/* Le compte de la liste, à part de l'annonce : sur « Mon carnet », seule l'annonce se montre (S495). */}
           <span className="compte-nombre">
-          {enVue ? t('Une seule fiche, ouverte depuis votre carnet.') : <>
+          {enVue ? t('Une seule fiche, ouverte depuis votre carnet.') : lienForce ? t('Une seule fiche, ouverte depuis un lien partagé.') : <>
           {texteDuCompte(
             suite.etat === 'attente',
             resultats.length,

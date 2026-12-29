@@ -1,4 +1,4 @@
-import { useSyncExternalStore } from 'react'
+import { useCallback, useState, useSyncExternalStore } from 'react'
 import { chargerAnglais, choisirLangue, langueCourante, type Langue } from './i18n'
 
 /**
@@ -39,9 +39,12 @@ export function oublierLangue(): void {
 }
 
 const abonnes = new Set<() => void>()
-const abonner = (f: () => void) => {
+/** Prévient d'un changement de langue fait, quel que soit le bouton touché. */
+export const abonner = (f: () => void) => {
   abonnes.add(f)
-  return () => abonnes.delete(f)
+  return () => {
+    abonnes.delete(f)
+  }
 }
 
 /**
@@ -66,7 +69,27 @@ export async function changerDeLangue(l: Langue, charger: () => Promise<void> = 
 
 /** La langue de l'interface ; redessine le composant quand elle change. */
 export function useLangue(): Langue {
-  return useSyncExternalStore(abonner, langueCourante)
+  // Rendue aussi sans navigateur (tests de la fiche, aperçu des lots) : la même lecture.
+  return useSyncExternalStore(abonner, langueCourante, langueCourante)
+}
+
+/**
+ * Ce que font les deux boutons, celui de l'en-tête et celui de la fiche
+ * (S788, #606) : demander la langue, et retenir qu'elle n'est pas venue pour
+ * le dire près du bouton touché. Effacé avant chaque essai : un second échec
+ * se redit.
+ */
+export function useDemandeDeLangue(): { absent: boolean; demander: (l: Langue) => Promise<boolean> } {
+  const [echec, setEchec] = useState(false)
+  const langue = useLangue()
+  const demander = useCallback(async (l: Langue) => {
+    setEchec(false)
+    const fait = await changerDeLangue(l)
+    setEchec(!fait)
+    return fait
+  }, [])
+  // L'autre bouton a pu réussir depuis.
+  return { absent: echec && langue === 'fr', demander }
 }
 
 /**

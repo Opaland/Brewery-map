@@ -135,6 +135,10 @@ for (const [nom, { fait, controle }] of Object.entries(GESTES)) {
 
 test('CA3 : un geste dans la liste ne la ramène pas à son début', async ({ page }) => {
   await page.getByTestId('favoris-seulement').scrollIntoViewIfNeeded()
+  // Une fiche qui s'ouvre glisse jusqu'à l'écran. Pendant ce glissement,
+  // Playwright manque le bouton, remonte la page pour réessayer, et la place
+  // lue avant ne vaut plus rien (WebKit, #595) : 0 au lieu de 262.
+  await page.emulateMedia({ reducedMotion: 'reduce' })
   const noms = page.locator('button.ligne')
   // Deux favoris, eux seuls montrés, puis le second retiré depuis sa fiche.
   for (const i of [0, 1]) {
@@ -151,9 +155,15 @@ test('CA3 : un geste dans la liste ne la ramène pas à son début', async ({ pa
   await page.getByTestId('bouton-favori').evaluate((e) => {
     window.scrollBy({ top: e.getBoundingClientRect().top - 200, behavior: 'instant' })
   })
-  const avant = await page.evaluate(() => window.scrollY)
+  // La place au moment de l'appui, pas avant : c'est elle que le geste doit garder.
+  await page.evaluate(() => {
+    window.addEventListener('pointerdown', () => { document.body.dataset['appui'] = String(window.scrollY) }, { capture: true, once: true })
+  })
   await page.getByTestId('bouton-favori').click()
   await expect(noms).toHaveCount(1)
+  const avant = Number(await page.evaluate(() => document.body.dataset['appui']))
+  // Assez bas pour qu'un retour au début (80 px) se voie.
+  expect(avant).toBeGreaterThan(200)
   // Le navigateur garde sa place à quelques lignes près (ancrage) ; le début
   // de la liste, lui, serait à 80 px.
   expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(avant - 100)

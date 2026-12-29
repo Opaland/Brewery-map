@@ -111,7 +111,6 @@ Demande de Cédric du 06/11 : chaque matin, la routine « Région du jour » (7 
 
 - À relancer (`campagne.ts relancer 16-r2` … `87-r2`) : Brasserie des Gabariers (son bar de Cognac), Big Hop, La Rainette, Fort Boyard, Garvoul, Science Infuse, Thiéfine, La Rieuse, Brasserie Autrement, Georgette, Petit Monde, La 23, La Chavagn', Les 3 Croquants, FAB, Grung, Bière de la Bastide, Champdoré, Michard.
 - Les guides commerciaux (guide-du-perigord.com, guide-de-la-correze.com, guide-charente-maritime.com) ressemblent à des offices mais sont des annuaires : la consigne des agents ne les nomme pas. À ajouter à la consigne avant la deuxième partie.
-- `outils/campagne.ts preparer` recopie l'enseigne SIRENE d'une entreprise individuelle dans `curation/campagne/<dép>-paquets.json`, et cette enseigne est parfois un nom de personne (24, `personne:3`). Rien n'en passe dans `data/`, mais le fichier est public : question à Cédric.
 
 ## Restes de S346, seconde partie (03/11, issue #187)
 
@@ -156,7 +155,6 @@ Demande de Cédric du 06/11 : chaque matin, la routine « Région du jour » (7 
 ## Restes de S360 (27/10, issue #212)
 
 - `visuel-references.yml` : un `push` exécute le workflow de la branche ; un compte en écriture peut retirer la garde dans sa branche. Une barrière réelle lirait le workflow depuis `main` (`workflow_run`). Relecteur de workflows, 27/10.
-- Même job : aucun plafond de taille ni de nombre sur les PNG reçus (la signature seule est lue). Relecteur de workflows, 27/10.
 
 ## Revue du 21/10 (S334)
 
@@ -425,13 +423,6 @@ chacun demande une décision ou une vérification de source.
     `data/` à la couche OSM « non vérifiée ». Proposer un mot juste
     (« fiches relues », « sélection ») à Cédric, puis toutes les surfaces
     (§3).
-  - **Un lien partagé (ou le QR d'une affichette) annonce « Fiche ouverte
-    depuis un lien partagé » sans montrer la fiche** quand les filtres
-    gardés l'écartent (seulement les favoris, pas encore visitées, une
-    catégorie ou un type décochés, couche OSM décochée) : `passeLesFiltres`
-    (`src/core/recherche.ts`). Mesuré par sonde : `rechercher(…, texte:
-    'Caribrew')` rend `[]` avec `seulement` ou `exclure`. Le lien devrait
-    ouvrir la fiche quels que soient les filtres, ou le dire.
   - **« Sauvegarde lue : rien de nouveau, tout était déjà sur cet
     appareil »** (`src/Sauvegarde.tsx:57`) quand une note ou une date de
     visite différente du fichier a été écartée au profit de celle de
@@ -494,9 +485,6 @@ Le détail et les preuves sont dans `docs/REVUE-ENSEMBLE.md`.
 - **LD7, presque aucun test de composant** pour App (861 lignes), Carte et
   Liste : chaque changement d'interface paie le build et les e2e.
   Commencer par Liste (fiche, favori, signalement), avec Testing Library.
-- ~~LD9~~ — fait en S318 pour `outils/departement.ts lectures` (schéma, nom de fichier sûr) ; `assembler` relit ses propres fichiers. Constat d'origine : **des entrées écrites par des agents lues sans schéma**
-  (`JSON.parse(...) as T`, par exemple `outils/departement.ts:204` et
-  `:238`, `outils/centres-ajouts.ts:24`) : une validation Zod à l'entrée.
 - **LD10, les dépendances en retard** : React 19, TypeScript 7 et Vitest 5
   demandent chacune leur story ; les versions mineures (tsx, Playwright,
   Vite, MapLibre) peuvent suivre en une PR.
@@ -506,7 +494,7 @@ Le détail et les preuves sont dans `docs/REVUE-ENSEMBLE.md`.
 
 ## Reprise sous Windows S302 — restes
 
-- **W5** (mineur) : `outils/geocodeur.ts:14` appelle `sleep`, `outils/requetes.ts:29` `curl`, `outils/captures.ts:110` `ffmpeg` ; `package.json` n'a pas de champ `engines`. Remède : `node:timers/promises`, `fetch` compté, `"engines": {"node": ">=22"}`.
+- **W5** (mineur) : `outils/captures.ts` appelle `ffmpeg`, à installer à la main sous Windows. Le reste est fait (S334, S789).
 - **Un réglage changé juste avant de fermer l'onglet peut se perdre** : `garderSaufVersionFuture` (`src/stockage.ts`) lit puis écrit dans une transaction que la fermeture interrompt. Vu par deux e2e qui rechargeaient trop tôt sous Windows (S302). Rien n'est perdu au-delà de quelques millisecondes ; à mesurer avant d'y toucher.
 - ~~**C2 reste ouvert**~~ : fait en S306 (`estUnCommit`, filtre `if` retiré).
 - **Restes de la revue adverse S306** : un alias git (`git ci`) n'est pas résolu ; une ligne `git commit` dans un heredoc ou un corps de PR lance la porte pour rien (côté sûr) ; la garde de `data/` dans un clone superficiel sans le commit `31cbd21` lèverait une pile au lieu d'un message lisible (inféré, non mesuré) ; le crochet de commit coûte ~225 ms par commande Bash (mesuré).
@@ -676,10 +664,3 @@ Entreprises actives, dont l'établissement à l'adresse de la fiche est fermé. 
 - Restes de S559 : première visite sur iPhone en anglais, dictionnaire coupé par le réseau : WebKit garde peut-être l'échec du module d'un rechargement à l'autre (`src/recharger.ts`) ; non vérifié. Le service worker installé, la copie gardée répond.
 - Restes de S570 : `contact` n'a qu'un `verifieLe` et une `source` pour le téléphone, le site et Untappd ; en ajoutant un téléphone, on redate les deux autres sans les avoir relus. 26 sites donnent plusieurs numéros : à lire à la main.
 - Restes de S571 : après le 12 janvier 2027, relire les horaires de Brasserie de la Vézère, Microbrasserie VOL 56, Les Brasseurs du Ried, Brasserie Kura et Dark Lab Brewing (fermées aux fêtes, non reprises) ; Brasserie du Pilat (calendrier daté de l'année).
-
-## Restes de S510 (27/12)
-
-- [ ] Deux arbres, un seul port : hors CI, `playwright.config.ts` réutilise un
-      serveur déjà ouvert sur 4317. Un aperçu lancé d'un autre worktree ferait
-      tester son `dist/`. Piste : un port par arbre (revue adverse S510, lu,
-      non reproduit).

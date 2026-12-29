@@ -1,4 +1,5 @@
 import { type Page } from '@playwright/test'
+import { ADRESSE_LOCALE } from '../../outils/port'
 import { attendreGarde } from './garde'
 import { expect, test } from './position'
 import { ORDRE_CATEGORIES } from '../../src/core/categories'
@@ -184,7 +185,7 @@ test('« Autour de moi » à Lyon et à Brest : les mêmes fichiers demandés au
     page.on('request', (r) => {
       const u = new URL(r.url())
       // Chemin et paramètres : une position glissée dans l'adresse se verrait.
-      if (u.host === 'localhost:4317') vues.push(u.pathname + u.search)
+      if (u.origin === ADRESSE_LOCALE) vues.push(u.pathname + u.search)
     })
     await page.goto('/')
     await toucherDepart(page, 'autour-de-moi')

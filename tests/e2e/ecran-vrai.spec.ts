@@ -51,7 +51,7 @@ test('le stockage effacé mais pas le fond de carte : la phrase dit ce qui l’a
   await page.getByTestId('tout-effacer').click()
   await page.getByTestId('confirmer-effacer').click()
   await expect(page.getByTestId('annonce')).toHaveText(
-    'Favoris, visites, notes et réglages effacés de cet appareil ; le fond de carte gardé n’a pas pu l’être : recommencez l’effacement.',
+    'Favoris, visites, notes et réglages effacés de cet appareil ; ce qui montre la région consultée (fond de carte, communes) n’a pas pu l’être en entier : recommencez l’effacement.',
   )
   // Le départ est effacé aussi (S488).
   await expect(page.getByTestId('depart').locator('.groupe-titre')).toHaveText('Par où commencer ?')

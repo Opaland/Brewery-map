@@ -1,4 +1,5 @@
 import { expect, test } from './position'
+import { ADRESSE_LOCALE } from '../../outils/port'
 import { sansTuiles, versLeCarnet } from './reseau'
 
 /** S482 (#465, P6) — mes favoris en texte : adresses et liens, pour une messagerie. */
@@ -48,7 +49,7 @@ test('deux favoris : le texte copié porte leurs noms, leurs liens et la mention
   expect(lignes.at(-1)).toBe('L’abus d’alcool est dangereux pour la santé, à consommer avec modération.')
   for (const nom of noms) {
     expect(lignes).toContain(nom)
-    expect(lignes).toContain(`http://localhost:4317/#fiche=${encodeURIComponent(nom)}`)
+    expect(lignes).toContain(`${ADRESSE_LOCALE}/#fiche=${encodeURIComponent(nom)}`)
   }
   // Rien du départ : ni son nom, ni une distance.
   expect(copie).not.toMatch(/Brignais \(départ|\bkm\b/)

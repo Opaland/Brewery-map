@@ -1,5 +1,5 @@
 import { t } from '../i18n'
-import { deLaCommune } from './fiche'
+import { adresseComplete, deLaCommune } from './fiche'
 import type { Brasserie } from './schema'
 
 /**
@@ -32,7 +32,7 @@ export function etapesHorsAdresse(etapes: readonly Pick<Brasserie, 'coordPrecisi
 }
 
 function description(b: Brasserie): string {
-  const lieu = b.addr === '' ? `${b.c} (${b.d})` : b.addr
+  const lieu = b.addr === '' ? `${b.c} (${b.d})` : adresseComplete(b)
   const suite = avertissement(b)
   return suite === '' ? lieu : `${lieu}${/[.!?]$/.test(lieu) ? '' : '.'} ${suite}`
 }

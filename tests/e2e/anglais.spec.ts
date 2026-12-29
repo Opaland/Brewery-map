@@ -102,6 +102,49 @@ test.describe('S777 (#466) : « English » dans l’en-tête', () => {
     await expect(bouton).toHaveCount(0)
   })
 
+  test('S788 (#606) : au clavier, « Read this in English » passe le focus au titre de la fiche et efface l’annonce', async ({ page }) => {
+    await sansTuiles(page)
+    await page.goto('/#fiche=Ninkasi%20Brignais')
+    await page.getByTestId('bouton-favori').click()
+    await expect(page.getByTestId('annonce')).toContainText('ajoutée à vos favoris')
+    const bouton = page.getByTestId('fiche-en-anglais')
+    await bouton.focus()
+    await page.keyboard.press('Enter')
+    await expect(page.getByTestId('fiche')).toContainText('Get there')
+    await expect(bouton).toHaveCount(0)
+    const titre = page.getByRole('heading', { name: 'Page of Ninkasi Brignais' })
+    await expect(titre).toBeFocused()
+    await expect(page.getByTestId('annonce')).toHaveCount(0)
+    // La lecture reprend dans la fiche : la tabulation suivante est « Y aller ».
+    await page.keyboard.press('Tab')
+    await expect(page.getByTestId('fiche-actions').getByRole('link').first()).toBeFocused()
+  })
+
+  test('S788 (#606) : l’anglais qui ne vient pas se dit dans la fiche, une fois, et le focus reste au bouton', async ({ browser }) => {
+    const contexte = await browser.newContext({ locale: 'en-US', serviceWorkers: 'block' })
+    const page = await contexte.newPage()
+    await sansTuiles(page)
+    await page.route(/\/assets\/en-[^/]+\.js$/, (route) => route.abort())
+    await page.goto('/#fiche=Ninkasi%20Brignais')
+    const bouton = page.getByTestId('fiche-en-anglais')
+    await bouton.focus()
+    await page.keyboard.press('Enter')
+    const echec = page.getByTestId('fiche').getByTestId('anglais-absent')
+    await expect(echec).toHaveText(/English could not be loaded/)
+    await expect(page.getByTestId('anglais-absent')).toHaveCount(1)
+    await expect
+      .poll(() =>
+        echec.evaluate((e) => {
+          const r = e.getBoundingClientRect()
+          return e.contains(document.elementFromPoint(r.left + 10, r.top + r.height / 2))
+        }),
+      )
+      .toBe(true)
+    await expect(bouton).toBeFocused()
+    await expect(page.locator('html')).toHaveAttribute('lang', 'fr')
+    await contexte.close()
+  })
+
   test('« Tout effacer » oublie la langue', async ({ page }) => {
     await sansTuiles(page)
     await page.goto('/')

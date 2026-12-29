@@ -74,7 +74,14 @@ export const JOURS_DE_TOURNEE = 7
 
 export type JoursDeTournee =
   | { etat: 'non-precise'; sansHoraires: string[] }
-  | { etat: 'jours'; jours: (JourDate & { reserve: boolean })[] }
+  | { etat: 'jours'; jours: (JourDate & { reserve: boolean })[]; auMieux?: AuMieux }
+
+/**
+ * Sans jour commun (S788, #611) : le jour qui réunit le plus d'étapes, et
+ * celles qui y manquent. `inconnu` : la fiche ne dit rien de ce jour-là,
+ * elle n'est pas dite fermée.
+ */
+export type AuMieux = JourDate & { reserve: boolean; manquent: { n: string; inconnu: boolean }[] }
 
 type Lu = 'oui' | 'sous-reserve' | 'non' | 'inconnu'
 
@@ -110,11 +117,17 @@ export function joursDeLaTournee(etapes: readonly Brasserie[], instant: Date): J
   )
   const sansHoraires = etapes.filter((_, e) => (lus[e] ?? []).every((lu) => lu === 'inconnu')).map((b) => b.n)
   if (sansHoraires.length > 0) return { etat: 'non-precise', sansHoraires }
-  return {
-    etat: 'jours',
-    jours: jours.flatMap((jour, rang) => {
-      const duJour = lus.map((parJour) => parJour[rang] ?? 'inconnu')
-      return duJour.every((lu) => lu === 'oui' || lu === 'sous-reserve') ? [{ ...jour, reserve: duJour.includes('sous-reserve') }] : []
-    }),
-  }
+  const parJour = jours.map((jour, rang) => {
+    const duJour = lus.map((parEtape) => parEtape[rang] ?? 'inconnu')
+    return {
+      jour,
+      reserves: duJour.filter((lu) => lu === 'sous-reserve').length,
+      manquent: etapes.flatMap((b, e) => (duJour[e] === 'non' || duJour[e] === 'inconnu' ? [{ n: b.n, inconnu: duJour[e] === 'inconnu' }] : [])),
+    }
+  })
+  const communs = parJour.filter((j) => j.manquent.length === 0).map((j) => ({ ...j.jour, reserve: j.reserves > 0 }))
+  if (communs.length > 0) return { etat: 'jours', jours: communs }
+  // À égalité, le moins « sous réserve », puis le plus proche (présentation, §2) : le tri est stable.
+  const [mieux] = parJour.filter((j) => j.manquent.length < etapes.length).sort((a, b) => a.manquent.length - b.manquent.length || a.reserves - b.reserves)
+  return { etat: 'jours', jours: [], ...(mieux === undefined ? {} : { auMieux: { ...mieux.jour, reserve: mieux.reserves > 0, manquent: mieux.manquent } }) }
 }

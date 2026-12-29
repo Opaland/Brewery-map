@@ -1,4 +1,5 @@
 import { defineConfig, devices } from '@playwright/test'
+import { ADRESSE_LOCALE } from './outils/port'
 
 /**
  * Repris de Sentiers, allégé de ce qui n'existe pas encore ici (relais
@@ -59,7 +60,7 @@ export default defineConfig({
   globalTimeout: 30 * 60 * 1000,
   reporter: process.env.CI ? 'github' : 'list',
   use: {
-    baseURL: 'http://localhost:4317',
+    baseURL: ADRESSE_LOCALE,
     trace: 'on-first-retry',
     // Le service worker intercepte les requêtes et court-circuiterait les
     // `page.route` des tests (leçon de Sentiers) : bloqué par défaut, permis
@@ -80,11 +81,11 @@ export default defineConfig({
     ? {
         webServer: {
           command: 'npm run preview',
-          url: 'http://localhost:4317',
-          // Hors CI, un serveur déjà lancé est réutilisé : sur un port à Mousse
-          // de Poche (4317, `--strictPort`), jamais sur le 4173 par défaut de
-          // Vite, que les dépôts frères prennent aussi (S302, W8 : le 19/10,
-          // 209 e2e ont testé Sentiers).
+          url: ADRESSE_LOCALE,
+          // Hors CI, un serveur déjà lancé est réutilisé : sur un port à cet
+          // arbre de travail (`outils/port.ts`, S789), jamais sur le 4173 par
+          // défaut de Vite, que les dépôts frères prennent aussi (S302, W8 :
+          // le 19/10, 209 e2e ont testé Sentiers).
           reuseExistingServer: !process.env.CI,
         },
       }

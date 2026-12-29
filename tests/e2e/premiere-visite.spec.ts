@@ -96,7 +96,8 @@ test('la réponse tardive du fichier des communes n’écrase pas un geste fait 
     await retenue
     await route.continue()
   })
-  await page.goto('/')
+  // « commit » : WebKit n'émet pas `load` tant que le test retient ce fichier (#595).
+  await page.goto('/', { waitUntil: 'commit' })
   await page.getByTestId('recherche').fill('Lille')
   await fermerLaListe(page)
   await page.getByTestId('partir-de').click()

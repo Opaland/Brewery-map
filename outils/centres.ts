@@ -27,7 +27,7 @@ const deplacements: { n: string; c: string; d: string; km: number }[] = []
 for (const b of valide.brasseries.filter((f) => f.coordPrecision === 'commune')) {
   const cle = `${b.d}|${b.c}`
   if (!centres.has(cle)) {
-    const { url, reponse } = geocoder({ q: b.c, type: 'municipality' })
+    const { url, reponse } = await geocoder({ q: b.c, type: 'municipality' })
     centres.set(cle, { url, centre: positionDuGeocodeur(reponse, b.d, b.c, 'commune') })
   }
   const { url, centre } = centres.get(cle) ?? { url: '', centre: null }

@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs'
+import { ADRESSE_LOCALE } from '../../outils/port'
 import { expect, test } from './position'
 import { ORDRE_CATEGORIES } from '../../src/core/categories'
 import { rechercher } from '../../src/core/recherche'
@@ -57,7 +58,7 @@ test.describe('« autour de moi » (Léa)', () => {
     // cette fenêtre ; une requête tierce y serait relevée.
     await page.waitForTimeout(1500)
     const tiers = urls.filter(
-      (u) => !u.startsWith('http://localhost:4317/') && !u.startsWith('data:'),
+      (u) => !u.startsWith(`${ADRESSE_LOCALE}/`) && !u.startsWith('data:'),
     )
     const horsTuiles = tiers.filter((u) => !TUILE_OSM.test(u))
     expect(horsTuiles).toEqual([])

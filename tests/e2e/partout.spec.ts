@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs'
+import { ADRESSE_LOCALE } from '../../outils/port'
 import { DONNEES, NOUVEAUTES } from '../../src/core/nouveautes'
 import { attendreGarde } from './garde'
 import { expect, test } from './position'
@@ -125,7 +126,7 @@ test.describe('chercher une commune de départ, partout en France', () => {
     await choisirCommune(page, 'lille', 'Lille (59)')
     // Rien d'autre que l'application elle-même, et aucune requête qui porte
     // le texte tapé (CLAUDE.md §0 : la commune vaut une position).
-    const tiers = urls.filter((u) => !u.startsWith('http://localhost:4317/') && !u.startsWith('data:'))
+    const tiers = urls.filter((u) => !u.startsWith(`${ADRESSE_LOCALE}/`) && !u.startsWith('data:'))
     expect(tiers).toEqual([])
     expect(urls.filter((u) => /lille/i.test(u))).toEqual([])
   })

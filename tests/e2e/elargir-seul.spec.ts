@@ -37,7 +37,8 @@ test('CA3 : tant que les brasseries arrivent, la distance attend', async ({ page
     await retenue
     await route.continue()
   })
-  await page.goto('/')
+  // « commit » : WebKit n'émet pas `load` tant que le test retient ce fichier (#595).
+  await page.goto('/', { waitUntil: 'commit' })
   await page.getByTestId('rayon').fill('5')
   await choisirCommune(page, 'montluçon', 'Montluçon (03)')
   await expect(page.getByTestId('compte')).toContainText('Montluçon (03)')
@@ -63,7 +64,8 @@ test('CA4 : le curseur touché pendant l’attente l’emporte, même revenu à 
     await retenue
     await route.continue()
   })
-  await page.goto('/')
+  // « commit » : WebKit n'émet pas `load` tant que le test retient ce fichier (#595).
+  await page.goto('/', { waitUntil: 'commit' })
   await page.getByTestId('rayon').fill('5')
   await choisirCommune(page, 'montluçon', 'Montluçon (03)')
   await page.getByTestId('rayon').fill('15')
@@ -80,7 +82,8 @@ test('CA5 : « Partir de… » élargit, et la phrase reste quand le point de la
     await retenue
     await route.continue()
   })
-  await page.goto('/')
+  // « commit » : WebKit n'émet pas `load` tant que le test retient ce fichier (#595).
+  await page.goto('/', { waitUntil: 'commit' })
   await ouvrirFiltres(page)
   for (const c of [0, 2, 3, 4]) await page.getByTestId(`categorie-${String(c)}`).uncheck()
   await page.getByTestId('rayon').fill('5')
@@ -106,7 +109,11 @@ test('CA5 : favoris seuls, une proposition mène au favori le plus proche (revue
   await page.getByRole('button', { name: /favori/i }).first().click()
   await ouvrirFiltres(page)
   await page.getByTestId('favoris-seulement').check()
+  const communes = page.waitForResponse(/communes-france/)
   await page.getByTestId('recherche').fill('près de montluçon')
+  // Une fois la réponse là : avant elle, « rien de proposé » est vrai pour tout le monde.
+  await (await communes).finished()
+  await expect(page.getByTestId('commune-statut')).toHaveText('')
   await expect(page.getByTestId('communes-proposees')).toHaveCount(0)
   await page.getByTestId('recherche').fill('près de villefranche sur saone')
   await page.getByTestId('communes-proposees').getByRole('button').first().click()

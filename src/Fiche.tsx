@@ -5,7 +5,8 @@ import { Titre } from './Titre'
 import { enActivite } from './core/activite'
 import { t } from './i18n'
 import { EnFrancais } from './EnFrancais'
-import { changerDeLangue, proposerAnglais } from './langue'
+import { AnglaisAbsent } from './AnglaisAbsent'
+import { proposerAnglais, useDemandeDeLangue } from './langue'
 import { LienExterne } from './LienExterne'
 import { Icone } from './Icone'
 import { mouvementReduit } from './mouvement'
@@ -314,24 +315,34 @@ export function Fiche({
   const idYAller = `${idFiche(brasserie.n)}-y-aller`
   const reste = NOTE_MAX - note.length
   const boutonVisite = useRef<HTMLButtonElement>(null)
+  const { absent: anglaisAbsent, demander: demanderLangue } = useDemandeDeLangue()
   return (
     <section className="fiche" id={idFiche(brasserie.n)} aria-labelledby={titre} data-testid="fiche">
-      <Titre className="lecteur-seul" id={titre}>
+      <Titre className="lecteur-seul" id={titre} tabIndex={-1}>
         {t('Fiche de {nom}', { nom: brasserie.n })}
       </Titre>
       {proposerAnglais() && (
-        <p lang="en">
-          <button
-            type="button"
-            className="lien-bouton"
-            onClick={() => {
-              void changerDeLangue('en')
-            }}
-            data-testid="fiche-en-anglais"
-          >
-            Read this in English
-          </button>
-        </p>
+        <>
+          <p lang="en">
+            <button
+              type="button"
+              className="lien-bouton"
+              onClick={(e) => {
+                const bouton = e.currentTarget
+                void demanderLangue('en').then((fait) => {
+                  // Le bouton disparaît : le focus passe au titre de la fiche
+                  // (S788, Inès), sauf si la personne est déjà ailleurs.
+                  const ici = document.activeElement
+                  if (fait && (ici === null || ici === document.body || ici === bouton)) document.getElementById(titre)?.focus({ preventScroll: true })
+                })
+              }}
+              data-testid="fiche-en-anglais"
+            >
+              Read this in English
+            </button>
+          </p>
+          {anglaisAbsent && <AnglaisAbsent className="fiche-aide" />}
+        </>
       )}
       {/* Une fiche fermée le dit avant « Y aller » (code review du 03/12 :
           sous les actions, on partait sans l'avoir vu). */}
