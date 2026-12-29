@@ -1327,6 +1327,12 @@ input[type='search']::-webkit-search-cancel-button {
 .page[data-ecran='carte'] .carte-cadre:has(.carte-fond-absent) .carte-zone { min-height: 16.25rem; }
 .page[data-ecran='carte'] .carte-fond-absent { order: 1; }
 .page[data-ecran='carte'] .legende-carte { order: 2; }
+/* Un écran bas (320 × 568, où « Installer » prend aussi une rangée de l'en-tête) :
+   la légende ne tenait au-dessus du compte qu'à 2 px près, et WebKit, qui la pose
+   4 px plus bas, en passait le bas dessous (S789). L'interligne du compte rend 12 px. */
+@media (max-height: 36rem) {
+  .page[data-ecran='carte'] .legende-carte { line-height: 1.25; }
+}
 /* Sur la carte, le compte en une ligne plus fine : il prenait 97 px. */
 .page[data-ecran='carte'] .compte { font-family: inherit; font-size: var(--taille-1); font-weight: 600; padding: var(--espace-2); line-height: 1.25; }
 

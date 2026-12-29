@@ -1,5 +1,6 @@
 import { estUnAccueil, typeADire } from '../../src/core/bieres'
 import { ORDRE_CATEGORIES } from '../../src/core/categories'
+import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { compterTypes, lienDeBiere, TYPES_BIERE } from '../../src/core/bieres'
 import { typeCherche } from '../../src/core/styles-de-biere'
@@ -44,6 +45,15 @@ describe('lienDeBiere', () => {
     const b = { ...avecBieres('A', []), beers: [{ type: 'ipa', url: commune }, { type: 'blonde', url: commune }, { type: 'stout', url: 'https://a.example/stout' }] } as Brasserie
     expect(lienDeBiere({ type: 'ipa', url: commune }, b)).toEqual({ url: commune, nature: 'catalogue' })
     expect(lienDeBiere({ type: 'stout', url: 'https://a.example/stout' }, b)).toEqual({ url: 'https://a.example/stout', nature: 'produit' })
+  })
+
+  it('S788 (#607) : la page d’accueil du site n’est jamais la page de la bière, même pour une seule', () => {
+    const accueil = 'https://a.example/'
+    const b = { ...avecBieres('A', []), beers: [{ type: 'ambree', url: accueil }, { type: 'stout', url: 'https://a.example/stout' }] } as Brasserie
+    expect(lienDeBiere({ type: 'ambree', url: accueil }, b)).toEqual({ url: accueil, nature: 'catalogue' })
+    const fiches = JSON.parse(readFileSync('data/breweries.json', 'utf8')) as Brasserie[]
+    const fautives = fiches.flatMap((f) => f.beers.map((x) => lienDeBiere(x, f))).filter((l) => l?.nature === 'produit' && estUnAccueil(l.url))
+    expect(fautives).toEqual([])
   })
 })
 
@@ -100,6 +110,8 @@ describe('S609 (#50) : le style que le libellé d’une bière « autre » nomme
     ['ECUME APA', 'pale-ale'],
     ['Pin Pon (Farmhouse Ale - Saison)', 'saison'],
     ['Saison Saint Médard Ambrée (Farmhouse Ale, Saison)', 'saison'],
+    // « Briarde » finit par « de » : ce n'est pas « de saison » (S788, #607).
+    ['La Briarde saison', 'saison'],
     ['India Pale Ale', 'ipa'],
     ['Indian Pale Ale', 'ipa'],
     ['Triple IPA', 'ipa'],

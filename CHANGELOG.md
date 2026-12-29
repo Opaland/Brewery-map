@@ -21,6 +21,7 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 #### Nouveauté feature
 
 - S786 : du 24 décembre au 3 janvier, une phrase au-dessus des ouvertes conseille d’appeler avant (#614).
+- S788 : une tournée sans jour commun dit le meilleur jour et les étapes qui y manquent (#611).
 - S783 : une commune choisie sans brasserie à portée élargit la distance jusqu’à la plus proche, et l’écran le dit (#587).
 - S782 : un moment choisi, les brasseries annoncées ouvertes gardent leur couleur sur la carte, les autres pâlissent (#525).
 - S779 : sur l'écran de la carte du téléphone, « Quand ? » se choisit sans revenir à la liste, et l'aperçu d'une brasserie dit ses heures à ce moment-là (#525).
@@ -37,6 +38,9 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 
 #### Nouveauté bug
 
+- S787 : hors ligne, une publication arrivée à moitié ne donne plus de page blanche (#601) ; « Tout effacer » retire aussi les communes et les pages de la région consultée (#609) ; un lien vers une fiche absente le dit, et une fiche que des filtres gardés cachaient s'ouvre avec la raison (#602).
+- S788 : « Y aller » et le GPX donnent toujours la commune (#603) ; « Read this in English », dans la fiche, garde le focus et dit son échec (#606) ; une page d'accueil n'est plus dite page de la bière, et « La Briarde saison » est une saison (#607) ; « savoy » propose la Savoie et la Haute-Savoie (#616).
+- S789 : sur un petit téléphone (320 × 568), la légende de la carte ne passe plus sous le compte (#595).
 - Une fiche ouverte depuis « Mon carnet » arrive sans animation : le retour au carnet, sur ordinateur, pouvait finir à côté de son titre (#525).
 - S775 : en couleurs forcées, le raccourci actif, son contour au clavier et l'écran montré se distinguent (#367).
 - S773 : « st etienne 42 » ou « Lyon 69003 » montrent les brasseries de la commune, au lieu d'une liste vide (#578).
@@ -55,6 +59,7 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 
 #### Nouveauté technical enabler
 
+- S789 : les tests rouges sous WebKit et Firefox corrigés à leur cause (#595) ; un port par arbre de travail, des plafonds sur les captures reçues, un lot de centres validé avant toute requête, plus de `curl` dans les outils (#619).
 - S785 : le test du département lié n'attend plus un chargement complet que WebKit ne signale pas (#595).
 - S784 : quatre personas de plus (Nora, Solange, Samir, Odile) et un angle, le réutilisateur des données, chacun avec son agent ; 22 issues ouvertes et 21 mises à jour par leur étude.
 - S776 : les filtres gardés, leur remise à zéro, le thème, le rectangle des outils et leur nom ne s'écrivent plus deux fois sans garde (#588).

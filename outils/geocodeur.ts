@@ -1,18 +1,20 @@
-import { curlCompte } from './requetes'
+import { setTimeout as pause } from 'node:timers/promises'
+import { lireCompte } from './requetes'
 // La même constante que la règle des positions (`estUneRequeteDeCommune`) :
 // une seule écriture (S285).
 import { GEOCODEUR } from '../src/core/curation'
 
 /** Une requête au géocodeur, avec reprise (le mandataire coupe souvent). */
-export function geocoder(params: Record<string, string>): { url: string; reponse: unknown } {
+export async function geocoder(params: Record<string, string>): Promise<{ url: string; reponse: unknown }> {
   const url = GEOCODEUR + new URLSearchParams({ ...params, limit: '5' }).toString()
+  let raison: unknown
   for (let essai = 1; essai <= 8; essai++) {
     try {
-      return { url, reponse: JSON.parse(curlCompte(url, ['-sS', '-f', '-m', '20'])) as unknown }
-    } catch {
-      // Une attente synchrone sans le `sleep` du système, absent de Windows (W5, S334).
-      if (essai < 8) Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 2000 * essai)
+      return { url, reponse: JSON.parse(await lireCompte(url, 20)) as unknown }
+    } catch (e) {
+      raison = e
+      if (essai < 8) await pause(2000 * essai)
     }
   }
-  throw new Error(`géocodeur injoignable : ${url}`)
+  throw new Error(`géocodeur injoignable : ${url}`, { cause: raison })
 }

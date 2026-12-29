@@ -1,4 +1,4 @@
-import { adresseDeRue } from './fiche'
+import { adresseComplete, adresseDeRue } from './fiche'
 import { t } from '../i18n'
 import type { Brasserie } from './schema'
 
@@ -33,7 +33,7 @@ export function destination(b: Brasserie): Destination {
   // La même règle que la fiche (`adresseDeRue`, S295) : « 01110 Hauteville-
   // Lompnes » n'est pas une adresse, seulement la commune.
   return adresseDeRue(b)
-    ? { mode: 'adresse', adresse: b.addr }
+    ? { mode: 'adresse', adresse: adresseComplete(b) }
     : { mode: 'commune', lat: b.lat, lon: b.lon }
 }
 

@@ -90,7 +90,7 @@ for (const b of valide.brasseries) {
     ecartees.push(`| ${b.n} | ${b.addr} | ${ecart} |`)
     continue
   }
-  const { url, reponse } = geocoder({ q: b.addr.slice(0, 200) })
+  const { url, reponse } = await geocoder({ q: b.addr.slice(0, 200) })
   const p = positionALAdresse(reponse, b)
   if (!p.ok) {
     refusees.push(`| ${b.n} | ${b.addr} | ${p.raison} |`)

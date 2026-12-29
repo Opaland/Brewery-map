@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { etapesHorsAdresse, gpxDeLaTournee, NOM_DU_FICHIER_GPX } from './core/gpx'
 import { dateEnMots, type JourDate } from './core/horaires'
 import type { Brasserie } from './core/schema'
-import { JOURS_DE_TOURNEE, joursDeLaTournee } from './core/tournee'
+import { JOURS_DE_TOURNEE, joursDeLaTournee, type AuMieux } from './core/tournee'
 import { useMinute } from './crochets'
 import { langueCourante, t } from './i18n'
 
@@ -70,6 +70,16 @@ function nomDuJour(j: JourDate): string {
   return `${JOUR_DE_LA_SEMAINE[langueCourante()].format(new Date(Date.UTC(j.annee, Number(mois) - 1, Number(jour))))} ${dateEnMots(j.mmjj)}`
 }
 
+/** « samedi 17 octobre (sous réserve) ». */
+const jourDit = (j: JourDate & { reserve: boolean }): string => (j.reserve ? t('{jour} (sous réserve)', { jour: nomDuJour(j) }) : nomDuJour(j))
+
+/** « Au mieux », pas « le meilleur jour » : un autre peut en réunir autant (S788, #611). */
+const phraseAuMieux = (m: AuMieux): string =>
+  t('Au mieux, {jour} : toutes sauf {noms}, ouvertes à un moment de la journée, boutique comprise, pas forcément aux mêmes heures. Les heures sont sur chaque fiche.', {
+    jour: jourDit(m),
+    noms: m.manquent.map(({ n, inconnu }) => (inconnu ? t('{nom} (horaires non précisés ce jour-là)', { nom: n }) : n)).join(', '),
+  })
+
 /** Les jours à venir où chaque étape est annoncée ouverte (S407), ou pourquoi on ne peut pas le dire. */
 export function JoursDeTournee({ etapes }: { etapes: readonly Brasserie[] }) {
   const instant = useMinute()
@@ -78,9 +88,12 @@ export function JoursDeTournee({ etapes }: { etapes: readonly Brasserie[] }) {
     lu.etat === 'non-precise'
       ? t('Jour où toutes sont ouvertes : non précisé. Pas d’horaires pour ces jours-là dans la fiche de : {noms}.', { noms: lu.sansHoraires.join(', ') })
       : lu.jours.length === 0
-        ? t('Dans les {n} jours qui viennent, aucun jour où toutes sont annoncées ouvertes d’après leurs horaires publiés.', { n: JOURS_DE_TOURNEE })
+        ? [
+            t('Dans les {n} jours qui viennent, aucun jour où toutes sont annoncées ouvertes d’après leurs horaires publiés.', { n: JOURS_DE_TOURNEE }),
+            ...(lu.auMieux === undefined ? [] : [phraseAuMieux(lu.auMieux)]),
+          ].join(' ')
         : t('D’après leurs horaires publiés, toutes sont annoncées ouvertes à un moment de la journée, boutique comprise, pas forcément aux mêmes heures : {jours}. Les heures sont sur chaque fiche.', {
-            jours: lu.jours.map((j) => (j.reserve ? t('{jour} (sous réserve)', { jour: nomDuJour(j) }) : nomDuJour(j))).join(', '),
+            jours: lu.jours.map(jourDit).join(', '),
           })
   return (
     <p className="champ-aide" data-testid="tournee-jours">

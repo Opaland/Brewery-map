@@ -122,10 +122,46 @@ describe('S407 (#376) : les jours où toute la tournée est annoncée ouverte', 
     expect(joursDeLaTournee([a, etape('Muette', undefined), etape('Vide', [])], instant)).toEqual({ etat: 'non-precise', sansHoraires: ['Muette', 'Vide'] })
   })
 
-  it('aucun jour commun : la liste est vide, pas « non précisé »', () => {
+  const SAMEDI = { cle: 'sam', mmjj: '10-17', annee: 2026 }
+
+  it('aucun jour commun : la liste est vide, pas « non précisé », et le plus proche des jours à égalité est nommé (S788, #611)', () => {
     const a = etape('A', [bloc('accueil', { sam: ouvert })])
-    const c = etape('C', [bloc('accueil', { mar: ouvert })])
-    expect(joursDeLaTournee([a, c], instant)).toEqual({ etat: 'jours', jours: [] })
+    const c = etape('C', [bloc('accueil', { mar: ouvert, sam: [] })])
+    expect(joursDeLaTournee([a, c], instant)).toEqual({ etat: 'jours', jours: [], auMieux: { ...SAMEDI, reserve: false, manquent: [{ n: 'C', inconnu: false }] } })
+  })
+
+  it('S788 (#611) : le jour qui réunit le plus d’étapes, et celle qui y manque', () => {
+    const a = etape('A', [bloc('accueil', { ven: ouvert, sam: ouvert })])
+    const v = etape('V', [bloc('vente', { sam: ouvert, dim: ouvert })])
+    const x = etape('X', [bloc('accueil', { ven: ouvert, sam: [], lun: ouvert })])
+    // Vendredi en réunit deux aussi, et vient avant.
+    expect(joursDeLaTournee([a, v, x], instant)).toMatchObject({ jours: [], auMieux: { cle: 'ven', manquent: [{ n: 'V' }] } })
+    const w = etape('W', [bloc('accueil', { sam: ouvert })])
+    expect(joursDeLaTournee([a, v, x, w], instant)).toMatchObject({ jours: [], auMieux: { ...SAMEDI, reserve: false, manquent: [{ n: 'X', inconnu: false }] } })
+  })
+
+  it('S788 (#611) : la réserve d’une étape ouverte est gardée, et à égalité un jour sans réserve passe devant', () => {
+    const a = etape('A', [bloc('accueil', { sam: ouvert }, { remarque: 'sur rendez-vous' })])
+    const m = etape('M', [bloc('accueil', { mar: ouvert })])
+    expect(joursDeLaTournee([a, a, m], instant)).toMatchObject({ auMieux: { cle: 'sam', reserve: true, manquent: [{ n: 'M' }] } })
+    expect(joursDeLaTournee([a, m], instant)).toMatchObject({ auMieux: { cle: 'mar', reserve: false, manquent: [{ n: 'A' }] } })
+  })
+
+  it('S788 (#611) : une étape muette ce jour-là n’est pas dite fermée', () => {
+    const a = etape('A', [bloc('accueil', { sam: ouvert })])
+    // Sa grille s'arrête le vendredi : du samedi, sa fiche ne dit rien. Un jour
+    // absent de la grille se dit de même.
+    const sansSamedi = etape('Sans samedi', [bloc('accueil', { mar: ouvert })])
+    expect(joursDeLaTournee([a, a, sansSamedi], instant)).toMatchObject({ jours: [], auMieux: { cle: 'sam', manquent: [{ n: 'Sans samedi', inconnu: true }] } })
+    const finie = etape('Finie', [bloc('accueil', { ven: [], jeu: [] }, { jusquau: '2026-10-16' })])
+    expect(joursDeLaTournee([a, finie], instant)).toMatchObject({ jours: [], auMieux: { cle: 'sam', manquent: [{ n: 'Finie', inconnu: true }] } })
+  })
+
+  it('S788 (#611) : personne n’ouvre de la semaine, aucun jour n’est proposé ; un jour commun, pas d’« au mieux »', () => {
+    const ferme = etape('Fermée', [bloc('accueil', { lun: [], mar: [], mer: [], jeu: [], ven: [], sam: [], dim: [] })])
+    expect(joursDeLaTournee([ferme, ferme], instant)).toEqual({ etat: 'jours', jours: [] })
+    const a = etape('A', [bloc('accueil', { sam: ouvert })])
+    expect(joursDeLaTournee([a, a], instant)).toEqual({ etat: 'jours', jours: [{ ...SAMEDI, reserve: false }] })
   })
 
   it('une grille échue ne compte plus (S426) : son samedi n’est pas dit ouvert', () => {

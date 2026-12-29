@@ -251,6 +251,96 @@ describe('le service worker', () => {
     expect(demandes).toEqual(['https://exemple.fr/index.html'])
   })
 
+  // S787 (#601) : hors ligne, la page et ses fichiers sont de la même version.
+  describe.each(['https://exemple.fr/', 'https://exemple.fr/Brewery-map/'])('après une publication arrivée à moitié, portée %s', (portee) => {
+    const ANCIEN = '<script src="./assets/index-ancien00.js"></script>'
+    const NEUF = '<link rel="stylesheet" href="./assets/index-neuf0000.css"><script src="./assets/index-neuf0000.js"></script>'
+    /** Le serveur porte la version neuve ; `coupe` : ce qui n'arrive pas. */
+    const publier = async (coupe: (url: string) => boolean = () => false) => {
+      const etat: { enLigne: boolean; version: string; coupe: (url: string) => boolean } = { enLigne: true, version: ANCIEN, coupe: () => false }
+      const demandes: string[] = []
+      const sw = charger((url) => {
+        demandes.push(url)
+        if (!etat.enLigne || etat.coupe(url)) return Promise.reject(new TypeError('coupé'))
+        if (url.includes('/assets/')) return Promise.resolve(new Response(`// ${url}`))
+        return Promise.resolve(new Response(/\/(index\.html)?(\?.*)?$/.test(url) ? etat.version : `serveur ${etat.version}`))
+      }, { portee })
+      await sw.installer(['./', './index.html', './theme-precoce.js', './communes/departements.json', './assets/index-ancien00.js'])
+      etat.version = NEUF
+      etat.coupe = coupe
+      demandes.length = 0
+      const ouvrir = async (chemin: string) => (await sw.demander(`${portee}${chemin}`, 'navigate'))?.text()
+      return { sw, ouvrir, demandes, horsLigne: () => (etat.enLigne = false) }
+    }
+    const ADRESSES = ['', 'index.html', '?raccourci=favoris', '?dep=56', 'index.html?x=1']
+
+    it.each(ADRESSES)('« %s » : la page neuve n’est pas gardée, l’ancienne s’ouvre hors ligne', async (chemin) => {
+      const { sw, ouvrir, horsLigne } = await publier()
+      const avant = [...sw.contenu.keys()]
+      expect(await ouvrir(chemin)).toBe(NEUF)
+      horsLigne()
+      for (const c of ADRESSES) expect(await ouvrir(c)).toBe(ANCIEN)
+      // Rien de plus que les fichiers hachés de la page neuve.
+      expect([...sw.contenu.keys()].filter((u) => !avant.includes(u))).toEqual([`${portee}assets/index-neuf0000.css`, `${portee}assets/index-neuf0000.js`])
+    })
+
+    it('un script de la page neuve n’arrive pas : la version gardée s’ouvre, en ligne aussi', async () => {
+      const { ouvrir } = await publier((url) => url.endsWith('neuf0000.js'))
+      expect(await ouvrir('')).toBe(ANCIEN)
+    })
+
+    it('demandé en sous-ressource, un fichier du précache vient du réseau et n’est pas réécrit', async () => {
+      const { sw, horsLigne } = await publier()
+      const chemins = ['', 'index.html', 'index.html?x=1', 'theme-precoce.js', 'communes/departements.json']
+      const avant = await Promise.all([...sw.contenu.values()].map((r) => r.clone().text()))
+      const cles = [...sw.contenu.keys()]
+      for (const c of chemins) expect(await (await sw.demander(`${portee}${c}`))?.text()).toContain(NEUF)
+      horsLigne()
+      expect([...sw.contenu.keys()]).toEqual(cles)
+      expect(await Promise.all([...sw.contenu.values()].map((r) => r.clone().text()))).toEqual(avant)
+    })
+
+    it('une page déjà gardée ne redemande pas ses fichiers', async () => {
+      const { ouvrir, demandes } = await publier()
+      await ouvrir('')
+      demandes.length = 0
+      expect(await ouvrir('')).toBe(NEUF)
+      expect(demandes).toEqual([portee])
+    })
+
+    it('une page statique, elle, se garde toujours', async () => {
+      const { ouvrir, horsLigne } = await publier()
+      const vue = await ouvrir('departements/69/')
+      horsLigne()
+      expect(await ouvrir('departements/69/')).toBe(vue)
+    })
+  })
+
+  it('S787 : la page neuve arrivée après 4 s ne remplace pas la page gardée', async () => {
+    vi.useFakeTimers()
+    let repondre: (r: Response) => void = () => undefined
+    const sw = charger((url) => (url.endsWith('.js') ? Promise.resolve(new Response('// neuf')) : new Promise<Response>((ok) => (repondre = ok))))
+    sw.contenu.set('https://exemple.fr/index.html', new Response('ancien'))
+    const r = sw.demander('https://exemple.fr/', 'navigate')
+    await vi.advanceTimersByTimeAsync(4000)
+    expect(await (await r)?.text()).toBe('ancien')
+    repondre(new Response('<script src="./assets/index-neuf0000.js"></script>'))
+    await vi.advanceTimersByTimeAsync(0)
+    vi.useRealTimers()
+    expect(await sw.contenu.get('https://exemple.fr/index.html')?.text()).toBe('ancien')
+    expect([...sw.contenu.keys()]).toEqual(['https://exemple.fr/index.html', 'https://exemple.fr/assets/index-neuf0000.js'])
+  })
+
+  it('S787 : un cache où l’ancien service worker a écrit une page neuve est refait à l’installation, « /?… » n’est plus lu', async () => {
+    let enLigne = true
+    const sw = charger((url) => (enLigne ? Promise.resolve(new Response('juste')) : Promise.reject(new TypeError(url))))
+    // Le même nom de cache : seul `sw.js` a changé entre les deux versions.
+    for (const u of ['', 'index.html', '?raccourci=favoris']) sw.contenu.set(`https://exemple.fr/${u}`, new Response('page d’une autre version'))
+    await sw.installer(['./', './index.html'])
+    enLigne = false
+    for (const u of ['', 'index.html', '?raccourci=favoris']) expect(await (await sw.demander(`https://exemple.fr/${u}`, 'navigate'))?.text()).toBe('juste')
+  })
+
   // S411 : une page statique (`brasseries/<id>/`, `departements/<code>/`) n'a pas l'application
   // pour secours — servie à cette adresse, `index.html` resterait blanche.
   describe.each(['https://exemple.fr/', 'https://exemple.fr/Brewery-map/'])('navigation hors ligne, portée %s', (portee) => {

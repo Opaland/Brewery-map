@@ -2,7 +2,7 @@
  * S293 — mesure le premier écran d'une page construite, servie sur un port,
  * en émulation mobile : réseau « 4G lente » et processeur ralenti (CDP).
  *
- *   npx tsx outils/mesure-premier-ecran.ts http://localhost:4317/ [essais] [sans-depart]
+ *   npx tsx outils/mesure-premier-ecran.ts http://localhost:<port>/ [essais] [sans-depart]
  *
  * Rend, en médiane sur les essais : le LCP, le temps jusqu'à la première
  * ligne de la liste peinte, et les octets transférés. Aucune requête ne
@@ -16,8 +16,9 @@
  * Brignais (69) » peint, le bas de « Par où commencer ? ».
  */
 import { chromium } from 'playwright'
+import { ADRESSE_LOCALE } from './port'
 
-const url = process.argv[2] ?? 'http://localhost:4317/'
+const url = process.argv[2] ?? `${ADRESSE_LOCALE}/`
 const essais = Number(process.argv[3] ?? '5')
 const sansDepart = process.argv[4] === 'sans-depart'
 const DEPART = { version: 2, depart: { type: 'commune', cle: 'Brignais|69', nom: 'Brignais', lat: 45.6745, lon: 4.7545 } }

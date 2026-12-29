@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs'
+import { ADRESSE_LOCALE } from '../../outils/port'
 import { pourquoiDistPerime } from '../../outils/dist'
 
 /**
@@ -42,7 +43,7 @@ import { pourquoiDistPerime } from '../../outils/dist'
  *
  * ## Le serveur aussi (S614)
  *
- * Hors CI, un serveur déjà lancé sur 4317 est réutilisé. Le 27/12, celui d'un
+ * Hors CI, un serveur déjà lancé sur le port est réutilisé. Le 27/12, celui d'un
  * autre worktree y tournait encore : 9 minutes de tests sur un `dist/` qui
  * n'était pas le bon, `dist/` étant pourtant à jour. On compare donc ce que
  * le serveur donne à ce qui est sur le disque.
@@ -58,9 +59,9 @@ export default async function verifierDist(): Promise<void> {
   const raison = pourquoiDistPerime()
   if (raison !== null) throw new Error(raison)
   for (const f of TEMOINS) {
-    const servi = await (await fetch(`http://localhost:4317/${f}`)).text()
+    const servi = await (await fetch(`${ADRESSE_LOCALE}/${f}`)).text()
     if (servi !== readFileSync(`dist/${f}`, 'utf8')) {
-      throw new Error(`Le serveur du port 4317 sert un autre dist/ que celui de ce dossier (${f} diffère) : arrêtez-le, puis relancez.`)
+      throw new Error(`Le serveur de ${ADRESSE_LOCALE} sert un autre dist/ que celui de ce dossier (${f} diffère) : arrêtez-le, puis relancez.`)
     }
   }
 }

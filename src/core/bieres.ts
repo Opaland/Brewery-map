@@ -47,9 +47,10 @@ export function lienDeBiere(
 ): { url: string; nature: 'produit' | 'catalogue' | 'annuaire' } | null {
   if (biere.url !== undefined) {
     // Partagée par plusieurs bières de la fiche, l'adresse est la page des
-    // bières de la brasserie, pas celle de cette bière (S295, Karim).
-    const partagee = brasserie.beers.filter((b) => b.url === biere.url).length > 1
-    return { url: biere.url, nature: partagee ? 'catalogue' : 'produit' }
+    // bières de la brasserie, pas celle de cette bière (S295, Karim). La page
+    // d'accueil non plus, même pour une seule bière (S788, #607).
+    const commune = estUnAccueil(biere.url) || brasserie.beers.filter((b) => b.url === biere.url).length > 1
+    return { url: biere.url, nature: commune ? 'catalogue' : 'produit' }
   }
   if (brasserie.directoryUrl !== undefined) return { url: brasserie.directoryUrl, nature: 'annuaire' }
   return null

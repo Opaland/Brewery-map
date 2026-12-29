@@ -21,12 +21,13 @@ if (!valide.ok) throw new Error('data/breweries.json invalide')
 const fiches = valide.brasseries
 
 const centres = new Map<string, { lat: number; lon: number } | null>()
-const mesures = fiches.map((b) => {
+const mesures: { b: (typeof fiches)[number]; ecart: number | null }[] = []
+for (const b of fiches) {
   const cle = `${b.d}|${b.c}`
-  if (!centres.has(cle)) centres.set(cle, positionDuGeocodeur(geocoder({ q: b.c, type: 'municipality' }).reponse, b.d, b.c, 'commune'))
+  if (!centres.has(cle)) centres.set(cle, positionDuGeocodeur((await geocoder({ q: b.c, type: 'municipality' })).reponse, b.d, b.c, 'commune'))
   const centre = centres.get(cle) ?? null
-  return { b, ecart: centre === null ? null : distanceKm(b, centre) }
-})
+  mesures.push({ b, ecart: centre === null ? null : distanceKm(b, centre) })
+}
 
 const km = kmFr
 const connues = mesures.filter((m) => m.ecart !== null)

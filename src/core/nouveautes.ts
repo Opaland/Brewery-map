@@ -24,6 +24,9 @@ export interface Nouveaute {
 /** Les plus récentes d'abord. */
 export const NOUVEAUTES: readonly Nouveaute[] = [
   { date: '2026-12-29', texte: 'Du 24 décembre au 3 janvier, la liste des ouvertes conseille d’appeler avant de venir.' },
+  { date: '2026-12-29', texte: 'Hors connexion, l’application s’ouvre même si une mise à jour n’est arrivée qu’à moitié.' },
+  { date: '2026-12-29', texte: 'Un lien partagé ouvre sa fiche malgré vos filtres, ou dit qu’elle n’est pas là.' },
+  { date: '2026-12-29', texte: 'Aucun jour commun pour votre tournée ? L’application dit le jour qui en réunit le plus, et qui y manque.' },
   { date: '2026-12-29', texte: 'Aucune brasserie autour de la commune choisie : la distance s’élargit toute seule jusqu’à la plus proche.' },
   { date: '2026-12-29', texte: '« Quand ? » se choisit aussi sur l’écran de la carte, au téléphone, et les brasseries annoncées ouvertes y ressortent.' },
   { date: '2026-12-29', texte: 'Taper une région (« Bretagne »), un code postal ou « Saint-Étienne 42 » mène aux brasseries.' },

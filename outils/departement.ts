@@ -46,7 +46,7 @@ import { lotDepartemental, type LotDepartemental } from '../src/core/campagne'
 import type { CandidatOsm } from '../src/core/decouverte'
 import { validerBrasseries } from '../src/core/schema'
 import { geocoder } from './geocodeur'
-import { curlCompte } from './requetes'
+import { lireCompte } from './requetes'
 
 const API = 'https://recherche-entreprises.api.gouv.fr/search'
 const CACHE = 'outils/cache/sirene'
@@ -65,8 +65,7 @@ async function page(dep: string, n: number): Promise<{ results: unknown[]; total
   for (let essai = 1; essai <= 12; essai++) {
     requetes++
     try {
-      // curl plutôt que fetch : il passe par le mandataire du conteneur.
-      const brut = curlCompte(url, ['-sS', '-f', '-m', '25'])
+      const brut = await lireCompte(url, 25)
       const json = JSON.parse(brut) as { results?: unknown; total_pages?: unknown }
       // Une réponse d'erreur en JSON (« Too many requests ») n'est pas une
       // page : gardée, elle empoisonnait le cache (revue adverse S246).
@@ -195,7 +194,7 @@ async function candidats(dep: string): Promise<void> {
 
 
 
-function lectures({ dep, lot: nomDuLot }: LotDepartemental, fichier: string | undefined): void {
+async function lectures({ dep, lot: nomDuLot }: LotDepartemental, fichier: string | undefined): Promise<void> {
   if (fichier === undefined) {
     console.error('usage : npx tsx outils/departement.ts lectures <dép.> <fichier.json>')
     process.exit(2)
@@ -213,12 +212,12 @@ function lectures({ dep, lot: nomDuLot }: LotDepartemental, fichier: string | un
     let pos = null
     let source: string | undefined
     if (l.adresse !== null) {
-      const g = geocoder({ q: l.adresse })
+      const g = await geocoder({ q: l.adresse })
       pos = positionDuGeocodeur(g.reponse, dep, l.c, 'address')
       source = g.url
     }
     if (pos === null) {
-      const g = geocoder({ q: l.c, type: 'municipality' })
+      const g = await geocoder({ q: l.c, type: 'municipality' })
       pos = positionDuGeocodeur(g.reponse, dep, l.c, 'commune')
       // Le centre IGN cite sa requête (S269) : `controler` le relit.
       source = g.url
@@ -274,7 +273,7 @@ if (cible === null || (commande === 'candidats' && cible.id !== cible.dep)) {
 }
 if (commande === 'candidats') await candidats(cible.dep)
 else if (commande === 'assembler') assembler(cible)
-else if (commande === 'lectures') lectures(cible, args.at(2))
+else if (commande === 'lectures') await lectures(cible, args.at(2))
 else {
   console.error(`commande inconnue : ${commande ?? ''}`)
   process.exit(2)

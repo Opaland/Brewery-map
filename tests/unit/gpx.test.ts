@@ -43,6 +43,8 @@ describe('S407 (#376) : la tournée en GPX', () => {
     expect(desc(b('A', 45, 4, { coordPrecision: 'commune' }))).toBe('1 rue du Test, 69000 Ville. Attention : ce point est approximatif, parfois à plusieurs kilomètres de la brasserie.')
     expect(desc(b('A', 45, 4, { coordPrecision: 'osm' }))).toBe('1 rue du Test, 69000 Ville. Point placé sur OpenStreetMap, non vérifié sur place.')
     expect(desc(b('A', 45, 4, { addr: '' }))).toBe('Ville (69)')
+    // Lu hors de l'application : la commune y est toujours (S788, #603).
+    expect(desc(b('A', 45, 4, { addr: '5 rue du Cerf' }))).toBe('5 rue du Cerf, Ville')
     // Une adresse qui finit par un point n'en prend pas un second.
     expect(desc(b('A', 45, 4, { addr: 'Z.A. du Test, Ville.', coordPrecision: 'osm' }))).toBe('Z.A. du Test, Ville. Point placé sur OpenStreetMap, non vérifié sur place.')
   })

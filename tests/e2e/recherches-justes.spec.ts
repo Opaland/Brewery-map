@@ -133,7 +133,8 @@ test('CA4 : avant l’arrivée de toutes les fiches, le type reste', async ({ pa
     await attente
     await route.continue()
   })
-  await page.goto('/')
+  // « commit » : WebKit n'émet pas `load` tant que le test retient ce fichier (#595).
+  await page.goto('/', { waitUntil: 'commit' })
   await ouvrirFiltres(page)
   await page.getByTestId('type').selectOption('ipa')
   await chercher(page, 'Finistère')
