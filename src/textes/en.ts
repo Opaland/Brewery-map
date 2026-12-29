@@ -267,6 +267,7 @@ export const EN: Readonly<Record<string, string>> = {
   "{n} départements.": "{n} departments.",
   "« Sous réserve » ne s’affiche plus quand la remarque ne fait que nommer le bar ou la boutique.": "“Subject to the note” no longer shows when the note only names the bar or the shop.",
   "1 brasserie de plus en Corrèze, d’après son site.": "1 more brewery in Corrèze, from its own website.",
+  'Sur téléphone, « Quand ? » se choisit aussi sur l’écran de la carte.': 'On a phone, “When?” can now be chosen on the map screen too.',
   "Un nouveau logo, et « English » en haut de l’écran pour lire l’application en anglais.": "A new logo, and an “English” button at the top of the screen to read the app in English.",
   "Un seul champ « Où ? Quoi ? » : une ville, un département ou une brasserie.": "A single “Where? What?” field: a town, a département or a brewery.",
   "{n} brasserie proposée.": "{n} brewery suggested.",

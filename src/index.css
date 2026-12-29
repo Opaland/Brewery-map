@@ -1277,6 +1277,10 @@ input[type='search']::-webkit-search-cancel-button {
      (432 px) débordait du cadre et passait sous le compte. */
   min-height: calc(100dvh - var(--hauteur-ecrans, 0px) - var(--hauteur-compte, 0px) - 6.5rem);
 }
+/* « Quand ? » sur la carte (S779) : une rangée, le choix prend ce qui reste ;
+   à 200 % de texte, il passe dessous. */
+.moment-carte { display: flex; flex-flow: row wrap; align-items: center; gap: var(--espace-2) var(--espace-4); margin: 0 0 var(--espace-2); }
+.moment-carte select { flex: 1 1 8rem; }
 /* 12.5rem (200 px) au moins de carte, au jugé (§2) : à 320 × 568, 260 px
    poussaient la légende sous le compte. En rem : à 200 % de texte, l'aperçu
    d'une brasserie n'avait plus la place d'être lu. */
