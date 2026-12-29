@@ -33,6 +33,7 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 
 #### Nouveauté bug
 
+- Une fiche ouverte depuis « Mon carnet » arrive sans animation : le retour au carnet, sur ordinateur, pouvait finir à côté de son titre (#525).
 - S775 : en couleurs forcées, le raccourci actif, son contour au clavier et l'écran montré se distinguent (#367).
 - S773 : « st etienne 42 » ou « Lyon 69003 » montrent les brasseries de la commune, au lieu d'une liste vide (#578).
 - S772 : « st etienne » se cherche comme « saint etienne » (#586) ; un type de bière sans résultat dans le département tapé, ou choisi à l'accueil, est retiré, et l'écran le dit (#577) ; le bloc du départ suit la couche OpenStreetMap (#585) ; la liste des favoris cachés finit en anglais (#584).

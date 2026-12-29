@@ -569,3 +569,4 @@ Des cartes de décision dans le projet ; les libellés sont ceux qu'il a choisis
 | #340, le logo parmi trois pistes (chope, houblon, épingle) ? | « A, la chope » | S778 |
 | #525, « Quand ? » sur l'écran de la carte, au téléphone ? | « Oui, sur la carte » | S779 |
 | #61, dire qu'une brasserie fait à manger ? | « Oui, dans la fiche seule » : « Cuisine sur place » quand son site le dit, avec sa source ; rien sinon, et pas de filtre | S780, puis des lots |
+| #525, dater un favori dans « Mon carnet » ? | « Non, laisser sans date » | rien à faire |
