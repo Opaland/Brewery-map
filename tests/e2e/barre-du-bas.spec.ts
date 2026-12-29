@@ -597,11 +597,14 @@ test('CA4 : une fiche ouverte depuis le carnet arrive sans animation, qui durait
   await page.evaluate(() => {
     const vus: string[] = []
     Object.assign(window, { arrivees: vus })
-    const avant = Element.prototype.scrollIntoView
-    Element.prototype.scrollIntoView = function (o) {
-      if (this.matches('li.ouverte')) vus.push(typeof o === 'object' ? (o.behavior ?? 'auto') : 'auto')
-      avant.call(this, o)
-    }
+    const { scrollIntoView: defiler } = Element.prototype as unknown as { scrollIntoView: (o?: boolean | ScrollIntoViewOptions) => void }
+    Element.prototype.scrollIntoView = new Proxy(defiler, {
+      apply(avant, cible: Element, args: [(boolean | ScrollIntoViewOptions)?]) {
+        const [o] = args
+        if (cible.matches('li.ouverte')) vus.push(typeof o === 'object' ? (o.behavior ?? 'auto') : 'auto')
+        Reflect.apply(avant, cible, args)
+      },
+    })
   })
   await page.getByTestId('carnet-voir').click()
   await expect(page.getByTestId('fiche')).toBeVisible()
