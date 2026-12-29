@@ -117,7 +117,9 @@ function EffacerAvecAccord({
   const [montreVu, setMontreVu] = useState(montre)
   if (montreVu !== montre) {
     setMontreVu(montre)
-    setConfirmer(false)
+    // En partant seulement : le dépli s'annonce après coup, et un toucher rapide
+    // perdait sa question.
+    if (!montre) setConfirmer(false)
   }
   const boutonEffacer = useRef<HTMLButtonElement>(null)
   const boutonAnnuler = useRef<HTMLButtonElement>(null)

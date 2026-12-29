@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { cleanup, render, screen, waitFor } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { createRef, useState } from 'react'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
@@ -82,4 +82,18 @@ it('CA9 : un navigateur qui ne garde rien ne promet pas de reprendre une sauvega
   render(<Ecran disparues={[]} stockage={false} />)
   expect(screen.getByTestId('carnet-vide')).toBeTruthy()
   expect(screen.queryByTestId('carnet-reprise')).toBeNull()
+})
+
+it('un toucher juste après le dépli garde la question ; replier la retire', () => {
+  render(<Ecran />)
+  // Le navigateur n'émet `toggle` qu'après coup : le toucher peut le devancer
+  // (vu en CI le 29/12, la question disparaissait).
+  const repli = screen.getByTestId('tout-effacer').closest('details') as HTMLDetailsElement
+  repli.open = true
+  fireEvent.click(screen.getByTestId('tout-effacer'))
+  fireEvent(repli, new Event('toggle'))
+  expect(screen.queryByTestId('annuler-effacer')).not.toBeNull()
+  repli.open = false
+  fireEvent(repli, new Event('toggle'))
+  expect(screen.queryByTestId('annuler-effacer')).toBeNull()
 })
