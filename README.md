@@ -21,8 +21,10 @@ consultable hors connexion.
   affichées « À confirmer », sur une liste et une carte.
 - **Partir de n'importe où** : « Autour de moi », ou une commune tapée parmi
   les 34 968 communes de France ; les distances se comptent depuis là.
+- **Un seul champ « Où ? Quoi ? »** : une commune, un département (nom ou
+  numéro) ou une brasserie.
 - **Filtrer** par distance, par ce qu'on peut y faire, par type de bière ;
-  chercher une brasserie par son nom, à toute distance.
+  un nom cherché l'est à toute distance.
 - **Une fiche par brasserie** : ce que dit la source et avec quelle
   confiance, l'adresse, « Y aller » (Google Maps, Waze, Plans d'Apple ou autre
   application, selon l'appareil), et ce qui n'est pas connu, dit tel quel.
@@ -48,7 +50,7 @@ télémétrie. La position sert à calculer les distances dans le navigateur, et
 ce site ne l'envoie à personne. Ce qui part sur le réseau : les images de la
 carte (OpenStreetMap voit la zone affichée), et la liste des communes de la
 région du point de départ (de toute la France avec « Autour de moi », tant qu'aucun départ n'est
-choisi ou quand une recherche ne trouve rien),
+choisi ou quand une recherche va plus loin que cette région),
 demandée à ce site (GitHub Pages, qui voit l'adresse IP comme tout site). Ouverte,
 l'application redemande de temps en temps à ce site s'il y a une nouvelle
 version. Le détail est dans

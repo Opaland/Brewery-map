@@ -28,7 +28,8 @@ for (const largeur of [360, 390, 1280]) {
     if (nom === null || bouton === null) throw new Error('rangée absente')
     expect(nom.x + nom.width).toBeLessThanOrEqual(bouton.x)
     // Dans le cadre, pas posé sur son bord : Safari l'y mettait (S628).
-    expect(nom.y).toBeGreaterThan((boite?.y ?? Infinity) + 2)
+    // Le cadre est la carte, qui porte aussi le champ « Où ? Quoi ? » (S765).
+    expect(nom.y).toBeGreaterThan(((await page.locator('.depart').filter({ has: bloc }).boundingBox())?.y ?? Infinity) + 2)
     expect(Math.abs(nom.y + nom.height / 2 - bouton.y - bouton.height / 2)).toBeLessThanOrEqual(4)
     expect(bouton.height).toBeGreaterThanOrEqual(44)
   })
@@ -60,7 +61,7 @@ test('CA3 : « Changer » déplie la phrase, « Autour de moi », la commune et 
   await expect(changer).toHaveAttribute('aria-expanded', 'true')
   await expect(changer).toBeFocused()
   const hauts: number[] = []
-  for (const id of ['depart-vie-privee', 'autour-de-moi', 'commune-depart', 'autre-depart']) {
+  for (const id of ['depart-vie-privee', 'autour-de-moi', 'recherche', 'autre-depart']) {
     await expect(page.getByTestId(id)).toBeVisible()
     hauts.push((await page.getByTestId(id).boundingBox())?.y ?? -1)
   }
@@ -73,7 +74,7 @@ test('CA3 : « Changer » déplie la phrase, « Autour de moi », la commune et 
 test('CA4 : une commune choisie replie le bloc, le focus sur « Changer »', async ({ page }) => {
   await page.goto('/')
   await page.getByTestId('changer-depart').click()
-  await page.getByTestId('commune-depart').fill('Lyon')
+  await page.getByTestId('recherche').fill('Lyon')
   await page.getByRole('option', { name: 'Lyon (69)', exact: true }).click()
   await expect(page.getByTestId('depart').locator('.groupe-titre')).toHaveText('Point de départ : Lyon (69)')
   await expect(page.getByTestId('depart-choix')).toBeHidden()
@@ -107,7 +108,7 @@ test('CA5 : localisation refusée, le bloc reste déplié avec son message', asy
   await page.getByTestId('changer-depart').click()
   await page.getByTestId('autour-de-moi').click()
   await expect(page.getByTestId('localisation-erreur')).toBeVisible()
-  await expect(page.getByTestId('commune-depart')).toBeVisible()
+  await expect(page.getByTestId('recherche')).toBeVisible()
   await expect(page.getByTestId('autour-de-moi')).toBeEnabled()
 })
 

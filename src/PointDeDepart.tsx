@@ -1,9 +1,8 @@
 import { ouvrirAide } from './ouvrirAide'
 import { t } from './i18n'
-import { useCallback, useEffect, useRef, useState } from 'react'
-import { ChoixCommune } from './ChoixCommune'
+import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 import { communeLaPlusProche } from './core/communes'
-import { libelleOrigine, ORIGINE_DEFAUT, sansDepart, type Origine, origineDeCommuneFrance } from './core/origine'
+import { libelleOrigine, ORIGINE_DEFAUT, sansDepart, type Origine } from './core/origine'
 import { communesDeFrance } from './communesFrance'
 import { avertissementPrecision, localiser } from './localisation'
 
@@ -25,8 +24,8 @@ interface Props {
    * c'est son geste. Sans lui, rien n'était demandé (revue adverse S46).
    */
   demander?: boolean
-  /** Une commune tapée dans la recherche, proposée comme départ (S295). */
-  suggestion?: { texte: string; n: number } | undefined
+  /** Le champ unique « Où ? Quoi ? » (S765), avec « Autour de moi » à côté quand on choisit son départ. */
+  champ: (bouton: ReactNode) => ReactNode
   /** La réserve sur la position, pour qui la redit ailleurs : le carnet (S726). */
   onPrecision?: (precision: string | null) => void
 }
@@ -40,7 +39,7 @@ interface Props {
  * distances **dans le téléphone** et n'est envoyée nulle part ; ce qui part
  * sur le réseau est dit tel quel (les images de la carte).
  */
-export function PointDeDepart({ origine, onChange, departement, relocaliser = false, demander = false, suggestion, onPrecision }: Props) {
+export function PointDeDepart({ origine, onChange, departement, relocaliser = false, demander = false, champ, onPrecision }: Props) {
   const [message, setMessage] = useState<string | null>(null)
   const [precision, setPrecision] = useState<string | null>(null)
   useEffect(() => {
@@ -51,28 +50,21 @@ export function PointDeDepart({ origine, onChange, departement, relocaliser = fa
   // Un départ choisi tient sur une ligne (S642) : son nom et « Changer ». Les
   // façons d'en changer se déplient ; elles repoussaient la liste (S401, #341).
   const [deplie, setDeplie] = useState(false)
-  // Une commune proposée depuis la recherche (S295) ouvre le champ dans le
-  // même rendu : le champ y prend le focus, il ne peut pas être caché à ce
-  // moment-là. Refermer note le numéro de la dernière proposition vue.
-  const [propositionVue, setPropositionVue] = useState(0)
   const rienChoisi = sansDepart(origine)
   // Sans départ (S488), tout est ouvert d'office : il n'y a pas de liste à
   // garder dans le premier écran, et un toucher de moins.
   // Sauf dans un département (S671) : il y a une liste, et le bloc la
   // repoussait à 559 px sur 844.
   const uneLigne = !rienChoisi || departement !== undefined
-  const ouverte = !uneLigne || deplie || (suggestion !== undefined && suggestion.n > propositionVue)
-  const derniereSuggestion = useRef(0)
-  useEffect(() => {
-    derniereSuggestion.current = suggestion?.n ?? 0
-  }, [suggestion])
+  const ouverte = !uneLigne || deplie
   const replier = useCallback(() => {
     setDeplie(false)
-    setPropositionVue(derniereSuggestion.current)
     // Replié, le message n'a plus de sens : il revenait au bloc suivant (S671).
     setMessage(null)
   }, [])
   const boutonChanger = useRef<HTMLButtonElement>(null)
+  // Hors du groupe depuis S765 : il se compte à part pour le retour du focus.
+  const boutonAutour = useRef<HTMLButtonElement>(null)
   // Le focus après un geste qui change le bloc (S488) : « Changer » n'existe
   // qu'une fois le départ choisi, et « Effacer ce départ » disparaît avec lui.
   // Posé après le rendu qui suit le geste.
@@ -149,7 +141,7 @@ export function PointDeDepart({ origine, onChange, departement, relocaliser = fa
         // Le bouton touché disparaît avec le bloc déplié : le focus passe à
         // « Changer », sauf si la personne est partie ailleurs entre-temps.
         const actif = document.activeElement
-        if (parGeste && (actif === null || actif === document.body || bloc.current?.contains(actif) === true)) focusApres.current = 'changer'
+        if (parGeste && (actif === null || actif === document.body || actif === boutonAutour.current || bloc.current?.contains(actif) === true)) focusApres.current = 'changer'
         replier()
         poser({ type: 'position', point }, parGeste && departementVu.current === departementAuGeste)
         // « Près de … » : la commune la plus proche, calculée ici. Le fichier
@@ -215,113 +207,102 @@ export function PointDeDepart({ origine, onChange, departement, relocaliser = fa
   }, [relocaliser, autourDeMoi])
 
   return (
-    // Focalisable par le code seulement : le focus y vient quand l'écran
-    // redevient « Par où commencer ? » ; sa légende est alors lue.
-    <div role="group" aria-labelledby="depart-titre" className={uneLigne ? 'depart depart-choisi' : 'depart depart-a-choisir'} data-testid="depart" ref={bloc} tabIndex={-1}>
-      <p id="depart-titre" className="groupe-titre">
-        {!uneLigne ? t('Par où commencer ?') : rienChoisi ? t('Aucun point de départ') : t('Point de départ : {origine}', { origine: libelleOrigine(origine) }).replace(' :', '\u00a0:')}
-      </p>
-      {uneLigne && (
-        <div className="depart-actions depart-changer">
-          <button
-            type="button"
-            ref={boutonChanger}
-            aria-expanded={ouverte}
-            aria-controls="depart-choix"
-            aria-label={rienChoisi ? t('Choisir un point de départ') : t('Changer le point de départ')}
-            onClick={() => {
-              if (ouverte) replier()
-              else setDeplie(true)
-            }}
-            data-testid="changer-depart"
-          >
-            {rienChoisi ? t('Choisir') : t('Changer')}
-          </button>
-        </div>
-      )}
-      <div id="depart-choix" className="depart-choix" hidden={!ouverte} data-testid="depart-choix">
-        {rienChoisi && reprendre && (
-          <p className="champ-aide" data-testid="depart-reprendre">
-            {t('La dernière fois, vous partiez de votre position : touchez « Autour de moi » pour la reprendre.')}
-          </p>
-        )}
-        {/*
-          Avant le bouton, pour être lu avant le geste (revue Léa S8). Exact sur
-          ce qui part : pas les coordonnées, mais les images de la carte, qui
-          désignent la zone où l'on est (revue code S8 : à quelques kilomètres
-          près, zoom 14 au plus).
-        */}
-        {/* La phrase dit l'essentiel avant le bouton ; le détail est dans
-            l'aide, seul endroit où il s'écrit (S640). */}
-        <p className="champ-aide depart-vie-privee" data-testid="depart-vie-privee">
-          {t('Votre position reste dans cet appareil.')}{' '}
-          <button
-            type="button"
-            className="lien-bouton"
-            onClick={() => {
-              ouvrirAide('vie-privee')
-            }}
-            data-testid="voir-vie-privee"
-          >
-            {t('Voir ce qui part sur le réseau')}
-          </button>
+    <div className={uneLigne ? 'depart' : 'depart depart-a-choisir'}>
+      {/* Focalisable par le code seulement : le focus y vient quand l'écran
+          redevient « Par où commencer ? » ; sa légende est alors lue. Le champ
+          « Où ? Quoi ? » est hors de ce groupe : il ne cherche pas qu'un départ. */}
+      <div role="group" aria-labelledby="depart-titre" className={uneLigne ? 'depart-tete depart-choisi' : 'depart-tete'} data-testid="depart" ref={bloc} tabIndex={-1}>
+        <p id="depart-titre" className="groupe-titre">
+          {!uneLigne ? t('Par où commencer ?') : rienChoisi ? t('Aucun point de départ') : t('Point de départ : {origine}', { origine: libelleOrigine(origine) }).replace(' :', '\u00a0:')}
         </p>
-        <div className="depart-actions">
-          <button
-            type="button"
-            className="bouton-principal"
-            onClick={() => {
-              autourDeMoi(true)
-            }}
-            disabled={enCours}
-            data-testid="autour-de-moi"
-          >
-            {enCours ? t('Localisation…') : t('Autour de moi')}
-          </button>
-        </div>
-        {message !== null && (
-          <p className="champ-aide" role="alert" data-testid="localisation-erreur">
-            {message}
-          </p>
-        )}
-        {/* Remonté à chaque nouveau départ : rien de l'ancien ne sert pendant
-            le chargement du nouveau (revue code S21). */}
-        <div data-testid="depart-commune">
-          <ChoixCommune
-            key={`${String(origine.point.lat)},${String(origine.point.lon)}`}
-            depuis={origine.point}
-            depuisPosition={origine.type === 'position'}
-            sansDepart={rienChoisi}
-            suggestion={suggestion}
-            onChoisir={(c) => {
-              changer(origineDeCommuneFrance(c))
-              // Le bloc se replie ; le focus revient au bouton qui l'ouvre,
-              // plutôt que de tomber en haut de la page.
-              replier()
-              focusApres.current = 'changer'
-            }}
-          />
-        </div>
-        {/* S488 : « Revenir à Brignais » ramenait à un départ que personne
-            n'avait choisi. Ce bouton oublie le départ : l'écran redevient
-            « Par où commencer ? ». Écarté : « Choisir un autre départ », trop
-            près de « Changer ». */}
-        {!rienChoisi && (
-          <div className="depart-actions">
+        {uneLigne && (
+          <div className="depart-actions depart-changer">
             <button
               type="button"
+              ref={boutonChanger}
+              aria-expanded={ouverte}
+              aria-controls="depart-choix depart-effacer"
+              aria-label={rienChoisi ? t('Choisir un point de départ') : t('Changer le point de départ')}
               onClick={() => {
-                focusApres.current = 'bloc'
-                setDeplie(false)
-                changer(ORIGINE_DEFAUT)
+                if (ouverte) replier()
+                else setDeplie(true)
               }}
-              data-testid="autre-depart"
+              data-testid="changer-depart"
             >
-              {t('Effacer ce départ')}
+              {rienChoisi ? t('Choisir') : t('Changer')}
             </button>
           </div>
         )}
+        <div id="depart-choix" className="depart-choix" hidden={!ouverte} data-testid="depart-choix">
+          {rienChoisi && reprendre && (
+            <p className="champ-aide" data-testid="depart-reprendre">
+              {t('La dernière fois, vous partiez de votre position : touchez « Autour de moi » pour la reprendre.')}
+            </p>
+          )}
+          {/*
+            Avant le bouton, pour être lu avant le geste (revue Léa S8). Exact sur
+            ce qui part : pas les coordonnées, mais les images de la carte, qui
+            désignent la zone où l'on est (revue code S8 : à quelques kilomètres
+            près, zoom 14 au plus).
+          */}
+          {/* La phrase dit l'essentiel avant le bouton ; le détail est dans
+              l'aide, seul endroit où il s'écrit (S640). */}
+          <p className="champ-aide depart-vie-privee" data-testid="depart-vie-privee">
+            {t('Votre position reste dans cet appareil.')}{' '}
+            <button
+              type="button"
+              className="lien-bouton"
+              onClick={() => {
+                ouvrirAide('vie-privee')
+              }}
+              data-testid="voir-vie-privee"
+            >
+              {t('Voir ce qui part sur le réseau')}
+            </button>
+          </p>
+        </div>
       </div>
+      {champ(
+        // Replié, il reste dans la page, caché : le champ n'en bouge pas.
+          <div className="depart-actions" hidden={!ouverte}>
+            <button
+              type="button"
+              ref={boutonAutour}
+              className="bouton-principal"
+              onClick={() => {
+                autourDeMoi(true)
+              }}
+              disabled={enCours}
+              data-testid="autour-de-moi"
+            >
+              {enCours ? t('Localisation…') : t('Autour de moi')}
+            </button>
+          </div>,
+      )}
+      {/* S488 : « Revenir à Brignais » ramenait à un départ que personne
+          n'avait choisi. Ce bouton oublie le départ : l'écran redevient
+          « Par où commencer ? ». Écarté : « Choisir un autre départ », trop
+          près de « Changer ». */}
+      {!rienChoisi && (
+        <div id="depart-effacer" className="depart-actions" hidden={!ouverte}>
+          <button
+            type="button"
+            onClick={() => {
+              focusApres.current = 'bloc'
+              setDeplie(false)
+              changer(ORIGINE_DEFAUT)
+            }}
+            data-testid="autre-depart"
+          >
+            {t('Effacer ce départ')}
+          </button>
+        </div>
+      )}
+      {message !== null && ouverte && (
+        <p className="champ-aide" role="alert" data-testid="localisation-erreur">
+          {message}
+        </p>
+      )}
       {precision !== null && origine.type === 'position' && (
         <p className="champ-aide" role="status" data-testid="localisation-precision">
           {precision}

@@ -23,6 +23,7 @@ export interface Nouveaute {
 
 /** Les plus récentes d'abord. */
 export const NOUVEAUTES: readonly Nouveaute[] = [
+  { date: '2026-12-29', texte: 'Un seul champ « Où ? Quoi ? » : une ville, un département ou une brasserie.' },
   { date: '2026-12-28', texte: 'La fiche dit la boutique quand le bar est fermé ; les jours fériés sont annoncés au-dessus des lieux ouverts.' },
   { date: '2026-12-28', texte: 'Quand le numéro vient d’un office de tourisme et non de la brasserie, la fiche le dit (27 fiches).' },
   { date: '2026-12-28', texte: '3 brasseries de plus en Charente-Maritime, d’après leur site ou l’office de tourisme.' },

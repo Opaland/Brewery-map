@@ -29,7 +29,7 @@ test('première visite : « Par où commencer ? » seul, sans liste, carte ni co
   await page.goto('/')
   await attendreSuite(page)
   await expect(page.getByTestId('depart').locator('.groupe-titre')).toHaveText('Par où commencer ?')
-  for (const id of ['autour-de-moi', 'commune-depart', 'departement', 'recherche', 'partir-de-brignais']) {
+  for (const id of ['autour-de-moi', 'recherche', 'departement', 'partir-de-brignais']) {
     await expect.poll(() => peint(page.getByTestId(id)), id).toBe(true)
   }
   await expect(page.getByTestId('partir-de-brignais')).toHaveText('Partir de Brignais (69)')
@@ -175,7 +175,7 @@ test('« Effacer ce départ » ramène à « Par où commencer ? », le focus su
 
 test('une commune choisie depuis « Par où commencer ? » : la liste, le focus sur « Changer »', async ({ page }) => {
   await page.goto('/')
-  await page.getByTestId('commune-depart').fill('Lille')
+  await page.getByTestId('recherche').fill('Lille')
   await page.getByRole('option', { name: 'Lille (59)', exact: true }).click()
   await expect(page.getByTestId('depart').locator('.groupe-titre')).toHaveText('Point de départ : Lille (59)')
   await expect(page.getByTestId('compte')).toContainText('km de Lille (59)')

@@ -56,7 +56,7 @@ test('le statut des communes ne dit pas « à moins de 100 km » de communes plu
   // Un départ choisi : sans lui, la recherche lit toute la France (S433).
   await choisirCommune(page, 'brignais', 'Brignais (69)')
   await ouvrirDepart(page)
-  await page.getByTestId('commune-depart').fill('villefranche')
+  await page.getByTestId('recherche').fill('villefranche')
   await expect(page.getByRole('option', { name: "Villefranche-d'Allier (03)" })).toBeVisible()
   await expect(page.getByTestId('commune-statut')).toContainText('dans les départements à moins de 100 km')
 })
@@ -131,7 +131,7 @@ test.describe('le compte collant ne cache aucun focus (WCAG 2.4.11, revue advers
 test('à 320 px, l’option active des communes est peinte, pas sous le compte (revue adverse)', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 568 })
   await ouvrirDepart(page)
-  const champ = page.getByTestId('commune-depart')
+  const champ = page.getByTestId('recherche')
   await champ.fill('lyon')
   await expect(page.getByRole('option').nth(1)).toBeAttached()
   const peinte = () =>

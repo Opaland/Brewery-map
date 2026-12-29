@@ -1,0 +1,107 @@
+import { abregee, chercherCommunes, exactDAbord, nomExact, type CommuneFrance, type CommuneIndexee } from './communes'
+import { departementTape, NOMS_DEPARTEMENTS } from './departements'
+import type { Point } from './distance'
+import { motsCherches, normaliser, repondAuxMots } from './recherche'
+
+/**
+ * Ce que propose le champ unique « Où ? Quoi ? » (S765, #344) : des
+ * communes, des départements, des brasseries. Chargé à la première frappe :
+ * le premier écran n'en a pas besoin (`tests/e2e/poids.spec.ts`).
+ */
+export type Proposition = { exact: boolean } & (
+  | { genre: 'commune'; commune: CommuneFrance }
+  | { genre: 'departement'; code: string }
+  | { genre: 'brasserie'; nom: string; lieu: string }
+)
+
+export interface GroupePropose {
+  genre: Proposition['genre']
+  options: Proposition[]
+}
+
+/** Au plus, par groupe : seuils de présentation (§2), la liste doit rester sous les yeux. */
+const MAX = { commune: 6, departement: 3, brasserie: 4 } as const
+
+/**
+ * Les communes qui répondent, dans l'ordre de l'ancien champ de la commune
+ * (S21, S390, S433, S727) : près du départ, puis toute la France si elle est
+ * là ; le nom exact d'abord.
+ */
+export function chercherPourLeChamp({
+  texte,
+  proches,
+  toutes,
+  depuis,
+  sansDepart,
+}: {
+  texte: string
+  proches: readonly CommuneIndexee[]
+  /** Toute la France, quand on l'a demandée en plus des proches. */
+  toutes: readonly CommuneIndexee[] | null
+  depuis?: Point
+  sansDepart: boolean
+}): { communes: CommuneFrance[]; pres: number; procheExacte: boolean; composee: boolean } {
+  const pres = chercherCommunes(proches, texte, 8, sansDepart ? undefined : depuis)
+  // « Aix » : Aix-en-Provence avant Aix (19). Seulement avec le fichier
+  // entier, rangé par population, donc sans départ (S727, #478).
+  const composee = sansDepart ? abregee(proches, texte) : undefined
+  let communes: CommuneFrance[]
+  if (composee !== undefined) communes = [composee, ...exactDAbord(pres, texte).filter((c) => c !== composee)]
+  else if (toutes === null) communes = exactDAbord(pres, texte)
+  else {
+    const deja = new Set(pres.map((c) => `${c[0]}|${c[1]}`))
+    const loin = chercherCommunes(toutes, texte, 8).filter((c) => !deja.has(`${c[0]}|${c[1]}`))
+    communes = exactDAbord([...pres, ...loin], texte)
+  }
+  return { communes: communes.slice(0, 8), pres: pres.length, procheExacte: pres.some((c) => nomExact(c, texte)), composee: composee !== undefined }
+}
+
+/** Le département nommé ou numéroté en entier, puis, dès trois lettres, ceux dont le nom commence ainsi. */
+function departements(texte: string, codes: Iterable<string>): Proposition[] {
+  const liste = [...codes].sort()
+  const exact = departementTape(texte, liste)
+  const debut = normaliser(texte)
+  const commencent = debut.length < 3 ? [] : liste.filter((c) => c !== exact && normaliser(NOMS_DEPARTEMENTS[c] ?? '').startsWith(debut))
+  return [...(exact === undefined ? [] : [exact]), ...commencent].map((code) => ({ genre: 'departement', code, exact: code === exact }))
+}
+
+/** Les brasseries de la liste dont le **nom** répond : l'exacte, puis celles qui commencent ainsi, puis les autres. */
+function brasseries(texte: string, liste: readonly { n: string; c: string; d: string }[]): Proposition[] {
+  const mots = motsCherches(texte)
+  if (mots.length === 0) return []
+  const tape = normaliser(texte)
+  const rang = (nom: string) => {
+    const n = normaliser(nom)
+    return n === tape ? 0 : n.startsWith(tape) ? 1 : 2
+  }
+  return liste
+    .filter((b) => repondAuxMots({ n: b.n, c: '' }, mots))
+    .map((b) => ({ b, r: rang(b.n) }))
+    .sort((a, b) => a.r - b.r)
+    .map(({ b, r }) => ({ genre: 'brasserie', nom: b.n, lieu: `${b.c} (${b.d})`, exact: r === 0 }))
+}
+
+/**
+ * Les groupes à montrer. Un groupe dont la première option porte exactement
+ * ce qui est tapé passe devant : « Gers » est d'abord le département, pas
+ * Gerstheim. À égalité, communes, départements, brasseries.
+ */
+export function proposer(entree: {
+  texte: string
+  communes: readonly CommuneFrance[]
+  departements: Iterable<string>
+  departementChoisi?: string
+  /** La liste affichée : on ne propose pas un nom qu'elle ne montrerait pas. */
+  brasseries: readonly { n: string; c: string; d: string }[]
+}): GroupePropose[] {
+  const { texte } = entree
+  if (texte.trim().length < 2) return []
+  const tous: GroupePropose[] = [
+    { genre: 'commune', options: entree.communes.map((commune) => ({ genre: 'commune', commune, exact: nomExact(commune, texte) })) },
+    { genre: 'departement', options: departements(texte, entree.departements).filter((o) => o.genre !== 'departement' || o.code !== entree.departementChoisi) },
+    { genre: 'brasserie', options: brasseries(texte, entree.brasseries) },
+  ]
+  const groupes = tous.map((g) => ({ ...g, options: g.options.slice(0, MAX[g.genre]) })).filter((g) => g.options.length > 0)
+  const rang = (g: GroupePropose) => (g.options[0]?.exact === true ? 0 : 1)
+  return groupes.sort((a, b) => rang(a) - rang(b))
+}

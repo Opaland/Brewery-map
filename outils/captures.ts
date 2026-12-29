@@ -103,7 +103,7 @@ async function parcours(navigateur: Browser): Promise<void> {
   await page.evaluate(() => document.fonts.ready)
   const vide = ((Date.now() - ouverture) / 1000 + 0.2).toFixed(2)
   await page.waitForTimeout(800)
-  const champ = page.getByTestId('commune-depart')
+  const champ = page.getByTestId('recherche')
   await champ.scrollIntoViewIfNeeded()
   await champ.pressSequentially('villefranche', { delay: 90 })
   await page.waitForTimeout(700)

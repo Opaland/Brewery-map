@@ -36,9 +36,10 @@ test.describe('sans départ choisi (S488)', () => {
     // Sans départ choisi, « paris » se cherche dans toute la France (S433).
     await choisirCommune(page, 'paris', 'Paris (75)')
     await ouvrirDepart(page)
-    await page.getByTestId('commune-depart').pressSequentially('lyon', { delay: 40 })
+    // « lyo » : un nom de ville entier se cherche partout tout seul (S765).
+    await page.getByTestId('recherche').pressSequentially('lyo', { delay: 40 })
     const bouton = page.getByTestId('chercher-partout')
-    await expect(bouton).toHaveText('Chercher « lyon » dans toute la France')
+    await expect(bouton).toHaveText('Chercher « lyo » dans toute la France')
     await bouton.click()
     await expect(page.getByRole('option', { name: 'Lyon (69)', exact: true })).toBeVisible()
   })

@@ -48,7 +48,7 @@ accords, sans imposer sa revue (sa décision du 31/10, #209).
     textes des fiches quand l'interface est en anglais, S295).
   - La carte : `Carte` (MapLibre, chargée à l'approche par
     `CarteDifferee`).
-  - Le reste : `PointDeDepart`, `ChoixCommune`, `MesFavoris`,
+  - Le reste : `PointDeDepart`, `ChampOuQuoi`, `MesFavoris`,
     `FiltreType`, `Sauvegarde`, `Affichette`, `ImageTournee`, `Installer`,
     `MiseAJour` ; les crochets dans `crochets.ts`.
 - **`src/stockage.ts`** : IndexedDB (`mousse-de-poche`, magasin

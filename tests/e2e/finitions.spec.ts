@@ -9,18 +9,18 @@ test.beforeEach(async ({ page }) => {
 test('A20 : l’option active de la liste des communes se voit sans la couleur seule', async ({ page }) => {
   await page.goto('/')
   await ouvrirDepart(page)
-  await page.getByTestId('commune-depart').pressSequentially('lyo', { delay: 30 })
+  await page.getByTestId('recherche').pressSequentially('lyo', { delay: 30 })
   await expect(page.getByRole('option').nth(1)).toBeVisible()
-  await page.getByTestId('commune-depart').press('ArrowDown')
-  const active = page.locator('.choix-commune-liste li.active')
+  await page.getByTestId('recherche').press('ArrowDown')
+  const active = page.locator('.ou-quoi-option.active')
   await expect(active).toHaveCount(1)
   const style = (sel: string) =>
     page.locator(sel).first().evaluate((el) => {
       const s = getComputedStyle(el)
       return { bord: s.borderLeftWidth, graisse: s.fontWeight }
     })
-  const voisine = await style('.choix-commune-liste li:not(.active)')
-  const choisie = await style('.choix-commune-liste li.active')
+  const voisine = await style('.ou-quoi-option:not(.active)')
+  const choisie = await style('.ou-quoi-option.active')
   expect(choisie.bord).toBe('3px')
   expect(voisine.bord).toBe('0px')
   expect(Number(choisie.graisse)).toBeGreaterThan(Number(voisine.graisse))

@@ -6,7 +6,7 @@ import { BRIGNAIS } from '../../src/core/distance'
 import { brasseriesDepuisFichierOsm, type FichierOsm } from '../../src/core/osm-france'
 import { rechercher } from '../../src/core/recherche'
 import type { Brasserie } from '../../src/core/schema'
-import { ouvrirFiltres, sansTuiles, versLaCarte, versLaListe } from './reseau'
+import { ouvrirFiltres, sansTuiles, versLaCarte, versLaListe, fermerLaListe } from './reseau'
 
 const FICHIER = JSON.parse(readFileSync('data/breweries.json', 'utf8')) as Brasserie[]
 // Toute la France (S25) : la couche OpenStreetMap s'ajoute au fichier, par
@@ -267,6 +267,7 @@ test('S462 : un département tapé dans la recherche se propose, et se choisit e
   await sansTuiles(page)
   await page.goto('/')
   await page.getByTestId('recherche').fill('Ardèche')
+  await fermerLaListe(page)
   const bouton = page.getByTestId('voir-departement')
   await expect(bouton).toHaveText('Voir le département 07 · Ardèche')
   // Dans la région qui s'annonce (CA3), et peint (§1bis).
@@ -308,6 +309,7 @@ test.describe('sans départ choisi (S488)', () => {
     await sansTuiles(page)
     await page.goto('/')
     await page.getByTestId('recherche').fill('Paris')
+    await fermerLaListe(page)
     await expect(page.getByTestId('voir-departement')).toHaveText('Voir le département 75 · Paris')
     await expect(page.getByTestId('partir-de')).toBeVisible()
     await expect(page.locator('.proposition-depart .bouton-principal')).toHaveCount(1)

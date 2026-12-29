@@ -294,7 +294,7 @@ for (const largeur of [1000, 1280]) {
 test('S725 (CA1) : sur une fenêtre basse, les communes proposées tiennent dans le panneau des filtres, sous leur champ', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 560 })
   await page.getByTestId('changer-depart').click()
-  const champ = page.getByTestId('commune-depart')
+  const champ = page.getByTestId('recherche')
   // Un début de nom : rien n'est présélectionné, donc rien ne défilait.
   await champ.pressSequentially('vil')
   await expect(page.getByRole('option').nth(7)).toBeAttached()
@@ -302,8 +302,8 @@ test('S725 (CA1) : sur une fenêtre basse, les communes proposées tiennent dans
     .poll(() =>
       page.evaluate(() => {
         const p = document.querySelector('.filtres')?.getBoundingClientRect()
-        const l = document.querySelector('.choix-commune-liste')?.getBoundingClientRect()
-        const c = document.querySelector('[data-testid="commune-depart"]')
+        const l = document.querySelector('.ou-quoi-liste')?.getBoundingClientRect()
+        const c = document.querySelector('[data-testid="recherche"]')
         if (p === undefined || l === undefined || c === null) return 'absent'
         const r = c.getBoundingClientRect()
         return {
