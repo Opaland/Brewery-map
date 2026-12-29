@@ -4041,3 +4041,7 @@ Des possibilités nouvelles depuis la 1.0.3 : numéro mineur. Notes : `docs/rele
 ### S777, suite : le retour au carnet, sur ordinateur *(29/12)*
 
 La publication de S779 et S780 a buté sur le même test instable que S777 : après « retour », le titre du carnet n'était pas toujours à l'écran. Non reproduit ici en 64 essais (processeur bridé, couche OpenStreetMap retardée) ; la cause est donc déduite, pas vue : l'animation de la fiche, que S777 corrigeait à l'image suivante. Une fiche vue depuis le carnet arrive désormais sans animation. Sous Firefox, le test de la carte retenue lâche le fond au lieu d'attendre un délai par tuile.
+
+## S782 — Sur la carte, les brasseries ouvertes au moment choisi ressortent *(29/12, #525)*
+
+Cédric : « Oui, les autres pâlissent ». La carte reprend le groupe de la liste : « Ouvertes » garde sa couleur, le reste passe sur fond blanc, dessin et bord à la couleur. Un groupe de marqueurs est plein s'il contient une ouverte, et son nom dit combien. La légende explique le pâle quand il y en a.

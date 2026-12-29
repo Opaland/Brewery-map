@@ -129,10 +129,10 @@ function webglDisponible(): boolean {
 function versGeoJSON(resultats: readonly Resultat[]): FeatureCollection {
   return {
     type: 'FeatureCollection',
-    features: resultats.map(({ brasserie }) => ({
+    features: resultats.map(({ brasserie, groupe }) => ({
       type: 'Feature',
       geometry: { type: 'Point', coordinates: [brasserie.lon, brasserie.lat] },
-      properties: { nom: brasserie.n, cat: brasserie.cat, fermee: brasserie.fermee !== undefined },
+      properties: { nom: brasserie.n, cat: brasserie.cat, fermee: brasserie.fermee !== undefined, ouverte: groupe === 'ouvertes', pale: groupe !== undefined && groupe !== 'ouvertes' },
     })),
   }
 }
@@ -349,7 +349,18 @@ export default function Carte({
         let el: HTMLButtonElement
         if (typeof idGroupe === 'number') {
           const n = Number(p['point_count'])
-          el = bouton('marqueur marqueur-groupe', t('{n} brasseries ici, voir le détail', { n }), String(n))
+          const ouvertes = Number(p['ouvertes'])
+          const sansMoment = ouvertes === 0 && Number(p['pales']) === 0
+          el = bouton(
+            `marqueur marqueur-groupe${sansMoment || ouvertes > 0 ? '' : ' marqueur-pale'}`,
+            sansMoment
+              ? t('{n} brasseries ici, voir le détail', { n })
+              : ouvertes === 0
+                ? t('{n} brasseries ici, horaires inconnus ou à confirmer, voir le détail', { n })
+                : t('{n} brasseries ici, annoncées ouvertes à ce moment : {ouvertes}, voir le détail', { n, ouvertes }),
+            // Ouvertes sur total : plein, « 11 » se lisait « 11 ouvertes » (Hugo, S782).
+            ouvertes > 0 ? `${String(ouvertes)}/${String(n)}` : String(n),
+          )
           el.dataset['groupe'] = String(idGroupe)
           el.dataset['libelle'] = el.getAttribute('aria-label') ?? ''
           el.addEventListener('click', () => {
@@ -377,7 +388,10 @@ export default function Carte({
         } else {
           const nom = String(p['nom'])
           const cat = Number(p['cat']) as Categorie
-          el = bouton(`marqueur ${p['fermee'] === true ? 'cat-fermee' : `cat-${String(cat)}`}`, `${nom} — ${p['fermee'] === true ? t('Fermée') : t(CATEGORIES[cat])}`)
+          el = bouton(
+            `marqueur ${p['fermee'] === true ? 'cat-fermee' : `cat-${String(cat)}`}${p['pale'] === true ? ' marqueur-pale' : ''}`,
+            `${nom} — ${p['fermee'] === true ? t('Fermée') : t(CATEGORIES[cat])}${p['ouverte'] === true ? t(', annoncée ouverte à ce moment') : ''}`,
+          )
           el.append(picto(p['fermee'] === true ? 'fermee' : cat))
           el.dataset['nom'] = nom
           el.setAttribute('aria-pressed', String(choisie.current === nom))
@@ -470,6 +484,11 @@ export default function Carte({
         cluster: true,
         clusterRadius: 36,
         clusterMaxZoom: ZOOM_MAX,
+        // Un moment choisi (S782) : combien d'ouvertes, combien de pâles.
+        clusterProperties: {
+          ouvertes: ['+', ['case', ['get', 'ouverte'], 1, 0]],
+          pales: ['+', ['case', ['get', 'pale'], 1, 0]],
+        },
       })
       // Couche invisible : c'est elle que `queryRenderedFeatures` interroge.
       // Le dessin est fait en HTML.
@@ -716,12 +735,21 @@ export default function Carte({
         )}
         <li>
           <span className="pastille pastille-groupe" aria-hidden="true" />
-          {t('Plusieurs brasseries')}
+          {moment === undefined ? t('Plusieurs brasseries') : t('Plusieurs brasseries : ouvertes / total')}
         </li>
         <li>
           <span className="pastille pastille-depart" aria-hidden="true" />
           {t('Point de départ')}
         </li>
+        {/* S782 (#525, choix de Cédric du 29/12) : le pâle s'explique quand il y en a. */}
+        {resultats.some((r) => r.groupe !== undefined && r.groupe !== 'ouvertes') && (
+          <li data-testid="legende-pale">
+            <span className="pastille pastille-pale marqueur-pale cat-1" aria-hidden="true">
+              <Picto cat={1} />
+            </span>
+            {t('En pâle : horaires inconnus ou à confirmer')}
+          </li>
+        )}
       </ul>
       {fondAbsent && (
         <p className="carte-fond-absent" role="status" data-testid="fond-absent">

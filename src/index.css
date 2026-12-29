@@ -373,7 +373,11 @@ a { color: inherit; }
 }
 
 .marqueur-groupe {
-  width: 34px;
+  /* « 3/11 » s'élargit, « 11 » reste carré (S782). */
+  width: auto;
+  min-width: 34px;
+  padding: 0 var(--espace-2);
+  box-sizing: border-box;
   height: 34px;
   /* Un carré arrondi : un groupe se distingue d'une brasserie par la forme,
      pas par la seule teinte (1,62:1 avec « À confirmer », #471). */
@@ -382,6 +386,21 @@ a { color: inherit; }
   color: var(--texte-sur-groupe);
   font: 600 var(--taille-1) var(--font-sans);
 }
+
+/* Un moment choisi, pas annoncée ouverte (S782) : le dessin et le bord à la
+   couleur, sur fond blanc. Une opacité le rendait illisible sur les rues. */
+.marqueur.marqueur-pale { background: var(--fond-pale); border-color: var(--teinte); color: var(--teinte); }
+/* Pas en changeant --marqueur-bord : les anneaux clairs du choix et du focus
+   s'en servent, et devenaient sombres (revue adverse S782). */
+.marqueur-pale .picto { stroke: var(--teinte); }
+.marqueur-pale .picto-plein { fill: var(--teinte); }
+.marqueur-pale { --teinte: var(--groupe-fond); }
+.marqueur-pale.cat-0 { --teinte: var(--cat-0); }
+.marqueur-pale.cat-1 { --teinte: var(--cat-1); }
+.marqueur-pale.cat-2 { --teinte: var(--cat-2); }
+.marqueur-pale.cat-3 { --teinte: var(--cat-3); }
+.marqueur-pale.cat-4 { --teinte: var(--cat-4); }
+.marqueur-pale.cat-fermee { --teinte: var(--carte-encre); }
 
 /* Sans départ choisi (S488), le repère n'est pas peint. */
 .marqueur-origine[hidden] { display: none; }
@@ -576,6 +595,8 @@ summary { display: list-item; min-height: 44px; padding: var(--espace-6) 0; line
 .legende-carte .pastille-groupe { border-radius: var(--rayon-sm); }
 /* Bord blanc comme le marqueur : visible aussi en thème sombre (audit S26, m2 : 1,17:1). */
 .pastille-groupe { background: var(--groupe-fond); border: 2px solid var(--marqueur-bord); box-sizing: border-box; }
+/* La légende du pâle : un marqueur pâle en plus petit, pour ne pas se lire comme le point de départ (Hugo, S782). */
+.legende-carte .pastille-pale { background: var(--fond-pale); border: 1.5px solid var(--teinte); box-sizing: border-box; }
 .pastille-depart { background: transparent; border: 3px solid var(--depart-bord); box-shadow: 0 0 0 1px var(--depart-fond), inset 0 0 0 1px var(--depart-fond); box-sizing: border-box; }
 
 /* ════════════════════════════════════════════════════════════════════════
@@ -653,6 +674,7 @@ summary { display: list-item; min-height: 44px; padding: var(--espace-6) 0; line
   --entete-voile-bord: rgba(255, 255, 255, 0.55);
   --cuivre-appuye: #7a3410;
   --marqueur-bord: #fff;
+  --fond-pale: #fff;
   --ombre-marqueur: 0 1px 4px rgba(0, 0, 0, 0.35);
   --groupe-fond: #7a3410;
   --texte-sur-groupe: #fff;
