@@ -164,7 +164,28 @@ export function nomExact(c: CommuneFrance, texte: string): boolean {
   const { mots, dep } = lire(texte.replace(APOSTROPHES, ' '))
   if (mots.length === 0) return false
   if (dep !== undefined && c[1] !== dep) return false
-  return normaliser(c[0].replace(APOSTROPHES, ' ')).split(' ').filter((m) => m !== '').join(' ') === mots.join(' ')
+  return motsDuNom(c[0]) === mots.join(' ')
+}
+
+/** Le nom d'une commune en mots comparables ; l'apostrophe y vaut une espace. */
+const motsDuNom = (nom: string): string => normaliser(nom.replace(APOSTROPHES, ' '))
+
+/**
+ * Une de ces brasseries est-elle dans la commune tapée ? La règle de
+ * `nomExact`, « st » et « 42 » compris (#586) : l'application comparait les
+ * lettres seules, et « st etienne » ne cherchait pas dans toute la France
+ * comme « saint etienne ». Avec `debut`, le début du nom suffit (« Quimper »,
+ * Quimperlé).
+ */
+export function communeDeBrasseries(liste: readonly { c: string; d: string }[], texte: string, debut = false): boolean {
+  const { mots, dep } = lire(texte.replace(APOSTROPHES, ' '))
+  const nom = mots.join(' ')
+  if (nom === '') return false
+  return liste.some((b) => {
+    if (dep !== undefined && b.d !== dep) return false
+    const commune = motsDuNom(b.c)
+    return debut ? commune.startsWith(nom) : commune === nom
+  })
 }
 
 /** Les communes au nom exact d'abord, les autres ensuite, chacune dans son ordre. */

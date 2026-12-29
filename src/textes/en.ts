@@ -430,6 +430,8 @@ export const EN: Readonly<Record<string, string>> = {
   "1 filtre actif : {noms}": "1 active filter: {noms}",
   "{n} filtres actifs : {noms}": "{n} active filters: {noms}",
   "{noms} et {n} autres": "{noms} and {n} more",
+  "{noms} et {n} autre": "{noms} and {n} more",
+  "Filtre par type « {type} » retiré : il ne laissait aucune brasserie à montrer dans le département {dep}.": "Filter by type “{type}” removed: it left no brewery to show in département {dep}.",
   "ce qu’on peut y faire ({n} sur {total})": "what you can do there ({n} of {total})",
   "sans « {categorie} »": "without “{categorie}”",
   "type de bière : {type}": "beer type: {type}",

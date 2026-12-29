@@ -67,7 +67,7 @@ import { favorisSuivis, notesSuivies, visitesSuivies, type NomsDevenus } from '.
 import { ficheDuLien } from './core/partage'
 import { ecranDeLEtat, etatDEcran, etatDeFiche, etatDeVue, ficheDeLEtat, vueDeLEtat, gesteDEcran, gesteHistorique, type Ecran } from './core/retour'
 import { entreesDuCarnet } from './core/carnet'
-import { communeCommencePar, DEBUTS_VAGUES, nomExact, type CommuneFrance, type CommuneIndexee } from './core/communes'
+import { communeCommencePar, communeDeBrasseries, DEBUTS_VAGUES, nomExact, type CommuneFrance, type CommuneIndexee } from './core/communes'
 import { communesDeFrance } from './communesFrance'
 import { lienTournee, ordonnerTournee } from './core/tournee'
 import { distanceKm, formaterDistance } from './core/distance'
@@ -438,8 +438,11 @@ export function App({
   }, [])
   // Ce geste change les critères : l'annonce prend ceux du rendu qui suit, et
   // s'efface au changement d'après, comme les autres (S737).
+  const annoncerAvecLesCriteres = (texte: string) => {
+    setAnnonceCompte((a) => ({ texte, n: a.n + 1, aFiger: true }))
+  }
   const annoncerFiltresLeves = () => {
-    setAnnonceCompte((a) => ({ texte: t('Filtres levés : vos favoris, visites et notes sont gardés.'), n: a.n + 1, aFiger: true }))
+    annoncerAvecLesCriteres(t('Filtres levés : vos favoris, visites et notes sont gardés.'))
   }
   // Dire « ajoutée à vos favoris » n'a de sens que sur l'écran du geste (S563).
   const oublierLeGeste = useCallback(() => {
@@ -660,7 +663,9 @@ export function App({
   const typePropose = typeNomme === type || sansDep || communeExacte(communesDesFiches, texte) !== undefined ? undefined : TYPES_BIERE.find((ty) => ty.type === typeNomme && (nbParType.get(ty.type) ?? 0) > 0)
   // Les communes des brasseries cherchées, couche OpenStreetMap comprise :
   // « Quimper » n'a pas de fiche vérifiée, Quimperlé a un point (#463).
-  const communeDUneBrasserie = peutProposerUnDepart && cherchees.some((b) => normaliser(b.c).startsWith(texteCompare))
+  const communeDUneBrasserie = peutProposerUnDepart && communeDeBrasseries(cherchees, texte, true)
+  // Une seule règle pour reconnaître une commune (#586) : « st etienne » aussi.
+  const villeConnue = texteCompare.length >= 3 && communeDeBrasseries(cherchees, texte)
   // Les filtres seuls (S771) : le menu des départements les lit aussi, sans
   // rejuger les horaires à chaque frappe.
   const filtres = useMemo<Filtres>(
@@ -718,6 +723,36 @@ export function App({
   // Le département déjà choisi, retapé : son nom ne trouve aucune brasserie,
   // et le compte accusait les filtres (revues adverse et Marie, S462).
   const departementRetape = departementNomme !== undefined && departementNomme === departement && departementCherche === undefined ? departementNomme : undefined
+  /**
+   * Aller à un département tapé. Le type qui n'y montre rien tombe, et
+   * l'écran le dit : il menait à une liste vide (S764, puis #577 pour le
+   * département tapé seul). Écarté : l'écrire sur le bouton, qui mènerait
+   * encore à du vide. Jugé seulement avec toutes les fiches : avant la suite,
+   * les départements lointains n'ont que des points OpenStreetMap, sans bières,
+   * et un type juste tombait (revue adverse S772).
+   */
+  // `voulu` sans défaut : `undefined` veut dire « aucun type », pas « le type
+  // en cours » (revue adverse S773).
+  const poserDepartement = (code: string, voulu: typeof type) => {
+    const montre = (ty: typeof type) => {
+      const c: Criteres = { ...criteres, texte: '', departement: code }
+      delete c.type
+      return rechercher(cherchees, ty === undefined ? c : { ...c, type: ty }).length > 0
+    }
+    const garde = suite.etat !== 'pret' || voulu === undefined || montre(voulu) || !montre(undefined) ? voulu : undefined
+    setDepartement(code)
+    setType(garde)
+    setTexte('')
+    if (suite.etat === 'pret' && type !== undefined && garde === undefined && !montre(type)) {
+      const libelle = TYPES_BIERE.find((ty) => ty.type === type)?.libelle ?? ''
+      annoncerAvecLesCriteres(t('Filtre par type « {type} » retiré : il ne laissait aucune brasserie à montrer dans le département {dep}.', { type: t(libelle), dep: libelleDepartement(code) }))
+    }
+  }
+  const allerAuDepartement = (code: string, voulu: typeof type) => {
+    poserDepartement(code, voulu)
+    // Le bouton ou la liste disparaît : le focus revient à la recherche.
+    focusApresGeste(recherche.current)
+  }
   // « Par où commencer ? » seul (S488), sauf une fiche vue depuis le carnet (S495).
   const departementLieEnAttente = suite.etat === 'attente' && departementLie !== undefined && departementChoisi === departementLie
   const accueil = sansDepartNiRecherche(criteres) && !departementLieEnAttente && !enVue
@@ -829,7 +864,7 @@ export function App({
   const motCommun =
     ['bar', 'pub'].includes(texteCompare) ||
     DEBUTS_VAGUES.has(texteCompare) ||
-    (typeNomme !== undefined && !cherchees.some((b) => normaliser(b.c) === texteCompare))
+    (typeNomme !== undefined && !villeConnue)
   const communeTapee = !motCommun && (communeDUneBrasserie || communeDeFrance)
   // « Calais » n'est pas « palais » mal tapé : un texte qui commence le nom
   // d'une commune de France n'est jamais corrigé. Sans le fichier des
@@ -1529,7 +1564,11 @@ export function App({
             if (parGeste && !sansDepart(o)) partirDeLa(o)
             else choisirOrigine(o)
           }}
-          departement={departementChoisi}
+          // Celui qui filtre, pas le choix brut : la couche décochée, il ne filtre
+          // plus (#585). Brut le temps qu'un département lié arrive (S466), par la
+          // couche aussi : arrivé pendant une localisation, il passait pour un
+          // geste plus récent, et la position ne le levait plus (code review).
+          departement={departementChoisi === departementLie && (suite.etat === 'attente' || osm.etat === 'attente') ? departementChoisi : departement}
           relocaliser={ini.depart.type === 'autour'}
           demander={raccourci === 'autour'}
           onPrecision={setPrecision}
@@ -1544,7 +1583,7 @@ export function App({
           sansDepart={sansDep}
           brasseries={brasseriesDuTexte}
           pret={suite.etat !== 'attente' && osm.etat !== 'attente'}
-          villeConnue={texteCompare.length >= 3 && cherchees.some((b) => normaliser(b.c) === texteCompare)}
+          villeConnue={villeConnue}
           departements={codesDepartements}
           departementChoisi={departement}
           onValider={setTexteValide}
@@ -1560,9 +1599,7 @@ export function App({
             document.querySelector<HTMLElement>('[data-testid="changer-depart"]')?.focus({ preventScroll: true })
           }}
           onDepartement={(code) => {
-            setDepartement(code)
-            setTexte('')
-            focusApresGeste(recherche.current)
+            allerAuDepartement(code, type)
           }}
           onBrasserie={(nom) => {
             // Son nom dans le champ la montre à toute distance ; sa fiche s'ouvre.
@@ -1592,11 +1629,7 @@ export function App({
                   type="button"
                   className={exacte === undefined ? 'bouton-principal' : undefined}
                   onClick={() => {
-                    setDepartement(departementCherche)
-                    if (typeDuLieu !== undefined) setType(typeDuDepartement?.type)
-                    setTexte('')
-                    // Le bouton disparaît : le focus revient à la recherche.
-                    focusApresGeste(recherche.current)
+                    allerAuDepartement(departementCherche, typeDuLieu === undefined ? type : typeDuDepartement?.type)
                   }}
                   data-testid="voir-departement"
                 >
@@ -1737,7 +1770,7 @@ export function App({
                 <button
                   type="button"
                   onClick={() => {
-                    setDepartement(departementAVoir)
+                    poserDepartement(departementAVoir, type)
                     setDepartementAVoir('')
                   }}
                   data-testid="voir-ce-departement"
