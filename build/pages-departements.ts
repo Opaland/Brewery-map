@@ -9,7 +9,7 @@ import { libelleVerification, lienTelephone, phraseConfiance } from '../src/core
 import { DOSSIER_DE_LA_COUVERTURE } from '../src/core/couverture.ts'
 import { dateDesDonnees, DOSSIER_DES_DONNEES } from '../src/core/donnees-ouvertes.ts'
 import { formaterCreneaux, grillesAMontrer, JOURS, libellePeriode, phraseFermeture, type Bloc } from '../src/core/horaires.ts'
-import { ADRESSE_PUBLIQUE, cheminDeBrasserie, donneesStructurees, gabaritDePage, identifiantDAdresse, luSur, pastilleDeCategorie } from '../src/core/pages.ts'
+import { ADRESSE_PUBLIQUE, cheminDeBrasserie, donneesStructurees, gabaritDePage, identifiantDAdresse, ligneEnAnglais, luSur, pastilleDeCategorie } from '../src/core/pages.ts'
 import { lienDeFiche } from '../src/core/partage.ts'
 import { regionConnue } from '../src/core/regions.ts'
 import type { FichierOsm } from '../src/core/osm-france.ts'
@@ -215,6 +215,7 @@ function pageDuDepartement(code: string, fiches: readonly Brasserie[], groupes: 
     // « Ce département », pas « ces brasseries » : l'application y ajoute les points
     // OpenStreetMap non vérifiés, 32 pour 25 dans le Morbihan (Marie, S466).
     `<p><a class="bouton" href="../../?dep=${code}">Ouvrir ce département dans l’application : la carte, et ce qui est ouvert maintenant</a></p>`,
+    ligneEnAnglais(`../../?dep=${code}`),
     sommaireDesCommunes(communes, ancres),
     ...[...communes.entries()].map(
       ([commune, liste]) =>

@@ -7,7 +7,7 @@ import { CATEGORIES } from '../../src/core/categories'
 import { libelleVerification, phraseConfiance } from '../../src/core/fiche'
 import { departementDuLien } from '../../src/core/departements'
 import type { Brasserie } from '../../src/core/schema'
-import { cheminDeBrasserie, donneesStructurees, pageDeBrasserie, POLITIQUE_DES_PAGES } from '../../src/core/pages'
+import { cheminDeBrasserie, donneesStructurees, ligneEnAnglais, pageDeBrasserie, POLITIQUE_DES_PAGES } from '../../src/core/pages'
 
 /** S432 : une page par département, lisible sans JavaScript. */
 const FICHES = JSON.parse(readFileSync('data/breweries.json', 'utf8')) as Brasserie[]
@@ -371,5 +371,26 @@ describe('S728 : la liste JSON-LD d’un département', () => {
     } finally {
       vi.useRealTimers()
     }
+  })
+})
+
+describe('S797 (#615) : une ligne en anglais, et le chemin vers l’application', () => {
+  it('sur chaque page de département et de brasserie, une seule fois, dite en anglais', () => {
+    const departements = PAGES.filter((p) => /^departements\/[^/]+\/index\.html$/.test(p.chemin))
+    expect(departements.length).toBeGreaterThan(80)
+    for (const p of departements) {
+      const code = p.chemin.split('/')[1] ?? ''
+      expect(p.contenu.split(ligneEnAnglais(`../../?dep=${code}`)), code).toHaveLength(2)
+    }
+    for (const b of FICHES) expect(pageDeBrasserie(b, 'x').split(ligneEnAnglais(`../../#fiche=${encodeURIComponent(b.n)}`, true)), b.n).toHaveLength(2)
+  })
+
+  it('le bouton qu’elle nomme est celui de l’application', () => {
+    const app = readFileSync('src/App.tsx', 'utf8')
+    expect(app).toContain("{langue === 'fr' ? 'English' : 'Français'}")
+    expect(app).toContain("{langue === 'fr' ? 'EN' : 'FR'}")
+    expect(readFileSync('src/Fiche.tsx', 'utf8')).toContain('Read this in English')
+    expect(ligneEnAnglais('x')).toContain('then choose “English” (or “EN”) at the top')
+    expect(ligneEnAnglais('x', true)).toContain('then choose “Read this in English”, or “English” (or “EN”) at the top')
   })
 })

@@ -4101,3 +4101,7 @@ Cédric : « Oui, par ordre alphabétique ». « Envoyer la tournée en texte »
 ## S796 — « Partager » envoie la page de la brasserie *(29/12, #615)*
 
 Cédric : « Oui, la page de la brasserie ». Le serveur ne voit pas ce qui suit `#` : l'aperçu était celui de l'accueil. L'adresse se retrouve depuis le département, la commune et le nom ; l'`id` ne part dans les données que pour les 5 fiches où il en diffère (déménagements). Un point OpenStreetMap n'a pas de page et garde son lien.
+
+## S797 — Une ligne en anglais sur les pages web *(29/12, #615)*
+
+Cédric : « Oui, une ligne avec un lien ». Chaque page de brasserie et de département dit en anglais qu'elle est en français, et mène à l'application, avec le nom du bouton à toucher.
