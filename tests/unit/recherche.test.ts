@@ -1,5 +1,7 @@
 import { ORDRE_CATEGORIES } from '../../src/core/categories'
 import { describe, expect, it } from 'vitest'
+import { choisirLangue, poserAnglais } from '../../src/i18n'
+import { EN } from '../../src/textes/en'
 import { BRIGNAIS } from '../../src/core/distance'
 import {
   compterParDepartement,
@@ -566,6 +568,16 @@ describe('listeCourte (S24 : favoris cachés, liste bornée)', () => {
   it('au-delà : les cinq premiers, et le compte du reste', () => {
     expect(listeCourte(['A', 'B', 'C', 'D', 'E', 'F', 'G'])).toBe('A, B, C, D, E et 2 autres')
     expect(listeCourte(['A', 'B', 'C', 'D', 'E', 'F'])).toBe('A, B, C, D, E et 1 autre')
+  })
+  it('en anglais, la fin aussi (#584)', () => {
+    poserAnglais(EN)
+    choisirLangue('en')
+    try {
+      expect(listeCourte(['A', 'B', 'C', 'D', 'E', 'F', 'G'])).toBe('A, B, C, D, E and 2 more')
+      expect(listeCourte(['A', 'B', 'C', 'D', 'E', 'F'])).toBe('A, B, C, D, E and 1 more')
+    } finally {
+      choisirLangue('fr')
+    }
   })
 })
 

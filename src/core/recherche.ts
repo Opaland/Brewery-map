@@ -564,7 +564,9 @@ export function favorisFermes(brasseries: readonly Brasserie[], favoris: readonl
 export function listeCourte(noms: readonly string[], max = 5): string {
   if (noms.length <= max) return noms.join(', ')
   const reste = noms.length - max
-  return `${noms.slice(0, max).join(', ')} et ${String(reste)} autre${reste > 1 ? 's' : ''}`
+  const dits = noms.slice(0, max).join(', ')
+  // Par `t`, comme `resumeDesFiltres` : la liste restait en français (#584).
+  return reste > 1 ? t('{noms} et {n} autres', { noms: dits, n: reste }) : t('{noms} et {n} autre', { noms: dits, n: reste })
 }
 
 /** Le nombre de brasseries par département, pour les parcourir (S27). */

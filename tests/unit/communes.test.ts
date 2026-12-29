@@ -4,6 +4,7 @@ import {
   abregee,
   communeCommencePar,
   exactDAbord,
+  communeDeBrasseries,
   nomExact,
   chercherCommunes,
   communeLaPlusProche,
@@ -204,5 +205,27 @@ describe('abregee (S727, #478) : un nom composé qu’on abrège', () => {
   })
   it('rien quand l’exacte est la plus peuplée, qu’un département la désigne, ou pour un début vague', () => {
     for (const texte of ['lyon', 'vienne', 'aix 19', 'mont', 'ai', '']) expect(abregee(index, texte), texte).toBeUndefined()
+  })
+})
+
+describe('communeDeBrasseries (S772, #586) : la règle de nomExact, sur les fiches', () => {
+  const fiches = [
+    { c: 'Saint-Étienne', d: '42' },
+    { c: 'Quimperlé', d: '29' },
+    { c: "L'Abergement-de-Varey", d: '01' },
+  ]
+
+  it('« st », le département et l’apostrophe comptent comme pour une commune', () => {
+    for (const texte of ['saint etienne', 'st etienne', 'St-Étienne 42', '42000 saint-etienne', "l'abergement de varey"]) {
+      expect(communeDeBrasseries(fiches, texte), texte).toBe(true)
+    }
+    for (const texte of ['st etienne 69', 'etienne', 'saint', '42', '']) expect(communeDeBrasseries(fiches, texte), texte).toBe(false)
+  })
+
+  it('avec `debut`, le début du nom suffit ; un département seul ne nomme rien', () => {
+    expect(communeDeBrasseries(fiches, 'quimper', true)).toBe(true)
+    expect(communeDeBrasseries(fiches, 'quimper')).toBe(false)
+    expect(communeDeBrasseries(fiches, 'st etie', true)).toBe(true)
+    expect(communeDeBrasseries(fiches, '29', true)).toBe(false)
   })
 })
