@@ -529,6 +529,8 @@ export const EN: Readonly<Record<string, string>> = {
   "Pas de toilettes.": "No toilets.",
   "L’entrée et les toilettes": "The entrance and toilets",
   "D’après ": "According to ",
+  "Cuisine sur place": "Food cooked on site",
+  ", lu le {date}.": ", read on {date}.",
   ", lu le {date}. Nous ne savons pas qui l’a relevé, et ne l’avons pas vérifié sur place : en cas de doute, demandez à la brasserie.": ", read on {date}. We do not know who recorded it, and have not checked it on site: if in doubt, ask the brewery.",
   "Toilettes : à confirmer.": "Toilets: to be confirmed.",
   "L’entrée et les toilettes : à confirmer auprès de la brasserie.": "The entrance and toilets: to be confirmed with the brewery.",

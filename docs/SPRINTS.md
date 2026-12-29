@@ -4013,3 +4013,7 @@ Cédric : « A, la chope ». En-tête, favicon, icônes d'installation et image 
 Cédric : « Oui, sur la carte ». Au téléphone, une rangée au-dessus de la carte ; le même choix que dans les filtres de la liste. Choisir un moment n'y déplace pas la carte, sauf si plus aucune brasserie trouvée n'est à l'écran, et l'aperçu dit les heures à ce moment-là.
 
 Revue adverse : le choix faisait quitter la carte quand il écartait la fiche restée ouverte, perdait le premier cadre avant la fin du chargement, et laissait la carte vide après zéro résultat (corrigés, avec leurs tests). Hugo : l'aperçu ignorait le moment (corrigé) ; sur la carte, rien ne désigne encore les brasseries ouvertes, question à poser à Cédric (#525).
+
+## S780 — « Cuisine sur place », quand le site de la brasserie le dit *(29/12, #61)*
+
+Cédric : « Oui, dans la fiche seule ». Le champ `cuisine` recopie les mots du site, avec sa page et le jour ; la fiche, la page statique et les données ouvertes les montrent, `controler` les relit. Pas de filtre, et rien sur les autres fiches. Aucune donnée dans ce sprint : elles entrent par lots.

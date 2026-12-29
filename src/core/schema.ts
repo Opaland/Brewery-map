@@ -320,6 +320,22 @@ export const accesSchema = z
     error: 'une entrée de plain-pied n’a ni marche ni rampe',
   })
 
+/**
+ * On y mange (S780, #61, Cédric le 29/12) : les mots du site de la brasserie,
+ * sa page et le jour. Le bloc n'existe que si le site le dit ; absent, la
+ * fiche n'en dit rien.
+ */
+export const cuisineSchema = z
+  .object({
+    /** Recopié de la page : `controler` l'y relit. */
+    extrait: z.string().trim().min(1),
+    source: lienSchema,
+    verifieLe: z.iso.date(),
+  })
+  .strict()
+
+const hote = (url: string) => new URL(url).hostname.replace(/^www\./, '')
+
 export const biereSchema = z
   .object({
     type: typeDeBiereSchema,
@@ -380,6 +396,7 @@ export const brasserieObjetSchema = z
     contact: contactSchema.optional(),
     horaires: horairesSchema.optional(),
     acces: accesSchema.optional(),
+    cuisine: cuisineSchema.optional(),
     /**
      * Fermée (décision #35, `docs/DECISIONS.md`) : la source qui le dit, et
      * quand on l'a lue. Une fiche fermée sort de la liste par défaut et
@@ -398,6 +415,14 @@ export const brasserieSchema = brasserieObjetSchema
   .refine((b) => (b.cat === 0) === (b.conf === ''), {
     error: 'la confiance est vide en catégorie 0, et seulement en catégorie 0',
     path: ['conf'],
+  })
+  .refine((b) => b.cuisine === undefined || b.cat === 1 || b.cat === 4, {
+    error: '« cuisine » ne se pose que là où l’on consomme sur place (catégories 1 et 4)',
+    path: ['cuisine'],
+  })
+  .refine((b) => b.cuisine === undefined || (b.contact?.site !== undefined && hote(b.cuisine.source) === hote(b.contact.site)), {
+    error: 'la cuisine se cite sur le site de la brasserie (`contact.site`)',
+    path: ['cuisine'],
   })
 
 /**
