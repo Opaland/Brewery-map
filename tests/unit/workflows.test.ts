@@ -1,6 +1,6 @@
 import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
-import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, symlinkSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
@@ -177,6 +177,29 @@ describe('visuel-references.yml : le job qui pousse ne committe que des images o
 
   it('des PNG ordinaires passent', () => {
     expect(essayer(() => undefined)).toBe(true)
+  })
+
+  // S789 (#619). Le script est joué avec de vrais fichiers, juste sous et juste au-dessus.
+  const poids = (octets: number) => Buffer.concat([PNG, Buffer.alloc(octets - PNG.length)])
+  it('une image de 500 Ko passe, une plus lourde est refusée', () => {
+    expect(essayer((dossier) => { writeFileSync(join(dossier, 'x.png'), poids(500 * 1024)) })).toBe(true)
+    expect(essayer((dossier) => { writeFileSync(join(dossier, 'x.png'), poids(500 * 1024 + 1)) })).toBe(false)
+  })
+
+  it('vingt images passent, vingt et une sont refusées', () => {
+    const poser = (n: number) => (dossier: string) => {
+      for (let i = 0; i < n; i++) writeFileSync(join(dossier, `x${String(i)}.png`), PNG)
+    }
+    // Avec celle que pose déjà `essayer`.
+    expect(essayer(poser(19))).toBe(true)
+    expect(essayer(poser(20))).toBe(false)
+  })
+
+  it('les références du dépôt tiennent sous la moitié des plafonds', () => {
+    const dossier = 'tests/e2e/visuel.spec.ts-snapshots'
+    const images = readdirSync(dossier)
+    expect(images.length).toBeLessThanOrEqual(10)
+    for (const f of images) expect(statSync(join(dossier, f)).size, f).toBeLessThan(250 * 1024)
   })
 
   // Sous Windows, créer un lien demande le mode développeur (EPERM) ; la CI,

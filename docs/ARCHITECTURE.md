@@ -62,8 +62,13 @@ accords, sans imposer sa revue (sa décision du 31/10, #209).
   - Un fichier haché déjà en cache est rendu sans réseau (S559).
   - Pour le reste, le réseau d'abord, mais 4 s au plus quand le cache a le fichier
     (S295) ; repli sur le cache en cas de 404.
-  - Les tuiles : 600 au plus, la moins récemment vue part la première ;
-    « Tout effacer » les retire (`src/cacheTuiles.ts`).
+  - Un fichier du précache n'est jamais réécrit en service. Une page neuve
+    n'est rendue qu'avec ses scripts et ses styles ; sinon la version gardée,
+    entière, s'ouvre (S787, #601).
+  - Les tuiles : 600 au plus, la moins récemment vue part la première.
+  - « Tout effacer » (`src/cacheTuiles.ts`) retire les tuiles et ce qui dit la
+    région consultée (communes par département, pages de brasserie et de
+    département déjà vues) ; le précache reste (S787, #609).
   - Un bandeau dit qu'une nouvelle version est prête.
 
 ## 4. Les frontières de confidentialité

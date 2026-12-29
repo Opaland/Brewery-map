@@ -1,4 +1,5 @@
 import { type Page } from '@playwright/test'
+import { ADRESSE_LOCALE } from '../../outils/port'
 import { expect, test } from './position'
 import { TUILE_OSM } from './reseau'
 
@@ -54,7 +55,7 @@ async function unPassage(page: Page, graine: number, gestes: number) {
   const journal: string[] = []
   const erreurs: string[] = []
   const ailleurs: string[] = []
-  const site = new URL(page.url() === 'about:blank' ? 'http://localhost:4317/' : page.url()).origin
+  const site = new URL(page.url() === 'about:blank' ? ADRESSE_LOCALE : page.url()).origin
   page.on('pageerror', (e) => erreurs.push(`pageerror : ${e.message}`))
   page.on('console', (m) => {
     if (m.type() === 'error') erreurs.push(`console : ${m.text()}`)

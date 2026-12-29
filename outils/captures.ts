@@ -13,9 +13,10 @@ import { execFileSync } from 'node:child_process'
 import { mkdirSync, readdirSync, renameSync } from 'node:fs'
 import { join } from 'node:path'
 import { chromium, devices, type Browser, type Page } from '@playwright/test'
+import { ADRESSE_LOCALE } from './port'
 import { supprimerSync } from './supprimer'
 
-const URL_APP = 'http://localhost:4317/'
+const URL_APP = `${ADRESSE_LOCALE}/`
 const SORTIE = 'docs/captures'
 const VIDEO = join(SORTIE, 'video-brute')
 

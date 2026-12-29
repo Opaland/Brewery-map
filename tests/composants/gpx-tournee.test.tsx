@@ -4,6 +4,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import { AideGpx, GpxTournee, JoursDeTournee } from '../../src/GpxTournee'
 import { gpxDeLaTournee } from '../../src/core/gpx'
 import type { Brasserie } from '../../src/core/schema'
+import { choisirLangue } from '../../src/i18n'
 
 afterEach(() => {
   cleanup()
@@ -101,7 +102,28 @@ describe('S407 : la phrase des jours', () => {
 
   it('CA3 : aucun jour commun, dit avec le nombre de jours regardés', () => {
     vi.useFakeTimers({ now: new Date('2026-10-15T08:00:00Z') })
-    render(<JoursDeTournee etapes={[b('Une', { horaires: horaires({ sam: ouvert }) } as Partial<Brasserie>), b('Deux', { horaires: horaires({ mar: ouvert }) } as Partial<Brasserie>)]} />)
-    expect(screen.getByTestId('tournee-jours').textContent).toBe('Dans les 7 jours qui viennent, aucun jour où toutes sont annoncées ouvertes d’après leurs horaires publiés.')
+    render(<JoursDeTournee etapes={[b('Une', { horaires: horaires({ sam: ouvert }) } as Partial<Brasserie>), b('Deux', { horaires: horaires({ mar: ouvert, sam: [] }) } as Partial<Brasserie>)]} />)
+    expect(screen.getByTestId('tournee-jours').textContent).toBe('Dans les 7 jours qui viennent, aucun jour où toutes sont annoncées ouvertes d’après leurs horaires publiés. Au mieux, samedi 17 octobre : toutes sauf Deux, ouvertes à un moment de la journée, boutique comprise, pas forcément aux mêmes heures. Les heures sont sur chaque fiche.')
+  })
+
+  it('S788 (#611) : la réserve et l’étape muette ce jour-là sont dites, en français et en anglais', () => {
+    vi.useFakeTimers({ now: new Date('2026-10-15T08:00:00Z') })
+    const etapes = [
+      b('Une', { horaires: horaires({ sam: ouvert, remarque: 'sur rendez-vous' }) } as Partial<Brasserie>),
+      b('Deux', { horaires: horaires({ sam: ouvert }) } as Partial<Brasserie>),
+      b('Finie', { horaires: horaires({ ven: [], jusquau: '2026-10-16' }) } as Partial<Brasserie>),
+    ]
+    render(<JoursDeTournee etapes={etapes} />)
+    expect(screen.getByTestId('tournee-jours').textContent).toContain(' Au mieux, samedi 17 octobre (sous réserve) : toutes sauf Finie (horaires non précisés ce jour-là), ouvertes')
+    cleanup()
+    choisirLangue('en')
+    try {
+      render(<JoursDeTournee etapes={etapes} />)
+      expect(screen.getByTestId('tournee-jours').textContent).toBe(
+        'In the next 7 days, no day when all are listed as open according to their published hours. At best, Saturday 17 October (subject to change): all but Finie (hours not specified for that day), open at some point in the day, shop included, not necessarily at the same times. The times are on each brewery’s page.',
+      )
+    } finally {
+      choisirLangue('fr')
+    }
   })
 })

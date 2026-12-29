@@ -216,18 +216,25 @@ pourquoi.
 - **Un test qui retient une ressource n'attend pas `load`** (29/12, S785 :
   `page.goto` dépassait 30 s sous WebKit seulement, vu sur `main` après le
   merge). Parade : `page.goto(url, { waitUntil: 'commit' })` quand une route
-  est retenue.
+  est retenue. Tenue par `tests/unit/routes-retenues.test.ts` depuis S789.
+- **Le rapport Playwright d'un run dit la cause mieux que le journal** (29/12,
+  S789) : `playwright-report-<moteur>` (artefact, 7 jours) garde l'état de la
+  page à l'échec et la trace de l'essai suivant. « Champ non coché » y devient
+  « le focus est sur la case, l'ancienne reste cochée » : le clic était tombé
+  entre deux places.
+- **Mesurer la page sous `ns.sh` montre le bandeau hors ligne** (29/12, S789) :
+  95 px de plus en haut, et une légende « sous le compte » qui n'y est pas.
 
 ## Le dépôt et la CI
 - **Un correctif de défilement à l'image suivante a rendu un autre test
   instable** (28/12, S733 puis S734) : la suite locale passait, `main` a rougi.
   Une reprise différée doit vérifier que personne n'a défilé entre-temps ; la
   lancer en boucle (`--repeat-each`) avant de la croire.
-- **Des agents en parallèle partagent le port des tests** (28/12, cinq lots) :
-  `tests/e2e/dist-a-jour.ts` et huit specs écrivent `localhost:4317` en dur,
-  et un serveur déjà lancé est réutilisé. Parade : une copie du dépôt par
-  agent (`git worktree`), sans commit ; l'intégration et la porte se font une
-  seule fois, dans la branche.
+- **Des agents en parallèle partageaient le port des tests** (28/12, cinq lots) :
+  un serveur déjà lancé est réutilisé. Parade : une copie du dépôt par agent
+  (`git worktree`), sans commit ; l'intégration et la porte se font une seule
+  fois, dans la branche. Depuis S789, chaque arbre a son port
+  (`outils/port.ts`).
 - **Le proxy d'une session cloud refuse de supprimer une branche et de
   pousser une étiquette** (28/12, erreur 403, API comme `git push`). Parade :
   donner les commandes à Cédric, ne pas chercher d'autre voie. Le dépôt

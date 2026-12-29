@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs'
+import { ADRESSE_LOCALE } from '../../outils/port'
 import { POLITIQUE } from '../../build/csp'
 import { sha256 } from '../../outils/empreintes'
 import { expect, test } from './position'
@@ -21,7 +22,7 @@ import { ouvrirRepliFinal, sansTuiles, versLaCarte } from './reseau'
  * sert le repli 404 de `vite preview` — voir docs/SPRINTS.md, S1.
  */
 const PUBLIEE = process.env['MOUSSE_URL'] !== undefined && process.env['MOUSSE_URL'] !== ''
-const URL_SONDEE = PUBLIEE ? (process.env['MOUSSE_URL'] as string) : 'http://localhost:4317/'
+const URL_SONDEE = PUBLIEE ? (process.env['MOUSSE_URL'] as string) : `${ADRESSE_LOCALE}/`
 
 test.describe('la page publiée', () => {
   // S334 (revue globale du 19/10, C9) : la page servie est celle de ce

@@ -457,7 +457,8 @@ for (const largeur of [390, 320]) {
           const carte = document.querySelector('[data-testid="carte"]')?.getBoundingClientRect()
           if (l === undefined || c === undefined || carte === undefined) return 'absent'
           if (carte.height < 200) return `carte de ${String(Math.round(carte.height))} px`
-          return l.top >= 0 && Math.round(l.bottom) <= Math.round(c.top) ? 'lue' : `légende ${String(Math.round(l.bottom))} sous le compte ${String(Math.round(c.top))}`
+          // 4 px de marge : WebKit pose la légende 4 px plus bas que Chromium (470 et 466, S789).
+          return l.top >= 0 && Math.round(l.bottom) + 4 <= Math.round(c.top) ? 'lue' : `légende à ${String(Math.round(l.bottom))}, compte à ${String(Math.round(c.top))}`
         }),
       )
       .toBe('lue')

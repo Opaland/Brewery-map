@@ -4061,3 +4061,15 @@ Cédric : « Oui, élargir toute seule ». Une seule règle, dans `App.tsx`, pou
 ## S786 — Pendant les fêtes, prévenir au-dessus des « Ouvertes » *(29/12, #614)*
 
 Cédric : « Oui, une phrase en tête ». Quand le jour visé tombe du 24 décembre au 3 janvier, « Pendant les fêtes, beaucoup ferment sans l'annoncer : appelez avant. » vient sous le titre des ouvertes, avant celle du jour férié.
+
+## S787 — Hors ligne sans page blanche, un effacement entier, et un lien partagé qui dit vrai *(29/12, #601, #602, #609)*
+
+Trois lots menés en parallèle à la demande de Cédric (S787 à S789), une seule PR. Le service worker ne réécrit plus en service un fichier de son précache, et ne rend une page neuve que si ses scripts et ses styles sont arrivés : la page et ses fichiers sont toujours de la même version. « Tout effacer » retire aussi les communes et les pages de la région consultée. Un lien vers une fiche absente le dit ; une fiche que des filtres gardés cachaient s'ouvre avec la raison.
+
+## S788 — Six petites choses fausses *(29/12, #603, #606, #607, #611, #616)*
+
+La commune suit toujours l'adresse envoyée au guidage et au GPX ; l'anglais demandé dans la fiche garde le focus et dit son échec ; une page d'accueil n'est plus dite page de la bière ; « La Briarde saison » est une saison ; « savoy » propose la Savoie et la Haute-Savoie ; une tournée sans jour commun nomme le meilleur jour et les étapes qui y manquent. Rich'Mousse relue, sans changement : sa page dit que sa Stout est une Black IPA.
+
+## S789 — WebKit et Firefox lus dans les rapports de la CI, et l'outillage *(29/12, #595, #619)*
+
+Un vrai défaut (à 320 × 568, le bas de la légende de la carte passait de 2 px sous le compte), cinq causes de test, une saisie perdue non expliquée (`elargir-seul:103`). Un port par arbre de travail, des plafonds sur les captures reçues, un lot validé avant toute requête, plus de `curl` dans les outils. WebKit et Firefox se confirment sur `main`.

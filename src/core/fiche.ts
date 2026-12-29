@@ -318,5 +318,17 @@ export function adresseDeRue(b: Pick<Brasserie, 'addr' | 'c'>): boolean {
   return normaliser(sansCode) !== normaliser(b.c)
 }
 
+/**
+ * L'adresse telle qu'elle part hors de la fiche, vers une application de
+ * guidage ou un fichier : la commune s'y ajoute quand l'adresse n'a ni code
+ * postal ni cette commune à la fin (S788, #603 : « 5 rue du Cerf » laissait
+ * l'application choisir la ville). À la fin seulement : « rue de Nice » ne
+ * dit pas Nice. Une commune déléguée est suivie de la sienne.
+ */
+export function adresseComplete(b: Pick<Brasserie, 'addr' | 'c'>): string {
+  if (/\b\d{5}\b/.test(b.addr)) return b.addr
+  return normaliser(b.addr.split(',').at(-1) ?? '') === normaliser(b.c) ? b.addr : `${b.addr}, ${b.c}`
+}
+
 /** L'identifiant de la fiche dans la page : le lien « #fiche= » et le défilement y mènent. */
 export const idFiche = (nom: string) => `fiche-${encodeURIComponent(nom)}`

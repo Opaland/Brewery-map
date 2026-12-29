@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs'
+import { ADRESSE_LOCALE } from '../../outils/port'
 import { attendreGarde } from './garde'
 import { expect, test } from './position'
 import { derniereCopie, ouvrirFiltres, ouvrirRepliFinal, releverCopies, sansTuiles, versLaCarte, versLeCarnet } from './reseau'
@@ -128,7 +129,7 @@ test.describe('partager sans menu de partage : le lien est copié', () => {
     await page.getByTestId('bouton-partager').click()
     await expect(page.getByTestId('partage-etat')).toHaveText('Lien copié.')
     const copie = await derniereCopie(page)
-    expect(copie).toMatch(/^http:\/\/localhost:4317\/#fiche=[^&?]+$/)
+    expect(copie).toMatch(new RegExp(`^${ADRESSE_LOCALE}/#fiche=[^&?]+$`))
   })
 })
 
@@ -166,7 +167,7 @@ test('S483 (#509) : le menu de partage refuse ; le lien se replie sur la copie, 
   const etat = page.getByTestId('partage-etat')
   await page.getByTestId('bouton-partager').click()
   await expect(etat).toHaveText('Lien copié.')
-  expect(await derniereCopie(page)).toMatch(/^http:\/\/localhost:4317\/#fiche=[^&?]+$/)
+  expect(await derniereCopie(page)).toMatch(new RegExp(`^${ADRESSE_LOCALE}/#fiche=[^&?]+$`))
   // Second geste : un nouveau nœud, que la région vivante redit (S317).
   await etat.evaluate((e) => {
     ;(window as unknown as { redit: number }).redit = 0

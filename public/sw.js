@@ -122,20 +122,8 @@ function estTuile(url) {
 */
 const DELAI_RESEAU = 4000
 
-async function reseauPuisCache(event, request, secours) {
-  const cache = await caches.open(CACHE_APP)
-  const enCache = async () =>
-    (await cache.match(request, OPTIONS_MATCH)) ??
-    (secours ? await cache.match(secours, OPTIONS_MATCH) : undefined)
-  // Une écriture en cache qui échoue (appareil plein) ne perd pas la réponse
-  // du réseau : la page échouait alors qu'il avait répondu 200 (revue
-  // globale du 19/10, A3).
-  const reseau = fetch(request).then(async (reponse) => {
-    if (reponse && reponse.ok) await cache.put(request, reponse.clone()).catch(() => undefined)
-    return reponse
-  })
-  const garde = await enCache()
-  if (!garde) return reseau
+/** Le réseau contre la montre : sa réponse si elle vient à temps et bonne, la copie gardée sinon. */
+async function reseauOuGarde(event, reseau, garde) {
   // Le réseau perdant la course ne doit pas laisser de rejet sans suite, et
   // le service worker doit vivre jusqu'à sa mise en cache (revue adverse S295).
   event.waitUntil(reseau.catch(() => undefined))
@@ -146,6 +134,60 @@ async function reseauPuisCache(event, request, secours) {
   } catch {
     return garde
   }
+}
+
+/*
+  Un fichier du précache appartient à sa version : il ne se réécrit jamais en
+  service (S787, #601). Un `index.html` neuf écrit dans le cache d'avant
+  demandait, hors ligne, un script que ce cache n'avait pas : page blanche.
+*/
+function estDuPrecache(url) {
+  const { origin, pathname } = new URL(url)
+  return self.__PRECACHE__.some((f) => new URL(f, self.location.href).href === origin + pathname)
+}
+
+async function reseauPuisCache(event, request) {
+  const cache = await caches.open(CACHE_APP)
+  // Une écriture en cache qui échoue (appareil plein) ne perd pas la réponse
+  // du réseau : la page échouait alors qu'il avait répondu 200 (revue
+  // globale du 19/10, A3).
+  const reseau = fetch(request).then(async (reponse) => {
+    if (reponse && reponse.ok && !estDuPrecache(request.url)) await cache.put(request, reponse.clone()).catch(() => undefined)
+    return reponse
+  })
+  const garde = await cache.match(request, OPTIONS_MATCH)
+  return garde ? reseauOuGarde(event, reseau, garde) : reseau
+}
+
+/*
+  L'application (S787, #601) : la page du réseau n'est rendue qu'une fois ses
+  scripts et ses styles gardés. Sur une 4G faible, une page neuve arrivait sans
+  son script et restait blanche ; la version gardée, entière, s'ouvre à la
+  place. Leurs noms portent leur empreinte : rien n'est écrasé, et la nouvelle
+  version les reprend à son installation. La page, elle, n'est pas gardée.
+*/
+async function garderLesFichiersDe(cache, html) {
+  const chemins = new Set([...html.matchAll(/(?:src|href)="([^"]+)"/g)].map((m) => new URL(m[1], self.location.href)).filter((u) => u.origin === self.location.origin && HACHE.test(u.pathname)).map((u) => u.href))
+  await Promise.all(
+    [...chemins].map(async (href) => {
+      if (await cache.match(href, OPTIONS_MATCH)) return
+      const reponse = await fetch(new Request(href))
+      if (!reponse.ok) throw new TypeError(`${href} : ${reponse.status}`)
+      await cache.put(href, reponse).catch(() => undefined)
+    }),
+  )
+}
+
+async function pageDeLApplication(event, request) {
+  const cache = await caches.open(CACHE_APP)
+  // Jamais `request` : une version d'avant S787 a pu garder « /?raccourci=… ».
+  const garde = await cache.match('./index.html', OPTIONS_MATCH)
+  if (!garde) return fetch(request)
+  const reseau = fetch(request).then(async (reponse) => {
+    if (reponse.ok) await garderLesFichiersDe(cache, await reponse.clone().text())
+    return reponse
+  })
+  return reseauOuGarde(event, reseau, garde)
 }
 
 /*
@@ -200,7 +242,7 @@ self.addEventListener('fetch', (event) => {
     // dossiers à exclure laissait passer toute adresse inconnue.
     const sousLaPortee = url.pathname.slice(new URL(self.registration.scope).pathname.length)
     const estApplication = sousLaPortee === '' || sousLaPortee === 'index.html'
-    event.respondWith(reseauPuisCache(event, request, estApplication ? './index.html' : undefined))
+    event.respondWith(estApplication ? pageDeLApplication(event, request) : reseauPuisCache(event, request))
     return
   }
   if (url.origin === self.location.origin) {

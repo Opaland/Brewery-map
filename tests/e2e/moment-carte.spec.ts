@@ -185,8 +185,7 @@ test('CA6 : après un choix qui ne laissait rien, la brasserie retrouvée est à
 test('CA6 : un choix fait avant que la carte soit prête ne retient pas son premier cadre', async ({ page }) => {
   await ouvrir(page)
   await chercherChanaz(page)
-  // Le fond de carte est retenu : la carte n'est prête qu'une fois lâché. Un
-  // délai fixe par tuile dépassait l'attente sous Firefox (CI du 29/12).
+  // Le fond de carte est retenu : la carte n'est prête qu'une fois lâché.
   let lacher: () => void = () => undefined
   const lache = new Promise<void>((r) => {
     lacher = r
@@ -195,7 +194,8 @@ test('CA6 : un choix fait avant que la carte soit prête ne retient pas son prem
     await lache
     await route.abort()
   })
-  await page.getByTestId('ecran-carte').click()
+  // Par `versLaCarte` : sans WebGL (Firefox en CI), il n'y a pas de carte à cadrer (#595).
+  await versLaCarte(page)
   await page.getByTestId('moment-carte').selectOption('dim')
   await page.getByTestId('moment-carte').selectOption('tout')
   expect(await page.locator('.maplibregl-marker.marqueur').count()).toBe(0)

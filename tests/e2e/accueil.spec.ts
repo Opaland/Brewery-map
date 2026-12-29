@@ -1,4 +1,5 @@
 import { expect, test } from './position'
+import { ADRESSE_LOCALE } from '../../outils/port'
 import { TUILE_OSM, sansTuiles, versLaCarte, versLaListe } from './reseau'
 
 test.beforeEach(async ({ page }) => {
@@ -24,7 +25,7 @@ test.describe('la page d’accueil', () => {
     const ailleurs: string[] = []
     page.on('request', (r) => {
       const url = r.url()
-      if (url.startsWith('http://localhost:4317') || url.startsWith('data:')) return
+      if (url.startsWith(ADRESSE_LOCALE) || url.startsWith('data:')) return
       if (TUILE_OSM.test(url)) return
       ailleurs.push(url)
     })

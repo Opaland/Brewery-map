@@ -112,6 +112,12 @@ test('« tout effacer » efface aussi le carnet', async ({ page }) => {
   await page.evaluate(async () => {
     const cache = await caches.open('mousse-tuiles-v1')
     await cache.put('https://tile.openstreetmap.org/14/1/1.png', new Response('tuile'))
+    // Et ce qu'il garde de l'application (S787, #609) : la région s'y lisait.
+    for (const version of ['mousse-app-avant', 'mousse-app-enservice']) {
+      const app = await caches.open(version)
+      for (const u of ['index.html', 'communes-france.json', 'communes/departements.json', 'assets/index-iA5VBH71.js', 'communes/22.json', 'communes/2A.json', 'communes/971.json', 'departements/22/', 'brasseries/22-x/', '?dep=22'])
+        await app.put(new URL(u, location.href).href, new Response(u))
+    }
   })
   await expect(page.getByTestId('stockage-texte')).toContainText('« Effacer » les retire, avec le fond de carte déjà vu')
   await page.getByTestId('tout-effacer').click()
@@ -123,6 +129,13 @@ test('« tout effacer » efface aussi le carnet', async ({ page }) => {
   await ouvrirFiltres(page)
   await expect(page.getByTestId('pas-visitees')).toHaveAccessibleName(/\(0 visitée\)/)
   await expect.poll(() => page.evaluate(() => caches.has('mousse-tuiles-v1'))).toBe(false)
+  // Le précache reste entier : l'application s'ouvre encore hors ligne.
+  const precache = ['/index.html', '/communes-france.json', '/communes/departements.json', '/assets/index-iA5VBH71.js']
+  for (const version of ['mousse-app-avant', 'mousse-app-enservice']) {
+    await expect
+      .poll(() => page.evaluate(async (nom) => (await (await caches.open(nom)).keys()).map((q) => new URL(q.url).pathname + new URL(q.url).search), version))
+      .toEqual(precache)
+  }
 })
 
 test('deux onglets : une visite notée dans chacun, les deux restent (revue adverse S35)', async ({ context, page }) => {

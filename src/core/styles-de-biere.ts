@@ -30,8 +30,9 @@ export const STYLES_NOMMES: readonly (readonly [RegExp, Exclude<TypeDeBiere, 'au
 const STYLES_DU_FILTRE: readonly (readonly [RegExp, Exclude<TypeCherche, TypeDeBiere>])[] = [
   [/\b(triples?|tripels?|trippels?)\b(?! (?:fermentation|hop|epice|salto|n?e?ipa|.*\bstout))/, 'triple'],
   [/\b(?<!indian? )(?:pale ales?|apa)\b/, 'pale-ale'],
-  // « Bière de saison » dit le moment de l'année, pas le style.
-  [/\b(?<!de )saisons?\b/, 'saison'],
+  // « Bière de saison » dit le moment de l'année, pas le style ; « Briarde
+  // saison » n'est pas « de saison » (S788, #607).
+  [/\b(?<!\bde )saisons?\b/, 'saison'],
 ]
 
 /** « Tête d'or » → « tete d'or ». */

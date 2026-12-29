@@ -32,7 +32,10 @@ export const AVANT_2016: Readonly<Record<string, string>> = {
   'rhone alpes': '01 07 26 38 42 69 73 74',
 }
 
-/** Les sigles d'usage et les noms anglais. Liste fermée. */
+/**
+ * Les sigles d'usage et les noms anglais. Liste fermée. Écartés, faute de
+ * limites sûres : « French Riviera », « Loire Valley », « Champagne » (S788).
+ */
 const AUTREMENT: Readonly<Record<string, string>> = {
   paca: 'provence alpes cote d azur',
   idf: 'ile de france',
@@ -41,11 +44,18 @@ const AUTREMENT: Readonly<Record<string, string>> = {
   corsica: 'corse',
   burgundy: 'bourgogne',
   picardy: 'picardie',
+  'lower normandy': 'basse normandie',
+  'upper normandy': 'haute normandie',
+  occitania: 'occitanie',
 }
+
+/** « Savoy » : la Savoie et la Haute-Savoie, une région en anglais, deux départements ici (S788, #616). */
+const PAYS_ANGLAIS: Readonly<Record<string, readonly string[]>> = { savoy: ['73', '74'] }
 
 const mots = (texte: string): string => normaliser(texte.replace(APOSTROPHES, ' '))
 
 const CODES: ReadonlyMap<string, readonly string[]> = new Map([
+  ...Object.entries(PAYS_ANGLAIS),
   ...Object.entries(AVANT_2016).map(([nom, codes]) => [nom, codes.split(' ')] as const),
   ...(regions as readonly { code: string; nom: string }[])
     .map((r) => [mots(r.nom), (departements as readonly { code: string; region: string }[]).filter((d) => d.region === r.code).map((d) => d.code)] as const)

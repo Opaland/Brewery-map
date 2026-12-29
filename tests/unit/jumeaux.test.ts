@@ -3,7 +3,7 @@ import { readdirSync, readFileSync } from 'node:fs'
 import { runInNewContext } from 'node:vm'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { hotesTiers, POLITIQUE } from '../../build/csp'
-import { CACHE_TUILES } from '../../src/cacheTuiles'
+import { CACHE_TUILES, ditUnLieu, PREFIXE_APP } from '../../src/cacheTuiles'
 import { PREFERENCES_DEFAUT, type Theme } from '../../src/core/preferences'
 import { ELEMENTS_MAX } from '../../src/core/sauvegarde'
 import { appliquerTheme } from '../../src/theme'
@@ -34,6 +34,19 @@ describe('les règles jumelles', () => {
     const sw = /const CACHE_TUILES = '([^']+)'/.exec(readFileSync('public/sw.js', 'utf8'))?.[1]
     // Renommé dans le service worker seul, l'effacement viserait un cache vide.
     expect(sw).toBe(CACHE_TUILES)
+    // S787 (#609) : les communes et les pages vues sont dans ceux de l'application.
+    expect(/const PREFIXE_APP = '([^']+)'/.exec(readFileSync('public/sw.js', 'utf8'))?.[1]).toBe(PREFIXE_APP)
+  })
+
+  it('« Tout effacer » vise chaque fichier de commune, et rien du précache (S787)', () => {
+    const base = 'https://exemple.fr/Brewery-map/'
+    const communes = readdirSync('public/communes').filter((f) => f !== 'departements.json')
+    expect(communes.length).toBeGreaterThan(95)
+    for (const f of communes) expect(ditUnLieu(`${base}communes/${f}`), f).toBe(true)
+    const precache = [...(/const fichiers = \[([\s\S]*?)\n {6}\]/.exec(readFileSync('build/precache-sw.ts', 'utf8'))?.[1] ?? '').matchAll(/'\.\/([^']*)'/g)].map((m) => m[1])
+    expect(precache).toEqual(expect.arrayContaining(['index.html', 'communes/departements.json', 'communes-france.json']))
+    for (const f of [...precache, 'assets/index-iA5VBH71.js']) expect(ditUnLieu(base + f), f).toBe(false)
+    for (const f of ['brasseries/69-brignais-ninkasi-brignais/', 'departements/22/', '?dep=22']) expect(ditUnLieu(base + f), f).toBe(true)
   })
 
   // S359 (#211) : des constantes dites dans la doc et dans le code. Les

@@ -20,6 +20,12 @@ describe('les régions tapées (S773, #578)', () => {
     ['brasseries en Bretagne', BRETAGNE],
     ['bières de Bretagne', BRETAGNE],
     ['in Brittany', BRETAGNE],
+    // Les noms anglais (S788, #616) : la Savoie est deux départements.
+    ['Savoy', ['73', '74']],
+    ['breweries in Savoy', ['73', '74']],
+    ['Lower Normandy', ['14', '50', '61']],
+    ['Upper Normandy', ['27', '76']],
+    ['Occitania', ['09', '11', '12', '30', '31', '32', '34', '46', '48', '65', '66', '81', '82']],
     ['Corse', ['2A', '2B']],
     ['en région PACA', ['04', '05', '06', '13', '83', '84']],
     ["Provence-Alpes-Côte d'Azur", ['04', '05', '06', '13', '83', '84']],
@@ -35,7 +41,7 @@ describe('les régions tapées (S773, #578)', () => {
   })
 
   // Un département d'outre-mer qui est aussi sa région reste un département (S764) ; « Provence » n'est pas une région.
-  it.each(['', 'Bretagn', 'Bretagne-d’Armagnac', 'Lyon', 'Provence', 'France', 'Martinique', 'La Réunion', 'Ardèche', '29', 'à Bretagne', 'constructor'])('« %s » n’en est pas une', (texte) => {
+  it.each(['', 'Bretagn', 'Bretagne-d’Armagnac', 'Lyon', 'Provence', 'France', 'Martinique', 'La Réunion', 'Ardèche', 'Savoie', '29', 'à Bretagne', 'constructor'])('« %s » n’en est pas une', (texte) => {
     expect(regionTapee(texte)).toBeUndefined()
   })
 
@@ -76,6 +82,12 @@ describe('les départements d’une région, avec ou sans style (S773, CA5)', ()
   it('le style absent de la région n’est pas annoncé ; les filtres comptent', () => {
     expect(regionAProposer('stout en Bretagne', LISTE, filtres)).toEqual({ codes: ['29', '35', '56'], styleTape: true })
     expect(regionAProposer('ipa en Bretagne', LISTE, { categories: [0] })).toEqual({ codes: ['29', '35', '56'], styleTape: true })
+  })
+
+  it('« savoy » : la Savoie et la Haute-Savoie, avec ou sans style (S788, #616)', () => {
+    const alpes = [fiche('E', '73', 'ipa'), fiche('F', '74', 'blonde'), ...LISTE]
+    expect(regionAProposer('savoy', alpes, filtres)).toEqual({ codes: ['73', '74'], styleTape: false })
+    expect(regionAProposer('ipa in Savoy', alpes, filtres)).toEqual({ codes: ['73'], styleTape: true, style: 'ipa' })
   })
 
   it('rien pour une ville, un style seul, ou une région sans brasserie', () => {

@@ -1,6 +1,9 @@
+import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { destination, liensItineraire, plateformeDe, TRAJETS, type Trajet } from '../../src/core/itineraire'
+import { normaliser } from '../../src/core/recherche'
 import type { Brasserie } from '../../src/core/schema'
+import { lienTournee } from '../../src/core/tournee'
 import { LIGNES_REELLES } from './lignes-reelles'
 
 const TOUTES = LIGNES_REELLES as unknown as Brasserie[]
@@ -26,13 +29,38 @@ describe('la destination', () => {
   })
 
   it('une rue sans code postal est une adresse (4 fiches réelles, revue code S19)', () => {
-    for (const addr of [
-      '520 route de Combe Boiron, Saint-Maurice-sur-Dargoire',
-      'Casino JOA, Montrond-les-Bains',
-      '15 chemin de Pontardieu, Saint-Agrève',
-    ]) {
-      expect(destination({ ...base, c: 'Chabanière', addr })).toEqual({ mode: 'adresse', adresse: addr })
+    for (const [c, addr] of [
+      ['Montrond-les-Bains', 'Casino JOA, Montrond-les-Bains'],
+      ['Saint-Agrève', '15 chemin de Pontardieu, Saint-Agrève'],
+    ] as const) {
+      expect(destination({ ...base, c, addr })).toEqual({ mode: 'adresse', adresse: addr })
     }
+  })
+
+  it('S788 (#603) : une rue sans commune ni code postal reçoit la commune de la fiche', () => {
+    const adresse = (c: string, addr: string) => {
+      const d = destination({ ...base, c, addr })
+      return d.mode === 'adresse' ? d.adresse : d.mode
+    }
+    expect(adresse('Val-de-Moder', '5 rue du Cerf')).toBe('5 rue du Cerf, Val-de-Moder')
+    // Le nom dans la rue ne dit pas la ville ; une commune déléguée est suivie de la sienne.
+    expect(adresse('Nice', '5 rue de Nice')).toBe('5 rue de Nice, Nice')
+    expect(adresse('Miramas', 'Domaine de Sulauze, Chemin du vieux Sulauze')).toBe('Domaine de Sulauze, Chemin du vieux Sulauze, Miramas')
+    expect(adresse('Chabanière', '520 route de Combe Boiron, Saint-Maurice-sur-Dargoire')).toBe('520 route de Combe Boiron, Saint-Maurice-sur-Dargoire, Chabanière')
+  })
+
+  it('S788 (#603) : sur toutes les fiches réelles, chaque adresse envoyée porte un code postal ou finit par la commune', () => {
+    const fiches = JSON.parse(readFileSync('data/breweries.json', 'utf8')) as Brasserie[]
+    const adresses = fiches.flatMap((b) => {
+      const d = destination(b)
+      return d.mode === 'adresse' ? [{ b, adresse: d.adresse }] : []
+    })
+    expect(adresses.length).toBeGreaterThan(500)
+    const sansVille = adresses.filter(({ b, adresse }) => !/\b\d{5}\b/.test(adresse) && normaliser(adresse.split(',').at(-1) ?? '') !== normaliser(b.c))
+    expect(sansVille.map(({ b }) => b.n)).toEqual([])
+    // La tournée lit la même destination.
+    const uberach = fiches.filter((b) => b.n === 'Brasserie Uberach')
+    expect(new URL(lienTournee(uberach)).searchParams.get('destination')).toBe('5 rue du Cerf, Val-de-Moder')
   })
   it('le code postal et la commune seuls ne sont pas une adresse (S295 : Brasserie du Bugey)', () => {
     const bugey = { ...base, c: 'Hauteville-Lompnes', addr: '01110 Hauteville-Lompnes', lat: 45.97, lon: 5.6, coordPrecision: 'commune' as const }

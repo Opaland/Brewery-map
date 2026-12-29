@@ -39,7 +39,8 @@ test('S466 : tant que les fiches du département arrivent, le compte le dit au l
     await liberee
     await route.continue()
   })
-  await page.goto('./?dep=56')
+  // « commit » : WebKit n'émet pas `load` tant que le test retient ce fichier (#595).
+  await page.goto('./?dep=56', { waitUntil: 'commit' })
   const compte = page.getByTestId('compte')
   await expect(page.locator('.page')).toHaveAttribute('data-suite', 'attente')
   await expect(compte).toHaveText('Chargement des fiches des autres régions…')
