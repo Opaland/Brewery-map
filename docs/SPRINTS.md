@@ -4045,3 +4045,7 @@ La publication de S779 et S780 a buté sur le même test instable que S777 : apr
 ## S782 — Sur la carte, les brasseries ouvertes au moment choisi ressortent *(29/12, #525)*
 
 Cédric : « Oui, les autres pâlissent ». La carte reprend le groupe de la liste : « Ouvertes » garde sa couleur, le reste passe sur fond blanc, dessin et bord à la couleur. Un groupe de marqueurs est plein s'il contient une ouverte, et son nom dit combien. La légende explique le pâle quand il y en a.
+
+## S783 — La distance s'élargit toute seule autour d'une commune sans brasserie *(29/12, #587)*
+
+Cédric : « Oui, élargir toute seule ». Une seule règle, dans `App.tsx`, pour le champ, une proposition et « Partir de… » : les brasseries arrivées, une liste vide autour de la commune choisie fait passer la distance à la plus proche, filtres compris, et le compte le dit. Le curseur bougé à la main l'emporte.
