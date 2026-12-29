@@ -80,3 +80,38 @@ describe('chercherPourLeChamp : les communes, comme l’ancien champ', () => {
     expect(r.pres).toBe(1)
   })
 })
+
+describe('une région, un code postal (S773, #578)', () => {
+  const BRETAGNE: CommuneFrance = ['Bretagne', '36', 46.98, 1.74]
+  const deps = ['22', '29', '35', '56', '69']
+  const groupes = (texte: string, departementChoisi?: string) =>
+    proposer({ texte, communes: [BRETAGNE], departements: deps, brasseries: [], ...(departementChoisi === undefined ? {} : { departementChoisi }) })
+  const codes = (g: ReturnType<typeof groupes>) => g.find((x) => x.genre === 'departement')?.options.map((o) => o.genre === 'departement' && o.code)
+
+  it('« Bretagne » montre tous ses départements, avant le village, sans rien présélectionner', () => {
+    const g = groupes('Bretagne')
+    expect(g.map((x) => x.genre)).toEqual(['departement', 'commune'])
+    expect(codes(g)).toEqual(['22', '29', '35', '56'])
+    expect(g[0]?.options[0]?.exact).toBe(false)
+    expect(codes(groupes('en Bretagne', '29'))).toEqual(['22', '35', '56'])
+  })
+
+  it('une brasserie au nom exact passe devant la région qu’il contient', () => {
+    const liste = [{ n: 'Brasserie de Bretagne', c: 'Trégunc', d: '29' }]
+    const g = proposer({ texte: 'Brasserie de Bretagne', communes: [], departements: deps, brasseries: liste })
+    expect(g.map((x) => x.genre)).toEqual(['brasserie', 'departement'])
+    // Son nom écrit en partie : la région d'abord.
+    expect(proposer({ texte: 'Bretagne', communes: [], departements: deps, brasseries: liste }).map((x) => x.genre)).toEqual(['departement', 'brasserie'])
+  })
+
+  it('« Corse » ne montre pas deux fois la Corse-du-Sud', () => {
+    const g = proposer({ texte: 'corse', communes: [], departements: ['2A', '2B'], brasseries: [] })
+    expect(codes(g)).toEqual(['2A', '2B'])
+  })
+
+  it('« 69003 » propose le Rhône', () => {
+    expect(proposer({ texte: '69003', communes: [], departements: deps, brasseries: [] })).toEqual([
+      { genre: 'departement', options: [{ genre: 'departement', code: '69', exact: true }] },
+    ])
+  })
+})

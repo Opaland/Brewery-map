@@ -3,6 +3,7 @@ import { distanceKm, formaterDistance, type Point } from './distance'
 import type { TypeCherche } from './bieres'
 import { typeCherche } from './styles-de-biere'
 import { enActivite } from './activite'
+import { departementDuMot } from './code-postal'
 import { seulementSurPlace } from './categories'
 import { jourFerie, nommerFerie } from './feries'
 import { ceSoir, dateEnMots, nomDuJour, ouvertLe, ouvertLeSoir, ouvertMaintenant, prochainJour, type MomentDuJour, type Ouverture } from './horaires'
@@ -114,6 +115,15 @@ export const APOSTROPHES = /['’]/gu
 export const ABREVIATIONS: Readonly<Record<string, string>> = { st: 'saint', ste: 'sainte' }
 
 /**
+ * Seuls, ils ne nomment pas une commune : « la 42 » n'est pas La Talaudière.
+ * Devant une commune et son numéro (« à Lyon 69 »), ils ne trient rien. Liste
+ * fermée ; pas « près » : « près de Lyon 69 » propose d'en partir.
+ */
+const ARTICLES: ReadonlySet<string> = new Set(['le', 'la', 'les', 'l', 'de', 'du', 'des', 'd', 'en', 'a', 'au', 'aux', 'dans', 'in', 'the'])
+/** Devant une commune et son numéro, ils ne trient rien : « brasserie st etienne 42 » n'en montrait qu'une sur quatre (Marie, S773). Liste fermée. */
+const METIER: ReadonlySet<string> = new Set(['brasserie', 'brasseries', 'microbrasserie', 'microbrasseries', 'biere', 'bieres', 'brewery', 'breweries'])
+
+/**
  * La forme normale, plus celle où les apostrophes sont collées (« Le
  * Brass'in » se trouve par « brassin » comme par « brass in » ; revue
  * adverse du 15/10). Une espace en tête : « commence un mot » s'y lit.
@@ -125,15 +135,25 @@ const formes = (brut: string): string => ` ${normaliser(brut)} ${normaliser(brut
  * mot suffit (« malt » trouve Archimalt). Dans sa commune, le texte commence
  * un mot (S608, #294) : « nice » trouvait Denicé, et « rennes » Varennes. Un
  * mot vaut tel quel, ou par sa forme développée (« st » → « saint »).
+ *
+ * « St etienne 42 », « Lyon 69003 » (S773, #578) : le nombre vaut aussi le
+ * département de la brasserie, si un autre mot nomme sa commune. Seul, ou à
+ * côté du nom (« brasserie 42 »), il reste un mot : la liste n'aurait montré
+ * qu'une partie du département. Sans `d`, seuls le nom et la commune comptent.
  */
-export function repondAuxMots(brasserie: Pick<Brasserie, 'n' | 'c'>, mots: readonly string[]): boolean {
+export function repondAuxMots(brasserie: Pick<Brasserie, 'n' | 'c'> & { d?: string }, mots: readonly string[]): boolean {
   const nom = formes(brasserie.n)
   const commune = formes(brasserie.c)
-  const trouve = (mot: string) => nom.includes(mot) || commune.includes(` ${mot}`)
-  return mots.every((mot) => {
-    const developpe = ABREVIATIONS[mot]
-    return trouve(mot) || (developpe !== undefined && trouve(developpe))
-  })
+  const ou = (mot: string, trouve: (m: string) => boolean) => trouve(mot) || trouve(ABREVIATIONS[mot] ?? mot)
+  const dansLaCommune = (m: string) => commune.includes(` ${m}`)
+  const nommeLaCommune = () => mots.some((mot) => !ARTICLES.has(mot) && !METIER.has(mot) && departementDuMot(mot) === undefined && ou(mot, dansLaCommune))
+  const duDepartement = (mot: string) => brasserie.d !== undefined && departementDuMot(mot) === brasserie.d
+  const communeEtNumero = () => mots.some(duDepartement) && nommeLaCommune()
+  return mots.every(
+    (mot) =>
+      ou(mot, (m) => nom.includes(m) || dansLaCommune(m)) ||
+      ((duDepartement(mot) || METIER.has(mot) || ARTICLES.has(mot)) && communeEtNumero()),
+  )
 }
 
 /**

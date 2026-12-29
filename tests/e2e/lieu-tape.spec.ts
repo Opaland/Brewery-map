@@ -53,7 +53,8 @@ test.describe('sans départ choisi', () => {
     await expect(proposees(page)).toBeVisible()
     for (const mot of ['Vannes', 'zzzzqq', 'Morbihan', 'autour de moi']) {
       await chercher(page, mot)
-      await expect(page.getByTestId('compte')).toContainText(RIEN)
+      // Un département se propose : le compte y mène, au lieu de dire qu'il n'y a rien (S773).
+      await expect(page.getByTestId('compte')).toContainText(mot === 'Morbihan' ? 'Choisissez un département' : RIEN)
       await expect(proposees(page), mot).toHaveCount(0)
     }
   })

@@ -16,6 +16,7 @@ import {
   phraseEtatInconnu,
   phraseFermeture,
   phraseFerme,
+  phraseFinProche,
   phraseSousReserve,
   type Bloc,
   type Horaires as Blocs,
@@ -66,12 +67,15 @@ function Tableau({
   maintenant,
   departement,
   avecMaintenant,
+  finProche,
 }: {
   blocs: Blocs
   bloc: Bloc
   maintenant: Date
   departement: string
   avecMaintenant: boolean
+  /** « Ces horaires s'arrêtent le … », pour la grille du jour qui finit dans la semaine (S774). */
+  finProche: string | undefined
 }) {
   const fermeture = phraseFermeture(bloc)
   return (
@@ -80,6 +84,11 @@ function Tableau({
       {bloc.remarque !== undefined && (
         <p className="horaires-remarque" data-testid="horaires-remarque">
           <strong>{t('À savoir :')}</strong> <EnFrancais>{bloc.remarque}</EnFrancais>
+        </p>
+      )}
+      {finProche !== undefined && (
+        <p className="horaires-remarque" data-testid="horaires-fin-proche">
+          <strong>{finProche}</strong>
         </p>
       )}
       {fermeture === undefined ? (
@@ -101,8 +110,8 @@ function Tableau({
           période de validité, quand la source la donne (S426, #429) ; sinon,
           on ne la sait pas (S295, la fiche face à la concurrence). Une
           fermeture datée dit déjà sa période (S558) ; passée, elle dit son
-          année (S578). */}
-      {(fermeture === undefined || (bloc.jusquau !== undefined && dateDeParis(maintenant) > bloc.jusquau)) && (
+          année (S578). La fin proche est déjà dite au-dessus (S774). */}
+      {finProche === undefined && (fermeture === undefined || (bloc.jusquau !== undefined && dateDeParis(maintenant) > bloc.jusquau)) && (
         <p className="fiche-aide" data-testid="horaires-validite">
           {phraseJusquau(bloc, maintenant) ?? t('Ils peuvent avoir changé depuis : la source ne dit pas jusqu’à quand ils valent.')}
         </p>
@@ -151,6 +160,7 @@ export function Horaires({
             departement={brasserie.d}
             // Les états qu'« En bref » dit déjà ne se redisent pas (S312, S742).
             avecMaintenant={!dites.includes(b.nature) && (duJour === undefined ? premier : duJour === b)}
+            finProche={duJour === b ? phraseFinProche(toutes, b.nature, instant) : undefined}
           />
         )
       })}

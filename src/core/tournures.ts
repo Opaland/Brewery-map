@@ -1,3 +1,5 @@
+import { codesDeRegion } from './regions-tapees'
+
 /**
  * « Une brasserie sympa près de Lyon » (S622, Marie) : les tournures qui
  * entourent un lieu, dans la recherche. Des listes fermées ; elles ne
@@ -31,11 +33,14 @@ const PAS_UN_LIEU = /^(?:chez\s+)?(?:moi|nous|ici|(?:l[ae]\s+|une?\s+)?(?:maison
 
 /**
  * Une région n'est pas le village du même nom : « ipa en Bretagne »
- * proposait Bretagne, dans l'Indre (S764). L'application ne sait pas
- * encore chercher par région : rien ne se propose. Liste fermée.
+ * proposait Bretagne, dans l'Indre (S764). Ses départements se proposent à
+ * part (S773) ; « Provence » et « France » n'en sont pas, rien ne se propose.
  */
-const REGION = /^(?:la\s+|l['’]\s*)?(?:bretagne|brittany|normandie|normandy|corse|corsica|alsace|lorraine|auvergne|occitanie|bourgogne|burgundy|aquitaine|picardie|provence|limousin|[îi]le[-\s]de[-\s]france|france)$/iu
-export const estUnLieu = (reste: string): boolean => reste !== '' && !PAS_UN_LIEU.test(reste) && !REGION.test(reste)
+const TROP_VASTE = /^(?:la\s+)?(?:provence|france)$/iu
+export const estUnLieu = (reste: string): boolean => reste !== '' && !PAS_UN_LIEU.test(reste) && !TROP_VASTE.test(reste) && codesDeRegion(reste) === undefined
+
+/** Les départements de la région tapée, seule ou après un mot du métier : « brasseries en Bretagne » (S773). */
+export const regionTapee = (texte: string): readonly string[] | undefined => codesDeRegion(texte.trim().replace(AVANT, ''))
 const PRES_SEUL = new RegExp(String.raw`^${PRES}\s`, 'iu')
 /** Le texte s'ouvre-t-il par une préposition de lieu ? */
 export const ouvreParUnePreposition = (texte: string): boolean => [PRES_SEUL, A, IN, AU, DANS].some((m) => m.test(`${texte} `))
