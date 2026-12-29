@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs'
 import type { Plugin } from 'vite'
+import { identifiantDepart } from '../src/core/adresse-de-page.ts'
 import { partDesFiches, type Part } from '../src/core/decoupage.ts'
 
 /**
@@ -13,8 +14,13 @@ import { partDesFiches, type Part } from '../src/core/decoupage.ts'
  */
 const MOTIF = /[\\/]data[\\/]breweries\.json\?(premier-ecran|suite)$/
 
-/** La fiche telle qu'elle part dans la page : sans son `id` (S492). */
-export function sansIdentifiant<T extends { id?: string }>(fiche: T): Omit<T, 'id'> {
+/**
+ * La fiche telle qu'elle part dans la page : sans son `id` (S492), sauf s'il
+ * ne se retrouve pas depuis le département, la commune et le nom (une
+ * brasserie qui a déménagé). « Partager » en a besoin (S796).
+ */
+export function sansIdentifiant<T extends { id?: string; d: string; c: string; n: string }>(fiche: T): Omit<T, 'id'> {
+  if (fiche.id !== undefined && fiche.id !== identifiantDepart(fiche)) return fiche
   // eslint-disable-next-line @typescript-eslint/no-unused-vars -- le reste est ce qu'on rend
   const { id, ...reste } = fiche
   return reste
@@ -48,11 +54,11 @@ export function decouperDonnees(): Plugin {
     transform(code, id) {
       const part = MOTIF.exec(id)?.[1] as Part | undefined
       if (part === undefined) return null
-      // L'`id` (S492) ne part pas dans la page : l'application ne le lit pas
-      // encore, et 978 identifiants pèseraient sur le premier écran.
+      // L'`id` (S492) ne part pas dans la page : 989 identifiants pèseraient sur
+      // le premier écran, et presque tous se retrouvent (S796).
       // Les remarques se marquent avant : la relecture est rangée par `id` (S768).
       const relues = JSON.parse(readFileSync(REMARQUES_SIMPLES, 'utf8')) as RemarquesSimples
-      const fiches = marquerRemarques(JSON.parse(code) as { d: string; id?: string; horaires?: { remarque?: string }[] }[], relues).map(sansIdentifiant)
+      const fiches = marquerRemarques(JSON.parse(code) as { d: string; c: string; n: string; id?: string; horaires?: { remarque?: string }[] }[], relues).map(sansIdentifiant)
       // Un module JavaScript, déclaré comme tel : avec un paramètre dans
       // l'adresse, Vite 8 ne traite plus le fichier comme du JSON, et le
       // texte rendu était lu comme un module vide (vu au test, S294).

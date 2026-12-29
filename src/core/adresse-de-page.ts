@@ -23,6 +23,14 @@ export function identifiantDAdresse(nom: string): string {
     .replace(/^-+|-+$/g, '')
 }
 
+/** Le dossier des pages de brasserie, sous la racine du site ; le service worker le nomme aussi (`public/sw.js`), un test les tient d'accord. */
+export const DOSSIER_DES_BRASSERIES = 'brasseries'
+
+/** L'`id` que reçoit une fiche à son entrée (S492), sans le suffixe d'une homonyme. */
+export function identifiantDepart(f: { d: string; c: string; n: string }): string {
+  return [f.d.toLowerCase(), identifiantDAdresse(f.c), identifiantDAdresse(f.n)].filter((m) => m !== '').join('-')
+}
+
 /** La politique d'une page statique : aucun script, rien hors de l'origine. */
 export const POLITIQUE_DES_PAGES = "default-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'"
 

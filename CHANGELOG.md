@@ -20,6 +20,7 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 
 #### Nouveauté feature
 
+- S796 : « Partager » envoie la page de la brasserie, au lieu du lien de sa fiche dans l'application (#615).
 - S795 : la tournée s'envoie au groupe en texte, avec adresses et liens (#612).
 - S794 : les étapes de la tournée se cochent parmi les favoris (#612).
 - S793 : les filtres « Triple », « Pale ale » et « Saison » trouvent aussi les bières que leur source range par couleur (#608).

@@ -874,4 +874,5 @@ export const EN: Readonly<Record<string, string>> = {
   "Pour le groupe : noms, adresses et liens des étapes, par ordre alphabétique ; ni votre départ, ni l’ordre de la route.": "For the group: names, addresses and links of the stops, in alphabetical order; not your starting point, nor the order of the route.",
   "Envoyer la tournée en texte": "Send the tour as text",
   "Votre tournée s’envoie au groupe en texte, avec les adresses et les liens de ses étapes.": "Send your tour to the group as text, with the addresses and links of its stops.",
+  "« Partager » envoie la page web de la brasserie, quand elle en a une : l’aperçu du lien peut porter son nom.": "“Share” sends the brewery’s own web page (in French), when it has one: the link preview can carry its name.",
 }

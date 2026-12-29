@@ -1,4 +1,4 @@
-import { identifiantDAdresse } from './adresse-de-page'
+import { identifiantDepart } from './adresse-de-page'
 
 /**
  * L'identifiant figé d'une fiche (S492, #192 ; Cédric le 26/12 : « Oui, `id`
@@ -17,7 +17,7 @@ export const MOTIF_IDENTIFIANT = /^(\d{2}|2[ab])(-[a-z0-9]+)+$/
  * libre, « -2 », « -3 »… : aucun `id` existant ne change jamais.
  */
 export function identifiantDeFiche(f: { d: string; c: string; n: string }, pris: ReadonlySet<string>): string {
-  const base = [f.d.toLowerCase(), identifiantDAdresse(f.c), identifiantDAdresse(f.n)].filter((m) => m !== '').join('-')
+  const base = identifiantDepart(f)
   if (!pris.has(base)) return base
   for (let k = 2; ; k++) {
     const candidat = `${base}-${String(k)}`

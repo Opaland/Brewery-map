@@ -127,11 +127,13 @@ describe('un lot d’identifiants ne revoit aucune fiche (CA7)', () => {
 })
 
 describe('le premier écran ne porte pas l’identifiant (CA8)', () => {
-  it('le découpage le retire de chaque fiche, et rien d’autre', () => {
-    expect(sansIdentifiant({ id: '69-x', n: 'A', d: '69' })).toEqual({ n: 'A', d: '69' })
+  it('le découpage le retire de chaque fiche, sauf de celles où il ne se retrouve pas (S796), et rien d’autre', () => {
+    expect(sansIdentifiant({ id: '69-x-a', c: 'X', n: 'A', d: '69' })).toEqual({ c: 'X', n: 'A', d: '69' })
+    expect(sansIdentifiant({ id: '69-y-a', c: 'X', n: 'A', d: '69' })).toEqual({ id: '69-y-a', c: 'X', n: 'A', d: '69' })
     const parts = [...(premierEcran as Record<string, unknown>[]), ...(suite as Record<string, unknown>[])]
     expect(parts.length).toBeGreaterThan(900)
-    expect(parts.filter((f) => 'id' in f)).toEqual([])
+    // Une poignée : celles qui ont déménagé. Le premier écran ne grossit pas.
+    expect(parts.filter((f) => 'id' in f).length).toBeLessThan(20)
     const fichier = JSON.parse(readFileSync('data/breweries.json', 'utf8')) as Record<string, unknown>[]
     expect(Object.keys(parts[0] ?? {})).toEqual(Object.keys(fichier.find((f) => f.n === parts[0]?.n) ?? {}).filter((k) => k !== 'id'))
   })

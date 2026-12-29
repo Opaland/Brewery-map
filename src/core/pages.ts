@@ -3,7 +3,7 @@ import { enActivite } from './activite'
 import { liensDesBieres, mentionDuLien, phraseDuCatalogue, TYPES_BIERE, typeADire } from './bieres'
 import { CATEGORIES } from './categories'
 import { NOMS_DEPARTEMENTS } from './departements'
-import { POLITIQUE_DES_PAGES, identifiantDAdresse } from './adresse-de-page'
+import { DOSSIER_DES_BRASSERIES, POLITIQUE_DES_PAGES, identifiantDAdresse } from './adresse-de-page'
 import { aDesHoraires } from './fermetures'
 import { adresseDeRue, ceQuiManque, hoteDeSource, origineDuNumero, lienTelephone, phraseConfiance, phraseDuManque } from './fiche'
 import { JOURS, phraseFermeture, sansGrillesPassees, type Bloc, type CleJour } from './horaires'
@@ -375,9 +375,6 @@ export function pageDeBrasserie(fiche: Brasserie, id: string, le: Date = new Dat
   })
 }
 
-/** Le dossier des pages de brasserie, sous la racine du site ; le service worker le nomme aussi (`public/sw.js`), un test les tient d'accord. */
-export const DOSSIER_DES_BRASSERIES = 'brasseries'
-
 /** L'`id` d'une fiche publiée ; une fiche qui n'en a pas arrête le build. */
 export function identifiantPublie(b: Pick<Brasserie, 'id' | 'n'>): string {
   if (b.id === undefined) throw new Error(`pages : « ${b.n} » n’a pas d’identifiant`)
@@ -412,4 +409,4 @@ export function pagesDeBrasseries(brasseries: readonly Brasserie[]): PageEcrite[
   })
 }
 
-export { POLITIQUE_DES_PAGES, identifiantDAdresse }
+export { DOSSIER_DES_BRASSERIES, POLITIQUE_DES_PAGES, identifiantDAdresse }

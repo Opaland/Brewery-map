@@ -26,7 +26,7 @@ import {
 } from './core/fiche'
 import { rechercheGoogleMaps } from './core/google-maps'
 import { estDeOsm, noteCitee, noteDeFiche, siteOsm } from './core/osm-france'
-import { lienDeFiche } from './core/partage'
+import { lienAPartager } from './core/partage'
 import { NOTE_MAX } from './core/preferences'
 import type { Brasserie } from './core/schema'
 import { lienSignalement, mentionSignalement } from './core/signalement'
@@ -59,12 +59,13 @@ function Court({ nom, children }: { nom: string; children: string }) {
 
 /**
  * Partager une fiche (S27) : le menu de partage du téléphone, ou le lien
- * copié. Le lien ne porte que le nom (`core/partage.ts`).
+ * copié. C'est la page de la brasserie (S796, `core/partage.ts`).
  */
-function BoutonPartager({ nom }: { nom: string }) {
+function BoutonPartager({ brasserie }: { brasserie: Brasserie }) {
+  const nom = brasserie.n
   const { etat, partager: remettre } = usePartage()
   const partager = () => {
-    const url = lienDeFiche(window.location.href, nom)
+    const url = lienAPartager(window.location.href, brasserie)
     remettre({ title: `${nom} — Mousse de Poche`, url }, url)
   }
   return (
@@ -427,7 +428,7 @@ export function Fiche({
             <Court nom={`${t('Visitée le {date} — retirer cette visite', { date: libelleVerification(visite) })} ${brasserie.n}`}>{t('Visitée')}</Court>
           )}
         </button>
-        <BoutonPartager nom={brasserie.n} />
+        <BoutonPartager brasserie={brasserie} />
         {/* « Visitée » est un mot d'état : le toucher retire la visite. Son
             jour se lit ici, et se remet (revue Marie, S646). */}
         {visite !== undefined ? (
