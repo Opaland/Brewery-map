@@ -31,6 +31,7 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 - S765 : un seul champ « Où ? Quoi ? » propose les villes, les départements et les brasseries (#344).
 - S773 : une région tapée (« Bretagne », « ipa en Alsace ») propose ses départements, un code postal le sien (#578).
 - S781 : version 1.1.0, avec ses trois points.
+- S785 : version 1.2.0, avec ses trois points.
 - S774 : la fin proche des horaires se lit aussi au-dessus de leur tableau (#552).
 
 #### Nouveauté bug
@@ -53,6 +54,7 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 
 #### Nouveauté technical enabler
 
+- S785 : le test du département lié n'attend plus un chargement complet que WebKit ne signale pas (#595).
 - S784 : quatre personas de plus (Nora, Solange, Samir, Odile) et un angle, le réutilisateur des données, chacun avec son agent ; 22 issues ouvertes et 21 mises à jour par leur étude.
 - S776 : les filtres gardés, leur remise à zéro, le thème, le rectangle des outils et leur nom ne s'écrivent plus deux fois sans garde (#588).
 - S775 : le test de `DESIGN.md` compare la valeur de chaque jeton (#367).

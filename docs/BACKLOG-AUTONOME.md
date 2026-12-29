@@ -216,6 +216,6 @@ L'étiquette `attend-Cédric` fait foi ; ce tableau dit pourquoi.
 
 | Champ | Valeur |
 |---|---|
-| Dernier déclenchement | 29/12, trois passages demandés par Cédric (#593, #594, puis S775, S776 et la version 1.1.0) |
-| Dernier item traité | S776, #588 (seconde case) ; prochain : la première case de #588, puis l'issue des restes du 29/12 |
+| Dernier déclenchement | 29/12 à 13 h 23 (S785 : test WebKit du département lié, version 1.2.0), après trois passages demandés par Cédric le matin (#593, #594, #597) |
+| Dernier item traité | S785, case WebKit de #595 ; prochain : la première case de #588, puis les autres cases de #595 |
 | Déclenchements sans item codable d'affilée | 0 |

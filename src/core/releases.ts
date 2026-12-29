@@ -13,6 +13,15 @@ export interface Release {
 
 export const RELEASES: readonly [Release, ...Release[]] = [
   {
+    version: '1.2.0',
+    date: '2026-12-29',
+    points: [
+      '« Quand ? » se choisit aussi sur la carte du téléphone, sans revenir à la liste.',
+      'Sur la carte, les brasseries annoncées ouvertes au moment choisi ressortent.',
+      'Une commune sans brasserie à portée élargit la distance toute seule.',
+    ],
+  },
+  {
     version: '1.1.0',
     date: '2026-12-29',
     points: [
