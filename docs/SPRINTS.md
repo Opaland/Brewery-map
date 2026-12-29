@@ -4037,3 +4037,7 @@ Cédric : « Oui, dans la fiche seule ». Le champ `cuisine` recopie les mots du
 ## S781 — Version 1.1.0 *(29/12)*
 
 Des possibilités nouvelles depuis la 1.0.3 : numéro mineur. Notes : `docs/releases/v1.1.0.md`.
+
+### S777, suite : le retour au carnet, sur ordinateur *(29/12)*
+
+La publication de S779 et S780 a buté sur le même test instable que S777 : après « retour », le titre du carnet n'était pas toujours à l'écran. Non reproduit ici en 64 essais (processeur bridé, couche OpenStreetMap retardée) ; la cause est donc déduite, pas vue : l'animation de la fiche, que S777 corrigeait à l'image suivante. Une fiche vue depuis le carnet arrive désormais sans animation. Sous Firefox, le test de la carte retenue lâche le fond au lieu d'attendre un délai par tuile.

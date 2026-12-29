@@ -2251,6 +2251,7 @@ export function App({
             selection={selection}
             focaliser={focaliser}
             versYAller={versYAller}
+            sansAnimation={enVue}
             favoris={ensembleFavoris}
             onBasculerFavori={basculerUnFavori}
             visites={datesDeVisite}
