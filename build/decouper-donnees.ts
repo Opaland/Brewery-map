@@ -20,7 +20,7 @@ export function sansIdentifiant<T extends { id?: string }>(fiche: T): Omit<T, 'i
   return reste
 }
 
-/** Par `id` de fiche, le texte exact des remarques relues comme sans effet sur les heures (S767, #552). */
+/** Par `id` de fiche, le texte exact des remarques relues comme sans effet sur les heures (S768, #552). */
 export type RemarquesSimples = Readonly<Record<string, readonly string[]>>
 
 /**
@@ -50,7 +50,7 @@ export function decouperDonnees(): Plugin {
       if (part === undefined) return null
       // L'`id` (S492) ne part pas dans la page : l'application ne le lit pas
       // encore, et 978 identifiants pèseraient sur le premier écran.
-      // Les remarques se marquent avant : la relecture est rangée par `id` (S767).
+      // Les remarques se marquent avant : la relecture est rangée par `id` (S768).
       const relues = JSON.parse(readFileSync(REMARQUES_SIMPLES, 'utf8')) as RemarquesSimples
       const fiches = marquerRemarques(JSON.parse(code) as { d: string; id?: string; horaires?: { remarque?: string }[] }[], relues).map(sansIdentifiant)
       // Un module JavaScript, déclaré comme tel : avec un paramètre dans

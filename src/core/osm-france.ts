@@ -341,14 +341,14 @@ const MOTS_FERMEE = /\b(ancienne?|incertaine?|fermee?|desaffectee?)\b/
  *
  * S747 : le troisième a cessé son activité (3 Mâts, Strasbourg).
  *
- * S768 : le quatrième ne brasse plus là (La Rainette, Chazelles).
+ * S769 : le quatrième ne brasse plus là (La Rainette, Chazelles).
  */
 export const OSM_ECARTES: ReadonlySet<string> = new Set([
   'node/13098373138',
   'node/1432918673',
   // S747 (#447, décision de Cédric du 28/12) : liquidation judiciaire (BODACC du 13/10).
   'node/13644756121',
-  // S768 (#558, décision de Cédric du 29/12) : on ne brasse plus au moulin de Chazelles (chazelles.info, 11/03).
+  // S769 (#558, décision de Cédric du 29/12) : on ne brasse plus au moulin de Chazelles (chazelles.info, 11/03).
   'way/58903884',
 ])
 

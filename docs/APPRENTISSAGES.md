@@ -75,7 +75,7 @@ pourquoi.
   (04/12, Léman : « Horaires du magasin. », « TapRoom, le bar de la brasserie. ») :
   `ouvertLe` rend « sous réserve » dès qu'une remarque existe, et la fiche
   répète la nature déjà dite (persona Cédric). Parade : pas de remarque qui
-  ne nuance rien ; le nom du lieu va dans la note. Depuis S767, une remarque
+  ne nuance rien ; le nom du lieu va dans la note. Depuis S768, une remarque
   relue sans effet sur les heures se range dans `build/remarques-simples.json`.
 - **La note ne cite que les sources de la fiche** (04/12, Léman :
   l'office cité dans la note, absent des sources). Parade : la note ne cite

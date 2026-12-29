@@ -71,7 +71,7 @@ function fermeMalgreLaGrille(bloc: Bloc, jour: Pick<JourDate, 'annee' | 'mmjj'>,
  * ne dit rien d'autre que cette fermeture, déjà comptée (S501). « Le dimanche
  * et » n'est compté que si la grille n'ouvre pas ces jours-là : sinon la
  * remarque la contredit, et reste à lire. Pas non plus quand la relecture a
- * jugé qu'elle ne met aucune heure en doute (« Horaires du brewpub. », S767).
+ * jugé qu'elle ne met aucune heure en doute (« Horaires du brewpub. », S768).
  */
 function remarqueNuance(bloc: Bloc): boolean {
   if (bloc.remarque === undefined || bloc.remarqueSimple === true) return false

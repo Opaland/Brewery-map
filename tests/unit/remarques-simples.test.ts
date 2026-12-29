@@ -6,7 +6,7 @@ import { marquerRemarques } from '../../build/decouper-donnees'
 import { etatAuMoment, ouvertLe, ouvertLeSoir, ouvertMaintenant, prochaineOuverture } from '../../src/core/horaires'
 import type { Brasserie } from '../../src/core/schema'
 
-/** S767 (#552) : « sous réserve » seulement quand la remarque met les heures en doute. */
+/** S768 (#552) : « sous réserve » seulement quand la remarque met les heures en doute. */
 type Fiche = Pick<Brasserie, 'id' | 'n' | 'horaires'>
 const FICHIER = JSON.parse(readFileSync('data/breweries.json', 'utf8')) as Brasserie[]
 const PAGE = [...(premierEcran as Brasserie[]), ...(suite as Brasserie[])]
@@ -25,7 +25,7 @@ const FERIE = { cle: 'sam', annee: 2026, mmjj: '08-15' } as const
 const SAMEDI_18H = new Date('2026-10-17T16:00:00Z')
 const VENDREDI = new Date('2026-10-16T16:00:00Z')
 
-describe('une remarque relue comme sans effet sur les heures (S767)', () => {
+describe('une remarque relue comme sans effet sur les heures (S768)', () => {
   it('CA1 : l’instant, le jour, le soir et la prochaine ouverture ne sont plus « sous réserve »', () => {
     expect(ouvertMaintenant(relue, SAMEDI_18H)).toEqual({ etat: 'ouvert', jusqua: '22:00' })
     expect(ouvertLe(relue, SAMEDI)).toBe('oui')
@@ -45,7 +45,7 @@ describe('une remarque relue comme sans effet sur les heures (S767)', () => {
   })
 })
 
-describe('les fiches de la page (S767, CA5)', () => {
+describe('les fiches de la page (S768, CA5)', () => {
   const bloc = (n: string) => PAGE.find((b) => b.n === n)?.horaires?.[0]
 
   it('« Horaires du brewpub. » est relue, « les horaires peuvent changer » ne l’est pas', () => {

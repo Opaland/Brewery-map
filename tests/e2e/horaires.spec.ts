@@ -31,7 +31,7 @@ test('une fiche restée ouverte passe d’« ouvert » à « fermé » à l’he
   )
 })
 
-/** S767 (#552) : la remarque relue se lit toujours ; celle qui doute garde « sous réserve ». */
+/** S768 (#552) : la remarque relue se lit toujours ; celle qui doute garde « sous réserve ». */
 test('« sous réserve » ne s’affiche que si la remarque met les heures en doute', async ({ page }) => {
   await sansTuiles(page)
   // Vendredi 16/10, 18 h à Paris.
