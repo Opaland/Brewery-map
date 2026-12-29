@@ -193,7 +193,7 @@ Estimation du 02/12, au rythme d'alors (un item sur deux jours) : un mois. Les p
 | #189 | L'issue du département en cours : la routine du matin |
 | S380 | La clé est en place (02/12) ; reste la case « Allow GitHub Actions to create and approve pull requests » et l'avis de Cédric sur #320 |
 | #274 | Reprendre le point OSM quand l'IGN échoue : la précision `osm` est réservée aux fiches venues d'OpenStreetMap (revue adverse S54) ; en nommer une autre, ou lever la réserve, est à Cédric |
-| #294, #298, #302, #308, #311 | Les pistes écrites dans l'issue attendent son choix |
+| #294, #298, #302, #311 | Les pistes écrites dans l'issue attendent son choix |
 | #387 | #192, l'identifiant stable (décision de Cédric du 04/12) |
 | #389 | #376, l'export GPX de la tournée |
 | #391 | « Plus tard » (Cédric, 04/12) |

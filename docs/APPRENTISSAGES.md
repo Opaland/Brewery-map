@@ -68,9 +68,10 @@ pourquoi.
   « code postal + commune » dans `adresse` ; la fiche part au centre.
 - **Une brasserie peut n'être ni dans SIRENE ni dans OSM** (28/11, Territoire de
   Belfort : Microbrasserie & compagnie et Brasserie des Belles Filles, lues sur
-  l'office). `campagne.ts` n'a pas de candidat pour elles, et une fiche écrite à
-  la main contournerait l'outil et la garde. Parade : les consigner dans
-  l'issue du département avec la page lue, et demander à Cédric (#308).
+  l'office). Parade (S770, décision de Cédric du 29/12) : l'écrire dans
+  `curation/campagne/<dép>-rN-trouves.json`, que `campagne.ts relancer` lit
+  (skill `campagne-departement`). Jamais de fiche à la main. Prêtes à relire :
+  90-r2 et 75-r3 (#308, #400).
 - **Une remarque de grille qui ne fait que nommer le lieu met tout « sous réserve »**
   (04/12, Léman : « Horaires du magasin. », « TapRoom, le bar de la brasserie. ») :
   `ouvertLe` rend « sous réserve » dès qu'une remarque existe, et la fiche

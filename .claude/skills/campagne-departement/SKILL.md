@@ -38,7 +38,8 @@ vagues de dix au plus. Le prompt, à recopier en changeant le fichier :
 > tourisme seul est repris, s'il est dans le bloc de la brasserie, jamais le
 > numéro de l’office lui-même ; un portable vient de la brasserie. Cherche le site officiel d'abord, puis
 > Untappd (qui est aussi la source des bières), puis l'office de tourisme ;
-> fais au moins deux recherches par candidat. Lis `docs/DONNEES.md` et
+> fais au moins deux recherches par candidat. Si un candidat a une `page`,
+> ouvre-la d'abord : c'est là qu'il a été trouvé, et rien n'en est encore cru. Lis `docs/DONNEES.md` et
 > `src/core/categories.ts`. Vérifie qu'aucun n'est déjà une fiche de
 > `data/breweries.json`.
 > RENDS un tableau JSON au format exact de `lectureAgentSchema`
@@ -124,6 +125,23 @@ L'outil écrit `curation/dep-21-r2-candidats.json` et
 `curation/campagne/21-r2-paquets.json`. On suit ensuite les étapes 2 à 6
 avec `21-r2` à la place de `21` (`21-r2-lus.json`, `21-r2-raisons.json`,
 `rendre 21-r2 …`, `appliquer 21-r2`). Un troisième passage s'appelle `21-r3`.
+
+## Une brasserie trouvée sur sa page, sans registre ni point OSM (S770)
+
+Décision de Cédric du 29/12 (#308, #400). Ni fiche à la main, ni raison
+« hors des candidats » : l'écrire dans `curation/campagne/<dép>-rN-trouves.json`,
+où `<dép>-rN` est la prochaine relance du département :
+
+```json
+[{ "nom": "…", "commune": "…", "adresse": "… ou null", "page": "https://…" }]
+```
+
+`relancer <dép>-rN` l'ajoute aux candidats « à relancer », avec une clé
+`web:<commune>-<nom>`. La `page` est le site de la brasserie ou un office de
+tourisme ; un réseau social ou Untappd est refusé, comme une brasserie déjà
+en fiche. Un annuaire ou un article de presse ne suffit pas non plus : l'outil
+ne le reconnaît pas, c'est à la lecture de l'écarter. La suite ne change pas :
+un lecteur, la page rouverte, `rendre`, `appliquer`.
 
 ## 7. PR et merge
 

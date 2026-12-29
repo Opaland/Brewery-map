@@ -21,6 +21,8 @@
  *     relance a son lot à elle, `dep-21-r2`, que `rendre` et `appliquer`
  *     prennent comme un département : réécrire `dep-21.json`, déjà appliqué,
  *     ferait rougir la garde de `data/`.
+ *     (S770) S'il existe, `curation/campagne/21-r2-trouves.json` y ajoute des
+ *     brasseries trouvées sur leur page, sans registre ni point OSM (#308).
  *
  *   npx tsx outils/campagne.ts appliquer 03 15
  *     Applique chaque lot entier par la règle de Cédric du 21/10, puis retire
@@ -32,8 +34,9 @@
  */
 import { execFileSync } from 'node:child_process'
 import { existsSync, mkdirSync, readdirSync, readFileSync, unlinkSync, writeFileSync } from 'node:fs'
-import { candidatsARelancer, compteRenduDuLot, lotDepartemental, paquetsDeCandidats, passageDAvant, PAROLE_REGLE_21_10, type LotDepartemental } from '../src/core/campagne'
+import { candidatsARelancer, candidatsTrouves, compteRenduDuLot, lotDepartemental, paquetsDeCandidats, passageDAvant, PAROLE_REGLE_21_10, type LotDepartemental } from '../src/core/campagne'
 import type { CandidatEnCause } from '../src/core/candidats'
+import { validerBrasseries } from '../src/core/schema'
 import { TSX_CLI } from './tsx'
 
 const DOSSIER = 'curation/campagne'
@@ -57,8 +60,14 @@ function preparer(deps: readonly string[]): void {
   }
 }
 
+function lireFiches() {
+  const lu = validerBrasseries(lireJson('data/breweries.json'))
+  if (!lu.ok) throw new Error('data/breweries.json invalide')
+  return lu.brasseries
+}
+
 /** Le passage d'avant : `21` pour `21-r2`, `21-r2` pour `21-r3`. */
-function relancer({ id }: LotDepartemental): void {
+function relancer({ id, dep }: LotDepartemental): void {
   // Une relance déjà lancée garde ses raisons, que les agents ont rédigées (revue adverse S356).
   if (existsSync(`curation/dep-${id}-candidats.json`)) throw new Error(`curation/dep-${id}-candidats.json existe déjà : la relance ${id} est commencée`)
   const avant = passageDAvant(id)
@@ -66,13 +75,16 @@ function relancer({ id }: LotDepartemental): void {
   const candidats = lireJson(`curation/dep-${avant}-candidats.json`) as CandidatEnCause[]
   const raisons = lireJson(`${DOSSIER}/${avant}-raisons.json`) as Record<string, string>
   const lus = (lireJson(`${DOSSIER}/${avant}-lus.json`) as { cle: string }[]).map((l) => l.cle)
-  const aRelancer = candidatsARelancer(candidats, raisons, lus)
+  const repris = candidatsARelancer(candidats, raisons, lus)
+  const fichierTrouves = `${DOSSIER}/${id}-trouves.json`
+  const trouves = existsSync(fichierTrouves) ? candidatsTrouves(lireJson(fichierTrouves), dep, lireFiches(), repris) : []
+  const aRelancer = [...repris, ...trouves]
   const { paquets, sansRecherche } = paquetsDeCandidats(aRelancer)
   writeFileSync(`curation/dep-${id}-candidats.json`, `${JSON.stringify(aRelancer, null, 1)}\n`)
   writeFileSync(`${DOSSIER}/${id}-paquets.json`, `${JSON.stringify(paquets, null, 1)}\n`)
   const raisonsNeuves = Object.fromEntries(sansRecherche.map((r) => [r.cle, r.raison]))
   writeFileSync(`${DOSSIER}/${id}-raisons.json`, `${JSON.stringify(raisonsNeuves, null, 1)}\n`)
-  console.log(`${id} : ${String(aRelancer.length)} candidats à relancer, ${String(paquets.length)} paquets`)
+  console.log(`${id} : ${String(aRelancer.length)} candidats à relancer, dont ${String(trouves.length)} trouvés sur leur page, ${String(paquets.length)} paquets`)
 }
 
 function rendre(dep: string, nom: string, sprint: string): void {

@@ -564,3 +564,4 @@ Des cartes de décision dans le projet ; les libellés sont ceux qu'il a choisis
 |---|---|---|
 | #552, garder « sous réserve » seulement quand une remarque met vraiment les heures en doute ? | « Oui, trier les remarques » | S768 |
 | #558, retirer le point de La Rainette, à Chazelles ? | « Retirer le point » | S769 |
+| #308 et #400, accepter une brasserie trouvée sur sa page, sans registre ni OpenStreetMap ? | « Oui, avec leur page comme source » : l'outil accepte ces candidates, puis Paname, Microbrasserie & compagnie et les Belles Filles sont relues | S770, puis les lots 75-r3 et 90-r2 |

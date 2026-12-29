@@ -44,8 +44,7 @@ est dans `docs/SPRINTS.md` (un paragraphe par sprint), `CHANGELOG.md`,
   `relecture-ia.yml` (catégories et bières), le mot du mois.
 - Déclarer le plan du site (`sitemap.xml`) dans la Search Console.
 - Une adresse de contact hors GitHub (#38) ; le logo (#340) ;
-  les deux brasseries du Territoire de
-  Belfort (#308) ; Paname (#400) ; les essais d'agents (#216).
+  les essais d'agents (#216).
 - Envoyer (ou jeter) le brouillon de courriel pour Projet Amertume ; les trois
   questions de `docs/ETUDE-NETATMO.md` ; la liste `curation/A-MONTRER.md` ;
   garder ou non les deux portables lus sur un office (Flavigny, La
@@ -60,6 +59,8 @@ est dans `docs/SPRINTS.md` (un paragraphe par sprint), `CHANGELOG.md`,
   par règle (S493). Ses restes sont dans les issues ouvertes.
 - Avant Noël et chaque pont : relire les annonces de fermeture des sites et en
   faire un lot de grilles datées (modèle : `docs/stories/S578.md`).
+- Relire les brasseries trouvées sur leur page (90-r2 et 75-r3, #308, #400) :
+  `campagne.ts relancer`, puis la suite ordinaire.
 - Relances de départements « à relancer », la plus ancienne d'abord :
   l'état et la suivante sont dans `docs/ROUTINE.md`.
 - Puis l'ordre de `docs/BACKLOG-AUTONOME.md`, et les « Restes de S… » de
