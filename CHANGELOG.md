@@ -40,10 +40,6 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 
 ### Moteur
 
-#### Nouveauté technical enabler
-
-- S782 : le test du département lié passe aussi sous WebKit (#595).
-
 #### Nouveauté enabler
 
 - S780 : une fiche peut dire « Cuisine sur place », dans les mots du site de la brasserie, avec sa page et le jour (#61). Aucune ne le dit encore : les fiches entrent par lots.
@@ -55,6 +51,7 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 
 #### Nouveauté technical enabler
 
+- S782 : le test du département lié n'attend plus un chargement complet que WebKit ne signale pas (#595).
 - S776 : les filtres gardés, leur remise à zéro, le thème, le rectangle des outils et leur nom ne s'écrivent plus deux fois sans garde (#588).
 - S775 : le test de `DESIGN.md` compare la valeur de chaque jeton (#367).
 - S771 : la phrase du compte sort d'`App.tsx` ; le menu des départements compte avec les critères de la liste.

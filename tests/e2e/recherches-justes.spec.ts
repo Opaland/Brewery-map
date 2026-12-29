@@ -78,7 +78,8 @@ test.describe('sans départ choisi', () => {
     })
     // « commit » : WebKit n'émet pas `load` tant que le test retient ce fichier (#595).
     await page.goto('/?dep=47', { waitUntil: 'commit' })
-    await attendreSuite(page)
+    // Sans `load`, tout le premier chargement tient dans cette attente : plus que les 5 s par défaut.
+    await expect(page.locator('.page')).toHaveAttribute('data-suite', 'pret', { timeout: 15_000 })
     // Le bloc garde le département lié tant que ses points n'arrivent pas.
     await page.getByTestId('changer-depart').click()
     await page.getByRole('button', { name: 'Autour de moi' }).click()
