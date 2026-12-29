@@ -4008,6 +4008,14 @@ Backlog autonome, deuxième passage. « Bretagne » ou « ipa en Bretagne » pro
 
 « Ces horaires s'arrêtent le 31 décembre 2026. » passe au-dessus du tableau dans les sept derniers jours. La ligne de la liste ne change pas : son état tient déjà compte de la date. Reste de #552 : la fermeture d'hiver de L'Amalthée, une ligne de `data/`, dont la page est à relire.
 
+## S775 — Couleurs forcées : ce qui est actif se voit *(29/12, #367)*
+
+Backlog autonome, troisième passage. Le raccourci actif s'effaçait quand le thème de l'application s'opposait à celui du système ; son contour au clavier restait cuivre (2,1:1) ; les trois filets de la barre du bas étaient peints. Corrigés, sous couleurs forcées seulement. Le test de `DESIGN.md` compare maintenant la valeur de chaque jeton. Inès : rien d'impossible dans ce périmètre. Restent de #367 : S390 (demande un lecteur d'écran), « Y aller » et « Acheter » (à Cédric).
+
+## S776 — Quatre règles écrites deux fois, tenues d'accord *(29/12, #588, seconde case)*
+
+Filtres gardés, remise à zéro, clé du thème, rectangle et nom des outils : une fonction partagée, ou un test qui rougit. Rien ne change à l'écran. Vu en passant : « Tout effacer » laisse le département et « Quand ? », que « Tout afficher » lève. Reste la première case de #588.
+
 ## S777 — L'accueil en français d'abord, « English » dans l'en-tête *(29/12, #466)*
 
 Cédric : « Oui, français d'abord ». La langue ne suit plus le navigateur : un moteur lit l'accueil en français, et l'anglais se choisit d'un toucher, gardé sur l'appareil. Sur la liste au téléphone, le bouton s'écrit « EN » pour garder l'en-tête sur une rangée dès 360 px.
@@ -4025,3 +4033,7 @@ Revue adverse : le choix faisait quitter la carte quand il écartait la fiche re
 ## S780 — « Cuisine sur place », quand le site de la brasserie le dit *(29/12, #61)*
 
 Cédric : « Oui, dans la fiche seule ». Le champ `cuisine` recopie les mots du site, avec sa page et le jour ; la fiche, la page statique et les données ouvertes les montrent, `controler` les relit. Pas de filtre, et rien sur les autres fiches. Aucune donnée dans ce sprint : elles entrent par lots.
+
+## S781 — Version 1.1.0 *(29/12)*
+
+Des possibilités nouvelles depuis la 1.0.3 : numéro mineur. Notes : `docs/releases/v1.1.0.md`.

@@ -14,7 +14,7 @@ import type { CommuneFrance, Rectangle } from '../src/core/communes'
 import { candidatesMalEtiquetees, CLES_DU_NOM, passageDeVeille } from '../src/core/mal-etiquetees'
 import { fichierOsmSchema } from '../src/core/osm-france'
 import { brasseriesSchema } from '../src/core/schema'
-import { demanderOverpass } from './overpass'
+import { demanderOverpass, RECTANGLE_METROPOLE } from './overpass'
 
 const lot = process.argv[2] ?? ''
 if (!/^[a-z0-9-]+$/.test(lot)) {
@@ -30,8 +30,8 @@ const TOUTES = 'curation/mal-etiquetees/toutes.md'
 const MEMOIRE = 'curation/mal-etiquetees/montrees.json'
 const lire = (chemin: string) => JSON.parse(readFileSync(chemin, 'utf8')) as unknown
 
-/** Métropole et Corse, le rectangle de `osm-france.ts` ; les DROM ne sont pas lus. */
-const RECTANGLE = '41.3,-5.3,51.2,9.7'
+/** Les DROM ne sont pas lus. */
+const RECTANGLE = RECTANGLE_METROPOLE.join(',')
 const requete =
   '[out:json][timeout:170];(' +
   `nwr["name"~"brass|bi[eè]re|brew",i][~"^(${CLES_DU_NOM.join('|')})$"~"."](${RECTANGLE});` +

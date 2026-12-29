@@ -8,9 +8,8 @@
 import { appendFileSync } from 'node:fs'
 import { bilanDesSondes, DELAI_DEPASSE, jugerReponse, type Reponse } from '../src/core/sonde'
 import { SERVICES } from './services-sondes'
-import { fetchCompte } from './requetes'
+import { AGENT, fetchCompte } from './requetes'
 
-const AGENT = 'MousseDePoche/1.0 (https://github.com/Opaland/Brewery-map)'
 // 20 s : une attente de sonde, pas un seuil de l'application ; Overpass et
 // Wikidata répondent parfois en plusieurs secondes sans être en panne.
 const DELAI_MS = 20_000

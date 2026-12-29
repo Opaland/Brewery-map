@@ -24,6 +24,7 @@ export interface Nouveaute {
 /** Les plus récentes d'abord. */
 export const NOUVEAUTES: readonly Nouveaute[] = [
   { date: '2026-12-29', texte: 'Sur téléphone, « Quand ? » se choisit aussi sur l’écran de la carte.' },
+  { date: '2026-12-29', texte: 'Taper une région (« Bretagne »), un code postal ou « Saint-Étienne 42 » mène aux brasseries.' },
   { date: '2026-12-29', texte: 'Un nouveau logo, et « English » en haut de l’écran pour lire l’application en anglais.' },
   { date: '2026-12-29', texte: '« Sous réserve » ne s’affiche plus quand la remarque ne fait que nommer le bar ou la boutique.' },
   { date: '2026-12-29', texte: '1 brasserie de plus en Corrèze, d’après son site.' },

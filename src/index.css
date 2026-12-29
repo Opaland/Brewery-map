@@ -718,8 +718,6 @@ summary { display: list-item; min-height: 44px; padding: var(--espace-6) 0; line
 @media (forced-colors: active) {
   .pastille, .marqueur, .marqueur-origine { forced-color-adjust: none; }
   .pastille { outline: 1px solid CanvasText; }
-  /* Le raccourci actif ne se disait que par son fond (Inès). */
-  .raccourci-categorie[aria-pressed='true'] { forced-color-adjust: none; }
   /* Le marqueur choisi ou focalisé garde un halo clair : son anneau sombre se
      perdait sur une carte sans tuiles, au fond noir. */
   .marqueur[aria-pressed='true'], .marqueur:focus-visible { box-shadow: 0 0 0 7px var(--marqueur-bord); }
@@ -958,6 +956,13 @@ input[type='search']::-webkit-search-cancel-button {
 .raccourci-note { grid-column: 1 / -1; }
 .raccourcis-categories .raccourci-categorie { padding: 0 var(--espace-6); }
 .raccourci-categorie[aria-pressed='true'] { background: var(--encre); border-color: var(--encre); color: var(--papier); }
+/* En couleurs forcées, plein à l'encre du système : celle du thème choisi dans
+   l'application s'effaçait sur un fond opposé (S775, #367). Après la règle
+   ci-dessus et le survol : à spécificité égale, la dernière gagne. Le contour
+   du focus aussi : `forced-color-adjust: none` le laissait au cuivre. */
+@media (forced-colors: active) {
+  .raccourci-categorie[aria-pressed='true'] { forced-color-adjust: none; background: CanvasText; border-color: CanvasText; color: Canvas; outline-color: CanvasText; }
+}
 .categories .case input { width: 18px; height: 18px; }
 /* Les cases au texte long (la couche OSM) prennent la ligne entière. Une classe, pas `:last-child` : S70 a
    ajouté une case après celle d'OSM, qui a perdu sa largeur sans que rien
@@ -1250,6 +1255,12 @@ input[type='search']::-webkit-search-cancel-button {
   color: var(--encre);
   border-top-color: var(--encre);
   font-weight: 650;
+}
+/* En couleurs forcées, un bord transparent se peint : les trois écrans avaient
+   le filet. Seul l'écran montré le garde (S775). */
+@media (forced-colors: active) {
+  .barre-ecrans button { border-top-color: Canvas; }
+  .barre-ecrans button[aria-current='page'] { border-top-color: CanvasText; }
 }
 .barre-ecrans button:focus-visible { outline-offset: -3px; }
 /* 22 px : à 15 px, les icônes se lisaient comme des puces (revue de design S495). */

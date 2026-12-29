@@ -8,7 +8,7 @@ import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRe
 import { ecranLarge, useCarnetEntreOnglets, useConnexion, useEcranLarge, useEnteteSortie, useHauteurBarre, useHauteurEcrans, useListeApresFiltre, useMinute } from './crochets'
 import { compterTypes, TYPES_BIERE, type TypeCherche } from './core/bieres'
 import { typeTape } from './core/styles-de-biere'
-import { CATEGORIES, ORDRE_CATEGORIES, RACCOURCIS, RACCOURCIS_CATEGORIES, raccourciActif, seulementSurPlace, type Raccourci } from './core/categories'
+import { CATEGORIES, ORDRE_CATEGORIES, RACCOURCIS_CATEGORIES, raccourciActif, seulementSurPlace, type Raccourci } from './core/categories'
 import { chargerSuite, FICHES_PREMIER_ECRAN } from './core/donnees'
 import type { LieuTape } from './core/tournures'
 import { communeExacte, communesConnues, DEPART_BRIGNAIS, libelleOrigine, origineDeCommune, origineDeCommuneFrance, libellePartirDe, pointDeDepart, sansDepart, type Origine } from './core/origine'
@@ -53,7 +53,7 @@ import {
 } from './core/recherche'
 import { texteDuCompte } from './core/compte'
 import { departementTape, libelleDepartement, departementDuLien } from './core/departements'
-import { filtresActifs, filtresTus, phraseCarnetCacheParOsm, phraseOuvertesAuMoment, resumeDesFiltres, type EtatFiltres } from './core/filtres'
+import { filtresActifs, filtresTus, phraseCarnetCacheParOsm, phraseOuvertesAuMoment, resumeDesFiltres, unFiltreSeCache, type EtatFiltres } from './core/filtres'
 import { libelleVerification } from './core/fiche'
 import { DONNEES, NOUVEAUTES } from './core/nouveautes'
 import { RELEASES } from './core/releases'
@@ -331,15 +331,7 @@ export function App({
   // réglé ne se cache pas dès l'arrivée.
   const [filtresOuverts, setFiltresOuverts] = useState(
     () =>
-      ecranLarge() ||
-      ini.favorisSeulement ||
-      raccourci === 'favoris' ||
-      ini.pasVisitees ||
-      ini.carnetSeulement ||
-      ini.type !== undefined ||
-      // Un raccourci se voit déjà, pressé, au-dessus du repli (S618, revue adverse).
-      (ini.categories.length < ORDRE_CATEGORIES.length && !RACCOURCIS.some((r) => raccourciActif(r, ini.categories))) ||
-      (couche !== null && !ini.avecOsm),
+      ecranLarge() || unFiltreSeCache({ ...ini, favorisSeulement, sansOsm: couche !== null && !ini.avecOsm }),
   )
   // Passé à 900 px de large (tablette tournée), le repli s'ouvre : les
   // filtres y tiennent à côté du départ (revue adverse S29). À chaque
@@ -1158,6 +1150,18 @@ export function App({
     }
   }
 
+  /** Les filtres gardés, à leur valeur de départ : une seule liste pour « Tout afficher » et « Tout effacer » (S776). */
+  const remettreLesFiltres = useCallback(() => {
+    const d = PREFERENCES_DEFAUT
+    setCategories(d.categories)
+    setType(d.type)
+    setFavorisSeulement(d.favorisSeulement)
+    // Sinon la vue « Mes favoris » réécrivait sa valeur de départ par-dessus l'effacement (A13).
+    setFavorisParRaccourci(false)
+    setAvecOsm(d.avecOsm)
+    setPasVisitees(d.pasVisitees)
+    setCarnetSeulement(d.carnetSeulement)
+  }, [])
   /**
    * Les réglages par défaut, sans réécrire le stockage (vide). Sert à
    * l'effacement ici et à celui fait dans un autre onglet : sans cela,
@@ -1172,23 +1176,16 @@ export function App({
     const d = PREFERENCES_DEFAUT
     dejaGarde.current = JSON.stringify(versStockage(d))
     tenirPourPartage(d)
+    remettreLesFiltres()
     setRayonKm(d.rayonKm)
-    setCategories(d.categories)
-    setType(d.type)
     setOrigine(origineDesPreferences(d.depart, COMMUNES))
     setAutourEnAttente(false)
     setFavoris(d.favoris)
-    setFavorisSeulement(d.favorisSeulement)
-    setAvecOsm(d.avecOsm)
     setVisites(d.visites)
-    setPasVisitees(d.pasVisitees)
-    setCarnetSeulement(d.carnetSeulement)
     setNotes(d.notes)
     setTheme(d.theme)
-    // Sinon la vue « Mes favoris » réécrivait sa valeur de départ par-dessus l'effacement (A13).
-    setFavorisParRaccourci(false)
     setVueDuCarnet(null)
-  }, [tenirPourPartage])
+  }, [remettreLesFiltres, tenirPourPartage])
   useEffect(() => {
     remettreAZeroRef.current = remettreAZero
   }, [remettreAZero])
@@ -1265,15 +1262,8 @@ export function App({
 
   /** Lève tous les filtres, sans toucher au carnet, au départ ni à la distance (S393). */
   const leverLesFiltres = () => {
-    const d = PREFERENCES_DEFAUT
+    remettreLesFiltres()
     setDepartement(undefined)
-    setCategories(d.categories)
-    setType(d.type)
-    setFavorisSeulement(d.favorisSeulement)
-    setFavorisParRaccourci(false)
-    setAvecOsm(d.avecOsm)
-    setPasVisitees(d.pasVisitees)
-    setCarnetSeulement(d.carnetSeulement)
     setQuand('tout')
   }
   // L'écran « Mon carnet » (S495) : tout ce qui est gardé, couche OSM
@@ -1504,7 +1494,7 @@ export function App({
         <div className="marque">
           {/* Le logo en ligne, pour que sa mousse monte une fois à l'ouverture
               (S33). Décoratif : le titre dit déjà le nom. Mêmes tracés que
-              `public/icon.svg`. */}
+              `public/icon.svg`, tenus par `tests/unit/jumeaux.test.ts`. */}
           <svg className="logo" viewBox="0 0 512 512" width={48} height={48} aria-hidden="true" focusable="false">
             <rect width="512" height="512" rx="96" fill="#fdf3e3" />
             <path d="M345 225h30a45 45 0 0 1 45 45v55a45 45 0 0 1-45 45h-30" fill="none" stroke="#9c4a17" strokeWidth="34" />

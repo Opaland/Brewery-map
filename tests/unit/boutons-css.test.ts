@@ -60,6 +60,8 @@ describe('S463 : les allures de bouton', () => {
       '.fiche-actions > .fiche-tuile',
       // Un état : le raccourci actif.
       ".raccourci-categorie[aria-pressed='true']",
+      // Le même état, en couleurs forcées (S775).
+      ".raccourci-categorie[aria-pressed='true']",
       // Le survol du principal, en clair puis en sombre.
       avec(PRINCIPAL, ':hover'),
       avec(PRINCIPAL, ':hover'),

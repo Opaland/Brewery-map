@@ -28,7 +28,7 @@ import {
 } from '../src/core/decouverte'
 import { BRIGNAIS, distanceKm, kmFr } from '../src/core/distance'
 import { validerBrasseries } from '../src/core/schema'
-import { fetchCompte } from './requetes'
+import { AGENT_CURATION, fetchCompte } from './requetes'
 
 const AUJOURDHUI = new Date().toISOString().slice(0, 10)
 /** Départements d'Auvergne-Rhône-Alpes. */
@@ -38,7 +38,6 @@ const CADRE = { sud: 44.1, nord: 46.85, ouest: 2.05, est: 7.2 }
 const PAS = 0.5
 /** Nominatim ne rend pas plus de 50 résultats : au-delà, la tuile est coupée en quatre. */
 const LIMITE = 50
-const AGENT = 'MousseDePoche-curation/1.0 (https://github.com/Opaland/Brewery-map)'
 
 const pause = (ms: number) =>
   new Promise((r) => {
@@ -60,7 +59,7 @@ async function chercher(sud: number, ouest: number, nord: number, est: number): 
   }).toString()
   await pause(1100)
   requetes++
-  const r = await fetchCompte(url, { headers: { 'User-Agent': AGENT } })
+  const r = await fetchCompte(url, { headers: { 'User-Agent': AGENT_CURATION } })
   if (!r.ok) throw new Error(`Nominatim ${String(r.status)} pour ${url.toString()}`)
   const brut = (await r.json()) as unknown[]
   if (brut.length < LIMITE) return brut
