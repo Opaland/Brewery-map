@@ -51,8 +51,7 @@ est dans `docs/SPRINTS.md` (un paragraphe par sprint), `CHANGELOG.md`,
   garder ou non les deux portables lus sur un office (Flavigny, La
   Bistraille).
 - Dérouler `docs/LIVRAISON.md` sur un vrai téléphone (#58).
-- Quelles remarques d'horaires donnent « sous réserve » (#552, mesure
-  publiée) ; le retrait du doublon Sagesse / Dam Bière.
+- Le retrait du doublon Sagesse / Dam Bière.
 - Les questions marquées « Question à Cédric » dans `BACKLOG.md`.
 
 **Suites**

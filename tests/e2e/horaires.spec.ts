@@ -21,14 +21,32 @@ test('une fiche restée ouverte passe d’« ouvert » à « fermé » à l’he
   await expect(page.getByTestId('horaires-maintenant')).toHaveCount(0)
   // La ligne le dit aussi, sans ouvrir la fiche (S295, Hugo).
   const surLaLigne = page.locator('button.ligne', { hasText: 'Brasserie Stéphanoise' }).getByTestId('ligne-ouvert')
-  await expect(surLaLigne).toHaveText('Vente ouverte maintenant, jusqu’à 18 h 30, sous réserve')
+  await expect(surLaLigne).toHaveText('Vente ouverte maintenant, jusqu’à 18 h 30')
   await page.clock.runFor('02:00')
-  await expect(surLaLigne).toHaveText('Vente fermée maintenant · ouvre demain à 14 h, sous réserve')
+  await expect(surLaLigne).toHaveText('Vente fermée maintenant · ouvre demain à 14 h')
   await expect(etat).toContainText('À 18 h 31 (heure de Paris), vente : fermé')
   // Et quand ça rouvre (RF3).
   await expect(etat).toHaveText(
-    'À 18 h 31 (heure de Paris), vente : fermé, d’après les horaires publiés. Prochaine ouverture : demain à 14 h, sous réserve.',
+    'À 18 h 31 (heure de Paris), vente : fermé, d’après les horaires publiés. Prochaine ouverture : demain à 14 h.',
   )
+})
+
+/** S767 (#552) : la remarque relue se lit toujours ; celle qui doute garde « sous réserve ». */
+test('« sous réserve » ne s’affiche que si la remarque met les heures en doute', async ({ page }) => {
+  await sansTuiles(page)
+  // Vendredi 16/10, 18 h à Paris.
+  await page.clock.setFixedTime(new Date('2026-10-16T16:00:00Z'))
+  await page.goto('/')
+  const recherche = page.getByTestId('recherche')
+  await recherche.fill('caribrew')
+  const caribrew = page.locator('button.ligne', { hasText: 'Caribrew' })
+  await expect(caribrew.getByTestId('ligne-ouvert')).toHaveText('Ouvert au public maintenant, jusqu’à 22 h 30')
+  await caribrew.click()
+  const remarque = page.getByTestId('horaires-remarque').filter({ hasText: 'Horaires du brewpub.' })
+  await remarque.scrollIntoViewIfNeeded()
+  await expect(remarque).toBeInViewport()
+  await recherche.fill('GreDam')
+  await expect(page.locator('button.ligne', { hasText: 'GreDam' }).getByTestId('ligne-ouvert')).toHaveText(/, sous réserve$/)
 })
 
 test('« En bref » dit ce qu’on peut y faire ; ce qui manque est dit une fois, juste dessous (S308)', async ({ page }) => {

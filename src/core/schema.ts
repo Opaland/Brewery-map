@@ -240,6 +240,11 @@ const blocHorairesSchema = z
     sam: jourSchema,
     dim: jourSchema,
     remarque: z.string().trim().min(1).optional(),
+    /**
+     * S767 (#552) : remarque relue, qui ne met aucune heure en doute. Posée au
+     * build (`marquerRemarques`), jamais écrite dans `data/` (un test le tient).
+     */
+    remarqueSimple: z.literal(true).optional(),
     /** Absente : le bloc vaut toute l'année (S299). */
     periode: periodeSchema.optional(),
     /**

@@ -50,6 +50,12 @@ horaires que jusqu'à cette date, et le tableau qu'ils ne valent peut-être
 plus. Sans `jusquau`, le tableau dit que la source ne précise pas
 jusqu'à quand ils valent.
 
+**Une remarque, et « sous réserve » (S767, #552).** Une `remarque` met les
+heures « sous réserve », sauf si elle a été relue comme n'en mettant aucune en
+doute (« Horaires du brewpub. », « Et sur rendez-vous. ») : son texte exact est
+alors dans `build/remarques-simples.json`, sous l'`id` de la fiche, et le build
+marque le bloc. La règle de la relecture est dans `docs/stories/S767.md`.
+
 **L'entrée, d'après une source (S701, #383).** `acces` dit « plain-pied » ou
 « marches », et seulement si la source l'affirme : le nombre de marches, une
 rampe, les toilettes (adaptées, classiques, aucune). Le tout vient

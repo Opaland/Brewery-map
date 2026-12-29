@@ -312,6 +312,12 @@ describe('les points écartés de la couche (S372, #247)', () => {
     expect(OSM_ECARTES.has('node/13644756121')).toBe(true)
     expect(publiee.brasseries.some((b) => b[1] === 'node/13644756121')).toBe(false)
   })
+
+  it('S768 : La Rainette (Chazelles), qui ne brasse plus au moulin, est écartée (décision de Cédric du 29/12, #558)', () => {
+    const publiee = JSON.parse(readFileSync('src/donnees-osm/brasseries-osm.json', 'utf8')) as { brasseries: unknown[][] }
+    expect(OSM_ECARTES.has('way/58903884')).toBe(true)
+    expect(publiee.brasseries.some((b) => b[1] === 'way/58903884')).toBe(false)
+  })
 })
 
 describe('raisonDEcarter (revue persona S25 : « brasserie » est aussi un restaurant)', () => {

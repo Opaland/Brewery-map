@@ -3973,3 +3973,11 @@ Les deux champs de recherche n'en font qu'un : il propose les villes (la choisir
 ## S766 — Relance de la Corrèze : Petit Monde *(29/12, routine « Département du jour »)*
 
 Lot `curation/dep-19-r2.json`. La page de l'office répondait 503 au premier passage. 1 fiche, la Brasserie Petit Monde (Bassignac-le-Bas), « À confirmer » : le site annonce livraisons et fûts, aucune page ne dit qu'on peut acheter ou boire sur place. La relecture des pages brutes a écarté un « distributeur à Argentat » pris pour un automate (c'est un grossiste) et a repris les bières nommées sur le site. La persona Cédric n'a rien trouvé de bloquant.
+
+## S767 — « Sous réserve » seulement quand la remarque met les heures en doute *(29/12, #552)*
+
+Cédric : « Oui, trier les remarques ». Les 271 remarques d'horaires relues une à une, avec leur grille : 134 ne mettent aucune heure en doute (elles nomment le lieu, ajoutent un rendez-vous ou une visite) et ne donnent plus « sous réserve » ; 137 le gardent (saison, vacances, année, appel conseillé, vente que la page ne nomme pas). La relecture est dans `build/remarques-simples.json`, posée au build ; `data/` n'a pas bougé. Une remarque nouvelle ou réécrite reste « sous réserve » jusqu'à sa relecture. La persona Hugo et la revue adverse ont fait retirer quatorze remarques du premier tri : grilles sans heures dont la remarque donne la seule heure connue (« À partir de 16 h »), et remarques qui ouvrent le lieu à d'autres heures d'un jour de la grille (« aussi aux heures du bar »).
+
+## S768 — Le point de La Rainette retiré de la carte *(29/12, #558)*
+
+Cédric : « Retirer le point ». On ne brasse plus au moulin de Chazelles d'après chazelles.info (11/03/2026), lu par la relance 16-r2.

@@ -70,10 +70,11 @@ function fermeMalgreLaGrille(bloc: Bloc, jour: Pick<JourDate, 'annee' | 'mmjj'>,
  * La remarque nuance-t-elle les heures d'un jour ordinaire ? Pas quand elle
  * ne dit rien d'autre que cette fermeture, déjà comptée (S501). « Le dimanche
  * et » n'est compté que si la grille n'ouvre pas ces jours-là : sinon la
- * remarque la contredit, et reste à lire.
+ * remarque la contredit, et reste à lire. Pas non plus quand la relecture a
+ * jugé qu'elle ne met aucune heure en doute (« Horaires du brewpub. », S767).
  */
 function remarqueNuance(bloc: Bloc): boolean {
-  if (bloc.remarque === undefined) return false
+  if (bloc.remarque === undefined || bloc.remarqueSimple === true) return false
   const aussi = FERME_LES_FERIES.exec(bloc.remarque)?.[1]?.toLowerCase()
   const jours: readonly CleJour[] = aussi === undefined ? [] : aussi === 'dimanche' ? ['dim'] : ['sam', 'dim']
   if (jours.some((j) => (bloc[j]?.length ?? 0) > 0)) return true
@@ -83,8 +84,8 @@ function remarqueNuance(bloc: Bloc): boolean {
 /**
  * Ouvert tel jour, pour telle nature (l'accueil du public par défaut) ?
  * « inconnu » dès que la source ne le dit pas, ou ne publie rien pour la
- * saison de ce jour (S299) ; « sous-reserve » quand une remarque accompagne
- * les horaires (saison, rendez-vous) : un « oui » sec la contredirait. Rien
+ * saison de ce jour (S299) ; « sous-reserve » quand une remarque nuance les
+ * horaires (`remarqueNuance`) : un « oui » sec la contredirait. Rien
  * n'est déduit du texte `note`. Lu par le juge des moments « samedi » et
  * « dimanche » (S70, S487).
  */
