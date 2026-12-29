@@ -1,0 +1,25 @@
+[
+ {
+  "cle": "sirene:933952731",
+  "nom": "BRASSERIE PETIT MONDE",
+  "communes": [
+   "BASSIGNAC-LE-BAS"
+  ],
+  "departement": "19",
+  "adresses": [
+   "RUE DE BRETTE 19430 BASSIGNAC-LE-BAS"
+  ],
+  "sources": [
+   "sirene"
+  ],
+  "personne": false,
+  "siren": "933952731",
+  "sirets": [
+   "93395273100018"
+  ],
+  "osm": [],
+  "lat": 45.0125991885923,
+  "lon": 1.87469992110511,
+  "statut": "nouveau"
+ }
+]

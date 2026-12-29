@@ -202,6 +202,11 @@ pourquoi.
   `controler` avant d'appliquer : ce site lui répond 403, ce qui vaut refus,
   même si un autre outil le lit.
 
+- **« Distributeur » n'est pas toujours un automate** (29/12, Petit Monde :
+  « Retrouvez nous aussi chez votre distributeur » désignait un grossiste, et le
+  lecteur en a fait un distributeur de bière). Parade : relire la phrase et ce
+  qui la suit sur la page brute avant d'écrire un lieu de vente.
+
 ## Le dépôt et la CI
 - **Un correctif de défilement à l'image suivante a rendu un autre test
   instable** (28/12, S733 puis S734) : la suite locale passait, `main` a rougi.

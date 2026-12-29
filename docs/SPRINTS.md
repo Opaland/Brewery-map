@@ -3969,3 +3969,7 @@ S721 menait « ipa » au filtre par type ; « sans alcool » et presque tous les
 ## S765 — Un seul champ « Où ? Quoi ? » *(29/12, #344)*
 
 Les deux champs de recherche n'en font qu'un : il propose les villes (la choisir en fait le départ), les départements et les brasseries, « Autour de moi » à côté. « Gers » est d'abord le département. La revue adverse a reproduit cinq défauts du premier jet (communes lointaines annoncées proches, bouton « toute la France » inatteignable au clavier, Entrée qui fermait la liste avant l'arrivée des communes, pas de nouvel essai après un échec réseau, recherche annoncée sans fin sur un lien partagé) ; Marie a vu la barre du compte cacher le bas de la liste, Inès une Entrée sans effet sur un nom de brasserie. Tous corrigés, chacun avec son test. Reste : le compte dit « Aucune brasserie ne correspond » quand seul un département répond.
+
+## S766 — Relance de la Corrèze : Petit Monde *(29/12, routine « Département du jour »)*
+
+Lot `curation/dep-19-r2.json`. La page de l'office répondait 503 au premier passage. 1 fiche, la Brasserie Petit Monde (Bassignac-le-Bas), « À confirmer » : le site annonce livraisons et fûts, aucune page ne dit qu'on peut acheter ou boire sur place. La relecture des pages brutes a écarté un « distributeur à Argentat » pris pour un automate (c'est un grossiste) et a repris les bières nommées sur le site. La persona Cédric n'a rien trouvé de bloquant.

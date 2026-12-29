@@ -14,7 +14,7 @@ d’accueil. La définition revient à Cédric (`docs/DECISIONS.md`).
 
 | | Fiches | Complètes | Sans source | À confirmer | Sans site | Sans adresse vérifiée | Sans téléphone | Sans horaires | Sans bières |
 |---|---|---|---|---|---|---|---|---|---|
-| **Total** | 984 | 196 (20 %) | 41 | 309 | 264 | 328 | 379 | 571 | 448 |
+| **Total** | 985 | 196 (20 %) | 41 | 310 | 264 | 328 | 379 | 572 | 448 |
 | 01 · Ain | 14 | 0 (0 %) | 5 | 8 | 9 | 12 | 10 | 13 | 10 |
 | 02 · Aisne | 3 | 0 (0 %) | 0 | 0 | 0 | 1 | 0 | 1 | 1 |
 | 03 · Allier | 4 | 4 (100 %) | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -33,7 +33,7 @@ d’accueil. La définition revient à Cédric (`docs/DECISIONS.md`).
 | 16 · Charente | 6 | 2 (33 %) | 0 | 3 | 1 | 1 | 1 | 4 | 1 |
 | 17 · Charente-Maritime | 10 | 0 (0 %) | 0 | 3 | 3 | 3 | 4 | 9 | 5 |
 | 18 · Cher | 4 | 1 (25 %) | 0 | 1 | 0 | 0 | 2 | 1 | 1 |
-| 19 · Corrèze | 5 | 1 (20 %) | 0 | 2 | 2 | 2 | 1 | 4 | 3 |
+| 19 · Corrèze | 6 | 1 (17 %) | 0 | 3 | 2 | 2 | 1 | 5 | 3 |
 | 21 · Côte-d'Or | 14 | 3 (21 %) | 0 | 4 | 2 | 3 | 4 | 8 | 7 |
 | 22 · Côtes-d'Armor | 22 | 2 (9 %) | 0 | 9 | 6 | 16 | 9 | 13 | 6 |
 | 23 · Creuse | 4 | 2 (50 %) | 0 | 1 | 0 | 0 | 1 | 2 | 0 |
@@ -112,7 +112,7 @@ d’accueil. La définition revient à Cédric (`docs/DECISIONS.md`).
 
 ## Les « À confirmer » à chercher
 
-309 fiches, par département, puis par ce qui manque en premier. Chacune manque de ce qu’on peut y faire ; la ligne dit le reste.
+310 fiches, par département, puis par ce qui manque en premier. Chacune manque de ce qu’on peut y faire ; la ligne dit le reste.
 
 ### 01 · Ain
 
@@ -211,6 +211,7 @@ d’accueil. La définition revient à Cédric (`docs/DECISIONS.md`).
 
 - Brasserie Corrézienne (Marcillac-la-Croze) : sans site, sans adresse vérifiée, sans téléphone, sans horaires, sans bières
 - Brasserie des Anges (Chamboulive) : sans adresse vérifiée, sans horaires
+- Brasserie Petit Monde (Bassignac-le-Bas) : sans horaires
 
 ### 21 · Côte-d'Or
 
