@@ -8,7 +8,7 @@ import { etatDeLaLigne } from './core/horaires'
 import { renvoiALaFiche } from './core/etat-du-carnet'
 import { idFiche, libelleVerification } from './core/fiche'
 import { noteCitee, noteDeLigne } from './core/osm-france'
-import { GROUPES, phraseFerieDuGroupe, titreDuGroupe, type Groupe, type Moment, type Resultat } from './core/recherche'
+import { GROUPES, phraseDesFetes, phraseFerieDuGroupe, titreDuGroupe, type Groupe, type Moment, type Resultat } from './core/recherche'
 import type { Visite } from './core/preferences'
 import type { Brasserie } from './core/schema'
 import { useMinute } from './crochets'
@@ -309,11 +309,17 @@ export function Liste({
         if (lignes.length === 0) return null
         const id = `titre-${TESTID_GROUPE[groupe]}`
         const ferie = groupe === 'ouvertes' ? phraseFerieDuGroupe(moment, lignes) : undefined
+        const fetes = groupe === 'ouvertes' ? phraseDesFetes(moment) : undefined
         return (
           <section key={groupe} className="liste-groupe">
             <h3 id={id} className="liste-groupe-titre" data-testid={TESTID_GROUPE[groupe]}>
               {titreDuGroupe(groupe, moment, lignes)} <span className="liste-groupe-nombre">({lignes.length})</span>
             </h3>
+            {fetes !== undefined && (
+              <p className="fiche-aide" data-testid="groupe-fetes">
+                {fetes}
+              </p>
+            )}
             {ferie !== undefined && (
               <p className="fiche-aide" data-testid="groupe-ferie">
                 {ferie}

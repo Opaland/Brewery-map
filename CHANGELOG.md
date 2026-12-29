@@ -20,6 +20,7 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 
 #### Nouveauté feature
 
+- S786 : du 24 décembre au 3 janvier, une phrase au-dessus des ouvertes conseille d’appeler avant (#614).
 - S783 : une commune choisie sans brasserie à portée élargit la distance jusqu’à la plus proche, et l’écran le dit (#587).
 - S782 : un moment choisi, les brasseries annoncées ouvertes gardent leur couleur sur la carte, les autres pâlissent (#525).
 - S779 : sur l'écran de la carte du téléphone, « Quand ? » se choisit sans revenir à la liste, et l'aperçu d'une brasserie dit ses heures à ce moment-là (#525).

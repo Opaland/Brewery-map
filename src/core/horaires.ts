@@ -292,6 +292,9 @@ function jourDecale(instant: Date, n: number): { mmjj: string; annee: number } {
   }
 }
 
+/** Le jour du calendrier à Paris, à cet instant. */
+export const jourDeParis = (instant: Date): { mmjj: string; annee: number } => jourDecale(instant, 0)
+
 /** Le jour du calendrier à Paris, `n` jours plus tard : « AAAA-MM-JJ ». */
 const dateDecalee = (instant: Date, n: number): string => {
   const j = jourDecale(instant, n)

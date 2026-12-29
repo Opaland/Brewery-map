@@ -574,6 +574,8 @@ Des cartes de décision dans le projet ; les libellés sont ceux qu'il a choisis
 | #474, garder les textes de 13,6, 15 et 16 px ? | « Oui, les garder et fermer » | issue fermée |
 | #587, élargir la distance quand la commune choisie n'a aucune brasserie autour ? | « Oui, élargir toute seule » | S783 |
 | #525, garder la carte resserrée sur la brasserie que l'on vient de regarder ? | « Oui, la garder là » | rien à changer |
+| #614, prévenir du 24 décembre au 3 janvier que beaucoup ferment sans l'annoncer ? | « Oui, une phrase en tête » | S786 |
+| #382, « Signaler sur OpenStreetMap » seulement sur les brasseries venues d'OpenStreetMap ? | « Oui, seulement sur celles-là » | S413, à son rang du backlog autonome |
 
 ## Personas et issues (29/12)
 
