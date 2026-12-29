@@ -29,6 +29,10 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 
 - S767 : le décompte d'un lot départemental s'accorde avec ses nombres (#582).
 
+#### Nouveauté technical enabler
+
+- S768 : la phrase du compte sort d'`App.tsx` ; le menu des départements compte avec les critères de la liste.
+
 ## 2026-12-28
 
 ### Application

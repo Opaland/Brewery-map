@@ -3977,3 +3977,7 @@ Lot `curation/dep-19-r2.json`. La page de l'office répondait 503 au premier pas
 ## S767 — Le décompte d'un lot s'accorde avec ses nombres *(29/12, #582)*
 
 Le compte rendu d'un lot d'un seul candidat écrivait « 1 candidats = 1 proposés ». Test vu rouge, phrase corrigée.
+
+## S768 — Refactorisation mensuelle *(29/12, routine « refacto 29 »)*
+
+`texteDuCompte` vit dans `src/core/compte.ts`, et le menu des départements compte avec les `criteres` de la liste au lieu de les recopier. `App.tsx` passe de 2523 à 2386 lignes. Aucun test modifié. La chasse aux règles en double a donné quatre désaccords (#584 à #587), qui changent le comportement et attendent leur PR, et des restes (#588).
