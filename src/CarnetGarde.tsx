@@ -1,10 +1,10 @@
 import { ouvrirAide } from './ouvrirAide'
 import { t } from './i18n'
 import { LienExterne } from './LienExterne'
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { flushSync } from 'react-dom'
 import { PHRASE_DU_RETOUR } from './core/itineraire'
-import type { EtapeImage } from './core/image-tournee'
+import type { Point } from './core/distance'
 import { AideGpx, GpxTournee, JoursDeTournee } from './GpxTournee'
 import { ImageTournee } from './ImageTournee'
 import { texteDesFavoris } from './core/favoris-texte'
@@ -12,7 +12,7 @@ import { usePartage } from './partager'
 import { libelleVerification } from './core/fiche'
 import type { Preferences } from './core/preferences'
 import type { Brasserie } from './core/schema'
-import { etapesAVerifier } from './core/tournee'
+import { etapesAVerifier, preparerTournee } from './core/tournee'
 
 /** Seuil de présentation (AGENTS.md §2) : plus long qu'un double toucher (300 ms au plus sur Android), trop court pour gêner. */
 const DELAI_AVANT_OUI_MS = 700
@@ -37,8 +37,8 @@ interface PropsGarde {
   /** Le carnet est à l'écran : ni sur un autre écran du téléphone, ni replié. */
   montre: boolean
   onEffacer: () => void
-  /** Ma tournée (S27) : les étapes dans l'ordre, et le lien qui les ouvre. */
-  tournee?: { etapes: readonly string[]; image: readonly EtapeImage[]; lien: string; fiches: readonly Brasserie[]; total: number; sansDepart?: boolean }
+  /** Le départ de ma tournée (S27) ; absent, pas de tournée. */
+  depart: Point | undefined
   /** Ce qui suit l'effacement dans le repli « gardés sur cet appareil » (S37 : la sauvegarde). */
   children?: ReactNode
 }
@@ -262,10 +262,11 @@ export function CarnetGarde({
   versionFuture,
   montre,
   onEffacer,
-  tournee,
+  depart,
   children,
 }: PropsGarde) {
-  const aVerifier = etapesAVerifier(tournee?.fiches ?? [])
+  const tournee = useMemo(() => preparerTournee(fichesFavorites, depart), [fichesFavorites, depart])
+  const aVerifier = etapesAVerifier(tournee.fiches)
   const [deplie, setDeplie] = useState(false)
   return (
     <div className="carnet-garde" data-testid="carnet-garde">
@@ -275,12 +276,12 @@ export function CarnetGarde({
       {/* Ma tournée (S27 ; idée vue sur les circuits des distilleries
           écossaises et la route du cidre). */}
       {/* Sans départ (S488), pas de tournée : le dire, plutôt que de la cacher. */}
-      {tournee?.sansDepart === true && tournee.total >= 2 && (
+      {tournee.sansDepart && tournee.total >= 2 && (
         <p className="champ-aide" data-testid="tournee-sans-depart">
           {t('Choisissez un point de départ pour préparer une tournée de vos favoris.')}
         </p>
       )}
-      {tournee !== undefined && tournee.etapes.length >= 2 && (
+      {tournee.etapes.length >= 2 && (
         <div className="tournee carnet-bloc" data-testid="tournee">
           <h3>{t('Ma tournée')}</h3>
           <p className="champ-aide">
