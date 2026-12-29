@@ -1,0 +1,45 @@
+[
+ {
+  "cle": "web:belfort-microbrasserie-compagnie",
+  "n": "Microbrasserie & compagnie",
+  "c": "Belfort",
+  "adresse": "20 rue Pierre et Michel Dreyfus Schmidt, 90000 Belfort",
+  "cat": 4,
+  "conf": "moyenne",
+  "note": "Microbrasserie avec bar et terrasse à Belfort, où l'on boit des bières produites sur place, d'après l'office de tourisme. Il ne cite pas de vente à emporter.",
+  "src": "https://www.belfort-tourisme.com/restaurant/microbrasserie-compagnie/",
+  "extrait": "La première microbrasserie de Belfort vous propose de déguster des bières artisanales produites sur place ou provenant d'artisans brasseurs français !",
+  "beers": [
+   {
+    "type": "ipa",
+    "url": "https://untappd.com/w/microbrasserie-cie/413778"
+   },
+   {
+    "type": "blonde",
+    "url": "https://untappd.com/w/microbrasserie-cie/413778"
+   },
+   {
+    "type": "sour",
+    "url": "https://untappd.com/w/microbrasserie-cie/413778"
+   }
+  ],
+  "choix": "Catégorie 4 par la règle du 26/12 : on y boit, aucune vente à emporter citée. Office de tourisme seul : confiance moyenne. Page brute relue le 29/12. L'office écrit « rue Dreyfus Schmidt » ; le nom entier de la rue vient de la Base Adresse Nationale et de la page Untappd du lieu. Types de bière lus sur Untappd.",
+  "contact": {
+   "tel": "03 84 19 03 03",
+   "source": "https://www.belfort-tourisme.com/restaurant/microbrasserie-compagnie/"
+  }
+ },
+ {
+  "cle": "web:lepuix-brasserie-des-belles-filles",
+  "n": "Brasserie des Belles Filles",
+  "c": "Lepuix",
+  "adresse": "90200 Lepuix",
+  "cat": 0,
+  "conf": "",
+  "note": "Brasserie de Lepuix, au pied du Ballon d'Alsace. L'office de tourisme dit que ses bières se trouvent au bar le QG, à Giromagny ; il ne dit pas qu'on puisse boire ou acheter à la brasserie.",
+  "src": "https://www.belfort-tourisme.com/produits-terroir/brasserie-des-belles-filles/",
+  "extrait": "À retrouver en pression et en bouteille au bar familial le QG à Giromagny.",
+  "beers": [],
+  "choix": "À confirmer : la vente décrite est dans un autre lieu, à Giromagny. Le seul numéro de la page est celui de l'office, non repris. Page brute relue le 29/12."
+ }
+]

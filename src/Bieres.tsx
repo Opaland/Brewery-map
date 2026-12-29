@@ -1,4 +1,4 @@
-import { estUnAccueil, lienDeBiere, TYPES_BIERE, typeADire } from './core/bieres'
+import { liensDesBieres, mentionDuLien, phraseDuCatalogue, TYPES_BIERE, typeADire } from './core/bieres'
 import { Titre } from './Titre'
 import { motsDesBieres } from './core/lexique'
 import type { Brasserie } from './core/schema'
@@ -27,25 +27,18 @@ export function Bieres({ brasserie }: { brasserie: Brasserie }) {
   // Sans bière connue, la partie ne s'affiche pas : la fiche le dit une
   // fois, en tête, avec la recherche Untappd (S308).
   if (brasserie.beers.length === 0) return null
-  const liens = brasserie.beers.map((b) => lienDeBiere(b, brasserie))
+  const { liens, catalogue } = liensDesBieres(brasserie)
   // Les seules bières « autre » : les autres ont déjà la glose de leur type,
   // et « pale ale » contredisait celle de l'IPA (revue adverse S316).
   const lexique = motsDesBieres(brasserie.beers.filter((b) => b.type === 'autre').map((b) => b.libelle ?? ''))
   const glose = (b: Brasserie['beers'][number]) => LIBELLE.has(b.type) && (b.libelle === undefined || b.type !== 'autre')
-  // Toutes à la même adresse : c'est la page des bières de la brasserie. Un
-  // seul lien, dit comme tel, plutôt que le même sous chaque nom (S295).
-  const premier = liens[0]
-  const catalogue =
-    premier !== null && premier !== undefined && premier.nature === 'catalogue' && liens.every((l) => l?.url === premier.url)
-      ? premier.url
-      : undefined
   return (
     <div className="fiche-bieres" data-testid="fiche-bieres">
       {titre}
       {catalogue !== undefined && (
         <p data-testid="bieres-catalogue">
           <LienExterne href={catalogue}>
-            {estUnAccueil(catalogue) ? t('Le site de la brasserie, où elle présente ses bières') : t('La page des bières de la brasserie')}
+            {phraseDuCatalogue(catalogue)}
           </LienExterne>
         </p>
       )}
@@ -77,17 +70,12 @@ export function Bieres({ brasserie }: { brasserie: Brasserie }) {
                 nom
               ) : lien === null ? (
                 <>
-                  {nom} <span className="fiche-aide-inline">{t('(non référencé)')}</span>
+                  {nom} <span className="fiche-aide-inline">{mentionDuLien(lien)}</span>
                 </>
               ) : (
                 <LienExterne href={lien.url}>
                   {nom}
-                  {lien.nature === 'annuaire' &&
-                    t(' (page de la brasserie dans un annuaire, pas de cette bière)')}
-                  {lien.nature === 'catalogue' &&
-                    (estUnAccueil(lien.url)
-                      ? t(' (page d’accueil de la brasserie, pas de cette seule bière)')
-                      : t(' (page des bières de la brasserie, pas de cette seule bière)'))}
+                  {mentionDuLien(lien)}
                 </LienExterne>
               )}
               {montrerType && premiereDuType && <span className="fiche-aide-inline"> — {t(type.explication)}</span>}

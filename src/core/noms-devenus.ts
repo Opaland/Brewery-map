@@ -67,13 +67,26 @@ export const visitesSuivies = (visites: Visite[], actuels: ReadonlyMap<string, s
 
 /**
  * Les deux textes, l'un sous l'autre : une note ne s'efface pas sans un geste.
- * Trop longs ensemble, ils seraient coupés à la relecture (`NOTE_MAX`) : l'ancienne
- * reste alors sous son nom, signalée comme avant (A16).
+ * Celui qui est déjà dans l'autre, en lignes entières (« bon » n'est pas dans
+ * « pas bon »), ne se redit pas : rouvrir une sauvegarde ne double rien
+ * (S790, #605). `undefined` : trop longs ensemble, ils seraient coupés à la
+ * relecture (`NOTE_MAX`).
  */
+export function joindreNotes(a: string, b: string): string | undefined {
+  // Sans les blancs du bout : une espace laissée par le clavier du téléphone,
+  // gardée au milieu, faisait ajouter la même note à chaque réouverture.
+  const net = (x: string) => x.trim().replace(/[^\S\n]+$/gm, '')
+  const contient = (x: string, y: string) => `\n${x}\n`.includes(`\n${y}\n`)
+  const [na, nb] = [net(a), net(b)]
+  const texte = contient(nb, na) ? b : contient(na, nb) ? a : `${na}\n${nb}`
+  return texte.length > NOTE_MAX ? undefined : texte
+}
+
+/** Trop longues ensemble, l'ancienne reste sous son nom, signalée comme avant (A16). */
 export const notesSuivies = (notes: Note[], actuels: ReadonlyMap<string, string>): Note[] =>
   suivre(notes, actuels, (a, b) => {
-    const texte = a.texte === b.texte ? a.texte : `${a.texte}\n${b.texte}`
-    return texte.length > NOTE_MAX ? undefined : { ...a, texte }
+    const texte = joindreNotes(a.texte, b.texte)
+    return texte === undefined ? undefined : { ...a, texte }
   })
 
 /**

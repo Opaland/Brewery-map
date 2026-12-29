@@ -4,9 +4,16 @@ import { MonCarnet } from './MonCarnet'
 import { Sauvegarde } from './Sauvegarde'
 
 interface Props {
-  carnet: Omit<ComponentProps<typeof MonCarnet>, 'children'>
-  garde: Omit<ComponentProps<typeof CarnetGarde>, 'children'>
+  carnet: Omit<ComponentProps<typeof MonCarnet>, 'children' | 'onReprendre'>
+  garde: Omit<ComponentProps<typeof CarnetGarde>, 'children' | 'contenu'>
   sauvegarde: ComponentProps<typeof Sauvegarde>
+}
+
+/** Du carnet vide au bouton qui ouvre un fichier (S790, #605) : il est plus bas, dans un repli fermé. */
+function versOuvrirSauvegarde() {
+  const repli = document.querySelector<HTMLDetailsElement>('[data-testid="stockage-details"]')
+  if (repli !== null) repli.open = true
+  document.querySelector<HTMLElement>('[data-testid="ouvrir-sauvegarde"]')?.focus()
 }
 
 /**
@@ -16,9 +23,11 @@ interface Props {
  * `assets/`.
  */
 export default function EcranCarnet({ carnet, garde, sauvegarde }: Props) {
+  // Sans stockage, `CarnetGarde` n'offre pas la sauvegarde : ne pas y envoyer.
+  const reprendre = garde.stockageDisponible ? versOuvrirSauvegarde : undefined
   return (
-    <MonCarnet {...carnet}>
-      <CarnetGarde {...garde}>
+    <MonCarnet {...carnet} onReprendre={reprendre}>
+      <CarnetGarde {...garde} contenu={sauvegarde.actuelles}>
         {/* Changer d'appareil (S37) : un fichier, aucun serveur. Replié
             avec ce qui est gardé : ouvert, il repoussait la liste sous
             le premier écran d'ordinateur (porte, 904 px pour 800). */}

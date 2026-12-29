@@ -48,9 +48,9 @@ describe('S408 (#377) : les données ouvertes', () => {
   const csv = exportCsv(FICHES)
   const geo = exportGeoJson(FICHES)
 
-  it('CA1 : trois fichiers et une page, chacun avec autant de fiches que data/', () => {
+  it('CA1 : trois fichiers, le compagnon du CSV et une page, chacun avec autant de fiches que data/', () => {
     const chemins = fichiersDesDonnees(FICHES).map((f) => f.chemin)
-    expect(chemins).toEqual([`${DOSSIER_DES_DONNEES}/fiches.json`, `${DOSSIER_DES_DONNEES}/fiches.csv`, `${DOSSIER_DES_DONNEES}/fiches.geojson`, `${DOSSIER_DES_DONNEES}/index.html`])
+    expect(chemins).toEqual([`${DOSSIER_DES_DONNEES}/fiches.json`, `${DOSSIER_DES_DONNEES}/fiches.csv`, `${DOSSIER_DES_DONNEES}/fiches-csv.json`, `${DOSSIER_DES_DONNEES}/fiches.geojson`, `${DOSSIER_DES_DONNEES}/index.html`])
     expect((JSON.parse(json) as { fiches: unknown[] }).fiches).toHaveLength(FICHES.length)
     expect(lireCsv(csv)).toHaveLength(FICHES.length + 1)
     expect((JSON.parse(geo) as { features: unknown[] }).features).toHaveLength(FICHES.length)

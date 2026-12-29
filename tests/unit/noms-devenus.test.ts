@@ -40,6 +40,8 @@ describe('S553 (#192) : un point devenu une fiche garde son carnet', () => {
     expect(notesSuivies(notes, actuels)).toBe(notes)
     const pareil = { nom: 'Météor', texte: 'pareil' }
     expect(notesSuivies([pareil, { ...pareil, nom: 'Brasserie Meteor' }], actuels)).toEqual([{ nom: 'Brasserie Meteor', texte: 'pareil' }])
+    // Rouverte depuis une vieille sauvegarde, l'ancienne note déjà réunie ne se redit pas (S790, #605).
+    expect(notesSuivies([{ nom: 'Brasserie Meteor', texte: 'avant\naprès' }, { nom: 'Météor', texte: 'avant' }], actuels)).toEqual([{ nom: 'Brasserie Meteor', texte: 'avant\naprès' }])
     // Trop longues ensemble : rien n'est coupé, l'ancienne reste signalée.
     const longues = [{ nom: 'Météor', texte: 'a'.repeat(300) }, { nom: 'Brasserie Meteor', texte: 'b'.repeat(300) }]
     expect(notesSuivies(longues, actuels)).toBe(longues)

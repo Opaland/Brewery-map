@@ -1,0 +1,65 @@
+{
+ "candidat": "sirene:751467457",
+ "ajout": {
+  "fiche": {
+   "n": "Brasserie de la Goutte d'Or",
+   "c": "Paris",
+   "d": "75",
+   "lat": 48.88509,
+   "lon": 2.3524,
+   "km": 400.3,
+   "cat": 1,
+   "conf": "solide",
+   "note": "Microbrasserie avec une tap room : bouteilles et pression, sur place ou à emporter, d'après son site. Ouverte du mercredi au samedi de 17 h à 23 h, parfois plus tard les soirs spéciaux ; une autre page du site ajoute le dimanche : appelez avant.",
+   "addr": "28 rue de la Goutte d'Or, 75018 Paris",
+   "src": "https://brasserielagouttedor.com/",
+   "coordPrecision": "address",
+   "beers": [],
+   "contact": {
+    "tel": "09 80 64 23 51",
+    "site": "https://brasserielagouttedor.com/",
+    "source": "https://brasserielagouttedor.com/taproom/",
+    "verifieLe": "2026-12-29"
+   },
+   "horaires": [
+    {
+     "nature": "accueil",
+     "source": "https://brasserielagouttedor.com/",
+     "mer": [
+      [
+       "17:00",
+       "23:00"
+      ]
+     ],
+     "jeu": [
+      [
+       "17:00",
+       "23:00"
+      ]
+     ],
+     "ven": [
+      [
+       "17:00",
+       "23:00"
+      ]
+     ],
+     "sam": [
+      [
+       "17:00",
+       "23:00"
+      ]
+     ],
+     "verifieLe": "2026-12-29"
+    }
+   ]
+  },
+  "verifieLe": "2026-12-29",
+  "sources": [
+   "https://brasserielagouttedor.com/",
+   "https://brasserielagouttedor.com/taproom/",
+   "https://data.geopf.fr/geocodage/search?q=28+rue+de+la+Goutte+d%27Or%2C+75018+Paris&limit=5"
+  ],
+  "extrait": "Bouteilles et pression sur place ou à emporter",
+  "choix": "Le site se contredit sur le dimanche : l'accueil et la page du bar disent du mercredi au samedi, la page /taproom/ dit du mercredi au dimanche. Dimanche laissé non précisé, la note le dit. Deux numéros publiés : le fixe est retenu, le portable non. Le site ne donne pas les types de ses bières sur les pages lues. Pages brutes relues le 29/12."
+ }
+}

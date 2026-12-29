@@ -1,0 +1,140 @@
+import { readFileSync } from 'node:fs'
+import { describe, expect, it } from 'vitest'
+import {
+  ATTRIBUTION,
+  COLONNES_DU_CSV,
+  exportCsv,
+  exportGeoJson,
+  exportJson,
+  ficheOuverte,
+  fichiersDesDonnees,
+  LICENCE,
+  LICENCE_D_ACCESLIBRE,
+  MENTION_ACCES,
+  pageDesDonnees,
+  VERSION_DU_SCHEMA,
+} from '../../src/core/donnees-ouvertes'
+import { fichierLlms } from '../../src/core/llms'
+import { accesSchema, biereSchema, cuisineSchema, dansLaPeriode, horairesSchema, type Brasserie } from '../../src/core/schema'
+
+/**
+ * S791 (#610) : le format publié, figé. Un test rouge ici veut dire qu'un
+ * script de quelqu'un peut se tromper. La règle, écrite aussi sur la page :
+ * - une clé ou une colonne **ajoutée** (la colonne à la fin) : l'écrire ici, la version ne bouge pas ;
+ * - renommée, retirée, déplacée, ou d'un autre sens : version + 1, et une ligne dans `VERSIONS`.
+ */
+const VERSION = 2
+const COLONNES = [
+  'id', 'nom', 'commune', 'departement', 'adresse', 'latitude', 'longitude', 'precision', 'categorie', 'categorie_libelle', 'confiance',
+  'note', 'source', 'verifie_le', 'site', 'untappd', 'contact_source', 'contact_verifie_le', 'bieres', 'horaires_connus',
+  'acces_entree', 'acces_toilettes', 'acces_source', 'acces_verifie_le', 'cuisine_extrait', 'cuisine_source', 'cuisine_verifie_le',
+  'fermee_source', 'fermee_verifie_le', 'page',
+]
+const ENTETE = ['titre', 'version', 'licence', 'attribution', 'date', 'documentation']
+const CLES = [
+  'id', 'nom', 'commune', 'departement', 'adresse', 'latitude', 'longitude', 'precision', 'categorie', 'categorie_libelle', 'confiance',
+  'note', 'source', 'verifie_le', 'site', 'untappd', 'contact_source', 'contact_verifie_le', 'bieres', 'horaires', 'acces', 'cuisine', 'fermee', 'page',
+]
+const JOURS = ['lun', 'mar', 'mer', 'jeu', 'ven', 'sam', 'dim']
+const IMBRIQUEES = {
+  bieres: ['type', 'libelle', 'url'],
+  horaires: ['nature', ...JOURS, 'periode', 'jusquau', 'remarque', 'source', 'verifie_le'],
+  acces: ['entree', 'marches', 'rampe', 'toilettes', 'source', 'verifie_le'],
+  cuisine: ['extrait', 'source', 'verifie_le'],
+  fermee: ['source', 'verifie_le'],
+} as const
+
+const FICHES = JSON.parse(readFileSync('data/breweries.json', 'utf8')) as Brasserie[]
+const triees = (cles: Iterable<string>) => [...cles].sort()
+type Lue = Record<string, unknown>
+const lues = (JSON.parse(exportJson(FICHES)) as { fiches: Lue[] }).fiches
+
+/** `data/` n'a encore aucune `cuisine` : l'exemple vit dans le test. */
+const AVEC_CUISINE = { ...ficheOuverte({ ...FICHES[0], cuisine: { extrait: 'Planches et burgers', source: 'https://exemple.fr/', verifieLe: '2026-12-01' } }) } as Lue
+
+describe('CA7 : le format figé', () => {
+  it('la version, et les colonnes du CSV dans leur ordre', () => {
+    expect(VERSION_DU_SCHEMA).toBe(VERSION)
+    expect(COLONNES_DU_CSV).toEqual(COLONNES)
+    expect(exportCsv([]).replace(/^\uFEFF/, '').trimEnd().split(',')).toEqual(COLONNES)
+  })
+
+  it('les clés du JSON et du GeoJSON, sur chaque fiche', () => {
+    expect(Object.keys(JSON.parse(exportJson(FICHES)) as object)).toEqual([...ENTETE, 'fiches'])
+    for (const f of lues) expect(Object.keys(f)).toEqual(CLES)
+    const geo = JSON.parse(exportGeoJson(FICHES)) as { features: { properties: object }[] }
+    expect(Object.keys(geo)).toEqual(['type', ...ENTETE, 'features'])
+    for (const f of geo.features) expect(Object.keys(f.properties)).toEqual(CLES.filter((c) => c !== 'latitude' && c !== 'longitude'))
+  })
+
+  it('les clés imbriquées : toutes celles des données, et rien d’autre', () => {
+    for (const [cle, attendues] of Object.entries(IMBRIQUEES)) {
+      const vues = new Set([...lues, AVEC_CUISINE].flatMap((f) => [f[cle] ?? []].flat() as object[]).flatMap((x) => Object.keys(x)))
+      expect(triees(vues), cle).toEqual(triees(attendues))
+    }
+  })
+
+  it('un champ nouveau du schéma se voit ici avant d’être publié', () => {
+    const publiees = (o: object) => triees(Object.keys(o).map((c) => (c === 'verifieLe' ? 'verifie_le' : c)))
+    // `remarqueSimple` est posée au build pour l'application, jamais dans `data/` (S768) : l'export ne la voit pas.
+    expect(publiees(horairesSchema.element.shape)).toEqual(triees([...IMBRIQUEES.horaires, 'remarqueSimple']))
+    expect(publiees(accesSchema.shape)).toEqual(triees(IMBRIQUEES.acces))
+    expect(publiees(cuisineSchema.shape)).toEqual(triees(IMBRIQUEES.cuisine))
+    expect(publiees(biereSchema.shape)).toEqual(triees(IMBRIQUEES.bieres))
+  })
+})
+
+describe('CA8 : la page des données', () => {
+  const page = pageDesDonnees(FICHES)
+  const texte = page.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ')
+
+  it('nomme chaque clé et chaque colonne', () => {
+    for (const mot of [...COLONNES, ...CLES, ...Object.values(IMBRIQUEES).flat()]) expect(texte, mot).toMatch(new RegExp(`(?<![a-z_])${mot}(?![a-z_])`))
+  })
+
+  it('écrit la règle de version, et ce que la version courante a changé', () => {
+    expect(texte).toContain('Version actuelle : 2')
+    expect(texte).toContain('ajoutée à la fin')
+    expect(texte).toContain('renommé, retiré, déplacé ou qui change de sens')
+    for (const mot of ['acces_', 'cuisine_', 'horaires_connus']) expect(texte.split('Version 2')[1], mot).toContain(mot)
+  })
+
+  it('dit ce que « horaires_connus » compte, et le fichier s’y tient', () => {
+    expect(texte).toContain('« non » quand rien n’est connu, ou seulement des fermetures datées')
+    const base = FICHES[0]
+    const bloc = { nature: 'accueil' as const, lun: [], mar: [], mer: [], jeu: [], ven: [], sam: [], dim: [], periode: { du: '12-24', au: '01-03' }, source: 'https://exemple.fr/', verifieLe: '2026-12-01' }
+    const connus = (horaires: Brasserie['horaires']) => /,(oui|non),/.exec(exportCsv([{ ...base, note: 'x', horaires }]).split('\r\n')[1] ?? '')?.[1]
+    expect(connus([bloc])).toBe('non')
+    expect(connus([{ ...bloc, sam: [['15:00', '20:00']] }])).toBe('oui')
+    expect(connus(undefined)).toBe('non')
+  })
+
+  it('dit les bornes d’une période, comme l’application les lit', () => {
+    expect(texte).toContain('ces deux jours compris')
+    expect(texte).toContain('peut passer le 1er janvier')
+    const fetes = { du: '12-24', au: '01-03' }
+    expect(['12-23', '12-24', '12-31', '01-03', '01-04'].map((j) => dansLaPeriode(fetes, j))).toEqual([false, true, true, true, false])
+  })
+
+  it('lie la licence d’acceslibre, et demande sa mention à qui reprend l’accès, à eux seuls', () => {
+    expect(page).toContain(`<a href="${LICENCE_D_ACCESLIBRE.url}"`)
+    expect(readFileSync('data/LICENCE.md', 'utf8')).toContain(LICENCE_D_ACCESLIBRE.url)
+    expect(page).toContain(`si vous reprenez ces champs, ajoutez « ${MENTION_ACCES} »`)
+    expect(readFileSync('data/LICENCE.md', 'utf8')).toContain(`« ${MENTION_ACCES} »`)
+    expect(ATTRIBUTION).not.toMatch(/acceslibre/)
+  })
+})
+
+describe('CA9 : le CSV et son compagnon', () => {
+  it('version, date, licence, attribution et colonnes, les mêmes que le JSON', () => {
+    const compagnon = JSON.parse(fichiersDesDonnees(FICHES).find((f) => f.chemin === 'donnees/fiches-csv.json')?.contenu ?? '{}') as Record<string, unknown>
+    const json = JSON.parse(exportJson(FICHES)) as Record<string, unknown>
+    for (const cle of ENTETE) expect(compagnon[cle], cle).toEqual(json[cle])
+    expect(compagnon).toMatchObject({ version: VERSION, licence: LICENCE, fichier: 'fiches.csv', colonnes: COLONNES })
+  })
+
+  it('la page et llms.txt y mènent', () => {
+    expect(pageDesDonnees(FICHES)).toContain('href="fiches-csv.json"')
+    expect(fichierLlms().contenu).toContain('donnees/fiches-csv.json')
+  })
+})

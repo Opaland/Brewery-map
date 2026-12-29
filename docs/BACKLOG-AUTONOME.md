@@ -187,11 +187,7 @@ Issues ouvertes par S784. D'abord ce que l'écran dit ou fait de faux.
 
 | Ordre | Issue | Taille |
 |---|---|---|
-| 1 | #601, page blanche hors ligne après une publication | S |
-| 2 | #603, « Y aller » sans la commune ; #606, focus perdu ; #607, bières ; #616, « Savoy » | XS |
-| 3 | #602, lien vers une fiche absente ; #609, « Tout effacer » | S |
-| 4 | #605, sauvegarde du carnet ; #604, pages de brasserie | M |
-| 5 | #611, #610, #619 | S |
+| 1 à 5 | faits le 29/12 (S787 à S791) : #601 à #607, #609 à #611, #616, #619 | |
 | 6 | #613, #618, #620 | M |
 | 7 | #617, hors ligne, après #601 | L |
 | — | #44, #257, #623 : de quoi compléter un jour | XS |
@@ -217,5 +213,5 @@ L'étiquette `attend-Cédric` fait foi ; ce tableau dit pourquoi.
 | Champ | Valeur |
 |---|---|
 | Dernier déclenchement | 29/12 à 13 h 23 (S785 : test WebKit du département lié, version 1.2.0), après trois passages demandés par Cédric le matin (#593, #594, #597) |
-| Dernier item traité | S785, case WebKit de #595 ; prochain : la première case de #588, puis les autres cases de #595 |
+| Dernier item traité | S787 à S792, deux séries de trois lots demandées par Cédric le 29/12 (#601 à #611, #616, #619, #308, #400), version 1.3.0 ; prochain : la première case de #588, puis les autres cases de #595 et #613 |
 | Déclenchements sans item codable d'affilée | 0 |

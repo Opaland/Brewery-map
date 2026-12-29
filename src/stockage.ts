@@ -29,7 +29,8 @@ export interface Stockage {
   /** Ce qui est gardé vient d'une version plus récente (S238) : lu, jamais réécrit. */
   versionFuture: boolean
   initiales: Preferences
-  garder: (p: Preferences) => void
+  /** Faux quand rien n'a été écrit : appareil plein, base fermée, version plus récente (S790, #605). */
+  garder: (p: Preferences) => Promise<boolean>
   /** Après un geste qui ajoute au carnet : demander au navigateur de le garder (S275). */
   proteger: () => void
   effacer: () => Promise<void>
@@ -78,31 +79,40 @@ function requete<T>(db: IDBDatabase, mode: IDBTransactionMode, faire: (m: IDBObj
  * (revue adverse S238 : vérifiée à l'ouverture seulement, elle laissait ce
  * cas ouvert).
  */
-function garderSaufVersionFuture(db: IDBDatabase, base: Preferences, p: Preferences, ecrit: () => void): void {
-  try {
-    const tx = db.transaction(MAGASIN, 'readwrite')
-    // Seulement une écriture réussie avance ce que l'onglet sait : ratée
-    // (quota), la suivante renvoie le champ perdu (revue adverse S333).
-    tx.oncomplete = ecrit
-    const magasin = tx.objectStore(MAGASIN)
-    const lecture = magasin.get(CLE)
-    lecture.onsuccess = () => {
-      const garde: unknown = lecture.result
-      if (gardeParUneVersionFuture(garde)) return
-      // Seuls les champs changés ici : un autre onglet a pu en changer
-      // d'autres entre-temps (S333, A15).
-      magasin.put(fusionnerReglages(base, p, garde === undefined ? undefined : lirePreferences(garde)), CLE)
+function garderSaufVersionFuture(db: IDBDatabase, base: Preferences, p: Preferences): Promise<boolean> {
+  return new Promise((resolve) => {
+    try {
+      const tx = db.transaction(MAGASIN, 'readwrite')
+      let ecrit = false
+      // La transaction, pas la requête : pleine, elle s'annule après coup.
+      tx.oncomplete = () => {
+        resolve(ecrit)
+      }
+      tx.onabort = () => {
+        resolve(false)
+      }
+      const magasin = tx.objectStore(MAGASIN)
+      const lecture = magasin.get(CLE)
+      lecture.onsuccess = () => {
+        const garde: unknown = lecture.result
+        if (gardeParUneVersionFuture(garde)) return
+        // Seuls les champs changés ici : un autre onglet a pu en changer
+        // d'autres entre-temps (S333, A15).
+        magasin.put(fusionnerReglages(base, p, garde === undefined ? undefined : lirePreferences(garde)), CLE)
+        ecrit = true
+      }
+    } catch {
+      // Base fermée (une version plus récente l'a demandé) : rien n'est écrit.
+      resolve(false)
     }
-  } catch {
-    // Base fermée (une version plus récente l'a demandé) : rien n'est écrit.
-  }
+  })
 }
 
 const SANS_STOCKAGE: Stockage = {
   disponible: false,
   versionFuture: false,
   initiales: PREFERENCES_DEFAUT,
-  garder: () => undefined,
+  garder: () => Promise.resolve(false),
   proteger: () => undefined,
   effacer: () => Promise.resolve(),
 }
@@ -142,10 +152,12 @@ export async function ouvrirStockage(): Promise<Stockage> {
     initiales: lirePreferences(brut),
     // Une écriture ratée (quota) ne casse pas l'écran : la session continue
     // avec ses réglages en mémoire.
-    garder: (p) => {
-      garderSaufVersionFuture(db, base, p, () => {
-        base = p
-      })
+    garder: async (p) => {
+      const ecrit = await garderSaufVersionFuture(db, base, p)
+      // Seulement une écriture réussie avance ce que l'onglet sait : ratée
+      // (quota), la suivante renvoie le champ perdu (revue adverse S333).
+      if (ecrit) base = p
+      return ecrit
     },
     proteger: () => {
       void demanderPersistance()

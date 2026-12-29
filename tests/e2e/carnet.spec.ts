@@ -286,7 +286,7 @@ test.describe('sauvegarder et transférer (S37)', () => {
     const telechargement = page.waitForEvent('download')
     await page.getByTestId('enregistrer-sauvegarde').click()
     const fichier = await telechargement
-    expect(fichier.suggestedFilename()).toBe('mousse-de-poche-sauvegarde.json')
+    expect(fichier.suggestedFilename()).toMatch(/^mousse-de-poche-sauvegarde-\d{4}-\d{2}-\d{2}\.json$/)
     const chemin = await fichier.path()
     const { readFileSync } = await import('node:fs')
     const contenu = readFileSync(chemin, 'utf8')

@@ -117,6 +117,28 @@ test.describe('une page statique', () => {
     await expect(page.getByTestId('fiche').getByRole('heading', { name: NOM })).toBeVisible()
   })
 
+  test('S791 : « Signaler une erreur » est peint, se touche, et mène à l’issue préremplie sans position ni provenance', async ({ page, context }) => {
+    const demandes: { url: string; referer: string | undefined }[] = []
+    await context.route('https://github.com/**', async (route) => {
+      demandes.push({ url: route.request().url(), referer: route.request().headers()['referer'] })
+      await route.fulfill({ contentType: 'text/html', body: '<h1>GitHub</h1>' })
+    })
+    await page.setViewportSize({ width: 320, height: 640 })
+    await page.goto(PAGE)
+    const lien = page.getByRole('link', { name: 'Signaler une erreur sur cette fiche' })
+    await expect(page.locator('main')).toContainText('Il faut un compte GitHub (gratuit).')
+    await lien.scrollIntoViewIfNeeded()
+    expect((await lien.boundingBox())?.height).toBeGreaterThanOrEqual(44)
+    await lien.click()
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('GitHub')
+    expect(demandes).toHaveLength(1)
+    expect(demandes[0]?.referer).toBeUndefined()
+    const lu = new URL(demandes[0]?.url ?? '').searchParams
+    expect(lu.get('title')).toContain(NOM)
+    const { lat, lon } = DONNEES.find((b) => b.n === NOM) as unknown as { lat: number; lon: number }
+    for (const c of [lat, lon]) expect(lu.get('body')).not.toContain(c.toFixed(2))
+  })
+
   test('mène à son département, qui renvoie à elle, par des liens ordinaires', async ({ page }) => {
     await page.goto(PAGE)
     await page.locator('main').getByRole('link', { name: /Rhône \(69\)/ }).click()
@@ -130,7 +152,7 @@ test.describe('une page statique', () => {
   for (const schema of ['light', 'dark'] as const) {
     test(`n’a aucune violation d’accessibilité mesurable (thème ${schema === 'light' ? 'clair' : 'sombre'})`, async ({ page }) => {
       await page.emulateMedia({ colorScheme: schema })
-      for (const chemin of [PAGE, pageDe('Brasserie St Rieul')]) {
+      for (const chemin of [PAGE, pageDe('Brasserie St Rieul'), pageDe('La Rouget de Lisle'), '/donnees/']) {
         await page.goto(chemin)
         const { violations } = await new AxeBuilder({ page }).analyze()
         expect(violations.map((v) => `${chemin} ${v.id}`)).toEqual([])

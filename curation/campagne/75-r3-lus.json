@@ -1,0 +1,139 @@
+[
+ {
+  "cle": "sirene:751467457",
+  "n": "Brasserie de la Goutte d'Or",
+  "c": "Paris",
+  "adresse": "28 rue de la Goutte d'Or, 75018 Paris",
+  "cat": 1,
+  "conf": "solide",
+  "note": "Microbrasserie avec une tap room : bouteilles et pression, sur place ou à emporter, d'après son site. Ouverte du mercredi au samedi de 17 h à 23 h, parfois plus tard les soirs spéciaux ; une autre page du site ajoute le dimanche : appelez avant.",
+  "src": "https://brasserielagouttedor.com/",
+  "extrait": "Bouteilles et pression sur place ou à emporter",
+  "beers": [],
+  "choix": "Le site se contredit sur le dimanche : l'accueil et la page du bar disent du mercredi au samedi, la page /taproom/ dit du mercredi au dimanche. Dimanche laissé non précisé, la note le dit. Deux numéros publiés : le fixe est retenu, le portable non. Le site ne donne pas les types de ses bières sur les pages lues. Pages brutes relues le 29/12.",
+  "contact": {
+   "tel": "09 80 64 23 51",
+   "site": "https://brasserielagouttedor.com/",
+   "source": "https://brasserielagouttedor.com/taproom/"
+  },
+  "horaires": [
+   {
+    "nature": "accueil",
+    "mer": [
+     [
+      "17:00",
+      "23:00"
+     ]
+    ],
+    "jeu": [
+     [
+      "17:00",
+      "23:00"
+     ]
+    ],
+    "ven": [
+     [
+      "17:00",
+      "23:00"
+     ]
+    ],
+    "sam": [
+     [
+      "17:00",
+      "23:00"
+     ]
+    ],
+    "source": "https://brasserielagouttedor.com/"
+   }
+  ]
+ },
+ {
+  "cle": "web:paris-paname-brewing-company",
+  "n": "Paname Brewing Company",
+  "c": "Paris",
+  "adresse": "41 bis quai de la Loire, 75019 Paris",
+  "cat": 1,
+  "conf": "solide",
+  "note": "Brasserie artisanale au bord du canal de l'Ourcq, qui brasse sur place : on y boit et on y achète ses bières, tous les jours de 11 h à 1 h, jours fériés inclus, restauration jusqu'à 23 h, d'après son site.",
+  "src": "https://www.panamebrewingcompany.com/faq/",
+  "extrait": "Il est possible d’acheter de la bière Paname directement à la tap house, dans le 19e arrondissement de Paris",
+  "beers": [
+   {
+    "type": "ipa",
+    "url": "https://untappd.com/Paname-Brewing-Company"
+   },
+   {
+    "type": "blonde",
+    "url": "https://untappd.com/Paname-Brewing-Company"
+   },
+   {
+    "type": "blanche",
+    "url": "https://untappd.com/Paname-Brewing-Company"
+   },
+   {
+    "type": "autre",
+    "libelle": "Saison",
+    "url": "https://untappd.com/Paname-Brewing-Company"
+   },
+   {
+    "type": "autre",
+    "libelle": "Porter",
+    "url": "https://untappd.com/Paname-Brewing-Company"
+   }
+  ],
+  "choix": "La FAQ du site dit la vente à la tap house du 19e et le brassage au 41 bis quai de la Loire ; la page contact dit les heures. Aucun téléphone publié. Pages brutes relues le 29/12. Types de bière lus sur Untappd. L'IGN ne connaît pas le « 41 bis » : fiche au centre de la commune (règle de S509).",
+  "contact": {
+   "site": "https://www.panamebrewingcompany.com/",
+   "untappd": "https://untappd.com/Paname-Brewing-Company",
+   "source": "https://www.panamebrewingcompany.com/contact/"
+  },
+  "horaires": [
+   {
+    "nature": "accueil",
+    "lun": [
+     [
+      "11:00",
+      "01:00"
+     ]
+    ],
+    "mar": [
+     [
+      "11:00",
+      "01:00"
+     ]
+    ],
+    "mer": [
+     [
+      "11:00",
+      "01:00"
+     ]
+    ],
+    "jeu": [
+     [
+      "11:00",
+      "01:00"
+     ]
+    ],
+    "ven": [
+     [
+      "11:00",
+      "01:00"
+     ]
+    ],
+    "sam": [
+     [
+      "11:00",
+      "01:00"
+     ]
+    ],
+    "dim": [
+     [
+      "11:00",
+      "01:00"
+     ]
+    ],
+    "source": "https://www.panamebrewingcompany.com/contact/"
+   }
+  ]
+ }
+]

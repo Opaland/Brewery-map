@@ -1350,6 +1350,7 @@ html:has(.retour-carnet) { scroll-padding-top: 4rem; }
 .carnet .tournee .bouton-lien { width: fit-content; }
 /* L'effacement vient en dernier, à l'écart des sauvegardes. */
 .carnet-effacer { margin-top: var(--espace-7); padding-top: var(--espace-4); border-top: 1px solid var(--gris-vert-clair); }
+.carnet-vide { margin-bottom: var(--espace-6); }
 .carnet-vide .depart-actions { display: flex; margin-top: var(--espace-4); }
 .carnet > h2 { margin: 0 0 var(--espace-4); font-family: var(--font-titre); font-weight: 650; font-size: var(--taille-4); }
 .carnet-liste { container-type: inline-size; list-style: none; margin: 0 0 var(--espace-6); padding: 0; }
