@@ -75,7 +75,8 @@ pourquoi.
   (04/12, Léman : « Horaires du magasin. », « TapRoom, le bar de la brasserie. ») :
   `ouvertLe` rend « sous réserve » dès qu'une remarque existe, et la fiche
   répète la nature déjà dite (persona Cédric). Parade : pas de remarque qui
-  ne nuance rien ; le nom du lieu va dans la note.
+  ne nuance rien ; le nom du lieu va dans la note. Depuis S768, une remarque
+  relue sans effet sur les heures se range dans `build/remarques-simples.json`.
 - **La note ne cite que les sources de la fiche** (04/12, Léman :
   l'office cité dans la note, absent des sources). Parade : la note ne cite
   que `src` ; une autre page va dans le `choix`, avec son lien et sa date.
@@ -206,6 +207,10 @@ pourquoi.
   « Retrouvez nous aussi chez votre distributeur » désignait un grossiste, et le
   lecteur en a fait un distributeur de bière). Parade : relire la phrase et ce
   qui la suit sur la page brute avant d'écrire un lieu de vente.
+
+- **Un numéro de story se prend après avoir lu les PR ouvertes** (29/12 : la
+  refacto a pris S768, déjà pris par la PR #589 d’une autre session, puis S770, pris par la #591). Parade :
+  lister les PR ouvertes juste avant d’écrire la story, pas seulement `main`.
 
 ## Le dépôt et la CI
 - **Un correctif de défilement à l'image suivante a rendu un autre test

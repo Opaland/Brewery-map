@@ -48,6 +48,7 @@ import {
   ouvertesAuMoment,
   QUANDS,
   type Criteres,
+  type Filtres,
   type Quand,
 } from './core/recherche'
 import { texteDuCompte } from './core/compte'
@@ -660,27 +661,29 @@ export function App({
   // Les communes des brasseries cherchées, couche OpenStreetMap comprise :
   // « Quimper » n'a pas de fiche vérifiée, Quimperlé a un point (#463).
   const communeDUneBrasserie = peutProposerUnDepart && cherchees.some((b) => normaliser(b.c).startsWith(texteCompare))
-  const criteres = useMemo<Criteres>(
+  // Les filtres seuls (S771) : le menu des départements les lit aussi, sans
+  // rejuger les horaires à chaque frappe.
+  const filtres = useMemo<Filtres>(
     () => ({
-      origine: depart,
-      rayonKm,
-      texte,
       categories,
       ...(type === undefined ? {} : { type }),
       ...(favorisSeulement ? { seulement: ensembleFavoris } : {}),
       ...(exclure === undefined ? {} : { exclure }),
       ...(carnet === undefined ? {} : { carnet }),
-      ...(departement === undefined ? {} : { departement }),
       ...(moment === undefined ? {} : { moment }),
     }),
-    [depart, rayonKm, texte, categories, type, favorisSeulement, ensembleFavoris, exclure, carnet, departement, moment],
+    [categories, type, favorisSeulement, ensembleFavoris, exclure, carnet, moment],
+  )
+  const criteres = useMemo<Criteres>(
+    () => ({ ...filtres, origine: depart, rayonKm, texte, ...(departement === undefined ? {} : { departement }) }),
+    [filtres, depart, rayonKm, texte, departement],
   )
   const resultatsDesFiltres = useMemo(() => rechercher(cherchees, criteres), [cherchees, criteres])
   // Les nombres du menu suivent les filtres en cours (revue S27, fait en
   // S31). Un département à 0 reste dans le menu : le retirer aurait fait
-  // tomber le choix au premier filtre décoché. Les mêmes critères que la
-  // liste : `compterParDepartement` n'y lit que les filtres (S768).
-  const parDepartementFiltre = useMemo(() => compterParDepartement(cherchees, criteres), [cherchees, criteres])
+  // tomber le choix au premier filtre décoché. Les mêmes filtres que la
+  // liste, sans les recopier (S771).
+  const parDepartementFiltre = useMemo(() => compterParDepartement(cherchees, filtres), [cherchees, filtres])
   const ficheDuCarnet = vueDuCarnet === null ? undefined : toutes.find((b) => b.n === vueDuCarnet.nom)
   const enVue = ficheDuCarnet !== undefined
   const nomEnVue = ficheDuCarnet?.n

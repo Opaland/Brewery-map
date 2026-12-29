@@ -23,6 +23,7 @@ export interface Nouveaute {
 
 /** Les plus récentes d'abord. */
 export const NOUVEAUTES: readonly Nouveaute[] = [
+  { date: '2026-12-29', texte: '« Sous réserve » ne s’affiche plus quand la remarque ne fait que nommer le bar ou la boutique.' },
   { date: '2026-12-29', texte: '1 brasserie de plus en Corrèze, d’après son site.' },
   { date: '2026-12-29', texte: 'Un seul champ « Où ? Quoi ? » : une ville, un département ou une brasserie.' },
   { date: '2026-12-28', texte: 'La fiche dit la boutique quand le bar est fermé ; les jours fériés sont annoncés au-dessus des lieux ouverts.' },

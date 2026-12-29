@@ -145,7 +145,7 @@ export function repondAuxMots(brasserie: Pick<Brasserie, 'n' | 'c'>, mots: reado
 /**
  * Un nom ou une commune tapés cherchent partout, sans le rayon (demande de
  * Cédric du 16/10 : « Je veux pouvoir chercher partout ») : chercher
- * « Ninkasi » depuis Brest doit le trouver. Le compte le dit (`App.tsx`).
+ * « Ninkasi » depuis Brest doit le trouver. Le compte le dit (`core/compte.ts`).
  * Une seule fonction, lue par la recherche et par le compte (CLAUDE.md §4).
  */
 /** Un nom tapé ou un département choisi cherche à toute distance. */

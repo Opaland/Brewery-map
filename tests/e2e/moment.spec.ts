@@ -171,11 +171,11 @@ test('CA7 : avec « Samedi » ou « Ce soir », la ligne dit les horaires de ce 
   // Sans moment : l'état de maintenant.
   await expect(etat).toHaveText(/^Fermé au public maintenant/)
   await page.getByTestId('moment-sam').check()
-  await expect(etat).toHaveText('Samedi : 15 h – 22 h 30, sous réserve')
+  await expect(etat).toHaveText('Samedi : 15 h – 22 h 30')
   await expect.poll(() => peint(etat)).toBe(true)
   await expect(lignesDu(page, 'groupe-ouvertes')).toHaveText([/Caribrew/])
   await page.getByTestId('moment-soir').check()
-  await expect(etat).toHaveText('Ce soir : 18 h – 22 h 30, sous réserve')
+  await expect(etat).toHaveText('Ce soir : 18 h – 22 h 30')
   await expect(page.getByTestId('groupe-ouvertes')).toHaveText('Ouvertes ce soir, vendredi 23 octobre (1)')
   // Dimanche : la source n'en dit rien, la ligne non plus, et elle passe sous « Horaires inconnus ».
   await page.getByTestId('moment-dim').check()
@@ -191,7 +191,7 @@ test('CA7 : avec « Samedi » ou « Ce soir », la ligne dit les horaires de ce 
   await recherche.fill('stéphanoise')
   await page.getByTestId('moment-sam').check()
   await expect(page.locator('button.ligne', { hasText: 'Brasserie Stéphanoise' }).getByTestId('ligne-ouvert')).toHaveText(
-    'Samedi, vente : 14 h – 18 h 30, sous réserve',
+    'Samedi, vente : 14 h – 18 h 30',
   )
 })
 
@@ -289,7 +289,7 @@ test('« Ce soir » porte sa date, avant comme après minuit', async ({ page }) 
   await page.getByTestId('recherche').fill('caribrew')
   await page.getByTestId('moment-soir').check()
   await expect(page.getByTestId('groupe-ouvertes')).toHaveText('Ouvertes ce soir, samedi 24 octobre (1)')
-  await expect(page.locator('button.ligne', { hasText: 'Caribrew' }).getByTestId('ligne-ouvert')).toHaveText('Ce soir : 15 h – 22 h 30, sous réserve')
+  await expect(page.locator('button.ligne', { hasText: 'Caribrew' }).getByTestId('ligne-ouvert')).toHaveText('Ce soir : 15 h – 22 h 30')
 })
 
 /** S303 (A11) : le moment n'est accusé que s'il vide la liste à lui seul. */
@@ -386,7 +386,7 @@ test('CA9 : Annecy, « Boire sur place », « Samedi » : La Rochoise n’est pa
   // L'accueil ne dit rien du samedi : elle reste, sous « Horaires inconnus », et sa ligne nomme la vente.
   await expect(lignesDu(page, 'groupe-inconnus').filter({ hasText: 'Brasserie La Rochoise' })).toHaveCount(1)
   await expect(lignesDu(page, 'groupe-ouvertes').filter({ hasText: 'Brasserie La Rochoise' })).toHaveCount(0)
-  await expect(rochoise.getByTestId('ligne-ouvert')).toHaveText('Samedi, vente : 10 h – 12 h 30, 13 h 30 – 19 h, sous réserve')
+  await expect(rochoise.getByTestId('ligne-ouvert')).toHaveText('Samedi, vente : 10 h – 12 h 30, 13 h 30 – 19 h')
   await expect.poll(() => peint(rochoise)).toBe(true)
   expect(await lignesDu(page, 'groupe-ouvertes').count()).toBeLessThan(avant)
   // S743 : ici tout le groupe est jugé sur l'accueil, le titre ne dit pas « vente ».
@@ -399,7 +399,7 @@ test('CA9 : Annecy, « Boire sur place », « Samedi » : La Rochoise n’est pa
   // Seule dans la liste : le compte ne dit pas « aucune ouverte » au-dessus de « Samedi, vente : … », il parle d'accueil.
   await page.getByTestId('recherche').fill('La Rochoise')
   await expect(page.locator('button.ligne')).toHaveCount(1)
-  await expect(rochoise.getByTestId('ligne-ouvert')).toHaveText('Samedi, vente : 10 h – 12 h 30, 13 h 30 – 19 h, sous réserve')
+  await expect(rochoise.getByTestId('ligne-ouvert')).toHaveText('Samedi, vente : 10 h – 12 h 30, 13 h 30 – 19 h')
   await expect(page.getByTestId('compte-moment')).toHaveText(', aucun accueil annoncé ouvert samedi')
   await page.getByTestId('recherche').fill('')
   await expect(page.getByTestId('compte-moment')).toHaveText(/^, dont \d+ accueils? ouverts? samedi$/)

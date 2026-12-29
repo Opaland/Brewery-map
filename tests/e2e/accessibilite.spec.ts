@@ -521,7 +521,7 @@ test('le nom lu d’une ligne marque des pauses entre ses parties', async ({ pag
   await page.clock.setFixedTime(new Date('2026-10-23T17:00:00Z'))
   await ouvrir(page)
   await expect(ligne(page, /Caribrew/)).toHaveAccessibleName(
-    /^Caribrew ?, Soucieu-en-Jarrest \(69\) · .+ km ?, Ouvert au public maintenant, jusqu’à 22 h 30, sous réserve ?, Acheter et consommer sur place ?$/,
+    /^Caribrew ?, Soucieu-en-Jarrest \(69\) · .+ km ?, Ouvert au public maintenant, jusqu’à 22 h 30 ?, Acheter et consommer sur place ?$/,
   )
 })
 

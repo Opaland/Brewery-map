@@ -3978,6 +3978,14 @@ Lot `curation/dep-19-r2.json`. La page de l'office répondait 503 au premier pas
 
 Le compte rendu d'un lot d'un seul candidat écrivait « 1 candidats = 1 proposés ». Test vu rouge, phrase corrigée.
 
-## S768 — Refactorisation mensuelle *(29/12, routine « refacto 29 »)*
+## S768 — « Sous réserve » seulement quand la remarque met les heures en doute *(29/12, #552)*
 
-`texteDuCompte` vit dans `src/core/compte.ts`, et le menu des départements compte avec les `criteres` de la liste au lieu de les recopier. `App.tsx` passe de 2523 à 2386 lignes. Aucun test modifié. La chasse aux règles en double a donné quatre désaccords (#584 à #587), qui changent le comportement et attendent leur PR, et des restes (#588).
+Cédric : « Oui, trier les remarques ». Les 271 remarques d'horaires relues une à une, avec leur grille : 134 ne mettent aucune heure en doute (elles nomment le lieu, ajoutent un rendez-vous ou une visite) et ne donnent plus « sous réserve » ; 137 le gardent (saison, vacances, année, appel conseillé, vente que la page ne nomme pas). La relecture est dans `build/remarques-simples.json`, posée au build ; `data/` n'a pas bougé. Une remarque nouvelle ou réécrite reste « sous réserve » jusqu'à sa relecture. La persona Hugo et la revue adverse ont fait retirer quatorze remarques du premier tri : grilles sans heures dont la remarque donne la seule heure connue (« À partir de 16 h »), et remarques qui ouvrent le lieu à d'autres heures d'un jour de la grille (« aussi aux heures du bar »).
+
+## S769 — Le point de La Rainette retiré de la carte *(29/12, #558)*
+
+Cédric : « Retirer le point ». On ne brasse plus au moulin de Chazelles d'après chazelles.info (11/03/2026), lu par la relance 16-r2.
+
+## S771 — Refactorisation mensuelle *(29/12, routine « refacto 29 »)*
+
+`texteDuCompte` vit dans `src/core/compte.ts`, et le menu des départements compte avec les `criteres` de la liste au lieu de les recopier. `App.tsx` passe de 2523 à 2390 lignes. Aucun test modifié. La chasse aux règles en double a donné quatre désaccords (#584 à #587), qui changent le comportement et attendent leur PR, et des restes (#588).
