@@ -4193,3 +4193,7 @@ Choix de Cédric : « Oui, dans la note des deux fiches ». Lot `s389-boucle-vel
 ## Le premier lancement des grilles d'horaires *(30/12, données, #410)*
 
 Cédric a lancé `grilles-horaires.yml` : 13 fiches, 0,0956 $, quatre grilles proposées, neuf refus (PR #651). Relues sur leurs pages : Saint-Clair et L'Écume du Guiers entrent par le lot `grilles-ia-relues` ; le Dauphiné était déjà en ligne (S812) ; Single Track est écartée, sa page ne donnant pas d'heures. La #651 est fermée sans être fusionnée : son fichier propose une grille au Dauphiné, qui en a une, et le validateur la refuse. Mesures de #410 : trois grilles sur quatre avaient pour source un office ou un annuaire ; la seule grille « accueil » vaut pour le bar et la boutique, aucune ne prend les heures de l'un pour l'autre.
+
+## 30/12 — Ménage de `BACKLOG.md` *(#623, routine « Backlog autonome »)*
+
+Les lignes réglées, vérifiées dans le code ou les décisions, sont retirées : questions de S368, tuiles en échec, notes orphelines du carnet, confidentialité, actions fixées par SHA, jetons de `DESIGN.md`, raccourci « Ouvert » et « Quand ? » (S618, S779), codes postaux et régions (S773), navigateurs rouges (renvoi à #250 et #595). Reste : renvoyer aux issues les autres lignes qu'elles reprennent.

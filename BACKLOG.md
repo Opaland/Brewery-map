@@ -59,7 +59,6 @@ Restent 3, 4 et 5.
 ## Restes de S368 (28/10)
 
 - Sur la carte, le marqueur du 4 (violet `#6a3d9a`) et celui du 2 (bleu `#1d5f9a`) ne diffèrent que par la teinte (luminance 1,15:1, revue adverse) ; le libellé et la légende les distinguent. Même régime que le 1 et le 2 : une forme ou un signe par catégorie le réglerait pour toutes.
-- Questions à Cédric (persona) : le libellé du 4, et la catégorie d'un bar de brasserie dont la source ne parle pas de vente à emporter.
 
 ## Routine quotidienne — restes
 
@@ -229,9 +228,8 @@ chacun demande une décision ou une vérification de source.
 | D5 | Aucun type de bière renseigné. | `beers` vide : 166/166 | S5 ; le filtre par type sera vide avant (ordre de coupe n° 2) |
 | D6 | `km` diffère de plus de 2 km de la distance à vol d'oiseau depuis Brignais pour deux lignes. | Brasserie Solstice 93 (calculé 96,2) ; Brasserie Kiltin' 93 (calculé 90,0) | **Tranché le 15/10** : l'application calcule ses distances (`core/distance.ts`) ; `km` a quitté les fiches le 30/12 (S799, Cédric : « Oui, le retirer »). |
 | D7 | Deux brasseries partagent exactement les mêmes coordonnées. | Le Brass'in et Single Track (même adresse, la note l'explique) | **Tranché le 15/10** : marqueurs groupés ; ces deux-là restent un groupe « 2 » à tout zoom (test e2e). |
-| D9 | Catégorie 1 contredite par sa propre justification. | Val d'Ainan (« la FAQ dit pas de vente sur place »), L'Etincelle (« pas de licence pour servir de l'alcool au verre »), Bière bio des Monts d'Or (« fermée d'octobre à mai ») — revue métier S3 | **S12, en priorité** : vérification, proposition à Cédric |
-| D10 | Justifications datées, non rafraîchies. | Brasserie du Dauphiné (« période 2024-2025 »), Ninkasi Fabriques (« Horaires 2024 ») | curation (S12 et suivants) |
-| D8 | Une source est une page d'accueil générique avec une vente « déduite ». | Ninkasi Brignais (`https://www.ninkasi.fr/`, conf faible) | S5 |
+
+D8 à D10 : traités dans #44, close.
 
 ## Fonctionnel
 
@@ -249,8 +247,6 @@ chacun demande une décision ou une vérification de source.
 - Types de bière : saison, triple/dubbel, porter, NEIPA, lambic/gose restent
   sous « Autre » et ne se filtrent pas séparément (revue métier S5).
 - ~~Filtre « ouvert samedi »~~ : fait en S70 (« Ouvertes ce week-end », `docs/stories/S70.md`).
-- Carte : le repli « fond de carte incomplet ou indisponible » s'allume sur
-  une seule tuile en échec et peut clignoter (revue code S7).
 - Une brasserie choisie qui est dans un groupe n'a pas de retour visuel sur
   la carte (revue adverse S2).
 - La carte (MapLibre) pèse 282 ko gzip, chargée à part de la liste (mesuré
@@ -390,8 +386,6 @@ chacun demande une décision ou une vérification de source.
 - S36 — restes de la revue adverse :
   - deux onglets qui écrivent la même note : le dernier gagne, et le
     curseur de l'autre saute en fin de texte (S104) ;
-  - notes et visites d'une brasserie disparue des données : gardées,
-    invisibles, effacées seulement par « tout effacer » (S103) ;
   - une écriture IndexedDB à chaque frappe d'une note : non mesurée sur un
     téléphone lent (S111).
 - S37 : à l'ouverture d'une sauvegarde, une note ou une visite présente
@@ -428,17 +422,9 @@ chacun demande une décision ou une vérification de source.
     `data/` à la couche OSM « non vérifiée ». Proposer un mot juste
     (« fiches relues », « sélection ») à Cédric, puis toutes les surfaces
     (§3).
-  - **À préciser** : « vos coordonnées ne sont envoyées à personne » vaut
-    pour ce site, pas pour le service de localisation du navigateur (« ce
-    site ne les envoie à personne ») ; « seul ce choix est gardé, jamais la
-    position » laisse croire que l'appareil ne garde rien de la zone, alors
-    que le cache des tuiles (`public/sw.js`, 600 tuiles) garde la carte vue
-    autour, et « Effacer » n'y touche pas.
 
 - **Règles jumelles relevées par `chasseur-de-jumeaux` (S285, 18/10)** :
   - ~~**Les chiffres du README et de `docs/MARKETING.md`**~~ : tenus par `tests/unit/chiffres-ecrits.test.ts` depuis S305.
-  - **Les couleurs de `docs/DESIGN.md`** contre `src/index.css`, le
-    manifeste et `index.html` : identiques le 18/10, tenues par rien.
   - **« plus de 1 Mo »** écrit en dur (`src/core/sauvegarde.ts`, `en.ts`)
     contre `TAILLE_MAX` : d'accord, tenu par rien.
 
@@ -448,9 +434,6 @@ chacun demande une décision ou une vérification de source.
     `ci.yml` et pourrait retirer la garde de `data/`, coût accepté. Reste :
     « Require approval for outside collaborators »
     dans les réglages Actions. Non vérifiable depuis la session (403).
-  - Les actions officielles sont fixées par tag (`@v4`), pas par SHA ;
-    `deploy-pages` tourne avec `id-token: write`. Fixer par SHA et laisser
-    Dependabot (`github-actions`) les tenir à jour.
   - `mutation.yml` installe Stryker par `npm install --no-save` : ses
     dépendances ne sont pas verrouillées (job en lecture seule, sans secret).
   - Un commit poussé par `visuel-references` (jeton du dépôt) ne relance pas
@@ -490,7 +473,6 @@ Le détail et les preuves sont dans `docs/REVUE-ENSEMBLE.md`.
 
 ## S305 — restes
 
-- **Le tableau des jetons de `docs/DESIGN.md` est incomplet** (T4) : le comparer aux jetons de `src/index.css` par un test, comme `chiffres-ecrits.test.ts` le fait pour les chiffres.
 - **Chiffres datés sans test** : `docs/DONNEES.md` (tableau « au 18/10 » : 227 `centre`, 13 `commune` ; 214 et 12 le 20/10), « 1 226 » de `sauvegarde.ts` et « 113 sur 348 » de `fiche.ts` (exacts le 20/10, revue adverse S305).
 - **« 151 complétées les 18 et 19 octobre »** (« Quoi de neuf ») n'est tenu par aucun test : il se compte dans les accords (`curation/accords/`), pas dans `data/`.
 
@@ -536,7 +518,7 @@ Le détail et les preuves sont dans `docs/REVUE-ENSEMBLE.md`.
 
 ## CI — navigateurs informatifs rouges (vu le 21/10)
 
-- **`navigateurs (webkit)` et `navigateurs (firefox)` échouent sur les six derniers runs de `main`** (39595930666 à 39608652817). Informatifs (`docs/NAVIGATEURS.md`), ils ne bloquent pas le merge ; le log montre la spec d'accessibilité sur profil Firefox Android, sans que l'assertion fautive soit encore identifiée. À diagnostiquer avant qu'on s'habitue à les voir rouges.
+Suivis dans #250 (WebKit) et #595.
 
 ## Restes de S357 (27/10, revue de Bernard et revue adverse)
 
@@ -561,7 +543,6 @@ Le détail et les preuves sont dans `docs/REVUE-ENSEMBLE.md`.
 
 ## Restes de S436 (26/12)
 
-- **Un raccourci « Ouvertes maintenant » hors de « Plus de filtres »** (Hugo) : sur téléphone la case est sous le repli, à plus d'un écran ; à côté de « Boire sur place » et « Acheter » (S400), si le budget de hauteur du premier écran (S401) le permet.
 - **La liste vide du filtre** (Hugo) : elle ne propose ni d'élargir le rayon ni la prochaine ouverture la plus proche ; « ces brasseries » ne désigne rien à l'écran.
 - **L'aide du filtre compte la France entière**, points OpenStreetMap compris, alors que la personne regarde son rayon (Hugo) ; vrai aussi de l'aide du week-end.
 - **L'aperçu de la carte au tic de la minute** (revue adverse) : filtre coché et aucune fiche ouverte, l'aperçu d'une brasserie qui ferme se referme, et la carte peut se recadrer en recherche « partout ».
@@ -582,7 +563,8 @@ Le détail et les preuves sont dans `docs/REVUE-ENSEMBLE.md`.
 ## Restes de S488 (sans départ choisi)
 
 - **Fiches d'Auvergne-Rhône-Alpes embarquées dans le premier écran** (S294) : la première visite ne les montre plus. À retirer ou à garder pour qui revient à Lyon ; les textes « Chargement des fiches des autres régions… » en dépendent. Mesure : `docs/PREMIER-ECRAN.md`, S488.
-- **Ce que la recherche d'un lieu ne sait pas lire** (hors périmètre de S622) : les codes postaux, les quartiers et les régions ; « à Lyon » trouve dix brasseries sur treize et ne propose donc pas de partir de Lyon.
+- **La recherche d'un lieu ne lit pas les quartiers** (hors périmètre de S622 ; les codes postaux et les régions se lisent depuis S773).
+- **« à Lyon » manque des brasseries** (hors périmètre de S622) : sans numéro de département, le « à » doit se lire dans le nom ou la commune. Mesuré le 30/12 : « Lyon » trouve les 7 fiches de commune « Lyon… », « à Lyon » 5.
 - **Un mot trop large sans départ** (Marie) : « Brasserie » rend 849 lignes par ordre alphabétique, sans inviter à choisir un départ.
 - À 320 px, une recherche sans départ laisse le bloc « Par où commencer ? » au-dessus de la liste : seule la barre du compte se voit (Marie).
 - **Le lendemain, un département parcouru est oublié** : l'écran redevient « Par où commencer ? » (Marie).
@@ -591,7 +573,6 @@ Le détail et les preuves sont dans `docs/REVUE-ENSEMBLE.md`.
 
 ## Restes de S487 (#468, sélecteur de moment)
 
-- **« Quand ? » hors de « Plus de filtres »** (Hugo) : il est en tête du repli, pas sur le premier écran ; à sortir avec la barre du bas (#342), dans le budget de hauteur du premier écran (S401).
 - **Une fiche ouverte qui change de groupe est remontée par React** (revue adverse) : La Rochoise, « Samedi », fiche ouverte, puis « Boire sur place » ; ce que la fiche perd n'a pas été mesuré.
 - **Fiche ouverte, « Maintenant »** (Inès) : l'instant jugé est figé tant qu'une fiche est ouverte (S436), la ligne suit l'horloge ; le titre « Ouvertes maintenant » peut alors dater de quelques minutes.
 - **Changer de moment fiche ouverte, au clavier** (Inès, lu dans le code) : la fiche qui revient dans la liste peut faire défiler jusqu'à elle, loin du bouton radio.
