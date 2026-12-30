@@ -20,6 +20,7 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 
 #### Nouveauté feature
 
+- Version 1.7.2, avec ses trois points.
 - Version 1.7.1, avec ses trois points.
 - Version 1.7.0, avec ses trois points.
 - S412 : un lien vers la même brasserie sur OpenStreetMap, au bas de 433 fiches ; `osm` et `wikidata` dans les données ouvertes (#381).
@@ -38,6 +39,7 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 
 #### Nouveauté bug
 
+- S812 : 19 fiches relues et corrigées, dont une fermée ; la tap house Paname de Saint-Denis se lit sur la fiche Demory Paris (#620, #44, #257, #630).
 - S801 : l'écran prévient quand l'appareil n'a pas pu garder un favori, une visite ou une note ; ouvrir une sauvegarde dit ce qui peut revenir (#629).
 - S802 : « brasseries Lyon » montre toutes les brasseries de la ville ; un type de bière retiré se dit là où on le voit ; « Tout effacer » lève aussi le département et « Quand ? » (#595).
 - S803 : « Prête hors connexion » n'est dit que quand c'est vrai, et une nouvelle version qui attend se propose à chaque ouverture (#617).

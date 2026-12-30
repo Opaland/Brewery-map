@@ -75,6 +75,6 @@ describe('S617 (#49) : les nouveautés du mois', () => {
     for (const p of pages) for (const m of p.contenu.matchAll(/brasseries\/([^/"]+)\//g)) expect(ids.has(m[1])).toBe(true)
     // `changements.ts` l'affirme : une correction d'orthographe de commune rendrait la phrase fausse, elle se relit ici.
     const communes = accordsDuDepot().flatMap((a) => a.acceptees.flatMap((i) => (a.lot.propositions[i - 1]?.changements.c === undefined ? [] : [a.lot.propositions[i - 1]?.n])))
-    expect(communes.sort()).toEqual(['Brasserie Animus', 'Brasserie Cabule', 'Brasserie Longue Vie', 'Brasserie Paille', 'Brasserie Sagesse', 'Brasserie Two Dudes', 'Brasserie Vellavia', 'Brasserie du Vercors (Biercors)', 'Hoodo', 'La Gaudine (Brasserie de la Semène)', 'Les Croqueurs de Lune'])
+    expect(communes.sort()).toEqual(['Brasserie Animus', 'Brasserie Cabule', 'Brasserie Longue Vie', 'Brasserie Paille', 'Brasserie Sagesse', 'Brasserie Two Dudes', 'Brasserie Vellavia', 'Brasserie du Vercors (Biercors)', 'Hoodo', 'L\'Etincelle', 'La Gaudine (Brasserie de la Semène)', 'Les Croqueurs de Lune'])
   })
 })

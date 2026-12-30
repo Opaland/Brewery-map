@@ -300,6 +300,9 @@ export const EN: Readonly<Record<string, string>> = {
   'Si une brasserie change de nom, vos favoris, vos visites et vos notes la suivront.': 'If a brewery changes its name, your favourites, visits and notes will follow it.',
   'Un lien partagé sous l’ancien nom ouvrira la bonne fiche.': 'A link shared under the old name will open the right page.',
   'Si deux fiches n’en font plus qu’une, ce que vous y aviez gardé suit aussi.': 'If two pages become one, what you had saved there follows too.',
+  '19 brasseries relues : horaires, téléphones et adresses remis à jour.': '19 breweries checked again: opening hours, phone numbers and addresses updated.',
+  'À Saint-Denis, la fiche Demory Paris dit qu’on peut aussi boire sur place.': 'In Saint-Denis, the Demory Paris page says you can also drink there.',
+  'Fabrik2Bulles, en Normandie, est dite fermée, d’après l’annonce légale.': 'Fabrik2Bulles, in Normandy, is marked closed, according to the legal notice.',
   'Une tournée sans jour commun dit le meilleur jour, et qui y manque.': 'A tour with no common day names the best day, and which breweries are missing.',
   'Du 24 décembre au 3 janvier, la liste des ouvertes conseille d’appeler avant de venir.': 'From 24 December to 3 January, the list of open breweries advises you to call before going.',
   'Hors connexion, l’application s’ouvre même si une mise à jour n’est arrivée qu’à moitié.': 'Offline, the app opens even if an update only arrived halfway.',
@@ -919,6 +922,7 @@ export const EN: Readonly<Record<string, string>> = {
   "Votre tournée s’envoie au groupe en texte, avec les adresses et les liens de ses étapes.": "Send your tour to the group as text, with the addresses and links of its stops.",
   "« Partager » envoie la page web de la brasserie, quand elle en a une : l’aperçu du lien peut porter son nom.": "“Share” sends the brewery’s own web page (in French), when it has one: the link preview can carry its name.",
   "Les pages web des brasseries et des départements disent, en anglais, que l’application se lit aussi en anglais.": "The web pages of breweries and départements now say, in English, that the app is available in English.",
+  "19 fiches corrigées, dont une brasserie fermée.": "19 listings corrected, including one closed brewery.",
   "1 brasserie de plus en Creuse (La 23, à Vallière), d’après son site.": "1 more brewery in Creuse (La 23, in Vallière), from its website.",
   "Dans la liste, la raison d’un « À confirmer » se lit sur deux lignes : elle est moins souvent coupée.": "In the list, the reason for a “To be confirmed” now takes two lines: it is cut off less often.",
 }

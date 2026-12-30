@@ -722,6 +722,18 @@ export function contactSurLaPage(
   return { absents, parLaPageMeme }
 }
 
+/** Les balises qui finissent la ligne que la page affiche ; les autres (`<b>`, `<sup>`, `<span>`…) la continuent. */
+const FIN_DE_LIGNE =
+  /<\/?(?:address|article|aside|blockquote|br|dd|div|dl|dt|figcaption|figure|footer|form|h[1-6]|header|hr|li|main|nav|ol|option|p|pre|section|table|tbody|td|tfoot|th|thead|tr|ul)(?![\w-])[^>]*>/gi
+
+/**
+ * Le texte d'une page, une ligne par ligne affichée (S812). Un retour à la
+ * ligne du code source n'est qu'une espace, comme dans un navigateur.
+ */
+function lignesDeLaPage(page: string): string {
+  return page.replace(/\s+/g, ' ').replace(FIN_DE_LIGNE, '\n').replace(/<[^>]*>/g, ' ').replace(/&nbsp;/g, ' ')
+}
+
 const JOURS_DE_LA_SEMAINE = ['lun', 'mar', 'mer', 'jeu', 'ven', 'sam', 'dim'] as const
 
 /** Une heure « 14:30 » telle qu'une page l'écrit : « 14h30 », « 14:30 », « 14 h 30 » ; « 14h » ou « 14h00 » pour l'heure pleine ; « minuit », « midi ». */
@@ -737,8 +749,11 @@ function heureSurLaPage(heure: string, texte: string): boolean {
   // minutes (S297, Estran) ; « 19h 00 30 » reste refusé (revue adverse S297).
   // « 14:00 19:00 » : une heure qui suit, en tableau, n'est pas des minutes (S346).
   const telephone = '\\s*0\\d(?:[\\s.]?\\d{2}){4}(?!\\d)'
+  // « 18h », puis l'adresse à la ligne suivante, « 33, rue… » : les minutes
+  // sont sur la ligne de leur heure (S812, Dauphiné).
+  const espaces = '[^\\S\\n]*'
   const minutes =
-    mm === '00' ? `(?:\\s*00)?(?:(?!\\s*[0-5]\\d(?!\\d))|(?=\\s+\\d{1,2}:\\d{2})|(?=${telephone}))` : `\\s*${mm}(?!\\d)`
+    mm === '00' ? `(?:${espaces}00)?(?:(?!${espaces}[0-5]\\d(?!\\d))|(?=\\s+\\d{1,2}:\\d{2})|(?=${telephone}))` : `${espaces}${mm}(?!\\d)`
   const ecrite = new RegExp(`(?<!\\d)0?${h}\\s*${separateur}${minutes}`, 'i')
   // « midi », « minuit » en mots isolés : « Midi-Pyrénées » n'est pas midi.
   const enMots = (heure === '00:00' && /(?<!\p{L})minuit(?![\p{L}-])/iu.test(texte)) || (heure === '12:00' && /(?<!\p{L})midi(?![\p{L}-])/iu.test(texte))
@@ -772,13 +787,14 @@ function heuresAnglaises(texte: string): string {
  * Les heures d'un bloc d'horaires que sa page ne montre pas (S262), sous la
  * forme « ven 22:00 ». Contrôle de présence, pas de sens : il attrape une
  * heure inventée ou mal recopiée, pas un jour interverti. Un jour fermé ou
- * « heures non précisées » ne demande rien.
+ * « heures non précisées » ne demande rien. `page` garde ses balises : elles
+ * disent où finit une ligne.
  */
 export function horairesSurLaPage(bloc: Readonly<Record<string, unknown>>, page: string, autres: readonly Readonly<Record<string, unknown>>[] = []): string[] {
   // « 17-22 h », « de 17 à 22h » : la première heure de la plage prend le
   // « h » de la seconde. Seulement à partir de 6 h : en dessous, c'est une
   // durée (« visite 2-3 h »), pas une heure d'ouverture (revue adverse S262).
-  const texte = heuresAnglaises(page.replace(/<[^>]*>/g, ' ').replace(/&nbsp;/g, ' '))
+  const texte = heuresAnglaises(lignesDeLaPage(page))
     .replace(/(?<!\d)(\d{1,2})(\s*(?:[-–]|à)\s*\d{1,2}\s*h(?![a-zà-ÿ]))/gi, (m, debut: string, reste: string) =>
       Number(debut) >= 6 ? `${debut}h${reste}` : m,
     )

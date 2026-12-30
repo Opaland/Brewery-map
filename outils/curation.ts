@@ -189,7 +189,8 @@ async function controlerLot(l: Lot, dire: Dire): Promise<Controle> {
   const page = lirePagesDe(l.propositions.flatMap((p) => p.sources), async (url) => noeuds.get(url) ?? (await lirePage(url, {})))
   for (const [i, p] of l.propositions.entries()) {
     const pages = new Map<string, string>()
-    // Avec ses balises : `adresseSurLaPage` écarte ce qui n'est écrit que dans un script (S509).
+    // Avec ses balises : `adresseSurLaPage` écarte ce qui n'est écrit que dans un script (S509),
+    // et une heure finit avec sa ligne (S812).
     const brutes = new Map<string, string>()
     for (const url of p.sources) {
       try {
@@ -304,7 +305,7 @@ async function controlerLot(l: Lot, dire: Dire): Promise<Controle> {
     // S63 : les horaires proposés pour une fiche existante se relisent aussi
     // sur la page de leur bloc ; seuls ceux des fiches nouvelles l'étaient (S262).
     for (const bloc of p.changements.horaires ?? []) {
-      const absentes = horairesSurLaPage(bloc, pages.get(bloc.source) ?? '', p.changements.horaires)
+      const absentes = horairesSurLaPage(bloc, brutes.get(bloc.source) ?? '', p.changements.horaires)
       dire(`${String(i + 1)}. ${p.n} — horaires (${bloc.nature}) sur ${bloc.source} : ${absentes.length === 0 ? 'trouvés' : `ABSENTS (${absentes.join(', ')})`}`)
       ecart(i + 1, absentes.length)
     }
