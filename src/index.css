@@ -1342,7 +1342,7 @@ input[type='search']::-webkit-search-cancel-button {
 /* Téléphone couché : la légende passait sous le compte. Elle se met à côté de la
    carte, déjà à sa hauteur minimale (S808, #642). */
 @media (max-height: 25rem) and (min-aspect-ratio: 3/2) {
-  .page[data-ecran='carte'] .carte-cadre { display: grid; grid-template-columns: minmax(0, 1fr) fit-content(40%); grid-template-rows: 1fr auto; column-gap: var(--espace-4); }
+  .page[data-ecran='carte'] .carte-cadre { display: grid; grid-template-columns: minmax(0, 1fr) fit-content(46%); grid-template-rows: 1fr auto; column-gap: var(--espace-4); }
   .page[data-ecran='carte'] .legende-carte { grid-area: 1 / 2; flex-flow: column; justify-content: flex-start; gap: var(--espace-1); margin: 0; }
   .page[data-ecran='carte'] .carte-fond-absent { grid-area: 2 / 1 / auto / -1; }
 }

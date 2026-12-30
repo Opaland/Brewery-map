@@ -131,22 +131,24 @@ for (const [cas, enLigne, tuiles] of [['en ligne', true, true], ['hors ligne', f
       await context.setOffline(!enLigne)
       await expect(page.getByTestId('hors-ligne')).toHaveCount(enLigne ? 0 : 1)
       if (!tuiles) await expect(page.getByTestId('fond-absent')).toBeVisible()
-      await expect
-        .poll(() =>
+      const cachees = () =>
           page.evaluate(() => {
             window.scrollTo({ top: 0, behavior: 'instant' })
             const carte = document.querySelector('[data-testid="carte"]')?.getBoundingClientRect()
             const lignes = [...document.querySelectorAll('[data-testid="legende-carte"] li')]
             if (carte === undefined || lignes.length < 5) return 'absente'
             if (carte.height < 200 || carte.width < 300) return `carte de ${String(Math.round(carte.width))} × ${String(Math.round(carte.height))}`
-            const cachees = lignes.filter((li) => {
+            const sous = lignes.filter((li) => {
               const r = li.getBoundingClientRect()
               return ![r.top + 2, r.bottom - 2].every((y) => li.contains(document.elementFromPoint(r.left + 20, y)))
             })
-            return cachees.map((li) => li.textContent).join(', ')
-          }),
-        )
-        .toBe('')
+            return sous.map((li) => li.textContent).join(', ')
+          })
+      await expect.poll(cachees).toBe('')
+      // Un moment choisi ajoute la ligne du pâle (persona Hugo).
+      await page.locator('.moment-carte select').selectOption('sam')
+      await expect(page.getByTestId('legende-pale')).toHaveCount(1)
+      await expect.poll(cachees).toBe('')
     })
   }
 }
