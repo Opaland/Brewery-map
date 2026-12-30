@@ -40,6 +40,7 @@ import { Acces } from './Acces'
 import { Cuisine } from './Cuisine'
 import { EnBref } from './EnBref'
 import { Horaires } from './Horaires'
+import { Visite } from './Visite'
 import { YAller } from './YAller'
 
 const CorrigerOsm = lazy(() => import('./CorrigerOsm'))
@@ -520,6 +521,7 @@ export function Fiche({
       <Contact brasserie={brasserie} horsActions />
       <Horaires brasserie={brasserie} />
       <Cuisine brasserie={brasserie} />
+      <Visite brasserie={brasserie} />
       <Titre partie className="fiche-titre" id={idYAller} tabIndex={-1} data-testid="fiche-y-aller-titre">
         {t('Y aller')}
       </Titre>

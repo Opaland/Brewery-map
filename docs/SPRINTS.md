@@ -4169,3 +4169,7 @@ Premier de six lots lancés en parallèle par Cédric : « 1 lot = 1PR = 1 relea
 ## S413 — Une note sur OpenStreetMap, sans compte, et la version 1.5.0 *(30/12, #382)*
 
 Sur un point venu d'OpenStreetMap, et sur ceux-là seulement (Cédric : « Oui, seulement sur celles-là »), la fiche propose de laisser une note là-bas, au point de la brasserie, jamais à la position de la personne. La note et la correction avec un compte forment un seul bloc, avant GitHub, qui ne se dit plus seul moyen. Forme de l'adresse et note anonyme vérifiées sur openstreetmap.org, sans rien y envoyer. Marie et la revue adverse ont fait dire qu'une note ne change rien tant qu'un bénévole ne l'a pas traitée. Reste de #382 : lire les notes laissées en France.
+
+## S415 — Les visites, avec leur filtre, et la version 1.6.0 *(30/12, #384)*
+
+La fiche dit si la brasserie se visite, dans les mots d'une page, avec son adresse et le jour ; un filtre ne garde que celles-là et dit combien de fiches le savent. Une visite ne change jamais la catégorie. Premier lot : 22 fiches (4 oui, 15 sur réservation, 3 non). La revue adverse a vu la règle de lecture deviner « non » sur « ne se visite que sur rendez-vous » : elle refuse maintenant toute tournure douteuse. Marie a fait ajouter le Domaine du Manchot, dont la note parlait de visites, et dire que le filtre n'a pas encore l'information pour les autres.

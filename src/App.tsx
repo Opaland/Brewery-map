@@ -69,8 +69,10 @@ import { entreesDuCarnet } from './core/carnet'
 import { distanceKm, formaterDistance } from './core/distance'
 import { lienAjout } from './core/signalement'
 import type { Brasserie, Categorie } from './core/schema'
+import { compterVisites, phraseVisitesConnues } from './core/visite'
 import { CarteDifferee } from './CarteDifferee'
 import { FiltreType } from './FiltreType'
+import { FiltreVisites } from './FiltreVisites'
 import { Installer } from './Installer'
 import { MiseAJour } from './MiseAJour'
 import { LimiteDeChargement } from './LimiteDeChargement'
@@ -277,6 +279,8 @@ export function App({
     if (raccourci === undefined && departementLie === undefined) return
     window.history.replaceState(null, '', window.location.pathname + window.location.hash)
   }, [raccourci, departementLie])
+  // S415 (#384) : pas gardé d'une ouverture à l'autre, comme « Quand ? » : peu de fiches ont le champ.
+  const [seVisite, setSeVisite] = useState(false)
   const [favorisSeulement, setFavorisSeulement] = useState(ini.favorisSeulement || raccourci === 'favoris')
   // « Mes favoris » est une vue, pas un réglage : tant que la personne n'a
   // pas touché la case, ce qui est gardé reste son choix d'avant. Sans cela,
@@ -640,6 +644,7 @@ export function App({
   const fichesActives = useMemo(() => fichesEnActivite(fiches), [fiches])
   const nbParType = useMemo(() => compterTypes(fichesActives), [fichesActives])
   const nbRenseignees = useMemo(() => fichesActives.filter((b) => b.beers.length > 0).length, [fichesActives])
+  const nbVisitables = useMemo(() => compterVisites(fiches), [fiches])
   /** Les départements du fichier, pour dire où il s'arrête (revue globale S22). */
   const departements = useMemo(() => [...new Set(fiches.map((b) => b.d))].sort(), [fiches])
   const toutes = useMemo(() => [...fiches, ...osm.brasseries], [fiches, osm.brasseries])
@@ -694,12 +699,13 @@ export function App({
     () => ({
       categories,
       ...(type === undefined ? {} : { type }),
+      ...(seVisite ? { seVisite } : {}),
       ...(favorisSeulement ? { seulement: ensembleFavoris } : {}),
       ...(exclure === undefined ? {} : { exclure }),
       ...(carnet === undefined ? {} : { carnet }),
       ...(moment === undefined ? {} : { moment }),
     }),
-    [categories, type, favorisSeulement, ensembleFavoris, exclure, carnet, moment],
+    [categories, type, seVisite, favorisSeulement, ensembleFavoris, exclure, carnet, moment],
   )
   const criteres = useMemo<Criteres>(
     () => ({ ...filtres, origine: depart, rayonKm, texte, ...(departement === undefined ? {} : { departement }) }),
@@ -845,7 +851,7 @@ export function App({
   // Pas `criteres` en entier : marquer une visite change `exclure`, mettre
   // en favori change `seulement`, et l'annonce de ce geste s'effaçait aussitôt.
   // Une commune par sa clé : son point se précise après le geste (S441, S783).
-  const signatureCriteres = JSON.stringify([origine.type === 'commune' ? origine.cle : origine, rayonKm, texte, categories, type, favorisSeulement, pasVisitees, carnetSeulement, departement, quand, avecOsm, vueDuCarnet?.nom])
+  const signatureCriteres = JSON.stringify([origine.type === 'commune' ? origine.cle : origine, rayonKm, texte, categories, type, seVisite, favorisSeulement, pasVisitees, carnetSeulement, departement, quand, avecOsm, vueDuCarnet?.nom])
   // Ajusté au rendu (motif React « état dérivé »), une seule fois par geste.
   if (annonce.aFiger === true) setAnnonceCompte({ ...annonce, aFiger: false, criteres: signatureCriteres })
   const annonceVisible = annonce.criteres === undefined || annonce.criteres === signatureCriteres
@@ -1062,6 +1068,7 @@ export function App({
   }, [telephone, accueil, ecran, nomEnVue, langue])
   const etatFiltres: EtatFiltres = {
     categories,
+    seVisite,
     favorisSeulement,
     sansOsm: osm.etat === 'pret' && !avecOsm,
     pasVisitees,
@@ -1095,6 +1102,7 @@ export function App({
     const d = PREFERENCES_DEFAUT
     setCategories(d.categories)
     setType(d.type)
+    setSeVisite(false)
     setFavorisSeulement(d.favorisSeulement)
     // Sinon la vue « Mes favoris » réécrivait sa valeur de départ par-dessus l'effacement (A13).
     setFavorisParRaccourci(false)
@@ -1925,6 +1933,8 @@ export function App({
               onChange={setType}
             />
 
+            <FiltreVisites {...nbVisitables} total={fiches.length} valeur={seVisite} onChange={setSeVisite} />
+
             {mesFavoris}
           </div>
         </details>
@@ -2053,6 +2063,7 @@ export function App({
           })}
         </p>
       )}
+      {seVisite && ficheSeule === undefined && !surLeCarnet && <p className="champ-aide" data-testid="visites-actif">{phraseVisitesConnues(nbVisitables.renseignees, fiches.length)}</p>}
       {/* Des avis sur la liste : sur « Mon carnet », ils passaient avant son titre (#525). */}
       {caches.length > 0 && ficheSeule === undefined && !surLeCarnet && (
         <p className="champ-aide" data-testid="favoris-caches">

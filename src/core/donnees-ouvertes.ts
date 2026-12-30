@@ -70,6 +70,7 @@ const VERSIONS: readonly (readonly [number, string])[] = [
 /** Les champs entrés sans changer la version (S805) : un ajout se dit aussi. */
 const AJOUTS: readonly string[] = [
   'le 30 décembre 2026, « extrait » dans « acces » (JSON et GeoJSON) : les mots du site de la brasserie, quand c’est lui la source. Le CSV ne change pas : là, « acces_source » dit si la page est sur acceslibre',
+  'le 30 décembre 2026, « visite » (JSON et GeoJSON) et ses quatre colonnes « visite_… », à la fin du CSV : si la brasserie se visite, dans les mots d’une page publique',
 ]
 
 /** Un numéro cité dans un texte libre est remplacé : il se lit sur la fiche, pas dans l'export. */
@@ -118,6 +119,7 @@ export interface FicheOuverte {
   cuisine: { extrait: string; source: string; verifie_le: string } | null
   fermee: { source: string; verifie_le: string } | null
   page: string
+  visite: { possible: NonNullable<Brasserie['visite']>['possible']; extrait: string; source: string; verifie_le: string } | null
 }
 
 function accesOuvert({ verifieLe, ...reste }: NonNullable<Brasserie['acces']>): FicheOuverte['acces'] {
@@ -157,13 +159,14 @@ export function ficheOuverte(b: Brasserie): FicheOuverte {
     cuisine: b.cuisine === undefined ? null : { extrait: sansNumero(b.cuisine.extrait), source: b.cuisine.source, verifie_le: b.cuisine.verifieLe },
     fermee: b.fermee === undefined ? null : { source: b.fermee.source, verifie_le: b.fermee.verifieLe },
     page: `${ADRESSE_PUBLIQUE}${cheminDeBrasserie(b)}`,
+    visite: b.visite === undefined ? null : { possible: b.visite.possible, extrait: sansNumero(b.visite.extrait), source: b.visite.source, verifie_le: b.visite.verifieLe },
   }
 }
 
 /** La lecture la plus récente, toutes lectures confondues ; rien si aucune n'est datée. */
 export function dateDesDonnees(fiches: readonly Brasserie[]): string | undefined {
   return fiches
-    .flatMap((b) => [b.verifieLe, b.contact?.verifieLe, b.fermee?.verifieLe, b.acces?.verifieLe, b.cuisine?.verifieLe, ...(b.horaires ?? []).map((h) => h.verifieLe)])
+    .flatMap((b) => [b.verifieLe, b.contact?.verifieLe, b.fermee?.verifieLe, b.acces?.verifieLe, b.cuisine?.verifieLe, b.visite?.verifieLe, ...(b.horaires ?? []).map((h) => h.verifieLe)])
     .filter((d): d is string => d !== undefined)
     .sort()
     .at(-1)
@@ -243,6 +246,10 @@ const COLONNES: readonly { nom: string; de: (f: FicheOuverte) => string | number
   { nom: 'fermee_source', de: (f) => f.fermee?.source ?? null },
   { nom: 'fermee_verifie_le', de: (f) => f.fermee?.verifie_le ?? null },
   { nom: 'page', de: (f) => f.page },
+  { nom: 'visite_possible', de: (f) => f.visite?.possible ?? null },
+  { nom: 'visite_extrait', de: (f) => f.visite?.extrait ?? null },
+  { nom: 'visite_source', de: (f) => f.visite?.source ?? null },
+  { nom: 'visite_verifie_le', de: (f) => f.visite?.verifie_le ?? null },
 ]
 
 export const COLONNES_DU_CSV: readonly string[] = COLONNES.map((c) => c.nom)
@@ -279,6 +286,7 @@ const CHAMPS: readonly (readonly [string, string])[] = [
   ['cuisine', 'on y mange, dans les mots du site de la brasserie (extrait) ; puis la page et le jour de la lecture. Vide : son site n’a pas été lu là-dessus, ou n’en dit rien ; ce n’est pas un « non ». CSV : « cuisine_extrait », « cuisine_source », « cuisine_verifie_le »'],
   ['fermee', 'la source et la date d’une fermeture ; vide pour une brasserie en activité. CSV : « fermee_source », « fermee_verifie_le »'],
   ['page', 'la page de la brasserie, à l’adresse de son identifiant'],
+  ['visite', 'si la brasserie se visite (possible : « oui », quand la page ne parle pas de réservation ; « sur-reservation » ; « non »), les mots de la page (extrait), puis la page et le jour de la lecture. Vide : pas encore renseigné, « note » peut en parler ; ce n’est pas un « non ». Une visite ne dit rien de la vente : lisez « categorie ». CSV : « visite_possible », « visite_extrait », « visite_source », « visite_verifie_le »'],
 ]
 
 export function pageDesDonnees(fiches: readonly Brasserie[]): string {

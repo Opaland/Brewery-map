@@ -22,6 +22,8 @@ export interface EtatFiltres {
   pasVisitees?: boolean
   /** « Seulement les brasseries visitées ou avec ma note » (S350). */
   carnetSeulement?: boolean
+  /** « Seulement les brasseries qui se visitent » (S415). */
+  seVisite?: boolean
   /** « Quand ? » (S487) : le moment choisi ; absent = peu importe. */
   quand?: Moment['quand']
 }
@@ -106,6 +108,7 @@ export function filtresActifs(f: EtatFiltres): string[] {
     const libelle = TYPES_BIERE.find((b) => b.type === f.type)?.libelle ?? f.type
     actifs.push(t('type de bière : {type}', { type: t(libelle) }))
   }
+  if (f.seVisite === true) actifs.push(t('seulement les brasseries qui se visitent'))
   if (f.favorisSeulement) actifs.push(t('seulement mes favoris'))
   if (f.sansOsm) actifs.push(t('sans OpenStreetMap'))
   if (f.pasVisitees === true) actifs.push(t('pas encore visitées'))
@@ -135,6 +138,7 @@ export function filtresTus(f: EtatFiltres, vide: boolean): string[] {
   return filtresActifs({
     categories: f.categories,
     ...(f.type === undefined ? {} : { type: f.type }),
+    ...(f.seVisite === true ? { seVisite: true } : {}),
     sansOsm: f.sansOsm,
     favorisSeulement: false,
     ...(vide && f.pasVisitees === true ? { pasVisitees: true } : {}),
