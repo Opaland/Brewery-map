@@ -591,6 +591,7 @@ Des cartes de décision dans le projet ; les libellés sont ceux qu'il a choisis
 | #610, demander à qui reprend nos données d'accès de citer acceslibre ? | « Oui, garder la mention » | en ligne depuis S791 |
 | #389, signaler la boucle vélo 227 « Bières et houblonnières » ? | « Oui, dans la note des deux fiches » : ni fichier de circuits ni rubrique (S420 abandonné) | `curation/s389-boucle-velo-227.json`, appliqué |
 | #216, valider les trois premiers essais d'agents, du 31/10 ? | « Oui, les valider » : deux réussis, celui de Marie réussi avec une réserve (trois renvois sans leur dossier) | `docs/ESSAIS-AGENTS.md` |
+| #325, remplacer la clé Claude par un accès temporaire ? | « Plus tard, garder la clé » : ne pas reposer la question | l'issue reste ouverte |
 | #382, « Signaler sur OpenStreetMap » seulement sur les brasseries venues d'OpenStreetMap ? | « Oui, seulement sur celles-là » | S413, à son rang du backlog autonome |
 | Reste de S347 (#188), retirer de `curation/campagne/`, public, les enseignes d'entrepreneurs individuels recopiées de SIRENE, parfois un nom de personne ? | « Non, garder tel quel » | rien à changer (S789) |
 
