@@ -6,13 +6,16 @@
  *   npx tsx outils/noms-devenus.ts
  *
  * Les couches d'avant se lisent dans l'historique git (aucune requête) : un
- * clone complet est nécessaire. Appelé par `osm-retirer.ts` et
+ * clone complet est nécessaire. Un nom sorti de `data/` s'y ajoute quand un
+ * lot s'applique (`nomsApresLot`, S811), et reste. Appelé par `osm-retirer.ts` et
  * `osm-france.ts`, qui font sortir des noms.
  */
 import { execFileSync } from 'node:child_process'
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
 import { estFichierDeLotDepartemental } from '../src/core/campagne'
+import type { Retrait } from '../src/core/curation'
+import { completerNomsConnus, suivreRetraits, tenirLesNoms } from '../src/core/noms-de-data'
 import { relever } from '../src/core/noms-devenus'
 import { equivalencesDesLots, fichierOsmSchema, memeBrasserieSurement, retirerCeQuiADesFiches, type FichierOsm } from '../src/core/osm-france'
 import { validerBrasseries, type Brasserie } from '../src/core/schema'
@@ -40,6 +43,27 @@ export function memesBrasseries(fiches: readonly Brasserie[]): Map<string, strin
       new Set(fiches.map((b) => b.n)),
     ),
   ])
+}
+
+/** Tous les noms que `data/` a portés (S811) : le test s'en sert sans l'historique git. */
+export const NOMS_CONNUS = 'curation/noms-connus.json'
+const lireJson = (chemin: string): unknown => JSON.parse(readFileSync(chemin, 'utf8'))
+const lireTable = () => lireJson(NOMS_DEVENUS) as Record<string, string>
+const lireConnus = () => (lireJson(NOMS_CONNUS) as { noms: string[] }).noms
+const ecrire = (chemin: string, contenu: unknown) => { writeFileSync(chemin, `${JSON.stringify(contenu, null, 1)}\n`) }
+
+/**
+ * S811 — la table et la liste des noms après un lot, sans l'historique git :
+ * `curation.ts appliquer` les écrit avec `data/`. Rend l'écriture, à faire
+ * une fois tout calculé.
+ */
+export function nomsApresLot(retraits: readonly Retrait[], avant: readonly Brasserie[], apres: readonly Brasserie[]): () => void {
+  const table = suivreRetraits(lireTable(), retraits, avant, apres)
+  const noms = completerNomsConnus(lireConnus(), [...avant, ...apres])
+  return () => {
+    ecrire(NOMS_DEVENUS, table)
+    ecrire(NOMS_CONNUS, { noms })
+  }
 }
 
 const git = (...args: string[]) => execFileSync('git', args, { encoding: 'utf8', maxBuffer: 1 << 26 })
@@ -70,11 +94,23 @@ export function ecrireNomsDevenus(): number {
     if (fiche !== undefined && !sure) console.log(`« ${nom} » (${commune}) : pas suivi, trop loin de « ${fiche.n} » pour en être sûr`)
     return { nom, osm, cible: encore.has(osm) ? osm : sure ? fiche.id : undefined }
   })
-  const table = relever(disparues)
-  const avant = existsSync(NOMS_DEVENUS) ? (JSON.parse(readFileSync(NOMS_DEVENUS, 'utf8')) as Record<string, string>) : {}
-  // Les cibles se recalculent sur les fiches du jour (un déménagement peut en éloigner une) : dit, jamais muet.
+  // S811 : les noms de chaque version de `data/`, y compris ceux qu'un lot n'a pas écrits.
+  const versions = git('log', '--format=%H', '--', 'data/breweries.json').split('\n').filter((x) => x !== '')
+  const vues = versions.flatMap((h) => JSON.parse(git('show', `${h}:data/breweries.json`)) as { n: string }[])
+  const connus = completerNomsConnus(existsSync(NOMS_CONNUS) ? lireConnus() : [], [...vues, ...fiches])
+  ecrire(NOMS_CONNUS, { noms: connus })
+  const avant = existsSync(NOMS_DEVENUS) ? lireTable() : {}
+  const table = tenirLesNoms({
+    avant,
+    calculee: relever(disparues),
+    disparues,
+    connus: new Set(connus),
+    cibles: new Set([...fiches.flatMap((b) => b.id ?? []), ...encore]),
+    portes: noms,
+  })
+  // Sa cible n'existe plus, ou deux points ont porté ce nom : dit, jamais muet.
   for (const nom of Object.keys(avant)) if (!(nom in table)) console.log(`« ${nom} » n’est plus suivi (était ${avant[nom] ?? ''})`)
-  writeFileSync(NOMS_DEVENUS, `${JSON.stringify(table, null, 1)}\n`)
+  ecrire(NOMS_DEVENUS, table)
   return Object.keys(table).length
 }
 

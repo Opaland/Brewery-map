@@ -68,6 +68,8 @@ import { BRIGNAIS } from '../src/core/distance'
 import { validerBrasseries, type Brasserie } from '../src/core/schema'
 
 import { empreinte, fichiersDeLots, lireTexte } from './lots'
+import { nomsApresLot } from './noms-devenus'
+import { retraitsAcceptes } from '../src/core/noms-de-data'
 import { sansLesAppliquees, trierParRegle, type LotNomme } from '../src/core/regle'
 import { accordSchema, nomDAccord } from '../src/core/garde-donnees'
 import { lirePage, lirePagesDe } from './lire-page'
@@ -549,8 +551,12 @@ if (commande === 'lot') {
     mkdirSync('curation/accords', { recursive: true })
     const fichier = `curation/accords/${nomDAccord(new Date(), l.lot)}`
     if (existsSync(fichier)) sortir(`${fichier} existe déjà : relancer dans une seconde`, 1)
+    // S811 : le carnet suit une fiche renommée ou réunie à une autre. Calculé
+    // avant la première écriture : un échec ici ne laisse rien à moitié.
+    const ecrireNoms = nomsApresLot(retraitsAcceptes(l, new Set(acceptes)), donnees(), r.brasseries)
     writeFileSync(fichier, `${JSON.stringify(accord, null, 2)}\n`, { flag: 'wx' })
     writeFileSync(DONNEES, formaterDonnees(r.brasseries))
+    ecrireNoms()
     sortir(`${DONNEES} écrit : proposition(s) ${acceptes.join(', ')} du lot ${l.lot} (${e}), accord enregistré.`, 0)
   }
   sortir(`${diffLisible(donnees(), l, new Set(acceptes))}\n\n(rien n'est écrit : --ecrire ${e}, après l'accord de Cédric)`, 0)

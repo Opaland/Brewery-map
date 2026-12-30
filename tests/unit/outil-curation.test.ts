@@ -36,6 +36,11 @@ beforeEach(() => {
   dossier = mkdtempSync(join(tmpdir(), 'curation-'))
   mkdirSync(join(dossier, 'data'))
   copyFileSync(join(RACINE, 'data', 'breweries.json'), join(dossier, 'data', 'breweries.json'))
+  // Ce qu'« appliquer » tient à jour avec data/ (S811).
+  for (const f of ['src/donnees-osm/noms-devenus.json', 'curation/noms-connus.json']) {
+    mkdirSync(join(dossier, f, '..'), { recursive: true })
+    copyFileSync(join(RACINE, f), join(dossier, f))
+  }
 })
 afterEach(() => {
   rmSync(dossier, { recursive: true, force: true })
@@ -80,7 +85,7 @@ describe('l’outil n’écrit data/ qu’avec l’empreinte du lot lu (revue co
   })
 
   it('« lot » ignore les candidats OSM bruts rangés dans curation/ (vu en S15 : il refusait de tourner)', () => {
-    mkdirSync(join(dossier, 'curation'))
+    mkdirSync(join(dossier, 'curation'), { recursive: true })
     writeFileSync(join(dossier, 'curation', 'osm-2026-10-16.json'), JSON.stringify({ source: 'x', lu: '2026-10-16', requetes: 1, candidats: [] }))
     const r = lancer('lot', '3')
     expect(r.code).toBe(0)
@@ -88,7 +93,7 @@ describe('l’outil n’écrit data/ qu’avec l’empreinte du lot lu (revue co
   })
 
   it('la découverte n’écrase jamais un lot existant, en attente de Cédric (revue code S15)', () => {
-    mkdirSync(join(dossier, 'curation'))
+    mkdirSync(join(dossier, 'curation'), { recursive: true })
     const brut = join(dossier, 'curation', 'osm-2026-10-16.json')
     copyFileSync(join(RACINE, 'curation', 'osm-2026-10-16.json'), brut)
     const decouvrir = (...a: string[]) => {
@@ -127,6 +132,28 @@ describe('l’outil n’écrit data/ qu’avec l’empreinte du lot lu (revue co
       if (b.n === 'GreDam') expect(b.contact?.tel).toBe('04 78 33 84 95')
       else expect(b).toEqual(avant[i])
     })
+  })
+
+  it('S811 CA3 : un renommage écrit la table et la liste des noms avec data/', () => {
+    const avant = (JSON.parse(donnees()) as Brasserie[]).find((b) => b.n === 'GreDam')
+    if (avant === undefined) throw new Error('GreDam attendue')
+    // La fiche nouvelle se relit en entier : ici, sans ses blocs datés.
+    const fiche = Object.fromEntries(Object.entries(avant).filter(([k]) => !['id', 'verifieLe', 'contact', 'horaires', 'acces'].includes(k)))
+    const lot = join(dossier, 'curation', 'renommer.json')
+    const [ailleurs, sources] = ['Un nom d’essai', ['https://exemple.fr/']]
+    writeFileSync(lot, JSON.stringify({
+      lot: 'renommer',
+      propositions: [],
+      ajouts: [{ fiche: { ...fiche, n: ailleurs }, verifieLe: '2026-10-16', sources: [avant.src], extrait: 'x' }],
+      retraits: [{ n: 'GreDam', devient: ailleurs, raison: 'nouveau nom', sources, verifieLe: '2026-10-16' }],
+    }))
+    const e = /Empreinte du lot : ([0-9a-f]{12})/.exec(lancer('diff', lot).sortie)?.[1] ?? ''
+    parole = 'j’accepte 1 et 2'
+    const r = lancer('appliquer', lot, '1,2', '--ecrire', e)
+    expect(r.code, r.sortie).toBe(0)
+    const lire = (f: string) => JSON.parse(readFileSync(join(dossier, f), 'utf8')) as Record<string, unknown>
+    expect(lire('src/donnees-osm/noms-devenus.json')).toMatchObject({ GreDam: avant.id, Météor: '67-hochfelden-brasserie-meteor' })
+    expect(lire('curation/noms-connus.json').noms).toEqual(expect.arrayContaining(['GreDam', ailleurs]))
   })
 })
 

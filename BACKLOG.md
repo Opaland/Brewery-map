@@ -613,7 +613,7 @@ Le détail et les preuves sont dans `docs/REVUE-ENSEMBLE.md`.
 ## Restes de S492 (#192, identifiant figé)
 
 - L'`id` d'une fiche retirée par un lot antérieur n'est plus dans le fichier : une homonyme de la même commune, entrée plus tard, le recevrait, et avec lui l'adresse de sa page (revue adverse S492). Il faudrait un registre des `id` retirés ; un retrait reste rare et à Cédric.
-- Le carnet et le lien `#fiche=` tiennent encore au nom ; les noms sortis de la couche OSM sont suivis (S553). Renommer une fiche par un lot reste à écrire, le jour où un cas se présente : `outils/noms-devenus.ts` devra lire aussi les noms de `data/`.
+- ~~Renommer une fiche par un lot~~ : fait en S811 (`devient`). Le carnet et le lien `#fiche=` tiennent encore au nom, que la table suit. Reste : la page web d'une fiche réunie à une autre (`brasseries/<id>/`) disparaît sans redirection ; aucun cas à ce jour.
 
 ## Restes de S490 (26/12)
 
