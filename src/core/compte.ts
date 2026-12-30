@@ -30,7 +30,7 @@ export function texteDuCompte(
   nbCarnetSansOsm = 0,
   nbOsm = 0,
   departementLieEnAttente = false,
-  /** « ailleurs » : sans le département, la recherche et ses filtres montrent quelque chose (S808). */
+  /** « ailleurs » : sans le département, la recherche et ses filtres montrent quelque chose (S809). */
   videParTexte: boolean | 'ailleurs' = false,
   accueilSeul = false,
   autresFiltres = false,

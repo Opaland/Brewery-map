@@ -123,13 +123,13 @@ const ARTICLES: ReadonlySet<string> = new Set(['le', 'la', 'les', 'l', 'de', 'du
 /** Devant une commune et son numéro, ils ne trient rien : « brasserie st etienne 42 » n'en montrait qu'une sur quatre (Marie, S773). Liste fermée. */
 const METIER: ReadonlySet<string> = new Set(['brasserie', 'brasseries', 'microbrasserie', 'microbrasseries', 'biere', 'bieres', 'brewery', 'breweries'])
 
-/** L'article d'un nom de commune, seul ou contracté : « du Mans » est Le Mans (S808). */
+/** L'article d'un nom de commune, seul ou contracté : « du Mans » est Le Mans (S809). */
 const ARTICLE_DU_NOM: Readonly<Record<string, string>> = { le: 'le', la: 'la', les: 'les', l: 'l', du: 'le', au: 'le', des: 'les', aux: 'les' }
 
 /**
  * « Brasseries Lyon », « brasserie de Lyon » (S802, #595) : le lieu qui reste
  * sans le mot du métier, avec son article (« la Villette » n'est pas
- * Villette-d'Anthon, S808), puis sans. Vide si aucun mot du métier n'est tapé.
+ * Villette-d'Anthon, S809), puis sans. Vide si aucun mot du métier n'est tapé.
  */
 export function apresLeMetier(mots: readonly string[]): [] | [lieu: string, nu: string] {
   const debut = mots.findIndex((mot) => !ARTICLES.has(mot) && !METIER.has(mot))
@@ -165,7 +165,7 @@ const formes = (brut: string): string => ` ${normaliser(brut)} ${normaliser(brut
  * commune (S802). Pas « un de ses mots » : « Brasserie de la Loire » aurait
  * ramené toutes les communes « -sur-Loire ». Pour la même raison, à côté du mot
  * du métier, ce qui suit « sur » ou « lès » ne nomme pas seul la commune : au
- * singulier, « brasserie Lyon » montrait Chazelles-sur-Lyon (S808).
+ * singulier, « brasserie Lyon » montrait Chazelles-sur-Lyon (S809).
  */
 export function repondAuxMots(brasserie: Pick<Brasserie, 'n' | 'c'> & { d?: string }, mots: readonly string[]): boolean {
   const nom = formes(brasserie.n)
@@ -188,7 +188,7 @@ export function repondAuxMots(brasserie: Pick<Brasserie, 'n' | 'c'> & { d?: stri
   return (mots.every(
     (mot) =>
       ou(mot, (m) => nom.includes(m) || dansLaCommune(m)) ||
-      // « brasseries de la Divatte » : au pluriel, le même nom (S808).
+      // « brasseries de la Divatte » : au pluriel, le même nom (S809).
       (METIER.has(mot) && nom.includes(mot.replace(/s$/, ''))) ||
       ((duDepartement(mot) || METIER.has(mot) || ARTICLES.has(mot)) && communeEtNumero()),
   ) && nommeAutreChose()) || nommeLeLieu()

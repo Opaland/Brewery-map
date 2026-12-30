@@ -332,7 +332,7 @@ test('S802 CA8 : « Tout effacer » lève aussi le département et « Quand ? »
   await expect(maintenant).toHaveAttribute('aria-pressed', 'false')
 })
 
-test('S808 (#642) : dans un département, « brasseries Lyon » dit de le quitter, et le bouton y mène', async ({ page }) => {
+test('S809 (#642) : dans un département, « brasseries Lyon » dit de le quitter, et le bouton y mène', async ({ page }) => {
   await page.goto('/')
   await attendreSuite(page)
   await chercher(page, 'Cantal')

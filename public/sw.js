@@ -88,7 +88,7 @@ async function aLeBonContenu(url, reponse) {
 }
 
 /*
-  La liste d'avant (S808, #642) : si la neuve n'arrive pas, l'ancienne partait
+  La liste d'avant (S809, #642) : si la neuve n'arrive pas, l'ancienne partait
   avec sa version, et chercher sa commune sans réseau ne donnait plus rien.
   Gardée sous une autre adresse : la page ne se dit pas prête, redemande la
   neuve, et reçoit celle-ci tant qu'elle n'arrive pas.

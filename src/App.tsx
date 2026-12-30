@@ -1217,7 +1217,7 @@ export function App({
     ...(type === undefined ? {} : { type }),
   }
 
-  // Sans stockage, seul « Mon carnet » disait que rien n'est gardé (S808).
+  // Sans stockage, seul « Mon carnet » disait que rien n'est gardé (S809).
   const nonGarde = () => (stockage.disponible ? '' : ` ${t('Elle sera oubliée en fermant la page.')}`)
   const basculerUnFavori = (nom: string) => {
     const retrait = favoris.includes(nom)

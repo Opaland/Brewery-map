@@ -927,7 +927,7 @@ describe('une commune et son département (S773, #578)', () => {
     }
   })
 
-  it('S808 (#642) : au singulier comme au pluriel, la même liste ; une commune « -sur-Lyon » n’est pas Lyon', () => {
+  it('S809 (#642) : au singulier comme au pluriel, la même liste ; une commune « -sur-Lyon » n’est pas Lyon', () => {
     const noms = (texte: string) => trouver(texte).map((b) => b.n)
     expect(noms('brasserie Lyon')).toEqual(noms('brasseries Lyon'))
     expect(trouver('brasserie Chazelles sur Lyon').some((b) => b.c === 'Chazelles-sur-Lyon')).toBe(true)
@@ -935,7 +935,7 @@ describe('une commune et son département (S773, #578)', () => {
     expect(oleron.some((b) => /-d'Oléron$/.test(b.c))).toBe(true)
   })
 
-  it('S808 (#642) : l’article fait partie du nom de la commune', () => {
+  it('S809 (#642) : l’article fait partie du nom de la commune', () => {
     expect(trouver('Brasserie de la Villette').map((b) => b.n)).toEqual(['Brasserie de la Villette'])
     const leMans = vraies.filter((b) => b.c === 'Le Mans' && b.fermee === undefined).map((b) => b.n)
     expect(leMans.length).toBeGreaterThan(0)

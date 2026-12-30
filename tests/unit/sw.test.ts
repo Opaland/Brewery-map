@@ -447,7 +447,7 @@ describe('les communes, à part du précache tout ou rien', () => {
     expect(await garde(coupe.sw)).toBeUndefined()
   })
 
-  it('S808 (#642) : la neuve n’arrive pas, l’ancienne sert, survit à une autre version, puis cède la place', async () => {
+  it('S809 (#642) : la neuve n’arrive pas, l’ancienne sert, survit à une autre version, puis cède la place', async () => {
     let communes = () => Promise.reject<Response>(new TypeError('coupé'))
     const { sw } = avec(() => communes())
     sw.caches.set('mousse-app-avant', new Map([[COMMUNES, new Response('anciennes')]]))

@@ -197,7 +197,7 @@ test('S803 : sans réseau, « Départements » jamais vus ouvrent la page de rep
 
 test('S803 : une tuile périmée est rendue, puis remplacée ; sans réseau elle reste', async ({ page, browserName }) => {
   // Playwright n'intercepte les requêtes d'un service worker que sous Chromium : ailleurs, l'essai
-  // demandait une vraie tuile à OpenStreetMap (S808, #642). La règle reste tenue par `sw.test.ts`.
+  // demandait une vraie tuile à OpenStreetMap (S809, #642). La règle reste tenue par `sw.test.ts`.
   test.skip(browserName !== 'chromium', 'requêtes du service worker non interceptées')
   await installer(page)
   const tuile = 'https://tile.openstreetmap.org/12/2100/1470.png'

@@ -29,7 +29,7 @@ describe('CA1 : la source', () => {
     expect(accesSchema.safeParse({ ...sans, extrait, source: ACCESLIBRE }).success).toBe(false)
   })
 
-  it('S808 (#642) : une source qui n’est pas une adresse donne un message, pas une exception', () => {
+  it('S809 (#642) : une source qui n’est pas une adresse donne un message, pas une exception', () => {
     for (const source of ['', 'acceslibre', 'www.exemple.fr']) {
       const lu = accesSchema.safeParse({ ...SITE, source })
       expect(lu.error?.issues.map((i) => i.message), source).toEqual(['lien http(s) attendu'])

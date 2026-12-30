@@ -120,10 +120,10 @@ for (const langue of ['fr', 'en'] as const) {
   })
 }
 
-/** S808 (#642, Hugo) : téléphone couché, la légende est à côté de la carte ; elle passait sous le compte. */
+/** S809 (#642, Hugo) : téléphone couché, la légende est à côté de la carte ; elle passait sous le compte. */
 for (const [cas, enLigne, tuiles] of [['en ligne', true, true], ['hors ligne', false, true], ['sans fond de carte', true, false]] as const) {
   for (const [largeur, hauteur] of [[844, 390], [740, 360], [667, 375]] as const) {
-    test(`S808 : à ${String(largeur)} × ${String(hauteur)}, ${cas}, la légende se lit au-dessus du compte`, async ({ page, context }) => {
+    test(`S809 : à ${String(largeur)} × ${String(hauteur)}, ${cas}, la légende se lit au-dessus du compte`, async ({ page, context }) => {
       await page.setViewportSize({ width: largeur, height: hauteur })
       await (tuiles ? avecTuiles : sansTuiles)(page)
       await page.goto('/')

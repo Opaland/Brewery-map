@@ -112,7 +112,7 @@ test('A19 : une base d’une version plus récente donne « version plus récent
   await expect(page.getByTestId('stockage-texte')).not.toContainText('navigation privée')
 })
 
-test('S808 (#642) : sans stockage, un favori et une visite s’annoncent oubliés à la fermeture ; avec, non', async ({ page }) => {
+test('S809 (#642) : sans stockage, un favori et une visite s’annoncent oubliés à la fermeture ; avec, non', async ({ page }) => {
   const poser = async () => {
     await page.getByTestId('recherche').fill('Ninkasi Brignais')
     await page.locator('button.ligne[data-nom="Ninkasi Brignais"]').click()

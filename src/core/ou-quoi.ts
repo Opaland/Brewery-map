@@ -43,7 +43,7 @@ export function chercherPourLeChamp({
   sansDepart: boolean
 }): { communes: CommuneFrance[]; pres: number; procheExacte: boolean; composee: boolean } {
   // « Brasseries Lyon » (S802) : la commune de ce nom, et celles que la liste
-  // montre, dont il est le début en mots entiers (« Aix », S808). Pas moins :
+  // montre, dont il est le début en mots entiers (« Aix », S809). Pas moins :
   // « brasserie geor » est un nom de brasserie en train de s'écrire.
   const [lieu] = apresLeMetier(motsCherches(texte))
   if (lieu !== undefined) {

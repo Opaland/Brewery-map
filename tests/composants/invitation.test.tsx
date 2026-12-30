@@ -20,14 +20,19 @@ describe('S500 : l’invitation à la brasserie', () => {
     expect(bloc.textContent).toContain('compte GitHub')
     expect(bloc.textContent).toContain('public')
     const lien = bloc.querySelector('a')
+    expect(lien?.textContent).toContain('Compléter cette fiche')
     expect(lien?.getAttribute('href')).toBe(lienSignalement(B))
     expect(lien?.getAttribute('rel')).toBe('noopener noreferrer')
   })
 
-  it('CA2 : rien pour une fiche établie, ni pour une fiche fermée', () => {
+  it('S808 (#439) : une fiche établie invite à la corriger ; une fermée n’invite à rien', () => {
     for (const cat of [1, 2, 3, 4]) {
       const { unmount } = render(<InvitationBrasserie brasserie={{ ...B, cat } as Brasserie} />)
-      expect(screen.queryByTestId('fiche-invitation'), String(cat)).toBeNull()
+      const bloc = screen.getByTestId('fiche-invitation')
+      expect(bloc.textContent, String(cat)).toContain('Vous êtes cette brasserie ?')
+      expect(bloc.textContent).toContain('compte GitHub gratuit, message public')
+      expect(bloc.querySelector('a')?.textContent).toContain('Corriger cette fiche')
+      expect(bloc.querySelector('a')?.getAttribute('href')).toBe(lienSignalement({ ...B, cat } as Brasserie))
       unmount()
     }
     render(<InvitationBrasserie brasserie={{ ...B, fermee: { source: 'https://exemple.test/', verifieLe: '2026-11-01' } }} />)

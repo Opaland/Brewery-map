@@ -105,7 +105,7 @@ describe('S806 (#595) : le lendemain de la fin, et le dernier soir', () => {
     }
   })
 
-  it('S808 (#642) : accueil et vente finis, la date une fois par tableau', () => {
+  it('S809 (#642) : accueil et vente finis, la date une fois par tableau', () => {
     render(<Horaires brasserie={fiche(bloc(FIN_2026), bloc({ nature: 'vente', ...FIN_2026 }))} maintenant={midi('2027-02-01')} />)
     const blocs = [...screen.getByTestId('fiche-horaires').querySelectorAll('.horaires-bloc')]
     expect(blocs.map((b) => dates(b.textContent))).toEqual([1, 1])

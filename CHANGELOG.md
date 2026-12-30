@@ -20,6 +20,7 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 
 #### Nouveauté feature
 
+- S808 : « Vous êtes cette brasserie ? » sur toutes les fiches en activité, avec le lien pour corriger ; le signalement recopie aussi le site affiché (#439).
 - S807 : une brasserie de plus en Creuse (La 23, à Vallière).
 - S803 : hors connexion, une page jamais ouverte le dit et ramène à l'application, et le fond de carte gardé se rafraîchit (#617).
 - S805 : un lien en haut de la fiche mène à l'entrée et aux toilettes, et le site de la brasserie peut être cité (#613).
@@ -32,7 +33,7 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 - S802 : « brasseries Lyon » montre toutes les brasseries de la ville ; un type de bière retiré se dit là où on le voit ; « Tout effacer » lève aussi le département et « Quand ? » (#595).
 - S803 : « Prête hors connexion » n'est dit que quand c'est vrai, et une nouvelle version qui attend se propose à chaque ouverture (#617).
 - S806 : la page ne saute plus quand on retire un favori ; hors ligne, la légende de la carte reste lisible ; les pages web disent les mêmes réserves que la fiche ; une grille d'horaires finie se voit avant ses heures (#630, #595).
-- S808 : « brasseries Aix » propose de partir des mêmes villes que la liste ; « brasserie » et « brasseries » donnent le même résultat ; dans un département, une recherche qui répond ailleurs le dit ; téléphone couché, la légende de la carte se lit ; hors connexion, la recherche de commune reste après une mise à jour incomplète (#642).
+- S809 : « brasseries Aix » propose de partir des mêmes villes que la liste ; « brasserie » et « brasseries » donnent le même résultat ; dans un département, une recherche qui répond ailleurs le dit ; téléphone couché, la légende de la carte se lit ; hors connexion, la recherche de commune reste après une mise à jour incomplète (#642).
 
 ### Moteur
 
@@ -41,7 +42,7 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 - S804 : dans les outils de campagne, une lecture perdue ou un lot déjà appliqué arrête `rendre` ; les pages des horaires et du contact se relisent aussi (#618, #620).
 - S805 : la veille relit les relevés de l'entrée et des toilettes (#613).
 - S799 : le champ `km`, une distance que rien ne lisait, quitte les fiches (#622).
-- S808 : premier relevé des pages d'horaires et de contact (17 lignes à relire) ; les essais instables sous WebKit et Firefox attendent ce qu'ils mesurent (#642).
+- S809 : premier relevé des pages d'horaires et de contact (17 lignes à relire) ; les essais instables sous WebKit et Firefox attendent ce qu'ils mesurent (#642).
 
 ## 2026-12-29
 

@@ -77,7 +77,7 @@ describe('« brasseries Lyon » (S802, #595)', () => {
     ])
   })
 
-  it('S808 (#642) : « brasseries Aix » propose toutes les communes que la liste montre, l’exacte d’abord', () => {
+  it('S809 (#642) : « brasseries Aix » propose toutes les communes que la liste montre, l’exacte d’abord', () => {
     const communes = (texte: string) => pour(texte).flatMap((g) => g.options).flatMap((o) => (o.genre === 'commune' ? [o.commune[0]] : []))
     expect(communes('brasseries Aix')).toEqual(['Aix', 'Aix-en-Provence'])
     // Un mot entier : « Lyon » n'ouvre pas Lyons-la-Forêt, ni « Ger » Gerstheim.

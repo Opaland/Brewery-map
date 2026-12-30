@@ -354,7 +354,7 @@ export const cuisineSchema = z
  */
 export const PLATEFORMES: ReadonlySet<string> = new Set(['facebook.com', 'instagram.com', 'untappd.com', 'linktr.ee', 'sites.google.com'])
 
-/** Vide pour ce qui n'est pas une adresse : `lienSchema` le refuse déjà, avec son message (S808). */
+/** Vide pour ce qui n'est pas une adresse : `lienSchema` le refuse déjà, avec son message (S809). */
 const hote = (url: string) => (estLienWeb(url) ? new URL(url).hostname.replace(/^www\./, '') : '')
 
 /** Une page du site que la fiche donne pour celui de la brasserie (S780, S805). */
