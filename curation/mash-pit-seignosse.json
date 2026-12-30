@@ -1,0 +1,91 @@
+{
+ "lot": "mash-pit-seignosse",
+ "propositions": [
+  {
+   "n": "Brasserie La Séquère",
+   "changements": {
+    "note": "Brasserie artisanale et restaurant, existence établie par son site officiel (adresse et téléphone). Une autre brasserie, Mash Pit, donne la même adresse en 2026 : appelez avant de venir. Le site ne dit ni vente sur place ni dégustation ni horaires : catégorie à confirmer."
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://lasequere.com/pages/contact",
+    "https://recherche-entreprises.api.gouv.fr/search?q=990528465"
+   ],
+   "extrait": "SIRENE : MASH PIT, ZAE DE LAUBIAN II 2 RUE DE L'ARROUN 40510 SEIGNOSSE ; le site de La Séquère donne le 2 rue de l'Arroun.",
+   "choix": "Choix de Cédric du 30/12 : « Ajouter Mash Pit, garder La Séquère »."
+  }
+ ],
+ "ajouts": [
+  {
+   "fiche": {
+    "n": "Mash Pit Brewpub",
+    "c": "Seignosse",
+    "d": "40",
+    "lat": 43.68677,
+    "lon": -1.3513,
+    "km": 530.7,
+    "cat": 4,
+    "conf": "moyenne",
+    "note": "Brewpub qui brasse ses bières sur place et les sert à la pression, d'après l'office de tourisme. À emporter, il ne cite que des bières d'autres brasseries. Fermeture plus tardive en été.",
+    "addr": "2 rue de l'Arroun, ZAE de Laubian, 40510 Seignosse",
+    "src": "https://www.seignosse-tourisme.com/en/fiche/brasserie-mash-pit-brewpub-en/",
+    "coordPrecision": "address",
+    "beers": [],
+    "horaires": [
+     {
+      "nature": "accueil",
+      "lun": [
+       [
+        "15:00",
+        "21:00"
+       ]
+      ],
+      "mar": [
+       [
+        "15:00",
+        "21:00"
+       ]
+      ],
+      "mer": [
+       [
+        "15:00",
+        "21:00"
+       ]
+      ],
+      "jeu": [
+       [
+        "15:00",
+        "21:00"
+       ]
+      ],
+      "ven": [
+       [
+        "15:00",
+        "23:00"
+       ]
+      ],
+      "sam": [
+       [
+        "15:00",
+        "23:00"
+       ]
+      ],
+      "jusquau": "2026-12-31",
+      "source": "https://www.seignosse-tourisme.com/en/fiche/brasserie-mash-pit-brewpub-en/",
+      "verifieLe": "2026-12-30"
+     }
+    ]
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://www.seignosse-tourisme.com/en/fiche/brasserie-mash-pit-brewpub-en/",
+    "https://recherche-entreprises.api.gouv.fr/search?q=990528465"
+   ],
+   "extrait": "As an independent brewpub, we brew our beers on site and serve them directly on draught.",
+   "choix": "Choix de Cédric du 30/12. Catégorie 4 : la vente à emporter citée porte sur des bières d'autres brasseries. Office de tourisme seul : confiance moyenne. Adresse et position : SIRENE."
+  }
+ ],
+ "revues": [
+  "Brasserie La Séquère"
+ ]
+}

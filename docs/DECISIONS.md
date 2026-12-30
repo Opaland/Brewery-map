@@ -582,6 +582,8 @@ Des cartes de décision dans le projet ; les libellés sont ceux qu'il a choisis
 | #615, « Partager » envoie quoi ? | « Oui, la page de la brasserie » ; un point OpenStreetMap, sans page, garde le lien de sa fiche | S796 |
 | #615, une ligne en anglais sur ces pages ? | « Oui, une ligne avec un lien », sur chaque page de brasserie et de département | S797 |
 | #622, la raison d'un « À confirmer » sur deux lignes ? | « Oui, deux lignes » | S798 |
+| #622, garder les couleurs des marqueurs sur une autoroute ? | « Oui, les garder » : le bord blanc aide ; à revoir si un essai réel montre une gêne | rien à coder |
+| #622, La Séquère et Mash Pit, à la même adresse ? | « Ajouter Mash Pit, garder La Séquère » : La Séquère reste « À confirmer » et sa fiche dit l'autre brasserie | `curation/mash-pit-seignosse.json`, à contrôler puis appliquer |
 | #382, « Signaler sur OpenStreetMap » seulement sur les brasseries venues d'OpenStreetMap ? | « Oui, seulement sur celles-là » | S413, à son rang du backlog autonome |
 | Reste de S347 (#188), retirer de `curation/campagne/`, public, les enseignes d'entrepreneurs individuels recopiées de SIRENE, parfois un nom de personne ? | « Non, garder tel quel » | rien à changer (S789) |
 
