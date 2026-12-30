@@ -4165,3 +4165,8 @@ Choix de Cédric : « Oui, « Fermée » ». Lot `beer-fabrique-fermee` : son si
 ## S810 — Les propositions de recherche sortent d'`App.tsx`, et la version 1.4.0 *(30/12, #588)*
 
 Premier de six lots lancés en parallèle par Cédric : « 1 lot = 1PR = 1 release ». `usePropositions.ts` décide quoi proposer, `PropositionsDepart.tsx` l'affiche, `App` fait les gestes. L'affichage se charge à part dès l'ouverture : le découpage seul portait le premier écran à 205 271 octets pour un budget de 205 000 ; il est à 204 673, le nouveau fichier (1,1 Ko) arrivant juste après. La version 1.4.0 reprend aussi tout ce qui est entré depuis la 1.3.0.
+
+## 30/12 — Ménage de `BACKLOG.md` *(#623, routine « Backlog autonome »)*
+
+Les lignes réglées, vérifiées dans le code ou les décisions, sont retirées : questions de S368, tuiles en échec, notes orphelines du carnet, confidentialité, actions fixées par SHA, jetons de `DESIGN.md`, raccourci « Ouvert » et « Quand ? » (S618, S779), codes postaux et régions (S773), navigateurs rouges (renvoi à #250 et #595). Reste : renvoyer aux issues les autres lignes qu'elles reprennent.
+
