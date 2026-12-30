@@ -208,6 +208,15 @@ describe('page d’une brasserie (CA3 à CA6)', () => {
   })
 })
 
+describe('S412 (#381) : la même brasserie sur OpenStreetMap', () => {
+  it('le lien quand la fiche a son objet, et rien sinon', () => {
+    const html = pageDeBrasserie(fiche({ osm: 'way/12' }), 'x')
+    expect(html).toContain('href="https://www.openstreetmap.org/way/12"')
+    expect(html).toContain('Voir et corriger sur OpenStreetMap')
+    expect(pageDeBrasserie(fiche(), 'x')).not.toContain('Voir et corriger')
+  })
+})
+
 describe('données structurées (CA5)', () => {
   it('un Brewery, avec la position seulement à l’adresse vérifiée', () => {
     expect(donneesStructurees(fiche(), 'u')).toMatchObject({ '@type': 'Brewery', name: 'Brasserie de l’Été', geo: { latitude: 47.99, longitude: -4.1 } })

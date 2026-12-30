@@ -48,6 +48,8 @@ const CorrigerOsm = lazy(() => import('./CorrigerOsm'))
 /** À combien de caractères de la fin la note prévient (S670) : une demi-phrase, au jugé. */
 const NOTE_PREVIENT = 50
 
+const VoirOsm = lazy(() => import('./VoirOsm'))
+
 /**
  * Un bouton au libellé court pour l'œil, au nom complet pour qui écoute
  * (S646) : à quatre par rangée, « Visitée le 27 décembre 2026 — retirer cette
@@ -622,6 +624,12 @@ export function Fiche({
             </span>
           )}
         </p>
+        {/* Un lien de plus : la fiche se lit sans lui s'il ne se charge pas (S412). */}
+        <LimiteDeChargement secours={null}>
+          <Suspense>
+            <VoirOsm brasserie={brasserie} />
+          </Suspense>
+        </LimiteDeChargement>
         {/* L'affichette de comptoir (S38) : pour la brasserie elle-même.
             Pas sur une fermée : elle imprimait « À confirmer » (S600). */}
         {brasserie.fermee === undefined && (

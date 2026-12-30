@@ -192,7 +192,7 @@ describe('S415 CA5, CA8 : hors de l’application', () => {
   it('les données ouvertes, sans numéro', () => {
     expect(ficheOuverte(b).visite).toEqual({ possible: 'sur-reservation', extrait: 'Visites sur rendez-vous au [numéro : voir la fiche]', source: SOURCE, verifie_le: '2026-12-30' })
     expect(ficheOuverte(FICHE).visite).toBeNull()
-    expect(exportCsv([b]).trimEnd()).toMatch(/,sur-reservation,Visites sur rendez-vous au \[numéro : voir la fiche\],https:\/\/www\.exemple\.fr\/visites,2026-12-30$/)
+    expect(exportCsv([b]).trimEnd()).toMatch(/,sur-reservation,Visites sur rendez-vous au \[numéro : voir la fiche\],https:\/\/www\.exemple\.fr\/visites,2026-12-30,,$/)
     expect(dateDesDonnees([b])).toBe('2026-12-30')
   })
 
