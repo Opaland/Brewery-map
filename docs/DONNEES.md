@@ -80,6 +80,21 @@ annuaire. Une planche de charcuterie, un camion de passage ou « apportez votre
 pique-nique » n'en sont pas. Sans ces mots, la fiche n'en dit rien, et une
 absence n'est pas un « non ». `controler` relit les mots sur la page.
 
+**« Visite de la brasserie » (S415, #384).** `visite` dit si la brasserie se
+visite : `possible` vaut `oui`, `sur-reservation` ou `non`, avec les mots de la
+page (`extrait`), son adresse et le jour. `oui` veut dire que la page ne parle
+pas de réservation, pas qu'on s'en passe ; la fiche conseille de demander.
+L'extrait doit porter la valeur (`src/core/visite-regles.ts`) : `non` seulement
+si la négation porte sur la visite, et une tournure douteuse est refusée.
+`controler` le relit, et juge la phrase entière de la page. Toute page de la règle du 21/10 convient, office de tourisme compris.
+**Une visite ne change jamais la catégorie** : sans vente ni bar, la fiche
+reste en 0. Absent, le champ n'est pas encore renseigné : ce n'est pas un
+« non », la note peut en parler, et le filtre « Seulement les brasseries qui se
+visitent » le dit. Une visite réservée aux groupes ne se pose pas, sauf si la
+page nomme aussi les particuliers : la fiche dirait « se visite » à qui vient à
+deux. Ses heures
+restent dans l'extrait, jamais dans une grille d'accueil.
+
 **La confiance porte sur la catégorie, jamais sur les horaires.** La fiche
 le dit sous des horaires (« Les horaires ne sont pas garantis… »). La première définition (15/10) disait « avec
 des horaires » pour `solide` ; la revue métier de S3 a trouvé cinq lignes

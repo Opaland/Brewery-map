@@ -5,6 +5,7 @@ import { join, resolve } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import type { Brasserie } from '../../src/core/schema'
 import { TSX_CLI } from '../../outils/tsx'
+import { ecartDeVisite } from '../../outils/visite-sur-la-page'
 import { dossierSansReseau, sansChamps } from './faux-reseau'
 import { LIGNES_REELLES } from './lignes-reelles'
 
@@ -151,6 +152,36 @@ describe('S804 (#618) : controler et trier, sans réseau', { timeout: 30_000 }, 
     const md = readFileSync(join(d.dossier, 'curation', 'decision-regle.md'), 'utf8')
     expect(md).toMatch(/\| dep-48 \| [0-9a-f]{12} \| 1 \| 1 \|/)
     expect(md).toContain('| dep-48 | 2 | Brasserie du Gévaudan | controler signale un écart |')
+  })
+
+  it('S415 CA4 : la visite se relit sur sa page ; absente, ou coupée d’une phrase qui la nie, c’est un écart', () => {
+    const src = 'https://causse.example/'
+    const visite = { possible: 'oui', extrait: 'visite le samedi', source: src, verifieLe: '2026-10-16' }
+    const proposition = { n: LIGNES_REELLES[0].n, changements: { visite }, verifieLe: '2026-10-16', sources: [src], extrait: 'visite le samedi' }
+    const nouvelle = ajout('Brasserie du Causse', src)
+    for (const [page, attendu] of [['<p>vente à la ferme</p><p>Une visite le samedi.</p>', 'trouvée'], ['<p>vente à la ferme</p><p>Pas de visite le samedi.</p>', 'CONTREDITE'], ['<p>vente à la ferme</p>', 'ABSENTE']] as const) {
+      const d = essai({ propositions: [proposition], ajouts: [{ ...nouvelle, fiche: { ...nouvelle.fiche, visite } }] }, { [src]: { texte: page } })
+      const r = d.lancer('curation.ts', 'controler', 'curation/dep-48.json')
+      expect(r.sortie).toContain(`1. ${LIGNES_REELLES[0].n} — visite sur ${src} : ${attendu}`)
+      expect(r.sortie).toContain(`2. Brasserie du Causse — visite sur ${src} : ${attendu}`)
+      expect(r.code, attendu).toBe(attendu === 'trouvée' ? 0 : 1)
+      d.effacer()
+    }
+  })
+
+  it('S415 : la règle juge la phrase entière de la page, pas l’extrait seul', () => {
+    const e = 'visite sur rendez-vous'
+    const lit = (page: string, possible: 'oui' | 'sur-reservation' | 'non' = 'sur-reservation', extrait = e) => ecartDeVisite({ possible, extrait }, page)
+    expect(lit('<p>Aucune visite sur rendez-vous.</p>')).toBe('CONTREDITE par sa phrase')
+    expect(lit('<p>Visite sur rendez-vous suspendue.</p>')).toBe('CONTREDITE par sa phrase')
+    expect(lit('<p>Aucune\n <b>visite</b> sur rendez&#8209;vous.</p>')).toBe('CONTREDITE par sa phrase')
+    expect(lit('<p>Visite sur rendez-vous.</p><p>Groupes : visite sur rendez-vous par 10 personnes minimum.</p>')).toBe('CONTREDITE par sa phrase')
+    expect(lit('<p>Pas de visite le dimanche.</p>', 'non', 'Pas de visite')).toBe('CONTREDITE par sa phrase')
+    expect(lit('<p>Vente à la ferme</p>')).toBe('ABSENTE')
+    expect(lit('<p>Pas de parking.</p><p>Une visite sur rendez-vous, le samedi.</p><p>Boutique fermée.</p>')).toBeUndefined()
+    // Un extrait de deux phrases, et le texte rendu sans balises, une ligne par bloc.
+    expect(lit('<p>Nous brassons le week-end. Des visites sont\norganisées sur RDV à ces moments-là. La vente aussi.</p>', 'sur-reservation', 'le week-end. Des visites sont organisées sur RDV à ces moments-là.')).toBeUndefined()
+    expect(lit('Pas de bar\nVisite sur rendez-vous\nFermée le lundi')).toBeUndefined()
   })
 
   it('CA5 : un lot que « tout accepter » casserait est montré en entier', () => {

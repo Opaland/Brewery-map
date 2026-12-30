@@ -20,6 +20,8 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 
 #### Nouveauté feature
 
+- Version 1.6.0, avec ses trois points.
+- S415 : la fiche dit si la brasserie se visite, et un filtre ne garde que celles-là ; 22 fiches renseignées (#384).
 - Version 1.5.0, avec ses trois points.
 - S413 : « Laisser une note sur OpenStreetMap », sans compte, sur les brasseries venues d'OpenStreetMap (#382).
 - Version 1.4.0, avec ses trois points : tout ce qui est entré depuis la 1.3.0.

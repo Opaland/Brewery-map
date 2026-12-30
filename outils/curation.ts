@@ -59,6 +59,7 @@ import {
 import { normaliser } from '../src/core/recherche'
 import { adresseSurLaPage, arrondi5, positionALAdresse } from '../src/core/positions'
 import { ecartsDAcces } from './acces-regles'
+import { ecartDeVisite } from './visite-sur-la-page'
 import type { Acces } from '../src/core/acces'
 import { apercuDuNumero } from '../src/apercu'
 import * as React from 'react'
@@ -146,11 +147,18 @@ function relireAcces(dire: Dire, n: string, acces: Acces, page: string): number 
   return defauts.length
 }
 
-/** Les mots de la cuisine relus sur leur page (S780), pour une proposition comme pour une fiche nouvelle. */
-function relireCuisine(dire: Dire, n: string, cuisine: NonNullable<Brasserie['cuisine']>, page: string): number {
-  const lu = extraitSurLaPage(cuisine.extrait, page)
-  dire(`${n} — cuisine sur ${cuisine.source} : ${lu ? 'trouvée' : 'ABSENTE'}`)
-  return lu ? 0 : 1
+/** Les mots de la cuisine (S780) et de la visite (S415) relus sur leur page, pour une proposition comme pour une fiche nouvelle. */
+function relireMots(dire: Dire, n: string, fiche: Pick<Partial<Brasserie>, 'cuisine' | 'visite'>, page: (url: string) => string | undefined): number {
+  let absents = 0
+  for (const nom of ['cuisine', 'visite'] as const) {
+    const bloc = fiche[nom]
+    const texte = bloc === undefined ? undefined : page(bloc.source)
+    if (bloc === undefined || texte === undefined) continue
+    const ecart = 'possible' in bloc ? ecartDeVisite(bloc, texte) : extraitSurLaPage(bloc.extrait, texte) ? undefined : 'ABSENTE'
+    dire(`${n} — ${nom} sur ${bloc.source} : ${ecart ?? 'trouvée'}`)
+    if (ecart !== undefined) absents++
+  }
+  return absents
 }
 
 /** Ce que `controler` a trouvé, en valeurs : `trier` relisait son texte et manquait les écarts dits autrement (S804). */
@@ -275,9 +283,8 @@ async function controlerLot(l: Lot, dire: Dire): Promise<Controle> {
     if (acces !== undefined) {
       ecart(i + 1, relireAcces(dire, `${String(i + 1)}. ${p.n}`, acces, pages.get(acces.source) ?? ''))
     }
-    // S780 : « Cuisine sur place », dans les mots du site.
-    const { cuisine } = p.changements
-    if (cuisine !== undefined) ecart(i + 1, relireCuisine(dire, `${String(i + 1)}. ${p.n}`, cuisine, pages.get(cuisine.source) ?? ''))
+    // S780, S415 : la cuisine et la visite, dans les mots de leur page.
+    ecart(i + 1, relireMots(dire, `${String(i + 1)}. ${p.n}`, p.changements, (url) => brutes.get(url) ?? ''))
     // S63 : les horaires proposés pour une fiche existante se relisent aussi
     // sur la page de leur bloc ; seuls ceux des fiches nouvelles l'étaient (S262).
     for (const bloc of p.changements.horaires ?? []) {
@@ -314,7 +321,7 @@ async function controlerLot(l: Lot, dire: Dire): Promise<Controle> {
             ecart(base + i + 1, absents.length)
           }
           if (a.fiche.acces?.source === url) ecart(base + i + 1, relireAcces(dire, n, a.fiche.acces, page))
-          if (a.fiche.cuisine?.source === url) ecart(base + i + 1, relireCuisine(dire, n, a.fiche.cuisine, page))
+          ecart(base + i + 1, relireMots(dire, n, a.fiche, (u) => (u === url ? page : undefined)))
           // S262 : chaque heure d'un bloc d'horaires se relit sur la page du bloc.
           for (const bloc of (a.fiche.horaires ?? []).filter((b) => b.source === url)) {
             const absentes = horairesSurLaPage(bloc, page, a.fiche.horaires)
