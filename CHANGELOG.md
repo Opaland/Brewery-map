@@ -20,6 +20,8 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 
 #### Nouveauté feature
 
+- Version 1.5.0, avec ses trois points.
+- S413 : « Laisser une note sur OpenStreetMap », sans compte, sur les brasseries venues d'OpenStreetMap (#382).
 - Version 1.4.0, avec ses trois points : tout ce qui est entré depuis la 1.3.0.
 - S808 : « Vous êtes cette brasserie ? » sur toutes les fiches en activité, avec le lien pour corriger ; le signalement recopie aussi le site affiché (#439).
 - S807 : une brasserie de plus en Creuse (La 23, à Vallière).

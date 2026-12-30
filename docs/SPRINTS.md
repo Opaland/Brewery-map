@@ -4165,3 +4165,7 @@ Choix de Cédric : « Oui, « Fermée » ». Lot `beer-fabrique-fermee` : son si
 ## S810 — Les propositions de recherche sortent d'`App.tsx`, et la version 1.4.0 *(30/12, #588)*
 
 Premier de six lots lancés en parallèle par Cédric : « 1 lot = 1PR = 1 release ». `usePropositions.ts` décide quoi proposer, `PropositionsDepart.tsx` l'affiche, `App` fait les gestes. L'affichage se charge à part dès l'ouverture : le découpage seul portait le premier écran à 205 271 octets pour un budget de 205 000 ; il est à 204 673, le nouveau fichier (1,1 Ko) arrivant juste après. La version 1.4.0 reprend aussi tout ce qui est entré depuis la 1.3.0.
+
+## S413 — Une note sur OpenStreetMap, sans compte, et la version 1.5.0 *(30/12, #382)*
+
+Sur un point venu d'OpenStreetMap, et sur ceux-là seulement (Cédric : « Oui, seulement sur celles-là »), la fiche propose de laisser une note là-bas, au point de la brasserie, jamais à la position de la personne. La note et la correction avec un compte forment un seul bloc, avant GitHub, qui ne se dit plus seul moyen. Forme de l'adresse et note anonyme vérifiées sur openstreetmap.org, sans rien y envoyer. Marie et la revue adverse ont fait dire qu'une note ne change rien tant qu'un bénévole ne l'a pas traitée. Reste de #382 : lire les notes laissées en France.

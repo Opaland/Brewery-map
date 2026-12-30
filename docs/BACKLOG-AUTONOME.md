@@ -133,7 +133,7 @@ Demande de Cédric du 04/12 (mot pour mot dans `docs/DECISIONS.md`) : chercher s
 | 10 | #377 (V5) | données ouvertes sous ODbL : JSON, CSV, GeoJSON | S408 |
 | 11 | #346 (D7) | ordinateur en trois zones | — |
 | 12 | #376 (V4) | tournée : GPX, jours où tout est ouvert | S407 |
-| 13 | #382 (V10) | « Signaler sur OpenStreetMap », sur les points de la couche OSM seulement | S413 |
+| 13 | #382 (V10) | « Signaler sur OpenStreetMap », sur les points de la couche OSM seulement (le lien, fait le 30/12 ; reste la lecture des notes) | S413 |
 | 14 | #381 (V9) | champs `osm` et `wikidata`, quand le rapprochement est sûr (règle du 21/10) | S412 |
 | 15 | #384 (V12) | champ `visite` et son filtre (règle du 21/10) | S415 |
 | 16 | #383 (V11) | champ d'accès (fauteuil) et persona « mobilité réduite » (règle du 21/10) | S414 |
@@ -204,7 +204,7 @@ L'étiquette `attend-Cédric` fait foi ; ce tableau dit pourquoi.
 | #216 | Son verdict sur la première campagne d'essais des agents |
 | #58 | Une séance sur un vrai téléphone, avec un vrai lecteur d'écran |
 | #325 | La règle de fédération d'identité, à créer par lui |
-| #382, #389 | Confirmer la lecture de sa réponse ; accepter chaque circuit |
+| #389 | Accepter chaque circuit |
 | #410 | Le premier lancement de `grilles-horaires.yml` |
 | #391 | « Plus tard » (Cédric, 04/12) |
 
