@@ -245,6 +245,8 @@ export const EN: Readonly<Record<string, string>> = {
   "Pas de compte GitHub ? Il n’y a pas d’autre moyen pour l’instant.": "No GitHub account? There is no other way for now.",
   "Chaque signalement est lu par l’éditeur de la carte, qui décide de changer ou non la fiche. Sans source qui montre l’information, la fiche ne change pas. Aucun délai n’est garanti.": "Every report is read by the map’s editor, who decides whether to change the page. Without a source showing the information, the page does not change. No timeframe is guaranteed.",
   "« {nom} » retirée de vos favoris.": "“{nom}” removed from your favourites.",
+  "Elle sera oubliée en fermant la page.": "It will be forgotten when you close the page.",
+  "Aucune brasserie du département {dep} ne correspond à votre recherche, mais il y en a ailleurs : quittez ce département pour les voir.": "No brewery in the {dep} department matches your search, but there are some elsewhere: leave this department to see them.",
   "« {nom} » ajoutée à vos favoris.": "“{nom}” added to your favourites.",
   "Favoris, visites, notes, réglages et fond de carte gardé effacés de cet appareil.": "Favourites, visits, notes, settings and stored map background erased from this device.",
   "L’effacement a échoué : rien n’a changé. Réessayez.": "Erasing failed: nothing changed. Try again.",

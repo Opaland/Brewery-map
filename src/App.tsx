@@ -1012,6 +1012,7 @@ export function App({
   // annoncent ouvrir : le compte le dit (S487, CA8).
   const auMoment = useMemo(() => ouvertesAuMoment(resultats, criteres), [resultats, criteres])
   // Dans un département, les mots tapés qui vident la liste à eux seuls (S481).
+  const reponseAilleurs = useMemo(() => rienTrouve && departement !== undefined && rechercher(cherchees, partoutEnFrance).length > 0, [rienTrouve, departement, cherchees, partoutEnFrance])
   const videParTexte = useMemo(
     () => resultats.length === 0 && criteres.departement !== undefined && videParLeTexte(cherchees, criteres),
     [resultats, cherchees, criteres],
@@ -1216,11 +1217,13 @@ export function App({
     ...(type === undefined ? {} : { type }),
   }
 
+  // Sans stockage, seul « Mon carnet » disait que rien n'est gardé (S808).
+  const nonGarde = () => (stockage.disponible ? '' : ` ${t('Elle sera oubliée en fermant la page.')}`)
   const basculerUnFavori = (nom: string) => {
     const retrait = favoris.includes(nom)
     setFavoris((avant) => basculerFavori(avant, nom))
     if (!retrait) stockage.proteger()
-    setAnnonce(retrait ? t('« {nom} » retirée de vos favoris.', { nom }) : t('« {nom} » ajoutée à vos favoris.', { nom }), signatureCriteres)
+    setAnnonce(retrait ? t('« {nom} » retirée de vos favoris.', { nom }) : t('« {nom} » ajoutée à vos favoris.', { nom }) + nonGarde(), signatureCriteres)
     // Retirée en mode « seulement mes favoris », la ligne disparaît avec le
     // focus dedans : sa voisine sert de repli, la suivante d'abord.
     if (retrait && favorisSeulement && !enVue && nom !== ficheDuLienPartage?.n) {
@@ -1309,7 +1312,7 @@ export function App({
     const retrait = visites.some((v) => v.nom === nom)
     setVisites((avant) => basculerVisite(avant, nom, date))
     if (!retrait) stockage.proteger()
-    setAnnonce(retrait ? t('« {nom} » retirée de vos visites.', { nom }) : t('« {nom} » marquée comme visitée.', { nom }), signatureCriteres)
+    setAnnonce(retrait ? t('« {nom} » retirée de vos visites.', { nom }) : t('« {nom} » marquée comme visitée.', { nom }) + nonGarde(), signatureCriteres)
   }
 
   const retirerOrphelins = () => {
@@ -2478,7 +2481,7 @@ export function App({
             nbCarnetSansOsm,
             osm.brasseries.length,
             departementLieEnAttente,
-            videParTexte,
+            reponseAilleurs ? 'ailleurs' : videParTexte,
             accueilSeul,
             filtresActifs({ ...etatFiltres, favorisSeulement: false }).length > 0,
             (region !== undefined || departementCherche !== undefined) && communesProposees.length === 0,

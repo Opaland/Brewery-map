@@ -1339,12 +1339,19 @@ input[type='search']::-webkit-search-cancel-button {
 @media (max-height: 36rem) {
   .page[data-ecran='carte'] .legende-carte { line-height: 1.25; }
 }
+/* Téléphone couché : la légende passait sous le compte. Elle se met à côté de la
+   carte, déjà à sa hauteur minimale (S808, #642). */
+@media (max-height: 25rem) and (min-aspect-ratio: 3/2) {
+  .page[data-ecran='carte'] .carte-cadre { display: grid; grid-template-columns: minmax(0, 1fr) fit-content(40%); grid-template-rows: 1fr auto; column-gap: var(--espace-4); }
+  .page[data-ecran='carte'] .legende-carte { grid-area: 1 / 2; flex-flow: column; justify-content: flex-start; gap: var(--espace-1); margin: 0; }
+  .page[data-ecran='carte'] .carte-fond-absent { grid-area: 2 / 1 / auto / -1; }
+}
 /* Hors ligne (S806, #630) : le bandeau, 96 px, poussait la légende sous le
    compte. Au texte de la légende il tient en trois lignes, 4.25rem avec ses
-   marges, que la carte rend (10.75 = 6.5 + 4.25). */
+   marges, que la carte rend (11 = 6.5 + 4.25, et 4 px que prend WebKit, S808). */
 .page[data-ecran='carte'] > .bandeau-hors-ligne { margin: var(--espace-2) 0; padding: var(--espace-2) var(--espace-6); font-size: var(--taille-1); line-height: 1.25; }
 @media (min-height: 40rem) {
-  .page:has(> .bandeau-hors-ligne) { --haut-de-carte: 10.75rem; }
+  .page:has(> .bandeau-hors-ligne) { --haut-de-carte: 11rem; }
 }
 /* Moins de 640 px de haut : la carte est déjà à son minimum. Le bandeau passe
    sous la légende ; il est aussi en haut de la liste. Écarté : posé sur la

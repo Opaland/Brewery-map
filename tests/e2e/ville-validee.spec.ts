@@ -85,6 +85,6 @@ test('« Les Rousses » reste une ville', async ({ page }) => {
 /** S727 (#549) : « Choisir un point de départ » doublait « Par où commencer ? », juste au-dessus. */
 test('un lien partagé sans départ propose d’effacer la recherche', async ({ page }) => {
   await sansTuiles(page)
-  await page.goto('/#fiche=Ninkasi%20La%20Fabrique')
+  await page.goto('/#fiche=Ninkasi%20Brignais')
   await expect(page.getByTestId('effacer-recherche')).toHaveText('Effacer la recherche')
 })

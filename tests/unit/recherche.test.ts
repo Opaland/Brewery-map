@@ -927,6 +927,23 @@ describe('une commune et son département (S773, #578)', () => {
     }
   })
 
+  it('S808 (#642) : au singulier comme au pluriel, la même liste ; une commune « -sur-Lyon » n’est pas Lyon', () => {
+    const noms = (texte: string) => trouver(texte).map((b) => b.n)
+    expect(noms('brasserie Lyon')).toEqual(noms('brasseries Lyon'))
+    expect(trouver('brasserie Chazelles sur Lyon').some((b) => b.c === 'Chazelles-sur-Lyon')).toBe(true)
+    const oleron = trouver('brasserie Oléron')
+    expect(oleron.some((b) => /-d'Oléron$/.test(b.c))).toBe(true)
+  })
+
+  it('S808 (#642) : l’article fait partie du nom de la commune', () => {
+    expect(trouver('Brasserie de la Villette').map((b) => b.n)).toEqual(['Brasserie de la Villette'])
+    const leMans = vraies.filter((b) => b.c === 'Le Mans' && b.fermee === undefined).map((b) => b.n)
+    expect(leMans.length).toBeGreaterThan(0)
+    for (const texte of ['brasseries du Mans', 'Le Mans brasseries', 'Le Mans bière']) expect(trouver(texte).map((b) => b.n), texte).toEqual(expect.arrayContaining(leMans))
+    expect(trouver('les brasseries Lyon')).toEqual(trouver('brasseries Lyon'))
+    for (const texte of ['brasserie de la Divatte', 'brasseries de la Divatte']) expect(trouver(texte).map((b) => b.n), texte).toContain('Brasserie de la Divatte')
+  })
+
   it('un nombre du nom compte toujours', () => {
     expect(trouver('vol 56').map((b) => b.n)).toEqual(['Microbrasserie VOL 56'])
     expect(trouver('page 24').map((b) => b.n)).toEqual(['Brasserie Saint-Germain (Page 24)'])

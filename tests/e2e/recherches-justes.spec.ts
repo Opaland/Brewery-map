@@ -331,3 +331,25 @@ test('S802 CA8 : « Tout effacer » lève aussi le département et « Quand ? »
   await page.getByTestId('partir-de-brignais').click()
   await expect(maintenant).toHaveAttribute('aria-pressed', 'false')
 })
+
+test('S808 (#642) : dans un département, « brasseries Lyon » dit de le quitter, et le bouton y mène', async ({ page }) => {
+  await page.goto('/')
+  await attendreSuite(page)
+  await chercher(page, 'Cantal')
+  await page.getByRole('option', { name: '15 · Cantal', exact: true }).click()
+  await chercher(page, 'brasseries Lyon')
+  await expect(page.getByTestId('compte')).toContainText('mais il y en a ailleurs')
+  // Un type que rien ne montre à Lyon ni ailleurs sous ce nom : ne rien promettre (revue adverse).
+  await ouvrirFiltres(page)
+  await page.getByTestId('type').selectOption('sans-alcool')
+  await expect(page.getByTestId('compte')).not.toContainText('ailleurs')
+  await page.getByTestId('type').selectOption('')
+  await expect(page.getByTestId('compte')).toContainText('mais il y en a ailleurs')
+  await page.getByTestId('tout-afficher').click()
+  await expect(page.locator('button.ligne').first()).toContainText('Lyon')
+  // Un nom que personne ne porte : effacer reste le bon conseil.
+  await chercher(page, 'Cantal')
+  await page.getByRole('option', { name: '15 · Cantal', exact: true }).click()
+  await chercher(page, 'zzzzqq')
+  await expect(page.getByTestId('compte')).toContainText('Effacez-la')
+})

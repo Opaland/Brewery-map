@@ -257,6 +257,8 @@ test('CA9 : changer d’écran porte le focus sur son titre ; au clavier, la bar
 })
 
 test('CA9 : rien ne passe sous la barre : la dernière ligne et le pied se lisent au-dessus', async ({ page }) => {
+  // La suite des fiches allonge la page : arrivée après le défilement, le pied n'y est plus.
+  await attendreSuite(page)
   await page.evaluate(() => {
     window.scrollTo(0, document.documentElement.scrollHeight)
   })

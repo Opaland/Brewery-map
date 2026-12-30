@@ -324,7 +324,7 @@ export const accesSchema = /* @__PURE__ */ (() => z
     verifieLe: z.iso.date(),
   })
   .strict()
-  .refine((a) => (a.extrait === undefined) === (hote(a.source) === 'acceslibre.beta.gouv.fr'), {
+  .refine((a) => !estLienWeb(a.source) || (a.extrait === undefined) === (hote(a.source) === 'acceslibre.beta.gouv.fr'), {
     error: 'l’accès se cite sur acceslibre, ou sur le site de la brasserie avec un `extrait`',
   })
   .superRefine((a, ctx) => {
@@ -354,7 +354,8 @@ export const cuisineSchema = z
  */
 export const PLATEFORMES: ReadonlySet<string> = new Set(['facebook.com', 'instagram.com', 'untappd.com', 'linktr.ee', 'sites.google.com'])
 
-const hote = (url: string) => new URL(url).hostname.replace(/^www\./, '')
+/** Vide pour ce qui n'est pas une adresse : `lienSchema` le refuse déjà, avec son message (S808). */
+const hote = (url: string) => (estLienWeb(url) ? new URL(url).hostname.replace(/^www\./, '') : '')
 
 /** Une page du site que la fiche donne pour celui de la brasserie (S780, S805). */
 const surSonSite = (source: string, site: string | undefined) => site !== undefined && hote(source) === hote(site) && !PLATEFORMES.has(hote(source))

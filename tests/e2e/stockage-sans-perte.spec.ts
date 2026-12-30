@@ -111,3 +111,23 @@ test('A19 : une base d’une version plus récente donne « version plus récent
   await expect(page.getByTestId('stockage-texte')).toContainText('Une version plus récente')
   await expect(page.getByTestId('stockage-texte')).not.toContainText('navigation privée')
 })
+
+test('S808 (#642) : sans stockage, un favori et une visite s’annoncent oubliés à la fermeture ; avec, non', async ({ page }) => {
+  const poser = async () => {
+    await page.getByTestId('recherche').fill('Ninkasi Brignais')
+    await page.locator('button.ligne[data-nom="Ninkasi Brignais"]').click()
+    await page.getByTestId('bouton-favori').click()
+    await expect(page.getByTestId('annonce')).toContainText('ajoutée à vos favoris.')
+  }
+  await page.goto('/')
+  await poser()
+  await expect(page.getByTestId('annonce')).not.toContainText('oubliée')
+  await page.addInitScript(() => {
+    Object.defineProperty(window, 'indexedDB', { value: { open: () => { throw new DOMException('refusé', 'SecurityError') } } })
+  })
+  await page.reload()
+  await poser()
+  await expect(page.getByTestId('annonce')).toContainText('Elle sera oubliée en fermant la page.')
+  await page.getByTestId('bouton-visite').click()
+  await expect(page.getByTestId('annonce')).toContainText('marquée comme visitée. Elle sera oubliée en fermant la page.')
+})

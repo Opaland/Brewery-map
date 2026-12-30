@@ -82,6 +82,9 @@ function Tableau({
   // Finie, la grille le dit à la même place que la veille : au-dessus des
   // heures, pas en petit dessous (S806, #595, Hugo).
   const enTete = finProche ?? (passee && fermeture === undefined ? phraseJusquau(bloc, maintenant) : undefined)
+  // L'état du moment donne déjà cette date (S808, Hugo) : deux fois dans le
+  // même tableau, elle se lisait comme deux faits.
+  const dejaDite = avecMaintenant && passee && ouvertMaintenant(blocs, maintenant, bloc.nature, departement).perimeLe === bloc.jusquau
   return (
     <div className="horaires-bloc">
       {avecMaintenant && <Maintenant blocs={blocs} bloc={bloc} maintenant={maintenant} departement={departement} />}
@@ -90,7 +93,7 @@ function Tableau({
           <strong>{t('À savoir :')}</strong> <EnFrancais>{bloc.remarque}</EnFrancais>
         </p>
       )}
-      {enTete !== undefined && (
+      {enTete !== undefined && !dejaDite && (
         <p className="horaires-remarque" data-testid="horaires-fin-proche">
           <strong>{enTete}</strong>
         </p>
