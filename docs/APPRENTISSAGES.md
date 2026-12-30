@@ -380,6 +380,13 @@ pourquoi.
   c'est justement le premier écran qu'on prouve ; dans ce cas, figer
   l'horloge (S349).
 
+- **Une longue phrase dans la barre du compte en sort l'écran** (30/12,
+  S801, S802) : au-delà d'un quart de la hauteur, la barre se décolle et part
+  en fin de page ; le test, à la seule taille du Pixel 7, restait vert.
+  Parade : une alerte ou une phrase longue vit hors de cette barre, et son
+  test la regarde peinte à 320 × 568 et à 200 % de texte.
+- **Une liste de mots suspects laisse toujours passer une tournure** (30/12,
+  S805 : « terrasse de plain-pied »). Parade : n'accepter que des mots connus.
 - **Un commit des références visuelles fait par la CI bloque le merge**
   (03/12, PR #365) : son run `pull_request` reste « en attente
   d'approbation », et la protection de `main` ne compte pas les lignes
