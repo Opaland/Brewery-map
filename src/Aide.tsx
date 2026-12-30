@@ -85,6 +85,7 @@ const CORPS: Readonly<Record<SujetAide, () => ReactNode>> = {
   corriger: () => (
     <>
       <p data-testid="signaler-erreur-aide">{t('Une erreur sur une fiche ? Ouvrez-la dans la liste, puis, tout en bas, « D’où vient cette fiche, la signaler, l’imprimer ».')}</p>
+      <p data-testid="aide-note-osm">{t('Sur une brasserie marquée « OpenStreetMap », vous pouvez laisser une note sur OpenStreetMap, sans compte : le lien est au même endroit. Elle sera publique.')}</p>
       <p>
         {t('Une brasserie manque ?')} <LienExterne href={lienAjout()}>{t('La signaler')}</LienExterne>{' '}
         {t('(sur GitHub, compte gratuit nécessaire, signalement public).')} {t(SANS_COMPTE)}

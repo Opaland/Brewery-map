@@ -17,17 +17,26 @@ export interface Release {
  * version, celle-ci descend en tête de `RELEASES`, sous `DERNIERE`.
  */
 export const DERNIERE: Release = {
-  version: '1.4.0',
+  version: '1.5.0',
   date: '2026-12-30',
   points: [
-    '« Brasseries Lyon » montre toutes les brasseries de la ville.',
-    'La tournée s’envoie au groupe en texte, avec les adresses et les liens.',
-    'L’écran prévient quand l’appareil n’a pas pu garder un favori ou une note.',
+    'Une brasserie d’OpenStreetMap est fausse ? Laissez une note là-bas, sans compte.',
+    'Le lien de la note ne donne que le point de la brasserie, jamais votre position.',
+    'L’aide « Corriger une fiche » explique comment laisser cette note.',
   ],
 }
 
 export const RELEASES: readonly [Release, ...Release[]] = [
   DERNIERE,
+  {
+    version: '1.4.0',
+    date: '2026-12-30',
+    points: [
+      '« Brasseries Lyon » montre toutes les brasseries de la ville.',
+      'La tournée s’envoie au groupe en texte, avec les adresses et les liens.',
+      'L’écran prévient quand l’appareil n’a pas pu garder un favori ou une note.',
+    ],
+  },
   {
     version: '1.3.0',
     date: '2026-12-29',
