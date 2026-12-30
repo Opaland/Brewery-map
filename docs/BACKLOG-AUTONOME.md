@@ -139,7 +139,7 @@ Demande de Cédric du 04/12 (mot pour mot dans `docs/DECISIONS.md`) : chercher s
 | 16 | #383 (V11) | champ d'accès (fauteuil) et persona « mobilité réduite » (règle du 21/10) | S414 |
 | 17 | #388 (V16) | l'arrêt de transport à 500 m à vol d'oiseau, licence de la source vérifiée d'abord | S419 |
 | 18 | #386 (V14) | `data/evenements.json` et `.ics` (règle du 21/10) | S417 |
-| 19 | #389 (V17) | circuits, chacun accepté par Cédric, après #376 | S420 |
+| 19 | #389 (V17) | circuits — réglé le 30/12 par la note de deux fiches | — |
 
 Les champs ajoutés au schéma (#381, #383, #384) se remplissent ensuite pendant les relances de la routine « Département du jour ». Chaque champ ajouté se mesure contre le budget du premier écran (S294).
 
@@ -198,13 +198,11 @@ L'étiquette `attend-Cédric` fait foi ; ce tableau dit pourquoi.
 
 | Issue | Ce qui bloque |
 |---|---|
-| #608, #612, #614, #615, #622 | Une question à choix, avec une recommandation (S784) |
 | #273 | Les stores : seulement quand le projet sera terminé |
-| #38, #439 | Le canal hors GitHub ; où mettre « signaler » |
+| #38 | Le canal hors GitHub |
 | #216 | Son verdict sur la première campagne d'essais des agents |
 | #58 | Une séance sur un vrai téléphone, avec un vrai lecteur d'écran |
 | #325 | La règle de fédération d'identité, à créer par lui |
-| #382, #389 | Confirmer la lecture de sa réponse ; accepter chaque circuit |
 | #410 | Le premier lancement de `grilles-horaires.yml` |
 | #391 | « Plus tard » (Cédric, 04/12) |
 

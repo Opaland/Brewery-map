@@ -4161,3 +4161,7 @@ Cédric : « Sur toutes, en activité ». Une fiche établie dit, hors du repli,
 ## La Beer Fabrique, « Fermée » *(30/12, données)*
 
 Choix de Cédric : « Oui, « Fermée » ». Lot `beer-fabrique-fermee` : son site dit le local de Lyon fermé pour une durée indéterminée. Elle quitte la liste et la carte, et se retrouve par son nom ; la capture de la carte est refaite (le groupe de Lyon passe de 11 à 10).
+
+## La boucle vélo 227 dans deux fiches *(30/12, données, #389)*
+
+Choix de Cédric : « Oui, dans la note des deux fiches ». Lot `s389-boucle-velo-227` : Meteor (Hochfelden) et La Houblonnière (Wingersheim) signalent la boucle « Bières et houblonnières », lue sur Alsace à vélo. Le fichier de circuits prévu par S420 est abandonné : un seul circuit français trouvé, deux fiches concernées.

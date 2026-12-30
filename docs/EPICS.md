@@ -616,7 +616,7 @@ La veille du 04/12 (`docs/VEILLE-CONCURRENCE.md`) : ce que font les projets proc
 | S417 | Les événements et portes ouvertes, `.ics` sans réseau | #386 | oui, règle du 21/10 |
 | S418 | « Certifiée bio », d'après l'Agence Bio | #387 | oui, conditions d'utilisation lues d'abord, après #192 |
 | S419 | L'arrêt de transport le plus proche | #388 | oui, à 500 m |
-| S420 | Les circuits balisés existants | #389 | oui, après S407 |
+| S420 | Les circuits balisés existants | #389 | abandonné le 30/12 : la note de deux fiches suffit |
 | S421 | ~~Cidreries, distilleries, vignerons : une couche séparée~~ | #390 | écartée : la bière seulement |
 
 ## Compte

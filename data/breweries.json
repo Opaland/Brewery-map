@@ -51181,7 +51181,7 @@
   "lon": 7.56775,
   "cat": 2,
   "conf": "moyenne",
-  "note": "La Villa Meteor, lieu de visite de la brasserie, a une boutique où l'on retrouve toute la gamme de bières ; la visite se termine au bar par une dégustation. Les jours d'ouverture changent selon la saison, le samedi n'est pas toujours ouvert, et la Villa fait une trêve en hiver : en 2026, elle a commencé le 25 décembre, avec une réouverture annoncée en 2027 sans date. Vérifier avant de venir. Téléphone de la Villa d'après le site : 03 88 02 22 44.",
+  "note": "La Villa Meteor, lieu de visite de la brasserie, a une boutique où l'on retrouve toute la gamme de bières ; la visite se termine au bar par une dégustation. Les jours d'ouverture changent selon la saison, le samedi n'est pas toujours ouvert, et la Villa fait une trêve en hiver : en 2026, elle a commencé le 25 décembre, avec une réouverture annoncée en 2027 sans date. Vérifier avant de venir. Téléphone de la Villa d'après le site : 03 88 02 22 44. La boucle vélo 227 « Bières et houblonnières » (25 km) peut partir de Hochfelden, d'après Alsace à vélo.",
   "addr": "1b rue du Général Gouraud, 67270 Hochfelden",
   "src": "https://www.brasserie-meteor.fr/villa-meteor/",
   "coordPrecision": "osm",
@@ -51232,7 +51232,7 @@
     "url": "https://www.brasserie-meteor.fr/nos-bieres/meteor-cerise/"
    }
   ],
-  "verifieLe": "2026-12-25",
+  "verifieLe": "2026-12-30",
   "contact": {
    "site": "https://www.brasserie-meteor.fr/",
    "source": "https://www.brasserie-meteor.fr/villa-meteor/",
@@ -51248,7 +51248,7 @@
   "lon": 7.63593,
   "cat": 2,
   "conf": "moyenne",
-  "note": "D'après Visit Alsace, la brasserie, dont le houblon vient de la ferme familiale, vend ses bières à son magasin à la ferme, ouvert le vendredi en fin de journée et le samedi matin.",
+  "note": "D'après Visit Alsace, la brasserie, dont le houblon vient de la ferme familiale, vend ses bières à son magasin à la ferme, ouvert le vendredi en fin de journée et le samedi matin. La boucle vélo 227 « Bières et houblonnières » (25 km) fait découvrir la culture du houblon à Wingersheim, d'après Alsace à vélo.",
   "addr": "1 rue des Jardins, 67170 Wingersheim les Quatre Bans",
   "src": "https://www.visit.alsace/243001621-brasserie-la-houblonniere/",
   "coordPrecision": "address",
@@ -51299,7 +51299,7 @@
     "url": "https://untappd.com/b/brasserie-la-houblonniere-l-ephemere/4950663"
    }
   ],
-  "verifieLe": "2026-12-25",
+  "verifieLe": "2026-12-30",
   "contact": {
    "tel": "03 88 51 44 41",
    "source": "https://wingersheim4bans.payszorn.com/tourisme/hebergement-restauration-microbrasseries/micro-brasserie",

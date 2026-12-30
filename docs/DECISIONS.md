@@ -375,7 +375,7 @@ Ses mots : « ok pour la 372 et on passe ne mode plan pour la 377 à 391 ». Les
 | #386 (V14) événements | S417 | oui, par sa règle du 21/10 ; un événement passé n'est plus affiché |
 | #387 (V15) Agence Bio | S418 | oui, ses conditions d'utilisation lues d'abord ; le SIRET d'une société seulement, jamais celui d'un entrepreneur individuel ; après #192 |
 | #388 (V16) arrêts de transport | S419 | oui, jusqu'à 500 m à vol d'oiseau ; licence et fraîcheur de la source vérifiées d'abord |
-| #389 (V17) circuits | S420 | oui, après l'export GPX (S407) ; chaque circuit attend son accord |
+| #389 (V17) circuits | S420 | oui, après l'export GPX (S407) ; réglé le 30/12 par la note de deux fiches |
 | #390 (V18) périmètre | S421 | la bière seulement : écartée, issue fermée |
 | #391 (V19) Loi Évin, avis d'un juriste | — | plus tard |
 
@@ -589,6 +589,7 @@ Des cartes de décision dans le projet ; les libellés sont ceux qu'il a choisis
 | #439, montrer « Vous êtes cette brasserie ? » sur quelles fiches ? | « Sur toutes, en activité » | S808 |
 | La Beer Fabrique (Lyon), « Fermée » d'après son site ? | « Oui, « Fermée » » | `curation/beer-fabrique-fermee.json`, appliqué |
 | #610, demander à qui reprend nos données d'accès de citer acceslibre ? | « Oui, garder la mention » | en ligne depuis S791 |
+| #389, signaler la boucle vélo 227 « Bières et houblonnières » ? | « Oui, dans la note des deux fiches » : ni fichier de circuits ni rubrique (S420 abandonné) | `curation/s389-boucle-velo-227.json`, appliqué |
 | #382, « Signaler sur OpenStreetMap » seulement sur les brasseries venues d'OpenStreetMap ? | « Oui, seulement sur celles-là » | S413, à son rang du backlog autonome |
 | Reste de S347 (#188), retirer de `curation/campagne/`, public, les enseignes d'entrepreneurs individuels recopiées de SIRENE, parfois un nom de personne ? | « Non, garder tel quel » | rien à changer (S789) |
 
