@@ -409,6 +409,7 @@ export function pageDeBrasserie(fiche: Brasserie, id: string, le: Date = new Dat
     '<h2>Une erreur, ou c’est votre brasserie&nbsp;?</h2>',
     `<p class="signaler">${lien(lienSignalement(fiche), 'Signaler une erreur sur cette fiche', ' rel="noopener noreferrer nofollow"')}</p>`,
     `<p class="aide">${echapper(mentionSignalement(false))}</p>`,
+    ...(b.osm === undefined ? [] : [`<p>${lienSortant(`https://www.openstreetmap.org/${b.osm}`, 'Voir et corriger sur OpenStreetMap')}</p><p class="aide">Il faut un compte OpenStreetMap, gratuit. Une correction là-bas n’arrive pas ici : signalez-la aussi ci-dessus.</p>`]),
   )
   return gabaritDePage({
     chemin,

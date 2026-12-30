@@ -5,6 +5,11 @@ declare module '*breweries.json?premier-ecran' {
   const fiches: unknown
   export default fiches
 }
+// S412 : par nom de fiche, son objet OpenStreetMap ; importé par `src/VoirOsm.tsx` seul.
+declare module '*breweries.json?osm' {
+  const objets: unknown
+  export default objets
+}
 declare module '*breweries.json?suite' {
   const fiches: unknown
   export default fiches

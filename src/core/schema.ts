@@ -374,7 +374,7 @@ export const visiteSchema = /* @__PURE__ */ (() => z
 export const PLATEFORMES: ReadonlySet<string> = new Set(['facebook.com', 'instagram.com', 'untappd.com', 'linktr.ee', 'sites.google.com'])
 
 /** Vide pour ce qui n'est pas une adresse : `lienSchema` le refuse déjà, avec son message (S809). */
-const hote = (url: string) => (estLienWeb(url) ? new URL(url).hostname.replace(/^www\./, '') : '')
+export const hote = (url: string) => (estLienWeb(url) ? new URL(url).hostname.replace(/^www\./, '') : '')
 
 /** Une page du site que la fiche donne pour celui de la brasserie (S780, S805). */
 const surSonSite = (source: string, site: string | undefined) => site !== undefined && hote(source) === hote(site) && !PLATEFORMES.has(hote(source))
@@ -404,6 +404,10 @@ export const biereSchema = /* @__PURE__ */ (() => z
  * reprennent.
  */
 export const MOTIF_DEPARTEMENT = '\\d{2}|2[AB]'
+
+/** Un objet d'OpenStreetMap et un élément de Wikidata, comme ces sites les écrivent (S412). */
+const MOTIF_OSM = /^(node|way|relation)\/[1-9]\d*$/
+export const MOTIF_WIKIDATA = /^Q[1-9]\d*$/
 
 export const brasserieObjetSchema = /* @__PURE__ */ (() => z
   .object({
@@ -447,6 +451,13 @@ export const brasserieObjetSchema = /* @__PURE__ */ (() => z
      * `data/` : un lot, accepté par Cédric (CLAUDE.md §0).
      */
     fermee: z.object({ source: lienSchema, verifieLe: z.iso.date() }).strict().optional(),
+    /**
+     * La même brasserie sur OpenStreetMap (« node/123 ») et sur Wikidata
+     * (S412, #381), quand le rapprochement est sûr :
+     * `core/identifiants-externes.ts`. Absent n'est pas « elle n'y est pas ».
+     */
+    osm: z.string().regex(MOTIF_OSM, 'objet attendu : « node/123 »').optional(),
+    wikidata: z.string().regex(MOTIF_WIKIDATA, 'élément attendu : « Q123 »').optional(),
   })
   .strict())()
 
@@ -481,6 +492,7 @@ export const brasseriesSchema = /* @__PURE__ */ (() => z.array(brasserieSchema).
   const vus = new Map<string, number>()
   // Deux fiches n'ont jamais le même `id` (S492) : c'est l'adresse de leur page.
   const ids = new Map<string, number>()
+  const objets = new Map<string, number>()
   lignes.forEach((b, i) => {
     const avant = vus.get(b.n)
     if (avant !== undefined) {
@@ -488,6 +500,9 @@ export const brasseriesSchema = /* @__PURE__ */ (() => z.array(brasserieSchema).
     } else {
       vus.set(b.n, i)
     }
+    const memeObjet = b.osm === undefined ? undefined : objets.get(b.osm)
+    if (memeObjet !== undefined) ctx.addIssue({ code: 'custom', path: [i, 'osm'], message: `objet OpenStreetMap déjà pris ligne ${String(memeObjet)}` })
+    else if (b.osm !== undefined) objets.set(b.osm, i)
     if (b.id === undefined) return
     const memeId = ids.get(b.id)
     if (memeId !== undefined) {

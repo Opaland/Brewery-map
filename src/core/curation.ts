@@ -1,5 +1,5 @@
 import { fermetureDatee } from './fermetures'
-import { estUnObjetOsm } from './position-osm'
+import { estUnObjetOsm, urlObjetOsm } from './position-osm'
 import { normaliser } from './recherche'
 import { z } from './zod'
 import { CATEGORIES, ORDRE_CATEGORIES } from './categories'
@@ -73,6 +73,10 @@ const changementsSchema = brasserieObjetSchema
   // L'`id` (S492) se donne seul : glissé dans une autre proposition, il
   // passerait sous les sources et l'extrait d'une autre affirmation.
   .refine((c) => c.id === undefined || Object.keys(c).length === 1, { error: 'un identifiant se propose seul' })
+  // De même pour ceux d'OpenStreetMap et de Wikidata (S412) : l'objet en est la seule preuve.
+  .refine((c) => (c.osm === undefined && c.wikidata === undefined) || (c.osm !== undefined && Object.keys(c).every((k) => k === 'osm' || k === 'wikidata')), {
+    error: '« osm » se propose seul, ou avec le « wikidata » que l’objet porte',
+  })
 
 export const propositionSchema = z
   .object({
@@ -124,6 +128,8 @@ export const ajoutSchema = z
   })
   // L'`id` n'est pas une affirmation du vérificateur (S492) : il se calcule à l'entrée.
   .refine((a) => a.fiche.id === undefined, { error: 'une fiche nouvelle ne porte pas d’identifiant : il lui est donné à son entrée dans data/' })
+  // Ils ont leur lot, que `controler` relit sur l'objet (S412, `outils/identifiants-osm.ts`).
+  .refine((a) => a.fiche.osm === undefined && a.fiche.wikidata === undefined, { error: '« osm » et « wikidata » se donnent par leur propre lot, pas dans une fiche nouvelle' })
   // Le centre IGN cite sa requête de commune, comme pour une proposition (S269).
   .refine((a) => a.fiche.coordPrecision !== 'centre' || a.sources.some(estUneRequeteDeCommune), {
     error: 'une fiche nouvelle au centre IGN cite une requête de commune au géocodeur (type=municipality)',
@@ -170,6 +176,8 @@ function preuvesCoherentes(p: Proposition): string[] {
   if (p.changements.coordPrecision === 'osm' && !(p.sources.length === 1 && p.sources.every(estUnObjetOsm))) {
     erreurs.push('une position « osm » a pour seule source son objet sur l’API d’OpenStreetMap (urlObjetOsm)')
   }
+  const { osm } = p.changements
+  if (osm !== undefined && p.sources.join() !== urlObjetOsm(osm)) erreurs.push('« osm » a pour seule source son objet sur l’API d’OpenStreetMap (urlObjetOsm)')
   erreurs.push(...blocsMalPrisDesSources(blocsDates(p.changements), p.sources, p.verifieLe))
   return erreurs
 }
@@ -229,7 +237,7 @@ export const lotSchema = z
     retraits: z.array(retraitSchema).optional(),
   })
   .strict()
-  .refine((l) => l.revues === undefined || l.propositions.every((p) => donneUnIdentifiant(p) || l.revues?.includes(p.n)), {
+  .refine((l) => l.revues === undefined || l.propositions.every((p) => sansRelecture(p) || l.revues?.includes(p.n)), {
     error: 'chaque fiche proposée figure dans « revues »',
   })
 
@@ -244,9 +252,12 @@ export function donneUnIdentifiant(p: { changements: { id?: string | undefined }
   return p.changements.id !== undefined
 }
 
-/** Les fiches qu'un lot a revues : son champ `revues`, ou à défaut ses propositions, hors celles qui ne donnent qu'un `id`. */
+/** Ni un `id`, ni un objet OpenStreetMap (S412) ne disent que quelqu'un a relu la fiche. */
+const sansRelecture = (p: { changements: { id?: string | undefined; osm?: string | undefined } }): boolean => donneUnIdentifiant(p) || p.changements.osm !== undefined
+
+/** Les fiches qu'un lot a revues : son champ `revues`, ou à défaut ses propositions, hors celles qui ne donnent qu'un identifiant. */
 export function revuesDuLot(lot: Pick<Lot, 'propositions' | 'revues'>): string[] {
-  return lot.revues ?? lot.propositions.filter((p) => !donneUnIdentifiant(p)).map((p) => p.n)
+  return lot.revues ?? lot.propositions.filter((p) => !sansRelecture(p)).map((p) => p.n)
 }
 
 /**
@@ -296,7 +307,7 @@ export function lireLot(
  * Revue métier S11 : un téléphone ajouté faisait lire « vérifiée le 16/10 »
  * sur une catégorie que personne n'avait revue.
  */
-const DATES_PROPRES = new Set(['contact', 'horaires', 'acces', 'cuisine', 'visite', 'lat', 'lon', 'coordPrecision', 'id'])
+const DATES_PROPRES = new Set(['contact', 'horaires', 'acces', 'cuisine', 'visite', 'osm', 'wikidata', 'lat', 'lon', 'coordPrecision', 'id'])
 
 /**
  * Le fichier qui résulterait des propositions acceptées (numérotées à partir

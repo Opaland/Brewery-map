@@ -95,6 +95,15 @@ page nomme aussi les particuliers : la fiche dirait « se visite » à qui vient
 deux. Ses heures
 restent dans l'extrait, jamais dans une grille d'accueil.
 
+**La même brasserie sur OpenStreetMap et Wikidata (S412, #381).** `osm`
+(« node/123 ») et `wikidata` (« Q123 ») sont facultatifs, et posés seulement
+quand le rapprochement est sûr : la règle est dans `docs/stories/S412.md`, son
+code dans `src/core/identifiants-externes.ts`. Leur absence n'est pas « elle
+n'y est pas ». Ils ne datent pas la fiche : personne ne l'a relue. Ils se
+donnent par leur propre lot, `npx tsx outils/identifiants-osm.ts <lot>`, à
+relancer après une campagne ; `controler` relit chaque objet. La page ne les
+charge qu'à l'ouverture d'une fiche.
+
 **La confiance porte sur la catégorie, jamais sur les horaires.** La fiche
 le dit sous des horaires (« Les horaires ne sont pas garantis… »). La première définition (15/10) disait « avec
 des horaires » pour `solide` ; la revue métier de S3 a trouvé cinq lignes

@@ -4173,3 +4173,7 @@ Sur un point venu d'OpenStreetMap, et sur ceux-là seulement (Cédric : « Oui, 
 ## S415 — Les visites, avec leur filtre, et la version 1.6.0 *(30/12, #384)*
 
 La fiche dit si la brasserie se visite, dans les mots d'une page, avec son adresse et le jour ; un filtre ne garde que celles-là et dit combien de fiches le savent. Une visite ne change jamais la catégorie. Premier lot : 22 fiches (4 oui, 15 sur réservation, 3 non). La revue adverse a vu la règle de lecture deviner « non » sur « ne se visite que sur rendez-vous » : elle refuse maintenant toute tournure douteuse. Marie a fait ajouter le Domaine du Manchot, dont la note parlait de visites, et dire que le filtre n'a pas encore l'information pour les autres.
+
+## S412 — Les identifiants OpenStreetMap et Wikidata des fiches, et la version 1.7.0 *(30/12, #381)*
+
+433 fiches sur 991 portent leur objet OpenStreetMap, et 8 leur élément Wikidata, seulement quand le rapprochement est sûr et que l'objet est là où est la fiche : même nom au même endroit (313), numéro noté par un lot (87), même site au même endroit (20), même nom, site et commune (13). 110 fiches qu'un objet désigne sans que ce soit sûr n'ont rien, et le lot dit pourquoi. La revue adverse avait trouvé dans le premier jet des liens faux ou vers un ancien lieu (Marcoussis, Sainte Colombe, La Rieuse) : 22 lignes corrigées avant toute publication, et `controler` applique la même règle.

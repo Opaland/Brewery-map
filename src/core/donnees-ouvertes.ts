@@ -71,6 +71,7 @@ const VERSIONS: readonly (readonly [number, string])[] = [
 const AJOUTS: readonly string[] = [
   'le 30 décembre 2026, « extrait » dans « acces » (JSON et GeoJSON) : les mots du site de la brasserie, quand c’est lui la source. Le CSV ne change pas : là, « acces_source » dit si la page est sur acceslibre',
   'le 30 décembre 2026, « visite » (JSON et GeoJSON) et ses quatre colonnes « visite_… », à la fin du CSV : si la brasserie se visite, dans les mots d’une page publique',
+  'le 30 décembre 2026, « osm » et « wikidata » : la même brasserie sur OpenStreetMap et sur Wikidata. Dans le CSV, ce sont les deux dernières colonnes',
 ]
 
 /** Un numéro cité dans un texte libre est remplacé : il se lit sur la fiche, pas dans l'export. */
@@ -120,6 +121,9 @@ export interface FicheOuverte {
   fermee: { source: string; verifie_le: string } | null
   page: string
   visite: { possible: NonNullable<Brasserie['visite']>['possible']; extrait: string; source: string; verifie_le: string } | null
+  /** « node/123 » et « Q123 », quand le rapprochement est sûr (S412). */
+  osm: string | null
+  wikidata: string | null
 }
 
 function accesOuvert({ verifieLe, ...reste }: NonNullable<Brasserie['acces']>): FicheOuverte['acces'] {
@@ -160,6 +164,8 @@ export function ficheOuverte(b: Brasserie): FicheOuverte {
     fermee: b.fermee === undefined ? null : { source: b.fermee.source, verifie_le: b.fermee.verifieLe },
     page: `${ADRESSE_PUBLIQUE}${cheminDeBrasserie(b)}`,
     visite: b.visite === undefined ? null : { possible: b.visite.possible, extrait: sansNumero(b.visite.extrait), source: b.visite.source, verifie_le: b.visite.verifieLe },
+    osm: b.osm ?? null,
+    wikidata: b.wikidata ?? null,
   }
 }
 
@@ -250,6 +256,8 @@ const COLONNES: readonly { nom: string; de: (f: FicheOuverte) => string | number
   { nom: 'visite_extrait', de: (f) => f.visite?.extrait ?? null },
   { nom: 'visite_source', de: (f) => f.visite?.source ?? null },
   { nom: 'visite_verifie_le', de: (f) => f.visite?.verifie_le ?? null },
+  { nom: 'osm', de: (f) => f.osm },
+  { nom: 'wikidata', de: (f) => f.wikidata },
 ]
 
 export const COLONNES_DU_CSV: readonly string[] = COLONNES.map((c) => c.nom)
@@ -287,6 +295,7 @@ const CHAMPS: readonly (readonly [string, string])[] = [
   ['fermee', 'la source et la date d’une fermeture ; vide pour une brasserie en activité. CSV : « fermee_source », « fermee_verifie_le »'],
   ['page', 'la page de la brasserie, à l’adresse de son identifiant'],
   ['visite', 'si la brasserie se visite (possible : « oui », quand la page ne parle pas de réservation ; « sur-reservation » ; « non »), les mots de la page (extrait), puis la page et le jour de la lecture. Vide : pas encore renseigné, « note » peut en parler ; ce n’est pas un « non ». Une visite ne dit rien de la vente : lisez « categorie ». CSV : « visite_possible », « visite_extrait », « visite_source », « visite_verifie_le »'],
+  ['osm, wikidata', 'la même brasserie sur OpenStreetMap (« node/123 », à lire après https://www.openstreetmap.org/) et sur Wikidata (« Q123 »), quand le rapprochement est sûr : numéro noté par nos lectures, même nom au même endroit, ou même site, au même endroit ou dans la même commune. Vide : pas de rapprochement sûr, ce n’est pas « elle n’y est pas »'],
 ]
 
 export function pageDesDonnees(fiches: readonly Brasserie[]): string {
