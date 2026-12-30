@@ -120,6 +120,39 @@ for (const langue of ['fr', 'en'] as const) {
   })
 }
 
+/** S809 (#642, Hugo) : téléphone couché, la légende est à côté de la carte ; elle passait sous le compte. */
+for (const [cas, enLigne, tuiles] of [['en ligne', true, true], ['hors ligne', false, true], ['sans fond de carte', true, false]] as const) {
+  for (const [largeur, hauteur] of [[844, 390], [740, 360], [667, 375]] as const) {
+    test(`S809 : à ${String(largeur)} × ${String(hauteur)}, ${cas}, la légende se lit au-dessus du compte`, async ({ page, context }) => {
+      await page.setViewportSize({ width: largeur, height: hauteur })
+      await (tuiles ? avecTuiles : sansTuiles)(page)
+      await page.goto('/')
+      await versLaCarte(page)
+      await context.setOffline(!enLigne)
+      await expect(page.getByTestId('hors-ligne')).toHaveCount(enLigne ? 0 : 1)
+      if (!tuiles) await expect(page.getByTestId('fond-absent')).toBeVisible()
+      const cachees = () =>
+          page.evaluate(() => {
+            window.scrollTo({ top: 0, behavior: 'instant' })
+            const carte = document.querySelector('[data-testid="carte"]')?.getBoundingClientRect()
+            const lignes = [...document.querySelectorAll('[data-testid="legende-carte"] li')]
+            if (carte === undefined || lignes.length < 5) return 'absente'
+            if (carte.height < 200 || carte.width < 300) return `carte de ${String(Math.round(carte.width))} × ${String(Math.round(carte.height))}`
+            const sous = lignes.filter((li) => {
+              const r = li.getBoundingClientRect()
+              return ![r.top + 2, r.bottom - 2].every((y) => li.contains(document.elementFromPoint(r.left + 20, y)))
+            })
+            return sous.map((li) => li.textContent).join(', ')
+          })
+      await expect.poll(cachees).toBe('')
+      // Un moment choisi ajoute la ligne du pâle (persona Hugo).
+      await page.locator('.moment-carte select').selectOption('sam')
+      await expect(page.getByTestId('legende-pale')).toHaveCount(1)
+      await expect.poll(cachees).toBe('')
+    })
+  }
+}
+
 // S240 (suite) : la mention de la carte peignait par-dessus la fin du
 // message de repli ; posé en haut, il cachait ensuite les marqueurs et
 // débordait à 200 % (revue adverse S248). Il est donc hors de la carte :

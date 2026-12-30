@@ -105,6 +105,12 @@ describe('S806 (#595) : le lendemain de la fin, et le dernier soir', () => {
     }
   })
 
+  it('S809 (#642) : accueil et vente finis, la date une fois par tableau', () => {
+    render(<Horaires brasserie={fiche(bloc(FIN_2026), bloc({ nature: 'vente', ...FIN_2026 }))} maintenant={midi('2027-02-01')} />)
+    const blocs = [...screen.getByTestId('fiche-horaires').querySelectorAll('.horaires-bloc')]
+    expect(blocs.map((b) => dates(b.textContent))).toEqual([1, 1])
+  })
+
   it('CA7 : une fermeture passée, sans tableau, le dit toujours dessous', () => {
     const fermee = bloc({ mar: [], lun: [], mer: [], jeu: [], ven: [], sam: [], dim: [], periode: { du: '12-20', au: '12-31' }, ...FIN_2026 })
     render(<Horaires brasserie={fiche(fermee)} maintenant={midi('2027-01-02')} />)

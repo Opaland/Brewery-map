@@ -29,6 +29,14 @@ describe('CA1 : la source', () => {
     expect(accesSchema.safeParse({ ...sans, extrait, source: ACCESLIBRE }).success).toBe(false)
   })
 
+  it('S809 (#642) : une source qui n’est pas une adresse donne un message, pas une exception', () => {
+    for (const source of ['', 'acceslibre', 'www.exemple.fr']) {
+      const lu = accesSchema.safeParse({ ...SITE, source })
+      expect(lu.error?.issues.map((i) => i.message), source).toEqual(['lien http(s) attendu'])
+      expect(valide({ ...FICHE, acces: { ...SITE, source } }), source).toBe(false)
+    }
+  })
+
   it('refuse une page qui n’est pas sur le site de la brasserie, et un réseau partagé', () => {
     expect(valide({ ...FICHE, acces: { ...SITE, source: 'https://annuaire.fr/essai' } })).toBe(false)
     expect(valide({ ...FICHE, contact: undefined, acces: SITE })).toBe(false)

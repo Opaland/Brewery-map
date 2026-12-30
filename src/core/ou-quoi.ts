@@ -1,7 +1,7 @@
-import { abregee, chercherCommunes, exactDAbord, nomExact, type CommuneFrance, type CommuneIndexee } from './communes'
+import { abregee, chercherCommunes, DEBUTS_VAGUES, exactDAbord, nomExact, type CommuneFrance, type CommuneIndexee } from './communes'
 import { departementTape, NOMS_DEPARTEMENTS } from './departements'
 import type { Point } from './distance'
-import { apresLeMetier, motsCherches, normaliser, repondAuxMots } from './recherche'
+import { apresLeMetier, motsCherches, normaliser, ouvreLeNom, repondAuxMots } from './recherche'
 import { regionTapee } from './tournures'
 
 /**
@@ -42,12 +42,15 @@ export function chercherPourLeChamp({
   depuis?: Point
   sansDepart: boolean
 }): { communes: CommuneFrance[]; pres: number; procheExacte: boolean; composee: boolean } {
-  // « Brasseries Lyon » (S802) : la commune de ce nom exact, pas ce qui commence
-  // ainsi : « brasserie geor » est un nom de brasserie en train de s'écrire.
-  const lieux = apresLeMetier(motsCherches(texte))
-  if (lieux.length > 0) {
-    const nommees = (toutes ?? proches).filter((c) => lieux.includes(c.sansApostrophe) || lieux.includes(c.forme.slice(1))).map((c) => c.commune)
-    return { communes: nommees.slice(0, 8), pres: nommees.length, procheExacte: nommees.length > 0, composee: false }
+  // « Brasseries Lyon » (S802) : la commune de ce nom, et celles que la liste
+  // montre, dont il est le début en mots entiers (« Aix », S809). Pas moins :
+  // « brasserie geor » est un nom de brasserie en train de s'écrire.
+  const [lieu] = apresLeMetier(motsCherches(texte))
+  if (lieu !== undefined) {
+    const exacte = (c: CommuneIndexee) => c.sansApostrophe === lieu || c.forme.slice(1) === lieu
+    const nommees = (toutes ?? proches).filter((c) => exacte(c) || (!DEBUTS_VAGUES.has(lieu) && (ouvreLeNom(lieu, c.sansApostrophe) || ouvreLeNom(lieu, c.forme.slice(1)))))
+    const communes = [...nommees.filter(exacte), ...nommees.filter((c) => !exacte(c))].map((c) => c.commune)
+    return { communes: communes.slice(0, 8), pres: communes.length, procheExacte: nommees.some(exacte), composee: false }
   }
   const pres = chercherCommunes(proches, texte, 8, sansDepart ? undefined : depuis)
   // « Aix » : Aix-en-Provence avant Aix (19). Seulement avec le fichier

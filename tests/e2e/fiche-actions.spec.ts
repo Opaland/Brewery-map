@@ -188,7 +188,9 @@ test.describe('S646 : deux rangées', () => {
       // Le favori seul : le mot ne change pas, rien d'autre que le bord non plus.
       const favori = await lu()
       expect(favori.map((x) => x.bord)).toEqual(['1px', '3px', '1px', '1px'])
-      expect(favori.map((x) => x.boite)).toEqual(avant.map((x) => x.boite))
+      // À un pixel près : WebKit arrondit 74,5 px d'un côté ou de l'autre ; un bord de 3 px qui pousserait en prendrait deux ou quatre.
+      const ecart = Math.max(...favori.flatMap((x, i) => x.boite.map((v, k) => Math.abs(v - (avant[i]?.boite[k] ?? NaN)))))
+      expect(ecart).toBeLessThanOrEqual(1)
       await page.getByTestId('bouton-visite').click()
       const deux = await lu()
       expect(deux.map((x) => x.bord)).toEqual(['1px', '3px', '3px', '1px'])

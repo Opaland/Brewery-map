@@ -33,7 +33,8 @@ test.describe('à 390 × 844', () => {
     await page.goto(`/#fiche=${encodeURIComponent(avec.n)}`)
     const renvoi = page.getByTestId('renvoi-acces')
     await expect(renvoi).toHaveText('L’entrée et les toilettes, plus bas')
-    expect((await renvoi.boundingBox())?.height).toBeGreaterThanOrEqual(44)
+    // Au centième : Firefox mesure parfois 43,99997 px (S809).
+    expect(Math.round(((await renvoi.boundingBox())?.height ?? 0) * 100) / 100).toBeGreaterThanOrEqual(44)
     // Il vient après l'état du moment : il ne le pousse pas (Hugo).
     expect(await page.getByTestId('fiche-en-bref').evaluate((e) => e.nextElementSibling?.getAttribute('data-testid'))).toBe('renvoi-acces')
     const titre = page.getByTestId('fiche-acces').getByRole('heading')

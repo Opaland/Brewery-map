@@ -87,6 +87,23 @@ async function aLeBonContenu(url, reponse) {
   return [...octets].map((o) => o.toString(16).padStart(2, '0')).join('') === self.__EMPREINTES__[url]
 }
 
+/*
+  La liste d'avant (S809, #642) : si la neuve n'arrive pas, l'ancienne partait
+  avec sa version, et chercher sa commune sans réseau ne donnait plus rien.
+  Gardée sous une autre adresse : la page ne se dit pas prête, redemande la
+  neuve, et reçoit celle-ci tant qu'elle n'arrive pas.
+*/
+const ANCIENNE = '?ancienne'
+
+async function ancienneCopie(href) {
+  for (const nom of (await caches.keys()).filter((n) => n.startsWith(PREFIXE_APP)).reverse()) {
+    const cache = await caches.open(nom)
+    const copie = (await cache.match(href, OPTIONS_MATCH)) ?? (await cache.match(href + ANCIENNE, OPTIONS_MATCH))
+    if (copie) return copie
+  }
+  return undefined
+}
+
 async function garderLesDifferes(cache) {
   for (const url of Object.keys(self.__EMPREINTES__)) {
     const href = new URL(url, self.location.href).href
@@ -96,9 +113,17 @@ async function garderLesDifferes(cache) {
       if (garde && (await aLeBonContenu(url, garde))) trouve = garde
     }
     // Une copie d'un autre contenu sous ce nom de cache (installation refaite).
-    if (!trouve) await cache.delete(href)
+    if (!trouve) {
+      const copie = await ancienneCopie(href)
+      // Appareil plein : la neuve se tente quand même.
+      if (copie) await cache.put(href + ANCIENNE, copie).catch(() => undefined)
+      await cache.delete(href)
+    }
     trouve ??= await fetch(new Request(url, { cache: 'reload' }))
-    if (await aLeBonContenu(url, trouve)) await cache.put(href, trouve)
+    if (await aLeBonContenu(url, trouve)) {
+      await cache.put(href, trouve)
+      await cache.delete(href + ANCIENNE)
+    }
   }
 }
 
@@ -189,7 +214,9 @@ function estDuPrecache(url) {
 async function completer(cache, request, reponse) {
   const url = Object.keys(self.__EMPREINTES__).find((f) => new URL(f, self.location.href).href === request.url)
   if (url === undefined || (await cache.match(request, OPTIONS_MATCH))) return
-  if (await aLeBonContenu(url, reponse)) await cache.put(request, reponse.clone())
+  if (!(await aLeBonContenu(url, reponse))) return
+  await cache.put(request, reponse.clone())
+  await cache.delete(request.url + ANCIENNE)
 }
 
 async function reseauPuisCache(event, request) {
@@ -201,7 +228,7 @@ async function reseauPuisCache(event, request) {
     if (reponse && reponse.ok) await (estDuPrecache(request.url) ? completer(cache, request, reponse) : cache.put(request, reponse.clone())).catch(() => undefined)
     return reponse
   })
-  const garde = await cache.match(request, OPTIONS_MATCH)
+  const garde = (await cache.match(request, OPTIONS_MATCH)) ?? (await cache.match(request.url + ANCIENNE, OPTIONS_MATCH))
   return garde ? reseauOuGarde(event, reseau, garde) : reseau
 }
 

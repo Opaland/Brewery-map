@@ -360,6 +360,8 @@ test.describe('barre décollée (320 × 568, texte à 200 %)', () => {
   // plus haute que l'écran pouvait recevoir le focus nom coupé en haut
   // (revue adverse S319).
   test('retirer un favori en mode « seulement » : le focus va à la ligne voisine, son haut à l’écran', async ({ page }) => {
+    // La suite des fiches change l'ordre des lignes : le bouton d'après n'était plus le même.
+    await attendreSuite(page)
     const noms: string[] = []
     for (const i of [0, 1, 2, 3]) {
       const bouton = page.locator('button.ligne').nth(i)

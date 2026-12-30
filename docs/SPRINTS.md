@@ -4150,7 +4150,10 @@ Choix de Cédric : « Oui, les deux ». Lot `s622-pas-de-vente` : aucune source 
 
 Lot 23-r2 : la Brasserie La 23 (Vallière), « Acheter et consommer sur place » en confiance **faible**, sur son site (invitation à déguster, commande en bouteille). Aucune heure publiée. La persona Cédric a fait baisser la confiance : la section « Où nous trouver » du site ne cite que des points de vente. Son point OpenStreetMap, sous le même nom, est la même brasserie. 991 fiches.
 
-
 ## S808 — « Vous êtes cette brasserie ? » sur toutes les fiches *(30/12, #439)*
 
 Cédric : « Sur toutes, en activité ». Une fiche établie dit, hors du repli, comment la corriger ; « À confirmer » garde ses mots. Le signalement prérempli recopie aussi le site affiché : il y est, ou sa page citée comme source, pour 640 fiches sur 725. L'entrée et les toilettes n'y tiennent pas (4 fiches sur 232).
+
+## S809 — Les restes de la code review du 30/12 *(30/12, #642)*
+
+« Brasseries Aix » propose comme départ les communes que la liste montre ; « brasserie Lyon » et « brasseries Lyon » donnent la même liste, et « Brasserie de la Villette » ne ramène plus Villette-d'Anthon. Dans un département, une recherche qui ne répond qu'ailleurs dit de le quitter. Téléphone couché, la légende se met à côté de la carte. L'ancienne liste des communes sert tant que la neuve n'arrive pas. Sans stockage, un favori s'annonce oublié à la fermeture. Les essais instables de WebKit mesuraient la page pendant son chargement ; l'un cherchait une fiche qui n'existe pas. Premier relevé des pages d'horaires et de contact : 356 lignes sur 373 se lisent, 17 sont à relire.
