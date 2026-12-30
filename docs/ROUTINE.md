@@ -14,7 +14,7 @@ où reprendre.
 | Département en cours | la suivante des autres « à relancer », la plus ancienne d'abord |
 | Essais sur ce département | 0 |
 | Issue du département | aucune ouverte pour les relances sans fiche ; #311 (Jura) attend Cédric |
-| Dernier département terminé | relance de la Corrèze, 19-r2 (29/12, S766) : 1 fiche (Petit Monde) ; avant elle, la Charente-Maritime, 17-r2 (3 fiches ; Garvoul, Brasserie Autrement et Science Infuse « à relancer ») et la Charente, 16-r2 (Big Hop « à relancer ») ; **985 fiches dans 94 départements**, OSM à 518. « À relancer » aussi : Le Van à Bières (Dinozé), dont le site refuse la lecture. Suivante : la Creuse (23), puis la Dordogne (24), puis la Haute-Vienne (87), dans l'ordre des campagnes |
+| Dernier département terminé | relance de la Creuse, 23-r2 (30/12, S807) : 1 fiche (La 23, Vallière) ; avant elle, la Corrèze, 19-r2 (S766), la Charente-Maritime, 17-r2, et la Charente, 16-r2 (Garvoul, Brasserie Autrement, Science Infuse et Big Hop « à relancer ») ; **991 fiches dans 95 départements**, OSM à 516. « À relancer » aussi : Le Van à Bières (Dinozé), dont le site refuse la lecture. Suivante : la Dordogne (24), puis la Haute-Vienne (87), dans l'ordre des campagnes |
 
 **File** : les relances « à relancer », un département par jour, puis
 compléter les fiches existantes (téléphones, horaires, bières).

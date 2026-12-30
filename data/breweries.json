@@ -52312,5 +52312,78 @@
     "verifieLe": "2026-12-30"
    }
   ]
+ },
+ {
+  "id": "23-valliere-brasserie-la-23",
+  "n": "Brasserie La 23",
+  "c": "Vallière",
+  "d": "23",
+  "lat": 45.88482,
+  "lon": 2.05942,
+  "cat": 1,
+  "conf": "faible",
+  "note": "Micro-brasserie à Murat. Une page de son site invite à venir déguster ses bières, et un formulaire permet d'en commander en bouteille. Aucune heure d'accueil publiée, samedi compris : appeler avant de venir.",
+  "addr": "3 Murat, 23120 Vallière",
+  "src": "https://www.brasseriela23.fr/biere-artisanale-gueret-creuse",
+  "coordPrecision": "address",
+  "beers": [
+   {
+    "type": "autre",
+    "libelle": "La 23 Biere Bio Blonde (Farmhouse Ale - Bière de Garde)",
+    "url": "https://untappd.com/b/brasserie-la-23-la-23-biere-bio-blonde/3072881"
+   },
+   {
+    "type": "ipa",
+    "libelle": "La 23 IPA",
+    "url": "https://untappd.com/b/brasserie-la-23-la-23-ipa/2976418"
+   },
+   {
+    "type": "ambree",
+    "libelle": "La 23 Ambrée",
+    "url": "https://untappd.com/b/brasserie-la-23-la-23-ambree/2672233"
+   },
+   {
+    "type": "blanche",
+    "libelle": "La 23 Blanche",
+    "url": "https://untappd.com/b/brasserie-la-23-la-23-blanche/2484586"
+   },
+   {
+    "type": "autre",
+    "libelle": "La 23 Triple (Belgian Tripel)",
+    "url": "https://untappd.com/b/brasserie-la-23-la-23-triple/2976422"
+   },
+   {
+    "type": "autre",
+    "libelle": "Félis Blonde (Farmhouse Ale - Bière de Garde)",
+    "url": "https://untappd.com/b/brasserie-la-23-felis-blonde/420435"
+   },
+   {
+    "type": "autre",
+    "libelle": "Félis Ambrée (Farmhouse Ale - Bière de Garde)",
+    "url": "https://untappd.com/b/brasserie-la-23-felis-ambree/420440"
+   },
+   {
+    "type": "autre",
+    "libelle": "Félis Brune (Farmhouse Ale - Bière de Garde)",
+    "url": "https://untappd.com/b/brasserie-la-23-felis-brune/420441"
+   },
+   {
+    "type": "autre",
+    "libelle": "Félis Triple (Belgian Tripel)",
+    "url": "https://untappd.com/b/brasserie-la-23-felis-triple/1566140"
+   },
+   {
+    "type": "blanche",
+    "libelle": "Félis Blanche Des Batisseurs",
+    "url": "https://untappd.com/b/brasserie-la-23-felis-blanche-des-batisseurs/411987"
+   }
+  ],
+  "verifieLe": "2026-12-30",
+  "contact": {
+   "tel": "06 82 42 91 90",
+   "site": "https://www.brasseriela23.fr/",
+   "source": "https://www.brasseriela23.fr/contact",
+   "verifieLe": "2026-12-30"
+  }
  }
 ]
