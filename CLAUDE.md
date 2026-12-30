@@ -40,8 +40,8 @@ est dans `docs/SPRINTS.md` (un paragraphe par sprint), `CHANGELOG.md`,
 
 **Ce qui attend Cédric**
 
-- Lancer à la main : `grilles-horaires.yml` (17 fiches prêtes),
-  `relecture-ia.yml` (catégories et bières), le mot du mois.
+- Lancer à la main : `relecture-ia.yml` (catégories et bières), le mot du
+  mois.
 - Déclarer le plan du site (`sitemap.xml`) dans la Search Console.
 - Une adresse de contact hors GitHub (#38).
 - Envoyer (ou jeter) le brouillon de courriel pour Projet Amertume ; les trois

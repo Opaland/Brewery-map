@@ -202,7 +202,6 @@ L'étiquette `attend-Cédric` fait foi ; ce tableau dit pourquoi.
 | #38 | Le canal hors GitHub |
 | #58 | Une séance sur un vrai téléphone, avec un vrai lecteur d'écran |
 | #325 | « Plus tard » (Cédric, 30/12) : ne pas reposer |
-| #410 | Le premier lancement de `grilles-horaires.yml` |
 | #391 | « Plus tard » (Cédric, 04/12) |
 
 ## État

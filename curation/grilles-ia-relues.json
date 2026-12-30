@@ -1,0 +1,143 @@
+{
+ "lot": "grilles-ia-relues",
+ "propositions": [
+  {
+   "n": "Brasserie Saint-Clair (La Bressane)",
+   "changements": {
+    "horaires": [
+     {
+      "nature": "vente",
+      "lun": [
+       [
+        "09:00",
+        "12:00"
+       ],
+       [
+        "14:00",
+        "18:00"
+       ]
+      ],
+      "mar": [
+       [
+        "09:00",
+        "12:00"
+       ],
+       [
+        "14:00",
+        "18:00"
+       ]
+      ],
+      "mer": [
+       [
+        "09:00",
+        "12:00"
+       ],
+       [
+        "14:00",
+        "18:00"
+       ]
+      ],
+      "jeu": [
+       [
+        "09:00",
+        "12:00"
+       ],
+       [
+        "14:00",
+        "18:00"
+       ]
+      ],
+      "ven": [
+       [
+        "09:00",
+        "12:00"
+       ],
+       [
+        "14:00",
+        "18:00"
+       ]
+      ],
+      "source": "https://www.ain-tourisme.com/en/offers/brasserie-saint-clair-bieres-la-bressane-montagnat-en-5414435/",
+      "verifieLe": "2026-12-30"
+     }
+    ]
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://www.ain-tourisme.com/en/offers/brasserie-saint-clair-bieres-la-bressane-montagnat-en-5414435/",
+    "https://brasserie-saint-clair.com"
+   ],
+   "extrait": "09:00 - 12:00",
+   "choix": "Règle de Cédric du 21/10. Grille tirée de la note par Claude (PR #651, S402), relue sur la page de l'office."
+  },
+  {
+   "n": "L'Écume du Guiers",
+   "changements": {
+    "horaires": [
+     {
+      "nature": "vente",
+      "lun": [
+       [
+        "09:00",
+        "12:00"
+       ],
+       [
+        "14:00",
+        "18:00"
+       ]
+      ],
+      "mar": [
+       [
+        "09:00",
+        "12:00"
+       ],
+       [
+        "14:00",
+        "18:00"
+       ]
+      ],
+      "mer": [
+       [
+        "09:00",
+        "12:00"
+       ],
+       [
+        "14:00",
+        "18:00"
+       ]
+      ],
+      "jeu": [
+       [
+        "09:00",
+        "12:00"
+       ],
+       [
+        "14:00",
+        "18:00"
+       ]
+      ],
+      "ven": [
+       [
+        "09:00",
+        "12:00"
+       ],
+       [
+        "14:00",
+        "18:00"
+       ]
+      ],
+      "source": "https://carte.ccvalguiers.fr/fr/producteurs/micro-brasserie-lecume-du-guiers",
+      "verifieLe": "2026-12-30"
+     }
+    ]
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://carte.ccvalguiers.fr/fr/producteurs/micro-brasserie-lecume-du-guiers",
+    "https://www.lac-aiguebelette.com/sit/micro-brasserie-lecume-du-guiers-5117234/"
+   ],
+   "extrait": "Toute l'année du lundi au vendredi de 9h à 12h et de 14h à 18h.",
+   "choix": "Règle de Cédric du 21/10. Grille tirée de la note par Claude (PR #651, S402), relue sur la page de la communauté de communes, valable toute l'année, et sur celle de l'office, qui la date de 2026."
+  }
+ ]
+}
