@@ -81,6 +81,10 @@ for (const langue of ['fr', 'en'] as const) {
         await avecTuiles(page)
         await page.goto('/')
         await versLaCarte(page)
+        // `versLaCarte` défile de 8 px si elle voit encore la place de la carte (vu en CI le 30/12).
+        await page.evaluate(() => {
+          window.scrollTo({ top: 0, behavior: 'instant' })
+        })
         await context.setOffline(true)
         await expect(page.getByTestId('hors-ligne')).toBeVisible()
         const etat = () =>

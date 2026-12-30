@@ -1,4 +1,5 @@
 import type { Page } from '@playwright/test'
+import { attendreGarde } from './garde'
 import { expect, test } from './position'
 import { attendreSuite, fermerLaListe, ouvrirFiltres, ouvrirGardes, sansTuiles } from './reseau'
 
@@ -247,6 +248,8 @@ for (const [dep, type, reste] of [
     await attendreSuite(page)
     await ouvrirFiltres(page)
     await page.getByTestId('type').selectOption(type)
+    // Recharger juste après le choix pouvait partir avant son écriture (vu en CI le 30/12).
+    await attendreGarde(page, { type })
     await page.goto(`/?dep=${dep}`)
     await attendreSuite(page)
     await expect(page.locator('button.ligne').first()).toBeVisible()
