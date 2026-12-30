@@ -62,8 +62,7 @@ dans `docs/DONNEES.md`.
 - **Preuves** : toute source écrite dans la fiche (`src`, `contact.source`,
   `horaires[].source`) est une de tes `sources`, et toute date écrite est la
   `verifieLe` de la proposition ; l'outil refuse sinon. Ne propose ni `n`,
-  ni `c`, ni `d`, ni coordonnées, ni `km`, ni `verifieLe` dans
-  `changements`.
+  ni `c`, ni `d`, ni coordonnées, ni `verifieLe` dans `changements`.
 - **Fermée, introuvable, contradictoire** : propose seulement ce qui est lu
   (une `note` qui le dit, avec la source), sans changer la catégorie sur une
   impression.

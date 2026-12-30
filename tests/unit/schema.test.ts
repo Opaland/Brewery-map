@@ -55,6 +55,11 @@ describe('le schéma d’une brasserie', () => {
     expect(erreursDe({ ...valide, horaires: 'sam 15h' })).not.toEqual([])
   })
 
+  it('S799 (#622) : refuse `km`, que les fiches ne portent plus', () => {
+    expect(erreursDe(valide)).toEqual([])
+    expect(erreursDe({ ...valide, km: 5.3 })).not.toEqual([])
+  })
+
   it('refuse une catégorie hors des cinq', () => {
     expect(erreursDe({ ...valide, cat: 5 })).not.toEqual([])
   })

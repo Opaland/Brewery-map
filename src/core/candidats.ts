@@ -1,7 +1,6 @@
 import { z } from './zod'
 import { ajoutSchema, type Ajout, type Lot } from './curation'
 import { classerCandidats, coeurDuNom, type CandidatClasse, type CandidatOsm } from './decouverte'
-import { BRIGNAIS, distanceKm } from './distance'
 import { normaliser } from './recherche'
 import type { Brasserie } from './schema'
 import { departementDuCodePostal } from './code-postal'
@@ -399,7 +398,6 @@ export function ajoutDeLecture(
     d: dep,
     lat: pos.lat,
     lon: pos.lon,
-    km: Math.round(distanceKm(BRIGNAIS, pos) * 10) / 10,
     cat: l.cat,
     conf: l.conf,
     note: l.note,

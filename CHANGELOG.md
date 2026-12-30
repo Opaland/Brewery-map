@@ -14,6 +14,14 @@ Demande de Cédric du 26/12 : quatre rubriques, et l'application à part du mote
 
 Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/SPRINTS.md`.
 
+## 2026-12-30
+
+### Moteur
+
+#### Nouveauté technical enabler
+
+- S799 : le champ `km`, une distance que rien ne lisait, quitte les fiches (#622).
+
 ## 2026-12-29
 
 ### Application

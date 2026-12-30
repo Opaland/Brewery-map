@@ -47,6 +47,12 @@ describe('la garde de data/ (S230)', () => {
     expect(verifierDonnees(BASE, [], BASE).ok).toBe(true)
   })
 
+  it('S799 : le fichier du 15/10 porte `km`, le fichier actuel non ; un `km` revenu est refusé', () => {
+    const avecKm = JSON.stringify(FICHES.map((b) => ({ ...b, km: 6 })))
+    expect(verifierDonnees(avecKm, [], BASE)).toEqual({ ok: true })
+    expect(verifierDonnees(avecKm, [], avecKm).ok).toBe(false)
+  })
+
   it('un fichier de base qui ne passe pas le schéma est refusé (mutation S239)', () => {
     const r = verifierDonnees('[{"n":""}]', [], '[]')
     expect(r).toEqual({ ok: false, erreurs: ['le fichier de base ne passe pas le schéma'] })

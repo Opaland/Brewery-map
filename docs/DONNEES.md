@@ -149,8 +149,9 @@ fiche (`appliquerLot`, `src/core/curation.ts`).
 
 ## Distance (`km`)
 
-Présente dans le fichier, **jamais lue** : l'application calcule la sienne
-(décision de Cédric, 15/10 ; BACKLOG D6).
+**Retirée des fiches** (S799, Cédric le 30/12 : « Oui, le retirer ») :
+l'application calcule la sienne (décision du 15/10). Le fichier du 15/10 et
+les lots d'avant la portent encore ; elle s'ôte à leur lecture (`sansKm`).
 
 ## Fermeture datée (S558)
 

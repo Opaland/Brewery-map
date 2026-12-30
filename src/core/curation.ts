@@ -3,7 +3,7 @@ import { estUnObjetOsm } from './position-osm'
 import { normaliser } from './recherche'
 import { z } from './zod'
 import { CATEGORIES, ORDRE_CATEGORIES } from './categories'
-import { BRIGNAIS, distanceKm, kmFr, type Point } from './distance'
+import { distanceKm, kmFr, type Point } from './distance'
 import { formaterCreneaux } from './horaires'
 import { adresseDeRue } from './fiche'
 import { departementDuCodePostal } from './code-postal'
@@ -46,7 +46,6 @@ function demenagementCoherent(c: { c?: string | undefined; d?: string | undefine
  * - la commune `c` et le département `d` seuls : un déménagement (S322,
  *   Cédric le 20/10) les change ensemble, avec l'adresse et une position
  *   entière dans la nouvelle commune (à l'adresse, ou à son centre IGN) ;
- * - `km` : recalculé depuis Brignais quand la position change (S52) ;
  * - une coordonnée seule : la position (`lat`, `lon`, `coordPrecision`) se
  *   propose entière, jamais vers un point communal d'origine (S52, Cédric le
  *   17/10 : « la localisation ne correspond pas à l'adresse sur la carte ») ;
@@ -54,7 +53,7 @@ function demenagementCoherent(c: { c?: string | undefined; d?: string | undefine
  *   part affichait une date dans le diff et en écrivait une autre.
  */
 const changementsSchema = brasserieObjetSchema
-  .omit({ n: true, km: true, verifieLe: true })
+  .omit({ n: true, verifieLe: true })
   .partial()
   .refine((c) => Object.keys(c).length > 0, { error: 'une proposition change au moins un champ' })
   .refine(
@@ -97,13 +96,23 @@ export const propositionSchema = z
   .strict()
 
 /**
+ * Une fiche sans son `km` (S799, #622). Le fichier du 15/10 et les fiches
+ * nouvelles des lots écrits avant le 30/12 en portent un ; leur empreinte est
+ * fixée, on ne les réécrit donc pas : le champ s'ôte à la lecture.
+ */
+export function sansKm(fiche: unknown): unknown {
+  if (typeof fiche !== 'object' || fiche === null || Array.isArray(fiche)) return fiche
+  return Object.fromEntries(Object.entries(fiche).filter(([cle]) => cle !== 'km'))
+}
+
+/**
  * Une fiche nouvelle (S14, découverte) : entière, valide au schéma une fois
  * datée de `verifieLe`, avec ses sources et l'extrait lu. Elle n'entre dans
  * `data/` qu'acceptée, comme une proposition, et se numérote après elles.
  */
 export const ajoutSchema = z
   .object({
-    fiche: brasserieObjetSchema.omit({ verifieLe: true }),
+    fiche: z.preprocess(sansKm, brasserieObjetSchema.omit({ verifieLe: true })),
     verifieLe: z.iso.date(),
     sources: z.array(lienSchema).min(1),
     extrait: z.string().trim().min(1),
@@ -358,10 +367,7 @@ export function appliquerLot(
     const p = parNom.get(b.n)
     if (p === undefined) return b
     const dateeFiche = Object.keys(p.changements).some((c) => !DATES_PROPRES.has(c))
-    const { lat, lon } = p.changements
-    // `km` suit la position : arrondi au dixième, comme les lignes fournies.
-    const km = lat === undefined || lon === undefined ? {} : { km: Math.round(distanceKm(BRIGNAIS, { lat, lon }) * 10) / 10 }
-    return { ...b, ...p.changements, ...km, ...(dateeFiche ? { verifieLe: p.verifieLe } : {}) }
+    return { ...b, ...p.changements, ...(dateeFiche ? { verifieLe: p.verifieLe } : {}) }
   })
   // Les ajouts acceptés vont en fin de fichier : aucune ligne existante ne bouge.
   // Dès que le fichier porte des `id` (S492), une fiche qui entre reçoit le
@@ -575,13 +581,12 @@ export function lotSuivant(
  * change que les lignes acceptées, et le diff Git reste lisible. Vérifié sur
  * le fichier réel par `tests/unit/curation.test.ts`.
  */
-const FLOTTANTS = new Set(['lat', 'lon', 'km'])
+const FLOTTANTS = new Set(['lat', 'lon'])
 const MARQUE = '\u0000flottant:'
 
 export function formaterDonnees(brasseries: readonly Brasserie[]): string {
   // Le fichier a été écrit en Python : un flottant entier s'y lit « 6.0 »,
-  // que JSON.stringify écrirait « 6 » (vu au premier essai du test, ligne
-  // « km »). Ces champs gardent donc leur « .0 ».
+  // que JSON.stringify écrirait « 6 » (vu au premier essai du test). Ces champs gardent donc leur « .0 ».
   // L'ordre des champs est celui du schéma, comme à la relecture du fichier :
   // sinon deux accords appliqués en mémoire et les mêmes appliqués un par un
   // (fichier relu entre les deux) donnaient deux textes, et la garde refusait

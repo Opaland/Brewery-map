@@ -4109,3 +4109,7 @@ Cédric : « Oui, une ligne avec un lien ». Chaque page de brasserie et de dép
 ## S798 — La raison d'un « À confirmer » sur deux lignes *(29/12, #622)*
 
 Cédric : « Oui, deux lignes ». Mesuré autour de Brignais à 412 px : 6 raisons coupées sur 22, contre 22 sur 22 ; une ligne « À confirmer » passe de 132 à 153 px en moyenne. À 320 px et 200 % de texte, les 22 restent coupées, mais disent plus qu'un mot.
+
+## S799 — Le champ `km` quitte les fiches *(30/12, #622)*
+
+Cédric : « Oui, le retirer ». Rien ne lisait cette distance depuis Brignais. Le fichier du 15/10 et les lots d'avant la portent encore, leur empreinte étant fixée : elle s'ôte à leur lecture (`sansKm`), et la garde rejoue les accords jusqu'au fichier d'aujourd'hui, à l'octet près.

@@ -1,5 +1,5 @@
 import { z } from './zod'
-import { appliquerLot, formaterDonnees, lireLot, type Lot } from './curation'
+import { appliquerLot, formaterDonnees, lireLot, sansKm, type Lot } from './curation'
 import { validerBrasseries } from './schema'
 
 /**
@@ -111,7 +111,9 @@ export function verifierDonnees(
   accords: readonly AccordLu[],
   actuel: string,
 ): { ok: true } | { ok: false; erreurs: string[] } {
-  const v = validerBrasseries(JSON.parse(base))
+  // `km` a quitté les fiches (S799) ; le fichier du 15/10 le porte encore.
+  const brut: unknown = JSON.parse(base)
+  const v = validerBrasseries(Array.isArray(brut) ? brut.map(sansKm) : brut)
   if (!v.ok) return { ok: false, erreurs: ['le fichier de base ne passe pas le schéma'] }
   let fiches = v.brasseries
   const erreurs: string[] = []

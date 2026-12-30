@@ -15,9 +15,9 @@ const radians = (degres: number) => (degres * Math.PI) / 180
 /**
  * Distance à vol d'oiseau (grand cercle), calculée dans le navigateur.
  *
- * Elle remplace le champ `km` du fichier (décision de Cédric, 15/10) : `km`
- * ne vaut que depuis Brignais, et deux lignes s'écartaient de plus de 2 km du
- * calcul (BACKLOG D6). Aucune requête réseau : la position ne sort pas.
+ * Elle a remplacé le champ `km` du fichier (décision de Cédric, 15/10), qui
+ * ne valait que depuis Brignais et dont deux lignes s'écartaient de plus de
+ * 2 km du calcul (BACKLOG D6) ; il a quitté les fiches en S799. Aucune requête réseau : la position ne sort pas.
  */
 export function distanceKm(a: Point, b: Point): number {
   const dLat = radians(b.lat - a.lat)

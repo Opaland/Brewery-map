@@ -1,4 +1,4 @@
-import { BRIGNAIS, distanceKm } from './distance'
+import { distanceKm } from './distance'
 import { normaliser } from './recherche'
 import type { Brasserie } from './schema'
 import { departementDuCodePostal } from './code-postal'
@@ -202,8 +202,7 @@ export function classerCandidats(
 /**
  * La fiche proposée pour un candidat : « À confirmer » (OSM dit qu'une
  * brasserie existe, pas ce qu'on peut y faire), la raison dans la note, le
- * point OSM (`osm` : ni adresse vérifiée, ni centre de commune). `km` depuis
- * Brignais, au dixième comme le fichier.
+ * point OSM (`osm` : ni adresse vérifiée, ni centre de commune).
  */
 export function ajoutDepuisOsm(c: CandidatOsm): Brasserie {
   return {
@@ -212,7 +211,6 @@ export function ajoutDepuisOsm(c: CandidatOsm): Brasserie {
     d: c.departement,
     lat: c.lat,
     lon: c.lon,
-    km: Math.round(distanceKm(BRIGNAIS, c) * 10) / 10,
     cat: 0,
     conf: '',
     note: 'Repérée sur OpenStreetMap (carte collaborative) comme brasserie ; rien d’autre n’est vérifié : ni la vente, ni l’accueil, ni si elle est encore en activité.',

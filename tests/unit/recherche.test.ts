@@ -60,9 +60,8 @@ describe('rechercher', () => {
     expect(noms).toEqual(['Caribrew', "Bulles d'Orge", 'La Beer Fabrique', 'Tom & Co'])
   })
 
-  it('calcule la distance depuis l’origine, sans lire le champ km', () => {
-    const faux = TOUTES.map((b) => ({ ...b, km: 999 }))
-    const premier = rechercher(faux, base)[0]
+  it('calcule la distance depuis l’origine, à vol d’oiseau', () => {
+    const premier = rechercher(TOUTES, base)[0]
     // Caribrew, référence Python (haversine, R = 6371 km) : 5,339 km.
     expect(premier.distanceKm).toBeCloseTo(5.339, 2)
   })

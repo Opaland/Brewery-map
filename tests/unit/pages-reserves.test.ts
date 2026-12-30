@@ -13,7 +13,7 @@ import { lienSignalement, mentionSignalement, SANS_COMPTE, SUITE_SIGNALEMENT } f
 
 /** S791 (#604) : la page d'une brasserie dit les mêmes réserves que la fiche. */
 const fiche = (plus: Partial<Brasserie> = {}): Brasserie => ({
-  id: '29-quimper-essai', n: 'Essai', c: 'Quimper', d: '29', lat: 47.991, lon: -4.123, km: 612, cat: 1, conf: 'solide', note: 'Bar et boutique.',
+  id: '29-quimper-essai', n: 'Essai', c: 'Quimper', d: '29', lat: 47.991, lon: -4.123, cat: 1, conf: 'solide', note: 'Bar et boutique.',
   addr: '3 rue du Port, 29000 Quimper', src: 'https://www.exemple.fr/venir', coordPrecision: 'address', beers: [], verifieLe: '2026-12-01', ...plus,
 })
 const page = (plus: Partial<Brasserie> = {}) => pageDeBrasserie(fiche(plus), 'x')
