@@ -1451,6 +1451,12 @@
    "entree": "plain-pied",
    "source": "https://acceslibre.beta.gouv.fr/app/69-lachassagne/a/cafeteria/erp/domaine-du-manchot/",
    "verifieLe": "2026-12-27"
+  },
+  "visite": {
+   "possible": "sur-reservation",
+   "extrait": "votre brasseur peut également vous proposer des visites de la brasserie, sur demande.",
+   "source": "https://www.domainedumanchot.com/la-brasserie/",
+   "verifieLe": "2026-12-30"
   }
  },
  {
@@ -1539,6 +1545,12 @@
    "site": "https://hoodo.fr/",
    "source": "https://hoodo.fr/contact/",
    "verifieLe": "2026-12-27"
+  },
+  "visite": {
+   "possible": "sur-reservation",
+   "extrait": "Vous pouvez désormais visiter la brasserie ainsi que son Chai à barriques sur RDV",
+   "source": "https://hoodo.fr/qui-sommes-nous/",
+   "verifieLe": "2026-12-30"
   }
  },
  {
@@ -2593,6 +2605,12 @@
    "site": "https://www.brasseriedupilat.com/",
    "source": "https://www.brasseriedupilat.com/horaires-visites/",
    "verifieLe": "2026-10-19"
+  },
+  "visite": {
+   "possible": "oui",
+   "extrait": "VISITES COMMENTÉES à 17h les jours d’ouverture",
+   "source": "https://www.brasseriedupilat.com/horaires-visites/",
+   "verifieLe": "2026-12-30"
   }
  },
  {
@@ -4379,6 +4397,12 @@
    "entree": "plain-pied",
    "source": "https://acceslibre.beta.gouv.fr/app/38-saint-geoire-en-valdaine/a/cafeteria/erp/brasserie-artisanale-du-val-dainan-la-dauphine/",
    "verifieLe": "2026-12-27"
+  },
+  "visite": {
+   "possible": "oui",
+   "extrait": "Visite gratuite : samedi à 15 h",
+   "source": "https://www.la-dauphine.fr/la-brasserie/",
+   "verifieLe": "2026-12-30"
   }
  },
  {
@@ -10107,6 +10131,12 @@
    "entree": "plain-pied",
    "source": "https://acceslibre.beta.gouv.fr/app/29-carhaix-plouguer/a/cafeteria/erp/coreff/",
    "verifieLe": "2026-12-27"
+  },
+  "visite": {
+   "possible": "sur-reservation",
+   "extrait": "Visites toute l’année sur RDV",
+   "source": "https://www.brasserie-coreff.com/la-brasserie/elle-se-boit-et-elle-se-visite/",
+   "verifieLe": "2026-12-30"
   }
  },
  {
@@ -14885,6 +14915,12 @@
    "site": "https://brasserie-ladeviation.fr/",
    "source": "https://brasserie-ladeviation.fr/",
    "verifieLe": "2026-12-27"
+  },
+  "visite": {
+   "possible": "oui",
+   "extrait": "VISITE ET DÉGUSTATION TOUS LES VENDREDIS SOIRS",
+   "source": "https://brasserie-ladeviation.fr",
+   "verifieLe": "2026-12-30"
   }
  },
  {
@@ -18248,7 +18284,13 @@
     "source": "https://www.beerberry.fr/",
     "verifieLe": "2026-10-21"
    }
-  ]
+  ],
+  "visite": {
+   "possible": "sur-reservation",
+   "extrait": "ouvert au public lors de visites organisées sur rendez-vous",
+   "source": "https://www.beerberry.fr/",
+   "verifieLe": "2026-12-30"
+  }
  },
  {
   "id": "28-sours-brasserie-de-chandres-l-eurelienne",
@@ -18741,6 +18783,12 @@
    "entree": "plain-pied",
    "source": "https://acceslibre.beta.gouv.fr/app/03-mazerier/a/cafeteria/erp/la-brasserie-du-jugement-dernier/",
    "verifieLe": "2026-12-27"
+  },
+  "visite": {
+   "possible": "sur-reservation",
+   "extrait": "Visite commentée gratuite de la brasserie, le mercredi à 17h (durée 30 minutes) sur réservation par sms (places limitées).",
+   "source": "https://jugementdernier.beer/",
+   "verifieLe": "2026-12-30"
   }
  },
  {
@@ -29398,6 +29446,12 @@
    "entree": "plain-pied",
    "source": "https://acceslibre.beta.gouv.fr/app/59-saint-amand-les-eaux/a/cafeteria/erp/brasserie-des-sources/",
    "verifieLe": "2026-12-27"
+  },
+  "visite": {
+   "possible": "non",
+   "extrait": "la brasserie ne se visite pas pour le moment, il s’agit uniquement d’un site de production.",
+   "source": "https://brasseriedessources.fr",
+   "verifieLe": "2026-12-30"
   }
  },
  {
@@ -29543,7 +29597,13 @@
     "source": "https://www.brasserie-du-pave.fr",
     "verifieLe": "2026-12-27"
    }
-  ]
+  ],
+  "visite": {
+   "possible": "sur-reservation",
+   "extrait": "Des visites sont organisées les samedis matin sur rendez-vous.",
+   "source": "https://www.brasserie-du-pave.fr",
+   "verifieLe": "2026-12-30"
+  }
  },
  {
   "id": "59-lille-celestin-la-micro-brasserie-du-vieux-lille",
@@ -31269,7 +31329,13 @@
     "source": "https://www.brasserienemeto.fr/boutique",
     "verifieLe": "2026-12-27"
    }
-  ]
+  ],
+  "visite": {
+   "possible": "oui",
+   "extrait": "Les samedi d'ouverture, une visite gratuite d'une heure est organisée à 15H30 (sauf en décembre).",
+   "source": "https://www.brasserienemeto.fr/boutique",
+   "verifieLe": "2026-12-30"
+  }
  },
  {
   "id": "93-pantin-brasserie-gallia",
@@ -39217,6 +39283,12 @@
    "site": "https://brasseriedesanges.com/",
    "source": "https://brasseriedesanges.com/",
    "verifieLe": "2026-11-06"
+  },
+  "visite": {
+   "possible": "sur-reservation",
+   "extrait": "Les visites se font sur rendez-vous",
+   "source": "https://brasseriedesanges.com/",
+   "verifieLe": "2026-12-30"
   }
  },
  {
@@ -39627,7 +39699,13 @@
     "source": "https://leperelamer.fr/",
     "verifieLe": "2026-11-06"
    }
-  ]
+  ],
+  "visite": {
+   "possible": "sur-reservation",
+   "extrait": "Visite de la brasserie sur rendez-vous",
+   "source": "https://leperelamer.fr/",
+   "verifieLe": "2026-12-30"
+  }
  },
  {
   "id": "24-limeuil-la-lutine-de-limeuil",
@@ -39943,7 +40021,13 @@
     "source": "https://www.plumepi.com/",
     "verifieLe": "2026-11-06"
    }
-  ]
+  ],
+  "visite": {
+   "possible": "sur-reservation",
+   "extrait": "Visites sur rendez-vous.",
+   "source": "https://www.plumepi.com/",
+   "verifieLe": "2026-12-30"
+  }
  },
  {
   "id": "87-razes-brasserie-artisanale-lemovice",
@@ -41163,6 +41247,12 @@
    "toilettes": "adaptees",
    "source": "https://acceslibre.beta.gouv.fr/app/40-seignosse/a/cafeteria/erp/rosny-beer/",
    "verifieLe": "2026-12-27"
+  },
+  "visite": {
+   "possible": "sur-reservation",
+   "extrait": "Visites sur réservation, boutique ouverte du lundi au vendredi.",
+   "source": "https://www.rosny-beer.com/visite-brasserie-seignosse-landes",
+   "verifieLe": "2026-12-30"
   }
  },
  {
@@ -42027,6 +42117,12 @@
    "toilettes": "adaptees",
    "source": "https://acceslibre.beta.gouv.fr/app/64-estialescq/a/cafeteria/erp/brasserie-de-larrec/",
    "verifieLe": "2026-12-27"
+  },
+  "visite": {
+   "possible": "sur-reservation",
+   "extrait": "Visites de la brasserie et de la houblonnière sur rendez-vous.",
+   "source": "https://brasseriedelarrec.fr",
+   "verifieLe": "2026-12-30"
   }
  },
  {
@@ -42435,6 +42531,12 @@
    "site": "https://www.la-moujasse.fr",
    "source": "https://www.la-moujasse.fr",
    "verifieLe": "2026-11-11"
+  },
+  "visite": {
+   "possible": "sur-reservation",
+   "extrait": "Nous produisons nos bières toutes les 3 semaines, le week-end. Des visites sont organisées sur RDV à ces moments-là.",
+   "source": "https://www.la-moujasse.fr",
+   "verifieLe": "2026-12-30"
   }
  },
  {
@@ -43384,7 +43486,13 @@
     "source": "https://brasseursdelacite.com/contact",
     "verifieLe": "2026-11-12"
    }
-  ]
+  ],
+  "visite": {
+   "possible": "sur-reservation",
+   "extrait": "Les visites de l’atelier & dégustations se font exclusivement sur rendez-vous.",
+   "source": "https://brasseursdelacite.com/contact",
+   "verifieLe": "2026-12-30"
+  }
  },
  {
   "id": "11-gruissan-brasserie-la-mer-a-boire",
@@ -44941,6 +45049,12 @@
    "site": "https://www.brasserieborgne.fr/",
    "source": "https://www.brasserieborgne.fr/",
    "verifieLe": "2026-11-16"
+  },
+  "visite": {
+   "possible": "sur-reservation",
+   "extrait": "Les visites, la vente directe et les dégustations sont possibles sur rendez-vous.",
+   "source": "https://www.brasserieborgne.fr/",
+   "verifieLe": "2026-12-30"
   }
  },
  {
@@ -48590,7 +48704,13 @@
     "source": "https://lesbrasseursdeladour.fr",
     "verifieLe": "2026-11-23"
    }
-  ]
+  ],
+  "visite": {
+   "possible": "non",
+   "extrait": "Nous ne faisons pas de visite",
+   "source": "https://lesbrasseursdeladour.fr",
+   "verifieLe": "2026-12-30"
+  }
  },
  {
   "id": "66-ceret-cap-d-ona",
@@ -50753,7 +50873,13 @@
     "source": "http://www.st-rieul.com/",
     "verifieLe": "2026-12-27"
    }
-  ]
+  ],
+  "visite": {
+   "possible": "non",
+   "extrait": "Nous ne proposons cependant pas de visites.",
+   "source": "http://www.st-rieul.com/",
+   "verifieLe": "2026-12-30"
+  }
  },
  {
   "id": "08-signy-l-abbaye-signy-biere-d-abbaye",
@@ -50819,7 +50945,13 @@
     "source": "https://signy.fr/visites/",
     "verifieLe": "2026-12-15"
    }
-  ]
+  ],
+  "visite": {
+   "possible": "sur-reservation",
+   "extrait": "Visite guidée avec dégustation (sur rendez-vous)",
+   "source": "https://signy.fr/visites/",
+   "verifieLe": "2026-12-30"
+  }
  },
  {
   "id": "08-bergnicourt-la-margoulette",

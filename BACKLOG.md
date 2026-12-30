@@ -222,9 +222,6 @@ chacun demande une décision ou une vérification de source.
 | D5 | Aucun type de bière renseigné. | `beers` vide : 166/166 | S5 ; le filtre par type sera vide avant (ordre de coupe n° 2) |
 | D6 | `km` diffère de plus de 2 km de la distance à vol d'oiseau depuis Brignais pour deux lignes. | Brasserie Solstice 93 (calculé 96,2) ; Brasserie Kiltin' 93 (calculé 90,0) | **Tranché le 15/10** : l'application calcule ses distances (`core/distance.ts`) ; `km` a quitté les fiches le 30/12 (S799, Cédric : « Oui, le retirer »). |
 | D7 | Deux brasseries partagent exactement les mêmes coordonnées. | Le Brass'in et Single Track (même adresse, la note l'explique) | **Tranché le 15/10** : marqueurs groupés ; ces deux-là restent un groupe « 2 » à tout zoom (test e2e). |
-| D9 | Catégorie 1 contredite par sa propre justification. | Val d'Ainan (« la FAQ dit pas de vente sur place »), L'Etincelle (« pas de licence pour servir de l'alcool au verre »), Bière bio des Monts d'Or (« fermée d'octobre à mai ») — revue métier S3 | **S12, en priorité** : vérification, proposition à Cédric |
-| D10 | Justifications datées, non rafraîchies. | Brasserie du Dauphiné (« période 2024-2025 »), Ninkasi Fabriques (« Horaires 2024 ») | curation (S12 et suivants) |
-| D8 | Une source est une page d'accueil générique avec une vente « déduite ». | Ninkasi Brignais (`https://www.ninkasi.fr/`, conf faible) | S5 |
 
 D8 à D10 sont suivis dans #44.
 
@@ -422,8 +419,6 @@ D8 à D10 sont suivis dans #44.
 
 - **Règles jumelles relevées par `chasseur-de-jumeaux` (S285, 18/10)** :
   - ~~**Les chiffres du README et de `docs/MARKETING.md`**~~ : tenus par `tests/unit/chiffres-ecrits.test.ts` depuis S305.
-  - **Les couleurs de `docs/DESIGN.md`** contre `src/index.css`, le
-    manifeste et `index.html` : identiques le 18/10, tenues par rien.
   - **« plus de 1 Mo »** écrit en dur (`src/core/sauvegarde.ts`, `en.ts`)
     contre `TAILLE_MAX` : d'accord, tenu par rien.
 
@@ -563,6 +558,7 @@ Suivis dans #250 (WebKit) et #595.
 
 - **Fiches d'Auvergne-Rhône-Alpes embarquées dans le premier écran** (S294) : la première visite ne les montre plus. À retirer ou à garder pour qui revient à Lyon ; les textes « Chargement des fiches des autres régions… » en dépendent. Mesure : `docs/PREMIER-ECRAN.md`, S488.
 - **La recherche d'un lieu ne lit pas les quartiers** (hors périmètre de S622 ; les codes postaux et les régions se lisent depuis S773).
+- **« à Lyon » manque des brasseries** (hors périmètre de S622) : sans numéro de département, le « à » doit se lire dans le nom ou la commune. Mesuré le 30/12 : « Lyon » trouve les 7 fiches de commune « Lyon… », « à Lyon » 5.
 - **Un mot trop large sans départ** (Marie) : « Brasserie » rend 849 lignes par ordre alphabétique, sans inviter à choisir un départ.
 - À 320 px, une recherche sans départ laisse le bloc « Par où commencer ? » au-dessus de la liste : seule la barre du compte se voit (Marie).
 - **Le lendemain, un département parcouru est oublié** : l'écran redevient « Par où commencer ? » (Marie).

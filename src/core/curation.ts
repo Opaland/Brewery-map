@@ -130,7 +130,7 @@ export const ajoutSchema = z
   })
   // Même règle que pour une proposition (S261) : le contact cite une page lue, ce jour-là.
   .superRefine((a, ctx) => {
-    for (const message of blocsMalPrisDesSources(blocsDates(a.fiche.contact, a.fiche.horaires, a.fiche.acces, a.fiche.cuisine), a.sources, a.verifieLe)) {
+    for (const message of blocsMalPrisDesSources(blocsDates(a.fiche), a.sources, a.verifieLe)) {
       ctx.addIssue({ code: 'custom', message })
     }
   })
@@ -155,7 +155,7 @@ export function estUneRequeteDeCommune(url: string): boolean {
 function preuvesCoherentes(p: Proposition): string[] {
   const erreurs: string[] = []
   const lues = new Set(p.sources)
-  const { src, contact, horaires, acces, cuisine } = p.changements
+  const { src } = p.changements
     if (src !== undefined && src !== '' && !lues.has(src)) erreurs.push('src n’est pas une des sources lues')
   // Une position « à l'adresse » vient du géocodeur de l'IGN (S52) : sa
   // requête est une des sources, pour que la position se rejoue.
@@ -170,14 +170,16 @@ function preuvesCoherentes(p: Proposition): string[] {
   if (p.changements.coordPrecision === 'osm' && !(p.sources.length === 1 && p.sources.every(estUnObjetOsm))) {
     erreurs.push('une position « osm » a pour seule source son objet sur l’API d’OpenStreetMap (urlObjetOsm)')
   }
-  erreurs.push(...blocsMalPrisDesSources(blocsDates(contact, horaires, acces, cuisine), p.sources, p.verifieLe))
+  erreurs.push(...blocsMalPrisDesSources(blocsDates(p.changements), p.sources, p.verifieLe))
   return erreurs
 }
 
 type BlocDate = { source: string; verifieLe: string }
 
-function blocsDates(contact: BlocDate | undefined, horaires: readonly BlocDate[] | undefined, acces: BlocDate | undefined, cuisine: BlocDate | undefined): { nom: string; b: BlocDate }[] {
-  return [...(contact === undefined ? [] : [{ nom: 'contact', b: contact }]), ...(horaires ?? []).map((b, i) => ({ nom: `horaires.${String(i)}`, b })), ...(acces === undefined ? [] : [{ nom: 'acces', b: acces }]), ...(cuisine === undefined ? [] : [{ nom: 'cuisine', b: cuisine }])]
+const BLOCS_SEULS = ['contact', 'acces', 'cuisine', 'visite'] as const
+
+function blocsDates(o: { [cle in (typeof BLOCS_SEULS)[number]]?: BlocDate | undefined } & { horaires?: readonly BlocDate[] | undefined }): { nom: string; b: BlocDate }[] {
+  return [...BLOCS_SEULS.flatMap((nom) => (o[nom] === undefined ? [] : [{ nom, b: o[nom] }])), ...(o.horaires ?? []).map((b, i) => ({ nom: `horaires.${String(i)}`, b }))]
 }
 
 /**
@@ -294,7 +296,7 @@ export function lireLot(
  * Revue métier S11 : un téléphone ajouté faisait lire « vérifiée le 16/10 »
  * sur une catégorie que personne n'avait revue.
  */
-const DATES_PROPRES = new Set(['contact', 'horaires', 'acces', 'cuisine', 'lat', 'lon', 'coordPrecision', 'id'])
+const DATES_PROPRES = new Set(['contact', 'horaires', 'acces', 'cuisine', 'visite', 'lat', 'lon', 'coordPrecision', 'id'])
 
 /**
  * Le fichier qui résulterait des propositions acceptées (numérotées à partir

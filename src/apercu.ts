@@ -7,6 +7,7 @@ import type { Brasserie } from './core/schema'
 import { EnBref } from './EnBref'
 import { CeQuiManque, Provenance } from './Fiche'
 import { Horaires } from './Horaires'
+import { Visite } from './Visite'
 
 /**
  * La fiche telle que la page la montrera, en texte, pour le diff d'un lot
@@ -23,6 +24,7 @@ export function apercuDeFiche(brasserie: Brasserie, maintenant: Date): string {
       createElement(CeQuiManque, { brasserie }),
       createElement(Contact, { brasserie }),
       createElement(Horaires, { brasserie, maintenant }),
+      createElement(Visite, { brasserie }),
       createElement(Bieres, { brasserie }),
       // D'où et quand : sans elle, un lot qui change une source ou une date
       // ne se voyait plus (revue adverse S312).

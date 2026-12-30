@@ -30,7 +30,7 @@
     "outils",
     "src/core",
     "src/donnees-decoupees.d.ts",
-    "src/Acces.tsx", "src/AnglaisAbsent.tsx", "src/Cuisine.tsx",
+    "src/Acces.tsx", "src/AnglaisAbsent.tsx", "src/BlocCite.tsx", "src/CorrigerOsm.tsx", "src/Cuisine.tsx", "src/Visite.tsx",
     "src/Contact.tsx",
     "src/Bieres.tsx",
     "src/FiltreType.tsx",

@@ -27,20 +27,21 @@ const DEPOT = 'https://github.com/Opaland/Brewery-map/issues/new'
 export const SUITE_SIGNALEMENT =
   'Chaque signalement est lu par l’éditeur de la carte, qui décide de changer ou non la fiche. Sans source qui montre l’information, la fiche ne change pas. Aucun délai n’est garanti.'
 
-/** Dit tel quel faute d'autre voie : aucune adresse de contact n'a été décidée (BACKLOG). */
+/** Dit tel quel faute d'autre voie, sauf sur un point OpenStreetMap (S413) : aucune adresse de contact n'a été décidée (BACKLOG). */
 export const SANS_COMPTE = 'Pas de compte GitHub ? Il n’y a pas d’autre moyen pour l’instant.'
 
 /**
  * Ce qu'un signalement implique, dit avant le geste (S10), dans la langue de
  * l'interface (S49). Pour la fiche et sa page statique (S791). Celle-ci, en
  * français seulement, garde le lien dans l'onglet : la phrase ne passe pas par
- * `t()`, aucun écran anglais ne la montre.
+ * `t()`, aucun écran anglais ne la montre. `noteOsm` : la fiche offre une note
+ * sans compte (S413), « pas d'autre moyen » y serait faux.
  */
-export function mentionSignalement(nouvelOnglet: boolean): string {
+export function mentionSignalement(nouvelOnglet: boolean, noteOsm = false): string {
   const ouvre = nouvelOnglet
     ? t('Ouvre GitHub dans un nouvel onglet, avec la fiche déjà recopiée. Il faut un compte GitHub (gratuit).')
     : 'Ouvre GitHub, avec la fiche déjà recopiée. Il faut un compte GitHub (gratuit).'
-  return `${ouvre} ${t(SANS_COMPTE)} ${t('Votre signalement sera public, sous votre nom de compte. Seule la fiche est transmise : ni votre position, ni vos favoris.')} ${t(SUITE_SIGNALEMENT)}`
+  return `${ouvre}${noteOsm ? '' : ` ${t(SANS_COMPTE)}`} ${t('Votre signalement sera public, sous votre nom de compte. Seule la fiche est transmise : ni votre position, ni vos favoris.')} ${t(SUITE_SIGNALEMENT)}`
 }
 
 /**
