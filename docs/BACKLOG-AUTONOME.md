@@ -200,7 +200,6 @@ L'étiquette `attend-Cédric` fait foi ; ce tableau dit pourquoi.
 |---|---|
 | #273 | Les stores : seulement quand le projet sera terminé |
 | #38 | Le canal hors GitHub |
-| #216 | Son verdict sur la première campagne d'essais des agents |
 | #58 | Une séance sur un vrai téléphone, avec un vrai lecteur d'écran |
 | #325 | La règle de fédération d'identité, à créer par lui |
 | #410 | Le premier lancement de `grilles-horaires.yml` |

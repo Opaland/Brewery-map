@@ -43,7 +43,7 @@ est dans `docs/SPRINTS.md` (un paragraphe par sprint), `CHANGELOG.md`,
 - Lancer à la main : `grilles-horaires.yml` (17 fiches prêtes),
   `relecture-ia.yml` (catégories et bières), le mot du mois.
 - Déclarer le plan du site (`sitemap.xml`) dans la Search Console.
-- Une adresse de contact hors GitHub (#38) ; les essais d'agents (#216).
+- Une adresse de contact hors GitHub (#38).
 - Envoyer (ou jeter) le brouillon de courriel pour Projet Amertume ; les trois
   questions de `docs/ETUDE-NETATMO.md` ; la liste `curation/A-MONTRER.md` ;
   garder ou non les deux portables lus sur un office (Flavigny, La

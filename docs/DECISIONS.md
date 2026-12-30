@@ -230,7 +230,7 @@ option ; son choix est recopié tel qu'il l'a coché.
 | #247 : un point OpenStreetMap porte le nom d'une personne | « Écarter et chercher » | Le point est écarté de la couche, et les autres cas sont cherchés (S372) |
 | #209 : protéger `main` | « Checks obligatoires » | `porte` et `visuel` requis, sans revue obligatoire : son autonomie du 15/10 reste (S371) |
 | #214 : sept fiches « solide » sur un office de tourisme | « Redescendre à moyenne » | Un lot (S373) |
-| #216 : première campagne d'essais des agents | « Oui, lancer » | Après le contrôle de `git status` (S375) ; le verdict reste le sien |
+| #216 : première campagne d'essais des agents | « Oui, lancer » | Après le contrôle de `git status` (S375) ; son verdict du 30/12 : validés, celui de Marie avec une réserve |
 | #226 : l'audit de l'arbre npm entier | « Hebdomadaire » | Le job `audit` seul, le lundi (S371) |
 | S364 : le signalement privé des failles | « Ouvrir » | Ouvert, `SECURITY.md` corrigé (S371) |
 | S343 : un téléphone publié seulement par un office de tourisme | « Fixes seulement » | Un fixe lu et daté sur l'office est repris ; un portable doit venir de la brasserie (S374) |
@@ -590,6 +590,7 @@ Des cartes de décision dans le projet ; les libellés sont ceux qu'il a choisis
 | La Beer Fabrique (Lyon), « Fermée » d'après son site ? | « Oui, « Fermée » » | `curation/beer-fabrique-fermee.json`, appliqué |
 | #610, demander à qui reprend nos données d'accès de citer acceslibre ? | « Oui, garder la mention » | en ligne depuis S791 |
 | #389, signaler la boucle vélo 227 « Bières et houblonnières » ? | « Oui, dans la note des deux fiches » : ni fichier de circuits ni rubrique (S420 abandonné) | `curation/s389-boucle-velo-227.json`, appliqué |
+| #216, valider les trois premiers essais d'agents, du 31/10 ? | « Oui, les valider » : deux réussis, celui de Marie réussi avec une réserve (trois renvois sans leur dossier) | `docs/ESSAIS-AGENTS.md` |
 | #382, « Signaler sur OpenStreetMap » seulement sur les brasseries venues d'OpenStreetMap ? | « Oui, seulement sur celles-là » | S413, à son rang du backlog autonome |
 | Reste de S347 (#188), retirer de `curation/campagne/`, public, les enseignes d'entrepreneurs individuels recopiées de SIRENE, parfois un nom de personne ? | « Non, garder tel quel » | rien à changer (S789) |
 
