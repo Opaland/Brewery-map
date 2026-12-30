@@ -22,6 +22,7 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 
 - S803 : hors connexion, une page jamais ouverte le dit et ramène à l'application, et le fond de carte gardé se rafraîchit (#617).
 - S805 : un lien en haut de la fiche mène à l'entrée et aux toilettes, et le site de la brasserie peut être cité (#613).
+- La Beer Fabrique (Lyon) et La Sun (Montauban) passent de « Pas de vente » à « À confirmer » (#622).
 - Une brasserie de plus dans les Landes : Mash Pit Brewpub, à Seignosse (#622).
 
 #### Nouveauté bug

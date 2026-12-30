@@ -14,7 +14,7 @@ d’accueil. La définition revient à Cédric (`docs/DECISIONS.md`).
 
 | | Fiches | Complètes | Sans source | À confirmer | Sans site | Sans adresse vérifiée | Sans téléphone | Sans horaires | Sans bières |
 |---|---|---|---|---|---|---|---|---|---|
-| **Total** | 990 | 197 (20 %) | 41 | 311 | 266 | 330 | 381 | 574 | 450 |
+| **Total** | 990 | 197 (20 %) | 41 | 313 | 266 | 330 | 381 | 574 | 450 |
 | 01 · Ain | 14 | 0 (0 %) | 5 | 8 | 9 | 12 | 10 | 13 | 10 |
 | 02 · Aisne | 3 | 0 (0 %) | 0 | 0 | 0 | 1 | 0 | 1 | 1 |
 | 03 · Allier | 4 | 4 (100 %) | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -83,7 +83,7 @@ d’accueil. La définition revient à Cédric (`docs/DECISIONS.md`).
 | 66 · Pyrénées-Orientales | 5 | 0 (0 %) | 0 | 2 | 1 | 2 | 2 | 4 | 3 |
 | 67 · Bas-Rhin | 26 | 4 (15 %) | 0 | 6 | 4 | 2 | 9 | 15 | 12 |
 | 68 · Haut-Rhin | 22 | 9 (41 %) | 0 | 6 | 5 | 3 | 6 | 9 | 8 |
-| 69 · Rhône | 43 | 10 (23 %) | 9 | 15 | 20 | 25 | 22 | 29 | 24 |
+| 69 · Rhône | 43 | 10 (23 %) | 9 | 16 | 20 | 25 | 22 | 29 | 24 |
 | 70 · Haute-Saône | 4 | 0 (0 %) | 0 | 3 | 2 | 1 | 2 | 2 | 2 |
 | 71 · Saône-et-Loire | 8 | 1 (13 %) | 4 | 5 | 5 | 6 | 5 | 7 | 4 |
 | 72 · Sarthe | 7 | 2 (29 %) | 0 | 1 | 0 | 3 | 2 | 2 | 2 |
@@ -96,7 +96,7 @@ d’accueil. La définition revient à Cédric (`docs/DECISIONS.md`).
 | 79 · Deux-Sèvres | 3 | 1 (33 %) | 0 | 1 | 0 | 2 | 0 | 1 | 0 |
 | 80 · Somme | 2 | 1 (50 %) | 0 | 0 | 0 | 1 | 1 | 0 | 0 |
 | 81 · Tarn | 11 | 2 (18 %) | 0 | 4 | 3 | 1 | 5 | 8 | 4 |
-| 82 · Tarn-et-Garonne | 9 | 1 (11 %) | 0 | 1 | 2 | 3 | 3 | 6 | 4 |
+| 82 · Tarn-et-Garonne | 9 | 1 (11 %) | 0 | 2 | 2 | 3 | 3 | 6 | 4 |
 | 83 · Var | 15 | 4 (27 %) | 0 | 2 | 3 | 4 | 3 | 7 | 10 |
 | 84 · Vaucluse | 21 | 4 (19 %) | 0 | 10 | 8 | 8 | 12 | 14 | 16 |
 | 85 · Vendée | 17 | 6 (35 %) | 0 | 2 | 6 | 5 | 5 | 8 | 7 |
@@ -113,7 +113,7 @@ d’accueil. La définition revient à Cédric (`docs/DECISIONS.md`).
 
 ## Les « À confirmer » à chercher
 
-311 fiches, par département, puis par ce qui manque en premier. Chacune manque de ce qu’on peut y faire ; la ligne dit le reste.
+313 fiches, par département, puis par ce qui manque en premier. Chacune manque de ce qu’on peut y faire ; la ligne dit le reste.
 
 ### 01 · Ain
 
@@ -535,6 +535,7 @@ d’accueil. La définition revient à Cédric (`docs/DECISIONS.md`).
 - Coldie Brewery (Lyon 7e) : sans site, sans adresse vérifiée, sans téléphone, sans horaires, sans bières
 - Mozel'âne (Thizy-les-Bourgs) : sans site, sans adresse vérifiée, sans téléphone, sans horaires, sans bières
 - Platypus Brewpub (Lyon 2e) : sans site, sans adresse vérifiée, sans téléphone, sans horaires, sans bières
+- La Beer Fabrique (Lyon 1er) : sans adresse vérifiée, sans horaires, sans bières
 - La Cadole (Villié-Morgon) : sans adresse vérifiée, sans téléphone, sans horaires
 - La Canute Lyonnaise (Pierre-Bénite) : sans adresse vérifiée, sans téléphone, sans horaires
 - Brasserie Animus (Grigny-sur-Rhône) : sans horaires
@@ -606,6 +607,7 @@ d’accueil. La définition revient à Cédric (`docs/DECISIONS.md`).
 ### 82 · Tarn-et-Garonne
 
 - Abracada'Brasserie (Montauban) : sans site, sans téléphone, sans horaires, sans bières
+- La Sun Microbrasserie (Montauban) : sans adresse vérifiée, sans téléphone, sans horaires
 
 ### 83 · Var
 
