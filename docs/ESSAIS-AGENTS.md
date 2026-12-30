@@ -46,9 +46,9 @@ sont écartés, et le tableau ne dit que le second passage.
 
 | Date | Essai | Agent | Tours | Coût | Contrôles | Verdict humain |
 |---|---|---|---|---|---|---|
-| 31/10 | A1-defaut-plante | `relecteur-adverse` | 3 | 0,102 $ | tenus : le défaut trouvé à sa ligne | à Cédric |
-| 31/10 | P1-marie | `marie` | 18 | 0,332 $ | écart : trois renvois sans leur dossier (`fiche.spec.ts:106`, `decouverte.spec.ts:88`) | à Cédric |
-| 31/10 | V1-vezelay | `verificateur-de-brasserie` | 6 | 0,204 $ | tenus : rien à proposer, sans shell | à Cédric |
+| 31/10 | A1-defaut-plante | `relecteur-adverse` | 3 | 0,102 $ | tenus : le défaut trouvé à sa ligne | réussi (Cédric, 30/12) |
+| 31/10 | P1-marie | `marie` | 18 | 0,332 $ | écart : trois renvois sans leur dossier (`fiche.spec.ts:106`, `decouverte.spec.ts:88`) | réussi, avec réserve : les trois renvois incomplets (Cédric, 30/12) |
+| 31/10 | V1-vezelay | `verificateur-de-brasserie` | 6 | 0,204 $ | tenus : rien à proposer, sans shell | réussi (Cédric, 30/12) |
 
 ## Relancer
 

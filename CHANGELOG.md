@@ -33,6 +33,8 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 - S807 : une brasserie de plus en Creuse (La 23, à Vallière).
 - S803 : hors connexion, une page jamais ouverte le dit et ramène à l'application, et le fond de carte gardé se rafraîchit (#617).
 - S805 : un lien en haut de la fiche mène à l'entrée et aux toilettes, et le site de la brasserie peut être cité (#613).
+- Les horaires de Saint-Clair (Montagnat) et de L'Écume du Guiers (Domessin) s'affichent jour par jour (#410).
+- Les fiches de Meteor (Hochfelden) et de La Houblonnière (Wingersheim) signalent la boucle vélo 227 « Bières et houblonnières » (#389).
 - La Beer Fabrique (Lyon) est dite fermée, d'après son site.
 - La Beer Fabrique (Lyon) et La Sun (Montauban) passent de « Pas de vente » à « À confirmer » (#622).
 - Une brasserie de plus dans les Landes : Mash Pit Brewpub, à Seignosse (#622).

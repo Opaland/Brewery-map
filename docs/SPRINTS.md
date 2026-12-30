@@ -4186,6 +4186,14 @@ Une fiche de `data/` renommée ou réunie à une autre garde favoris, visites, n
 
 19 fiches relues sur une page qui répond : grilles pour L'Escource, La Drache et la Brasserie du Dauphiné, L'Etincelle à Nantua, Fabrik2Bulles fermée d'après l'annonce légale, la tap house Paname de Saint-Denis sur la fiche Demory Paris (même société, même adresse : une seule fiche, sur l'avis de la persona Cédric). Elle a aussi fait retirer les liens morts de La Grange du Seigneur et de Free Mousse, et vu le samedi du Dauphiné manquer : `controler` lisait « 18h » puis « 33, rue » comme 18 h 33 ; les minutes se lisent maintenant sur la même ligne. 13 autres fiches relues sans changement, leur page ne répondant pas ou refusant la lecture.
 
+## La boucle vélo 227 dans deux fiches *(30/12, données, #389)*
+
+Choix de Cédric : « Oui, dans la note des deux fiches ». Lot `s389-boucle-velo-227` : Meteor (Hochfelden) et La Houblonnière (Wingersheim) signalent la boucle « Bières et houblonnières », lue sur Alsace à vélo. Le fichier de circuits prévu par S420 est abandonné : un seul circuit français trouvé, deux fiches concernées.
+
+## Le premier lancement des grilles d'horaires *(30/12, données, #410)*
+
+Cédric a lancé `grilles-horaires.yml` : 13 fiches, 0,0956 $, quatre grilles proposées, neuf refus (PR #651). Relues sur leurs pages : Saint-Clair et L'Écume du Guiers entrent par le lot `grilles-ia-relues` ; le Dauphiné était déjà en ligne (S812) ; Single Track est écartée, sa page ne donnant pas d'heures. La #651 est fermée sans être fusionnée : son fichier propose une grille au Dauphiné, qui en a une, et le validateur la refuse. Mesures de #410 : trois grilles sur quatre avaient pour source un office ou un annuaire ; la seule grille « accueil » vaut pour le bar et la boutique, aucune ne prend les heures de l'un pour l'autre.
+
 ## 30/12 — Ménage de `BACKLOG.md` *(#623, routine « Backlog autonome »)*
 
 Les lignes réglées, vérifiées dans le code ou les décisions, sont retirées : questions de S368, tuiles en échec, notes orphelines du carnet, confidentialité, actions fixées par SHA, jetons de `DESIGN.md`, raccourci « Ouvert » et « Quand ? » (S618, S779), codes postaux et régions (S773), navigateurs rouges (renvoi à #250 et #595). Reste : renvoyer aux issues les autres lignes qu'elles reprennent.

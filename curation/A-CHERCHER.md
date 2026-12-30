@@ -14,8 +14,8 @@ d’accueil. La définition revient à Cédric (`docs/DECISIONS.md`).
 
 | | Fiches | Complètes | Sans source | À confirmer | Sans site | Sans adresse vérifiée | Sans téléphone | Sans horaires | Sans bières |
 |---|---|---|---|---|---|---|---|---|---|
-| **Total** | 991 | 196 (20 %) | 41 | 312 | 267 | 330 | 374 | 571 | 450 |
-| 01 · Ain | 14 | 0 (0 %) | 5 | 8 | 9 | 12 | 10 | 13 | 10 |
+| **Total** | 991 | 196 (20 %) | 41 | 312 | 267 | 330 | 374 | 569 | 450 |
+| 01 · Ain | 14 | 0 (0 %) | 5 | 8 | 9 | 12 | 10 | 12 | 10 |
 | 02 · Aisne | 3 | 0 (0 %) | 0 | 0 | 0 | 1 | 0 | 1 | 1 |
 | 03 · Allier | 4 | 4 (100 %) | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 04 · Alpes-de-Haute-Provence | 8 | 1 (13 %) | 0 | 3 | 3 | 3 | 3 | 5 | 6 |
@@ -87,7 +87,7 @@ d’accueil. La définition revient à Cédric (`docs/DECISIONS.md`).
 | 70 · Haute-Saône | 4 | 0 (0 %) | 0 | 3 | 2 | 1 | 2 | 2 | 2 |
 | 71 · Saône-et-Loire | 8 | 1 (13 %) | 4 | 5 | 5 | 6 | 5 | 7 | 4 |
 | 72 · Sarthe | 7 | 2 (29 %) | 0 | 1 | 0 | 3 | 2 | 2 | 2 |
-| 73 · Savoie | 15 | 3 (20 %) | 3 | 6 | 5 | 8 | 6 | 8 | 5 |
+| 73 · Savoie | 15 | 3 (20 %) | 3 | 6 | 5 | 8 | 6 | 7 | 5 |
 | 74 · Haute-Savoie | 23 | 5 (22 %) | 0 | 3 | 1 | 1 | 7 | 12 | 11 |
 | 75 · Paris | 5 | 0 (0 %) | 0 | 2 | 0 | 1 | 1 | 1 | 2 |
 | 76 · Seine-Maritime | 10 | 0 (0 %) | 0 | 4 | 3 | 6 | 6 | 8 | 6 |
