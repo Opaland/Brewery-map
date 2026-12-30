@@ -617,7 +617,7 @@ Le détail et les preuves sont dans `docs/REVUE-ENSEMBLE.md`.
 
 ## Restes de S490 (26/12)
 
-- **Données, à Cédric** : La Beer Fabrique (Lyon 1er) est en « Pas de vente » alors que sa note dit « aucune vente de bière citée » : `docs/DONNEES.md` définit cette catégorie par « une source dit que rien n'est vendu sur place ». La Sun Microbrasserie (Montauban) : « fermé au public » et « ouvert sur réservation » dans la même note. À relire par un lot.
+- ~~La Beer Fabrique et La Sun Microbrasserie en « Pas de vente »~~ : « À confirmer » (Cédric, 30/12, #622). Question à Cédric : La Beer Fabrique annonce son local de Lyon fermé pour une durée indéterminée ; faut-il la marquer « fermée » ?
 
 ## Restes de S601 (27/12)
 

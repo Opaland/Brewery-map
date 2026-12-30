@@ -4141,3 +4141,7 @@ Retirer un favori depuis sa fiche ne fait plus sauter la page de 401 px : le nav
 ## Mash Pit Brewpub, à Seignosse *(30/12, #622, données)*
 
 Choix de Cédric : « Ajouter Mash Pit, garder La Séquère ». Lot `mash-pit-seignosse`, refait sur le site de la brasserie, relu mot à mot : heures du bar, téléphone et quatre bières. La Séquère garde « À confirmer », et sa note dit l'autre brasserie. 990 fiches.
+
+## La Beer Fabrique et La Sun, « À confirmer » *(30/12, #622, données)*
+
+Choix de Cédric : « Oui, les deux ». Lot `s622-pas-de-vente` : aucune source ne disait qu'on n'y vend rien. Au contrôle, le site de La Beer Fabrique annonce son local de Lyon fermé pour une durée indéterminée, sans date : la note le dit ; le statut « fermée » reste à Cédric.

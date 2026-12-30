@@ -585,6 +585,7 @@ Des cartes de décision dans le projet ; les libellés sont ceux qu'il a choisis
 | #622, garder les couleurs des marqueurs sur une autoroute ? | « Oui, les garder » : le bord blanc aide ; à revoir si un essai réel montre une gêne | rien à coder |
 | #622, La Séquère et Mash Pit, à la même adresse ? | « Ajouter Mash Pit, garder La Séquère » : La Séquère reste « À confirmer » et sa fiche dit l'autre brasserie | `curation/mash-pit-seignosse.json`, contrôlé et appliqué le 30/12 |
 | #622, retirer de toutes les fiches `km`, la distance depuis Brignais que rien ne lit ? | « Oui, le retirer » | S799 |
+| #622, La Beer Fabrique (Lyon) et La Sun (Montauban), de « Pas de vente » à « À confirmer » ? | « Oui, les deux » | `curation/s622-pas-de-vente.json`, appliqué |
 | #382, « Signaler sur OpenStreetMap » seulement sur les brasseries venues d'OpenStreetMap ? | « Oui, seulement sur celles-là » | S413, à son rang du backlog autonome |
 | Reste de S347 (#188), retirer de `curation/campagne/`, public, les enseignes d'entrepreneurs individuels recopiées de SIRENE, parfois un nom de personne ? | « Non, garder tel quel » | rien à changer (S789) |
 
