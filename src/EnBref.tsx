@@ -47,11 +47,14 @@ export function EnBref({
       {blocs.length > 0 && (
         <>
           <dt>{t('Maintenant')}</dt>
-          {blocs.map((bloc, i) => (
-            <dd key={bloc.nature} data-testid={i === 0 ? 'en-bref-maintenant' : 'en-bref-maintenant-vente'}>
-              {[etat(brasserie, bloc, instant), phraseFinProche(brasserie.horaires, bloc.nature, instant)].filter((x) => x !== undefined).join(' ')}
-            </dd>
-          ))}
+          {blocs.map((bloc, i) => {
+            const dit = etat(brasserie, bloc, instant)
+            return (
+              <dd key={bloc.nature} data-testid={i === 0 ? 'en-bref-maintenant' : 'en-bref-maintenant-vente'}>
+                {[dit, phraseFinProche(brasserie.horaires, bloc.nature, instant, dit)].filter((x) => x !== undefined).join(' ')}
+              </dd>
+            )
+          })}
         </>
       )}
       {adresseDeRue(brasserie) && (

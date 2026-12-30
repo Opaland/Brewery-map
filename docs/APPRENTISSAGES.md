@@ -14,11 +14,12 @@ pourquoi.
   (03/11, dep-67 et dep-68). Parade : si une raison change après
   `appliquer`, défaire (`git checkout -- data/ src/donnees-osm/
   curation/A-CHERCHER.md`, retirer les accords du jour), rendre, réappliquer.
+  Depuis S804, `rendre` refuse tant que l'accord du lot est là.
 - **Une commune fusionnée fait perdre une lecture sans bruit** à
   l'assemblage (Uberach → Val-de-Moder le 03/11, Plaizac → Rouillac le
   06/11). Parade : comparer toujours le nombre de lectures de
   `<dép>-lus.json` au nombre d'ajouts de `dep-<dép>.json`, et chercher la
-  commune nouvelle.
+  commune nouvelle. Depuis S804, `rendre` fait cette comparaison et s'arrête.
 - **Les guides commerciaux sont des annuaires, pas des offices** :
   guide-du-perigord, guide-de-la-correze, guide-charente-maritime,
   guide-des-landes, guide-bordeaux-gironde, guide-du-paysbasque, Gault&Millau,
@@ -29,11 +30,12 @@ pourquoi.
   recomposé ni joint par « ; » (Bon Voyage, 06/11). Les agents lisent par
   résumé : rouvrir chaque source avec `curl` et vérifier extrait, téléphone
   et horaires (`scratchpad/nord/verif.py`).
-- **`controler` ne lit pas certaines écritures d'horaires** : « 4-7pm »,
+- ~~**`controler` ne lit pas certaines écritures d'horaires** : « 4-7pm »,
   « 9am to 12pm », « 10H - 12H ». Parade : les heures passent dans la note,
-  dites en clair.
-- **Un numéro avec des points ou en « +33 » collé** n'est pas relu ; un lien
-  Untappd doit être écrit sur la page source.
+  dites en clair.~~ Faux depuis S804 : ces trois écritures se lisent.
+- ~~**Un numéro avec des points ou en « +33 » collé** n'est pas relu~~ (il
+  l'est, et « + 33 » avec une espace depuis S804) ; un lien Untappd doit être
+  écrit sur la page source.
 - **Aucun nom de personne** : ni dans l'extrait, ni dans la note, ni dans le
   choix (Charly, Benjamin & Elisabeth, Hugh et Denise, Gaufillet, 03-06/11).
   Les enseignes SIRENE d'entrepreneurs individuels peuvent être des noms :

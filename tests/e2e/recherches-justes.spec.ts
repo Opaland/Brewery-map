@@ -1,6 +1,6 @@
 import type { Page } from '@playwright/test'
 import { expect, test } from './position'
-import { attendreSuite, fermerLaListe, ouvrirFiltres, sansTuiles } from './reseau'
+import { attendreSuite, fermerLaListe, ouvrirFiltres, ouvrirGardes, sansTuiles } from './reseau'
 
 /** S772 : quatre recherches qui disaient ou faisaient faux (#577, #584, #585, #586). */
 test.beforeEach(async ({ page }) => {
@@ -164,4 +164,167 @@ test('CA4 : un style tapé que le département n’a pas lève le type posé ava
   await expect(page.getByTestId('departement')).toHaveValue('67')
   await expect(page.getByTestId('type')).toHaveValue('')
   await expect(page.locator('button.ligne').first()).toBeVisible()
+})
+
+/** S802 (#595) : les restes de ces quatre recherches. */
+const retenirLesFiches = async (page: Page) => {
+  let lacher = () => {}
+  const attente = new Promise<void>((ok) => {
+    lacher = ok
+  })
+  await page.route(/assets\/breweries-[^/]*\.js$/, async (route) => {
+    await attente
+    await route.continue()
+  })
+  return () => {
+    lacher()
+  }
+}
+const RETIRE = 'Filtre par type « Sans alcool » retiré'
+/** Entière, dans l'écran, et rien ne la couvre. */
+const annonceALEcran = (page: Page) =>
+  expect
+    .poll(() =>
+      page.evaluate(() => {
+        const a = document.querySelector('[data-testid="annonce"]')
+        if (a === null) return 'absente'
+        const { top, bottom, left, right } = a.getBoundingClientRect()
+        const peint = [top + 2, bottom - 2].every((y) => a.contains(document.elementFromPoint((left + right) / 2, y)))
+        return top >= 0 && bottom <= window.innerHeight && peint ? 'à l’écran' : `de ${String(top)} à ${String(bottom)}`
+      }),
+    )
+    .toBe('à l’écran')
+
+for (const parLaListe of [true, false]) {
+  for (const deplies of [true, false]) {
+    test(`S802 CA5 : l’annonce du type retiré est à l’écran (${parLaListe ? 'liste' : 'bouton'}, filtres ${deplies ? 'ouverts' : 'fermés'})`, async ({ page }) => {
+      await page.setViewportSize({ width: 390, height: 727 })
+      await page.goto('/')
+      await attendreSuite(page)
+      await ouvrirFiltres(page)
+      await page.getByTestId('type').selectOption('sans-alcool')
+      if (!deplies) await page.getByTestId('plus-de-filtres-resume').click()
+      await chercher(page, 'Lot-et-Garonne')
+      if (parLaListe) await page.getByRole('option', { name: '47 · Lot-et-Garonne', exact: true }).click()
+      else {
+        await fermerLaListe(page)
+        await page.getByTestId('voir-departement').click()
+      }
+      await expect(page.getByTestId('annonce')).toContainText(RETIRE)
+      await annonceALEcran(page)
+      await expect(page.getByTestId('annonce')).toBeFocused()
+    })
+  }
+}
+
+test.describe('sans départ choisi', () => {
+  test.use({ depart: 'aucun' })
+  test('S802 CA5 : « Voir ses brasseries » amène aussi l’annonce à l’écran, à 320 × 568 et 200 % de texte', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 568 })
+  await page.goto('/')
+  await attendreSuite(page)
+  await chercher(page, 'Ardèche')
+  await page.getByRole('option', { name: '07 · Ardèche', exact: true }).click()
+  await ouvrirFiltres(page)
+  await page.getByTestId('type').selectOption('sans-alcool')
+  await page.getByTestId('departement').selectOption('')
+  await page.addStyleTag({ content: 'html { font-size: 200% !important; }' })
+  await page.getByTestId('departement').selectOption('15')
+  await page.getByTestId('voir-ce-departement').click()
+  await expect(page.getByTestId('annonce')).toContainText(RETIRE)
+  await expect(page.getByTestId('annonce')).toBeFocused()
+  await annonceALEcran(page)
+})
+})
+
+for (const [dep, type, reste] of [
+  ['15', 'sans-alcool', false],
+  ['07', 'ipa', true],
+] as const) {
+  test(`S802 CA3 : un lien ?dep=${dep} et le type gardé « ${type} » : ${reste ? 'il reste' : 'il tombe, et l’écran le dit'}`, async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 727 })
+    await page.goto('/')
+    await attendreSuite(page)
+    await ouvrirFiltres(page)
+    await page.getByTestId('type').selectOption(type)
+    await page.goto(`/?dep=${dep}`)
+    await attendreSuite(page)
+    await expect(page.locator('button.ligne').first()).toBeVisible()
+    if (reste) await expect(page.getByTestId('annonce')).toHaveCount(0)
+    else {
+      await expect(page.getByTestId('annonce')).toContainText(RETIRE)
+      await annonceALEcran(page)
+    }
+    await ouvrirFiltres(page)
+    await expect(page.getByTestId('departement')).toHaveValue(dep)
+    await expect(page.getByTestId('type')).toHaveValue(reste ? type : '')
+  })
+}
+
+test('S802 CA4 : « blonde Finistère » choisi avant toutes les fiches garde son style', async ({ page }) => {
+  const lacher = await retenirLesFiches(page)
+  await page.goto('/', { waitUntil: 'commit' })
+  await chercher(page, 'blonde Finistère')
+  await expect(page.getByTestId('voir-departement')).toHaveText('Blonde · Voir le département 29 · Finistère')
+  await page.getByTestId('voir-departement').click()
+  await ouvrirFiltres(page)
+  await expect(page.getByTestId('type')).toHaveValue('blonde')
+  lacher()
+  await attendreSuite(page)
+  await expect(page.locator('button.ligne').first()).toBeVisible()
+  await expect(page.getByTestId('type')).toHaveValue('blonde')
+  await expect(page.getByTestId('annonce')).toHaveCount(0)
+})
+
+for (const autre of [false, true]) {
+  test(`S802 CA4 : « sans alcool Cantal » choisi avant toutes les fiches : ${autre ? 'un type choisi ensuite reste' : 'le style tombe à leur arrivée, et l’écran le dit'}`, async ({ page }) => {
+    const lacher = await retenirLesFiches(page)
+    await page.goto('/', { waitUntil: 'commit' })
+    await chercher(page, 'sans alcool Cantal')
+    await page.getByTestId('voir-departement').click()
+    await ouvrirFiltres(page)
+    await expect(page.getByTestId('type')).toHaveValue('sans-alcool')
+    if (autre) await page.getByTestId('type').selectOption('stout')
+    lacher()
+    await attendreSuite(page)
+    if (autre) {
+      await expect(page.getByTestId('compte')).toContainText('Aucune')
+      await expect(page.getByTestId('type')).toHaveValue('stout')
+      return
+    }
+    await expect(page.getByTestId('annonce')).toContainText(RETIRE)
+    await expect(page.getByTestId('type')).toHaveValue('')
+    await expect(page.locator('button.ligne').first()).toBeVisible()
+  })
+}
+
+test('S802 CA1, CA2 : « brasseries Lyon » montre celles de Lyon, et partir de Lyon reste à un geste', async ({ page }) => {
+  await page.goto('/')
+  await attendreSuite(page)
+  for (const texte of ['brasserie Lyon', 'brasseries Lyon']) {
+    await chercher(page, texte)
+    for (const nom of ['Malting Pot', 'Platypus', 'La Beer Fabrique']) await expect(page.locator('button.ligne').filter({ hasText: nom }).first(), `${texte} : ${nom}`).toBeVisible()
+  }
+  await expect(page.locator('[role="option"][aria-selected="true"]')).toHaveCount(0)
+  await expect(page.getByTestId('commune-statut')).not.toContainText('Aucune')
+  await page.getByRole('option', { name: 'Lyon (69)', exact: true }).click()
+  await expect(page.getByTestId('depart').locator('.groupe-titre')).toContainText('Lyon (69)')
+  await expect(page.getByTestId('recherche')).toHaveValue('')
+})
+
+test('S802 CA8 : « Tout effacer » lève aussi le département et « Quand ? »', async ({ page }) => {
+  await page.goto('/')
+  await attendreSuite(page)
+  await chercher(page, 'Ardèche')
+  await page.getByRole('option', { name: '07 · Ardèche', exact: true }).click()
+  const maintenant = page.getByRole('button', { name: 'Ouvert maintenant' })
+  await maintenant.click()
+  await expect(maintenant).toHaveAttribute('aria-pressed', 'true')
+  await ouvrirGardes(page)
+  await page.getByTestId('tout-effacer').click()
+  await page.getByTestId('confirmer-effacer').click()
+  await expect(page.getByTestId('annonce-accueil')).toContainText('effacés de cet appareil')
+  await expect(page.getByTestId('departement')).toHaveValue('')
+  await page.getByTestId('partir-de-brignais').click()
+  await expect(maintenant).toHaveAttribute('aria-pressed', 'false')
 })

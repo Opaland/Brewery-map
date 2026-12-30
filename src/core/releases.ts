@@ -11,16 +11,23 @@ export interface Release {
   points: readonly [string, string, string]
 }
 
+/**
+ * La version de ce code : la seule que l'écran montre. À part, pour que les
+ * anciennes ne pèsent pas dans le premier écran (S802). À une nouvelle
+ * version, celle-ci descend en tête de `RELEASES`, sous `DERNIERE`.
+ */
+export const DERNIERE: Release = {
+  version: '1.3.0',
+  date: '2026-12-29',
+  points: [
+    'L’application s’ouvre hors connexion même si une mise à jour n’est arrivée qu’à moitié.',
+    'Reprendre une sauvegarde du carnet ne perd plus de note, et dit ce qui a changé.',
+    'Une tournée sans jour commun dit le meilleur jour, et qui y manque.',
+  ],
+}
+
 export const RELEASES: readonly [Release, ...Release[]] = [
-  {
-    version: '1.3.0',
-    date: '2026-12-29',
-    points: [
-      'L’application s’ouvre hors connexion même si une mise à jour n’est arrivée qu’à moitié.',
-      'Reprendre une sauvegarde du carnet ne perd plus de note, et dit ce qui a changé.',
-      'Une tournée sans jour commun dit le meilleur jour, et qui y manque.',
-    ],
-  },
+  DERNIERE,
   {
     version: '1.2.0',
     date: '2026-12-29',

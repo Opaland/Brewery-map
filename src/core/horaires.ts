@@ -386,16 +386,18 @@ const JOURS_AVANT_LA_FIN = 7
 /**
  * « Ces horaires s'arrêtent le 31 décembre 2026. » (S702, #432, Hugo), quand
  * la grille du jour finit dans la semaine et que la source n'en donne pas
- * d'autre pour le lendemain.
+ * d'autre pour le lendemain. `dit` : l'état écrit juste avant ; le dernier
+ * créneau passé, il donne déjà cette date, qui ne s'écrit pas deux fois (S806).
  */
-export function phraseFinProche(horaires: Horaires | undefined, nature: Bloc['nature'], instant: Date): string | undefined {
+export function phraseFinProche(horaires: Horaires | undefined, nature: Bloc['nature'], instant: Date, dit = ''): string | undefined {
   const { bloc } = blocDuJour(horaires, nature, dateDeParis(instant))
   const fin = bloc?.jusquau
   if (bloc === undefined || fin === undefined || phraseFermeture(bloc) !== undefined) return undefined
   for (let n = 0; n <= JOURS_AVANT_LA_FIN; n++) {
     if (dateDecalee(instant, n) !== fin) continue
     if (blocDuJour(horaires, nature, dateDecalee(instant, n + 1)).bloc !== undefined) return undefined
-    return t('Ces horaires s’arrêtent le {date}.', { date: dateLongue(fin) })
+    const date = dateLongue(fin)
+    return dit.includes(date) ? undefined : t('Ces horaires s’arrêtent le {date}.', { date })
   }
   return undefined
 }

@@ -142,8 +142,8 @@ toilettes, d'où vient cette information et ce qu'elle vaut, sans que
 l'application promette un accès que personne n'a vérifié.
 
 *Constats du 29/12/2026.* 232 fiches disent l'entrée, d'après acceslibre, sans
-jamais écrire « accessible ». Ces relevés ne sont jamais relus, et la page
-publique se tait quand rien n'est connu (#613, #604). Personnage ajouté à la
+jamais écrire « accessible ». Le recontrôle de la veille les relit
+depuis S805 (#613) ; la page publique dit aussi quand rien n'est connu (S791). Personnage ajouté à la
 demande de Cédric (04/12, « une persona mobilité réduite »), sans entretien ;
 ses besoins sont supposés.
 

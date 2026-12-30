@@ -1,6 +1,6 @@
 import { type Page } from '@playwright/test'
 import { VERSION_PREFERENCES } from '../../src/core/preferences'
-import { attendreGarde, lireGarde } from './garde'
+import { attendreGarde, faireDeLaPlace, lireGarde, remplirLAppareil } from './garde'
 import { DEPART_DES_TESTS, expect, test } from './position'
 import { ouvrirGardes, sansTuiles, versLeCarnet } from './reseau'
 
@@ -40,25 +40,18 @@ test('CA2, CA3 : la note du fichier rejoint celle de l’appareil ; rouvrir ne d
 test('CA1 : l’écriture échoue : jamais « ajoutée » ; rouverte une fois la place faite, elle est gardée', async ({ page }) => {
   await ouvrirGardes(page)
   const avant = await lireGarde(page)
-  // Ce que fait un navigateur à court de place : la transaction s'annule après l'écriture.
-  await page.evaluate(() => {
-    const vrai = Object.getOwnPropertyDescriptor(IDBObjectStore.prototype, 'put')?.value as IDBObjectStore['put']
-    IDBObjectStore.prototype.put = function (valeur: unknown, cle?: IDBValidKey) {
-      const r = vrai.call(this, valeur, cle)
-      this.transaction.abort()
-      return r
-    }
-    ;(window as unknown as { faireDeLaPlace: () => void }).faireDeLaPlace = () => {
-      IDBObjectStore.prototype.put = vrai
-    }
-  })
+  await remplirLAppareil(page)
   await ouvrir(page, carnet('octobre'))
   await expect(etat(page)).toContainText('n’a pas pu la garder')
   await expect(etat(page)).not.toContainText('ajoutée')
   expect(await lireGarde(page)).toEqual(avant)
-  await page.evaluate(() => {
-    ;(window as unknown as { faireDeLaPlace: () => void }).faireDeLaPlace()
-  })
+  // Dit à son endroit, pas une seconde fois dans la barre du compte (S801, CA3).
+  await expect(page.getByTestId('carnet-entree')).toHaveCount(1)
+  // Un message en trop viendrait après l'écriture : lui en laisser le temps.
+  await page.waitForTimeout(300)
+  await expect(page.getByTestId('annonce')).toHaveCount(0)
+  await expect(page.getByTestId('alerte-ecriture')).toHaveCount(0)
+  await faireDeLaPlace(page)
   await ouvrir(page, carnet('octobre'))
   await expect(etat(page)).toContainText('rien de nouveau')
   await attendreGarde(page, { notes: [{ nom: 'Caribrew', texte: 'octobre' }] })
@@ -87,8 +80,8 @@ test('CA1 : une version plus récente a gardé entre-temps : rien n’est rééc
   expect(await lireGarde(page)).toEqual(futur)
 })
 
-test('CA9 : du carnet vide au bouton qui ouvre un fichier', async ({ page }) => {
-  await versLeCarnet(page)
+/** Le raccourci du carnet mène au bouton qui ouvre un fichier. */
+async function leRaccourciMene(page: Page) {
   await page.getByTestId('carnet-vers-sauvegarde').click()
   const bouton = page.getByTestId('ouvrir-sauvegarde')
   await expect(bouton).toBeFocused()
@@ -101,4 +94,17 @@ test('CA9 : du carnet vide au bouton qui ouvre un fichier', async ({ page }) => 
       }),
     )
     .toBe(true)
+}
+
+test('CA9 : du carnet vide au bouton qui ouvre un fichier', async ({ page }) => {
+  await versLeCarnet(page)
+  await leRaccourciMene(page)
+})
+
+test('S801, CA5 : un favori posé, le raccourci est encore là et mène au même bouton', async ({ page }) => {
+  await page.locator('button.ligne').first().click()
+  await page.getByTestId('bouton-favori').click()
+  await versLeCarnet(page)
+  await expect(page.getByTestId('carnet-entree')).toHaveCount(1)
+  await leRaccourciMene(page)
 })

@@ -196,7 +196,6 @@ test('CA7 : avec « Samedi » ou « Ce soir », la ligne dit les horaires de ce 
 })
 
 test('CA3, CA8 : « Samedi » garde une brasserie ouverte et une fiche sans horaires, écarte une fermée, et le compte le dit', async ({ page }) => {
-  const communes = page.waitForResponse(/communes-france/)
   await ouvrir(page, LUNDI_MIDI)
   const recherche = page.getByTestId('recherche')
   const compte = page.getByTestId('compte')
@@ -226,10 +225,9 @@ test('CA3, CA8 : « Samedi » garde une brasserie ouverte et une fiche sans hora
   await expect(compte).not.toContainText('Plus de filtres'
   )
   await expect(compte).not.toContainText(/Décochez|week-end/)
-  // « Recherche dans toute la France… » s'efface à l'arrivée du fichier, et les
-  // cases remontent de 24 px : un clic à cheval n'en touchait aucune (Firefox, #595).
-  await (await communes).finished()
-  await expect(page.getByTestId('commune-statut')).toHaveText('')
+  // « brasserie de chanaz » trouve Chanaz près du départ (S802) : le fichier de
+  // toute la France n'est plus demandé, plus rien ne fait remonter les cases.
+  await expect(page.getByTestId('commune-statut')).toHaveText(/^1 commune /)
   await page.getByTestId('moment-tout').check()
   await expect(page.locator('button.ligne', { hasText: 'Brasserie de Chanaz' })).toHaveCount(1)
   await expect(page.getByTestId('plus-de-filtres-resume')).not.toContainText('quand')

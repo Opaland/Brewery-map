@@ -78,6 +78,10 @@ function Tableau({
   finProche: string | undefined
 }) {
   const fermeture = phraseFermeture(bloc)
+  const passee = bloc.jusquau !== undefined && dateDeParis(maintenant) > bloc.jusquau
+  // Finie, la grille le dit à la même place que la veille : au-dessus des
+  // heures, pas en petit dessous (S806, #595, Hugo).
+  const enTete = finProche ?? (passee && fermeture === undefined ? phraseJusquau(bloc, maintenant) : undefined)
   return (
     <div className="horaires-bloc">
       {avecMaintenant && <Maintenant blocs={blocs} bloc={bloc} maintenant={maintenant} departement={departement} />}
@@ -86,9 +90,9 @@ function Tableau({
           <strong>{t('À savoir :')}</strong> <EnFrancais>{bloc.remarque}</EnFrancais>
         </p>
       )}
-      {finProche !== undefined && (
+      {enTete !== undefined && (
         <p className="horaires-remarque" data-testid="horaires-fin-proche">
-          <strong>{finProche}</strong>
+          <strong>{enTete}</strong>
         </p>
       )}
       {fermeture === undefined ? (
@@ -110,8 +114,8 @@ function Tableau({
           période de validité, quand la source la donne (S426, #429) ; sinon,
           on ne la sait pas (S295, la fiche face à la concurrence). Une
           fermeture datée dit déjà sa période (S558) ; passée, elle dit son
-          année (S578). La fin proche est déjà dite au-dessus (S774). */}
-      {finProche === undefined && (fermeture === undefined || (bloc.jusquau !== undefined && dateDeParis(maintenant) > bloc.jusquau)) && (
+          année (S578). La fin, proche ou passée, est déjà dite au-dessus (S774, S806). */}
+      {enTete === undefined && (fermeture === undefined || passee) && (
         <p className="fiche-aide" data-testid="horaires-validite">
           {phraseJusquau(bloc, maintenant) ?? t('Ils peuvent avoir changé depuis : la source ne dit pas jusqu’à quand ils valent.')}
         </p>

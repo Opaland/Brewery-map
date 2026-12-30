@@ -4113,3 +4113,31 @@ Cédric : « Oui, deux lignes ». Mesuré autour de Brignais à 412 px : 6 raiso
 ## S799 — Le champ `km` quitte les fiches *(30/12, #622)*
 
 Cédric : « Oui, le retirer ». Rien ne lisait cette distance depuis Brignais. Le fichier du 15/10 et les lots d'avant la portent encore, leur empreinte étant fixée : elle s'ôte à leur lecture (`sansKm`), et la garde rejoue les accords jusqu'au fichier d'aujourd'hui, à l'octet près.
+
+## S801 — Le carnet dit ce qui se perd et ce qui revient *(30/12, #629)*
+
+Six lots menés en parallèle à la demande de Cédric (S801 à S806), une seule PR. Une note, un favori ou une visite que l'appareil n'arrive pas à garder se dit dans une alerte en haut de l'écran, qui reste jusqu'à ce qu'on la ferme ou que l'écriture remarche. Le premier jet la disait dans la barre du compte : Odile et la revue adverse l'ont vue hors de l'écran à 320 px et à 200 % de texte. Avant d'ouvrir une sauvegarde, l'écran prévient que ce qu'on a retiré d'un seul côté revient ; « Reprendre une sauvegarde » reste après le premier favori.
+
+## S802 — « Brasseries Lyon », et le type retiré sans un mot *(30/12, #595)*
+
+« Brasseries Lyon » et « brasserie Lyon » montrent toutes les brasseries de la ville. Un type gardé qui ne montre rien dans le département d'un lien tombe, et l'écran le dit, sous le champ : la phrase partait en fin de page. « Blonde Finistère » choisi avant l'arrivée des fiches garde son style. « Tout effacer » lève aussi le département et « Quand ? » (Marie). Les notes des anciennes versions sortent du premier écran.
+
+## S803 — Hors ligne : communes à part, tuiles rafraîchies, page de repli *(30/12, #617)*
+
+Le fichier des communes n'empêche plus l'installation et ne se redemande que s'il a changé ; manquant, il est redemandé chaque minute, page ouverte. Une tuile gardée se rafraîchit à la date fixée par OpenStreetMap ; sans réseau, elle reste. Une page jamais vue ouvre une page de repli. « Prête » ne s'affiche plus pendant une mise à jour, et le bandeau d'une version qui attend revient à chaque ouverture : il ne se montrait qu'une fois.
+
+## S804 — Un lot faux ne passe plus sans erreur *(30/12, #618, #620)*
+
+`campagne.ts rendre` s'arrête si une lecture se perd en route, avec sa raison, et refuse un lot déjà appliqué. `controler` lit « + 33 1 64 … » et « 4-7pm », et ouvre les pages d'un retrait. `trier` reçoit les écarts en valeurs : il acceptait une ligne dont la source répondait 302. Un signalement d'avant un déménagement retrouve sa fiche par son nom. `recontrole` relit aussi les pages des horaires et du contact : 366 adresses jamais relues, pour 338 fiches.
+
+## S805 — L'entrée et les toilettes : relues, citées du site, trouvées plus vite *(30/12, #613)*
+
+La veille relit les pages citées ; au premier passage, les 232 relevés d'acceslibre se relisent sans écart. Le site d'une brasserie peut servir de source, avec ses mots cités : seuls des mots connus y passent, car une liste de mots suspects laissait promettre le plain-pied d'une terrasse (Nadia, revue adverse). Une fiche sans téléphone ni site renvoie à sa source. Un lien sous « En bref » mène au relevé.
+
+## S806 — La page ne saute plus, la légende se lit hors ligne, et les pages web nuancent *(30/12, #630, #595)*
+
+Retirer un favori depuis sa fiche ne fait plus sauter la page de 401 px : le navigateur croyait le compte caché, posé dans la marge de défilement. Hors ligne, la légende de la carte se lit de 320 à 412 px ; sous 640 px de haut, c'est le bandeau qui se lit en défilant. La page web d'une brasserie « Acheter seulement » porte la nuance de la fiche, et celle d'un département dit combien de catégories sont seulement probables. Une grille finie le dit au-dessus du tableau.
+
+## Mash Pit Brewpub, à Seignosse *(30/12, #622, données)*
+
+Choix de Cédric : « Ajouter Mash Pit, garder La Séquère ». Lot `mash-pit-seignosse`, refait sur le site de la brasserie, relu mot à mot : heures du bar, téléphone et quatre bières. La Séquère garde « À confirmer », et sa note dit l'autre brasserie. 990 fiches.

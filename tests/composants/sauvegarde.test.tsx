@@ -53,13 +53,18 @@ it('CA5 : les visites aux dates différentes sont nommées, jamais « tout étai
     { actuelles: avec({ visites: [visite('A', '2026-10-01'), visite('B', '2026-10-01')] }) },
   )
   await waitFor(() => {
-    expect(phrases().slice(1)).toEqual(['Visites mises à la date du fichier, plus récente : A.', 'Visites laissées à la date de cet appareil, plus récente : B.'])
+    expect(phrases().slice(1)).toEqual(['Visites mises à la date du fichier, plus récente : A (1 novembre 2026, et non 1 octobre 2026).', 'Visites laissées à la date de cet appareil, plus récente : B (1 octobre 2026, et non 1 janvier 2026).'])
   })
   cleanup()
   ouvrir({ visites: [visite('B', '2026-01-01')] }, { actuelles: avec({ visites: [visite('B', '2026-10-01')] }) })
   await waitFor(() => {
-    expect(phrases().slice(1)).toEqual(['Sauvegarde lue : rien n’a été ajouté.', 'Visites laissées à la date de cet appareil, plus récente : B.'])
+    expect(phrases().slice(1)).toEqual(['Sauvegarde lue : rien n’a été ajouté.', 'Visites laissées à la date de cet appareil, plus récente : B (1 octobre 2026, et non 1 janvier 2026).'])
   })
+})
+
+it('S801, CA4 : dit avant d’ouvrir que ce qui a été retiré d’un seul côté revient', () => {
+  render(<Sauvegarde actuelles={avec({})} actuels={undefined} onReprendre={() => Promise.resolve(true)} />)
+  expect(screen.getByTestId('sauvegarde').textContent).toMatch(/Elle n’enlève rien : un favori, une visite ou un bout de note que vous aviez retiré d’un seul côté revient\./)
 })
 
 it('CA4 : la note trop longue pour être réunie s’affiche en entier', async () => {

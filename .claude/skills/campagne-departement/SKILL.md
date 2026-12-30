@@ -80,7 +80,12 @@ npx tsx outils/campagne.ts rendre 03 "l'Allier" S341
 ```
 
 L'outil géocode, assemble, contrôle (et s'arrête sur un écart), puis écrit
-`curation/dep-<dép>.md`.
+`curation/dep-<dép>.md`. Il s'arrête aussi (S804) :
+- si une lecture se perd en route (refusée, ou sans position dans le
+  département : une commune fusionnée, par exemple). Il la nomme avec sa
+  raison : la corriger dans `<dép>-lus.json`, ou la retirer et écrire une
+  raison ;
+- si le lot est déjà appliqué (un accord de `curation/accords/` porte son nom).
 
 ## 5. Revue de la persona
 
@@ -112,7 +117,8 @@ Puis :
 ## Relancer ce qui n'a pas pu conclure (S356)
 
 Quand un passage laisse des candidats « à relancer » (quota épuisé, site en
-panne), on ne rejoue **jamais** `rendre` sur un département déjà appliqué :
+panne), on ne rejoue **jamais** `rendre` sur un département déjà appliqué (l'outil le
+refuse depuis S804) :
 la garde de `data/` rejoue chaque accord sur le lot tel qu'il est dans
 `curation/`, et un `dep-21.json` réécrit la ferait rougir. La relance a son
 lot à elle :

@@ -4,7 +4,7 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
 import { Acces } from '../../src/Acces'
 import { Bieres } from '../../src/Bieres'
-import { CeQuiManque } from '../../src/Fiche'
+import { AideAchatSeulement, CeQuiManque } from '../../src/Fiche'
 import { enActivite } from '../../src/core/activite'
 import { ceQuiManque, phraseConfiance, phraseDuManque } from '../../src/core/fiche'
 import { cheminDeBrasserie, donneesStructurees, pageDeBrasserie } from '../../src/core/pages'
@@ -23,6 +23,7 @@ const texte = (html: string) =>
 const fermee = { source: 'https://annuaire.exemple.fr/x', verifieLe: '2026-11-02' }
 const semaine = { lun: [], mar: [], mer: [], jeu: [], ven: [], sam: [], dim: [] }
 const preuve = { source: 'https://www.exemple.fr/venir', verifieLe: '2026-12-01' }
+const contact = { site: 'https://www.exemple.fr/', ...preuve }
 const FAIBLE = 'Ce qu’on peut y faire est probable, pas établi par la source : lisez-la avant d’y aller.'
 
 describe('CA1 : la confiance', () => {
@@ -40,6 +41,16 @@ describe('CA1 : la confiance', () => {
     // Les données structurées ne disent pas la catégorie : rien n'y est affirmé.
     expect(JSON.stringify(donneesStructurees(fiche({ conf: 'faible' }), 'u'))).not.toMatch(/consommer|acheter|amenityFeature/i)
   })
+})
+
+it('S806 (#630) : « Acheter seulement » est nuancé dans les mots de la fiche, avant la note ; rien ailleurs', () => {
+  const phrase = 'Cette catégorie n’exclut ni une visite, ni une dégustation, ni un bar ouvert de temps en temps : voyez ce que dit la source.'
+  const html = page({ cat: 2 })
+  expect(html.split(phrase)).toHaveLength(2)
+  expect(html.indexOf(phrase)).toBeGreaterThan(html.indexOf('Acheter seulement</strong>'))
+  expect(html.indexOf(phrase)).toBeLessThan(html.indexOf('<h2>Ce que dit la source</h2>'))
+  for (const cat of [0, 1, 3, 4] as const) expect(page({ cat }), String(cat)).not.toContain(phrase)
+  expect(page({ cat: 2, fermee })).not.toContain(phrase)
 })
 
 describe('CA2 : les horaires inconnus', () => {
@@ -66,10 +77,19 @@ describe('CA2 : les horaires inconnus', () => {
 
 it('CA3 : l’entrée et les toilettes inconnues sont dites ; pas en catégorie 0, ni fermée, ni connues', () => {
   const phrase = 'L’entrée et les toilettes : à confirmer auprès de la brasserie.'
-  expect(page()).toContain(phrase)
+  expect(page({ contact })).toContain(phrase)
   expect(page({ cat: 0, conf: '' })).not.toContain(phrase)
   expect(page({ fermee })).not.toContain(phrase)
   expect(page({ acces: { entree: 'plain-pied', source: 'https://acceslibre.beta.gouv.fr/x/', verifieLe: '2026-12-01' } })).not.toContain(phrase)
+})
+
+it('S805 CA6 : ni téléphone ni site : la page le dit au lieu de renvoyer à la brasserie', () => {
+  const rien = 'Ni téléphone ni site dans la fiche : voyez sa source.'
+  const acces = { entree: 'plain-pied' as const, source: 'https://acceslibre.beta.gouv.fr/x/', verifieLe: '2026-12-01' }
+  expect(page()).toContain(`L’entrée et les toilettes : à confirmer. ${rien}`)
+  expect(page({ acces })).toContain(`ne l’avons pas vérifié sur place. ${rien}`)
+  expect(page({ acces, contact })).toContain('en cas de doute, demandez à la brasserie.')
+  for (const html of [page({ contact }), page({ acces, contact }), page({ fermee }), page({ cat: 0, conf: '' })]) expect(html).not.toContain(rien)
 })
 
 describe('CA4 : les bières', () => {
@@ -131,12 +151,17 @@ describe('CA6 : page et fiche d’accord, sur toutes les fiches de data/', () =>
   const rendu = (c: ComponentType<{ brasserie: Brasserie }>, b: Brasserie) => renderToStaticMarkup(createElement(c, { brasserie: b }))
 
   it('ce que disent les composants de la fiche est dans la page', () => {
-    const vus = { confiance: 0, manque: 0, entree: 0, mentions: 0 }
+    const vus = { achat: 0, confiance: 0, manque: 0, entree: 0, releve: 0, mentions: 0 }
     for (const b of FICHES) {
       const lue = texte(pageDeBrasserie(b, cheminDeBrasserie(b)))
       if (enActivite(b) && b.cat !== 0) {
         expect(lue, b.n).toContain(phraseConfiance(b))
         vus.confiance++
+      }
+      const achat = /data-testid="fiche-achat-seulement">([^<]*)</.exec(rendu(AideAchatSeulement, b))?.[1]
+      if (achat !== undefined) {
+        expect(lue, b.n).toContain(achat)
+        vus.achat++
       }
       const manque = phraseDuManque(ceQuiManque(b))
       if (manque !== '') {
@@ -144,7 +169,14 @@ describe('CA6 : page et fiche d’accord, sur toutes les fiches de data/', () =>
         expect(lue, b.n).toContain(manque)
         vus.manque++
       }
-      const inconnu = /data-testid="fiche-acces-inconnu">([^<]*)</.exec(rendu(Acces, b))?.[1]
+      const bloc = rendu(Acces, b)
+      const releve = /data-testid="fiche-acces".*?<\/h\d>(.*)<\/div>$/.exec(bloc)?.[1]
+      if (releve !== undefined) {
+        // Sans l'avis « nouvel onglet » des liens de la fiche.
+        for (const phrase of texte(releve).split(/(?<=\.) /).slice(-1)) expect(lue, b.n).toContain(phrase)
+        vus.releve++
+      }
+      const inconnu = /data-testid="fiche-acces-inconnu">([^<]*)</.exec(bloc)?.[1]
       if (inconnu !== undefined) {
         expect(lue, b.n).toContain(inconnu)
         vus.entree++

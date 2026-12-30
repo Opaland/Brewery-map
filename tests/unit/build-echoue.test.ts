@@ -38,7 +38,7 @@ describe('S506 (#442) : un build qui échoue dit pourquoi', () => {
   it('un build qui a écrit sans service worker échoue toujours : la garde ne se tait qu’après un échec', async () => {
     await expect(
       build({ root: projet(), configFile: false, logLevel: 'silent', plugins: [motDuMois(), precacheServiceWorker(), sansCle()] }),
-    ).rejects.toThrow(/ENOENT.*(manifest|icon|sw\.js|theme|communes)/)
+    ).rejects.toThrow(/ENOENT.*(manifest|icon|sw\.js|theme|communes|hors-ligne|pages|polices)/)
   })
 
   it.each(['dist', 'ailleurs', 'absolu'])('une clé dans un fichier publié fait échouer le build, sortie : %s', async (sortie) => {

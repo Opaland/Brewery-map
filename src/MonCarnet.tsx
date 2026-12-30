@@ -25,7 +25,9 @@ interface Props {
   titre: RefObject<HTMLHeadingElement>
   /** Sur téléphone : le bouton du carnet vide, qui mène à la liste. */
   onListe?: (() => void) | undefined
-  /** Du carnet vide à « Ouvrir une sauvegarde » (S790) ; absent quand ce navigateur ne garde rien. */
+  /** Des favoris, visites ou notes de brasseries disparues, montrés plus bas : le carnet n'est pas vide (S801, #629). */
+  disparues: boolean
+  /** Mène à « Ouvrir une sauvegarde » (S790) ; absent quand ce navigateur ne garde rien. */
   onReprendre?: (() => void) | undefined
   /** Ce que le carnet garde et permet : tournée, partage, sauvegarde, effacement. */
   children: ReactNode
@@ -46,8 +48,15 @@ function Etat({ fiche, instant, moment }: { fiche: Brasserie; instant: Date; mom
  * L'écran « Mon carnet » (S495, #342) : ce que la personne a gardé, relu d'un
  * coup, sans rouvrir chaque fiche. Tout vient de l'appareil ; rien ne part.
  */
-export function MonCarnet({ entrees, pret, depart, precision, moment, onVoir, titre, onListe, onReprendre, children }: Props) {
+export function MonCarnet({ entrees, pret, depart, precision, moment, onVoir, titre, onListe, onReprendre, disparues, children }: Props) {
   const instant = useMinute()
+  const reprendre = onReprendre !== undefined && (
+    <span className="depart-actions">
+      <button type="button" onClick={onReprendre} data-testid="carnet-vers-sauvegarde">
+        {t('Reprendre une sauvegarde')}
+      </button>
+    </span>
+  )
   return (
     <section className="carnet" aria-labelledby="titre-carnet" data-testid="mon-carnet">
       <h2 id="titre-carnet" tabIndex={-1} ref={titre}>
@@ -57,7 +66,9 @@ export function MonCarnet({ entrees, pret, depart, precision, moment, onVoir, ti
         <>
         <p className="champ-aide carnet-vide" data-testid="carnet-vide">
           {pret
-            ? t('Votre carnet est vide. Ouvrez une brasserie de la liste, puis « Favori », « J’y suis allé·e » ou écrivez une note : elle apparaîtra ici.')
+            ? disparues
+              ? t('Aucune brasserie de la liste dans votre carnet. Ouvrez-en une, puis « Favori », « J’y suis allé·e » ou écrivez une note : elle apparaîtra ici.')
+              : t('Votre carnet est vide. Ouvrez une brasserie de la liste, puis « Favori », « J’y suis allé·e » ou écrivez une note : elle apparaîtra ici.')
             : t('Votre carnet arrive avec les fiches…')}
           {pret && onListe !== undefined && (
             <span className="depart-actions">
@@ -70,11 +81,7 @@ export function MonCarnet({ entrees, pret, depart, precision, moment, onVoir, ti
         {onReprendre !== undefined && (
           <div className="champ-aide carnet-vide" data-testid="carnet-reprise">
             {t('Vos favoris, visites et notes sont sur un autre appareil ? Enregistrez-y une sauvegarde, puis ouvrez-la ici.')}
-            <span className="depart-actions">
-              <button type="button" onClick={onReprendre} data-testid="carnet-vers-sauvegarde">
-                {t('Reprendre une sauvegarde')}
-              </button>
-            </span>
+            {reprendre}
           </div>
         )}
         </>
@@ -147,6 +154,8 @@ export function MonCarnet({ entrees, pret, depart, precision, moment, onVoir, ti
             </li>
           ))}
         </ul>
+        {/* Le premier favori posé sur un téléphone neuf ne cache plus la reprise (S801, #629). */}
+        {reprendre !== false && <div className="carnet-vide">{reprendre}</div>}
         </>
       )}
       {children}

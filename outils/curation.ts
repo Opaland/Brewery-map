@@ -15,7 +15,8 @@
  *
  *   npx tsx outils/curation.ts controler curation/lot-XX.json
  *     Rouvre chaque source : la page répond-elle, le numéro proposé y
- *     figure-t-il ? Ne remplace pas la relecture des extraits.
+ *     figure-t-il ? Les pages d'un retrait doivent répondre aussi (S804). Ne
+ *     remplace pas la relecture des extraits.
  *
  *   npx tsx outils/curation.ts appliquer curation/lot-XX.json 1,3,4
  *     Vérifie que les propositions 1, 3 et 4 donnent un fichier valide et
@@ -34,9 +35,7 @@
  */
 import { defautDuPointOsm } from '../src/core/position-osm'
 import { defautDeCommune } from './commune-du-point'
-import { closeSync, existsSync, mkdirSync, mkdtempSync, openSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
-import { tmpdir } from 'node:os'
-import { join } from 'node:path'
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import {
   appliquerLot,
   diffLisible,
@@ -55,10 +54,12 @@ import {
   revuesDesFichiers,
   estUneRequeteDeCommune,
   GEOCODEUR,
+  type Lot,
 } from '../src/core/curation'
 import { normaliser } from '../src/core/recherche'
 import { adresseSurLaPage, arrondi5, positionALAdresse } from '../src/core/positions'
-import { accesSurLaPage, type Acces } from '../src/core/acces'
+import { ecartsDAcces } from './acces-regles'
+import type { Acces } from '../src/core/acces'
 import { apercuDuNumero } from '../src/apercu'
 import * as React from 'react'
 import { centreConfirme } from '../src/core/candidats'
@@ -67,13 +68,10 @@ import { validerBrasseries, type Brasserie } from '../src/core/schema'
 
 import { empreinte, fichiersDeLots, lireTexte } from './lots'
 import { sansLesAppliquees, trierParRegle, type LotNomme } from '../src/core/regle'
-import { execFileSync } from 'node:child_process'
-import { TSX_CLI } from './tsx'
 import { accordSchema, nomDAccord } from '../src/core/garde-donnees'
 import { lirePage, lirePagesDe } from './lire-page'
 import { defautsBieresSurLaPage } from '../src/core/bieres-ia'
 import { defautsSurLaPage } from '../src/core/relecture-ia'
-import { supprimerSync } from './supprimer'
 
 // `tsx` ne lit que le tsconfig.json de la racine, qui n'a pas d'options
 // (références de projets) : il compile les composants de l'aperçu (S300) en
@@ -139,23 +137,39 @@ function jsonOuNull(texte: string | undefined): unknown {
   }
 }
 
+type Dire = (ligne: string) => void
+
 /** L'accès relu sur sa page (S701), pour une proposition comme pour une fiche nouvelle. */
-function relireAcces(n: string, acces: Acces, page: string): number {
-  const defauts = accesSurLaPage(acces, page)
-  console.log(`${n} — accès sur ${acces.source} : ${defauts.length === 0 ? 'trouvé' : `ÉCART (${defauts.join(', ')})`}`)
+function relireAcces(dire: Dire, n: string, acces: Acces, page: string): number {
+  const defauts = ecartsDAcces(acces, page)
+  dire(`${n} — accès sur ${acces.source} : ${defauts.length === 0 ? 'trouvé' : `ÉCART (${defauts.join(', ')})`}`)
   return defauts.length
 }
 
 /** Les mots de la cuisine relus sur leur page (S780), pour une proposition comme pour une fiche nouvelle. */
-function relireCuisine(n: string, cuisine: NonNullable<Brasserie['cuisine']>, page: string): number {
+function relireCuisine(dire: Dire, n: string, cuisine: NonNullable<Brasserie['cuisine']>, page: string): number {
   const lu = extraitSurLaPage(cuisine.extrait, page)
-  console.log(`${n} — cuisine sur ${cuisine.source} : ${lu ? 'trouvée' : 'ABSENTE'}`)
+  dire(`${n} — cuisine sur ${cuisine.source} : ${lu ? 'trouvée' : 'ABSENTE'}`)
   return lu ? 0 : 1
 }
 
-async function controler(chemin: string | undefined) {
-  const { lot: l } = lot(chemin)
-  let echecs = 0
+/** Ce que `controler` a trouvé, en valeurs : `trier` relisait son texte et manquait les écarts dits autrement (S804). */
+interface Controle {
+  ecarts: number
+  /** Les numéros du lot qui ont au moins un écart. */
+  enEcart: ReadonlySet<number>
+  /** Pourquoi tout accepter échouerait ; vide si cela passe. */
+  refus: readonly string[]
+}
+
+async function controlerLot(l: Lot, dire: Dire): Promise<Controle> {
+  let ecarts = 0
+  const enEcart = new Set<number>()
+  const ecart = (numero: number, combien = 1) => {
+    if (combien === 0) return
+    ecarts += combien
+    enEcart.add(numero)
+  }
   const page = lirePagesDe(l.propositions.flatMap((p) => p.sources), (url) => lirePage(url, {}))
   for (const [i, p] of l.propositions.entries()) {
     const pages = new Map<string, string>()
@@ -167,18 +181,18 @@ async function controler(chemin: string | undefined) {
         const r = await page(url)
         brutes.set(url, r.ok ? r.texte : '')
         pages.set(url, r.ok ? r.texte.replace(/<[^>]*>/g, ' ') : '')
-        console.log(`${String(i + 1)}. ${p.n} — ${url} : ${String(r.status)}${r.raison === undefined ? '' : ` (${r.raison})`}`)
-        if (!r.ok) echecs++
+        dire(`${String(i + 1)}. ${p.n} — ${url} : ${String(r.status)}${r.raison === undefined ? '' : ` (${r.raison})`}`)
+        if (!r.ok) ecart(i + 1)
       } catch (e) {
-        console.log(`${String(i + 1)}. ${p.n} — ${url} : injoignable (${String(e)})`)
-        echecs++
+        dire(`${String(i + 1)}. ${p.n} — ${url} : injoignable (${String(e)})`)
+        ecart(i + 1)
       }
     }
     // S552 : l'extrait se relit sur les pages de la proposition, comme celui d'une fiche nouvelle.
-    const ecart = ecartDExtrait(l.lot, p, pages.values())
-    if (ecart !== undefined) {
-      console.log(`${String(i + 1)}. ${p.n} — ${ecart}`)
-      echecs++
+    const defautDExtrait = ecartDExtrait(l.lot, p, pages.values())
+    if (defautDExtrait !== undefined) {
+      dire(`${String(i + 1)}. ${p.n} — ${defautDExtrait}`)
+      ecart(i + 1)
     }
     // S268 : le centre IGN se relit au géocodeur, pour la commune de la fiche ;
     // celle où elle va, si elle déménage (S322).
@@ -188,8 +202,8 @@ async function controler(chemin: string | undefined) {
       const c = p.changements.c ?? fiche?.c
       const d = p.changements.d ?? fiche?.d
       const ok = c !== undefined && d !== undefined && lat !== undefined && lon !== undefined && centreRelu(p.sources, (u) => pages.get(u), { d, c, lat, lon })
-      console.log(`${String(i + 1)}. ${p.n} — centre IGN de ${c ?? '?'} : ${ok ? 'confirmé' : 'ABSENT'}`)
-      if (!ok) echecs++
+      dire(`${String(i + 1)}. ${p.n} — centre IGN de ${c ?? '?'} : ${ok ? 'confirmé' : 'ABSENT'}`)
+      if (!ok) ecart(i + 1)
     }
     // S557 : le point OpenStreetMap se relit sur l'objet cité.
     if (p.changements.coordPrecision === 'osm') {
@@ -207,8 +221,8 @@ async function controler(chemin: string | undefined) {
         fiche === undefined || lat === undefined || lon === undefined
           ? 'fiche ou position absente'
           : (defautDuPointOsm(fiche, { lat, lon }, reponse, osm) ?? (await defautDeCommune({ lat, lon }, fiche.c)))
-      console.log(`${String(i + 1)}. ${p.n} — point OpenStreetMap : ${defaut ?? 'confirmé'}`)
-      if (defaut !== undefined) echecs++
+      dire(`${String(i + 1)}. ${p.n} — point OpenStreetMap : ${defaut ?? 'confirmé'}`)
+      if (defaut !== undefined) ecart(i + 1)
     }
     // S322 : une fiche qui déménage à une adresse : le géocodeur cité la place
     // bien dans sa nouvelle commune (revue adverse S322 : un point à Paris
@@ -224,8 +238,8 @@ async function controler(chemin: string | undefined) {
         }
       })()
       const ok = villes.includes(normaliser(p.changements.c))
-      console.log(`${String(i + 1)}. ${p.n} — adresse dans ${p.changements.c} : ${ok ? 'confirmée' : 'ABSENTE'}`)
-      if (!ok) echecs++
+      dire(`${String(i + 1)}. ${p.n} — adresse dans ${p.changements.c} : ${ok ? 'confirmée' : 'ABSENTE'}`)
+      if (!ok) ecart(i + 1)
     }
     // S509 : une position à l'adresse que la fiche a déjà : l'adresse se relit
     // sur une page citée, et le géocodeur cité rend le même point.
@@ -235,41 +249,41 @@ async function controler(chemin: string | undefined) {
       const relue = fiche !== undefined && p.sources.some((u) => !u.startsWith(GEOCODEUR) && adresseSurLaPage(brutes.get(u) ?? '', fiche))
       const point = fiche === undefined ? undefined : positionALAdresse(jsonOuNull(pages.get(requete)), fiche)
       const ok = relue && point?.ok === true && point.lat === arrondi5(p.changements.lat) && point.lon === arrondi5(p.changements.lon)
-      console.log(`${String(i + 1)}. ${p.n} — ${fiche?.addr ?? '?'} : ${ok ? 'relue, et placée par l’IGN' : relue ? 'POINT NON CONFIRMÉ' : 'ADRESSE ABSENTE'}`)
-      if (!ok) echecs++
+      dire(`${String(i + 1)}. ${p.n} — ${fiche?.addr ?? '?'} : ${ok ? 'relue, et placée par l’IGN' : relue ? 'POINT NON CONFIRMÉ' : 'ADRESSE ABSENTE'}`)
+      if (!ok) ecart(i + 1)
     }
     const tel = p.changements.contact?.tel
     if (tel !== undefined) {
       const source = p.changements.contact?.source ?? ''
       const trouve = numeroSurLaPage(tel, pages.get(source) ?? '')
-      console.log(`${String(i + 1)}. ${p.n} — ${tel} sur ${source} : ${trouve ? 'trouvé' : 'ABSENT'}`)
-      if (!trouve) echecs++
+      dire(`${String(i + 1)}. ${p.n} — ${tel} sur ${source} : ${trouve ? 'trouvé' : 'ABSENT'}`)
+      if (!trouve) ecart(i + 1)
     }
     // S403 : la catégorie qu'un lot de relecture par Claude propose se
     // relit ici, sur la page chargée hors de l'appel.
     for (const d of defautsSurLaPage(l.lot, p, pages.get(p.sources[0] ?? '') ?? '')) {
-      console.log(`${String(i + 1)}. ${p.n} — catégorie ${String(p.changements.cat)} sur ${p.sources[0] ?? '?'} : ${d}`)
-      echecs++
+      dire(`${String(i + 1)}. ${p.n} — catégorie ${String(p.changements.cat)} sur ${p.sources[0] ?? '?'} : ${d}`)
+      ecart(i + 1)
     }
     // S428 : les bières qu'un lot de Claude propose se relisent de même.
     for (const d of defautsBieresSurLaPage(l.lot, p, pages.get(p.sources[0] ?? '') ?? '')) {
-      console.log(`${String(i + 1)}. ${p.n} — bières sur ${p.sources[0] ?? '?'} : ${d}`)
-      echecs++
+      dire(`${String(i + 1)}. ${p.n} — bières sur ${p.sources[0] ?? '?'} : ${d}`)
+      ecart(i + 1)
     }
-    // S701 : l'entrée et les toilettes, sur la page d'acceslibre.
+    // S701 : l'entrée et les toilettes, sur la page d'acceslibre ou du site (S805).
     const acces = p.changements.acces
     if (acces !== undefined) {
-      echecs += relireAcces(`${String(i + 1)}. ${p.n}`, acces, pages.get(acces.source) ?? '')
+      ecart(i + 1, relireAcces(dire, `${String(i + 1)}. ${p.n}`, acces, pages.get(acces.source) ?? ''))
     }
     // S780 : « Cuisine sur place », dans les mots du site.
     const { cuisine } = p.changements
-    if (cuisine !== undefined) echecs += relireCuisine(`${String(i + 1)}. ${p.n}`, cuisine, pages.get(cuisine.source) ?? '')
+    if (cuisine !== undefined) ecart(i + 1, relireCuisine(dire, `${String(i + 1)}. ${p.n}`, cuisine, pages.get(cuisine.source) ?? ''))
     // S63 : les horaires proposés pour une fiche existante se relisent aussi
     // sur la page de leur bloc ; seuls ceux des fiches nouvelles l'étaient (S262).
     for (const bloc of p.changements.horaires ?? []) {
       const absentes = horairesSurLaPage(bloc, pages.get(bloc.source) ?? '', p.changements.horaires)
-      console.log(`${String(i + 1)}. ${p.n} — horaires (${bloc.nature}) sur ${bloc.source} : ${absentes.length === 0 ? 'trouvés' : `ABSENTS (${absentes.join(', ')})`}`)
-      echecs += absentes.length
+      dire(`${String(i + 1)}. ${p.n} — horaires (${bloc.nature}) sur ${bloc.source} : ${absentes.length === 0 ? 'trouvés' : `ABSENTS (${absentes.join(', ')})`}`)
+      ecart(i + 1, absentes.length)
     }
   }
   // Les fiches nouvelles (S247) : chaque source répond, et l'extrait est
@@ -284,77 +298,78 @@ async function controler(chemin: string | undefined) {
         const r = await lirePage(url)
         const page = r.texte
         lues.set(url, page)
-        console.log(`${n} — ${url} : ${String(r.status)}${r.raison === undefined ? '' : ` (${r.raison})`}`)
-        if (!r.ok) echecs++
+        dire(`${n} — ${url} : ${String(r.status)}${r.raison === undefined ? '' : ` (${r.raison})`}`)
+        if (!r.ok) ecart(base + i + 1)
         else {
           if (url === a.fiche.src) {
             const lu = extraitSurLaPage(a.extrait, page)
-            console.log(`${n} — extrait sur ${url} : ${lu ? 'trouvé' : 'ABSENT'}`)
-            if (!lu) echecs++
+            dire(`${n} — extrait sur ${url} : ${lu ? 'trouvé' : 'ABSENT'}`)
+            if (!lu) ecart(base + i + 1)
           }
           // S261 : le contact se relit sur sa propre page.
           if (a.fiche.contact !== undefined && url === a.fiche.contact.source) {
             const { absents, parLaPageMeme } = contactSurLaPage(a.fiche.contact, page)
             const meme = parLaPageMeme.length === 0 ? '' : ` ; ${parLaPageMeme.join(', ')} = la page lue elle-même`
-            console.log(`${n} — contact sur ${url} : ${absents.length === 0 ? 'trouvé' : `ABSENT (${absents.join(', ')})`}${meme}`)
-            echecs += absents.length
+            dire(`${n} — contact sur ${url} : ${absents.length === 0 ? 'trouvé' : `ABSENT (${absents.join(', ')})`}${meme}`)
+            ecart(base + i + 1, absents.length)
           }
-          if (a.fiche.acces?.source === url) echecs += relireAcces(n, a.fiche.acces, page)
-          if (a.fiche.cuisine?.source === url) echecs += relireCuisine(n, a.fiche.cuisine, page)
+          if (a.fiche.acces?.source === url) ecart(base + i + 1, relireAcces(dire, n, a.fiche.acces, page))
+          if (a.fiche.cuisine?.source === url) ecart(base + i + 1, relireCuisine(dire, n, a.fiche.cuisine, page))
           // S262 : chaque heure d'un bloc d'horaires se relit sur la page du bloc.
           for (const bloc of (a.fiche.horaires ?? []).filter((b) => b.source === url)) {
             const absentes = horairesSurLaPage(bloc, page, a.fiche.horaires)
-            console.log(`${n} — horaires (${bloc.nature}) sur ${url} : ${absentes.length === 0 ? 'trouvés' : `ABSENTS (${absentes.join(', ')})`}`)
-            echecs += absentes.length
+            dire(`${n} — horaires (${bloc.nature}) sur ${url} : ${absentes.length === 0 ? 'trouvés' : `ABSENTS (${absentes.join(', ')})`}`)
+            ecart(base + i + 1, absentes.length)
           }
         }
       } catch (e) {
-        console.log(`${n} — ${url} : injoignable (${String(e)})`)
-        echecs++
+        dire(`${n} — ${url} : injoignable (${String(e)})`)
+        ecart(base + i + 1)
       }
     }
     // S269 : le centre IGN d'une fiche nouvelle se relit comme celui d'une proposition.
     if (a.fiche.coordPrecision === 'centre') {
       const ok = centreRelu(a.sources, (u) => lues.get(u), a.fiche)
-      console.log(`${n} — centre IGN de ${a.fiche.c} : ${ok ? 'confirmé' : 'ABSENT'}`)
-      if (!ok) echecs++
+      dire(`${n} — centre IGN de ${a.fiche.c} : ${ok ? 'confirmé' : 'ABSENT'}`)
+      if (!ok) ecart(base + i + 1)
+    }
+  }
+  // S804 : un retrait dit où il a été cherché : chaque page répond.
+  const baseRetraits = base + (l.ajouts ?? []).length
+  for (const [i, r] of (l.retraits ?? []).entries()) {
+    const numero = baseRetraits + i + 1
+    for (const url of r.sources) {
+      try {
+        const lue = await lirePage(url)
+        dire(`${String(numero)}. ${r.n} (retrait) — ${url} : ${String(lue.status)}${lue.raison === undefined ? '' : ` (${lue.raison})`}`)
+        if (!lue.ok) ecart(numero)
+      } catch (e) {
+        dire(`${String(numero)}. ${r.n} (retrait) — ${url} : injoignable (${String(e)})`)
+        ecart(numero)
+      }
     }
   }
   // Tout accepter doit passer : sinon « controler » rassurait quand
   // « appliquer 1-131 » échouait (revue métier S14).
   const total = numerosDuLot(l)
   const tout = appliquerLot(donnees(), l, new Set(Array.from({ length: total }, (_, i) => i + 1)))
-  if (!tout.ok) {
-    console.log(`Tout accepter échouerait :\n${tout.erreurs.join('\n')}`)
-    echecs += tout.erreurs.length
-  }
-  sortir(echecs === 0 ? 'Contrôle sans écart.' : `${String(echecs)} écart(s) : à revoir avant de présenter le lot.`, echecs === 0 ? 0 : 1)
+  const refus = tout.ok ? [] : tout.erreurs
+  if (refus.length > 0) dire(`Tout accepter échouerait :\n${refus.join('\n')}`)
+  return { ecarts: ecarts + refus.length, enEcart, refus }
 }
 
-/** La sortie de `controler` sur un lot, qu'il passe ou non (il sort en 1 sur un écart). */
-/**
- * La sortie de `controler` passe par un fichier, pas par un tube : lue dans un
- * tube, elle perdait parfois sa fin (`sortir` termine le processus avant que
- * tout soit écrit), et un lot sans écart passait « sans verdict » (S266 :
- * dep-37 puis s54, d'un tri à l'autre ; écrite dans un fichier, la sortie de
- * s54 était entière trois fois sur trois).
- */
-function controlerEnSilence(chemin: string): string {
-  const dossier = mkdtempSync(join(tmpdir(), 'controler-'))
-  const fichier = join(dossier, 'sortie.txt')
+async function controler(chemin: string | undefined) {
+  const { ecarts } = await controlerLot(lot(chemin).lot, console.log)
+  sortir(ecarts === 0 ? 'Contrôle sans écart.' : `${String(ecarts)} écart(s) : à revoir avant de présenter le lot.`, ecarts === 0 ? 0 : 1)
+}
+
+/** Le contrôle d'un lot pour `trier`, sans rien afficher ; `null` s'il ne va pas au bout, ou si le lot est daté du futur. */
+async function controleDuTri(l: Lot): Promise<Controle | null> {
+  if (!lireLot(l, AUJOURDHUI).ok) return null
   try {
-    const fd = openSync(fichier, 'w')
-    try {
-      execFileSync(process.execPath, [TSX_CLI, 'outils/curation.ts', 'controler', chemin], { stdio: ['ignore', fd, fd] })
-    } catch {
-      // Un écart sort en code non nul, et son verdict sur la sortie d'erreur :
-      // les deux vont dans le même fichier.
-    } finally {
-      closeSync(fd)
-    }
-    return readFileSync(fichier, 'utf8')
-  } finally {
-    supprimerSync(dossier)
+    return await controlerLot(l, () => undefined)
+  } catch {
+    return null
   }
 }
 
@@ -363,14 +378,14 @@ function controlerEnSilence(chemin: string): string {
  * rejoué sur chaque lot : un numéro qu'il signale (page absente, extrait,
  * contact ou heure absents) passe de « accepté » à « à montrer ».
  */
-function trier(): void {
-  const lots: (LotNomme & { chemin: string; empreinte: string })[] = fichiersDeLots()
+async function trier(): Promise<void> {
+  const lots: (LotNomme & { empreinte: string })[] = fichiersDeLots()
     .sort()
     .flatMap((chemin) => {
       const texte = lireTexte(chemin)
       const l = lireLot(JSON.parse(texte), '9999-12-31')
       return l.ok && numerosDuLot(l.lot) > 0
-        ? [{ nom: l.lot.lot, lot: l.lot, chemin, empreinte: empreinte(texte) }]
+        ? [{ nom: l.lot.lot, lot: l.lot, empreinte: empreinte(texte) }]
         : []
     })
   // S272 : ce qu'un accord a déjà fait entrer ne se décide plus.
@@ -397,26 +412,19 @@ function trier(): void {
   for (const l of lots) {
     if (!Object.hasOwn(acceptees, l.nom) || (acceptees[l.nom] ?? []).length === 0) continue
     const nums = acceptees[l.nom] ?? []
-    const sortie = controlerEnSilence(l.chemin)
-    // Une sortie sans verdict (plantage, coupure) ou un échec global du lot
-    // ne laisse rien accepté : tout le lot est montré (revue adverse S265).
-    const sansVerdict = !/Contrôle sans écart\.|écart\(s\)/.test(sortie)
-    if (sansVerdict || sortie.includes('Tout accepter échouerait')) {
-      const raison = sansVerdict ? 'controler n’a pas rendu de verdict' : 'controler : tout accepter échouerait'
+    const controle = await controleDuTri(l.lot)
+    // Un contrôle qui ne va pas au bout, ou un échec global du lot, ne laisse
+    // rien accepté : tout le lot est montré (revue adverse S265).
+    if (controle === null || controle.refus.length > 0) {
+      const raison = controle === null ? 'controler n’a pas rendu de verdict' : 'controler : tout accepter échouerait'
       for (const k of nums) {
         aMontrer.push({ lot: l.nom, numero: k, n: nomDuNumero(l.lot, k) ?? '?', raison })
       }
       acceptees[l.nom] = []
       continue
     }
-    const enEcart = new Set(
-      sortie
-        .split('\n')
-        .filter((ligne) => /ABSENT|NON CONFIRMÉ|injoignable|: [45]\d\d$/.test(ligne))
-        .map((ligne) => Number(/^(\d+)\./.exec(ligne)?.[1])),
-    )
     acceptees[l.nom] = nums.filter((k) => {
-      if (!enEcart.has(k)) return true
+      if (!controle.enEcart.has(k)) return true
       aMontrer.push({ lot: l.nom, numero: k, n: nomDuNumero(l.lot, k) ?? '?', raison: 'controler signale un écart' })
       return false
     })
@@ -483,7 +491,13 @@ if (commande === 'lot') {
   const veille = args.includes('--veille')
   sortir(lotSuivant(d, taille, BRIGNAIS, dejaRevues(d), { toutes: veille }).join('\n'), 0)
 } else if (commande === 'signalement') {
-  const n = ficheDuSignalement(args[0] ?? '', donnees())
+  const d = donnees()
+  const n = ficheDuSignalement(args[0] ?? '', d)
+  const visee = d.find((b) => b.n === n)
+  if (visee !== undefined && !(args[0] ?? '').trim().endsWith(`(${visee.c})`)) {
+    // S804 : retrouvée par son nom seul ; un homonyme reste possible, l'œil tranche.
+    console.error(`attention : la fiche est à ${visee.c} (${visee.d}), pas à la commune du titre ; vérifier que c'est la même brasserie`)
+  }
   sortir(n ?? 'aucune fiche : titre retouché ou fiche inconnue, à rattacher à la main', n === null ? 1 : 0)
 } else if (commande === 'diff') {
   const { lot: l, empreinte: e } = lot(args[0])
@@ -520,7 +534,7 @@ if (commande === 'lot') {
   }
   sortir(`${diffLisible(donnees(), l, new Set(acceptes))}\n\n(rien n'est écrit : --ecrire ${e}, après l'accord de Cédric)`, 0)
 } else if (commande === 'trier') {
-  trier()
+  await trier()
 } else {
   sortir(
     'usage : lot [taille] | signalement "<titre>" | diff <lot> | controler <lot> | appliquer <lot> <1,2,…> [--ecrire <empreinte>] | trier',

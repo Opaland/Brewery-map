@@ -605,21 +605,24 @@ export function formaterDonnees(brasseries: readonly Brasserie[]): string {
 
 /**
  * La fiche visée par une issue « Signalement : <nom> (<commune>) », titre
- * que pose `lienSignalement` (S10). Nom **et** commune exacts, sinon `null` :
- * un titre retouché se rattache à la main, il ne se devine pas.
+ * que pose `lienSignalement` (S10). Nom **et** commune exacts ; à défaut le nom
+ * exact, s'il n'est porté que par une fiche : elle a pu déménager depuis
+ * (S804). Sinon `null` : un titre retouché se rattache à la main, il ne se
+ * devine pas.
  */
 export function ficheDuSignalement(titre: string, brasseries: readonly Brasserie[]): string | null {
   const m = /^Signalement : (.+) \(([^()]+)\)$/.exec(titre.trim())
   if (m === null) return null
   const [, nom, commune] = m
-  return brasseries.find((b) => b.n === nom && b.c === commune)?.n ?? null
+  const duNom = brasseries.filter((b) => b.n === nom)
+  return (duNom.find((b) => b.c === commune) ?? (duNom.length === 1 ? duNom[0] : undefined))?.n ?? null
 }
 
 /**
  * Le numéro proposé figure-t-il sur la page lue ? Contrôle mécanique de
  * l'extrait (revue code S11 : seule une source sur cinq était rouverte à la
  * main). Entre les chiffres du numéro, un séparateur au plus (espace, point,
- * tiret, espace insécable) ; « +33 4 », « +33 (0)4 », « (+33)4 », « 00 33 4 »
+ * tiret, espace insécable) ; « +33 4 », « +33 (0)4 », « + 33 4 », « (+33)4 », « 00 33 4 »
  * valent « 04 » ; un chiffre collé avant
  * ou après fait échouer, pour ne pas lire un numéro dans un autre. Les
  * séparateurs ne sont pas retirés de toute la page : « 91 1932 Route » y
@@ -631,7 +634,7 @@ export function numeroSurLaPage(tel: string, page: string): boolean {
   // recomposé à travers du texte. Jusqu'à deux (« 04  72 », revue S12).
   const sep = '[\\s.\\-\\u2013\\u00a0]{0,2}'
   const corps = [premier, ...reste].join(sep)
-  const international = `(?:\\(?\\+33\\)?|00${sep}33)${sep}(?:\\(0\\)${sep}|0)?`
+  const international = `(?:\\(?\\+\\s?33\\)?|00${sep}33)${sep}(?:\\(0\\)${sep}|0)?`
   return new RegExp(`(?<![\\d+])(?:0|${international})${corps}(?!\\d)`).test(page.replace(/&nbsp;/g, ' '))
 }
 
@@ -706,6 +709,29 @@ function heureSurLaPage(heure: string, texte: string): boolean {
 }
 
 /**
+ * Les heures à l'anglaise d'une page, réécrites sur 24 h (S804) : « 4pm »
+ * devient « 16h00 », « 4-7pm » et « 9am to 12pm » leurs deux heures. Sans
+ * « am » ni « pm », le début d'une plage prend la moitié du jour qui le met
+ * avant la fin : « 4-7pm » commence à 16 h, « 11-2pm » à 11 h. La virgule
+ * empêche un nombre qui suit (« 7pm 12 rue… ») de passer pour des minutes.
+ */
+function heuresAnglaises(texte: string): string {
+  const heure = '(1[0-2]|0?[1-9])(?:[:.]([0-5]\\d))?'
+  const moitie = '([ap])\\.?\\s?m(?![a-zà-ÿ])\\.?'
+  const plage = new RegExp(`(?<!\\d[:.,/]?)(?:${heure}\\s{0,5}(?:${moitie})?\\s{0,5}(?:[-–—]|à|to)\\s{0,5})?${heure}\\s{0,5}${moitie}`, 'gi')
+  const ecrire = (h: number, mm: string | undefined) => `${String(h)}h${mm ?? '00'},`
+  return texte.replace(plage, (_, h1: string | undefined, m1: string | undefined, d1: string | undefined, h2: string, m2: string | undefined, d2: string) => {
+    const surDouze = (h: string) => Number(h) % 12
+    const soir = (d: string) => d.toLowerCase() === 'p'
+    const fin = ecrire(surDouze(h2) + (soir(d2) ? 12 : 0), m2)
+    if (h1 === undefined) return fin
+    const memeMoitie = surDouze(h1) * 60 + Number(m1 ?? 0) < surDouze(h2) * 60 + Number(m2 ?? 0)
+    const debutLeSoir = d1 === undefined ? soir(d2) === memeMoitie : soir(d1)
+    return `${ecrire(surDouze(h1) + (debutLeSoir ? 12 : 0), m1)} - ${fin}`
+  })
+}
+
+/**
  * Les heures d'un bloc d'horaires que sa page ne montre pas (S262), sous la
  * forme « ven 22:00 ». Contrôle de présence, pas de sens : il attrape une
  * heure inventée ou mal recopiée, pas un jour interverti. Un jour fermé ou
@@ -715,9 +741,7 @@ export function horairesSurLaPage(bloc: Readonly<Record<string, unknown>>, page:
   // « 17-22 h », « de 17 à 22h » : la première heure de la plage prend le
   // « h » de la seconde. Seulement à partir de 6 h : en dessous, c'est une
   // durée (« visite 2-3 h »), pas une heure d'ouverture (revue adverse S262).
-  const texte = page
-    .replace(/<[^>]*>/g, ' ')
-    .replace(/&nbsp;/g, ' ')
+  const texte = heuresAnglaises(page.replace(/<[^>]*>/g, ' ').replace(/&nbsp;/g, ' '))
     .replace(/(?<!\d)(\d{1,2})(\s*(?:[-–]|à)\s*\d{1,2}\s*h(?![a-zà-ÿ]))/gi, (m, debut: string, reste: string) =>
       Number(debut) >= 6 ? `${debut}h${reste}` : m,
     )

@@ -1,7 +1,7 @@
 import { abregee, chercherCommunes, exactDAbord, nomExact, type CommuneFrance, type CommuneIndexee } from './communes'
 import { departementTape, NOMS_DEPARTEMENTS } from './departements'
 import type { Point } from './distance'
-import { motsCherches, normaliser, repondAuxMots } from './recherche'
+import { apresLeMetier, motsCherches, normaliser, repondAuxMots } from './recherche'
 import { regionTapee } from './tournures'
 
 /**
@@ -42,6 +42,13 @@ export function chercherPourLeChamp({
   depuis?: Point
   sansDepart: boolean
 }): { communes: CommuneFrance[]; pres: number; procheExacte: boolean; composee: boolean } {
+  // « Brasseries Lyon » (S802) : la commune de ce nom exact, pas ce qui commence
+  // ainsi : « brasserie geor » est un nom de brasserie en train de s'écrire.
+  const lieux = apresLeMetier(motsCherches(texte))
+  if (lieux.length > 0) {
+    const nommees = (toutes ?? proches).filter((c) => lieux.includes(c.sansApostrophe) || lieux.includes(c.forme.slice(1))).map((c) => c.commune)
+    return { communes: nommees.slice(0, 8), pres: nommees.length, procheExacte: nommees.length > 0, composee: false }
+  }
   const pres = chercherCommunes(proches, texte, 8, sansDepart ? undefined : depuis)
   // « Aix » : Aix-en-Provence avant Aix (19). Seulement avec le fichier
   // entier, rangé par population, donc sans départ (S727, #478).
@@ -65,6 +72,10 @@ function departements(texte: string, codes: Iterable<string>, region: readonly s
   const liste = [...codes].sort()
   if (region !== undefined) return liste.filter((c) => region.includes(c)).map((code) => ({ genre: 'departement', code, exact: false }))
   const exact = departementTape(texte, liste)
+  // « Brasseries Vienne » (S802) : proposé, pas présélectionné ; un numéro reste
+  // au bouton « Voir le département » (« brasserie 07 »).
+  const duMetier = apresLeMetier(motsCherches(texte)).filter((l) => !/^\d/.test(l)).map((l) => departementTape(l, liste)).find((d) => d !== undefined)
+  if (exact === undefined && duMetier !== undefined) return [{ genre: 'departement', code: duMetier, exact: false }]
   const debut = normaliser(texte)
   const commencent = debut.length < 3 ? [] : liste.filter((c) => c !== exact && normaliser(NOMS_DEPARTEMENTS[c] ?? '').startsWith(debut))
   return [...(exact === undefined ? [] : [exact]), ...commencent].map((code) => ({ genre: 'departement', code, exact: code === exact }))

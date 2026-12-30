@@ -5,7 +5,7 @@ import { nouveautesDuDepot } from './nouveautes.ts'
 import { DOSSIER_DE_LA_COUVERTURE, pageDeCouverture } from '../src/core/couverture.ts'
 import { fichiersDesDonnees } from '../src/core/donnees-ouvertes.ts'
 import { fichierLlms } from '../src/core/llms.ts'
-import { pageIntrouvable, pagesDeBrasseries } from '../src/core/pages.ts'
+import { pageHorsLigne, pageIntrouvable, pagesDeBrasseries } from '../src/core/pages.ts'
 import type { Brasserie } from '../src/core/schema.ts'
 
 /**
@@ -15,7 +15,7 @@ import type { Brasserie } from '../src/core/schema.ts'
  * nomme toutes, viennent de `build/pages-departements.ts` (S432).
  *
  * Hors du précache : `build/precache-sw.ts` nomme ses fichiers un par un,
- * ces pages n'y sont pas, et le premier écran ne les charge pas. L'adresse
+ * ces pages n'y sont pas (sauf le repli hors ligne, S803), et le premier écran ne les charge pas. L'adresse
  * est l'`id` figé de la fiche (S492) ; une fiche sans `id` arrête le build
  * (§6quater).
  */
@@ -28,8 +28,7 @@ export function pagesStatiques(): Plugin {
       // échouer s'il était invalide (§6quater).
       const fiches = JSON.parse(await readFile(path.resolve('data/breweries.json'), 'utf8')) as Brasserie[]
       for (const page of pagesDeBrasseries(fiches)) this.emitFile({ type: 'asset', fileName: page.chemin, source: page.contenu })
-      const introuvable = pageIntrouvable()
-      this.emitFile({ type: 'asset', fileName: introuvable.chemin, source: introuvable.contenu })
+      for (const page of [pageIntrouvable(), pageHorsLigne()]) this.emitFile({ type: 'asset', fileName: page.chemin, source: page.contenu })
       // Les données ouvertes (S408, #377) : trois fichiers et leur page, hors du précache eux aussi.
       for (const f of fichiersDesDonnees(fiches)) this.emitFile({ type: 'asset', fileName: f.chemin, source: f.contenu })
       // Le plan pour les assistants (S752).

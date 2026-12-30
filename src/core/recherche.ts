@@ -124,6 +124,18 @@ const ARTICLES: ReadonlySet<string> = new Set(['le', 'la', 'les', 'l', 'de', 'du
 const METIER: ReadonlySet<string> = new Set(['brasserie', 'brasseries', 'microbrasserie', 'microbrasseries', 'biere', 'bieres', 'brewery', 'breweries'])
 
 /**
+ * « Brasseries Lyon », « brasserie de Lyon » (S802, #595) : ce qui reste sans
+ * le mot du métier, avec puis sans les articles de tête (« La Rochelle »).
+ * Vide si aucun mot du métier n'est tapé.
+ */
+export function apresLeMetier(mots: readonly string[]): string[] {
+  const reste = mots.filter((mot) => !METIER.has(mot)).map((mot) => ABREVIATIONS[mot] ?? mot)
+  if (reste.length === mots.length) return []
+  const debut = reste.findIndex((mot) => !ARTICLES.has(mot))
+  return debut < 0 ? [] : [...new Set([reste.join(' '), reste.slice(debut).join(' ')])]
+}
+
+/**
  * La forme normale, plus celle où les apostrophes sont collées (« Le
  * Brass'in » se trouve par « brassin » comme par « brass in » ; revue
  * adverse du 15/10). Une espace en tête : « commence un mot » s'y lit.
@@ -140,6 +152,10 @@ const formes = (brut: string): string => ` ${normaliser(brut)} ${normaliser(brut
  * département de la brasserie, si un autre mot nomme sa commune. Seul, ou à
  * côté du nom (« brasserie 42 »), il reste un mot : la liste n'aurait montré
  * qu'une partie du département. Sans `d`, seuls le nom et la commune comptent.
+ *
+ * Sans numéro, le mot du métier tombe si le reste commence le nom de la
+ * commune (S802). Pas « un de ses mots » : « Brasserie de la Loire » aurait
+ * ramené toutes les communes « -sur-Loire ».
  */
 export function repondAuxMots(brasserie: Pick<Brasserie, 'n' | 'c'> & { d?: string }, mots: readonly string[]): boolean {
   const nom = formes(brasserie.n)
@@ -149,11 +165,15 @@ export function repondAuxMots(brasserie: Pick<Brasserie, 'n' | 'c'> & { d?: stri
   const nommeLaCommune = () => mots.some((mot) => !ARTICLES.has(mot) && !METIER.has(mot) && departementDuMot(mot) === undefined && ou(mot, dansLaCommune))
   const duDepartement = (mot: string) => brasserie.d !== undefined && departementDuMot(mot) === brasserie.d
   const communeEtNumero = () => mots.some(duDepartement) && nommeLaCommune()
+  const nommeLeLieu = () => {
+    const lieux = apresLeMetier(mots)
+    return lieux.length > 0 && [normaliser(brasserie.c), normaliser(brasserie.c.replace(APOSTROPHES, ''))].some((c) => lieux.some((l) => `${c} `.startsWith(`${l} `)))
+  }
   return mots.every(
     (mot) =>
       ou(mot, (m) => nom.includes(m) || dansLaCommune(m)) ||
       ((duDepartement(mot) || METIER.has(mot) || ARTICLES.has(mot)) && communeEtNumero()),
-  )
+  ) || nommeLeLieu()
 }
 
 /**

@@ -63,6 +63,7 @@
     "src/theme.ts",
     "src/ChampOuQuoi.tsx",
     "src/crochets.ts",
+    "src/horsLigne.ts", "src/MiseAJour.tsx",
     "src/communesFrance.ts",
     "src/localisation.ts",
     "src/PointDeDepart.tsx",

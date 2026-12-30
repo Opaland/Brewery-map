@@ -125,13 +125,20 @@ function article(b: Brasserie): string {
   return `<article>\n${lignes.filter((l) => l !== '').join('\n')}\n</article>`
 }
 
-/** « 24 brasseries : 10 où acheter et consommer sur place, … » : les comptes de la page, dans l'ordre des catégories. */
+/**
+ * « 24 brasseries : 10 où acheter et consommer sur place, … » : les comptes de la
+ * page, dans l'ordre des catégories. Les catégories de confiance faible se
+ * disent avant eux (S806, #630) : c'est la description que montre un moteur,
+ * qui en coupe la fin.
+ */
 export function resume(fiches: readonly Brasserie[]): string {
   const parts = ORDRE_CATEGORIES.map((cat) => ({ cat, n: fiches.filter((b) => b.cat === cat).length }))
     .filter(({ n }) => n > 0)
     .map(({ cat, n }) => `${String(n)} « ${CATEGORIES[cat]} »`)
   const total = fiches.length === 1 ? '1 brasserie artisanale' : `${String(fiches.length)} brasseries artisanales`
-  return `${total} : ${parts.join(', ')}.`
+  const probables = fiches.filter((b) => b.cat !== 0 && b.conf === 'faible').length
+  const reserve = probables === 0 ? '' : `, ${probables === fiches.length ? '' : `dont ${String(probables)} `}où ce qu’on peut faire est probable, pas établi par la source`
+  return `${total}${reserve} : ${parts.join(', ')}.`
 }
 
 /**

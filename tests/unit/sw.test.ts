@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { runInNewContext } from 'node:vm'
 import { afterEach, describe, expect, it, vi } from 'vitest'
+import { sha256 } from '../../outils/empreintes'
 import { DOSSIER } from '../../build/pages-departements'
 import { DOSSIER_DES_NOUVEAUTES } from '../../src/core/changements'
 import { DOSSIER_DE_LA_COUVERTURE } from '../../src/core/couverture'
@@ -49,6 +50,7 @@ function charger(reseau: (url: string) => Promise<Response>, { cachePlein = fals
     clients: { claim: () => Promise.resolve() },
     registration: { scope: portee },
     __PRECACHE__: [] as string[],
+    __EMPREINTES__: {} as Record<string, string>,
   }
   runInNewContext(readFileSync('public/sw.js', 'utf8'), {
     self,
@@ -67,6 +69,7 @@ function charger(reseau: (url: string) => Promise<Response>, { cachePlein = fals
     },
     Response,
     URL,
+    crypto: globalThis.crypto,
   })
   const nomApp = () => [...caches.keys()].find((n) => n.startsWith('mousse-app-')) ?? 'mousse-app-__EMPREINTE__'
   const app = () => {
@@ -75,17 +78,21 @@ function charger(reseau: (url: string) => Promise<Response>, { cachePlein = fals
     caches.set(nom, contenu)
     return contenu
   }
+  /** Ce que le service worker finit après avoir répondu. */
+  const suites: Promise<unknown>[] = []
   const demander = async (url: string, mode = 'cors') => {
     let reponse: Promise<Response> | undefined
+    suites.length = 0
     ecouteurs.get('fetch')?.({
       request: { url, method: 'GET', mode, clone: () => new Request(url) } as unknown as Request,
       respondWith: (p: Promise<Response>) => (reponse = p),
-      waitUntil: () => undefined,
+      waitUntil: (p: Promise<unknown>) => suites.push(p),
     })
     return reponse
   }
-  const installer = async (fichiers: string[]) => {
+  const installer = async (fichiers: string[], empreintes: Record<string, string> = {}) => {
     self.__PRECACHE__ = fichiers
+    self.__EMPREINTES__ = empreintes
     let fin: Promise<unknown> = Promise.resolve()
     ecouteurs.get('install')?.({ waitUntil: (p: Promise<unknown>) => (fin = p) })
     await fin
@@ -96,6 +103,7 @@ function charger(reseau: (url: string) => Promise<Response>, { cachePlein = fals
     },
     caches,
     demander,
+    finir: () => Promise.all(suites),
     installer,
     ecouteurs,
     aAttendu: () => attente,
@@ -376,5 +384,155 @@ describe('le service worker', () => {
       sw.contenu.set(`${portee}brasseries/69-brignais-ninkasi-brignais/`, new Response('page vue'))
       expect(await (await sw.demander(`${portee}brasseries/69-brignais-ninkasi-brignais/`, 'navigate'))?.text()).toBe('page vue')
     })
+  })
+})
+
+// S803 (#617) : les communes n'empêchent plus l'installation, et ne se redemandent que si elles changent.
+describe('les communes, à part du précache tout ou rien', () => {
+  const COMMUNES = 'https://exemple.fr/communes-france.json'
+  const TEXTE = '[["Lyon","69",45.75,4.85]]'
+  const LISTE = ['./index.html', './communes-france.json']
+  const EMPREINTES = { './communes-france.json': sha256(TEXTE) }
+  const avec = (communes: () => Promise<Response>) => {
+    const demandes: string[] = []
+    const sw = charger((url) => {
+      demandes.push(url)
+      return url === COMMUNES ? communes() : Promise.resolve(new Response('page'))
+    })
+    return { sw, demandes }
+  }
+  const garde = async (sw: ReturnType<typeof charger>) => sw.contenu.get(COMMUNES)?.clone().text()
+
+  it('CA1 : en échec, la version s’installe sans elles ; un autre fichier en échec l’empêche toujours', async () => {
+    const { sw } = avec(() => Promise.reject(new TypeError('coupé')))
+    await sw.installer(LISTE, EMPREINTES)
+    expect([...sw.contenu.keys()]).toEqual(['https://exemple.fr/index.html'])
+    const casse = charger((url) => (url === COMMUNES ? Promise.resolve(new Response(TEXTE)) : Promise.reject(new TypeError('coupé'))))
+    await expect(casse.installer(LISTE, EMPREINTES)).rejects.toThrow('coupé')
+  })
+
+  it('CA1 : sur un serveur muet, la version s’installe après 60 s, le reste déjà gardé', async () => {
+    vi.useFakeTimers()
+    const { sw, demandes } = avec(() => new Promise<Response>(() => undefined))
+    let finie = false
+    const installation = sw.installer(LISTE, EMPREINTES).then(() => (finie = true))
+    await vi.advanceTimersByTimeAsync(59_000)
+    expect(demandes).toContain(COMMUNES)
+    expect(finie).toBe(false)
+    await vi.advanceTimersByTimeAsync(1000)
+    await installation
+    vi.useRealTimers()
+    expect([...sw.contenu.keys()]).toEqual(['https://exemple.fr/index.html'])
+  })
+
+  it('CA2 : une version d’avant les a, au même contenu : reprises sans réseau', async () => {
+    const { sw, demandes } = avec(() => Promise.reject(new TypeError('coupé')))
+    sw.contenu.clear()
+    sw.caches.set('mousse-app-avant', new Map([[COMMUNES, new Response(TEXTE)]]))
+    await sw.installer(LISTE, EMPREINTES)
+    expect(demandes).toEqual(['https://exemple.fr/index.html'])
+    expect(await sw.caches.get('mousse-app-__EMPREINTE__')?.get(COMMUNES)?.clone().text()).toBe(TEXTE)
+  })
+
+  it('CA2 : d’un autre contenu, elles se redemandent ; en échec, l’ancienne copie n’est pas gardée', async () => {
+    const { sw, demandes } = avec(() => Promise.resolve(new Response(TEXTE)))
+    sw.contenu.set(COMMUNES, new Response('anciennes'))
+    await sw.installer(LISTE, EMPREINTES)
+    expect(demandes).toContain(COMMUNES)
+    expect(await garde(sw)).toBe(TEXTE)
+
+    const coupe = avec(() => Promise.reject(new TypeError('coupé')))
+    coupe.sw.contenu.set(COMMUNES, new Response('anciennes'))
+    await coupe.sw.installer(LISTE, EMPREINTES)
+    expect(await garde(coupe.sw)).toBeUndefined()
+  })
+
+  it('CA3 : absentes, elles se gardent à la première demande qui aboutit, et ne se réécrivent plus', async () => {
+    let communes = () => Promise.reject<Response>(new TypeError('coupé'))
+    const { sw } = avec(() => communes())
+    await sw.installer(LISTE, EMPREINTES)
+    // Celles d'une autre version, ou un portail captif : rendues, pas gardées.
+    communes = () => Promise.resolve(new Response('autre chose'))
+    expect(await (await sw.demander(COMMUNES))?.text()).toBe('autre chose')
+    expect(await garde(sw)).toBeUndefined()
+    communes = () => Promise.resolve(new Response(TEXTE))
+    expect(await (await sw.demander(COMMUNES))?.text()).toBe(TEXTE)
+    expect(await garde(sw)).toBe(TEXTE)
+    communes = () => Promise.resolve(new Response('autre chose'))
+    await sw.demander(COMMUNES)
+    expect(await garde(sw)).toBe(TEXTE)
+  })
+})
+
+// S803 (#617) : l'âge d'une tuile est celui que son serveur a écrit.
+describe('une tuile gardée', () => {
+  const TUILE = 'https://tile.openstreetmap.org/12/2100/1470.png'
+  const tuile = (corps: string, expires?: string) => new Response(corps, { headers: expires === undefined ? {} : { Expires: expires } })
+  const dans = (ms: number) => new Date(Date.now() + ms).toUTCString()
+  const HEURE = 3_600_000
+  const avec = (gardee: Response, reseau: () => Promise<Response>) => {
+    const demandes: string[] = []
+    const sw = charger((url) => {
+      demandes.push(url)
+      return reseau()
+    })
+    const tuiles = new Map([[TUILE, gardee]])
+    sw.caches.set('mousse-tuiles-v1', tuiles)
+    return { demandes, tuiles, voir: async () => {
+      const vue = await (await sw.demander(TUILE))?.text()
+      await sw.finir()
+      return vue
+    } }
+  }
+
+  it('CA4 : périmée, elle est rendue aussitôt, puis remplacée', async () => {
+    const { voir, demandes } = avec(tuile('vieille', dans(-HEURE)), () => Promise.resolve(tuile('neuve', dans(HEURE))))
+    expect(await voir()).toBe('vieille')
+    expect(demandes).toEqual([TUILE])
+    expect(await voir()).toBe('neuve')
+    // Et la neuve ne se redemande pas.
+    expect(demandes).toEqual([TUILE])
+  })
+
+  it.each([['pas périmée', dans(HEURE)], ['sans date', undefined], ['de date illisible', 'bientôt']])('CA4 : %s, aucune requête', async (_, expires) => {
+    const { voir, demandes } = avec(tuile('gardée', expires), () => Promise.resolve(tuile('neuve')))
+    expect(await voir()).toBe('gardée')
+    expect(demandes).toEqual([])
+  })
+
+  it.each([
+    ['sans réseau', () => Promise.reject<Response>(new TypeError('hors ligne'))],
+    ['si le serveur refuse', () => Promise.resolve(new Response('bloqué', { status: 403 }))],
+  ])('CA5 : périmée, %s, elle reste gardée et servie', async (_, reseau) => {
+    const { voir, demandes, tuiles } = avec(tuile('vieille', dans(-HEURE)), reseau)
+    expect(await voir()).toBe('vieille')
+    expect(demandes).toHaveLength(1)
+    expect(await voir()).toBe('vieille')
+    expect(tuiles.size).toBe(1)
+  })
+})
+
+// S803 (#617) : plus d'erreur du navigateur pour une page statique jamais gardée.
+describe.each(['https://exemple.fr/', 'https://exemple.fr/Brewery-map/'])('CA6 : la page de repli, portée %s', (portee) => {
+  const REPLI = '<link href="./pages.css"><a href="./">Ouvrir</a><a href="">Réessayer</a>'
+
+  it('sans réseau, elle remplace une page jamais vue, ses liens ramenés à la racine ; une page vue passe devant', async () => {
+    const sw = charger(() => Promise.reject(new TypeError('hors ligne')), { portee })
+    sw.contenu.set(`${portee}hors-ligne.html`, new Response(REPLI))
+    sw.contenu.set(`${portee}departements/69/`, new Response('<rhône>'))
+    for (const chemin of ['departements/', 'nouveautes/', 'brasseries/69-x/']) {
+      const r = await sw.demander(`${portee}${chemin}`, 'navigate')
+      expect([r?.status, r?.headers.get('Content-Type')]).toEqual([503, 'text/html; charset=utf-8'])
+      expect(await r?.text()).toBe(`<link href="${portee}pages.css"><a href="${portee}">Ouvrir</a><a href="">Réessayer</a>`)
+    }
+    expect(await (await sw.demander(`${portee}departements/69/`, 'navigate'))?.text()).toBe('<rhône>')
+    // Un fichier demandé par une page, lui, échoue : le repli n'est pas une image.
+    await expect(sw.demander(`${portee}og.jpg`)).rejects.toThrow('hors ligne')
+  })
+
+  it('la 404 du serveur passe telle quelle', async () => {
+    const sw = charger(() => Promise.resolve(new Response('<404>', { status: 404 })), { portee })
+    sw.contenu.set(`${portee}hors-ligne.html`, new Response(REPLI))
+    expect((await sw.demander(`${portee}nexistepas/`, 'navigate'))?.status).toBe(404)
   })
 })

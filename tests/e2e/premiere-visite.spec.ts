@@ -138,3 +138,12 @@ test('le département tapé suffit aussi, et une autre commune du même nom rest
   // La liste des communes s'ouvre sur ce texte, comme « Compter depuis » le faisait.
   await expect(page.getByRole('combobox', { name: 'Où ? Quoi ?' })).toHaveValue('Lille')
 })
+
+test('« st etienne 42 » : le bouton dit le nom de la commune, et le cherche hors de la Loire (S802, #595)', async ({ page }) => {
+  await page.goto('/')
+  await page.getByTestId('recherche').fill('st etienne 42')
+  await fermerLaListe(page)
+  await page.getByTestId('compter-depuis').getByRole('button', { name: 'Une autre commune nommée « Saint-Étienne »', exact: true }).click()
+  await expect(page.getByTestId('recherche')).toHaveValue('Saint-Étienne')
+  await expect(page.getByRole('option', { name: 'Saint-Étienne-du-Rouvray (76)', exact: true })).toBeVisible()
+})

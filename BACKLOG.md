@@ -65,7 +65,6 @@ Restent 3, 4 et 5.
 
 Demande de Cédric du 06/11 : chaque matin, la routine « Région du jour » (7 h 47, heure de Paris) traite d'abord les lignes de cette section, puis la région suivante, puis vérifie la mission avec les personas. Une ligne par point, datée ; une ligne faite est barrée.
 
-- 06/11 : Mash Pit Brewpub (Seignosse) a la même adresse que La Séquère : savoir si c'est le même lieu avant de créer une fiche. *09/11 : non tranché. La fiche de l'office pour Mash Pit date de février 2026 ; le site de La Séquère tourne sur WordPress 5.6 (2020). Mash Pit a sans doute pris la place de La Séquère, mais rien ne le dit en toutes lettres.* **Tranché le 30/12** (#622) : ajouter Mash Pit, garder La Séquère. Le lot `curation/mash-pit-seignosse.json` est prêt ; `controler` ne joignait pas ses sources depuis la session qui l'a écrit : le lancer, puis appliquer.
 - ~~06/11 : Brasserie Lalune, Winterholer et Maison PIP ont été lues via des résumés : rouvrir leurs pages et confirmer les extraits.~~ 09/11 : `controler` a trouvé les trois extraits sur leur page avant l'application (PR #272).
 - ~~06/11 : Brasserie Rainon : le point OSM est à Villegouge, le site dit Tauriac ; confirmer le lieu de vente.~~ 09/11 : le site écrit « 10 Route du Meine Bernard 33710 TAURIAC », relu par `controler` ; la fiche reste à Tauriac.
 - 08/11 : la routine ne s'est pas déroulée (la session a redémarré au moment du déclenchement) ; reprise le 09/11.
@@ -117,14 +116,14 @@ Demande de Cédric du 06/11 : chaque matin, la routine « Région du jour » (7 
 - À relancer (`campagne.ts relancer 67-r2`, `68-r2`, `88-r2`) : Météor (Hochfelden) et la Brasserie de Saint-Pierre, dont les sites refusent la connexion depuis le conteneur ; La Narcose (429), Le Refuge (403), 3 Mâts ; La Houblonnière (page d'office en 500) ; Brasserie du Réservoir (502), Brasserie du Vallon (404), Nagala ; Brasserie du Pays des Lacs, La Bonlohi (pages d'office en 404), La Brass'Potes, Le Van à Bières (403).
 - Bicéphale (Blotzheim) : les sites de tourisme la placent à Sierentz ; la fiche reste à Blotzheim en confiance « faible », adresse à établir (persona Cédric).
 - Saint-Louis : fixe et horaires lus sur la fiche de l'office du Pays de Barr, repris par la règle du 31/10.
-- L'Altenbière : l'office écrit ses heures à l'anglaise (« Thu-Fri 4-7pm »), que `controler` ne relit pas ; elles restent dans la note.
+- L'Altenbière : l'office écrit ses heures à l'anglaise (« Thu-Fri 4-7pm »). `controler` les relit depuis S804 : les sortir de la note par un lot.
 - Réécrire un lot après `appliquer` le vide (il voit ses fiches dans `data/`) : vu le 03/11 sur dep-67 et dep-68, réparé en défaisant l'application. L'outil pourrait refuser `rendre` sur un lot déjà appliqué.
 
 ## Restes de S345, seconde partie (30/10, issue #186)
 
 - À relancer : Crazy Hops (site lu, ni la vente régulière ni l'accueil établis), La Mousse de Bleau (domaine en vente), Second Degré (429), Microbrasserie du Saule (certificat expiré), Brew for Fun, Distrikt et Sapeur Brasseur (DNS), Respekt (vérification de l'âge), Tricyclhop (certificat du site de la ville), The Chubby Brewing Company, Inkraft (certificat), Brasserie Fondamentale, Brasserie Gus, Brasserie du Château à Montmorency.
 - La Fabrique à Pression : a quitté Brunoy pour Évry-Grégy-sur-Yerres (77) d'après son site, vente sur rendez-vous. Absente des candidats du 77 : à ajouter à une relance.
-- Rabourdin : le fixe s'écrit « + 33 1 64 25 76 05 » sur son site, `controler` ne relit pas ce « + 33 » détaché, et la fiche reste sans téléphone. L'outil est à élargir, puis le numéro à reprendre. Même cas pour le lien Untappd d'Orville, absent de la page contact, à lire sur une autre page.
+- Rabourdin : le fixe s'écrit « + 33 1 64 25 76 05 » sur son site, `controler` le relit depuis S804 : le numéro est à reprendre par un lot. Même cas pour le lien Untappd d'Orville, absent de la page contact, à lire sur une autre page.
 - `src/donnees-osm/brasseries-osm.json` : le point `node/13098373138` portait un nom de personne ; écarté le 31/10 (S372).
 ## Restes de S345, première partie (29/10, issue #186)
 
@@ -431,13 +430,6 @@ chacun demande une décision ou une vérification de source.
     autour, et « Effacer » n'y touche pas.
 
 - **Règles jumelles relevées par `chasseur-de-jumeaux` (S285, 18/10)** :
-  - **`trier` relit le texte de `controler`** (`outils/curation.ts`, motif
-    `/ABSENT|injoignable|: [45]\d\d$/`) alors que `controler` compte comme
-    écart **tout** statut non 2xx : une source qui répond 999 (LinkedIn) ou
-    302 serait un écart pour `controler`, mais « acceptée par la règle »
-    pour `trier`, donc candidate à `data/`. Latent (aucune source LinkedIn
-    dans `curation/` le 18/10). Remède : que `controler` rende la liste des
-    numéros en écart, et que `trier` l'appelle au lieu de relire du texte.
   - ~~**Les chiffres du README et de `docs/MARKETING.md`**~~ : tenus par `tests/unit/chiffres-ecrits.test.ts` depuis S305.
   - **Les couleurs de `docs/DESIGN.md`** contre `src/index.css`, le
     manifeste et `index.html` : identiques le 18/10, tenues par rien.
@@ -468,10 +460,6 @@ chacun demande une décision ou une vérification de source.
 
 Le détail et les preuves sont dans `docs/REVUE-ENSEMBLE.md`.
 
-- **BE2, le précache tout ou rien** (Bernard) : 5 Mo, dont 1,7 Mo de
-  communes, à installer en une fois sur une 4G faible. Le « tout ou rien »
-  vient de la revue S7 : un cache partiel effaçait l'ancien. Il faut une
-  story pour sortir les communes de l'installation sans perdre la garantie.
 - **AR5, deux PR de données en parallèle sont toujours en conflit** : les
   ajouts vont en fin de tableau, et l'empreinte des nouveautés change.
   Remède : une commande `curation.ts reconstruire`, qui écrit `data/` depuis
@@ -485,7 +473,6 @@ Le détail et les preuves sont dans `docs/REVUE-ENSEMBLE.md`.
   Vite, MapLibre) peuvent suivre en une PR.
 
 
-- **S298 (revue adverse)** : `controler` n’ouvre pas les sources d’un retrait. Sans gravité tant que la règle ne l’accepte jamais, mais un retrait mériterait le même contrôle de page qu’une proposition.
 
 ## Reprise sous Windows S302 — restes
 
@@ -644,7 +631,7 @@ Entreprises actives, dont l'établissement à l'adresse de la fiche est fermé. 
 
 ## Restes de S550 et S551 (27/12, sources relues)
 
-- `outils/recontrole.ts` ne relit que `src` : quatre fiches de l'Ariège (Co-Hop, Kamris, Les Trois Clochers, L'Orge Folle) et une de Loire-Atlantique (AERoFAB) gardent des horaires dont la page ne répond plus. Le relevé doit lire aussi les sources des horaires et du contact.
+- quatre fiches de l'Ariège (Co-Hop, Kamris, Les Trois Clochers, L'Orge Folle) et une de Loire-Atlantique (AERoFAB) gardent des horaires dont la page ne répond plus. `outils/recontrole.ts` lit ces sources depuis S804 : le relancer avec `--ecrire`, puis les traiter.
 - L'Orge Folle : l'office dit la boutique ouverte de 15 h à 19 h, la fiche 16 h à 19 h ; Kamris : son site se contredit sur les heures du bar. À relire avec les horaires.
 - L'Escource : la page `tourismelandes.com` écrit les heures à la française ; une grille (jeudi 10 h-12 h, 14 h-19 h 30) devient possible, et la note sur « l'écriture anglaise » est à réécrire.
 - Sans source qui réponde : Two Hats Brewing (à vérifier dans SIRENE), La Grange du Seigneur, La Dinardaise, La Val Heureuse, Fabrik2Bulles, Delbeke, Blüeme, Mozel'âne.

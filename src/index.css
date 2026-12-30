@@ -576,6 +576,9 @@ summary { display: list-item; min-height: 44px; padding: var(--espace-6) 0; line
   margin: var(--espace-4) 0;
 }
 
+/* Une perte se dit là où l'on regarde, à toute taille d'écran et de texte (S801). */
+.alerte-ecriture { position: fixed; inset: 0 0 auto; z-index: 9; max-height: 60vh; overflow: auto; margin: var(--espace-2); background: var(--blanc-carte); box-shadow: var(--ombre); }
+
 .tournee { display: grid; gap: var(--espace-2); }
 /* L'état d'un geste vient sous les deux boutons ; vide, il ne prend pas de place (S649). */
 .tournee .depart-actions > [role='status'] { order: 1; flex-basis: 100%; }
@@ -1311,7 +1314,7 @@ input[type='search']::-webkit-search-cancel-button {
   flex-direction: column;
   /* Une hauteur minimale, pas une hauteur : à 200 % de texte, la légende
      (432 px) débordait du cadre et passait sous le compte. */
-  min-height: calc(100dvh - var(--hauteur-ecrans, 0px) - var(--hauteur-compte, 0px) - 6.5rem);
+  min-height: calc(100dvh - var(--hauteur-ecrans, 0px) - var(--hauteur-compte, 0px) - var(--haut-de-carte, 6.5rem));
 }
 /* « Quand ? » sur la carte (S779) : une rangée, le choix prend ce qui reste ;
    à 200 % de texte, il passe dessous. */
@@ -1335,6 +1338,19 @@ input[type='search']::-webkit-search-cancel-button {
    4 px plus bas, en passait le bas dessous (S789). L'interligne du compte rend 12 px. */
 @media (max-height: 36rem) {
   .page[data-ecran='carte'] .legende-carte { line-height: 1.25; }
+}
+/* Hors ligne (S806, #630) : le bandeau, 96 px, poussait la légende sous le
+   compte. Au texte de la légende il tient en trois lignes, 4.25rem avec ses
+   marges, que la carte rend (10.75 = 6.5 + 4.25). */
+.page[data-ecran='carte'] > .bandeau-hors-ligne { margin: var(--espace-2) 0; padding: var(--espace-2) var(--espace-6); font-size: var(--taille-1); line-height: 1.25; }
+@media (min-height: 40rem) {
+  .page:has(> .bandeau-hors-ligne) { --haut-de-carte: 10.75rem; }
+}
+/* Moins de 640 px de haut : la carte est déjà à son minimum. Le bandeau passe
+   sous la légende ; il est aussi en haut de la liste. Écarté : posé sur la
+   carte, il cacherait des marqueurs (S248). */
+@media (max-height: 39.9375rem) {
+  .page[data-ecran='carte'] > .bandeau-hors-ligne { order: 1; }
 }
 /* Sur la carte, le compte en une ligne plus fine : il prenait 97 px. */
 .page[data-ecran='carte'] .compte { font-family: inherit; font-size: var(--taille-1); font-weight: 600; padding: var(--espace-2); line-height: 1.25; }

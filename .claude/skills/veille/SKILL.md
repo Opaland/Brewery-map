@@ -38,10 +38,14 @@ une PR qui propose quelque chose, fermer une issue sans y répondre
    les 20 fiches, la PR donne le nombre de nouvelles et le total.
 
 6. **Les sources mortes** (S550) : `npx tsx outils/recontrole.ts --ecrire`
-   relit chaque source déjà notée (une requête par source, sans agent) et
-   réécrit `curation/RECONTROLE.md`. Les fiches « introuvable » et
+   relit chaque source déjà notée (une requête par source, sans agent), et
+   depuis S804 les pages des horaires et du contact, puis réécrit
+   `curation/RECONTROLE.md`. Pour ces pages, la dernière partie du rapport dit
+   ce qui est à relire : les horaires, le contact, ou les deux. Les fiches « introuvable » et
    « injoignable » deux veilles de suite passent en tête de la liste 2 ou 3 ;
-   le rapport seul ne change aucune fiche.
+   le rapport seul ne change aucune fiche. Il relit aussi les pages citées pour
+   l'entrée et les toilettes (S805) : un écart se relit à la main, et passe en
+   liste 2.
 
 7. **Les liens détournés** (S574) : `npx tsx outils/liens-detournes.ts` lit un
    lien par hôte cité par la carte et désigne les pages de jeux d'argent,

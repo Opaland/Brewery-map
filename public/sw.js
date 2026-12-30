@@ -9,7 +9,8 @@
     plus ; au-delà, les moins récemment vues partent : chaque lecture
     remet la tuile en fin de file, S295 ; choix de stockage
     tranché au jugement : de l'ordre de quelques méga-octets, sans mesure) ; celles jamais affichées ne peuvent pas
-    s'afficher hors ligne — l'interface le dit ;
+    s'afficher hors ligne — l'interface le dit ; une tuile périmée est rendue,
+    puis redemandée (S803) ;
   - aucune requête vers un tiers n'est faite par lui, hors les tuiles que la
     carte demande déjà.
 */
@@ -24,6 +25,12 @@ const MAX_TUILES = 600
 /** Remplacée au build par la liste des fichiers construits. */
 self.__PRECACHE__ = []
 
+/**
+ * Remplacée au build : les fichiers du précache qui n'empêchent pas
+ * l'installation, et le SHA-256 de leur contenu (S803, #617).
+ */
+self.__EMPREINTES__ = {}
+
 const OPTIONS_MATCH = { ignoreVary: true }
 
 /*
@@ -31,7 +38,7 @@ const OPTIONS_MATCH = { ignoreVary: true }
   l'installation, et l'ancien service worker — avec son cache complet —
   reste en place. `Promise.allSettled` laissait s'installer un cache partiel,
   puis l'activation effaçait l'ancien : plus de hors ligne, sans que rien ne
-  le dise.
+  le dise. Une exception depuis S803 : les communes (`garderLesDifferes`).
 
   `cache: 'reload'` : chaque fichier est relu au serveur, pas dans le cache
   HTTP du navigateur, qui pourrait rendre un `index.html` d'avant le
@@ -69,17 +76,50 @@ async function depuisUneVersionPrecedente(url) {
   return undefined
 }
 
+/*
+  Les communes de France (1,2 Mo) à part (S803, #617) : leur échec bloquait
+  toute la version, et chaque version les redemandait. Leur contenu dit si une
+  copie est la bonne, quelle que soit la version qui l'a gardée : le cache reste
+  cohérent, avec ou sans elles. Absentes, la page les redemande (`useConnexion`).
+*/
+async function aLeBonContenu(url, reponse) {
+  const octets = new Uint8Array(await crypto.subtle.digest('SHA-256', await reponse.clone().arrayBuffer()))
+  return [...octets].map((o) => o.toString(16).padStart(2, '0')).join('') === self.__EMPREINTES__[url]
+}
+
+async function garderLesDifferes(cache) {
+  for (const url of Object.keys(self.__EMPREINTES__)) {
+    const href = new URL(url, self.location.href).href
+    let trouve
+    for (const nom of (await caches.keys()).filter((n) => n.startsWith(PREFIXE_APP))) {
+      const garde = await (await caches.open(nom)).match(href, OPTIONS_MATCH)
+      if (garde && (await aLeBonContenu(url, garde))) trouve = garde
+    }
+    // Une copie d'un autre contenu sous ce nom de cache (installation refaite).
+    if (!trouve) await cache.delete(href)
+    trouve ??= await fetch(new Request(url, { cache: 'reload' }))
+    if (await aLeBonContenu(url, trouve)) await cache.put(href, trouve)
+  }
+}
+
+/** Au jugement (docs/stories/S803.md) : passé ce délai, la version s'installe sans les communes. */
+const DELAI_DIFFERES = 60_000
+
 self.addEventListener('install', (event) => {
   event.waitUntil(
     (async () => {
       const cache = await caches.open(CACHE_APP)
       await Promise.all(
-        self.__PRECACHE__.map(async (url) => {
+        self.__PRECACHE__.filter((url) => !(url in self.__EMPREINTES__)).map(async (url) => {
           const ancien = await depuisUneVersionPrecedente(url)
           if (ancien) return cache.put(new URL(url, self.location.href).href, ancien)
           return cache.add(new Request(url, { cache: 'reload' }))
         }),
       )
+      await Promise.race([
+        garderLesDifferes(cache).catch(() => undefined),
+        new Promise((fin) => setTimeout(fin, DELAI_DIFFERES)),
+      ])
     })(),
   )
 })
@@ -138,12 +178,18 @@ async function reseauOuGarde(event, reseau, garde) {
 
 /*
   Un fichier du précache appartient à sa version : il ne se réécrit jamais en
-  service (S787, #601). Un `index.html` neuf écrit dans le cache d'avant
+  service (S787, #601). Seul un différé absent s'y ajoute, au bon contenu (S803). Un `index.html` neuf écrit dans le cache d'avant
   demandait, hors ligne, un script que ce cache n'avait pas : page blanche.
 */
 function estDuPrecache(url) {
   const { origin, pathname } = new URL(url)
   return self.__PRECACHE__.some((f) => new URL(f, self.location.href).href === origin + pathname)
+}
+
+async function completer(cache, request, reponse) {
+  const url = Object.keys(self.__EMPREINTES__).find((f) => new URL(f, self.location.href).href === request.url)
+  if (url === undefined || (await cache.match(request, OPTIONS_MATCH))) return
+  if (await aLeBonContenu(url, reponse)) await cache.put(request, reponse.clone())
 }
 
 async function reseauPuisCache(event, request) {
@@ -152,7 +198,7 @@ async function reseauPuisCache(event, request) {
   // du réseau : la page échouait alors qu'il avait répondu 200 (revue
   // globale du 19/10, A3).
   const reseau = fetch(request).then(async (reponse) => {
-    if (reponse && reponse.ok && !estDuPrecache(request.url)) await cache.put(request, reponse.clone()).catch(() => undefined)
+    if (reponse && reponse.ok) await (estDuPrecache(request.url) ? completer(cache, request, reponse) : cache.put(request, reponse.clone())).catch(() => undefined)
     return reponse
   })
   const garde = await cache.match(request, OPTIONS_MATCH)
@@ -191,6 +237,22 @@ async function pageDeLApplication(event, request) {
 }
 
 /*
+  Une page statique ni gardée ni joignable : la page de repli, à la place de
+  l'erreur du navigateur (S803, #617). L'adresse demandée reste, « Réessayer »
+  la redemande ; les liens du repli, écrits depuis la racine, y sont ramenés.
+*/
+async function pageStatique(event, request) {
+  try {
+    return await reseauPuisCache(event, request)
+  } catch (erreur) {
+    const repli = await (await caches.open(CACHE_APP)).match('./hors-ligne.html', OPTIONS_MATCH)
+    if (!repli) throw erreur
+    const html = (await repli.text()).replaceAll('="./', `="${self.registration.scope}`)
+    return new Response(html, { status: 503, headers: { 'Content-Type': 'text/html; charset=utf-8' } })
+  }
+}
+
+/*
   Un fichier haché déjà gardé est rendu sans réseau (S559) : même nom, même
   contenu, donc rien à attendre. Avant, chacun passait par le réseau, jusqu'à
   `DELAI_RESEAU` sur une 4G muette ; le dictionnaire anglais, que la page
@@ -207,6 +269,16 @@ async function limiterTuiles(cache) {
   await Promise.all(entrees.slice(0, entrees.length - MAX_TUILES).map((c) => cache.delete(c)))
 }
 
+/*
+  L'âge d'une tuile est celui que son serveur a fixé (politique d'usage des
+  tuiles d'OpenStreetMap, §3.2 : suivre ses en-têtes ; lue le 30/12, S803).
+  `Expires` se lit d'un autre site, `Date` et `Age` non. Illisible : la tuile
+  reste gardée, sans âge inventé (AGENTS.md §2).
+*/
+function estPerimee(tuile) {
+  return Date.parse(tuile.headers.get('Expires') ?? '') < Date.now()
+}
+
 async function cachePuisReseau(event, request) {
   const cache = await caches.open(CACHE_TUILES)
   const enCache = await cache.match(request, OPTIONS_MATCH)
@@ -218,7 +290,16 @@ async function cachePuisReseau(event, request) {
     // ajoutée en fin de liste d'un même geste (spécification Cache, « batch
     // cache operations »), sans instant où la tuile manque (revue adverse
     // S295). Coût : une écriture par tuile lue.
-    event.waitUntil(cache.put(request, enCache.clone()).catch(() => undefined))
+    const remettre = cache.put(request, enCache.clone()).catch(() => undefined)
+    // Périmée, elle est rendue aussitôt et remplacée ensuite. Sans réseau ou
+    // sur une erreur, elle reste. Requête ordinaire : le cache HTTP du
+    // navigateur la rend conditionnelle (If-None-Match).
+    const rafraichir = async () => {
+      await remettre
+      const neuve = await fetch(request)
+      if (neuve.ok) await cache.put(request, neuve)
+    }
+    event.waitUntil(estPerimee(enCache) ? rafraichir().catch(() => undefined) : remettre)
     return enCache
   }
   const reponse = await fetch(request)
@@ -238,11 +319,11 @@ self.addEventListener('fetch', (event) => {
     // statiques, adresse inconnue), `index.html` servi en secours chercherait
     // ses fichiers au mauvais endroit (chemins relatifs) et resterait blanc :
     // la page déjà vue vient du cache, la 404 du réseau passe telle quelle
-    // (S648), une page jamais vue échoue franchement hors ligne. Une liste de
+    // (S648), une page jamais vue ouvre le repli hors ligne (S803). Une liste de
     // dossiers à exclure laissait passer toute adresse inconnue.
     const sousLaPortee = url.pathname.slice(new URL(self.registration.scope).pathname.length)
     const estApplication = sousLaPortee === '' || sousLaPortee === 'index.html'
-    event.respondWith(estApplication ? pageDeLApplication(event, request) : reseauPuisCache(event, request))
+    event.respondWith(estApplication ? pageDeLApplication(event, request) : pageStatique(event, request))
     return
   }
   if (url.origin === self.location.origin) {

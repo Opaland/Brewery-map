@@ -56,12 +56,11 @@ describe('S774 (#552) : le tableau des horaires le dit aussi', () => {
     }
   })
 
-  it('CA3 : à huit jours, sans date, avec une suite ou une fois finie, le tableau est comme avant', () => {
+  it('CA3 : à huit jours, sans date ou avec une suite, le tableau est comme avant', () => {
     const cas: [Brasserie, string, string][] = [
       [fiche(bloc(FIN_2026)), '2026-12-23', 'D’après la source, ils valent jusqu’au 31 décembre 2026.'],
       [fiche(bloc({})), '2026-12-29', 'Ils peuvent avoir changé depuis : la source ne dit pas jusqu’à quand ils valent.'],
       [fiche(bloc(FIN_2026), bloc({})), '2026-12-29', 'D’après la source, ils valent jusqu’au 31 décembre 2026.'],
-      [fiche(bloc(FIN_2026)), '2027-01-02', 'La source les donnait jusqu’au 31 décembre 2026 : ils ne valent peut-être plus.'],
     ]
     for (const [b, jour, bas] of cas) {
       tableau(b, jour)
@@ -85,5 +84,52 @@ describe('S774 (#552) : le tableau des horaires le dit aussi', () => {
     const phrases = screen.getAllByTestId('horaires-fin-proche')
     expect(phrases).toHaveLength(1)
     expect(phrases[0]?.closest('.horaires-bloc')?.querySelector('caption')?.textContent).toContain('1er octobre')
+  })
+})
+
+describe('S806 (#595) : le lendemain de la fin, et le dernier soir', () => {
+  const FIN_2026 = { jusquau: '2026-12-31' }
+  const PASSEE = 'La source les donnait jusqu’au 31 décembre 2026 : ils ne valent peut-être plus.'
+  const dates = (texte: string | null) => (texte ?? '').split('31 décembre 2026').length - 1
+
+  it('CA7 : finie, la grille le dit à la place de la veille, au-dessus du tableau, une fois', () => {
+    for (const jour of ['2027-01-01', '2027-03-15']) {
+      render(<Horaires brasserie={fiche(bloc(FIN_2026))} maintenant={midi(jour)} />)
+      const phrase = screen.getByTestId('horaires-fin-proche')
+      expect(phrase.textContent).toBe(PASSEE)
+      expect(phrase.className).toBe('horaires-remarque')
+      expect(phrase.compareDocumentPosition(screen.getByRole('table')) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+      expect(screen.queryByTestId('horaires-validite')).toBeNull()
+      expect(dates(screen.getByTestId('fiche-horaires').textContent)).toBe(1)
+      cleanup()
+    }
+  })
+
+  it('CA7 : une fermeture passée, sans tableau, le dit toujours dessous', () => {
+    const fermee = bloc({ mar: [], lun: [], mer: [], jeu: [], ven: [], sam: [], dim: [], periode: { du: '12-20', au: '12-31' }, ...FIN_2026 })
+    render(<Horaires brasserie={fiche(fermee)} maintenant={midi('2027-01-02')} />)
+    expect(screen.queryByTestId('horaires-fin-proche')).toBeNull()
+    expect(screen.getByTestId('horaires-validite').textContent).toBe(PASSEE)
+  })
+
+  // Toute la semaine dite, pour un « fermé » que la source écrit.
+  const semaine = { lun: [], mer: [], jeu: [['17:00', '20:00']], ven: [], sam: [], dim: [], ...FIN_2026 }
+  const SUITE = 'La source ne donne ses horaires que jusqu’au 31 décembre 2026.'
+
+  it('CA8 : le dernier créneau passé, « En bref » n’écrit la date qu’une fois', () => {
+    const b = fiche(bloc(semaine))
+    // Jeudi 31/12, 19 h à Paris : ouvert encore, la fin se dit seule ; puis 21 h.
+    for (const [instant, dite] of [['2026-12-31T18:00:00Z', FIN], ['2026-12-31T20:00:00Z', SUITE]] as const) {
+      render(<EnBref brasserie={b} maintenant={new Date(instant)} />)
+      const texte = screen.getByTestId('en-bref-maintenant').textContent
+      expect(texte).toContain(dite)
+      expect(dates(texte)).toBe(1)
+      cleanup()
+    }
+  })
+
+  it('CA8 : le tableau, lui, la garde en évidence', () => {
+    render(<Horaires brasserie={fiche(bloc(semaine))} maintenant={new Date('2026-12-31T20:00:00Z')} />)
+    expect(screen.getByTestId('horaires-fin-proche').textContent).toBe(FIN)
   })
 })

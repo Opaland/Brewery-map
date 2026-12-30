@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { expect, test } from './position'
 import { absentsDuCache, promessePrecache } from './precache'
-import { ouvrirDepart, sansTuiles, versLaCarte, versLaListe } from './reseau'
+import { avecTuiles, ouvrirDepart, sansTuiles, versLaCarte, versLaListe } from './reseau'
 
 /**
  * Hors ligne (Bernard). `context.setOffline` ne s'applique pas aux requêtes
@@ -67,6 +67,54 @@ test.describe('sans réseau, l’interface le dit', () => {
     await expect(page.getByTestId('hors-ligne')).toHaveCount(0)
   })
 })
+
+/**
+ * S806 (#630) : le bandeau poussait la légende sous le compte. Sous 640 px de
+ * haut, où la carte est à son minimum, c'est lui qui se lit en défilant.
+ */
+for (const langue of ['fr', 'en'] as const) {
+  test.describe(`hors ligne, sur la carte (${langue})`, () => {
+    test.use({ langue })
+    for (const [largeur, hauteur] of [[320, 568], [320, 640], [360, 639], [360, 640], [390, 664], [390, 844], [412, 839]] as const) {
+      test(`à ${String(largeur)} × ${String(hauteur)}, la légende se lit au-dessus du compte`, async ({ page, context }) => {
+        await page.setViewportSize({ width: largeur, height: hauteur })
+        await avecTuiles(page)
+        await page.goto('/')
+        await versLaCarte(page)
+        await context.setOffline(true)
+        await expect(page.getByTestId('hors-ligne')).toBeVisible()
+        const etat = () =>
+          page.evaluate(() => {
+            const cadre = (s: string) => document.querySelector(s)?.getBoundingClientRect()
+            const [l, c, carte] = [cadre('[data-testid="legende-carte"]'), cadre('.barre-compte'), cadre('[data-testid="carte"]')]
+            const bandeau = document.querySelector('[data-testid="hors-ligne"]')
+            if (l === undefined || c === undefined || carte === undefined || bandeau === null) return 'absent'
+            if (window.scrollY !== 0) return 'défilée'
+            if (carte.height < 200) return `carte de ${String(Math.round(carte.height))} px`
+            // 4 px de marge, comme en ligne (S789).
+            if (l.top < 0 || Math.round(l.bottom) + 4 > Math.round(c.top)) return `légende à ${String(Math.round(l.bottom))}, compte à ${String(Math.round(c.top))}`
+            const b = bandeau.getBoundingClientRect()
+            const vu = b.bottom <= window.innerHeight && bandeau.contains(document.elementFromPoint(b.left + b.width / 2, b.top + b.height / 2))
+            return vu ? 'légende et bandeau' : 'légende seule'
+          })
+        // Plus bas, le bandeau peut tenir sous le compte sans défiler (360 × 639, en anglais).
+        await expect.poll(etat).toMatch(hauteur < 640 ? /^légende (seule|et bandeau)$/ : /^légende et bandeau$/)
+        if (hauteur >= 640) return
+        // Au bout de la page, le bandeau est peint.
+        await expect
+          .poll(() =>
+            page.evaluate(() => {
+              window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' })
+              const bandeau = document.querySelector('[data-testid="hors-ligne"]')
+              const b = bandeau?.getBoundingClientRect()
+              return b !== undefined && [b.top + 4, b.bottom - 4].every((y) => bandeau?.contains(document.elementFromPoint(b.left + b.width / 2, y)))
+            }),
+          )
+          .toBe(true)
+      })
+    }
+  })
+}
 
 // S240 (suite) : la mention de la carte peignait par-dessus la fin du
 // message de repli ; posé en haut, il cachait ensuite les marqueurs et

@@ -188,8 +188,8 @@ Issues ouvertes par S784. D'abord ce que l'écran dit ou fait de faux.
 | Ordre | Issue | Taille |
 |---|---|---|
 | 1 à 5 | faits le 29/12 (S787 à S791) : #601 à #607, #609 à #611, #616, #619 | |
-| 6 | #613, #618, #620 | M |
-| 7 | #617, hors ligne, après #601 | L |
+| 6 | #613, #617, #618 | faits le 30/12 (S803 à S805) |
+| 7 | #620, les fiches à relire (l'outil est fait, S804) | M |
 | — | #44, #257, #623 : de quoi compléter un jour | XS |
 
 ## Bloqués (à revérifier à chaque déclenchement)
@@ -213,5 +213,5 @@ L'étiquette `attend-Cédric` fait foi ; ce tableau dit pourquoi.
 | Champ | Valeur |
 |---|---|
 | Dernier déclenchement | 29/12 à 13 h 23 (S785 : test WebKit du département lié, version 1.2.0), après trois passages demandés par Cédric le matin (#593, #594, #597) |
-| Dernier item traité | S787 à S792, deux séries de trois lots demandées par Cédric le 29/12 (#601 à #611, #616, #619, #308, #400), version 1.3.0 ; prochain : la première case de #588, puis les autres cases de #595 et #613 |
+| Dernier item traité | S801 à S806, six lots en parallèle demandés par Cédric le 30/12 (#595, #613, #617, #618, #629, #630) ; prochain : la première case de #588, puis #620 |
 | Déclenchements sans item codable d'affilée | 0 |

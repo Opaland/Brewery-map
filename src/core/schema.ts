@@ -1,9 +1,14 @@
+import { defautsDeLExtrait } from './acces-du-site'
 import { estGrilleDatee } from './fermetures'
 import { MOTIF_IDENTIFIANT } from './identifiant'
 import { estLienWeb } from './lien'
 import { z } from './zod'
 
 // Zod est configuré sans compilation à la volée dans `./zod` (S24, S38).
+
+// `/* @__PURE__ */ (() => …)()` : l'application n'emploie que quelques valeurs
+// de ce fichier, et la fiche se valide au build. Ainsi marqués, les schémas
+// d'une fiche restent hors du premier écran (S805, `poids.spec.ts`).
 
 /**
  * Le schéma d'une brasserie, calqué sur `data/breweries.json` tel qu'il est.
@@ -303,23 +308,31 @@ export const horairesSchema = z
   })
 
 /**
- * L'entrée et les toilettes, d'après acceslibre (S701, #383, Cédric le 04/12).
+ * L'entrée et les toilettes, d'après acceslibre (S701) ou le site de la
+ * brasserie (S805, #613) : « site officiel ou acceslibre », Cédric le 04/12.
  * Rien que ce que la source affirme ; sans `toilettes`, elle n'en dit rien.
  */
-export const accesSchema = z
+export const accesSchema = /* @__PURE__ */ (() => z
   .object({
     entree: z.enum(['plain-pied', 'marches']),
     marches: z.number().int().min(1).optional(),
     rampe: z.enum(['fixe', 'amovible']).optional(),
     toilettes: z.enum(['adaptees', 'classiques', 'aucune']).optional(),
-    // Acceslibre seul pour l'instant : `controler` ne sait relire que ses mots.
-    source: lienSchema.refine((u) => new URL(u).hostname === 'acceslibre.beta.gouv.fr', { error: 'l’accès se cite sur acceslibre' }),
+    /** Les mots du site ; absent quand la source est acceslibre, et seulement alors. */
+    extrait: z.string().trim().min(1).optional(),
+    source: lienSchema,
     verifieLe: z.iso.date(),
   })
   .strict()
+  .refine((a) => (a.extrait === undefined) === (hote(a.source) === 'acceslibre.beta.gouv.fr'), {
+    error: 'l’accès se cite sur acceslibre, ou sur le site de la brasserie avec un `extrait`',
+  })
+  .superRefine((a, ctx) => {
+    for (const d of a.extrait === undefined ? [] : defautsDeLExtrait(a, a.extrait)) ctx.addIssue({ code: 'custom', message: `l’extrait ne porte pas l’accès affirmé : ${d}` })
+  })
   .refine((a) => a.entree === 'marches' || (a.marches === undefined && a.rampe === undefined), {
     error: 'une entrée de plain-pied n’a ni marche ni rampe',
-  })
+  }))()
 
 /**
  * On y mange (S780, #61, Cédric le 29/12) : les mots du site de la brasserie,
@@ -342,6 +355,9 @@ export const cuisineSchema = z
 export const PLATEFORMES: ReadonlySet<string> = new Set(['facebook.com', 'instagram.com', 'untappd.com', 'linktr.ee', 'sites.google.com'])
 
 const hote = (url: string) => new URL(url).hostname.replace(/^www\./, '')
+
+/** Une page du site que la fiche donne pour celui de la brasserie (S780, S805). */
+const surSonSite = (source: string, site: string | undefined) => site !== undefined && hote(source) === hote(site) && !PLATEFORMES.has(hote(source))
 
 export const biereSchema = z
   .object({
@@ -369,7 +385,7 @@ export const biereSchema = z
  */
 export const MOTIF_DEPARTEMENT = '\\d{2}|2[AB]'
 
-export const brasserieObjetSchema = z
+export const brasserieObjetSchema = /* @__PURE__ */ (() => z
   .object({
     /**
      * L'identifiant figé (S492, #192). Absent des lignes d'avant le lot
@@ -411,9 +427,9 @@ export const brasserieObjetSchema = z
      */
     fermee: z.object({ source: lienSchema, verifieLe: z.iso.date() }).strict().optional(),
   })
-  .strict()
+  .strict())()
 
-export const brasserieSchema = brasserieObjetSchema
+export const brasserieSchema = /* @__PURE__ */ (() => brasserieObjetSchema
   .refine((b) => b.cat === 0 || b.src !== '', {
     error: 'une catégorie de vente affirmée (1 à 4) exige une source',
     path: ['src'],
@@ -426,17 +442,21 @@ export const brasserieSchema = brasserieObjetSchema
     error: '« cuisine » ne se pose que là où l’on consomme sur place (catégories 1 et 4)',
     path: ['cuisine'],
   })
-  .refine((b) => b.cuisine === undefined || (b.contact?.site !== undefined && hote(b.cuisine.source) === hote(b.contact.site) && !PLATEFORMES.has(hote(b.cuisine.source))), {
+  .refine((b) => b.cuisine === undefined || surSonSite(b.cuisine.source, b.contact?.site), {
     error: 'la cuisine se cite sur le site de la brasserie (`contact.site`)',
     path: ['cuisine'],
   })
+  .refine((b) => b.acces?.extrait === undefined || surSonSite(b.acces.source, b.contact?.site), {
+    error: 'un accès cité hors d’acceslibre l’est sur le site de la brasserie (`contact.site`)',
+    path: ['acces'],
+  }))()
 
 /**
  * Les noms sont uniques : l'application choisit une brasserie par son nom
  * (liste, carte, clé React). Vrai des 166 lignes au 15/10 ; la règle le
  * garde pour la suite (revue adverse du 15/10).
  */
-export const brasseriesSchema = z.array(brasserieSchema).superRefine((lignes, ctx) => {
+export const brasseriesSchema = /* @__PURE__ */ (() => z.array(brasserieSchema).superRefine((lignes, ctx) => {
   const vus = new Map<string, number>()
   // Deux fiches n'ont jamais le même `id` (S492) : c'est l'adresse de leur page.
   const ids = new Map<string, number>()
@@ -455,7 +475,7 @@ export const brasseriesSchema = z.array(brasserieSchema).superRefine((lignes, ct
       ids.set(b.id, i)
     }
   })
-})
+}))()
 
 /**
  * Les fiches publiées sans `id` (S492) : le build s'arrête sur elles

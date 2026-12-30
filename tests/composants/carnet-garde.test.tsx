@@ -3,6 +3,8 @@ import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/re
 import userEvent from '@testing-library/user-event'
 import { createRef, useState } from 'react'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
+import type { EntreeDuCarnet } from '../../src/core/carnet'
+import type { Brasserie } from '../../src/core/schema'
 import { PREFERENCES_DEFAUT } from '../../src/core/preferences'
 import { choisirLangue } from '../../src/i18n'
 import EcranCarnet from '../../src/EcranCarnet'
@@ -15,15 +17,15 @@ afterEach(cleanup)
 
 const DISPARUE = 'Brasserie disparue'
 
-function Ecran({ ecrit = true, disparues = [DISPARUE], stockage = true, onRetirer = () => undefined }: { ecrit?: boolean; disparues?: string[]; stockage?: boolean; onRetirer?: () => void }) {
+function Ecran({ ecrit = true, disparues = [DISPARUE], favorisDisparus = [], entrees = [], stockage = true, onRetirer = () => undefined }: { ecrit?: boolean; disparues?: string[]; favorisDisparus?: string[]; entrees?: EntreeDuCarnet[]; stockage?: boolean; onRetirer?: () => void }) {
   const [noms, setNoms] = useState(disparues)
   return (
     <EcranCarnet
-      carnet={{ entrees: [], pret: true, titre: createRef<HTMLHeadingElement>(), onVoir: () => undefined }}
+      carnet={{ entrees, pret: true, titre: createRef<HTMLHeadingElement>(), onVoir: () => undefined }}
       garde={{
         fichesFavorites: [],
         choix: { depart: undefined, cochees: undefined, onChoisir: () => undefined },
-        orphelins: [],
+        orphelins: favorisDisparus,
         onRetirerOrphelins: () => undefined,
         carnetOrphelins: noms,
         onRetirerCarnetOrphelins: () => {
@@ -83,6 +85,28 @@ it('CA9 : un navigateur qui ne garde rien ne promet pas de reprendre une sauvega
   render(<Ecran disparues={[]} stockage={false} />)
   expect(screen.getByTestId('carnet-vide')).toBeTruthy()
   expect(screen.queryByTestId('carnet-reprise')).toBeNull()
+})
+
+it('S801, CA7 : des brasseries disparues seulement : le carnet ne se dit pas vide', () => {
+  const vide = () => screen.getByTestId('carnet-vide').textContent
+  render(<Ecran />)
+  expect(vide()).toContain('Aucune brasserie de la liste dans votre carnet.')
+  cleanup()
+  render(<Ecran disparues={[]} favorisDisparus={[DISPARUE]} />)
+  expect(vide()).toContain('Aucune brasserie de la liste dans votre carnet.')
+  cleanup()
+  render(<Ecran disparues={[]} />)
+  expect(vide()).toContain('Votre carnet est vide.')
+})
+
+it('S801, CA5 : un carnet commencé garde « Reprendre une sauvegarde », sauf si rien ne se garde', () => {
+  const fiche: Brasserie = { n: 'A', c: 'Lyon', d: '69', lat: 45.7, lon: 4.8, cat: 1, conf: 'faible', note: '', addr: 'Lyon', src: '', coordPrecision: 'centre', beers: [] }
+  render(<Ecran disparues={[]} entrees={[{ fiche, favori: true }]} />)
+  expect(screen.getByTestId('carnet-vers-sauvegarde')).toBeTruthy()
+  cleanup()
+  render(<Ecran disparues={[]} entrees={[{ fiche, favori: true }]} stockage={false} />)
+  expect(screen.getByTestId('carnet-liste')).toBeTruthy()
+  expect(screen.queryByTestId('carnet-vers-sauvegarde')).toBeNull()
 })
 
 it('un toucher juste après le dépli garde la question ; replier la retire', () => {

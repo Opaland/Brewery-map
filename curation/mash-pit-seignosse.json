@@ -9,7 +9,8 @@
    "verifieLe": "2026-12-30",
    "sources": [
     "https://lasequere.com/pages/contact",
-    "https://recherche-entreprises.api.gouv.fr/search?q=990528465"
+    "https://recherche-entreprises.api.gouv.fr/search?q=990528465",
+    "https://www.mashpit-bar.fr/"
    ],
    "extrait": "SIRENE : MASH PIT, ZAE DE LAUBIAN II 2 RUE DE L'ARROUN 40510 SEIGNOSSE ; le site de La Séquère donne le 2 rue de l'Arroun.",
    "choix": "Choix de Cédric du 30/12 : « Ajouter Mash Pit, garder La Séquère »."
@@ -23,66 +24,90 @@
     "d": "40",
     "lat": 43.68677,
     "lon": -1.3513,
-    "km": 530.7,
     "cat": 4,
     "conf": "moyenne",
-    "note": "Brewpub qui brasse ses bières sur place et les sert à la pression, d'après l'office de tourisme. À emporter, il ne cite que des bières d'autres brasseries. Fermeture plus tardive en été.",
+    "note": "Bar qui brasse ses bières sur place et les sert à la pression, d'après son site. Il ne parle pas de vente à emporter ; l'office de tourisme n'en cite que pour des bières d'autres brasseries. Ouvert aussi le midi les mardis et vendredis, pour manger. Les bières changent souvent.",
     "addr": "2 rue de l'Arroun, ZAE de Laubian, 40510 Seignosse",
-    "src": "https://www.seignosse-tourisme.com/en/fiche/brasserie-mash-pit-brewpub-en/",
+    "src": "https://www.mashpit-bar.fr/",
     "coordPrecision": "address",
-    "beers": [],
+    "beers": [
+     {
+      "type": "lager",
+      "libelle": "Killin' Pee Softly",
+      "url": "https://www.mashpit-bar.fr/bieres"
+     },
+     {
+      "type": "ambree",
+      "libelle": "Mash' ambre",
+      "url": "https://www.mashpit-bar.fr/bieres"
+     },
+     {
+      "type": "ipa",
+      "libelle": "La Z'IPA",
+      "url": "https://www.mashpit-bar.fr/bieres"
+     },
+     {
+      "type": "ipa",
+      "libelle": "Cryo Scandal",
+      "url": "https://www.mashpit-bar.fr/bieres"
+     }
+    ],
     "horaires": [
      {
       "nature": "accueil",
-      "lun": [
-       [
-        "15:00",
-        "21:00"
-       ]
-      ],
+      "lun": [],
       "mar": [
        [
-        "15:00",
-        "21:00"
+        "16:00",
+        "22:00"
        ]
       ],
       "mer": [
        [
-        "15:00",
-        "21:00"
+        "16:00",
+        "22:00"
        ]
       ],
       "jeu": [
        [
-        "15:00",
-        "21:00"
+        "16:00",
+        "23:00"
        ]
       ],
       "ven": [
        [
-        "15:00",
+        "16:00",
         "23:00"
        ]
       ],
       "sam": [
        [
-        "15:00",
-        "23:00"
+        "16:00",
+        "22:00"
        ]
       ],
-      "jusquau": "2026-12-31",
-      "source": "https://www.seignosse-tourisme.com/en/fiche/brasserie-mash-pit-brewpub-en/",
+      "dim": [],
+      "source": "https://www.mashpit-bar.fr/infos",
       "verifieLe": "2026-12-30"
      }
-    ]
+    ],
+    "contact": {
+     "tel": "07 43 58 10 43",
+     "site": "https://www.mashpit-bar.fr/",
+     "source": "https://www.mashpit-bar.fr/infos",
+     "verifieLe": "2026-12-30"
+    }
    },
    "verifieLe": "2026-12-30",
    "sources": [
-    "https://www.seignosse-tourisme.com/en/fiche/brasserie-mash-pit-brewpub-en/",
+    "https://www.mashpit-bar.fr/",
+    "https://www.mashpit-bar.fr/infos",
+    "https://www.mashpit-bar.fr/bieres",
+    "https://www.seignosse-tourisme.com/offres/brasserie-mash-pit-brewpub-seignosse-fr-6263352/",
     "https://recherche-entreprises.api.gouv.fr/search?q=990528465"
    ],
-   "extrait": "As an independent brewpub, we brew our beers on site and serve them directly on draught.",
-   "choix": "Choix de Cédric du 30/12. Catégorie 4 : la vente à emporter citée porte sur des bières d'autres brasseries. Office de tourisme seul : confiance moyenne. Adresse et position : SIRENE."
+   "extrait": "Nous brassons sur place la bière que nous vous proposons ensuite à la pression au bar.",
+   "choix": "Choix de Cédric du 30/12. Catégorie 4 : son site dit la pression au bar et rien sur l'emporté, d'où la confiance moyenne. L'office donne d'autres heures (15 h, lundi compris) : celles de la brasserie l'emportent. Adresse et position : SIRENE. Porter, wheat ale et hazy pale ne sont pas repris : leur type n'est pas sûr. Pages relues mot à mot le 30/12 : heures du bar, téléphone et quatre bières conformes, aucune mention d'emporté."
   }
  ],
  "revues": [
