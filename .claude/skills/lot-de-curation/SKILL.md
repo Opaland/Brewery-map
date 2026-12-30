@@ -53,6 +53,9 @@ rendue par ses composants, et ce qui ne s'affichera plus (S300).
 - Relire chaque proposition contre son extrait : l'extrait dit-il vraiment
   la valeur proposée ? Une proposition dont l'extrait ne porte pas la valeur
   est **retirée** du lot, et le compte rendu le dit.
+- Une fiche qui a changé de nom, ou qui en double une autre : un retrait avec
+  `devient` (`curation/LISEZMOI.md`), jamais un retrait nu, qui perdrait les
+  favoris, les notes et les liens. Il attend l'accord écrit de Cédric.
 - Contrôle mécanique, obligatoire :
   `npx tsx outils/curation.ts controler curation/<lot>.json` — chaque source
   répond (celles d'un retrait aussi, S804), chaque numéro proposé figure sur
@@ -82,6 +85,8 @@ numéros, date, ses mots). La CI rejoue ces accords sur le fichier du 15/10 et
 refuse toute ligne de `data/` qui n'en vient pas (S230,
 `outils/garde-donnees.ts`). CODEOWNERS demande la revue de Cédric sur `data/`
 et `curation/accords/`, sans l'imposer (sa décision du 31/10, #209).
+Il tient aussi `curation/noms-connus.json` et, pour un renommage ou une fusion,
+`src/donnees-osm/noms-devenus.json` : à committer avec `data/` (S811).
 
 Les numéros sont **ceux de sa réponse écrite**, recopiés ; rien n'est
 ajouté « parce que c'était évident ». L'empreinte est celle du diff qu'il a

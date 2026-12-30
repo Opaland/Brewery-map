@@ -37,6 +37,7 @@
     "src/Horaires.tsx",
     "src/EcranCarnet.tsx", "src/CarnetGarde.tsx", "src/MonCarnet.tsx", "src/Sauvegarde.tsx", "src/ImageTournee.tsx", "src/Badge.tsx",
     "src/YAller.tsx",
+    "src/VoirOsm.tsx",
     "src/GpxTournee.tsx",
     "src/langue.ts",
     "src/recharger.ts",

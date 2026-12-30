@@ -31,11 +31,13 @@ const COLONNES = [
   'fermee_source', 'fermee_verifie_le', 'page',
   // S415 : à la fin, la version ne bouge pas.
   'visite_possible', 'visite_extrait', 'visite_source', 'visite_verifie_le',
+  // S412 : de même.
+  'osm', 'wikidata',
 ]
 const ENTETE = ['titre', 'version', 'licence', 'attribution', 'date', 'documentation']
 const CLES = [
   'id', 'nom', 'commune', 'departement', 'adresse', 'latitude', 'longitude', 'precision', 'categorie', 'categorie_libelle', 'confiance',
-  'note', 'source', 'verifie_le', 'site', 'untappd', 'contact_source', 'contact_verifie_le', 'bieres', 'horaires', 'acces', 'cuisine', 'fermee', 'page', 'visite',
+  'note', 'source', 'verifie_le', 'site', 'untappd', 'contact_source', 'contact_verifie_le', 'bieres', 'horaires', 'acces', 'cuisine', 'fermee', 'page', 'visite', 'osm', 'wikidata',
 ]
 const JOURS = ['lun', 'mar', 'mer', 'jeu', 'ven', 'sam', 'dim']
 const IMBRIQUEES = {
@@ -113,6 +115,15 @@ describe('CA8 : la page des données', () => {
   it('S805 CA8 : un ajout sans changement de version se dit aussi, daté', () => {
     expect(texte.split('Ajouté depuis, sans changer la version')[1]).toMatch(/30 décembre 2026, « extrait » dans « acces ».*Le CSV ne change pas/)
     expect(texte.split('Ajouté depuis, sans changer la version')[1]).toContain('« visite » (JSON et GeoJSON) et ses quatre colonnes « visite_… », à la fin du CSV')
+  })
+
+  it('S412 CA7 : « osm » et « wikidata » s’ajoutent, datés, et portent ce que dit la fiche', () => {
+    expect(texte.split('Ajouté depuis, sans changer la version')[1]).toMatch(/30 décembre 2026, « osm » et « wikidata ».*deux dernières colonnes/)
+    const lien = FICHES.find((b) => b.wikidata !== undefined)
+    if (lien?.osm === undefined) throw new Error('aucune fiche avec « wikidata »')
+    expect(ficheOuverte(lien)).toMatchObject({ osm: lien.osm, wikidata: lien.wikidata })
+    expect(exportCsv([lien]).trimEnd().endsWith(`,${lien.osm},${lien.wikidata ?? ''}`)).toBe(true)
+    expect(ficheOuverte({ ...lien, osm: undefined, wikidata: undefined })).toMatchObject({ osm: null, wikidata: null })
   })
 
   it('dit ce que « horaires_connus » compte, et le fichier s’y tient', () => {

@@ -68,9 +68,14 @@ import { BRIGNAIS } from '../src/core/distance'
 import { validerBrasseries, type Brasserie } from '../src/core/schema'
 
 import { empreinte, fichiersDeLots, lireTexte } from './lots'
+import { nomsApresLot } from './noms-devenus'
+import { retraitsAcceptes } from '../src/core/noms-de-data'
 import { sansLesAppliquees, trierParRegle, type LotNomme } from '../src/core/regle'
 import { accordSchema, nomDAccord } from '../src/core/garde-donnees'
 import { lirePage, lirePagesDe } from './lire-page'
+import { lireNoeudsParPaquets } from './noeuds-osm'
+import type { CommuneFrance, Rectangle } from '../src/core/communes'
+import { defautDeLIdentifiant } from '../src/core/identifiants-externes'
 import { defautsBieresSurLaPage } from '../src/core/bieres-ia'
 import { defautsSurLaPage } from '../src/core/relecture-ia'
 
@@ -81,6 +86,7 @@ import { defautsSurLaPage } from '../src/core/relecture-ia'
 Object.assign(globalThis, { React })
 
 const DONNEES = 'data/breweries.json'
+const lireJson = (f: string): unknown => JSON.parse(readFileSync(f, 'utf8'))
 const AUJOURDHUI = new Date().toISOString().slice(0, 10)
 
 function sortir(message: string, code: number): never {
@@ -178,7 +184,9 @@ async function controlerLot(l: Lot, dire: Dire): Promise<Controle> {
     ecarts += combien
     enEcart.add(numero)
   }
-  const page = lirePagesDe(l.propositions.flatMap((p) => p.sources), (url) => lirePage(url, {}))
+  // S412 : des centaines de nœuds OpenStreetMap se lisent par paquets, pas un par un.
+  const noeuds = await lireNoeudsParPaquets(l.propositions.flatMap((p) => p.sources), (url) => lirePage(url, {}))
+  const page = lirePagesDe(l.propositions.flatMap((p) => p.sources), async (url) => noeuds.get(url) ?? (await lirePage(url, {})))
   for (const [i, p] of l.propositions.entries()) {
     const pages = new Map<string, string>()
     // Avec ses balises : `adresseSurLaPage` écarte ce qui n'est écrit que dans un script (S509).
@@ -230,6 +238,14 @@ async function controlerLot(l: Lot, dire: Dire): Promise<Controle> {
           ? 'fiche ou position absente'
           : (defautDuPointOsm(fiche, { lat, lon }, reponse, osm) ?? (await defautDeCommune({ lat, lon }, fiche.c)))
       dire(`${String(i + 1)}. ${p.n} — point OpenStreetMap : ${defaut ?? 'confirmé'}`)
+      if (defaut !== undefined) ecart(i + 1)
+    }
+    // S412 : l'objet OpenStreetMap proposé est encore cette brasserie.
+    const { osm: objet, wikidata } = p.changements
+    if (objet !== undefined) {
+      const fiche = donnees().find((b) => b.n === p.n)
+      const defaut = fiche === undefined ? 'fiche absente' : defautDeLIdentifiant(fiche, { osm: objet, wikidata }, jsonOuNull(pages.get(p.sources[0] ?? '')), lireJson('public/communes-france.json') as CommuneFrance[], lireJson('public/communes/departements.json') as Record<string, Rectangle>)
+      dire(`${String(i + 1)}. ${p.n} — objet OpenStreetMap : ${defaut ?? 'confirmé'}`)
       if (defaut !== undefined) ecart(i + 1)
     }
     // S322 : une fiche qui déménage à une adresse : le géocodeur cité la place
@@ -535,8 +551,12 @@ if (commande === 'lot') {
     mkdirSync('curation/accords', { recursive: true })
     const fichier = `curation/accords/${nomDAccord(new Date(), l.lot)}`
     if (existsSync(fichier)) sortir(`${fichier} existe déjà : relancer dans une seconde`, 1)
+    // S811 : le carnet suit une fiche renommée ou réunie à une autre. Calculé
+    // avant la première écriture : un échec ici ne laisse rien à moitié.
+    const ecrireNoms = nomsApresLot(retraitsAcceptes(l, new Set(acceptes)), donnees(), r.brasseries)
     writeFileSync(fichier, `${JSON.stringify(accord, null, 2)}\n`, { flag: 'wx' })
     writeFileSync(DONNEES, formaterDonnees(r.brasseries))
+    ecrireNoms()
     sortir(`${DONNEES} écrit : proposition(s) ${acceptes.join(', ')} du lot ${l.lot} (${e}), accord enregistré.`, 0)
   }
   sortir(`${diffLisible(donnees(), l, new Set(acceptes))}\n\n(rien n'est écrit : --ecrire ${e}, après l'accord de Cédric)`, 0)

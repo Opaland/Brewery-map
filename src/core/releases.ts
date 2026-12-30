@@ -17,17 +17,35 @@ export interface Release {
  * version, celle-ci descend en tête de `RELEASES`, sous `DERNIERE`.
  */
 export const DERNIERE: Release = {
-  version: '1.6.0',
+  version: '1.7.1',
   date: '2026-12-30',
   points: [
-    'Un filtre montre les brasseries qui se visitent, quand une page le dit.',
-    'La fiche cite la page qui parle de la visite, avec son adresse et le jour où elle a été lue.',
-    'Le filtre dit combien de fiches sont renseignées : pour les autres, il n’a pas encore l’information.',
+    'Si une brasserie change de nom, vos favoris, vos visites et vos notes la suivront.',
+    'Un lien partagé sous l’ancien nom ouvrira la bonne fiche.',
+    'Si deux fiches n’en font plus qu’une, ce que vous y aviez gardé suit aussi.',
   ],
 }
 
 export const RELEASES: readonly [Release, ...Release[]] = [
   DERNIERE,
+  {
+    version: '1.7.0',
+    date: '2026-12-30',
+    points: [
+      'De nombreuses fiches ont un lien vers la même brasserie sur OpenStreetMap.',
+      'Ce lien permet de la voir et de la corriger là-bas, avec un compte gratuit.',
+      'Il n’est posé que quand c’est sûrement la même brasserie, au même endroit.',
+    ],
+  },
+  {
+    version: '1.6.0',
+    date: '2026-12-30',
+    points: [
+      'Un filtre montre les brasseries qui se visitent, quand une page le dit.',
+      'La fiche cite la page qui parle de la visite, avec son adresse et le jour où elle a été lue.',
+      'Le filtre dit combien de fiches sont renseignées : pour les autres, il n’a pas encore l’information.',
+    ],
+  },
   {
     version: '1.5.0',
     date: '2026-12-30',
