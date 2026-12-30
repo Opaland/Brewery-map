@@ -32,12 +32,13 @@ test('le build écrit une page par fiche, et le plan du site les nomme avec les 
   expect(plan.match(/<url>/g)).toHaveLength(DONNEES.length + departements.size + 4 + readdirSync('dist/nouveautes').length) // accueil, index des départements, couverture (S406), données ouvertes (S408) ; une page de nouveautés par mois (S617)
 })
 
+// Leur feuille y est depuis S803, pour la page de repli hors ligne.
 test('les pages ne sont pas dans le précache : le premier écran ne les charge pas (CA11)', () => {
   const sw = readFileSync('dist/sw.js', 'utf8')
   const liste = /self\.__PRECACHE__ = (\[[^\]]*\])/.exec(sw)?.[1] ?? '[]'
   const fichiers = JSON.parse(liste) as string[]
   expect(fichiers.length).toBeGreaterThan(5)
-  expect(fichiers.filter((f) => /^\.\/(brasseries|departements|nouveautes)\//.test(f) || f.includes('sitemap') || f.includes('pages.css') || f.includes('polices.css'))).toEqual([])
+  expect(fichiers.filter((f) => /^\.\/(brasseries|departements|nouveautes)\//.test(f) || f.includes('sitemap'))).toEqual([])
 })
 
 test.describe('une page statique', () => {

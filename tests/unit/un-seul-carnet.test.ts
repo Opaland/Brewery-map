@@ -21,6 +21,9 @@ const RELUS = [
   'Votre carnet garde des visites ou des notes sur {n} brasseries qui ne sont plus dans l’application (renommées ou retirées). Elles ne s’affichent plus qu’ici :',
   'Mon carnet',
   'Votre carnet est vide. Ouvrez une brasserie de la liste, puis « Favori », « J’y suis allé·e » ou écrivez une note : elle apparaîtra ici.',
+  // S801 : des brasseries disparues seulement ; puis l'échec d'une écriture.
+  'Aucune brasserie de la liste dans votre carnet. Ouvrez-en une, puis « Favori », « J’y suis allé·e » ou écrivez une note : elle apparaîtra ici.',
+  'Cet appareil n’a pas pu garder ce changement : il sera oublié en fermant la page. Enregistrez une sauvegarde dans « Mon carnet ».',
   'Votre carnet arrive avec les fiches…',
   'Sur téléphone, une barre en bas de l’écran : la liste, la carte et « Mon carnet » en un geste. Le carnet a son écran : favoris, visites, notes, tournée, sauvegarde.',
   'Voir mon carnet',

@@ -59,13 +59,24 @@ describe('S432 : les pages par département', () => {
     expect(resume([fiche({ n: 'A', cat: 2 })])).toBe('1 brasserie artisanale : 1 « Acheter seulement ».')
   })
 
+  it('S806 (#630) : les catégories probables sont dites avant les comptes, dans la description comme en tête de page', () => {
+    const fiches = [fiche({ n: 'A' }), fiche({ n: 'B', cat: 2, conf: 'faible' }), fiche({ n: 'C', cat: 0, conf: '' })]
+    const attendu = '3 brasseries artisanales, dont 1 où ce qu’on peut faire est probable, pas établi par la source : 1 « Acheter et consommer sur place », 1 « Acheter seulement », 1 « À confirmer ».'
+    expect(resume(fiches)).toBe(attendu)
+    expect(resume(fiches.slice(1, 2))).toBe('1 brasserie artisanale, où ce qu’on peut faire est probable, pas établi par la source : 1 « Acheter seulement ».')
+    const html = pagesDepartements(fiches).find((p) => p.chemin === `${DOSSIER}/69/index.html`)?.contenu ?? ''
+    expect(html.match(/<meta (?:name|property)="(?:og:)?description" content="Rhône \(69\) : 3 brasseries artisanales, dont 1 où/g)).toHaveLength(2)
+    expect(html).toContain(`<p>${attendu} Pour chacune`)
+  })
+
   it('CA3 : une fiche fermée n’y paraît pas ; la confiance se dit comme dans la fiche', () => {
     const fermee = fiche({ n: 'Fermée exprès', fermee: { source: 'https://exemple.test/', verifieLe: '2026-11-01' } })
     const faible = fiche({ n: 'Peu sûre', conf: 'faible' })
     expect(parDepartement([fermee]).size).toBe(0)
     const html = pagesDepartements([fermee, faible, fiche({ n: 'Sûre' })]).find((p) => p.chemin === `${DOSSIER}/69/index.html`)?.contenu ?? ''
     expect(html).not.toContain('Fermée exprès')
-    expect(html.match(/probable, pas établi par la source/g)).toHaveLength(1)
+    // Dans les articles ; la tête de page et la description en donnent le nombre (S806).
+    expect(html.match(/ · Ce qu’on peut y faire est probable, pas établi par la source/g)).toHaveLength(1)
     for (const b of FICHES.filter((x) => x.fermee !== undefined)) expect(PAGES.some((p) => p.contenu.includes(`>${echapper(b.n)}</a></h3>`)), b.n).toBe(false)
   })
 

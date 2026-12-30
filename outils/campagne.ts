@@ -12,8 +12,9 @@
  *     Après les agents : les lectures relues sont dans
  *     `curation/campagne/<dép>-lus.json`, les raisons complétées dans
  *     `<dép>-raisons.json`. Géocode (`departement.ts lectures`), assemble le
- *     lot, le contrôle (`curation.ts controler`, arrêt sur un écart) et écrit
- *     `curation/dep-<dép>.md`.
+ *     lot (arrêt si une lecture s'y perd), le contrôle (`curation.ts
+ *     controler`, arrêt sur un écart) et écrit `curation/dep-<dép>.md`.
+ *     Refusé si le lot est déjà appliqué (S804).
  *
  *   npx tsx outils/campagne.ts relancer 21-r2
  *     (S356) Les candidats du passage précédent (`dep-21`) dont la raison dit
@@ -87,9 +88,23 @@ function relancer({ id, dep }: LotDepartemental): void {
   console.log(`${id} : ${String(aRelancer.length)} candidats à relancer, dont ${String(trouves.length)} trouvés sur leur page, ${String(paquets.length)} paquets`)
 }
 
+/**
+ * Un lot déjà entré dans `data/` ne se rend plus (S804, vu le 03/11) : ses
+ * fiches y sont, `assembler` les refuserait toutes et viderait le lot, que la
+ * garde rejoue. L'accord écrit par `appliquer` en est la trace.
+ */
+function refuserUnLotApplique(dep: string): void {
+  const dossier = 'curation/accords'
+  const accord = (existsSync(dossier) ? readdirSync(dossier) : []).find(
+    (f) => f.endsWith('.json') && (lireJson(`${dossier}/${f}`) as { lot?: unknown }).lot === `dep-${dep}`,
+  )
+  if (accord !== undefined) throw new Error(`dep-${dep} est déjà appliqué (${dossier}/${accord}) : le rendre à nouveau le viderait. Passer par une relance (\`relancer\`) ou un lot de propositions`)
+}
+
 function rendre(dep: string, nom: string, sprint: string): void {
   const lus = `${DOSSIER}/${dep}-lus.json`
   if (!existsSync(lus)) throw new Error(`${lus} manque : les lectures relues des agents`)
+  refuserUnLotApplique(dep)
   // Une lecture retirée de `lus` ne doit pas survivre d'un passage précédent
   // (vu en S341 : le Léman, retiré, restait dans le lot). `unlinkSync`, et non
   // `rmSync`, muet dans un chemin accentué sous Node 24 (W9).
@@ -97,14 +112,21 @@ function rendre(dep: string, nom: string, sprint: string): void {
   if (existsSync(dossierDesLectures)) {
     for (const f of readdirSync(dossierDesLectures)) unlinkSync(`${dossierDesLectures}/${f}`)
   }
-  lancer('outils/departement.ts', ['lectures', dep, lus])
-  lancer('outils/departement.ts', ['assembler', dep])
+  const placees = lancer('outils/departement.ts', ['lectures', dep, lus])
+  const assemblees = lancer('outils/departement.ts', ['assembler', dep])
+  // Une lecture refusée ou sans position se disait sur une sortie que personne
+  // ne lisait, et le compte rendu l'annonçait quand même (S804, vu le 29/10).
+  const lectures = lireJson(lus) as { cle: string; cat: number }[]
+  const ajouts = (lireJson(`curation/dep-${dep}.json`) as { ajouts?: unknown[] }).ajouts?.length ?? 0
+  if (ajouts !== lectures.length) {
+    console.error(`${placees}${assemblees}`)
+    throw new Error(`dep-${dep} : ${String(lectures.length)} lectures, ${String(ajouts)} dans le lot ; corriger ou retirer de ${lus} celles qui manquent (raisons ci-dessus)`)
+  }
   const controle = lancer('outils/curation.ts', ['controler', `curation/dep-${dep}.json`])
   if (!controle.includes('Contrôle sans écart')) {
     console.error(controle)
     throw new Error(`dep-${dep} : le contrôle a des écarts, à régler avant le compte rendu`)
   }
-  const lectures = lireJson(lus) as { cle: string; cat: number }[]
   const md = compteRenduDuLot({
     dep,
     nomDuDepartement: nom,

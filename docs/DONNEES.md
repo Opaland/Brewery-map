@@ -60,9 +60,15 @@ marque le bloc. La règle de la relecture est dans `docs/stories/S768.md`.
 
 **L'entrée, d'après une source (S701, #383).** `acces` dit « plain-pied » ou
 « marches », et seulement si la source l'affirme : le nombre de marches, une
-rampe, les toilettes (adaptées, classiques, aucune). Le tout vient
-d'acceslibre (Licence Ouverte 2.0), relu mot à mot par `controler`, qui refuse
-aussi une fiche dont la page cite un obstacle non repris. Rien n'est
+rampe, les toilettes (adaptées, classiques, aucune). La source est acceslibre
+(Licence Ouverte 2.0), relu mot à mot par `controler`, qui refuse
+aussi une fiche dont la page cite un obstacle non repris ; ou, depuis S805
+(#613), une page du site de `contact.site`, avec son `extrait`, que la fiche
+affiche. L'extrait doit porter tout ce que le bloc affirme
+(`src/core/acces-du-site.ts`), et ne pas dire « accessible », qui promet sans
+décrire. `controler` y relit l'extrait seul : lire la page entière avant de
+proposer, un obstacle dit ailleurs n'est pas cherché.
+`outils/recontrole.ts` relit ces pages et liste les écarts. Rien n'est
 vérifié sur place, et l'écran le dit ; il n'écrit jamais « accessible ». Ne sont
 pas repris : la largeur de la porte et les places « à proximité », identiques
 sur la plupart des lignes d'acceslibre.

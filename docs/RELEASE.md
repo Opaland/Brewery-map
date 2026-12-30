@@ -16,6 +16,7 @@ précédente. Rien de mergé : pas de release.
 
 1. Choisir le numéro ; l'écrire dans `package.json`, `package-lock.json` et
    `src/core/releases.ts` (`tests/unit/releases.test.ts` les tient d'accord).
+   La nouvelle version est `DERNIERE` ; celle d'avant descend dans `RELEASES`.
 2. Choisir trois points, dits simplement, vrais, traduits (`src/textes/en.ts`).
 3. Notes de la page « Releases » : `docs/releases/vX.Y.Z.md`, pour un
    humain : « Application » puis « Moteur », et dessous « Nouvelles

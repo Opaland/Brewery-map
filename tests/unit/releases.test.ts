@@ -1,12 +1,14 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { RELEASES } from '../../src/core/releases'
+import { DERNIERE, RELEASES } from '../../src/core/releases'
 
 const paquet = JSON.parse(readFileSync('package.json', 'utf8')) as { version: string }
 
 describe('les versions publiées (S724)', () => {
   it('portent le même numéro que package.json', () => {
     expect(RELEASES[0].version).toBe(paquet.version)
+    // Celle que l'écran montre (S802).
+    expect(DERNIERE).toBe(RELEASES[0])
   })
 
   it('ont des notes lisibles : l’application puis le moteur, les tickets rangés par type (S731)', () => {

@@ -58,7 +58,7 @@ import { departementTape, libelleDepartement, departementDuLien } from './core/d
 import { filtresActifs, filtresTus, phraseCarnetCacheParOsm, phraseOuvertesAuMoment, resumeDesFiltres, unFiltreSeCache, type EtatFiltres } from './core/filtres'
 import { libelleVerification } from './core/fiche'
 import { DONNEES, NOUVEAUTES } from './core/nouveautes'
-import { RELEASES } from './core/releases'
+import { DERNIERE } from './core/releases'
 import motDuMois from 'virtual:mot-du-mois'
 import { MotDuMois } from './MotDuMois'
 import { lireRaccourci } from './core/raccourcis'
@@ -431,7 +431,9 @@ export function App({
   // `criteres` : pour l'annonce d'un geste sur une fiche (favori, carnet),
   // la signature des critères au moment du geste ; elle ne s'affiche plus
   // quand les critères changent (A25 : elle restait collée au compte).
-  const [annonce, setAnnonceCompte] = useState<{ texte: string; n: number; criteres?: string; aFiger?: boolean }>({ texte: '', n: 0 })
+  // `auChamp` : sous le champ « Où ? Quoi ? », pas dans la barre du compte, que
+  // cette longue phrase décollait en fin de page, hors de l'écran (S802, #595).
+  const [annonce, setAnnonceCompte] = useState<{ texte: string; n: number; criteres?: string; aFiger?: boolean; auChamp?: boolean }>({ texte: '', n: 0 })
   const setAnnonce = useCallback((texte: string, criteres?: string) => {
     setAnnonceCompte((a) => ({ texte, n: a.n + 1, ...(criteres === undefined ? {} : { criteres }) }))
   }, [])
@@ -446,8 +448,8 @@ export function App({
   )
   // Ce geste change les critères : l'annonce prend ceux du rendu qui suit, et
   // s'efface au changement d'après, comme les autres (S737).
-  const annoncerAvecLesCriteres = (texte: string) => {
-    setAnnonceCompte((a) => ({ texte, n: a.n + 1, aFiger: true }))
+  const annoncerAvecLesCriteres = (texte: string, auChamp = false) => {
+    setAnnonceCompte((a) => ({ texte, n: a.n + 1, aFiger: true, auChamp }))
   }
   const annoncerFiltresLeves = () => {
     annoncerAvecLesCriteres(t('Filtres levés : vos favoris, visites et notes sont gardés.'))
@@ -462,6 +464,7 @@ export function App({
     ecranDuGeste.current = ecran
   }, [ecran, oublierLeGeste])
   const compte = useRef<HTMLParagraphElement>(null)
+  const annonceDuChamp = useRef<HTMLParagraphElement>(null)
   const recherche = useRef<HTMLInputElement>(null)
   /**
    * Après un geste qui fait disparaître le bouton touché, le focus va au
@@ -478,7 +481,16 @@ export function App({
   const focusApresGeste = (repli: HTMLElement | null | undefined) => {
     const decollee = barre.current?.hasAttribute('data-decollee') === true
     if (!decollee || !repli) {
-      compte.current?.focus()
+      const cible = compte.current
+      // Collé en bas, le compte est à l'écran, mais dans la marge de
+      // défilement qui porte sa hauteur : le navigateur le croyait caché et
+      // faisait sauter la page de 401 px (S806, #630).
+      cible?.focus({ preventScroll: true })
+      // Barre décollée, ou liste vidée (il remonte en tête) : là, on y va.
+      requestAnimationFrame(() => {
+        const r = cible?.getBoundingClientRect()
+        if (r !== undefined && (decollee || r.top < 0 || r.bottom > window.innerHeight)) cible?.scrollIntoView({ block: 'nearest' })
+      })
       return
     }
     repli.focus({ preventScroll: true })
@@ -488,8 +500,17 @@ export function App({
       repli.scrollIntoView({ block: 'start' })
     })
   }
-  const { enLigne, pretHorsLigne } = useConnexion()
+  const { enLigne, horsLigne } = useConnexion()
 
+  /** Vrai depuis que l'échec d'une écriture a été dit, jusqu'à la prochaine réussie (S801). */
+  const ecritureRatee = useRef(false)
+  // À part de la barre du compte : longue, l'alerte la décollait en fin de page
+  // sur petit écran, et l'annonce suivante l'effaçait (Odile, S801).
+  const [alerteEcriture, setAlerteEcriture] = useState('')
+  const ecritureReprise = useCallback(() => {
+    ecritureRatee.current = false
+    setAlerteEcriture('')
+  }, [])
   // Chaque changement est gardé sur l'appareil (S9). Le texte tapé et la
   // fiche ouverte ne le sont pas : ce sont des gestes, pas des réglages.
   // On n'écrit que ce qui diffère de ce qui est déjà gardé (revue code S9) :
@@ -522,8 +543,20 @@ export function App({
     const texte = JSON.stringify(garde)
     if (texte === dejaGarde.current) return
     dejaGarde.current = texte
-    void stockage.garder(garde)
-  }, [stockage, garde])
+    void stockage.garder(garde).then((ecrit) => {
+      // Une seule fois tant que rien ne s'écrit (S801, #629). Sans stockage du
+      // tout, « Mon carnet » le dit déjà. Phrases dans le fichier du carnet :
+      // le premier écran n'a plus de place.
+      if (ecrit !== ecritureRatee.current || !stockage.disponible) return
+      if (ecrit) ecritureReprise()
+      else ecritureRatee.current = true
+      // Phrases introuvables (fichier du carnet absent) : le prochain échec réessaie.
+      chargerCarnet().then(
+        (m) => { (ecrit ? setAnnonce : setAlerteEcriture)(m.phraseDEcriture(ecrit)) },
+        () => { ecritureRatee.current = false },
+      )
+    })
+  }, [stockage, garde, setAnnonce, ecritureReprise])
 
   // Le carnet passe d'un onglet à l'autre (S24, S35 ; crochet sorti en S237).
   const remettreAZeroRef = useRef<() => void>(() => undefined)
@@ -749,8 +782,10 @@ export function App({
     .find((d) => d !== undefined)
   // Le style n'est annoncé que si le geste en montre ; sinon le lieu seul, et
   // le type posé avant tombe : il viderait la liste sans un mot (S764).
+  // Avant toutes les fiches, rien ne se juge encore : le style se garde, et se
+  // juge à leur arrivée (`typeAJuger`) ; il se perdait sans un mot (S802).
   const typeDuDepartement =
-    typeDuLieu !== undefined && departementNomme !== undefined && rechercher(cherchees, { ...criteres, texte: '', departement: departementNomme, type: typeDuLieu.type }).length > 0 ? typeDuLieu : undefined
+    typeDuLieu !== undefined && departementNomme !== undefined && (suite.etat === 'attente' || rechercher(cherchees, { ...criteres, texte: '', departement: departementNomme, type: typeDuLieu.type }).length > 0) ? typeDuLieu : undefined
   const departementCherche = departementNomme === departement && typeDuDepartement === undefined ? undefined : departementNomme
   // Le département déjà choisi, retapé : son nom ne trouve aucune brasserie,
   // et le compte accusait les filtres (revues adverse et Marie, S462).
@@ -765,25 +800,43 @@ export function App({
    */
   // `voulu` sans défaut : `undefined` veut dire « aucun type », pas « le type
   // en cours » (revue adverse S773).
-  const poserDepartement = (code: string, voulu: typeof type) => {
-    const montre = (ty: typeof type) => {
-      const c: Criteres = { ...criteres, texte: '', departement: code }
-      delete c.type
-      return rechercher(cherchees, ty === undefined ? c : { ...c, type: ty }).length > 0
+  const montreDans = (code: string, ty: typeof type) => {
+    const c: Criteres = { ...criteres, texte: '', departement: code }
+    delete c.type
+    return rechercher(cherchees, ty === undefined ? c : { ...c, type: ty }).length > 0
+  }
+  const annoncerTypeRetire = (code: string, ty: typeof type) => {
+    const libelle = TYPES_BIERE.find((x) => x.type === ty)?.libelle ?? ''
+    annoncerAvecLesCriteres(t('Filtre par type « {type} » retiré : il ne laissait aucune brasserie à montrer dans le département {dep}.', { type: t(libelle), dep: libelleDepartement(code) }), true)
+  }
+  /** Le département et le type posés avant toutes les fiches, par un lien ou par un geste : jugés à leur arrivée (S802, #595). */
+  const [typeAJuger, setTypeAJuger] = useState(() => (departementLie === undefined || ini.type === undefined ? undefined : { code: departementLie, type: ini.type }))
+  if (typeAJuger !== undefined && suite.etat === 'pret' && osm.etat !== 'attente') {
+    setTypeAJuger(undefined)
+    const { code, type: pose } = typeAJuger
+    // Un autre type ou un autre département choisi entre-temps l'emporte.
+    if (departementChoisi === code && type === pose && !montreDans(code, pose) && montreDans(code, undefined)) {
+      setType(undefined)
+      annoncerTypeRetire(code, pose)
     }
-    const garde = suite.etat !== 'pret' || voulu === undefined || montre(voulu) || !montre(undefined) ? voulu : undefined
+  }
+  /** Rend vrai si le type en cours est tombé, et que l'écran le dit. */
+  const poserDepartement = (code: string, voulu: typeof type): boolean => {
+    const garde = suite.etat !== 'pret' || voulu === undefined || montreDans(code, voulu) || !montreDans(code, undefined) ? voulu : undefined
     setDepartement(code)
     setType(garde)
     setTexte('')
-    if (suite.etat === 'pret' && type !== undefined && garde === undefined && !montre(type)) {
-      const libelle = TYPES_BIERE.find((ty) => ty.type === type)?.libelle ?? ''
-      annoncerAvecLesCriteres(t('Filtre par type « {type} » retiré : il ne laissait aucune brasserie à montrer dans le département {dep}.', { type: t(libelle), dep: libelleDepartement(code) }))
-    }
+    if (suite.etat === 'attente') setTypeAJuger(garde === undefined ? undefined : { code, type: garde })
+    const retire = suite.etat === 'pret' && type !== undefined && garde === undefined && !montreDans(code, type)
+    if (retire) annoncerTypeRetire(code, type)
+    return retire
   }
   const allerAuDepartement = (code: string, voulu: typeof type) => {
-    poserDepartement(code, voulu)
-    // Le bouton ou la liste disparaît : le focus revient à la recherche.
-    focusApresGeste(recherche.current)
+    const retire = flushSync(() => poserDepartement(code, voulu))
+    // Le bouton ou la liste disparaît : le focus revient à la recherche, ou à
+    // l'annonce, juste dessous, qu'il amène à l'écran (S802).
+    if (retire) annonceDuChamp.current?.focus()
+    else focusApresGeste(recherche.current)
   }
   // « Par où commencer ? » seul (S488), sauf une fiche vue depuis le carnet (S495).
   const departementLieEnAttente = suite.etat === 'attente' && departementLie !== undefined && departementChoisi === departementLie
@@ -940,8 +993,11 @@ export function App({
   // Une commune par sa clé : son point se précise après le geste (S441, S783).
   const signatureCriteres = JSON.stringify([origine.type === 'commune' ? origine.cle : origine, rayonKm, texte, categories, type, favorisSeulement, pasVisitees, carnetSeulement, departement, quand, avecOsm, vueDuCarnet?.nom])
   // Ajusté au rendu (motif React « état dérivé »), une seule fois par geste.
-  if (annonce.aFiger === true) setAnnonceCompte({ texte: annonce.texte, n: annonce.n, criteres: signatureCriteres })
+  if (annonce.aFiger === true) setAnnonceCompte({ ...annonce, aFiger: false, criteres: signatureCriteres })
   const annonceVisible = annonce.criteres === undefined || annonce.criteres === signatureCriteres
+  // Hors de l'écran de la liste, le champ est caché : elle reste au compte.
+  const annonceAuChamp = annonce.auChamp === true && annonce.texte !== '' && annonceVisible && !cache('liste')
+  const annonceAuCompte = annonce.texte !== '' && annonceVisible && !annonceAuChamp
   // Les critères ont changé : l'annonce est vidée, pas seulement cachée. Elle
   // revenait quand on remettait les critères d'avant (S737).
   if (!annonceVisible && annonce.aFiger !== true && annonce.texte !== '') setAnnonceCompte({ texte: '', n: annonce.n })
@@ -1200,10 +1256,14 @@ export function App({
   const [visiteRetiree, setVisiteRetiree] = useState<Visite>()
   const remettreAZero = useCallback(() => {
     setVisiteRetiree(undefined)
+    ecritureReprise()
     const d = PREFERENCES_DEFAUT
     dejaGarde.current = JSON.stringify(versStockage(d))
     tenirPourPartage(d)
     remettreLesFiltres()
+    // Gardés nulle part, mais « tout » les comprend, comme « Tout afficher » (Marie, S802).
+    setDepartement(undefined)
+    setQuand('tout')
     setRayonKm(d.rayonKm)
     setOrigine(origineDesPreferences(d.depart, COMMUNES))
     setAutourEnAttente(false)
@@ -1213,7 +1273,7 @@ export function App({
     setEtapesCochees(d.etapes)
     setTheme(d.theme)
     setVueDuCarnet(null)
-  }, [remettreLesFiltres, tenirPourPartage])
+  }, [remettreLesFiltres, tenirPourPartage, ecritureReprise])
   useEffect(() => {
     remettreAZeroRef.current = remettreAZero
   }, [remettreAZero])
@@ -1257,10 +1317,15 @@ export function App({
   }
   /** Écrit sans attendre l'effet : l'écran doit savoir si c'est gardé avant de le dire (S790, #605). */
   const poserCarnet = (p: Preferences) => {
+    // L'effet ne l'écrit pas une seconde fois : raté, l'échec se dirait deux fois (S801).
+    dejaGarde.current = JSON.stringify(p)
     setFavoris(p.favoris)
     setVisites(p.visites)
     setNotes(p.notes)
-    return stockage.garder(p)
+    return stockage.garder(p).then((ecrit) => {
+      if (ecrit) ecritureReprise()
+      return ecrit
+    })
   }
 
   const basculer = (cat: Categorie) => {
@@ -1566,6 +1631,14 @@ export function App({
       </header>
 
       <MiseAJour />
+      <div role="status">
+        {alerteEcriture !== '' && (
+          <div className="bandeau-mise-a-jour alerte-ecriture" data-testid="alerte-ecriture">
+            <span>{alerteEcriture}</span>
+            <button type="button" onClick={() => { setAlerteEcriture('') }}>{t('Fermer')}</button>
+          </div>
+        )}
+      </div>
       {!enLigne && (
         <p className="bandeau-hors-ligne" role="status" data-testid="hors-ligne">
           {t('Hors connexion : toutes les fiches restent consultables. La carte n’affiche que les zones déjà vues.')}
@@ -1681,6 +1754,11 @@ export function App({
             correspond », et un lecteur d'écran ne l'apprenait pas (revue
             adverse S437). */}
         <div role="status" className="proposition-depart">
+          {annonceAuChamp && (
+            <p key={annonce.n} className="champ-aide" ref={annonceDuChamp} tabIndex={-1} data-testid="annonce">
+              {annonce.texte}
+            </p>
+          )}
           {/* S462 (#478) : « Ardèche » ou « 56 » ne donnaient que « Aucune
               brasserie ne correspond », le filtre étant replié plus bas. */}
           {departementCherche !== undefined && !(montre.has('departement') && typeDuDepartement === undefined) && (
@@ -1821,12 +1899,15 @@ export function App({
               <button
                 type="button"
                 onClick={() => {
-                  setSuggestion((avant) => ({ texte: texte.trim(), n: (avant?.n ?? 0) + 1 }))
+                  // Le nom seul : « st etienne 42 » ne cherchait que dans la Loire (S802).
+                  const nom = exacte?.nom ?? texte.trim()
+                  setTexte(nom)
+                  setSuggestion((avant) => ({ texte: nom, n: (avant?.n ?? 0) + 1 }))
                 }}
               >
                 {exacte === undefined
                   ? t('Compter depuis « {commune} »', { commune: texte.trim() })
-                  : t('Une autre commune nommée « {commune} »', { commune: texte.trim() })}
+                  : t('Une autre commune nommée « {commune} »', { commune: exacte.nom })}
               </button>
             </div>
           </div>
@@ -1853,8 +1934,11 @@ export function App({
                 <button
                   type="button"
                   onClick={() => {
-                    poserDepartement(departementAVoir, type)
-                    setDepartementAVoir('')
+                    const retire = flushSync(() => {
+                      setDepartementAVoir('')
+                      return poserDepartement(departementAVoir, type)
+                    })
+                    if (retire) annonceDuChamp.current?.focus()
                   }}
                   data-testid="voir-ce-departement"
                 >
@@ -2149,7 +2233,7 @@ export function App({
         <>
         {suiteAbsente}
         <p className="annonce-accueil" role="status" ref={compte} tabIndex={-1} data-testid="annonce-accueil">
-          {annonce.texte !== '' && annonceVisible && <span key={annonce.n} data-testid="annonce">{annonce.texte}</span>}
+          {annonceAuCompte && <span key={annonce.n} data-testid="annonce">{annonce.texte}</span>}
         </p>
         </>
       ) : (
@@ -2368,9 +2452,9 @@ export function App({
           la carte ou en revient. En fin de zone principale, elle colle
           pendant toute la lecture, filtres, liste et carte : placée avant la
           liste, elle partait avec le défilement (revue adverse S29). */}
-      <div className="barre-compte" ref={barre} data-annonce={annonce.texte !== '' && annonceVisible ? '' : undefined}>
+      <div className="barre-compte" ref={barre} data-annonce={annonceAuCompte ? '' : undefined}>
         <p className="compte" role="status" data-testid="compte" ref={compte} tabIndex={-1}>
-          {annonce.texte !== '' && annonceVisible && <span key={annonce.n} data-testid="annonce">{annonce.texte} </span>}
+          {annonceAuCompte && <span key={annonce.n} data-testid="annonce">{annonce.texte} </span>}
           {/* Le compte de la liste, à part de l'annonce : sur « Mon carnet », seule l'annonce se montre (S495). */}
           <span className="compte-nombre">
           {enVue ? t('Une seule fiche, ouverte depuis votre carnet.') : lienForce ? t('Une seule fiche, ouverte depuis un lien partagé.') : <>
@@ -2486,17 +2570,17 @@ export function App({
         </details>
         {/* S724 : la version de ce code, et ses trois points. */}
         <details className="quoi-de-neuf" data-testid="version">
-          <summary>{t('Version {version}', { version: RELEASES[0].version })}</summary>
+          <summary>{t('Version {version}', { version: DERNIERE.version })}</summary>
           <ul>
-            {RELEASES[0].points.map((point) => (
+            {DERNIERE.points.map((point) => (
               <li key={point}>{t(point)}</li>
             ))}
           </ul>
         </details>
         <p data-testid="etat-hors-ligne">
-          {pretHorsLigne
-            ? t('Prête pour une utilisation hors connexion sur cet appareil : fiches, liste, recherche de commune et carte déjà vue.')
-            : t('Pas encore prête hors connexion : gardez la page ouverte un moment avec du réseau.')}
+          {horsLigne === undefined
+            ? t('Pas encore prête hors connexion : gardez la page ouverte un moment avec du réseau.')
+            : t(horsLigne)}
         </p>
         <p data-testid="sources-fiches">
           {t('Fiches vérifiées : Mousse de Poche, licence ODbL 1.0 ; chaque fiche dit d’où elle vient.')}

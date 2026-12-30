@@ -7,6 +7,10 @@ export const EVENEMENT_NOUVELLE_VERSION = 'mousse:nouvelle-version'
 
 let activationDemandee = false
 
+/** Annoncée avant que l'écran n'écoute, au « load » : il la lit en arrivant (S803). */
+let annoncee = false
+export const nouvelleVersionAnnoncee = () => annoncee
+
 /*
   Quand chercher `sw.js` (S750). Le navigateur ne le fait qu'à une navigation,
   et une application installée n'en fait presque jamais. Seuils de
@@ -41,7 +45,10 @@ export function surveillerMiseAJour(reg: ServiceWorkerRegistration | undefined):
   // worker bloqué, rend `undefined` — l'erreur a fait rougir la sonde de la
   // page publiée le 16/10 (test « aucune erreur JavaScript », partout.spec).
   if (reg === undefined) return
-  const dire = () => window.dispatchEvent(new Event(EVENEMENT_NOUVELLE_VERSION))
+  const dire = () => {
+    annoncee = true
+    window.dispatchEvent(new Event(EVENEMENT_NOUVELLE_VERSION))
+  }
   // Une version qui attend ne s'annonce que s'il y a déjà une version en
   // service : à la première visite, il n'y a rien à remplacer.
   // Celle qui attend n'est pas celle en service : WebKit livre « installed »

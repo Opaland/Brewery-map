@@ -14,11 +14,12 @@ pourquoi.
   (03/11, dep-67 et dep-68). Parade : si une raison change après
   `appliquer`, défaire (`git checkout -- data/ src/donnees-osm/
   curation/A-CHERCHER.md`, retirer les accords du jour), rendre, réappliquer.
+  Depuis S804, `rendre` refuse tant que l'accord du lot est là.
 - **Une commune fusionnée fait perdre une lecture sans bruit** à
   l'assemblage (Uberach → Val-de-Moder le 03/11, Plaizac → Rouillac le
   06/11). Parade : comparer toujours le nombre de lectures de
   `<dép>-lus.json` au nombre d'ajouts de `dep-<dép>.json`, et chercher la
-  commune nouvelle.
+  commune nouvelle. Depuis S804, `rendre` fait cette comparaison et s'arrête.
 - **Les guides commerciaux sont des annuaires, pas des offices** :
   guide-du-perigord, guide-de-la-correze, guide-charente-maritime,
   guide-des-landes, guide-bordeaux-gironde, guide-du-paysbasque, Gault&Millau,
@@ -29,11 +30,12 @@ pourquoi.
   recomposé ni joint par « ; » (Bon Voyage, 06/11). Les agents lisent par
   résumé : rouvrir chaque source avec `curl` et vérifier extrait, téléphone
   et horaires (`scratchpad/nord/verif.py`).
-- **`controler` ne lit pas certaines écritures d'horaires** : « 4-7pm »,
+- ~~**`controler` ne lit pas certaines écritures d'horaires** : « 4-7pm »,
   « 9am to 12pm », « 10H - 12H ». Parade : les heures passent dans la note,
-  dites en clair.
-- **Un numéro avec des points ou en « +33 » collé** n'est pas relu ; un lien
-  Untappd doit être écrit sur la page source.
+  dites en clair.~~ Faux depuis S804 : ces trois écritures se lisent.
+- ~~**Un numéro avec des points ou en « +33 » collé** n'est pas relu~~ (il
+  l'est, et « + 33 » avec une espace depuis S804) ; un lien Untappd doit être
+  écrit sur la page source.
 - **Aucun nom de personne** : ni dans l'extrait, ni dans la note, ni dans le
   choix (Charly, Benjamin & Elisabeth, Hugh et Denise, Gaufillet, 03-06/11).
   Les enseignes SIRENE d'entrepreneurs individuels peuvent être des noms :
@@ -378,6 +380,13 @@ pourquoi.
   c'est justement le premier écran qu'on prouve ; dans ce cas, figer
   l'horloge (S349).
 
+- **Une longue phrase dans la barre du compte en sort l'écran** (30/12,
+  S801, S802) : au-delà d'un quart de la hauteur, la barre se décolle et part
+  en fin de page ; le test, à la seule taille du Pixel 7, restait vert.
+  Parade : une alerte ou une phrase longue vit hors de cette barre, et son
+  test la regarde peinte à 320 × 568 et à 200 % de texte.
+- **Une liste de mots suspects laisse toujours passer une tournure** (30/12,
+  S805 : « terrasse de plain-pied »). Parade : n'accepter que des mots connus.
 - **Un commit des références visuelles fait par la CI bloque le merge**
   (03/12, PR #365) : son run `pull_request` reste « en attente
   d'approbation », et la protection de `main` ne compte pas les lignes

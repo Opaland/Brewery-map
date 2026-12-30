@@ -169,6 +169,58 @@ test('CA3 : un geste dans la liste ne la ramène pas à son début', async ({ pa
   expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(avant - 100)
 })
 
+/** Deux favoris, eux seuls montrés ; la fiche du `rang`-ième ouverte, son bouton « Favori » à 200 px du haut. */
+async function favorisSeulsMontres(page: Page, rang: number) {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  const noms = page.locator('button.ligne')
+  for (const i of [0, 1]) {
+    await noms.nth(i).click()
+    await page.getByTestId('bouton-favori').click()
+    await noms.nth(i).click()
+  }
+  await page.getByTestId('favoris-seulement').check()
+  await expect(noms).toHaveCount(2)
+  await noms.nth(rang).click()
+  await page.getByTestId('bouton-favori').evaluate((e) => {
+    window.scrollBy({ top: e.getBoundingClientRect().top - 200, behavior: 'instant' })
+    window.addEventListener('pointerdown', () => { document.body.dataset['appui'] = String(window.scrollY) }, { capture: true, once: true })
+  })
+}
+/** Le compte a le focus, et il est peint. */
+const compteSousLesYeux = (page: Page) =>
+  page.getByTestId('compte').evaluate((c) => {
+    const r = c.getBoundingClientRect()
+    return document.activeElement === c && r.top >= 0 && r.bottom <= window.innerHeight && c.contains(document.elementFromPoint(r.left + 20, r.top + r.height / 2))
+  })
+
+for (const rang of [0, 1]) {
+  test(`S806 (CA1) : le favori n° ${String(rang + 1)} retiré depuis sa fiche, la page ne saute pas`, async ({ page }) => {
+    await favorisSeulsMontres(page, rang)
+    await page.getByTestId('bouton-favori').click()
+    await expect(page.locator('button.ligne')).toHaveCount(1)
+    await expect.poll(() => compteSousLesYeux(page)).toBe(true)
+    // Le défilement voulu ou non se joue à l'image suivante.
+    await page.waitForTimeout(300)
+    const [avant, apres] = await page.evaluate(() => [Number(document.body.dataset['appui']), Math.round(window.scrollY)] as const)
+    expect(avant).toBeGreaterThan(50)
+    expect(Math.abs(apres - avant)).toBeLessThanOrEqual(1)
+  })
+}
+
+test('S806 (CA2) : le dernier favori retiré, le compte remonte en tête et se lit', async ({ page }) => {
+  await favorisSeulsMontres(page, 1)
+  await page.getByTestId('bouton-favori').click()
+  await page.locator('button.ligne').click()
+  // Assez bas pour que la tête de la liste soit hors de l'écran.
+  await page.getByTestId('bouton-favori').evaluate((e) => {
+    window.scrollBy({ top: e.getBoundingClientRect().top - 20, behavior: 'instant' })
+  })
+  expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(150)
+  await page.getByTestId('bouton-favori').click()
+  await expect(page.locator('button.ligne')).toHaveCount(0)
+  await expect.poll(() => compteSousLesYeux(page)).toBe(true)
+})
+
 test('CA7 : le compte ne passe ni sur la carte ni sur le carnet ; la molette, au bout des filtres, fait défiler la page', async ({ page }) => {
   const [compte, liste] = await Promise.all([page.locator('.barre-compte').boundingBox(), page.locator('.liste-conteneur').boundingBox()])
   if (compte === null || liste === null) throw new Error('compte ou liste absent')

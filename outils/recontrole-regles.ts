@@ -21,6 +21,8 @@ export interface FicheRelue {
   src?: string
   verifieLe?: string
   fermee?: unknown
+  contact?: { source: string; verifieLe: string }
+  horaires?: readonly { source: string; verifieLe: string }[]
 }
 
 /**
@@ -154,6 +156,52 @@ export function rapport(fiches: readonly FicheRelue[], relectures: readonly Rele
     for (const { f, page } of groupe) {
       const reponse = page === undefined ? '' : page === null ? 'aucune' : String(page.status)
       lignes.push(`| ${[f.n, `${f.c} (${f.d})`, f.src, reponse, jour(f.verifieLe)].map((c) => c.replace(/\|/g, '\\|')).join(' | ')} |`)
+    }
+  }
+  return `${lignes.join('\n')}\n`
+}
+
+/**
+ * S804 — les pages des horaires et du contact, quand ce ne sont pas celle de
+ * `src` (#620) : quatre fiches de l'Ariège gardaient des horaires dont la page
+ * ne répondait plus, sans que rien ne le dise. Une ligne par fiche et par page.
+ */
+export function pagesDesBlocs(fiches: readonly FicheRelue[]): { f: FicheRelue; src: string; porte: string; verifieLe: string }[] {
+  return fiches
+    .filter((f) => f.fermee === undefined)
+    .flatMap((f) => {
+      const blocs = [...(f.horaires ?? []).map((b) => ({ ...b, nom: 'horaires' })), ...(f.contact === undefined ? [] : [{ ...f.contact, nom: 'contact' }])].filter((b) => b.source !== f.src)
+      return [...new Set(blocs.map((b) => b.source))].map((src) => {
+        const siens = blocs.filter((b) => b.source === src)
+        return { f, src, porte: [...new Set(siens.map((b) => b.nom))].join(', '), verifieLe: siens.map((b) => b.verifieLe).sort()[0] ?? '' }
+      })
+    })
+}
+
+export function verdictsDesBlocs(fiches: readonly FicheRelue[], relectures: readonly Relecture[]) {
+  const parSource = new Map(relectures.map((r) => [r.src, r.page]))
+  return pagesDesBlocs(fiches).map((p) => {
+    const page = parSource.get(p.src)
+    return { ...p, page, verdict: page === undefined ? ('non-relue' as const) : verdictDe(p.f.n, page) }
+  })
+}
+
+/** La suite du rapport : ces pages, par verdict, comme les sources des fiches. */
+export function rapportDesBlocs(fiches: readonly FicheRelue[], relectures: readonly Relecture[]): string {
+  const classees = verdictsDesBlocs(fiches, relectures)
+  const lignes = [
+    '',
+    '# Les pages des horaires et du contact',
+    '',
+    `Celles qui ne sont pas déjà la source de leur fiche (S804) : ${String(new Set(classees.map((c) => c.src)).size)} pages pour ${String(new Set(classees.map((c) => c.f.n)).size)} fiches ; ${String(classees.filter((c) => c.verdict === 'lue').length)} lignes sur ${String(classees.length)} se lisent et nomment la brasserie.`,
+  ]
+  for (const [verdict, titre] of RUBRIQUES) {
+    const groupe = classees.filter((c) => c.verdict === verdict).sort((a, b) => a.f.d.localeCompare(b.f.d) || a.f.n.localeCompare(b.f.n, 'fr'))
+    if (groupe.length === 0) continue
+    lignes.push('', `## ${titre} : ${String(groupe.length)}`, '', '| Fiche | Commune | Ce que la page porte | Page | Réponse | Lue le |', '|---|---|---|---|---|---|')
+    for (const { f, src, porte, page, verifieLe } of groupe) {
+      const reponse = page === undefined ? '' : page === null ? 'aucune' : String(page.status)
+      lignes.push(`| ${[f.n, `${f.c} (${f.d})`, porte, src, reponse, jour(verifieLe)].map((c) => c.replace(/\|/g, '\\|')).join(' | ')} |`)
     }
   }
   return `${lignes.join('\n')}\n`

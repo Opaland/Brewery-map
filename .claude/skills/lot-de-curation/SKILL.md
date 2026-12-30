@@ -24,7 +24,9 @@ vérifiés ; à égalité, les plus proches de Brignais.
    « Signalement : » (outil GitHub `search_issues`, ou la page Issues).
 2. Pour chacune, retrouver la fiche :
    `npx tsx outils/curation.ts signalement "<titre exact>"`. Sans réponse
-   (titre retouché), rattacher à la main et le dire.
+   (titre retouché), rattacher à la main et le dire. Si l'outil avertit que
+   la commune a changé (S804 : la fiche a déménagé depuis le signalement),
+   vérifier que c'est la même brasserie.
 3. Garder, pour l'agent, le **numéro** de l'issue et son **texte** (ce qui
    est faux, la bonne information, la source donnée par la personne).
 
@@ -53,7 +55,8 @@ rendue par ses composants, et ce qui ne s'affichera plus (S300).
   est **retirée** du lot, et le compte rendu le dit.
 - Contrôle mécanique, obligatoire :
   `npx tsx outils/curation.ts controler curation/<lot>.json` — chaque source
-  répond, chaque numéro proposé figure sur sa page. Un écart se règle avant
+  répond (celles d'un retrait aussi, S804), chaque numéro proposé figure sur
+  sa page. Un écart se règle avant
   de présenter le lot.
 - Ouvrir soi-même au moins une source sur cinq, au hasard, pour ce que le
   contrôle ne lit pas (catégorie, horaires), et le noter.

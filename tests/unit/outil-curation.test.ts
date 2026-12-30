@@ -5,6 +5,8 @@ import { join, resolve } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import type { Brasserie } from '../../src/core/schema'
 import { TSX_CLI } from '../../outils/tsx'
+import { dossierSansReseau, sansChamps } from './faux-reseau'
+import { LIGNES_REELLES } from './lignes-reelles'
 
 /*
   L'outil tourne dans un dossier jetable qui contient une COPIE de
@@ -124,5 +126,56 @@ describe('l’outil n’écrit data/ qu’avec l’empreinte du lot lu (revue co
       if (b.n === 'GreDam') expect(b.contact?.tel).toBe('04 78 33 84 95')
       else expect(b).toEqual(avant[i])
     })
+  })
+})
+
+describe('S804 (#618) : controler et trier, sans réseau', { timeout: 30_000 }, () => {
+  const modele = sansChamps(LIGNES_REELLES[0], 'id', 'verifieLe', 'contact', 'horaires', 'acces', 'cuisine', 'fermee')
+  const ajout = (n: string, src: string) => ({ fiche: { ...modele, n, src, coordPrecision: 'address' }, verifieLe: '2026-10-16', sources: [src], extrait: 'vente à la ferme' })
+  let effacer: () => void = () => undefined
+  afterEach(() => {
+    effacer()
+  })
+  const essai = (lot: Record<string, unknown>, pages: Parameters<typeof dossierSansReseau>[1]) => {
+    const d = dossierSansReseau({ 'data/breweries.json': LIGNES_REELLES.slice(0, 2), 'curation/dep-48.json': { lot: 'dep-48', propositions: [], ...lot } }, pages)
+    effacer = d.effacer
+    return d
+  }
+
+  it('CA5 : trier montre une ligne en écart que rien ne disait « ABSENT », et garde l’autre', () => {
+    const d = essai(
+      { ajouts: [ajout('Brasserie du Causse', 'https://causse.example/'), ajout('Brasserie du Gévaudan', 'https://gevaudan.example/')] },
+      { 'https://causse.example/': { texte: 'vente à la ferme' }, 'https://gevaudan.example/': { status: 302, texte: '' } },
+    )
+    expect(d.lancer('curation.ts', 'trier').sortie).toContain('1 acceptées, 1 à montrer')
+    const md = readFileSync(join(d.dossier, 'curation', 'decision-regle.md'), 'utf8')
+    expect(md).toMatch(/\| dep-48 \| [0-9a-f]{12} \| 1 \| 1 \|/)
+    expect(md).toContain('| dep-48 | 2 | Brasserie du Gévaudan | controler signale un écart |')
+  })
+
+  it('CA5 : un lot que « tout accepter » casserait est montré en entier', () => {
+    const d = essai({ ajouts: [ajout(LIGNES_REELLES[0].n, 'https://causse.example/')] }, { 'https://causse.example/': { texte: 'vente à la ferme' } })
+    d.lancer('curation.ts', 'trier')
+    expect(readFileSync(join(d.dossier, 'curation', 'decision-regle.md'), 'utf8')).toContain('controler : tout accepter échouerait')
+  })
+
+  it('CA6 : les pages d’un retrait s’ouvrent ; celle qui ne répond pas est un écart', () => {
+    const retraits = [{ n: LIGNES_REELLES[0].n, raison: 'aucune trace', sources: ['https://registre.example/a', 'https://registre.example/b'], verifieLe: '2026-10-16' }]
+    const d = essai({ retraits }, { 'https://registre.example/a': { texte: 'rien' }, 'https://registre.example/b': { status: 404, texte: '' } })
+    const r = d.lancer('curation.ts', 'controler', 'curation/dep-48.json')
+    expect(r.code).toBe(1)
+    expect(r.sortie).toContain(`1. ${LIGNES_REELLES[0].n} (retrait) — https://registre.example/a : 200`)
+    expect(r.sortie).toContain('https://registre.example/b : 404')
+    expect(r.erreurs).toContain('1 écart(s)')
+  })
+
+  it('CA7 : un signalement d’avant un déménagement rend la fiche, et dit que la commune a changé', () => {
+    const { n, c } = LIGNES_REELLES[0]
+    const d = essai({}, {})
+    const r = d.lancer('curation.ts', 'signalement', `Signalement : ${n} (Ailleurs)`)
+    expect(r.code).toBe(0)
+    expect(r.sortie.trim()).toBe(n)
+    expect(r.erreurs).toContain(`la fiche est à ${c}`)
+    expect(d.lancer('curation.ts', 'signalement', `Signalement : ${n} (${c})`).erreurs).not.toContain('attention')
   })
 })

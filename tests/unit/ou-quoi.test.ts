@@ -66,6 +66,25 @@ describe('proposer : l’ordre des groupes et les brasseries (CA2, CA3)', () => 
   })
 })
 
+describe('« brasseries Lyon » (S802, #595)', () => {
+  it('propose la commune et le département de ce nom, sans rien présélectionner', () => {
+    for (const texte of ['brasseries Lyon', 'brasserie de Lyon', 'Lyon brasseries']) {
+      expect(pour(texte).flatMap((g) => g.options), texte).toEqual([{ genre: 'commune', commune: COMMUNES[0], exact: false }])
+    }
+    expect(pour('brasseries Vienne').flatMap((g) => g.options)).toEqual([
+      { genre: 'commune', commune: COMMUNES[1], exact: false },
+      { genre: 'departement', code: '86', exact: false },
+    ])
+  })
+
+  it('un nom de brasserie en cours de frappe n’appelle pas les communes qui commencent ainsi ; un numéro reste au bouton', () => {
+    expect(pour('brasserie gerst')).toEqual([])
+    expect(pour('brasserie 42')).toEqual([])
+    // Le nom exact d'une brasserie passe devant la commune.
+    expect(pour('Brasserie de Lyon', [brasserie('Brasserie de Lyon')])[0]).toMatchObject({ genre: 'brasserie', options: [{ exact: true }] })
+  })
+})
+
 describe('chercherPourLeChamp : les communes, comme l’ancien champ', () => {
   it('sans départ, « Aix » met Aix-en-Provence avant Aix (19) (S727)', () => {
     const r = chercherPourLeChamp({ texte: 'aix', proches: index, toutes: null, sansDepart: true })

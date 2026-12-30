@@ -10,7 +10,7 @@ import {
   identifiantDAdresse,
   jsonPourScript,
   pageDeBrasserie,
-  pageIntrouvable,
+  pageHorsLigne, pageIntrouvable,
   pastilleDeCategorie,
   cheminDeBrasserie,
   pagesDeBrasseries,
@@ -308,5 +308,24 @@ describe('S720 : le pied des pages statiques', () => {
   it('CA4 : il mène aux nouveautés (#549)', () => {
     const html = gabaritDePage({ chemin: 'departements/', racine: '../', titre: 'T', description: 'D', corps: '' })
     expect(html.slice(html.indexOf('<footer>'))).toContain('href="../nouveautes/"')
+  })
+})
+
+describe('S803 : la page de repli hors ligne', () => {
+  const { chemin, contenu } = pageHorsLigne()
+
+  it('CA6 : elle mène à l’application, réessaie l’adresse demandée, en deux langues, sans être indexée', () => {
+    expect(chemin).toBe('hors-ligne.html')
+    expect(contenu).toContain('<h1>Cette page demande une connexion</h1>')
+    expect(contenu).toContain('<a class="bouton" href="./">Ouvrir l’application</a>')
+    expect(contenu).toContain('<a href="">Réessayer</a>')
+    expect(contenu).toContain('lang="en">This page needs a connection.')
+    expect(contenu).toContain('<meta name="robots" content="noindex">')
+  })
+
+  it('CA6 : chaque lien interne commence par « ./ », que le service worker ramène à la racine', () => {
+    const liens = [...contenu.matchAll(/(?:href|src)="([^"]*)"/g)].map((m) => m[1])
+    expect(liens.length).toBeGreaterThan(8)
+    expect(liens.filter((l) => l !== '' && !l.startsWith('./') && !l.startsWith('https://'))).toEqual([])
   })
 })

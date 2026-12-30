@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { aRelire, hoteDe, motsPropres, nommeLaBrasserie, rapport, verdictDe, type Relecture } from '../../outils/recontrole-regles'
+import { aRelire, hoteDe, motsPropres, nommeLaBrasserie, pagesDesBlocs, rapport, rapportDesBlocs, verdictDe, type Relecture } from '../../outils/recontrole-regles'
 
 /** S550 : les sources déjà notées, relues sans agent. */
 describe('le verdict d’une source relue (CA1)', () => {
@@ -128,5 +128,39 @@ describe('le rapport (CA3)', () => {
 
   it('une source sans relecture est dite « non relue »', () => {
     expect(rapport(FICHES, [relectures[0]], '2026-12-27')).toContain('## Non relue : 1')
+  })
+})
+
+describe('S804 CA8 (#620) : les pages des horaires et du contact', () => {
+  const v = (source: string, verifieLe = '2026-11-12') => ({ source, verifieLe })
+  const fiche = { n: 'Brasserie Zoulou', c: 'Ajaccio', d: '2A', src: 'https://zoulou.example/' }
+
+  it('une ligne par page autre que la source, avec ce qu’elle porte ; ni fiche fermée, ni page déjà lue', () => {
+    const fiches = [
+      { ...fiche, contact: v('https://office.example/z'), horaires: [v('https://office.example/z', '2026-11-10'), v('https://zoulou.example/')] },
+      { ...fiche, n: 'Fermée', fermee: {}, contact: v('https://ferme.example/') },
+      { ...fiche, n: 'Sans source', src: '', contact: v('https://seule.example/') },
+    ]
+    expect(pagesDesBlocs(fiches).map((p) => [p.f.n, p.src, p.porte, p.verifieLe])).toEqual([
+      ['Brasserie Zoulou', 'https://office.example/z', 'horaires, contact', '2026-11-10'],
+      ['Sans source', 'https://seule.example/', 'contact', '2026-11-12'],
+    ])
+  })
+
+  it('le rapport classe chaque page par verdict, et tait celles qui se lisent', () => {
+    const fiches = [
+      { ...fiche, horaires: [v('https://office.example/z')] },
+      { ...fiche, n: 'Le Pont', contact: v('https://pont.example/') },
+      { ...fiche, n: 'La Rive', contact: v('https://rive.example/') },
+    ]
+    const texte = rapportDesBlocs(fiches, [
+      { src: 'https://office.example/z', page: { status: 404, ok: false, texte: '' } },
+      { src: 'https://pont.example/', page: { status: 200, ok: true, texte: 'Le Pont' } },
+    ])
+    expect(texte).toContain('3 pages pour 3 fiches ; 1 lignes sur 3')
+    expect(texte).toContain('## Introuvable (404, 410) : 1')
+    expect(texte).toContain('| Brasserie Zoulou | Ajaccio (2A) | horaires | https://office.example/z | 404 | 12/11/2026 |')
+    expect(texte).toContain('## Non relue : 1')
+    expect(texte).not.toContain('| Le Pont |')
   })
 })

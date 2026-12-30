@@ -106,7 +106,7 @@ Les corrections sont livrées en cinq parties, une PR chacune :
 | LD1 | G | Les réglages sont tenus dans trois listes à la main dans `App.tsx` (états, `garde`, `remettreAZero`) | `App.tsx:131-368` | corrigé (partie 5) : un seul état `Preferences` |
 | LD2 | G | `docs/ARCHITECTURE.md` est arrêté au 17/10 | en-tête | corrigé (partie 2) |
 | LD3 | G | `trier` lit les accords sans les valider | `outils/curation.ts:266` | corrigé (partie 2) |
-| LD4 | G | `trier` relance `controler` et relit son texte | BACKLOG (S285) | BACKLOG (déjà inscrit) |
+| LD4 | G | `trier` relance `controler` et relit son texte | BACKLOG (S285) | corrigé (S804) |
 | LD5 | G | Le test le plus lent (8 s) a un commentaire faux | `outil-curation.test.ts:43-63` | corrigé (partie 2) |
 | LD6 | G | `AIDE_SIGNALEMENT` est mort, et c'est un jumeau non traduit | `Liste.tsx:48` | corrigé (partie 1) |
 | LD7 | G | Presque aucun test de composant pour App, Carte et Liste | `tests/composants/` | BACKLOG (une story : un chantier, pas un correctif) |

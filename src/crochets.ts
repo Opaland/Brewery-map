@@ -35,19 +35,27 @@ export function useEcranLarge(ouvrir?: (oui: true) => void): boolean {
   return large
 }
 
-/** En ligne, et prête hors ligne (un service worker actif : précache complet, public/sw.js). */
-export function useConnexion(): { enLigne: boolean; pretHorsLigne: boolean } {
+/** En ligne, et ce que l'écran peut promettre sans réseau (`src/horsLigne.ts` ; rien tant qu'il n'a pas répondu). */
+export function useConnexion(): { enLigne: boolean; horsLigne: string | undefined } {
   const [enLigne, setEnLigne] = useState(() => navigator.onLine)
-  const [pretHorsLigne, setPretHorsLigne] = useState(false)
+  const [horsLigne, setHorsLigne] = useState<string>()
 
   useEffect(() => {
     if (!('serviceWorker' in navigator)) return
     let vivant = true
-    void navigator.serviceWorker.ready.then(() => {
-      if (vivant) setPretHorsLigne(true)
-    })
+    let arreter: (() => void) | undefined
+    void import('./horsLigne').then(
+      ({ PHRASES, suivreHorsLigne }) => {
+        if (vivant)
+          arreter = suivreHorsLigne((etat) => {
+            setHorsLigne(etat === 'non' ? undefined : PHRASES[etat])
+          })
+      },
+      () => undefined,
+    )
     return () => {
       vivant = false
+      arreter?.()
     }
   }, [])
 
@@ -68,7 +76,7 @@ export function useConnexion(): { enLigne: boolean; pretHorsLigne: boolean } {
     }
   }, [])
 
-  return { enLigne, pretHorsLigne }
+  return { enLigne, horsLigne }
 }
 
 /**

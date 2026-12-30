@@ -130,6 +130,17 @@ export function phraseDuManque(manque: readonly Manque[]): string {
 }
 
 /**
+ * « Acheter seulement » (le mot de Cédric) laissait croire qu'aucune
+ * dégustation n'existe, quand la note en décrit une pendant la visite (S600,
+ * #288). La fiche et sa page web (S806, #630) nuancent sans rien affirmer de
+ * plus que la note ; vide pour les autres catégories et pour une fermée.
+ */
+export function phraseAchatSeulement(b: Pick<Brasserie, 'cat' | 'fermee'>): string {
+  if (b.cat !== 2 || !enActivite(b)) return ''
+  return t('Cette catégorie n’exclut ni une visite, ni une dégustation, ni un bar ouvert de temps en temps : voyez ce que dit la source.')
+}
+
+/**
  * La confiance, dite en une phrase (S320, Cédric le 20/10 : « oui » à des
  * phrases au lieu de « Confiance faible / moyenne / élevée »). Chaque phrase
  * reprend le sens du niveau défini le 15/10 (docs/DONNEES.md) : la qualité

@@ -30,6 +30,12 @@ export function empreinteDuPrecache(
   return h.digest('hex').slice(0, 12)
 }
 
+/**
+ * Ce qui n'empêche pas l'installation (S803, #617) : 1,2 Mo de communes, que
+ * le service worker reconnaît à leur contenu, d'une version à l'autre.
+ */
+const DIFFERES: readonly string[] = ['./communes-france.json']
+
 export function precacheServiceWorker(): Plugin {
   let ecrit = false
   let dist = path.resolve('dist')
@@ -61,8 +67,12 @@ export function precacheServiceWorker(): Plugin {
         './icon-512.png',
         './icon-maskable-512.png',
         './theme-precoce.js',
+        // Le repli d'une page jamais vue, sa feuille et sa police (S803).
+        './hors-ligne.html',
+        './pages.css',
+        './polices.css',
         // Les communes de France, gardées d'avance (S42) : 469 ko compressé,
-        // une fois par version. Sans elles, chercher une commune de départ
+        // tant qu'elles n'ont pas changé (S803). Sans elles, chercher une commune de départ
         // hors ligne échouait si l'on n'avait jamais cherché en ligne.
         './communes-france.json',
         './communes/departements.json',
@@ -76,12 +86,16 @@ export function precacheServiceWorker(): Plugin {
           .map(async (nom) => ({ nom, contenu: await readFile(path.join(dist, nom)) })),
       )
       const empreinte = empreinteDuPrecache(assets, nonHaches)
+      const empreintes = Object.fromEntries(
+        nonHaches.filter((f) => DIFFERES.includes(f.nom)).map((f) => [f.nom, createHash('sha256').update(f.contenu).digest('hex')]),
+      )
       const swPath = path.join(dist, 'sw.js')
       const source = await readFile(swPath, 'utf-8')
       const reecrit = source
         .replace('self.__PRECACHE__ = []', `self.__PRECACHE__ = ${JSON.stringify(fichiers)}`)
+        .replace('self.__EMPREINTES__ = {}', `self.__EMPREINTES__ = ${JSON.stringify(empreintes)}`)
         .replace("const EMPREINTE = '__EMPREINTE__'", `const EMPREINTE = '${empreinte}'`)
-      if (reecrit.includes('__EMPREINTE__') || reecrit.includes('__PRECACHE__ = []')) {
+      if (reecrit.includes('__EMPREINTE__') || reecrit.includes('__PRECACHE__ = []') || reecrit.includes('__EMPREINTES__ = {}')) {
         throw new Error('mousse-precache-sw : un marqueur de public/sw.js n’a pas été remplacé.')
       }
       await writeFile(swPath, reecrit)

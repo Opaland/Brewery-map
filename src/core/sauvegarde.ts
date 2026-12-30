@@ -90,7 +90,7 @@ export function lireSauvegarde(texte: string): Lecture {
   return { ok: true, preferences, ...(jour.success ? { enregistreeLe: jour.data } : {}) }
 }
 
-/** Ce qu'une reprise a fait, pour le dire : les listes portent des noms de brasseries. */
+/** Ce qu'une reprise a fait, pour le dire : les listes nomment les brasseries. */
 export interface Bilan {
   /** Ce que l'appareil n'avait pas du tout. */
   ajouts: { favoris: number; visites: number; notes: number }
@@ -98,8 +98,15 @@ export interface Bilan {
   /** Les notes du fichier qui ne tiennent pas avec celle de l'appareil, qui reste. */
   notesTropLongues: Note[]
   /** Deux dates pour une visite : la plus récente était dans le fichier, ou sur l'appareil. */
-  visitesDuFichier: string[]
-  visitesDeLAppareil: string[]
+  visitesDuFichier: DeuxDates[]
+  visitesDeLAppareil: DeuxDates[]
+}
+
+/** Une visite aux deux dates : celle qui reste, celle qui part (S801, #629). AAAA-MM-JJ. */
+export interface DeuxDates {
+  nom: string
+  gardee: string
+  ecartee: string
 }
 
 /**
@@ -124,8 +131,8 @@ export function reunir(
   for (const v of visitesSuivies(lue.visites, actuels)) {
     const ici = visites.get(v.nom)
     if (ici === undefined) bilan.ajouts.visites++
-    else if (v.date > ici.date) bilan.visitesDuFichier.push(v.nom)
-    else if (v.date < ici.date) bilan.visitesDeLAppareil.push(v.nom)
+    else if (v.date > ici.date) bilan.visitesDuFichier.push({ nom: v.nom, gardee: v.date, ecartee: ici.date })
+    else if (v.date < ici.date) bilan.visitesDeLAppareil.push({ nom: v.nom, gardee: ici.date, ecartee: v.date })
     if (ici === undefined || v.date > ici.date) visites.set(v.nom, v)
   }
 

@@ -39,7 +39,7 @@ const JOURS = ['lun', 'mar', 'mer', 'jeu', 'ven', 'sam', 'dim']
 const IMBRIQUEES = {
   bieres: ['type', 'libelle', 'url'],
   horaires: ['nature', ...JOURS, 'periode', 'jusquau', 'remarque', 'source', 'verifie_le'],
-  acces: ['entree', 'marches', 'rampe', 'toilettes', 'source', 'verifie_le'],
+  acces: ['entree', 'marches', 'rampe', 'toilettes', 'extrait', 'source', 'verifie_le'],
   cuisine: ['extrait', 'source', 'verifie_le'],
   fermee: ['source', 'verifie_le'],
 } as const
@@ -51,6 +51,8 @@ const lues = (JSON.parse(exportJson(FICHES)) as { fiches: Lue[] }).fiches
 
 /** `data/` n'a encore aucune `cuisine` : l'exemple vit dans le test. */
 const AVEC_CUISINE = { ...ficheOuverte({ ...FICHES[0], cuisine: { extrait: 'Planches et burgers', source: 'https://exemple.fr/', verifieLe: '2026-12-01' } }) } as Lue
+/** De même pour un accès lu sur le site de la brasserie (S805). */
+const AVEC_ACCES = { ...ficheOuverte({ ...FICHES[0], acces: { entree: 'plain-pied', extrait: 'De plain-pied, appelez le 06 12 34 56 78', source: 'https://exemple.fr/', verifieLe: '2026-12-30' } }) } as Lue
 
 describe('CA7 : le format figé', () => {
   it('la version, et les colonnes du CSV dans leur ordre', () => {
@@ -69,9 +71,14 @@ describe('CA7 : le format figé', () => {
 
   it('les clés imbriquées : toutes celles des données, et rien d’autre', () => {
     for (const [cle, attendues] of Object.entries(IMBRIQUEES)) {
-      const vues = new Set([...lues, AVEC_CUISINE].flatMap((f) => [f[cle] ?? []].flat() as object[]).flatMap((x) => Object.keys(x)))
+      const vues = new Set([...lues, AVEC_CUISINE, AVEC_ACCES].flatMap((f) => [f[cle] ?? []].flat() as object[]).flatMap((x) => Object.keys(x)))
       expect(triees(vues), cle).toEqual(triees(attendues))
     }
+  })
+
+  it('S805 CA8 : l’extrait du site part sans numéro, et rien ne le remplace pour acceslibre', () => {
+    expect((AVEC_ACCES['acces'] as Lue)['extrait']).toBe('De plain-pied, appelez le [numéro : voir la fiche]')
+    for (const f of lues) if (String((f['acces'] as Lue | null)?.['source']).includes('acceslibre')) expect(f['acces']).not.toHaveProperty('extrait')
   })
 
   it('un champ nouveau du schéma se voit ici avant d’être publié', () => {
@@ -99,6 +106,10 @@ describe('CA8 : la page des données', () => {
     for (const mot of ['acces_', 'cuisine_', 'horaires_connus']) expect(texte.split('Version 2')[1], mot).toContain(mot)
   })
 
+  it('S805 CA8 : un ajout sans changement de version se dit aussi, daté', () => {
+    expect(texte.split('Ajouté depuis, sans changer la version')[1]).toMatch(/30 décembre 2026, « extrait » dans « acces ».*Le CSV ne change pas/)
+  })
+
   it('dit ce que « horaires_connus » compte, et le fichier s’y tient', () => {
     expect(texte).toContain('« non » quand rien n’est connu, ou seulement des fermetures datées')
     const base = FICHES[0]
@@ -122,6 +133,14 @@ describe('CA8 : la page des données', () => {
     expect(page).toContain(`si vous reprenez ces champs, ajoutez « ${MENTION_ACCES} »`)
     expect(readFileSync('data/LICENCE.md', 'utf8')).toContain(`« ${MENTION_ACCES} »`)
     expect(ATTRIBUTION).not.toMatch(/acceslibre/)
+    // S805 : ce qui vient du site d'une brasserie n'est pas crédité à acceslibre.
+    expect(texte).toContain('dont la source est une page d’acceslibre')
+    expect(texte).toContain('Ceux dont la source est le site d’une brasserie n’en viennent pas')
+  })
+
+  it('S805 CA8 : le premier accès lu sur un site fait corriger `data/LICENCE.md`, qui crédite tout à acceslibre', () => {
+    const duSite = FICHES.filter((b) => b.acces?.extrait !== undefined)
+    if (duSite.length > 0) expect(readFileSync('data/LICENCE.md', 'utf8')).toContain('site d’une brasserie')
   })
 })
 

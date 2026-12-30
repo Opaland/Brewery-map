@@ -2,6 +2,7 @@ import { useRef } from 'react'
 import { ouvrirAide } from './ouvrirAide'
 import { usePartage } from './partager'
 import { Titre } from './Titre'
+import { idAcces } from './core/acces'
 import { enActivite } from './core/activite'
 import { t } from './i18n'
 import { EnFrancais } from './EnFrancais'
@@ -21,6 +22,7 @@ import {
   libelleVerification,
   lienTelephone,
   origineDuNumero,
+  phraseAchatSeulement,
   phraseConfiance,
   phraseDuManque,
 } from './core/fiche'
@@ -55,6 +57,13 @@ function Court({ nom, children }: { nom: string; children: string }) {
       <span aria-hidden="true">{children}</span>
     </>
   )
+}
+
+/** Vers une partie de la fiche, plus bas : le focus, puis le défilement (S399, S805). */
+function allerALaPartie(id: string) {
+  const cible = document.getElementById(id)
+  cible?.focus({ preventScroll: true })
+  cible?.scrollIntoView({ block: 'start', behavior: mouvementReduit() ? 'auto' : 'smooth' })
 }
 
 /**
@@ -153,16 +162,13 @@ export function InvitationBrasserie({ brasserie }: { brasserie: Brasserie }) {
   )
 }
 
-/**
- * « Acheter seulement » (le mot de Cédric) laissait croire qu'aucune
- * dégustation n'existe, quand la note en décrit une pendant la visite (S600,
- * #288). La fiche nuance sans rien affirmer de plus que la note.
- */
+/** « Acheter seulement », nuancé dans les mots de la page web (`phraseAchatSeulement`, S600, S806). */
 export function AideAchatSeulement({ brasserie }: { brasserie: Brasserie }) {
-  if (brasserie.cat !== 2 || !enActivite(brasserie)) return null
+  const phrase = phraseAchatSeulement(brasserie)
+  if (phrase === '') return null
   return (
     <p className="fiche-aide" data-testid="fiche-achat-seulement">
-      {t('Cette catégorie n’exclut ni une visite, ni une dégustation, ni un bar ouvert de temps en temps : voyez ce que dit la source.')}
+      {phrase}
     </p>
   )
 }
@@ -373,9 +379,7 @@ export function Fiche({
             // Vers la partie « Y aller », qui garde le choix de l'application
             // et dit que le lien n'emporte que la destination (S19).
             e.preventDefault()
-            const cible = document.getElementById(idYAller)
-            cible?.focus({ preventScroll: true })
-            cible?.scrollIntoView({ block: 'start', behavior: mouvementReduit() ? 'auto' : 'smooth' })
+            allerALaPartie(idYAller)
           }}
         >
           <Icone nom="itineraire" />
@@ -465,6 +469,20 @@ export function Fiche({
         </p>
       )}
       <EnBref brasserie={brasserie} sansCategorie />
+      {/* Le relevé est sous l'itinéraire (S805, #613, Nadia). Le renvoi n'en
+          dit rien : sans sa source, une entrée affirmée ici promettrait. */}
+      {brasserie.acces !== undefined && enActivite(brasserie) && (
+        <a
+          href={`#${idAcces(brasserie)}`}
+          onClick={(e) => {
+            e.preventDefault()
+            allerALaPartie(idAcces(brasserie))
+          }}
+          data-testid="renvoi-acces"
+        >
+          {t('L’entrée et les toilettes, plus bas')}
+        </a>
+      )}
       <CeQuiManque brasserie={brasserie} />
       {/* S486 (#472, choix de Cédric du 26/12) : la citation a quitté la ligne
           de liste, elle se lit ici, entière. Libellé : décision de Cédric du

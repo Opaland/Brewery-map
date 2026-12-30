@@ -1,11 +1,11 @@
-import { phraseAcces, phraseAccesInconnu } from './acces'
+import { phraseAcces, phraseAccesInconnu, reserveAcces } from './acces'
 import { enActivite } from './activite'
 import { liensDesBieres, mentionDuLien, phraseDuCatalogue, TYPES_BIERE, typeADire } from './bieres'
 import { CATEGORIES } from './categories'
 import { NOMS_DEPARTEMENTS } from './departements'
 import { DOSSIER_DES_BRASSERIES, POLITIQUE_DES_PAGES, identifiantDAdresse } from './adresse-de-page'
 import { aDesHoraires } from './fermetures'
-import { adresseDeRue, ceQuiManque, hoteDeSource, origineDuNumero, lienTelephone, phraseConfiance, phraseDuManque } from './fiche'
+import { adresseDeRue, ceQuiManque, hoteDeSource, origineDuNumero, lienTelephone, phraseAchatSeulement, phraseConfiance, phraseDuManque } from './fiche'
 import { JOURS, phraseFermeture, sansGrillesPassees, type Bloc, type CleJour } from './horaires'
 import { MENTION_SANITAIRE } from './registre-evin'
 import { estLienWeb } from './lien'
@@ -203,7 +203,7 @@ export interface Gabarit {
   description: string
   corps: string
   donnees?: unknown
-  /** La page 404 : servie à toute adresse inconnue, elle n'en a pas à elle (S648). */
+  /** La page 404 et le repli hors ligne : servis à d'autres adresses que la leur (S648, S803). */
   sansAdresse?: true
 }
 
@@ -272,6 +272,29 @@ export function pageIntrouvable(): PageEcrite {
 }
 
 /**
+ * Ce que le service worker rend sans réseau pour une page qu'il n'a pas gardée
+ * (S803, #617) : une page de brasserie, un département, les nouveautés. Il
+ * ramène ses liens « ./ » à la racine ; `href=""` redemande l'adresse voulue.
+ */
+export function pageHorsLigne(): PageEcrite {
+  return {
+    chemin: 'hors-ligne.html',
+    contenu: gabaritDePage({
+      chemin: 'hors-ligne.html',
+      racine: './',
+      titre: 'Pas de connexion — Mousse de Poche',
+      description: 'Cette page de Mousse de Poche demande une connexion.',
+      sansAdresse: true,
+      corps: `<h1>Cette page demande une connexion</h1>
+<p>Elle n’est pas gardée sur cet appareil, et le réseau ne répond pas. L’application, elle, s’ouvre sans réseau, avec toutes les fiches.</p>
+<p><a class="bouton" href="./">Ouvrir l’application</a></p>
+<p>${lien('', 'Réessayer')}</p>
+<p class="aide" lang="en">This page needs a connection. ${lien('./', 'Open the app')}: it works offline, with every brewery, and speaks English.</p>`,
+    }),
+  }
+}
+
+/**
  * La seule ligne en anglais d'une page de brasserie ou de département (S797,
  * #615, choix de Cédric du 29/12) : arrivée d'un moteur ou d'un lien reçu, une
  * personne ne savait pas que l'application se lit en anglais. `vers` y mène.
@@ -329,6 +352,8 @@ export function pageDeBrasserie(fiche: Brasserie, id: string, le: Date = new Dat
     parties.push(`<p class="etat">${pastilleDeCategorie(0)}<strong>${CATEGORIES[0]}</strong> : ce qu’on peut y faire n’est pas encore établi.</p>`, `<p><strong>Pourquoi :</strong> ${echapper(b.note)}</p>`)
   } else {
     parties.push(`<p class="etat">${pastilleDeCategorie(b.cat)}Ce qu’on peut y faire : <strong>${CATEGORIES[b.cat]}</strong></p>`, `<p class="aide">${echapper(phraseConfiance(b))}</p>`)
+    const nuance = phraseAchatSeulement(b)
+    if (nuance !== '') parties.push(`<p class="aide">${echapper(nuance)}</p>`)
   }
   parties.push(
     `<p><a class="bouton" href="${echapper(lienVersLApplication(racine, b.n))}">Ouvrir dans l’application</a></p>`,
@@ -351,7 +376,7 @@ export function pageDeBrasserie(fiche: Brasserie, id: string, le: Date = new Dat
   if (actif && b.acces !== undefined) {
     parties.push(
       '<h2>L’entrée et les toilettes</h2>',
-      `<p>${echapper(phraseAcces(b.acces))}</p><p class="aide">D’après ${lienSortant(b.acces.source, 'acceslibre')}, lu le ${dateEnMots(b.acces.verifieLe)}. Nous ne savons pas qui l’a relevé, et ne l’avons pas vérifié sur place : en cas de doute, demandez à la brasserie.</p>`,
+      `<p>${echapper(phraseAcces(b.acces))}</p>${b.acces.extrait === undefined ? '' : `<p>« ${echapper(b.acces.extrait)} »</p>`}<p class="aide">D’après ${lienSortant(b.acces.source, b.acces.extrait === undefined ? 'acceslibre' : (hoteDeSource(b.acces.source) ?? b.acces.source))}, lu le ${dateEnMots(b.acces.verifieLe)}. ${echapper(reserveAcces(b, b.acces))}</p>`,
     )
   }
   const accesInconnu = phraseAccesInconnu(b)

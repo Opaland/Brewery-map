@@ -907,8 +907,24 @@ describe('une commune et son département (S773, #578)', () => {
     for (const texte of ['brasseries à Lyon 69', 'à Lyon 69003', 'breweries in Lyon 69']) expect(noms(texte), texte).toEqual(noms('lyon 69'))
     // « Près de » n'est pas « à » : la liste reste vide, et « Partir de Lyon » se propose.
     expect(noms('près de lyon 69')).toEqual([])
-    // Sans numéro, « brasserie » trie toujours sur le nom.
-    expect(noms('brasserie lyon').length).toBeLessThan(noms('brasserie lyon 69').length)
+  })
+
+  it('« brasseries Lyon », sans numéro : toute la commune, arrondissements compris (S802, #595)', () => {
+    const lyon = vraies.filter((b) => /^Lyon\b/.test(b.c) && b.fermee === undefined).map((b) => b.n)
+    expect(lyon.length).toBeGreaterThan(3)
+    for (const texte of ['brasseries Lyon', 'brasserie Lyon', 'brasserie de Lyon', 'les brasseries de Lyon', 'Lyon brasseries', 'breweries in Lyon']) {
+      expect(trouver(texte).map((b) => b.n), texte).toEqual(expect.arrayContaining(lyon))
+    }
+    const stEtienne = vraies.filter((b) => b.c === 'Saint-Étienne' && b.fermee === undefined).map((b) => b.n)
+    expect(trouver('brasseries st etienne').map((b) => b.n)).toEqual(expect.arrayContaining(stEtienne))
+    expect(trouver('brasseries La Ravoire').some((b) => b.c === 'La Ravoire')).toBe(true)
+  })
+
+  it('le reste doit commencer le nom de la commune : « Brasserie de la Loire » ne ramène pas les « -sur-Loire »', () => {
+    const aLaLettre = (b: Brasserie, mots: string[]) => mots.every((m) => normaliser(`${b.n} ${b.c}`).includes(m))
+    for (const texte of ['Brasserie de la Loire', 'Brasserie Loire', 'brasserie', 'brasserie près de Lyon']) {
+      expect(trouver(texte).filter((b) => !aLaLettre(b, normaliser(texte).split(' '))).map((b) => `${b.n}, ${b.c}`), texte).toEqual([])
+    }
   })
 
   it('un nombre du nom compte toujours', () => {

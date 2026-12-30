@@ -2,7 +2,7 @@ import { t } from './i18n'
 import { useRef, useState } from 'react'
 import { dateDuJour, NOTE_MAX, type Note, type Preferences } from './core/preferences'
 import { libelleVerification } from './core/fiche'
-import { lireSauvegarde, nomDuFichier, reunir, TAILLE_MAX, versSauvegarde, type Bilan } from './core/sauvegarde'
+import { lireSauvegarde, nomDuFichier, reunir, TAILLE_MAX, versSauvegarde, type Bilan, type DeuxDates } from './core/sauvegarde'
 
 /**
  * Ce que la reprise a fait, en phrases (S790, #605). « Rien de nouveau »
@@ -11,10 +11,12 @@ import { lireSauvegarde, nomDuFichier, reunir, TAILLE_MAX, versSauvegarde, type 
 function phrasesDuBilan({ ajouts, notesReunies, notesTropLongues, visitesDuFichier, visitesDeLAppareil }: Bilan): string[] {
   const ajoute = ajouts.favoris + ajouts.visites + ajouts.notes > 0
   const liste = (noms: string[]) => ({ liste: noms.join(', ') })
+  const dates = (visites: DeuxDates[]) =>
+    liste(visites.map(({ nom, gardee, ecartee }) => t('{nom} ({gardee}, et non {ecartee})', { nom, gardee: libelleVerification(gardee), ecartee: libelleVerification(ecartee) })))
   const phrases = [
     ...(ajoute ? [t('Sauvegarde ajoutée : {favoris} favori(s), {visites} visite(s) et {notes} note(s) en plus. Vos réglages restent ceux de cet appareil.', ajouts)] : []),
     ...(notesReunies.length > 0 ? [t('Notes réunies, celle de cet appareil et celle du fichier : {liste}.', liste(notesReunies))] : []),
-    ...(visitesDuFichier.length > 0 ? [t('Visites mises à la date du fichier, plus récente : {liste}.', liste(visitesDuFichier))] : []),
+    ...(visitesDuFichier.length > 0 ? [t('Visites mises à la date du fichier, plus récente : {liste}.', dates(visitesDuFichier))] : []),
   ]
   if (phrases.length === 0)
     phrases.push(
@@ -22,7 +24,7 @@ function phrasesDuBilan({ ajouts, notesReunies, notesTropLongues, visitesDuFichi
         ? t('Sauvegarde lue : rien de nouveau, tout était déjà sur cet appareil.')
         : t('Sauvegarde lue : rien n’a été ajouté.'),
     )
-  if (visitesDeLAppareil.length > 0) phrases.push(t('Visites laissées à la date de cet appareil, plus récente : {liste}.', liste(visitesDeLAppareil)))
+  if (visitesDeLAppareil.length > 0) phrases.push(t('Visites laissées à la date de cet appareil, plus récente : {liste}.', dates(visitesDeLAppareil)))
   return phrases
 }
 
@@ -99,7 +101,7 @@ export function Sauvegarde({
   return (
     <div className="sauvegarde" data-testid="sauvegarde">
       <p className="champ-aide">
-        {t('Changer d’appareil : enregistrez une sauvegarde (un fichier), puis ouvrez-la sur l’autre. Elle s’ajoute à ce qui s’y trouve : les notes sont réunies, et une visite garde sa date la plus récente. Elle ne contient jamais votre position.')}
+        {t('Changer d’appareil : enregistrez une sauvegarde (un fichier), puis ouvrez-la sur l’autre. Elle s’ajoute à ce qui s’y trouve : les notes sont réunies, et une visite garde sa date la plus récente. Elle n’enlève rien : un favori, une visite ou un bout de note que vous aviez retiré d’un seul côté revient. Elle ne contient jamais votre position.')}
       </p>
       <div className="depart-actions">
         <button type="button" onClick={enregistrer} data-testid="enregistrer-sauvegarde">

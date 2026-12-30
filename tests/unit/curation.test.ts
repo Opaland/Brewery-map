@@ -470,10 +470,19 @@ describe('du signalement à la fiche (revue métier S11)', () => {
     expect(ficheDuSignalement(`Signalement : ${NOM} (${A_CONFIRMER.c})`, TOUTES)).toBe(NOM)
   })
 
-  it('ne devine pas : titre modifié, nom inconnu ou commune différente → aucune fiche', () => {
+  it('S804 : après un déménagement, un nom porté par une seule fiche suffit', () => {
+    expect(ficheDuSignalement(`Signalement : ${NOM} (Ailleurs)`, TOUTES)).toBe(NOM)
+  })
+
+  it('S804 : deux fiches du même nom ne se départagent que par la commune', () => {
+    const deux = [{ ...A_CONFIRMER, c: 'Lyon' }, { ...A_CONFIRMER, c: 'Mende' }]
+    expect(ficheDuSignalement(`Signalement : ${NOM} (Ailleurs)`, deux)).toBeNull()
+    expect(ficheDuSignalement(`Signalement : ${NOM} (Mende)`, deux)).toBe(NOM)
+  })
+
+  it('ne devine pas : titre modifié ou nom inconnu → aucune fiche', () => {
     expect(ficheDuSignalement(`Signalement : ${NOM}`, TOUTES)).toBeNull()
     expect(ficheDuSignalement('Signalement : Personne (Lyon)', TOUTES)).toBeNull()
-    expect(ficheDuSignalement(`Signalement : ${NOM} (Ailleurs)`, TOUTES)).toBeNull()
   })
 })
 
@@ -495,6 +504,10 @@ describe('un numéro proposé se lit sur sa source (revue code S11)', () => {
       '00 33 4 72 50 88 53',
       '04  72 50 88 53',
       '+330472508853',
+      '+33472508853',
+      // S804 : une espace après le « + » (Rabourdin, 77).
+      '+ 33 4 72 50 88 53',
+      '(+ 33) 4 72 50 88 53',
     ]) {
       expect(numeroSurLaPage('04 72 50 88 53', page)).toBe(true)
     }
@@ -797,6 +810,28 @@ describe('les horaires d’une fiche nouvelle se relisent sur leur page (S262)',
     expect(horairesSurLaPage(bloc({ ven: [['17:00', '22:00']] }), 'vendredi de 17 à 22h')).toEqual([])
   })
 
+  it.each([
+    ['Thu-Fri 4-7pm', '16:00', '19:00'],
+    ['Thu-Fri 4 – 7 p.m. 12 rue du Pont', '16:00', '19:00'],
+    ['open 9am to 12pm', '09:00', '12:00'],
+    ['10H - 12H', '10:00', '12:00'],
+    ['from 4:30 PM to 11pm', '16:30', '23:00'],
+    ['10-12pm', '10:00', '12:00'],
+    ['11-2pm', '11:00', '14:00'],
+    ['6pm - 12am', '18:00', '00:00'],
+    ['9pm-1 a.m.', '21:00', '01:00'],
+    ['4&nbsp;pm<br>7&nbsp;pm', '16:00', '19:00'],
+  ])('S804 : « %s » se lit %s et %s', (page, debut, fin) => {
+    expect(horairesSurLaPage(bloc({ jeu: [[debut, fin]] }), page)).toEqual([])
+  })
+
+  it('S804 : l’autre moitié du jour n’est pas sur la page', () => {
+    expect(horairesSurLaPage(bloc({ jeu: [['04:30', '07:00']] }), '4:30-7pm')).toEqual(['jeu 04:30', 'jeu 07:00'])
+    expect(horairesSurLaPage(bloc({ jeu: [['12:00', '19:00']] }), '12am-7pm')).toEqual(['jeu 12:00'])
+    // Ni un mot en « pm… », ni un nombre plus grand.
+    expect(horairesSurLaPage(bloc({ jeu: [['16:00', '19:00']] }), '4-7 pmu, 14pm, 127pm')).toEqual(['jeu 16:00', 'jeu 19:00'])
+  })
+
   it('CA2 : un jour « heures non précisées » ou fermé ne demande rien', () => {
     expect(horairesSurLaPage(bloc({ mer: 'heures-non-precisees', lun: [] }), '')).toEqual([])
   })
@@ -1006,6 +1041,6 @@ describe('extraitSurUneDesPages (S552)', () => {
     const boucle = outil.slice(outil.indexOf('for (const [i, p] of l.propositions.entries())'), outil.indexOf('// Les fiches nouvelles (S247)'))
     const depuis = boucle.slice(boucle.indexOf('ecartDExtrait(l.lot, p, pages.values())'))
     expect(boucle).toContain('ecartDExtrait(l.lot, p, pages.values())')
-    expect(depuis.slice(0, depuis.indexOf('// S268'))).toContain('echecs++')
+    expect(depuis.slice(0, depuis.indexOf('// S268'))).toContain('ecart(i + 1)')
   })
 })

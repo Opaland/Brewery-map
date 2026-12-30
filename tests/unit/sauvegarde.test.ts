@@ -166,7 +166,11 @@ describe('deux carnets qui diffèrent (S790, #605)', () => {
     const lue = avec({ visites: [{ nom: 'A', date: '2026-11-01' }, { nom: 'B', date: '2025-01-01' }, { nom: 'C', date: '2026-10-01' }] })
     const { preferences, bilan } = reunir(ici, lue)
     expect(preferences.visites.map((v) => v.date)).toEqual(['2026-11-01', '2026-10-01', '2026-10-01'])
-    expect(bilan).toEqual({ ...RIEN, visitesDuFichier: ['A'], visitesDeLAppareil: ['B'] })
+    expect(bilan).toEqual({
+      ...RIEN,
+      visitesDuFichier: [{ nom: 'A', gardee: '2026-11-01', ecartee: '2026-10-01' }],
+      visitesDeLAppareil: [{ nom: 'B', gardee: '2026-10-01', ecartee: '2025-01-01' }],
+    })
   })
 
   it('une brasserie renommée depuis la sauvegarde : réunie sous son nom d’aujourd’hui, sans rien compter en plus', () => {

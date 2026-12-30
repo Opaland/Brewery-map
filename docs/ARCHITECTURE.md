@@ -58,14 +58,19 @@ accords, sans imposer sa revue (sa décision du 31/10, #209).
   miroir dans `localStorage` (`src/theme.ts`), lu avant le premier rendu.
 - **`public/sw.js`** : le service worker.
   - Le précache est complet ou rien (`build/precache-sw.ts`) ; un fichier
-    haché déjà dans un cache précédent est repris sans réseau (S295).
+    haché déjà dans un cache précédent est repris sans réseau (S295). Seules
+    les communes de France peuvent manquer : reconnues à leur contenu, elles ne
+    se redemandent que si elles ont changé (S803, #617).
   - Un fichier haché déjà en cache est rendu sans réseau (S559).
   - Pour le reste, le réseau d'abord, mais 4 s au plus quand le cache a le fichier
     (S295) ; repli sur le cache en cas de 404.
   - Un fichier du précache n'est jamais réécrit en service. Une page neuve
     n'est rendue qu'avec ses scripts et ses styles ; sinon la version gardée,
     entière, s'ouvre (S787, #601).
-  - Les tuiles : 600 au plus, la moins récemment vue part la première.
+  - Une page statique ni gardée ni joignable ouvre `hors-ligne.html` (S803).
+  - Les tuiles : 600 au plus, la moins récemment vue part la première. Passé
+    l'`Expires` de son serveur, une tuile est rendue puis redemandée ; sans
+    réseau, elle reste (S803).
   - « Tout effacer » (`src/cacheTuiles.ts`) retire les tuiles et ce qui dit la
     région consultée (communes par département, pages de brasserie et de
     département déjà vues) ; le précache reste (S787, #609).

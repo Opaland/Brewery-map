@@ -268,7 +268,7 @@ export function ChampOuQuoi({ texte, onTexte, champ, depuis, depuisPosition, san
       if (calcul.composee && actif < 0 && communes > 1) phrases.push(t('Plusieurs communes commencent par « {texte} » : choisissez dans la liste.', { texte: texte.trim() }))
       // Seulement quand seules des communes répondent : à côté d'une brasserie,
       // la phrase disait un échec à chaque lettre (revues Marie et Inès S765).
-      else if (communes > 0 && deps === 0 && noms === 0 && actif < 0 && !options.some((o) => o.genre === 'commune' && o.exact)) {
+      else if (communes > 0 && deps === 0 && noms === 0 && actif < 0 && !procheExacte && !options.some((o) => o.genre === 'commune' && o.exact)) {
         phrases.push(
           peutChercherPlusLoin
             ? // Persona Emma : dire ce que fait Entrée quand le nom exact peut être plus loin.

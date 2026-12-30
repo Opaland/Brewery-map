@@ -43,8 +43,9 @@ export const LICENCE_D_ACCESLIBRE = {
 } as const
 
 /**
- * Demandée à qui reprend les champs `acces`, et à eux seuls : la licence veut
- * la source nommée. Retenu en attendant l'avis de Cédric (#610) ;
+ * Demandée à qui reprend les champs `acces` lus sur acceslibre, et à eux seuls
+ * (pas ceux lus sur le site d'une brasserie, S805) : la licence veut la source
+ * nommée. Retenu en attendant l'avis de Cédric (#610) ;
  * `ATTRIBUTION`, sa décision du 04/12, ne change pas.
  */
 export const MENTION_ACCES = 'accès : acceslibre (Licence Ouverte 2.0), lu aux dates indiquées'
@@ -64,6 +65,11 @@ const VERSIONS: readonly (readonly [number, string])[] = [
     'du 29 décembre 2026. Aucun nom et aucune place ne changent ce jour-là : ce numéro enregistre ce que la version 1 avait laissé passer depuis le 27 décembre. Dans le CSV, « id » était devenue la première colonne, les colonnes « acces_… » puis « cuisine_… » étaient entrées avant « fermee_source », et « horaires_connus » ne comptait plus une fermeture datée seule. Dans le JSON et le GeoJSON, des clés s’étaient seulement ajoutées : « id », « acces », « cuisine »',
   ],
   [1, 'du 27 décembre 2026, la première publiée'],
+]
+
+/** Les champs entrés sans changer la version (S805) : un ajout se dit aussi. */
+const AJOUTS: readonly string[] = [
+  'le 30 décembre 2026, « extrait » dans « acces » (JSON et GeoJSON) : les mots du site de la brasserie, quand c’est lui la source. Le CSV ne change pas : là, « acces_source » dit si la page est sur acceslibre',
 ]
 
 /** Un numéro cité dans un texte libre est remplacé : il se lit sur la fiche, pas dans l'export. */
@@ -115,7 +121,7 @@ export interface FicheOuverte {
 }
 
 function accesOuvert({ verifieLe, ...reste }: NonNullable<Brasserie['acces']>): FicheOuverte['acces'] {
-  return { ...reste, verifie_le: verifieLe }
+  return { ...reste, ...(reste.extrait === undefined ? {} : { extrait: sansNumero(reste.extrait) }), verifie_le: verifieLe }
 }
 
 export function ficheOuverte(b: Brasserie): FicheOuverte {
@@ -269,7 +275,7 @@ const CHAMPS: readonly (readonly [string, string])[] = [
   ['site, untappd, contact_source, contact_verifie_le', 'les liens de la brasserie, puis la page où ils ont été lus et le jour'],
   ['bieres', `les bières citées par une source. JSON : type, libelle, url ; CSV : les types, séparés par « ; ». Types : ${typeDeBiereSchema.options.join(', ')}`],
   ['horaires', 'JSON et GeoJSON seulement ; CSV : « horaires_connus », « oui » dès qu’une grille est connue, pour l’année ou une saison ; « non » quand rien n’est connu, ou seulement des fermetures datées. Voir « Lire les horaires » plus bas'],
-  ['acces', 'l’entrée (« plain-pied » ou « marches »), et quand la source le dit le nombre de marches, une rampe (« fixe » ou « amovible »), les toilettes (« adaptees », « classiques », « aucune »), sous les clés entree, marches, rampe et toilettes ; puis la page et le jour de la lecture. Vide : aucune source lue. Un détail absent n’est pas un « non ». CSV : « acces_entree », « acces_toilettes », « acces_source », « acces_verifie_le ». Source : acceslibre (Licence Ouverte 2.0) ; rien n’a été vérifié sur place'],
+  ['acces', 'l’entrée (« plain-pied » ou « marches »), et quand la source le dit le nombre de marches, une rampe (« fixe » ou « amovible »), les toilettes (« adaptees », « classiques », « aucune »), sous les clés entree, marches, rampe et toilettes ; puis la page et le jour de la lecture. Quand la page est sur le site de la brasserie, extrait recopie ses mots (JSON et GeoJSON) ; sans extrait, la page est sur acceslibre. Vide : aucune source lue. Un détail absent n’est pas un « non ». CSV : « acces_entree », « acces_toilettes », « acces_source », « acces_verifie_le ». Rien n’a été vérifié sur place'],
   ['cuisine', 'on y mange, dans les mots du site de la brasserie (extrait) ; puis la page et le jour de la lecture. Vide : son site n’a pas été lu là-dessus, ou n’en dit rien ; ce n’est pas un « non ». CSV : « cuisine_extrait », « cuisine_source », « cuisine_verifie_le »'],
   ['fermee', 'la source et la date d’une fermeture ; vide pour une brasserie en activité. CSV : « fermee_source », « fermee_verifie_le »'],
   ['page', 'la page de la brasserie, à l’adresse de son identifiant'],
@@ -288,7 +294,7 @@ export function pageDesDonnees(fiches: readonly Brasserie[]): string {
 <p>Pour un assistant : <a href="../llms.txt">llms.txt</a> liste ces fichiers.</p>
 <h2>Licence</h2>
 <p>Ces fichiers sont sous <a href="${LICENCE.url}" rel="noopener noreferrer">Open Database License (ODbL) 1.0</a>, et le contenu de chaque fiche sous Database Contents License (DbCL) 1.0 : vous pouvez les copier, les modifier et les redistribuer, à trois conditions. Citer « ${echapper(ATTRIBUTION)} » ; garder sous ODbL une base dérivée rendue publique ; ne pas la verrouiller.</p>
-<p>OpenStreetMap est cité parce qu’une partie des brasseries a été repérée grâce à lui. Une information reprise d’une source garde les droits de cette source. Le contenu des champs <code>acces</code> vient d’acceslibre, qui publie ses données sous <a href="${LICENCE_D_ACCESLIBRE.url}" rel="noopener noreferrer">${LICENCE_D_ACCESLIBRE.nom}</a> : si vous reprenez ces champs, ajoutez « ${echapper(MENTION_ACCES)} ». Les points OpenStreetMap que l’application ajoute à sa liste, non vérifiés, ne sont pas dans ces fichiers : ils se prennent à leur source.</p>
+<p>OpenStreetMap est cité parce qu’une partie des brasseries a été repérée grâce à lui. Une information reprise d’une source garde les droits de cette source. Les champs <code>acces</code> dont la source est une page d’acceslibre viennent de lui, qui publie ses données sous <a href="${LICENCE_D_ACCESLIBRE.url}" rel="noopener noreferrer">${LICENCE_D_ACCESLIBRE.nom}</a> : si vous reprenez ces champs, ajoutez « ${echapper(MENTION_ACCES)} ». Ceux dont la source est le site d’une brasserie n’en viennent pas : citez cette page. Les points OpenStreetMap que l’application ajoute à sa liste, non vérifiés, ne sont pas dans ces fichiers : ils se prennent à leur source.</p>
 <h2>Ce que les fichiers ne disent pas</h2>
 <ul>
 <li>Aucun numéro de téléphone : il se lit sur la fiche de chaque brasserie. Dans une note, un numéro cité est remplacé par « [numéro : voir la fiche] ».</li>
@@ -312,6 +318,10 @@ ${CHAMPS.map(([nom, sens]) => `<dt><code>${echapper(nom)}</code></dt><dd>${echap
 </ul>
 <ul>
 ${VERSIONS.map(([n, quoi]) => `<li>Version ${String(n)}, ${echapper(quoi)}.</li>`).join('\n')}
+</ul>
+<p>Ajouté depuis, sans changer la version :</p>
+<ul>
+${AJOUTS.map((quoi) => `<li>${echapper(quoi)}.</li>`).join('\n')}
 </ul>
 <p>Une erreur dans une fiche ? Le champ <code>page</code> mène à sa page, qui dit comment la signaler.</p>`
   return gabaritDePage({

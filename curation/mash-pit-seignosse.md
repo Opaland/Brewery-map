@@ -4,13 +4,13 @@
 
 - note : Brasserie artisanale et restaurant, existence établie par son site officiel (adresse et téléphone). Le site ne dit ni vente sur place ni dégustation ni horaires : catégorie à confirmer. → Brasserie artisanale et restaurant, existence établie par son site officiel (adresse et téléphone). Une autre brasserie, Mash Pit, donne la même adresse en 2026 : appelez avant de venir. Le site ne dit ni vente sur place ni dégustation ni horaires : catégorie à confirmer.
 
-Sources (vérifiée le 2026-12-30) : https://lasequere.com/pages/contact ; https://recherche-entreprises.api.gouv.fr/search?q=990528465
+Sources (vérifiée le 2026-12-30) : https://lasequere.com/pages/contact ; https://recherche-entreprises.api.gouv.fr/search?q=990528465 ; https://www.mashpit-bar.fr/
 
 Extrait lu : « SIRENE : MASH PIT, ZAE DE LAUBIAN II 2 RUE DE L'ARROUN 40510 SEIGNOSSE ; le site de La Séquère donne le 2 rue de l'Arroun. »
 
 Choix du vérificateur : Choix de Cédric du 30/12 : « Ajouter Mash Pit, garder La Séquère ».
 
-**Aperçu de la fiche** (état du moment calculé le mercredi 30 décembre 2026 à 01:06, heure de Paris) :
+**Aperçu de la fiche** (état du moment calculé le mercredi 30 décembre 2026 à 02:06, heure de Paris) :
 
 > - Ce qu’on peut y faire
 > - À confirmer
@@ -35,53 +35,73 @@ Ne s’affichera plus :
 - d : (vide) → 40
 - lat : (vide) → 43.68677
 - lon : (vide) → -1.3513
-- km : (vide) → 530.7
 - cat : (vide) → 4 (Consommer sur place seulement)
 - conf : (vide) → moyenne
-- note : (vide) → Brewpub qui brasse ses bières sur place et les sert à la pression, d'après l'office de tourisme. À emporter, il ne cite que des bières d'autres brasseries. Fermeture plus tardive en été.
+- note : (vide) → Bar qui brasse ses bières sur place et les sert à la pression, d'après son site. Il ne parle pas de vente à emporter ; l'office de tourisme n'en cite que pour des bières d'autres brasseries. Ouvert aussi le midi les mardis et vendredis, pour manger. Les bières changent souvent.
 - addr : (vide) → 2 rue de l'Arroun, ZAE de Laubian, 40510 Seignosse
-- src : (vide) → https://www.seignosse-tourisme.com/en/fiche/brasserie-mash-pit-brewpub-en/
+- src : (vide) → https://www.mashpit-bar.fr/
 - coordPrecision : (vide) → address
-- beers : (vide) → []
+- beers.0.type : (vide) → lager
+- beers.0.libelle : (vide) → Killin' Pee Softly
+- beers.0.url : (vide) → https://www.mashpit-bar.fr/bieres
+- beers.1.type : (vide) → ambree
+- beers.1.libelle : (vide) → Mash' ambre
+- beers.1.url : (vide) → https://www.mashpit-bar.fr/bieres
+- beers.2.type : (vide) → ipa
+- beers.2.libelle : (vide) → La Z'IPA
+- beers.2.url : (vide) → https://www.mashpit-bar.fr/bieres
+- beers.3.type : (vide) → ipa
+- beers.3.libelle : (vide) → Cryo Scandal
+- beers.3.url : (vide) → https://www.mashpit-bar.fr/bieres
+- contact.tel : (vide) → 07 43 58 10 43
+- contact.site : (vide) → https://www.mashpit-bar.fr/
+- contact.source : (vide) → https://www.mashpit-bar.fr/infos
+- contact.verifieLe : (vide) → 2026-12-30
 - horaires.0.nature : (vide) → accueil
-- horaires.0.lun : (vide) → 15 h – 21 h
-- horaires.0.mar : (vide) → 15 h – 21 h
-- horaires.0.mer : (vide) → 15 h – 21 h
-- horaires.0.jeu : (vide) → 15 h – 21 h
-- horaires.0.ven : (vide) → 15 h – 23 h
-- horaires.0.sam : (vide) → 15 h – 23 h
-- horaires.0.jusquau : (vide) → 2026-12-31
-- horaires.0.source : (vide) → https://www.seignosse-tourisme.com/en/fiche/brasserie-mash-pit-brewpub-en/
+- horaires.0.lun : (vide) → fermé
+- horaires.0.mar : (vide) → 16 h – 22 h
+- horaires.0.mer : (vide) → 16 h – 22 h
+- horaires.0.jeu : (vide) → 16 h – 23 h
+- horaires.0.ven : (vide) → 16 h – 23 h
+- horaires.0.sam : (vide) → 16 h – 22 h
+- horaires.0.dim : (vide) → fermé
+- horaires.0.source : (vide) → https://www.mashpit-bar.fr/infos
 - horaires.0.verifieLe : (vide) → 2026-12-30
 - verifieLe : (vide) → 2026-12-30
 
-Sources (vérifiée le 2026-12-30) : https://www.seignosse-tourisme.com/en/fiche/brasserie-mash-pit-brewpub-en/ ; https://recherche-entreprises.api.gouv.fr/search?q=990528465
+Sources (vérifiée le 2026-12-30) : https://www.mashpit-bar.fr/ ; https://www.mashpit-bar.fr/infos ; https://www.mashpit-bar.fr/bieres ; https://www.seignosse-tourisme.com/offres/brasserie-mash-pit-brewpub-seignosse-fr-6263352/ ; https://recherche-entreprises.api.gouv.fr/search?q=990528465
 
-Extrait lu : « As an independent brewpub, we brew our beers on site and serve them directly on draught. »
+Extrait lu : « Nous brassons sur place la bière que nous vous proposons ensuite à la pression au bar. »
 
-Choix du vérificateur : Choix de Cédric du 30/12. Catégorie 4 : la vente à emporter citée porte sur des bières d'autres brasseries. Office de tourisme seul : confiance moyenne. Adresse et position : SIRENE.
+Choix du vérificateur : Choix de Cédric du 30/12. Catégorie 4 : son site dit la pression au bar et rien sur l'emporté, d'où la confiance moyenne. L'office donne d'autres heures (15 h, lundi compris) : celles de la brasserie l'emportent. Adresse et position : SIRENE. Porter, wheat ale et hazy pale ne sont pas repris : leur type n'est pas sûr. Pages relues mot à mot le 30/12 : heures du bar, téléphone et quatre bières conformes, aucune mention d'emporté.
 
-**Aperçu de la fiche** (état du moment calculé le mercredi 30 décembre 2026 à 01:06, heure de Paris) :
+**Aperçu de la fiche** (état du moment calculé le mercredi 30 décembre 2026 à 02:06, heure de Paris) :
 
 > - Ce qu’on peut y faire
 > - Consommer sur place seulement
 > - Maintenant
-> - À 1 h 06 (heure de Paris), accueil du public : fermé, d’après les horaires publiés. Prochaine ouverture : aujourd’hui à 15 h. Ces horaires s’arrêtent le 31 décembre 2026.
+> - À 2 h 06 (heure de Paris), accueil du public : fermé, d’après les horaires publiés. Prochaine ouverture : aujourd’hui à 16 h.
 > - Adresse
 > - 2 rue de l'Arroun, ZAE de Laubian, 40510 Seignosse
-> - Pas encore dans la fiche : son téléphone et ses bières.
-> - [Chercher sur Google Maps](https://www.google.com/maps/search/?api=1&query=Mash+Pit+Brewpub+Seignosse)[Ses bières sur Untappd](https://untappd.com/search?q=Mash+Pit+Brewpub&type=brewery)
-> - Google Maps cherche par le nom et la commune : vérifiez que c’est la bonne brasserie.
+> - Joindre la brasserie
+> - [Appeler le 07 43 58 10 43](tel:+33743581043)
+> - [Site de la brasserie](https://www.mashpit-bar.fr/)
 > - Horaires
-> - Ces horaires s’arrêtent le 31 décembre 2026.
 > - Horaires d’accueil du public
-> - Lundi | 15 h – 21 h
-> - Mardi | 15 h – 21 h
-> - Mercredi | 15 h – 21 h
-> - Jeudi | 15 h – 21 h
-> - Vendredi | 15 h – 23 h
-> - Samedi | 15 h – 23 h
-> - Dimanche | non précisé
-> - Lu sur [seignosse-tourisme.com](https://www.seignosse-tourisme.com/en/fiche/brasserie-mash-pit-brewpub-en/) le 30 décembre 2026. La source cite la vente ou l’accueil, avec des réserves ou des manques.
+> - Lundi | fermé
+> - Mardi | 16 h – 22 h
+> - Mercredi | 16 h – 22 h
+> - Jeudi | 16 h – 23 h
+> - Vendredi | 16 h – 23 h
+> - Samedi | 16 h – 22 h
+> - Dimanche | fermé
+> - Ils peuvent avoir changé depuis : la source ne dit pas jusqu’à quand ils valent.
+> - Ses bières
+> - [La page des bières de la brasserie](https://www.mashpit-bar.fr/bieres)
+> - Killin' Pee Softly · Lager / Pils — blonde nette et désaltérante
+> - Mash' ambre · Ambrée — cuivrée, notes de caramel
+> - La Z'IPA — très houblonnée, souvent amère
+> - Cryo Scandal · IPA
+> - Lu sur [mashpit-bar.fr](https://www.mashpit-bar.fr/) le 30 décembre 2026. La source cite la vente ou l’accueil, avec des réserves ou des manques.
 
-Empreinte du lot : f3d98588b7b9
+Empreinte du lot : 2c3bbf68d49f

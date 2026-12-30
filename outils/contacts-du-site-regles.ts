@@ -7,7 +7,7 @@ export interface PageDuSite {
   html: string
 }
 
-const NUMERO = /(?<![\d+])(?:(?:\+|00)33[\s.]?(?:\(0\)[\s.]?)?0?|0)([1-9])((?:[\s.\-\u2013\u00a0]{0,2}\d{2}){4})(?!\d)/g
+const NUMERO = /(?<![\d+])(?:(?:\+\s?|00)33[\s.]?(?:\(0\)[\s.]?)?0?|0)([1-9])((?:[\s.\-\u2013\u00a0]{0,2}\d{2}){4})(?!\d)/g
 
 /** Dix chiffres groupés de n'importe quelle façon (« 04 78 123 456 ») : ils ne se proposent pas, mais empêchent de croire l'autre numéro seul (revue adverse). */
 const NUMERO_LIBRE = /(?<![\d+])0[1-9](?:[\s.\-\u2013\u00a0]{0,2}\d){8}(?!\d)/g

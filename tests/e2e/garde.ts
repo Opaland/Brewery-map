@@ -32,3 +32,24 @@ export const lireGarde = (page: Page) =>
 */
 export const attendreGarde = (page: Page, attendu: Record<string, unknown>) =>
   expect.poll(() => lireGarde(page)).toMatchObject(attendu)
+
+type FenetrePleine = Window & { faireDeLaPlace?: () => void }
+
+/** Ce que fait un navigateur à court de place : la transaction s'annule après l'écriture. */
+export const remplirLAppareil = (page: Page) =>
+  page.evaluate(() => {
+    const vrai = Object.getOwnPropertyDescriptor(IDBObjectStore.prototype, 'put')?.value as IDBObjectStore['put']
+    IDBObjectStore.prototype.put = function (valeur: unknown, cle?: IDBValidKey) {
+      const r = vrai.call(this, valeur, cle)
+      this.transaction.abort()
+      return r
+    }
+    ;(window as FenetrePleine).faireDeLaPlace = () => {
+      IDBObjectStore.prototype.put = vrai
+    }
+  })
+
+export const faireDeLaPlace = (page: Page) =>
+  page.evaluate(() => {
+    ;(window as FenetrePleine).faireDeLaPlace?.()
+  })

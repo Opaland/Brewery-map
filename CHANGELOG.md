@@ -16,10 +16,27 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 
 ## 2026-12-30
 
+### Application
+
+#### Nouveauté feature
+
+- S803 : hors connexion, une page jamais ouverte le dit et ramène à l'application, et le fond de carte gardé se rafraîchit (#617).
+- S805 : un lien en haut de la fiche mène à l'entrée et aux toilettes, et le site de la brasserie peut être cité (#613).
+- Une brasserie de plus dans les Landes : Mash Pit Brewpub, à Seignosse (#622).
+
+#### Nouveauté bug
+
+- S801 : l'écran prévient quand l'appareil n'a pas pu garder un favori, une visite ou une note ; ouvrir une sauvegarde dit ce qui peut revenir (#629).
+- S802 : « brasseries Lyon » montre toutes les brasseries de la ville ; un type de bière retiré se dit là où on le voit ; « Tout effacer » lève aussi le département et « Quand ? » (#595).
+- S803 : « Prête hors connexion » n'est dit que quand c'est vrai, et une nouvelle version qui attend se propose à chaque ouverture (#617).
+- S806 : la page ne saute plus quand on retire un favori ; hors ligne, la légende de la carte reste lisible ; les pages web disent les mêmes réserves que la fiche ; une grille d'horaires finie se voit avant ses heures (#630, #595).
+
 ### Moteur
 
 #### Nouveauté technical enabler
 
+- S804 : dans les outils de campagne, une lecture perdue ou un lot déjà appliqué arrête `rendre` ; les pages des horaires et du contact se relisent aussi (#618, #620).
+- S805 : la veille relit les relevés de l'entrée et des toilettes (#613).
 - S799 : le champ `km`, une distance que rien ne lisait, quitte les fiches (#622).
 
 ## 2026-12-29
