@@ -89,8 +89,8 @@ Veut corriger sa fiche.
 **Critère.** Un lien « Signaler une erreur » ouvre une issue GitHub
 préremplie, sans backend, sans donnée personnelle dans l'URL.
 
-*Constats du 29/12/2026.* L'issue s'ouvre préremplie, mais sans le site ni
-l'accès affichés, et le lien est replié en bas de la fiche (#439). Sans compte
+*Constats du 29/12/2026.* L'issue s'ouvre préremplie, mais sans l'accès
+affiché ; le lien est à la vue sur chaque fiche en activité depuis S808. Sans compte
 GitHub, ni correction ni retrait possibles (#38).
 
 ## Inès — juge S18 *(proposée le 15/10, plan v2)*

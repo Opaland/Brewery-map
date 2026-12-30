@@ -270,12 +270,27 @@ describe('S808 (#439) : le site affiché est recopié', () => {
   const corpsDe = (b: Brasserie) => new URL(lienSignalement(b)).searchParams.get('body') ?? ''
   const avec = (site: string, src: string): Brasserie => ({ ...B, note: 'Bar.', src, contact: { site, source: site, verifieLe: '2026-12-01' } })
 
-  it('CA3 : tel que la fiche l’affiche, ou « aucun » ; pas deux fois quand la source est une de ses pages', () => {
+  it('CA3 : tel que la fiche l’affiche ; pas deux fois quand la source est une de ses pages', () => {
     expect(corpsDe(avec('https://exemple.fr/', 'https://office.fr/x'))).toContain('- Site affiché : https://exemple.fr/\n')
-    expect(corpsDe({ ...B, note: 'Bar.', contact: undefined })).toContain('- Site affiché : aucun\n')
+    expect(corpsDe({ ...B, note: 'Bar.', contact: undefined })).not.toContain('- Site affiché')
+    // Une fiche OpenStreetMap affiche le site qu'OpenStreetMap indique (revue adverse).
+    expect(corpsDe({ ...B, note: 'Bar.', contact: undefined, siteOsm: 'http://exemple.fr' } as Brasserie)).toContain('- Site affiché : http://exemple.fr\n')
     const deja = corpsDe(avec('https://exemple.fr/', 'https://exemple.fr/bar'))
     expect(deja).not.toContain('- Site affiché')
     expect(deja).toContain('- Source : https://exemple.fr/bar\n')
+  })
+
+  it('CA4 : le site parti faute de place, la note est celle d’une fiche sans site (revue adverse)', () => {
+    let compares = 0
+    for (const b of toutes) {
+      const site = b.contact?.site
+      if (site === undefined || b.src.startsWith(site) || corpsDe(b).includes('- Site affiché')) continue
+      compares += 1
+      const note = (c: string) => /^- Note affichée : (.*)$/m.exec(c)?.[1]
+      // La même fiche, au site déjà dit par la source : la ligne « Site » n'y est pas essayée.
+      expect(note(corpsDe(b)), b.n).toBe(note(corpsDe({ ...b, contact: b.contact === undefined ? undefined : { ...b.contact, site: undefined } })))
+    }
+    expect(compares).toBeGreaterThan(0)
   })
 
   it('CA4 : sur les vraies fiches, un site entier, ou rien quand le lien déborde', () => {

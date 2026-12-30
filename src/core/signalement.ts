@@ -2,6 +2,7 @@ import { TYPES_BIERE, typeADire } from './bieres'
 import { CATEGORIES } from './categories'
 import { t } from '../i18n'
 import { numerosAppelables, phraseConfiance, sansNumeros } from './fiche'
+import { siteOsm } from './osm-france'
 import type { Brasserie } from './schema'
 
 /**
@@ -128,10 +129,10 @@ export function lienSignalement(b: Brasserie): string {
   // (département, date) : la garde ne dépend pas de lui.
   // D'où viennent les horaires affichés : ce qu'une brasserie vient le plus souvent corriger (S721, #439).
   const horaires = (Array.isArray(b.horaires) ? b.horaires : []).map((bloc) => `lus sur ${bloc.source} le ${bloc.verifieLe}`)
-  const site = b.contact?.site
+  const site = b.contact?.site ?? siteOsm(b)
   const champs: Record<'n' | 'c' | 'd' | 'addr' | 'src' | 'verifie' | 'fermee' | 'note' | 'horaires' | 'site', string> = {
-    // Ce qu'elle vient aussi corriger (S808, #439). La source le dit déjà quand c'est une page du site.
-    site: site === undefined ? 'aucun' : typeof b.src === 'string' && b.src.startsWith(site) ? '' : site,
+    // Ce qu'elle vient aussi corriger (S808, #439). Rien quand la fiche n'en a pas, ou que la source est déjà une de ses pages.
+    site: site === undefined || (typeof b.src === 'string' && b.src.startsWith(site)) ? '' : site,
     note: typeof b.note === 'string' && b.note !== '' ? couper(sansNumeros(b.note), NOTE_MAX) : 'aucune',
     horaires: horaires.length === 0 ? 'aucun' : [...new Set(horaires)].join(' ; '),
     n: b.n,
@@ -186,13 +187,24 @@ export function lienSignalement(b: Brasserie): string {
   // Ce qui s'ajoute depuis S721 cède avant le reste : la note se raccourcit,
   // puis le site (S808) et les deux lignes partent, et les bières comme la source gardent la
   // place qu'elles avaient.
-  while (url.length > LONGUEUR_MAX_URL && Array.from(champs.note).length > NOTE_MIN) {
-    champs.note = couper(champs.note, Math.max(NOTE_MIN, Math.floor(Array.from(champs.note).length * 0.7)))
+  const noteEntiere = champs.note
+  const raccourcirLaNote = () => {
+    while (url.length > LONGUEUR_MAX_URL && Array.from(champs.note).length > NOTE_MIN) {
+      champs.note = couper(champs.note, Math.max(NOTE_MIN, Math.floor(Array.from(champs.note).length * 0.7)))
+      url = construire()
+    }
+  }
+  raccourcirLaNote()
+  // Le site parti, la note reprend sa place : 35 fiches la perdaient pour rien (revue adverse S808).
+  if (url.length > LONGUEUR_MAX_URL && champs.site !== '') {
+    champs.site = ''
+    champs.note = noteEntiere
     url = construire()
+    raccourcirLaNote()
   }
   // La note part d'abord : la source des horaires tient souvent sans elle
   // (63 fiches sur 105 la perdaient avec, revue adverse S721).
-  for (const cle of ['site', 'note', 'horaires'] as const) {
+  for (const cle of ['note', 'horaires'] as const) {
     if (url.length <= LONGUEUR_MAX_URL) break
     champs[cle] = ''
     url = construire()
