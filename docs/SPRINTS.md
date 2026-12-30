@@ -4157,3 +4157,7 @@ Cédric : « Sur toutes, en activité ». Une fiche établie dit, hors du repli,
 ## S809 — Les restes de la code review du 30/12 *(30/12, #642)*
 
 « Brasseries Aix » propose comme départ les communes que la liste montre ; « brasserie Lyon » et « brasseries Lyon » donnent la même liste, et « Brasserie de la Villette » ne ramène plus Villette-d'Anthon. Dans un département, une recherche qui ne répond qu'ailleurs dit de le quitter. Téléphone couché, la légende se met à côté de la carte. L'ancienne liste des communes sert tant que la neuve n'arrive pas. Sans stockage, un favori s'annonce oublié à la fermeture. Les essais instables de WebKit mesuraient la page pendant son chargement ; l'un cherchait une fiche qui n'existe pas. Premier relevé des pages d'horaires et de contact : 356 lignes sur 373 se lisent, 17 sont à relire.
+
+## La Beer Fabrique, « Fermée » *(30/12, données)*
+
+Choix de Cédric : « Oui, « Fermée » ». Lot `beer-fabrique-fermee` : son site dit le local de Lyon fermé pour une durée indéterminée. Elle quitte la liste et la carte, et se retrouve par son nom ; la capture de la carte est refaite (le groupe de Lyon passe de 11 à 10).
