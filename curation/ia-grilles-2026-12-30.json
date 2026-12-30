@@ -1,0 +1,243 @@
+{
+  "lot": "ia-grilles-2026-12-30",
+  "propositions": [
+    {
+      "n": "Single Track",
+      "changements": {
+        "horaires": [
+          {
+            "nature": "vente",
+            "mar": [
+              [
+                "09:30",
+                "12:30"
+              ],
+              [
+                "15:00",
+                "19:30"
+              ]
+            ],
+            "mer": [
+              [
+                "09:30",
+                "12:30"
+              ],
+              [
+                "15:00",
+                "19:30"
+              ]
+            ],
+            "jeu": [
+              [
+                "09:30",
+                "12:30"
+              ],
+              [
+                "15:00",
+                "19:30"
+              ]
+            ],
+            "ven": [
+              [
+                "09:30",
+                "19:30"
+              ]
+            ],
+            "sam": [
+              [
+                "09:30",
+                "19:30"
+              ]
+            ],
+            "dim": [
+              [
+                "09:30",
+                "12:30"
+              ]
+            ],
+            "source": "https://legaltasaintjulien.fr/brasserie-single-track/",
+            "verifieLe": "2026-12-30"
+          }
+        ]
+      },
+      "verifieLe": "2026-12-30",
+      "sources": [
+        "https://legaltasaintjulien.fr/brasserie-single-track/"
+      ],
+      "extrait": "Horaires de la boutique mar-jeu 9h30-12h30 / 15h-19h30, ven-sam 9h30-19h30, dim 9h30-12h30.",
+      "choix": "Grille proposée par Claude à partir de la note de la fiche (S402) ; chaque heure est dans la note, et controler la relit sur la source avant toute application."
+    },
+    {
+      "n": "Brasserie Saint-Clair (La Bressane)",
+      "changements": {
+        "horaires": [
+          {
+            "nature": "vente",
+            "lun": [
+              [
+                "09:00",
+                "12:00"
+              ],
+              [
+                "14:00",
+                "18:00"
+              ]
+            ],
+            "mar": [
+              [
+                "09:00",
+                "12:00"
+              ],
+              [
+                "14:00",
+                "18:00"
+              ]
+            ],
+            "mer": [
+              [
+                "09:00",
+                "12:00"
+              ],
+              [
+                "14:00",
+                "18:00"
+              ]
+            ],
+            "jeu": [
+              [
+                "09:00",
+                "12:00"
+              ],
+              [
+                "14:00",
+                "18:00"
+              ]
+            ],
+            "ven": [
+              [
+                "09:00",
+                "12:00"
+              ],
+              [
+                "14:00",
+                "18:00"
+              ]
+            ],
+            "source": "https://www.ain-tourisme.com/en/offers/brasserie-saint-clair-bieres-la-bressane-montagnat-en-5414435/",
+            "verifieLe": "2026-12-30"
+          }
+        ]
+      },
+      "verifieLe": "2026-12-30",
+      "sources": [
+        "https://www.ain-tourisme.com/en/offers/brasserie-saint-clair-bieres-la-bressane-montagnat-en-5414435/"
+      ],
+      "extrait": "Lun-ven 9h-12h / 14h-18h, fermé le week-end.",
+      "choix": "Grille proposée par Claude à partir de la note de la fiche (S402) ; chaque heure est dans la note, et controler la relit sur la source avant toute application."
+    },
+    {
+      "n": "L'Écume du Guiers",
+      "changements": {
+        "horaires": [
+          {
+            "nature": "vente",
+            "lun": [
+              [
+                "09:00",
+                "12:00"
+              ],
+              [
+                "14:00",
+                "18:00"
+              ]
+            ],
+            "mar": [
+              [
+                "09:00",
+                "12:00"
+              ],
+              [
+                "14:00",
+                "18:00"
+              ]
+            ],
+            "mer": [
+              [
+                "09:00",
+                "12:00"
+              ],
+              [
+                "14:00",
+                "18:00"
+              ]
+            ],
+            "jeu": [
+              [
+                "09:00",
+                "12:00"
+              ],
+              [
+                "14:00",
+                "18:00"
+              ]
+            ],
+            "ven": [
+              [
+                "09:00",
+                "12:00"
+              ],
+              [
+                "14:00",
+                "18:00"
+              ]
+            ],
+            "source": "https://www.lac-aiguebelette.com/sit/micro-brasserie-lecume-du-guiers-5117234/",
+            "verifieLe": "2026-12-30"
+          }
+        ]
+      },
+      "verifieLe": "2026-12-30",
+      "sources": [
+        "https://www.lac-aiguebelette.com/sit/micro-brasserie-lecume-du-guiers-5117234/"
+      ],
+      "extrait": "Lun-ven 9h-12h / 14h-18h, fermé le week-end.",
+      "choix": "Grille proposée par Claude à partir de la note de la fiche (S402) ; chaque heure est dans la note, et controler la relit sur la source avant toute application."
+    },
+    {
+      "n": "Brasserie du Dauphiné",
+      "changements": {
+        "horaires": [
+          {
+            "nature": "accueil",
+            "jeu": [
+              [
+                "11:30",
+                "20:00"
+              ]
+            ],
+            "ven": [
+              [
+                "15:00",
+                "20:00"
+              ]
+            ],
+            "sam": [
+              [
+                "15:00",
+                "18:00"
+              ]
+            ],
+            "source": "https://brasseriedudauphine.fr/",
+            "verifieLe": "2026-12-30"
+          }
+        ]
+      },
+      "verifieLe": "2026-12-30",
+      "sources": [
+        "https://brasseriedudauphine.fr/"
+      ],
+      "extrait": "Boutique et bar de la brasserie ; d'après le site, ouverts le jeudi de 11h30 à 20h, le vendredi de 15h à 20h, le samedi de 15h à 18h.",
+      "choix": "Grille proposée par Claude à partir de la note de la fiche (S402) ; chaque heure est dans la note, et controler la relit sur la source avant toute application."
+    }
+  ]
+}
