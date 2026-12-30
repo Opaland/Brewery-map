@@ -4150,3 +4150,7 @@ Choix de Cédric : « Oui, les deux ». Lot `s622-pas-de-vente` : aucune source 
 
 Lot 23-r2 : la Brasserie La 23 (Vallière), « Acheter et consommer sur place » en confiance **faible**, sur son site (invitation à déguster, commande en bouteille). Aucune heure publiée. La persona Cédric a fait baisser la confiance : la section « Où nous trouver » du site ne cite que des points de vente. Son point OpenStreetMap, sous le même nom, est la même brasserie. 991 fiches.
 
+
+## S808 — « Vous êtes cette brasserie ? » sur toutes les fiches *(30/12, #439)*
+
+Cédric : « Sur toutes, en activité ». Une fiche établie dit, hors du repli, comment la corriger ; « À confirmer » garde ses mots. Le signalement prérempli recopie aussi le site affiché : il y est, ou sa page citée comme source, pour 640 fiches sur 725. L'entrée et les toilettes n'y tiennent pas (4 fiches sur 232).

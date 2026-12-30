@@ -375,8 +375,15 @@ test('S500 (#412) : une fiche « À confirmer » invite la brasserie à la compl
   expect(url.searchParams.get('body')).toContain('- Téléphone : ')
 })
 
-test('S500 : une fiche établie n’a pas d’invitation', async ({ page }) => {
+test('S808 (#439) : une fiche établie dit aussi comment la corriger, sans rien déplier', async ({ page }) => {
   await ouvrir(page, 'georges', NOM)
-  await expect(page.getByTestId('fiche-confiance')).toBeVisible()
-  await expect(page.getByTestId('fiche-invitation')).toHaveCount(0)
+  await expect(page.getByTestId('fiche-repli-final')).not.toHaveAttribute('open', '')
+  const lien = page.getByTestId('fiche-inviter')
+  await lien.scrollIntoViewIfNeeded()
+  await expect.poll(async () => (await peints(lien))[0]).toBe(true)
+  await expect(lien).toContainText('Corriger cette fiche')
+  await expect(page.getByTestId('fiche-invitation')).toContainText('Vous êtes cette brasserie ?')
+  const url = new URL((await lien.getAttribute('href')) ?? '')
+  expect(url.searchParams.get('title')).toContain(NOM)
+  expect(url.searchParams.get('body')).toContain('## La fiche telle qu’affichée')
 })

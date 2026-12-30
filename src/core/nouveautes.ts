@@ -23,6 +23,7 @@ export interface Nouveaute {
 
 /** Les plus récentes d'abord. */
 export const NOUVEAUTES: readonly Nouveaute[] = [
+  { date: '2026-12-30', texte: 'Chaque fiche en activité dit à la brasserie comment la corriger, sans rien déplier.' },
   { date: '2026-12-30', texte: '1 brasserie de plus en Creuse (La 23, à Vallière), d’après son site.' },
   { date: '2026-12-29', texte: 'Dans la liste, la raison d’un « À confirmer » se lit sur deux lignes : elle est moins souvent coupée.' },
   { date: '2026-12-29', texte: 'Les pages web des brasseries et des départements disent, en anglais, que l’application se lit aussi en anglais.' },

@@ -106,7 +106,12 @@ describe('la fiche (S308)', () => {
   })
 
   it('CA3 : la fiche de Ninkasi Brignais dit moins de la moitié des mots d’avant (341, compté le 20/10)', () => {
-    expect(mots(texteVu(rendu(vide)))).toBeLessThan(341 / 2)
+    // Sans l'invitation à la brasserie, ajoutée ensuite par Cédric (S808) : une phrase et un lien.
+    const vu = texteVu(rendu(vide))
+    const invitation = /Vous êtes cette brasserie \?.*?Corriger cette fiche/.exec(vu)?.[0] ?? ''
+    expect(mots(invitation)).toBeGreaterThan(0)
+    expect(mots(invitation)).toBeLessThan(25)
+    expect(mots(vu) - mots(invitation)).toBeLessThan(341 / 2)
   })
 
   it('revue adverse S308 : seules les bières manquent, la phrase reste entière', () => {

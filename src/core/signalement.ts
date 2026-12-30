@@ -128,7 +128,10 @@ export function lienSignalement(b: Brasserie): string {
   // (département, date) : la garde ne dépend pas de lui.
   // D'où viennent les horaires affichés : ce qu'une brasserie vient le plus souvent corriger (S721, #439).
   const horaires = (Array.isArray(b.horaires) ? b.horaires : []).map((bloc) => `lus sur ${bloc.source} le ${bloc.verifieLe}`)
-  const champs: Record<'n' | 'c' | 'd' | 'addr' | 'src' | 'verifie' | 'fermee' | 'note' | 'horaires', string> = {
+  const site = b.contact?.site
+  const champs: Record<'n' | 'c' | 'd' | 'addr' | 'src' | 'verifie' | 'fermee' | 'note' | 'horaires' | 'site', string> = {
+    // Ce qu'elle vient aussi corriger (S808, #439). La source le dit déjà quand c'est une page du site.
+    site: site === undefined ? 'aucun' : typeof b.src === 'string' && b.src.startsWith(site) ? '' : site,
     note: typeof b.note === 'string' && b.note !== '' ? couper(sansNumeros(b.note), NOTE_MAX) : 'aucune',
     horaires: horaires.length === 0 ? 'aucun' : [...new Set(horaires)].join(' ; '),
     n: b.n,
@@ -168,6 +171,7 @@ export function lienSignalement(b: Brasserie): string {
       `- Point sur la carte : ${PRECISION[b.coordPrecision]}`,
       ...(champs.note === '' ? [] : [`- Note affichée : ${champs.note}`]),
       ...(champs.horaires === '' ? [] : [`- Horaires affichés : ${champs.horaires}`]),
+      ...(champs.site === '' ? [] : [`- Site affiché : ${champs.site}`]),
       // S500 (#439) : ce qu'une brasserie vient aussi corriger. Le téléphone
       // n'est pas recopié : une issue est publique et durable, et une partie
       // des numéros sont des portables (même choix que les données ouvertes, S408).
@@ -180,7 +184,7 @@ export function lienSignalement(b: Brasserie): string {
   }
   let url = construire()
   // Ce qui s'ajoute depuis S721 cède avant le reste : la note se raccourcit,
-  // puis les deux lignes partent, et les bières comme la source gardent la
+  // puis le site (S808) et les deux lignes partent, et les bières comme la source gardent la
   // place qu'elles avaient.
   while (url.length > LONGUEUR_MAX_URL && Array.from(champs.note).length > NOTE_MIN) {
     champs.note = couper(champs.note, Math.max(NOTE_MIN, Math.floor(Array.from(champs.note).length * 0.7)))
@@ -188,7 +192,7 @@ export function lienSignalement(b: Brasserie): string {
   }
   // La note part d'abord : la source des horaires tient souvent sans elle
   // (63 fiches sur 105 la perdaient avec, revue adverse S721).
-  for (const cle of ['note', 'horaires'] as const) {
+  for (const cle of ['site', 'note', 'horaires'] as const) {
     if (url.length <= LONGUEUR_MAX_URL) break
     champs[cle] = ''
     url = construire()
