@@ -4182,6 +4182,10 @@ La fiche dit si la brasserie se visite, dans les mots d'une page, avec son adres
 
 Une fiche de `data/` renommée ou réunie à une autre garde favoris, visites, notes et liens : le lot dit ce qu'elle `devient`, l'outil écrit l'ancien nom dans la table de S553, et la fiche renommée garde son `id`. Relevé sur 87 versions du fichier : aucun renommage à ce jour, dix retraits décidés le 19/10 ; « 3 Brasseurs (Poitiers) » était un point OpenStreetMap, déjà suivi. Une liste figée des 1 001 noms connus fait rougir la porte si un nom se perd. La page ne change pas.
 
+## S812 — 19 fiches relues, et la version 1.7.2 *(30/12, #620, #44, #257, #630)*
+
+19 fiches relues sur une page qui répond : grilles pour L'Escource, La Drache et la Brasserie du Dauphiné, L'Etincelle à Nantua, Fabrik2Bulles fermée d'après l'annonce légale, la tap house Paname de Saint-Denis sur la fiche Demory Paris (même société, même adresse : une seule fiche, sur l'avis de la persona Cédric). Elle a aussi fait retirer les liens morts de La Grange du Seigneur et de Free Mousse, et vu le samedi du Dauphiné manquer : `controler` lisait « 18h » puis « 33, rue » comme 18 h 33 ; les minutes se lisent maintenant sur la même ligne. 13 autres fiches relues sans changement, leur page ne répondant pas ou refusant la lecture.
+
 ## 30/12 — Ménage de `BACKLOG.md` *(#623, routine « Backlog autonome »)*
 
 Les lignes réglées, vérifiées dans le code ou les décisions, sont retirées : questions de S368, tuiles en échec, notes orphelines du carnet, confidentialité, actions fixées par SHA, jetons de `DESIGN.md`, raccourci « Ouvert » et « Quand ? » (S618, S779), codes postaux et régions (S773), navigateurs rouges (renvoi à #250 et #595). Reste : renvoyer aux issues les autres lignes qu'elles reprennent.

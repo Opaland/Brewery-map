@@ -14,16 +14,16 @@ d’accueil. La définition revient à Cédric (`docs/DECISIONS.md`).
 
 | | Fiches | Complètes | Sans source | À confirmer | Sans site | Sans adresse vérifiée | Sans téléphone | Sans horaires | Sans bières |
 |---|---|---|---|---|---|---|---|---|---|
-| **Total** | 991 | 197 (20 %) | 41 | 313 | 266 | 330 | 381 | 575 | 450 |
+| **Total** | 991 | 196 (20 %) | 41 | 312 | 267 | 330 | 374 | 571 | 450 |
 | 01 · Ain | 14 | 0 (0 %) | 5 | 8 | 9 | 12 | 10 | 13 | 10 |
 | 02 · Aisne | 3 | 0 (0 %) | 0 | 0 | 0 | 1 | 0 | 1 | 1 |
 | 03 · Allier | 4 | 4 (100 %) | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 04 · Alpes-de-Haute-Provence | 8 | 1 (13 %) | 0 | 3 | 3 | 3 | 3 | 5 | 6 |
 | 05 · Hautes-Alpes | 12 | 2 (17 %) | 0 | 3 | 7 | 3 | 5 | 10 | 8 |
 | 06 · Alpes-Maritimes | 10 | 1 (10 %) | 0 | 2 | 1 | 2 | 2 | 6 | 4 |
-| 07 · Ardèche | 9 | 2 (22 %) | 3 | 3 | 4 | 6 | 5 | 3 | 5 |
+| 07 · Ardèche | 9 | 1 (11 %) | 3 | 3 | 6 | 6 | 4 | 3 | 5 |
 | 08 · Ardennes | 8 | 0 (0 %) | 0 | 3 | 3 | 2 | 4 | 5 | 4 |
-| 09 · Ariège | 14 | 1 (7 %) | 0 | 4 | 5 | 7 | 7 | 4 | 5 |
+| 09 · Ariège | 14 | 1 (7 %) | 0 | 4 | 5 | 7 | 5 | 4 | 5 |
 | 10 · Aube | 6 | 2 (33 %) | 0 | 3 | 2 | 1 | 3 | 3 | 4 |
 | 11 · Aude | 7 | 1 (14 %) | 0 | 0 | 1 | 0 | 3 | 1 | 4 |
 | 12 · Aveyron | 11 | 2 (18 %) | 0 | 3 | 5 | 4 | 7 | 6 | 7 |
@@ -37,7 +37,7 @@ d’accueil. La définition revient à Cédric (`docs/DECISIONS.md`).
 | 21 · Côte-d'Or | 14 | 3 (21 %) | 0 | 4 | 2 | 3 | 4 | 8 | 7 |
 | 22 · Côtes-d'Armor | 22 | 2 (9 %) | 0 | 9 | 6 | 16 | 9 | 13 | 6 |
 | 23 · Creuse | 5 | 2 (40 %) | 0 | 1 | 0 | 0 | 1 | 3 | 0 |
-| 24 · Dordogne | 10 | 1 (10 %) | 0 | 2 | 0 | 2 | 2 | 7 | 8 |
+| 24 · Dordogne | 10 | 1 (10 %) | 0 | 2 | 1 | 2 | 1 | 7 | 8 |
 | 25 · Doubs | 19 | 6 (32 %) | 0 | 4 | 5 | 2 | 6 | 9 | 8 |
 | 26 · Drôme | 7 | 1 (14 %) | 3 | 3 | 5 | 5 | 5 | 6 | 6 |
 | 27 · Eure | 4 | 1 (25 %) | 0 | 1 | 1 | 1 | 1 | 1 | 1 |
@@ -50,12 +50,12 @@ d’accueil. La définition revient à Cédric (`docs/DECISIONS.md`).
 | 32 · Gers | 3 | 0 (0 %) | 0 | 0 | 1 | 1 | 1 | 2 | 1 |
 | 33 · Gironde | 16 | 5 (31 %) | 0 | 5 | 0 | 2 | 1 | 9 | 6 |
 | 34 · Hérault | 24 | 3 (13 %) | 0 | 5 | 5 | 5 | 9 | 16 | 9 |
-| 35 · Ille-et-Vilaine | 17 | 4 (24 %) | 0 | 8 | 5 | 8 | 7 | 10 | 6 |
+| 35 · Ille-et-Vilaine | 17 | 4 (24 %) | 0 | 8 | 5 | 8 | 6 | 10 | 6 |
 | 36 · Indre | 2 | 1 (50 %) | 0 | 0 | 0 | 1 | 1 | 1 | 1 |
 | 37 · Indre-et-Loire | 5 | 0 (0 %) | 0 | 3 | 1 | 0 | 1 | 5 | 1 |
-| 38 · Isère | 32 | 4 (13 %) | 7 | 22 | 14 | 20 | 21 | 27 | 19 |
+| 38 · Isère | 32 | 4 (13 %) | 7 | 22 | 14 | 20 | 21 | 26 | 19 |
 | 39 · Jura | 15 | 1 (7 %) | 0 | 9 | 9 | 2 | 9 | 12 | 11 |
-| 40 · Landes | 10 | 2 (20 %) | 0 | 5 | 2 | 2 | 3 | 8 | 5 |
+| 40 · Landes | 10 | 2 (20 %) | 0 | 4 | 2 | 2 | 2 | 7 | 5 |
 | 41 · Loir-et-Cher | 1 | 0 (0 %) | 0 | 0 | 0 | 0 | 1 | 0 | 0 |
 | 42 · Loire | 21 | 1 (5 %) | 4 | 9 | 8 | 10 | 12 | 15 | 11 |
 | 43 · Haute-Loire | 7 | 0 (0 %) | 3 | 3 | 5 | 4 | 5 | 6 | 5 |
@@ -76,14 +76,14 @@ d’accueil. La définition revient à Cédric (`docs/DECISIONS.md`).
 | 59 · Nord | 35 | 11 (31 %) | 0 | 3 | 2 | 7 | 5 | 11 | 15 |
 | 60 · Oise | 3 | 2 (67 %) | 0 | 0 | 0 | 0 | 0 | 1 | 1 |
 | 61 · Orne | 3 | 0 (0 %) | 0 | 1 | 2 | 2 | 2 | 3 | 2 |
-| 62 · Pas-de-Calais | 15 | 3 (20 %) | 0 | 5 | 3 | 4 | 6 | 11 | 6 |
+| 62 · Pas-de-Calais | 15 | 3 (20 %) | 0 | 5 | 3 | 4 | 6 | 10 | 6 |
 | 63 · Puy-de-Dôme | 9 | 2 (22 %) | 0 | 1 | 1 | 4 | 1 | 5 | 2 |
 | 64 · Pyrénées-Atlantiques | 13 | 3 (23 %) | 0 | 3 | 4 | 4 | 3 | 8 | 5 |
 | 65 · Hautes-Pyrénées | 7 | 1 (14 %) | 0 | 2 | 2 | 1 | 2 | 2 | 4 |
 | 66 · Pyrénées-Orientales | 5 | 0 (0 %) | 0 | 2 | 1 | 2 | 2 | 4 | 3 |
-| 67 · Bas-Rhin | 26 | 4 (15 %) | 0 | 6 | 4 | 2 | 9 | 15 | 12 |
+| 67 · Bas-Rhin | 26 | 4 (15 %) | 0 | 6 | 4 | 2 | 8 | 15 | 12 |
 | 68 · Haut-Rhin | 22 | 9 (41 %) | 0 | 6 | 5 | 3 | 6 | 9 | 8 |
-| 69 · Rhône | 43 | 10 (23 %) | 9 | 16 | 20 | 25 | 22 | 29 | 24 |
+| 69 · Rhône | 43 | 10 (23 %) | 9 | 16 | 19 | 25 | 22 | 29 | 24 |
 | 70 · Haute-Saône | 4 | 0 (0 %) | 0 | 3 | 2 | 1 | 2 | 2 | 2 |
 | 71 · Saône-et-Loire | 8 | 1 (13 %) | 4 | 5 | 5 | 6 | 5 | 7 | 4 |
 | 72 · Sarthe | 7 | 2 (29 %) | 0 | 1 | 0 | 3 | 2 | 2 | 2 |
@@ -101,19 +101,19 @@ d’accueil. La définition revient à Cédric (`docs/DECISIONS.md`).
 | 84 · Vaucluse | 21 | 4 (19 %) | 0 | 10 | 8 | 8 | 12 | 14 | 16 |
 | 85 · Vendée | 17 | 6 (35 %) | 0 | 2 | 6 | 5 | 5 | 8 | 7 |
 | 86 · Vienne | 4 | 0 (0 %) | 0 | 1 | 1 | 1 | 1 | 4 | 1 |
-| 87 · Haute-Vienne | 5 | 0 (0 %) | 0 | 0 | 3 | 2 | 3 | 5 | 3 |
+| 87 · Haute-Vienne | 5 | 0 (0 %) | 0 | 0 | 2 | 2 | 3 | 5 | 3 |
 | 88 · Vosges | 10 | 4 (40 %) | 0 | 2 | 1 | 0 | 1 | 6 | 2 |
 | 89 · Yonne | 9 | 2 (22 %) | 0 | 4 | 1 | 2 | 1 | 4 | 3 |
 | 90 · Territoire de Belfort | 2 | 0 (0 %) | 0 | 1 | 2 | 1 | 1 | 2 | 1 |
 | 91 · Essonne | 4 | 1 (25 %) | 0 | 1 | 0 | 1 | 1 | 2 | 2 |
 | 92 · Hauts-de-Seine | 3 | 0 (0 %) | 0 | 1 | 1 | 2 | 2 | 1 | 1 |
-| 93 · Seine-Saint-Denis | 4 | 1 (25 %) | 0 | 1 | 0 | 0 | 2 | 3 | 2 |
+| 93 · Seine-Saint-Denis | 4 | 1 (25 %) | 0 | 1 | 0 | 0 | 2 | 2 | 2 |
 | 94 · Val-de-Marne | 3 | 1 (33 %) | 0 | 1 | 0 | 0 | 1 | 1 | 2 |
 | 95 · Val-d'Oise | 3 | 3 (100 %) | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 ## Les « À confirmer » à chercher
 
-313 fiches, par département, puis par ce qui manque en premier. Chacune manque de ce qu’on peut y faire ; la ligne dit le reste.
+312 fiches, par département, puis par ce qui manque en premier. Chacune manque de ce qu’on peut y faire ; la ligne dit le reste.
 
 ### 01 · Ain
 
@@ -312,7 +312,7 @@ d’accueil. La définition revient à Cédric (`docs/DECISIONS.md`).
 - Brasserie de la Bizhhh (Le Rheu) : sans site, sans adresse vérifiée, sans téléphone, sans horaires, sans bières
 - Brasserie Fusion (Bourgbarré) : sans site, sans téléphone, sans horaires, sans bières
 - Brasserie Plouc (Plerguer) : sans site, sans adresse vérifiée, sans téléphone, sans horaires, sans bières
-- La Dinardaise Brasserie (Dinard) : sans site, sans téléphone, sans horaires
+- La Dinardaise Brasserie (Dinard) : sans site, sans horaires
 - La brasserie des Marais (Bains-sur-Oust) : sans adresse vérifiée, sans horaires, sans bières
 - Brasserie l'Embardée (Fougères) : sans téléphone, sans horaires
 - Brasserie Smash (Rennes) : sans horaires
@@ -362,7 +362,6 @@ d’accueil. La définition revient à Cédric (`docs/DECISIONS.md`).
 
 ### 40 · Landes
 
-- L'Escource (Escource) : sans site, sans téléphone, sans horaires, sans bières
 - La Petite Landaise (Saint-Julien-en-Born) : sans site, sans téléphone, sans horaires, sans bières
 - Brasserie Cath' (Labenne) : sans adresse vérifiée, sans horaires, sans bières
 - Brasserie La Séquère (Seignosse) : sans horaires, sans bières

@@ -223,7 +223,7 @@ chacun demande une décision ou une vérification de source.
 | D6 | `km` diffère de plus de 2 km de la distance à vol d'oiseau depuis Brignais pour deux lignes. | Brasserie Solstice 93 (calculé 96,2) ; Brasserie Kiltin' 93 (calculé 90,0) | **Tranché le 15/10** : l'application calcule ses distances (`core/distance.ts`) ; `km` a quitté les fiches le 30/12 (S799, Cédric : « Oui, le retirer »). |
 | D7 | Deux brasseries partagent exactement les mêmes coordonnées. | Le Brass'in et Single Track (même adresse, la note l'explique) | **Tranché le 15/10** : marqueurs groupés ; ces deux-là restent un groupe « 2 » à tout zoom (test e2e). |
 
-D8 à D10 sont suivis dans #44.
+D8 à D10 : traités dans #44, close.
 
 ## Fonctionnel
 
