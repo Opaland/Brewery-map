@@ -109,8 +109,11 @@ export function trierParRegle(
     })
     ;(lot.ajouts ?? []).forEach((a, i) => {
       const numero = lot.propositions.length + i + 1
+      // S811 : elle renomme une fiche, et ce retrait-là attend Cédric.
+      const renommee = (lot.retraits ?? []).find((r) => r.devient === a.fiche.n)
+      if (renommee !== undefined) aMontrer.push({ lot: nom, numero, n: a.fiche.n, raison: `remplace « ${renommee.n} » : avec son retrait, sur l’accord écrit de Cédric` })
       // Le motif partagé (S356) : `dep-21`, `dep-21-r2`, mais pas `dep-foo` (revue globale du 26/10).
-      if (estFichierDeLotDepartemental(`${nom}.json`)) accepter(nom, numero)
+      else if (estFichierDeLotDepartemental(`${nom}.json`)) accepter(nom, numero)
       else aMontrer.push({ lot: nom, numero, n: a.fiche.n, raison: 'fiche nouvelle hors des lots départementaux : pas dans la règle' })
     })
     // S298 : retirer une fiche n'est pas dans la règle du 18/10.

@@ -218,6 +218,13 @@ export const retraitSchema = z
     // été cherché (revue adverse S298).
     sources: z.array(lienSchema).min(1),
     verifieLe: z.iso.date(),
+    /**
+     * Le nom de la fiche qu'elle devient (S811, #192) : une fiche du fichier
+     * qui la réunit, ou une fiche nouvelle du même lot qui la renomme. Le
+     * carnet et les liens suivent (`noms-de-data.ts`). Absent : personne ne
+     * la remplace.
+     */
+    devient: z.string().min(1).optional(),
   })
   .strict()
 
@@ -366,6 +373,20 @@ export function appliquerLot(
     else if (parNom.has(r.n) || retires.has(r.n) || nomsAjoutes.has(r.n)) erreurs.push(`proposition ${String(numero)} : « ${r.n} » est déjà visée par une autre acceptée`)
     else retires.add(r.n)
   })
+  // S811 : une fiche qui devient une autre. L'une sans l'autre ferait un
+  // doublon, ou un carnet qui ne mène nulle part.
+  const remplacees = new Map<string, string>()
+  ;(lot.retraits ?? []).forEach((r, i) => {
+    if (r.devient === undefined) return
+    const numero = lot.propositions.length + ajouts.length + i + 1
+    const deja = brasseries.some((b) => b.n === r.devient)
+    if (!acceptees.has(numero)) {
+      const k = lot.propositions.length + ajouts.findIndex((a) => a.fiche.n === r.devient) + 1
+      if (!deja && nomsAjoutes.has(r.devient)) erreurs.push(`proposition ${String(k)} (${r.devient}) : remplace « ${r.n} » ; accepter aussi le retrait n° ${String(numero)}`)
+    } else if (!nomsAjoutes.has(r.devient) && (!deja || retires.has(r.devient))) {
+      erreurs.push(`proposition ${String(numero)} : « ${r.n} » deviendrait « ${r.devient} », qui n’est pas une fiche`)
+    } else if (!deja && !remplacees.has(r.devient)) remplacees.set(r.devient, r.n)
+  })
   // Un nom sans lettre ni chiffre ne donnerait que « 69-lyon » pour `id`
   // (revue adverse S492) : la fiche est refusée, nommée.
   ajouts.forEach((a, i) => {
@@ -394,7 +415,9 @@ export function appliquerLot(
     .map((a) => {
       const fiche = { ...a.fiche, verifieLe: a.verifieLe }
       if (!avecIdentifiants) return fiche
-      const id = identifiantDeFiche(fiche, pris)
+      // Une fiche renommée garde le sien, et l'adresse de sa page (S811).
+      const ancien = remplacees.get(fiche.n)
+      const id = brasseries.find((b) => b.n === ancien)?.id ?? identifiantDeFiche(fiche, pris)
       pris.add(id)
       return { id, ...fiche }
     })
@@ -542,6 +565,7 @@ export function diffLisible(
         `### ${String(numero)}. RETRAIT : ${r.n}${fiche === undefined ? ' — aucune fiche de ce nom dans les données' : ` (${fiche.c})`}`,
         '',
         `- raison : ${r.raison}`,
+        `- favoris, visites, notes et liens partagés : ${r.devient === undefined ? 'ne mènent plus à aucune fiche' : `suivent « ${r.devient} »`}`,
         '',
         `Recherches (le ${r.verifieLe}) : ${r.sources.length > 0 ? r.sources.join(' ; ') : '(aucune)'}`,
       ].join('\n'),

@@ -4177,3 +4177,7 @@ La fiche dit si la brasserie se visite, dans les mots d'une page, avec son adres
 ## S412 — Les identifiants OpenStreetMap et Wikidata des fiches, et la version 1.7.0 *(30/12, #381)*
 
 433 fiches sur 991 portent leur objet OpenStreetMap, et 8 leur élément Wikidata, seulement quand le rapprochement est sûr et que l'objet est là où est la fiche : même nom au même endroit (313), numéro noté par un lot (87), même site au même endroit (20), même nom, site et commune (13). 110 fiches qu'un objet désigne sans que ce soit sûr n'ont rien, et le lot dit pourquoi. La revue adverse avait trouvé dans le premier jet des liens faux ou vers un ancien lieu (Marcoussis, Sainte Colombe, La Rieuse) : 22 lignes corrigées avant toute publication, et `controler` applique la même règle.
+
+## S811 — Une fiche renommée garde le carnet et les liens, et la version 1.7.1 *(30/12, #192)*
+
+Une fiche de `data/` renommée ou réunie à une autre garde favoris, visites, notes et liens : le lot dit ce qu'elle `devient`, l'outil écrit l'ancien nom dans la table de S553, et la fiche renommée garde son `id`. Relevé sur 87 versions du fichier : aucun renommage à ce jour, dix retraits décidés le 19/10 ; « 3 Brasseurs (Poitiers) » était un point OpenStreetMap, déjà suivi. Une liste figée des 1 001 noms connus fait rougir la porte si un nom se perd. La page ne change pas.
