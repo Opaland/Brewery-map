@@ -21,9 +21,10 @@ import { z } from './zod'
  *   Toutes les lignes lues respectent cet accord ; il est donc gardé.
  * - `src` est vide **seulement en catégorie 0** (« Aucune source fiable
  *   lue ») : une catégorie de vente affirmée sans source est refusée.
- * - `km` est une distance déjà calculée depuis Brignais. L'application
- *   calcule la sienne (`core/distance.ts`, décision de Cédric du 15/10) ; le
- *   champ reste validé mais n'est lu nulle part.
+ * - `km`, une distance depuis Brignais que rien ne lisait, a quitté les
+ *   fiches (S799, Cédric le 30/12) : l'application calcule la sienne
+ *   (`core/distance.ts`). Les lignes du 15/10 le portent encore dans git ;
+ *   la garde de `data/` l'ôte avant de les relire (`sansKm`).
  *
  * Le schéma est `strict` : un champ non décrit fait échouer la validation,
  * pour qu'aucun champ ne traverse l'application sans que personne l'ait lu.
@@ -382,7 +383,6 @@ export const brasserieObjetSchema = z
     d: z.string().regex(new RegExp(`^(${MOTIF_DEPARTEMENT})$`), 'département attendu (ex. « 69 »)'),
     lat: z.number().min(-90).max(90),
     lon: z.number().min(-180).max(180),
-    km: z.number().min(0),
     cat: categorieSchema,
     conf: confianceSchema,
     /** Justification du statut ; en catégorie 0, c'est la raison affichée. */

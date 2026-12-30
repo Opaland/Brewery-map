@@ -28,7 +28,6 @@ const fiche = (plus: Partial<Brasserie> = {}): Brasserie => ({
   d: '29',
   lat: 47.99,
   lon: -4.1,
-  km: 600,
   cat: 1,
   conf: 'solide',
   note: 'Bar sur place et vente à emporter.',

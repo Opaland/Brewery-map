@@ -18,7 +18,6 @@ const vide: Brasserie = {
   d: '69',
   lat: 45.6747,
   lon: 4.75484,
-  km: 0,
   cat: 1,
   conf: 'faible',
   note: 'Restaurant-bar du réseau Ninkasi ; vente de bouteilles à emporter déduite de la page Ninkasi, non vérifiée pour ce site.',

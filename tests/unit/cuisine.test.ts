@@ -7,7 +7,7 @@ import { brasserieSchema, type Brasserie } from '../../src/core/schema'
 const SOURCE = 'https://www.exemple.fr/restaurant'
 const CUISINE = { extrait: 'burgers et frites maison', source: SOURCE, verifieLe: '2026-12-29' }
 const FICHE = {
-  id: '69-lyon-essai', n: 'Essai', c: 'Lyon', d: '69', lat: 45.76, lon: 4.83, km: 10, cat: 1, conf: 'solide', note: 'Bar et boutique.',
+  id: '69-lyon-essai', n: 'Essai', c: 'Lyon', d: '69', lat: 45.76, lon: 4.83, cat: 1, conf: 'solide', note: 'Bar et boutique.',
   addr: '1 rue de l’Essai, 69001 Lyon', src: 'https://exemple.fr/', coordPrecision: 'address', beers: [], verifieLe: '2026-10-18',
   contact: { site: 'https://exemple.fr/', source: 'https://exemple.fr/', verifieLe: '2026-10-18' },
 } as Brasserie

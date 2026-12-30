@@ -158,11 +158,4 @@ describe('la fiche proposée pour un ajout', () => {
     expect(f.coordPrecision).toBe('osm')
     expect(brasserieSchema.safeParse(f).success).toBe(true)
   })
-
-  it('calcule km depuis Brignais, au dixième, comme le fichier', () => {
-    const f = ajoutDepuisOsm(c)
-    expect(f.km * 10).toBe(Math.round(f.km * 10))
-    expect(f.km).toBeGreaterThan(15)
-    expect(f.km).toBeLessThan(25)
-  })
 })

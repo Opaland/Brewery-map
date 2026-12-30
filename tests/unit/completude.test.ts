@@ -10,7 +10,6 @@ const base: Brasserie = {
   d: '69',
   lat: 45.75,
   lon: 4.85,
-  km: 10,
   cat: 1,
   conf: 'solide',
   note: 'Vente sur place.',

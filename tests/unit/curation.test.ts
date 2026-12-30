@@ -19,7 +19,7 @@ import {
   type Lot,
 } from '../../src/core/curation'
 import { centreConfirme } from '../../src/core/candidats'
-import { BRIGNAIS, distanceKm } from '../../src/core/distance'
+import { BRIGNAIS } from '../../src/core/distance'
 import type { Brasserie } from '../../src/core/schema'
 import { LIGNES_REELLES } from './lignes-reelles'
 
@@ -155,16 +155,13 @@ describe('proposer une position (S52, Cédric le 17/10 : « la localisation ne c
     expect(lireLot({ lot: 'x', propositions: [recul] }, AUJOURDHUI).ok).toBe(false)
   })
 
-  it('recalcule km depuis Brignais : un km périmé ne reste pas dans le fichier', () => {
+  it('écrit la position entière dans la fiche', () => {
     const r = appliquerLot(TOUTES, { lot: 'x', propositions: [deplacement] }, new Set([1]))
     if (!r.ok) throw new Error(r.erreurs.join('\n'))
     const fiche = r.brasseries.find((b) => b.n === NOM)
     expect(fiche?.lat).toBe(45.7)
     expect(fiche?.lon).toBe(4.8)
     expect(fiche?.coordPrecision).toBe('address')
-    // 4,53 km de Brignais (45,6745 ; 4,7545) à (45,7 ; 4,8), arrondi au dixième
-    // comme les 166 lignes fournies.
-    expect(fiche?.km).toBe(4.5)
   })
 
   it('une position seule ne date pas la fiche : sa catégorie n’a pas été revue', () => {
@@ -230,14 +227,14 @@ describe('déménager une fiche (S322, Cédric le 20/10 : « OK »)', () => {
     expect(lu({ ...demenagement, changements: { ...demenagement.changements, n: 'Autre' } }).ok).toBe(false)
   })
 
-  it('appliqué, la fiche change de commune, et km suit la position', () => {
+  it('appliqué, la fiche change de commune, et sa position avec', () => {
     const r = appliquerLot(TOUTES, { lot: 'x', propositions: [demenagement] }, new Set([1]))
     if (!r.ok) throw new Error(r.erreurs.join('\n'))
     const fiche = r.brasseries.find((b) => b.n === NOM)
     expect(fiche?.c).toBe('Marlhes')
     expect(fiche?.d).toBe('42')
     expect(fiche?.addr).toBe('4215 route de Jonzieux, 42660 Marlhes')
-    expect(fiche?.km).toBe(Math.round(distanceKm(BRIGNAIS, { lat: 45.302684, lon: 4.371627 }) * 10) / 10)
+    expect([fiche?.lat, fiche?.lon]).toEqual([45.302684, 4.371627])
   })
 })
 
@@ -581,6 +578,15 @@ describe('les ajouts de fiches (S14)', () => {
     const avec = appliquerLot(TOUTES, avecAjout, new Set([2]))
     expect(avec.ok && avec.brasseries.map((b) => b.n)).toEqual([...TOUTES.map((b) => b.n), 'Virage 7'])
     expect(avec.ok ? avec.brasseries.at(-1)?.verifieLe : undefined).toBe('2026-10-16')
+  })
+
+  it('S799 : un lot écrit avant le 30/12 porte `km` ; il se lit, et la fiche entre sans lui', () => {
+    const l = lireLot({ ...avecAjout, ajouts: [{ ...ajout, fiche: { ...nouvelle, km: 12.5 } }] }, AUJOURDHUI)
+    if (!l.ok) throw new Error(l.erreurs.join('\n'))
+    const r = appliquerLot(TOUTES, l.lot, new Set([2]))
+    if (!r.ok) throw new Error(r.erreurs.join('\n'))
+    expect(r.brasseries.at(-1)?.n).toBe(nouvelle.n)
+    expect(formaterDonnees(r.brasseries)).not.toContain('"km"')
   })
 
   it('un ajout qui reprend un nom du fichier est refusé, et le refus cite le numéro du lot', () => {

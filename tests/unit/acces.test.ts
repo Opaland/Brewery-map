@@ -53,7 +53,7 @@ describe('S701 : le champ `acces`', () => {
 })
 
 const FICHE = {
-  id: '69-lyon-essai', n: 'Essai', c: 'Lyon', d: '69', lat: 45.76, lon: 4.83, km: 10, cat: 1, conf: 'solide', note: 'Bar et boutique.',
+  id: '69-lyon-essai', n: 'Essai', c: 'Lyon', d: '69', lat: 45.76, lon: 4.83, cat: 1, conf: 'solide', note: 'Bar et boutique.',
   addr: '1 rue de l’Essai, 69001 Lyon', src: 'https://exemple.fr/', coordPrecision: 'address', beers: [], verifieLe: '2026-10-18',
 } as Brasserie
 const lot = (acces: object) => lireLot({ lot: 'essai', propositions: [{ n: 'Essai', changements: { acces }, verifieLe: '2026-12-27', sources: [SOURCE], extrait: 'Entrée de plain pied' }] }, '2026-12-27')

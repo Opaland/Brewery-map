@@ -44,6 +44,7 @@ import {
 } from '../src/core/candidats'
 import { lotDepartemental, type LotDepartemental } from '../src/core/campagne'
 import type { CandidatOsm } from '../src/core/decouverte'
+import { BRIGNAIS, distanceKm, kmFr } from '../src/core/distance'
 import { validerBrasseries } from '../src/core/schema'
 import { geocoder } from './geocodeur'
 import { lireCompte } from './requetes'
@@ -229,7 +230,7 @@ async function lectures({ dep, lot: nomDuLot }: LotDepartemental, fichier: strin
     const ajout = ajoutDeLecture(l, dep, pos, source, aujourdhui)
     // La clé vient d'un agent : un nom sûr, jamais un chemin (S318).
     writeFileSync(`${dossier}/${nomDeFichierDeLecture(l.cle)}.json`, `${JSON.stringify(ajout, null, 1)}\n`)
-    console.log(`${l.n} : ${pos.precision} (${String(ajout.ajout.fiche.km)} km de Brignais)`)
+    console.log(`${l.n} : ${pos.precision} (${kmFr(distanceKm(BRIGNAIS, pos))} km de Brignais)`)
   }
 }
 

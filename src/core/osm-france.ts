@@ -3,7 +3,7 @@ import { communeLaPlusProche, type CommuneFrance, type Rectangle } from './commu
 import { coeurDuNom } from './decouverte'
 import { normaliser } from './recherche'
 import { z } from './zod'
-import { BRIGNAIS, distanceKm } from './distance'
+import { distanceKm } from './distance'
 import { MOTIF_DEPARTEMENT, type Brasserie } from './schema'
 import { departementDuCodePostal } from './code-postal'
 import { estLienWeb } from './lien'
@@ -234,7 +234,6 @@ export function brasseriesDepuisFichierOsm(f: FichierOsm): BrasserieOsm[] {
     d,
     lat,
     lon,
-    km: Math.round(distanceKm(BRIGNAIS, { lat, lon }) * 10) / 10,
     cat: 0,
     conf: '',
     note: deduite === 1 ? NOTE_OSM + NOTE_COMMUNE_DEDUITE : NOTE_OSM,
