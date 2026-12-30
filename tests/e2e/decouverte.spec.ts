@@ -101,7 +101,7 @@ test.describe('trouver une brasserie (Marie)', () => {
     for (const cat of [0, 1, 2, 4]) await page.getByTestId(`categorie-${String(cat)}`).uncheck()
     // Dans le rayon réglé, comme la liste (`recherche.ts`) : vu en S341, deux
     // fiches « pas de vente » de Haute-Savoie, à 152 km, le faisaient échouer.
-    const n = DONNEES.filter((b) => b.cat === 3 && Math.round(distanceKm(BRIGNAIS, b)) <= 100).length
+    const n = DONNEES.filter((b) => b.cat === 3 && distanceKm(BRIGNAIS, b) <= 100).length
     expect(n).toBeGreaterThan(0)
     await expect(lignes(page)).toHaveCount(n)
     await expect(lignes(page).filter({ hasNotText: 'Pas de vente' })).toHaveCount(0)

@@ -149,7 +149,7 @@ fiche (`appliquerLot`, `src/core/curation.ts`).
 
 ## Distance (`km`)
 
-**Retirée des fiches** (S799, Cédric le 30/12 : « Oui, le retirer ») :
+Distance depuis Brignais, **retirée des fiches** (S799, Cédric le 30/12 : « Oui, le retirer ») :
 l'application calcule la sienne (décision du 15/10). Le fichier du 15/10 et
 les lots d'avant la portent encore ; elle s'ôte à leur lecture (`sansKm`).
 
