@@ -3628,7 +3628,64 @@
    "site": "https://brasserie-saint-clair.com",
    "source": "https://brasserie-saint-clair.com",
    "verifieLe": "2026-10-17"
-  }
+  },
+  "horaires": [
+   {
+    "nature": "vente",
+    "lun": [
+     [
+      "09:00",
+      "12:00"
+     ],
+     [
+      "14:00",
+      "18:00"
+     ]
+    ],
+    "mar": [
+     [
+      "09:00",
+      "12:00"
+     ],
+     [
+      "14:00",
+      "18:00"
+     ]
+    ],
+    "mer": [
+     [
+      "09:00",
+      "12:00"
+     ],
+     [
+      "14:00",
+      "18:00"
+     ]
+    ],
+    "jeu": [
+     [
+      "09:00",
+      "12:00"
+     ],
+     [
+      "14:00",
+      "18:00"
+     ]
+    ],
+    "ven": [
+     [
+      "09:00",
+      "12:00"
+     ],
+     [
+      "14:00",
+      "18:00"
+     ]
+    ],
+    "source": "https://www.ain-tourisme.com/en/offers/brasserie-saint-clair-bieres-la-bressane-montagnat-en-5414435/",
+    "verifieLe": "2026-12-30"
+   }
+  ]
  },
  {
   "id": "07-saint-jean-de-muzols-brasserie-free-mousse",
@@ -4619,6 +4676,63 @@
   "src": "https://www.lac-aiguebelette.com/sit/micro-brasserie-lecume-du-guiers-5117234/",
   "coordPrecision": "address",
   "beers": [],
+  "horaires": [
+   {
+    "nature": "vente",
+    "lun": [
+     [
+      "09:00",
+      "12:00"
+     ],
+     [
+      "14:00",
+      "18:00"
+     ]
+    ],
+    "mar": [
+     [
+      "09:00",
+      "12:00"
+     ],
+     [
+      "14:00",
+      "18:00"
+     ]
+    ],
+    "mer": [
+     [
+      "09:00",
+      "12:00"
+     ],
+     [
+      "14:00",
+      "18:00"
+     ]
+    ],
+    "jeu": [
+     [
+      "09:00",
+      "12:00"
+     ],
+     [
+      "14:00",
+      "18:00"
+     ]
+    ],
+    "ven": [
+     [
+      "09:00",
+      "12:00"
+     ],
+     [
+      "14:00",
+      "18:00"
+     ]
+    ],
+    "source": "https://carte.ccvalguiers.fr/fr/producteurs/micro-brasserie-lecume-du-guiers",
+    "verifieLe": "2026-12-30"
+   }
+  ],
   "acces": {
    "entree": "plain-pied",
    "source": "https://acceslibre.beta.gouv.fr/app/73-domessin/a/cafeteria/erp/microbrasserie-lecume-du-guiers/",

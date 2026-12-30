@@ -80,6 +80,12 @@ Demande de Cédric du 06/11 : chaque matin, la routine « Région du jour » (7 
 - Destral : « pas encore ouverte au public » d'après l'agence ; à revoir à la prochaine veille.
 - Globe Trotter, La Boussole, Co-Hop, SOS Bière, BIM, La Bonne Foix et Kamris restent au centre de leur commune (#274, ou adresse non publiée).
 
+## Restes du premier lancement des grilles (30/12, #410)
+
+- **Single Track** (Fontaines-sur-Saône) : sa note donne des heures que sa page source n'écrit pas. Les relire sur une page qui répond, ou les retirer de la note.
+- Cinq fiches écartées parce que la note ne dit pas si ses heures sont celles du bar ou de la boutique : La Bière des Loups, Brasserie Beauseigne, Brasserie Romanaise, La Gorge Fraîche, Brasserie des Ruffes. Relire leur source.
+- Quatre écartées parce que la page qui donne les heures n'est pas dans les liens de la fiche : La Loupiote, BIM, L'Attract'Yves, Sabotage.
+
 ## E38 — Claude dans le logiciel (11/11)
 
 - S381 faite le 23/12 (#324) : le mot du mois dans « Quoi de neuf ? », s'il passe la grille de S409 ; rien ne s'affiche avant le prochain mot accepté (décembre ne la passe pas). Reste : le volet « ce qui a été envoyé », la relecture d'Inès, et un e2e du bloc avec le premier mot publiable.

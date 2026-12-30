@@ -4189,3 +4189,7 @@ Une fiche de `data/` renommée ou réunie à une autre garde favoris, visites, n
 ## La boucle vélo 227 dans deux fiches *(30/12, données, #389)*
 
 Choix de Cédric : « Oui, dans la note des deux fiches ». Lot `s389-boucle-velo-227` : Meteor (Hochfelden) et La Houblonnière (Wingersheim) signalent la boucle « Bières et houblonnières », lue sur Alsace à vélo. Le fichier de circuits prévu par S420 est abandonné : un seul circuit français trouvé, deux fiches concernées.
+
+## Le premier lancement des grilles d'horaires *(30/12, données, #410)*
+
+Cédric a lancé `grilles-horaires.yml` : 13 fiches, 0,0956 $, quatre grilles proposées, neuf refus (PR #651). Relues sur leurs pages : Saint-Clair et L'Écume du Guiers entrent par le lot `grilles-ia-relues` ; le Dauphiné était déjà en ligne (S812) ; Single Track est écartée, sa page ne donnant pas d'heures. La #651 est fermée sans être fusionnée : son fichier propose une grille au Dauphiné, qui en a une, et le validateur la refuse. Mesures de #410 : trois grilles sur quatre avaient pour source un office ou un annuaire ; la seule grille « accueil » vaut pour le bar et la boutique, aucune ne prend les heures de l'un pour l'autre.
