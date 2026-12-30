@@ -4157,4 +4157,4 @@ Cédric : « Sur toutes, en activité ». Une fiche établie dit, hors du repli,
 
 ## La Beer Fabrique, « Fermée » *(30/12, données)*
 
-Choix de Cédric : « Oui, « Fermée » ». Lot `beer-fabrique-fermee` : son site dit le local de Lyon fermé pour une durée indéterminée. Elle quitte la liste et la carte, et se retrouve par son nom ; la capture de la carte est refaite.
+Choix de Cédric : « Oui, « Fermée » ». Lot `beer-fabrique-fermee` : son site dit le local de Lyon fermé pour une durée indéterminée. Elle quitte la liste et la carte, et se retrouve par son nom ; la capture de la carte est refaite (le groupe de Lyon passe de 11 à 10).
