@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import premierEcran from '../../data/breweries.json?premier-ecran'
 import suite from '../../data/breweries.json?suite'
+import objets from '../../data/breweries.json?osm'
 import { DEPARTEMENTS_PREMIER_ECRAN } from '../../src/core/decoupage'
 
 /**
@@ -28,6 +29,16 @@ describe('le découpage des fiches (S294)', () => {
     expect(PREMIER.map((f) => f.n)).toEqual(FICHIER.filter((f) => DEPARTEMENTS_PREMIER_ECRAN.has(f.d)).map((f) => f.n))
     expect(SUITE.map((f) => f.n)).toEqual(FICHIER.filter((f) => !DEPARTEMENTS_PREMIER_ECRAN.has(f.d)).map((f) => f.n))
     expect(PREMIER.length + SUITE.length).toBe(FICHIER.length)
+  })
+
+  it('S412 : les objets OpenStreetMap ne sont dans aucune part, mais à part, par nom', () => {
+    for (const f of [...PREMIER, ...SUITE]) {
+      expect(f).not.toHaveProperty('osm')
+      expect(f).not.toHaveProperty('wikidata')
+    }
+    const attendus = (FICHIER as (Fiche & { osm?: string })[]).flatMap((f) => (f.osm === undefined ? [] : [[f.n, f.osm]]))
+    expect(attendus.length).toBeGreaterThan(0)
+    expect(objets).toEqual(Object.fromEntries(attendus))
   })
 
   // La validation doit lire le texte brut avant le découpage : dans l'autre

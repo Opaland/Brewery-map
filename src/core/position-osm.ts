@@ -75,6 +75,12 @@ export function ruesContraires(b: Pick<Brasserie, 'addr' | 'c'>, rue: string | u
   return a.length > 0 && o.length > 0 && !a.some((m) => o.includes(m))
 }
 
+/** La rue de l'objet est-elle celle de la fiche, tous ses mots compris ? Non si l'une ne dit rien (S412). */
+export function ruesConcordent(b: Pick<Brasserie, 'addr' | 'c'>, rue: string | undefined): boolean {
+  const [a, o] = [motsDeRue(b.addr, b.c), motsDeRue(rue ?? '', b.c)]
+  return o.length > 0 && o.every((m) => a.includes(m))
+}
+
 /** Au-delà, le point du lot n'est plus celui de l'objet : il a bougé depuis, ou le lot se trompe. */
 const ECART_MAX_KM = 0.05
 

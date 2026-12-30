@@ -43,6 +43,10 @@ accords, sans imposer sa revue (sa décision du 31/10, #209).
     `requetes.ts`, `sonde.ts`.
 - **`src/*.tsx`** : l'interface React.
   - `App` tient l'état.
+  - Les propositions de recherche (S810) : `usePropositions.ts` décide quoi
+    proposer et charge `core/propositions` à la demande ;
+    `PropositionsDepart.tsx`, chargé à part dès l'ouverture, l'affiche ;
+    `App` fait les gestes et tient la région `status`.
   - La liste et la fiche : `Liste`, `Contact`, `Horaires`, `YAller`,
     `Bieres`, `LienExterne` (tout lien sortant, S295), `EnFrancais` (les
     textes des fiches quand l'interface est en anglais, S295).
@@ -87,7 +91,7 @@ Ce qui part sur le réseau (vérifié par `tests/e2e/securite.spec.ts` et
   trouve rien, le fichier de toute la France, le même
   pour tous (`src/communesFrance.ts`) ;
 - **les liens sortants** que la personne touche (Y aller, signaler,
-  partager) : ils ne portent que la fiche.
+  partager, une note sur OpenStreetMap) : ils ne portent que la fiche.
 
 Rien d'autre. La politique de sécurité du contenu (`build/csp.ts`) ne
 permet aucun autre hôte.

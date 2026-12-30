@@ -8,11 +8,9 @@ import { flushSync } from 'react-dom'
 import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { ecranLarge, useCarnetEntreOnglets, useConnexion, useEcranLarge, useEnteteSortie, useHauteurBarre, useHauteurEcrans, useListeApresFiltre, useMinute } from './crochets'
 import { compterTypes, TYPES_BIERE, type TypeCherche } from './core/bieres'
-import { typeTape } from './core/styles-de-biere'
 import { CATEGORIES, ORDRE_CATEGORIES, RACCOURCIS_CATEGORIES, raccourciActif, seulementSurPlace, type Raccourci } from './core/categories'
 import { chargerSuite, FICHES_PREMIER_ECRAN } from './core/donnees'
-import type { LieuTape } from './core/tournures'
-import { communeExacte, communesConnues, DEPART_BRIGNAIS, libelleOrigine, origineDeCommune, origineDeCommuneFrance, libellePartirDe, pointDeDepart, sansDepart, type Origine } from './core/origine'
+import { communesConnues, DEPART_BRIGNAIS, libelleOrigine, origineDeCommune, origineDeCommuneFrance, libellePartirDe, pointDeDepart, sansDepart, type CommuneConnue, type Origine } from './core/origine'
 import { communeDuDepartement } from './communesFrance'
 import { aDesDonneesPersonnelles } from './core/persistance'
 import {
@@ -34,7 +32,6 @@ import {
   favorisCaches,
   favorisFermes,
   listeCourte,
-  normaliser,
   plusProche,
   videAussiSans,
   videParLeTexte,
@@ -54,7 +51,7 @@ import {
   type Quand,
 } from './core/recherche'
 import { texteDuCompte } from './core/compte'
-import { departementTape, libelleDepartement, departementDuLien } from './core/departements'
+import { libelleDepartement, departementDuLien } from './core/departements'
 import { filtresActifs, filtresTus, phraseCarnetCacheParOsm, phraseOuvertesAuMoment, resumeDesFiltres, unFiltreSeCache, type EtatFiltres } from './core/filtres'
 import { libelleVerification } from './core/fiche'
 import { DONNEES, NOUVEAUTES } from './core/nouveautes'
@@ -69,13 +66,13 @@ import { favorisSuivis, notesSuivies, visitesSuivies, type NomsDevenus } from '.
 import { ficheDuLien } from './core/partage'
 import { ecranDeLEtat, etatDEcran, etatDeFiche, etatDeVue, ficheDeLEtat, vueDeLEtat, gesteDEcran, gesteHistorique, type Ecran } from './core/retour'
 import { entreesDuCarnet } from './core/carnet'
-import { communeCommencePar, communeDeBrasseries, DEBUTS_VAGUES, nomExact, type CommuneFrance, type CommuneIndexee } from './core/communes'
-import { communesDeFrance } from './communesFrance'
 import { distanceKm, formaterDistance } from './core/distance'
 import { lienAjout } from './core/signalement'
 import type { Brasserie, Categorie } from './core/schema'
+import { compterVisites, phraseVisitesConnues } from './core/visite'
 import { CarteDifferee } from './CarteDifferee'
 import { FiltreType } from './FiltreType'
+import { FiltreVisites } from './FiltreVisites'
 import { Installer } from './Installer'
 import { MiseAJour } from './MiseAJour'
 import { LimiteDeChargement } from './LimiteDeChargement'
@@ -84,6 +81,7 @@ import { Liste } from './Liste'
 import { MesFavoris } from './MesFavoris'
 import { PointDeDepart } from './PointDeDepart'
 import { ChampOuQuoi } from './ChampOuQuoi'
+import { usePropositions } from './usePropositions'
 import { abonner, oublierLangue, useDemandeDeLangue, useLangue } from './langue'
 import { appliquerTheme } from './theme'
 import { oublierLesLieux } from './cacheTuiles'
@@ -136,8 +134,6 @@ const TESTID_MOMENT: Readonly<Record<Quand, string>> = {
 /** Les visites reçues d'un autre onglet, relues par les mêmes règles que le stockage. */
 
 type Couche = { brasseries: readonly Brasserie[]; extrait: string; devenus: NomsDevenus } | null
-
-const SANS_LIEU: LieuTape = { formes: [], departement: false, sur: false }
 
 export function App({
   stockage,
@@ -283,6 +279,8 @@ export function App({
     if (raccourci === undefined && departementLie === undefined) return
     window.history.replaceState(null, '', window.location.pathname + window.location.hash)
   }, [raccourci, departementLie])
+  // S415 (#384) : pas gardé d'une ouverture à l'autre, comme « Quand ? » : peu de fiches ont le champ.
+  const [seVisite, setSeVisite] = useState(false)
   const [favorisSeulement, setFavorisSeulement] = useState(ini.favorisSeulement || raccourci === 'favoris')
   // « Mes favoris » est une vue, pas un réglage : tant que la personne n'a
   // pas touché la case, ce qui est gardé reste son choix d'avant. Sans cela,
@@ -646,6 +644,7 @@ export function App({
   const fichesActives = useMemo(() => fichesEnActivite(fiches), [fiches])
   const nbParType = useMemo(() => compterTypes(fichesActives), [fichesActives])
   const nbRenseignees = useMemo(() => fichesActives.filter((b) => b.beers.length > 0).length, [fichesActives])
+  const nbVisitables = useMemo(() => compterVisites(fiches), [fiches])
   /** Les départements du fichier, pour dire où il s'arrête (revue globale S22). */
   const departements = useMemo(() => [...new Set(fiches.map((b) => b.d))].sort(), [fiches])
   const toutes = useMemo(() => [...fiches, ...osm.brasseries], [fiches, osm.brasseries])
@@ -668,11 +667,6 @@ export function App({
   const departement =
     departementChoisi !== undefined && parDepartement.has(departementChoisi) ? departementChoisi : undefined
   const [suggestion, setSuggestion] = useState<{ texte: string; n: number }>()
-  // S441 (Chloé) : le nom exact d'une seule commune des fiches se propose
-  // comme départ en un geste, sans passer par la liste des communes.
-  const communesDesFiches = useMemo(() => communesConnues(fiches), [fiches])
-  // « Lille 59 » aussi : le département tapé départage, même si aucune commune ne commence par ce texte.
-  const exacte = sansDep && normaliser(texte).length >= 3 ? communeExacte(communesDesFiches, texte) : undefined
   // Un départ choisi lève le département : le dernier geste dit où l'on
   // cherche (S507, #501). Gardé, il laissait une liste à 585 km sous
   // « Distance maximale depuis Lyon : 30 km ».
@@ -684,7 +678,7 @@ export function App({
     choisirOrigine(o)
     setAElargir(o.type === 'commune' ? o.cle : undefined)
   }
-  const partirDe = (c: NonNullable<typeof exacte>) => {
+  const partirDe = (c: CommuneConnue) => {
     const [nom = c.nom, dep = ''] = c.cle.split('|')
     setTexte('')
     // Tout de suite, depuis le milieu des fiches de la commune : la liste
@@ -699,32 +693,19 @@ export function App({
       setOrigine((o) => (o.type === 'commune' && o.cle === c.cle ? { ...o, point: { lat: trouvee[2], lon: trouvee[3] } } : o))
     })
   }
-  // Un nom de ville tapé dans la recherche de brasseries (S295, S437) :
-  // tant qu'aucun départ n'est choisi, et à partir de trois lettres.
-  const texteCompare = normaliser(texte)
-  const peutProposerUnDepart = sansDep && texteCompare.length >= 3
-  // « ipa » tapé seul mène au filtre par type (S721, #549).
-  const typeNomme = typeTape(texte)
-  // Pas sans départ : un type seul ramène à « Par où commencer ? », le filtre
-  // posé sans se voir. Ni pour un nom de commune (« Les Rousses », « Sours »).
-  const typePropose = typeNomme === type || sansDep || communeExacte(communesDesFiches, texte) !== undefined ? undefined : TYPES_BIERE.find((ty) => ty.type === typeNomme && (nbParType.get(ty.type) ?? 0) > 0)
-  // Les communes des brasseries cherchées, couche OpenStreetMap comprise :
-  // « Quimper » n'a pas de fiche vérifiée, Quimperlé a un point (#463).
-  const communeDUneBrasserie = peutProposerUnDepart && communeDeBrasseries(cherchees, texte, true)
-  // Une seule règle pour reconnaître une commune (#586) : « st etienne » aussi.
-  const villeConnue = texteCompare.length >= 3 && communeDeBrasseries(cherchees, texte)
   // Les filtres seuls (S771) : le menu des départements les lit aussi, sans
   // rejuger les horaires à chaque frappe.
   const filtres = useMemo<Filtres>(
     () => ({
       categories,
       ...(type === undefined ? {} : { type }),
+      ...(seVisite ? { seVisite } : {}),
       ...(favorisSeulement ? { seulement: ensembleFavoris } : {}),
       ...(exclure === undefined ? {} : { exclure }),
       ...(carnet === undefined ? {} : { carnet }),
       ...(moment === undefined ? {} : { moment }),
     }),
-    [categories, type, favorisSeulement, ensembleFavoris, exclure, carnet, moment],
+    [categories, type, seVisite, favorisSeulement, ensembleFavoris, exclure, carnet, moment],
   )
   const criteres = useMemo<Criteres>(
     () => ({ ...filtres, origine: depart, rayonKm, texte, ...(departement === undefined ? {} : { departement }) }),
@@ -752,44 +733,31 @@ export function App({
     () => (ficheSeule === undefined ? resultatsDesFiltres : [{ brasserie: ficheSeule, ...(depart === undefined ? {} : { distanceKm: distanceKm(depart, ficheSeule) }) }]),
     [ficheSeule, resultatsDesFiltres, depart],
   )
-  // Ce qui se propose quand rien n'est trouvé (S605, S622) : chargé à ce
-  // moment-là, et lu seulement alors ; sinon le même texte proposait un
-  // département ou non, selon ce qui avait été tapé avant.
-  const rienTrouve = resultats.length === 0 && texteCompare !== ''
-  const [propositions, setPropositions] = useState<typeof import('./core/propositions')>()
+  // Leur affichage (S810) : hors du premier écran, dont le budget est compté
+  // (`tests/e2e/poids.spec.ts`), et demandé dès l'ouverture pour être là à la
+  // première frappe. Raté (connexion), il se redemande à la frappe suivante ;
+  // la recherche, elle, marche sans lui.
+  const [affichage, setAffichage] = useState<typeof import('./PropositionsDepart')>()
   useEffect(() => {
-    // Une région (S773) se propose aussi quand son nom trouve quelque chose :
-    // les brasseries de Bain-de-Bretagne ne sont pas celles de la Bretagne.
-    if ((!rienTrouve && texteCompare.length < 3) || propositions !== undefined) return
-    // Sans réseau ni copie : rien ne se propose, la recherche reste telle quelle.
-    import('./core/propositions').then(setPropositions, () => undefined)
-  }, [rienTrouve, texteCompare, propositions])
-  // « Blonde Lyon » (S764) : le style se lit à part, et le reste nomme le lieu.
-  const styleLieu = useMemo(() => (rienTrouve ? propositions?.styleEtLieu(texte) : undefined), [rienTrouve, propositions, texte])
-  const typeDuLieu = TYPES_BIERE.find((ty) => ty.type === styleLieu?.type)
-  const lieu = useMemo(() => (rienTrouve ? (styleLieu?.lieu ?? propositions?.lieuTape(texte)) : undefined) ?? SANS_LIEU, [rienTrouve, propositions, styleLieu, texte])
-  // « Bretagne », « ipa en Bretagne » (S773, #578) : ses départements.
-  // Avant toutes les fiches, un style sans résultat ne se juge pas : le geste
-  // l'aurait perdu sans un mot (code review).
-  const region = useMemo(() => {
-    const r = propositions?.regionAProposer(texte, cherchees, filtres)
-    return r?.styleTape === true && r.style === undefined && suite.etat === 'attente' ? undefined : r
-  }, [propositions, texte, cherchees, filtres, suite.etat])
-  // Le département que la recherche nomme, s'il n'est pas déjà choisi (S462).
-  // « brasseries Ardèche », « dans le Morbihan » aussi (S622).
-  const departementNomme = [texte, ...(lieu.departement ? lieu.formes : [])]
-    .map((l) => departementTape(l, parDepartement.keys()))
-    .find((d) => d !== undefined)
-  // Le style n'est annoncé que si le geste en montre ; sinon le lieu seul, et
-  // le type posé avant tombe : il viderait la liste sans un mot (S764).
-  // Avant toutes les fiches, rien ne se juge encore : le style se garde, et se
-  // juge à leur arrivée (`typeAJuger`) ; il se perdait sans un mot (S802).
-  const typeDuDepartement =
-    typeDuLieu !== undefined && departementNomme !== undefined && (suite.etat === 'attente' || rechercher(cherchees, { ...criteres, texte: '', departement: departementNomme, type: typeDuLieu.type }).length > 0) ? typeDuLieu : undefined
-  const departementCherche = departementNomme === departement && typeDuDepartement === undefined ? undefined : departementNomme
-  // Le département déjà choisi, retapé : son nom ne trouve aucune brasserie,
-  // et le compte accusait les filtres (revues adverse et Marie, S462).
-  const departementRetape = departementNomme !== undefined && departementNomme === departement && departementCherche === undefined ? departementNomme : undefined
+    if (affichage === undefined) import('./PropositionsDepart').then(setAffichage, () => undefined)
+  }, [affichage, texte])
+  // Ce que la recherche propose sous le champ (S810) : `usePropositions.ts`.
+  const propositions = usePropositions({
+    texte,
+    type,
+    sansDep,
+    fiches,
+    nbParType,
+    cherchees,
+    filtres,
+    criteres,
+    departement,
+    parDepartement,
+    resultats,
+    fichesEnAttente: suite.etat === 'attente',
+    coucheEnAttente: osm.etat === 'attente',
+  })
+  const { villeConnue, rienTrouve, region, departementCherche, partoutEnFrance, communesProposees } = propositions
   /**
    * Aller à un département tapé. Le type qui n'y montre rien tombe, et
    * l'écran le dit : il menait à une liste vide (S764, puis #577 pour le
@@ -880,118 +848,10 @@ export function App({
     )
       window.history.back()
   }, [selectionSortie])
-  // Liste vide : le texte est peut-être une ville sans aucune brasserie
-  // (« Vannes »). Le fichier des communes de France, le même pour tous et
-  // gardé d'avance par le service worker, n'est lu que dans ce cas : une
-  // brasserie trouvée ne le fait pas demander (S437). Une brasserie cachée
-  // par un filtre, si : la liste est vide. Laissé ainsi (S502, #483) : le
-  // texte peut aussi être une ville, et le service worker garde le fichier.
-  // Tant que les fiches ou la couche arrivent, la liste n'est pas encore
-  // « vide » : un nom de brasserie d'une autre région faisait lire le
-  // fichier sur une connexion lente (revue adverse S437).
-  // Une faute de frappe (S605, #465) : le texte le plus proche qui mène à une
-  // brasserie, filtres compris : proposer un nom que la liste ne montrerait
-  // pas ne sert à rien (revue adverse).
-  const candidatProche = useMemo(() => {
-    if (propositions === undefined || resultats.length > 0 || suite.etat === 'attente' || osm.etat === 'attente') return undefined
-    if (departementNomme !== undefined || region !== undefined || !videParLeTexte(cherchees, criteres)) return undefined
-    const lieu = criteres.departement === undefined ? cherchees : cherchees.filter((b) => b.d === criteres.departement)
-    const corrige = propositions.texteProche(lieu, texte)
-    return corrige !== undefined && rechercher(cherchees, { ...criteres, texte: corrige }).length > 0 ? corrige : undefined
-  }, [propositions, resultats, suite.etat, osm.etat, cherchees, criteres, texte, departementNomme, region])
-  const chercherEnFrance =
-    peutProposerUnDepart &&
-    !communeDUneBrasserie &&
-    resultats.length === 0 &&
-    suite.etat !== 'attente' &&
-    osm.etat !== 'attente'
-  // « près de Lyon » ou « Quimpr » (S622) : des communes à proposer. Avec un
-  // départ choisi aussi : la liste est vide, et rien d'autre n'aide.
-  const partoutEnFrance = useMemo(() => {
-    const c = { ...criteres }
-    delete c.departement
-    return c
-  }, [criteres])
-  const texteIntrouvable = useMemo(() => rienTrouve && videParLeTexte(cherchees, partoutEnFrance), [rienTrouve, cherchees, partoutEnFrance])
-  const chercherUnLieu =
-    rienTrouve &&
-    region === undefined &&
-    // « Ipa Vienne » : la ville et le département, aucun n'est deviné (S764).
-    (departementNomme === undefined || typeDuLieu !== undefined) &&
-    (lieu.formes.length > 0 || texteCompare.length >= 5) &&
-    // Un nom de brasserie juste, caché par un filtre ou hors du département
-    // choisi, n'est pas une ville mal écrite (relecture adverse S622).
-    texteIntrouvable &&
-    suite.etat !== 'attente' &&
-    osm.etat !== 'attente'
-  const [communesFrance, setCommunesFrance] = useState<readonly CommuneIndexee[]>()
-  // Le texte validé par Entrée, ou la touche « Rechercher » du clavier (S727).
-  const [texteValide, setTexteValide] = useState<string>()
-  const villeValidee = peutProposerUnDepart && texteValide === texte && resultats.length > 0
-  useEffect(() => {
-    if ((!chercherEnFrance && !chercherUnLieu && !villeValidee && candidatProche === undefined) || communesFrance !== undefined) return
-    let attendu = true
-    communesDeFrance().then(
-      (index) => {
-        if (attendu) setCommunesFrance(index)
-      },
-      // Sans réseau ni copie : pas de proposition, la recherche reste telle quelle.
-      () => undefined,
-    )
-    return () => {
-      attendu = false
-    }
-  }, [chercherEnFrance, chercherUnLieu, villeValidee, candidatProche, communesFrance])
-  const communeDeFrance = useMemo(
-    () => chercherEnFrance && communesFrance !== undefined && communeCommencePar(communesFrance, texte),
-    [chercherEnFrance, communesFrance, texte],
-  )
-  // « bar » ou « pub » nomment un lieu où boire, pas une ville (S720, #478) ;
-  // « mont », « saint » ou « ville » commencent trop de noms, et un style
-  // (« sour ») n'est une ville qu'écrit comme elle (« Les Rousses ») (S727).
-  // Présentation seulement ; « Bar-le-Duc » tapé en entier se propose toujours.
-  const motCommun =
-    ['bar', 'pub'].includes(texteCompare) ||
-    DEBUTS_VAGUES.has(texteCompare) ||
-    (typeNomme !== undefined && !villeConnue)
-  const communeTapee = !motCommun && (communeDUneBrasserie || communeDeFrance)
-  // « Calais » n'est pas « palais » mal tapé : un texte qui commence le nom
-  // d'une commune de France n'est jamais corrigé. Sans le fichier des
-  // communes, rien ne se propose (revue adverse S605).
-  // « Laval » rend Saint-Germain-Laval : la liste n'est pas vide, et le fichier
-  // des communes n'est pas lu. À la touche Entrée, il l'est (S727, #478) ; à
-  // chaque nom de brasserie tapé, il resterait 1,2 Mo pour rien (S437).
-  const nommable = villeValidee && !motCommun && !communeDUneBrasserie && exacte === undefined
-  const communesNommees = useMemo(
-    () => (nommable && communesFrance !== undefined ? communesFrance.map((c) => c.commune).filter((c) => nomExact(c, texte)).slice(0, 3) : []),
-    [nommable, communesFrance, texte],
-  )
-  const communesProposees = useMemo(
-    () => (chercherUnLieu && communesFrance !== undefined && propositions !== undefined ? propositions.communesAProposer(communesFrance, texte, departementNomme === undefined ? lieu : { ...lieu, sur: false }) : communesNommees)
-        // Partir de là doit montrer quelque chose, filtres compris (S605, CA2) :
-        // sans brasserie à portée du curseur, pas de proposition ; au-delà du
-        // rayon choisi, `partirDeLa` l'élargit jusqu'à la plus proche.
-        .flatMap((commune: CommuneFrance) => {
-          const depuis: Criteres = { ...partoutEnFrance, texte: '', origine: { lat: commune[2], lon: commune[3] }, rayonKm: RAYON.max }
-          const rayonAvec = (c: Criteres) => rayonPourInclure(Math.min(...rechercher(cherchees, c).map((r) => r.distanceKm ?? Infinity)))
-          // Le style tapé, s'il s'en trouve à portée ; sinon le lieu seul (S764).
-          const avecStyle = typeDuLieu === undefined ? undefined : rayonAvec({ ...depuis, type: typeDuLieu.type })
-          if (avecStyle !== undefined) return [{ commune, style: typeDuLieu }]
-          if (typeDuLieu !== undefined) delete depuis.type
-          return rayonAvec(depuis) === undefined ? [] : [{ commune, style: undefined }]
-        }),
-    [chercherUnLieu, communesFrance, propositions, texte, lieu, typeDuLieu, departementNomme, communesNommees, cherchees, partoutEnFrance],
-  )
-  // « proche Lyon » n'est pas « roche Lyon » mal tapé (Marie, S622).
-  const lieuTrouve = (lieu.sur || typeDuLieu !== undefined) && communesProposees.length > 0
-  const proche =
-    !lieuTrouve && candidatProche !== undefined && !communeTapee && exacte === undefined && communesFrance !== undefined && !communeCommencePar(communesFrance, texte)
-      ? candidatProche
-      : undefined
   // Pas `criteres` en entier : marquer une visite change `exclure`, mettre
   // en favori change `seulement`, et l'annonce de ce geste s'effaçait aussitôt.
   // Une commune par sa clé : son point se précise après le geste (S441, S783).
-  const signatureCriteres = JSON.stringify([origine.type === 'commune' ? origine.cle : origine, rayonKm, texte, categories, type, favorisSeulement, pasVisitees, carnetSeulement, departement, quand, avecOsm, vueDuCarnet?.nom])
+  const signatureCriteres = JSON.stringify([origine.type === 'commune' ? origine.cle : origine, rayonKm, texte, categories, type, seVisite, favorisSeulement, pasVisitees, carnetSeulement, departement, quand, avecOsm, vueDuCarnet?.nom])
   // Ajusté au rendu (motif React « état dérivé »), une seule fois par geste.
   if (annonce.aFiger === true) setAnnonceCompte({ ...annonce, aFiger: false, criteres: signatureCriteres })
   const annonceVisible = annonce.criteres === undefined || annonce.criteres === signatureCriteres
@@ -1208,6 +1068,7 @@ export function App({
   }, [telephone, accueil, ecran, nomEnVue, langue])
   const etatFiltres: EtatFiltres = {
     categories,
+    seVisite,
     favorisSeulement,
     sansOsm: osm.etat === 'pret' && !avecOsm,
     pasVisitees,
@@ -1241,6 +1102,7 @@ export function App({
     const d = PREFERENCES_DEFAUT
     setCategories(d.categories)
     setType(d.type)
+    setSeVisite(false)
     setFavorisSeulement(d.favorisSeulement)
     // Sinon la vue « Mes favoris » réécrivait sa valeur de départ par-dessus l'effacement (A13).
     setFavorisParRaccourci(false)
@@ -1725,7 +1587,7 @@ export function App({
           villeConnue={villeConnue}
           departements={codesDepartements}
           departementChoisi={departement}
-          onValider={setTexteValide}
+          onValider={propositions.setTexteValide}
           demande={suggestion?.n}
           bouton={boutonAutour}
           onCommune={(c) => {
@@ -1748,10 +1610,6 @@ export function App({
           }}
           apres={(montre) => (
         <>
-        {/* « Lyon » tapé ici gardait Brignais comme départ, un nom que la
-            personne ne connaît pas (S295, Marie). Si le texte commence le
-            nom d'une commune, on propose d'en partir (S437) ; le choix exact
-            se fait dans la liste des communes. */}
         {/* La région existe avant la proposition : elle arrive après la
             lecture du fichier, donc après « Aucune brasserie ne
             correspond », et un lecteur d'écran ne l'apprenait pas (revue
@@ -1762,159 +1620,35 @@ export function App({
               {annonce.texte}
             </p>
           )}
-          {/* S462 (#478) : « Ardèche » ou « 56 » ne donnaient que « Aucune
-              brasserie ne correspond », le filtre étant replié plus bas. */}
-          {departementCherche !== undefined && !(montre.has('departement') && typeDuDepartement === undefined) && (
-            <div className="champ-aide" data-testid="departement-tape">
-              <div className="depart-actions">
-                {/* Un seul bouton plein : quand le texte est aussi une commune
-                    (« Paris », « Vienne »), « Partir de… » le garde. */}
-                <button
-                  type="button"
-                  className={exacte === undefined ? 'bouton-principal' : undefined}
-                  onClick={() => {
-                    allerAuDepartement(departementCherche, typeDuLieu === undefined ? type : typeDuDepartement?.type)
-                  }}
-                  data-testid="voir-departement"
-                >
-                  {typeDuDepartement !== undefined && `${t(typeDuDepartement.libelle)} · `}
-                  {t('Voir le département {dep}', { dep: libelleDepartement(departementCherche) })}
-                </button>
-              </div>
-            </div>
+          {affichage !== undefined && (
+            <affichage.PropositionsDepart
+              propositions={propositions}
+              texte={texte}
+              type={type}
+              montre={montre}
+              onDepartement={allerAuDepartement}
+              onType={(ty) => {
+                setType(ty)
+                setTexte('')
+                focusApresGeste(recherche.current)
+              }}
+              onCommune={(o, ty) => {
+                setTexte('')
+                partirDeLa(o)
+                setType(ty)
+                focusApresGeste(recherche.current)
+              }}
+              onCommuneExacte={partirDe}
+              onChoisirCommune={(nom) => {
+                setTexte(nom)
+                setSuggestion((avant) => ({ texte: nom, n: (avant?.n ?? 0) + 1 }))
+              }}
+              onTexte={(nouveau) => {
+                setTexte(nouveau)
+                focusApresGeste(recherche.current)
+              }}
+            />
           )}
-          {region !== undefined && (region.styleTape || !montre.has('departement')) && (
-            <div className="champ-aide" data-testid="region-tapee">
-              <p>
-                {region.style !== undefined && `${t(TYPES_BIERE.find((ty) => ty.type === region.style)?.libelle ?? '')} · `}
-                {t('Voir un département de cette région :')}
-              </p>
-              <div className="depart-actions">
-                {region.codes.map((code) => (
-                  <button
-                    key={code}
-                    type="button"
-                    onClick={() => {
-                      allerAuDepartement(code, region.styleTape ? region.style : type)
-                    }}
-                  >
-                    {libelleDepartement(code)}
-                  </button>
-                ))}
-              </div>
-            </div>
-          )}
-          {typePropose !== undefined && (
-            <div className="champ-aide" data-testid="type-tape">
-              <div className="depart-actions">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setType(typePropose.type)
-                    setTexte('')
-                    focusApresGeste(recherche.current)
-                  }}
-                >
-                  {t('Filtrer par type : {type}', { type: t(typePropose.libelle) })}
-                </button>
-              </div>
-            </div>
-          )}
-          {communesProposees.length > 0 && proche === undefined && (
-            <div className="champ-aide" data-testid="communes-proposees">
-              <div className="depart-actions">
-                {communesProposees.map(({ commune, style }) => {
-                  const o = origineDeCommuneFrance(commune)
-                  return (
-                    <button
-                      key={o.cle}
-                      type="button"
-                      className={communesProposees.length === 1 && departementCherche === undefined ? 'bouton-principal' : undefined}
-                      onClick={() => {
-                        setTexte('')
-                        partirDeLa(o)
-                        if (typeDuLieu !== undefined) setType(style?.type)
-                        focusApresGeste(recherche.current)
-                      }}
-                    >
-                      {style !== undefined && `${t(style.libelle)} · `}
-                      {libellePartirDe(o)}
-                    </button>
-                  )
-                })}
-              </div>
-            </div>
-          )}
-          {proche !== undefined && (
-            <div className="champ-aide">
-              <div className="depart-actions">
-                <button
-                  type="button"
-                  className="bouton-principal"
-                  onClick={() => {
-                    setTexte(proche)
-                    focusApresGeste(recherche.current)
-                  }}
-                  data-testid="texte-proche"
-                >
-                  {t('Chercher « {texte} »', { texte: proche })}
-                </button>
-              </div>
-            </div>
-          )}
-          {departementRetape !== undefined && (
-            <div className="champ-aide" data-testid="departement-retape">
-              <p>{t('Vous voyez déjà le département {dep}.', { dep: libelleDepartement(departementRetape) })}</p>
-              <div className="depart-actions">
-                <button
-                  type="button"
-                  className="bouton-principal"
-                  onClick={() => {
-                    setTexte('')
-                    focusApresGeste(recherche.current)
-                  }}
-                  data-testid="departement-retape-effacer"
-                >
-                  {t('Effacer la recherche')}
-                </button>
-              </div>
-            </div>
-          )}
-          {!montre.has('commune') && (communeTapee || exacte !== undefined) && (
-          <div className="champ-aide" data-testid="compter-depuis">
-            {/* Montré sans départ seulement (`peutProposerUnDepart`) : avant
-                S488, la phrase nommait Brignais, que personne n'avait choisi. */}
-            <p>{t('Aucun point de départ n’est choisi : les brasseries sont rangées par nom, sans distance.')}</p>
-            <div className="depart-actions">
-              {exacte !== undefined && (
-                <button
-                  type="button"
-                  className="bouton-principal"
-                  onClick={() => {
-                    partirDe(exacte)
-                  }}
-                  data-testid="partir-de"
-                >
-                  {libellePartirDe(origineDeCommune(exacte))}
-                </button>
-              )}
-              {/* Gardé à côté : une autre commune de France peut porter ce nom (revue adverse S441). */}
-              <button
-                type="button"
-                onClick={() => {
-                  // Le nom seul : « st etienne 42 » ne cherchait que dans la Loire (S802).
-                  const nom = exacte?.nom ?? texte.trim()
-                  setTexte(nom)
-                  setSuggestion((avant) => ({ texte: nom, n: (avant?.n ?? 0) + 1 }))
-                }}
-              >
-                {exacte === undefined
-                  ? t('Compter depuis « {commune} »', { commune: texte.trim() })
-                  : t('Une autre commune nommée « {commune} »', { commune: exacte.nom })}
-              </button>
-            </div>
-          </div>
-        )}
         </div>
         </>
           )}
@@ -2199,6 +1933,8 @@ export function App({
               onChange={setType}
             />
 
+            <FiltreVisites {...nbVisitables} total={fiches.length} valeur={seVisite} onChange={setSeVisite} />
+
             {mesFavoris}
           </div>
         </details>
@@ -2327,6 +2063,7 @@ export function App({
           })}
         </p>
       )}
+      {seVisite && ficheSeule === undefined && !surLeCarnet && <p className="champ-aide" data-testid="visites-actif">{phraseVisitesConnues(nbVisitables.renseignees, fiches.length)}</p>}
       {/* Des avis sur la liste : sur « Mon carnet », ils passaient avant son titre (#525). */}
       {caches.length > 0 && ficheSeule === undefined && !surLeCarnet && (
         <p className="champ-aide" data-testid="favoris-caches">
@@ -2484,7 +2221,7 @@ export function App({
             reponseAilleurs ? 'ailleurs' : videParTexte,
             accueilSeul,
             filtresActifs({ ...etatFiltres, favorisSeulement: false }).length > 0,
-            (region !== undefined || departementCherche !== undefined) && communesProposees.length === 0,
+            affichage !== undefined && (region !== undefined || departementCherche !== undefined) && communesProposees.length === 0,
           )}
           {/* Le moment choisi (S487) : combien s'annoncent ouvertes, parmi celles qui restent. */}
           {quand !== 'tout' && resultats.length > 0 && <span data-testid="compte-moment">, {phraseOuvertesAuMoment(auMoment.ouvertes, quand, { aConfirmer: auMoment.aConfirmer, accueilSeul })}</span>}

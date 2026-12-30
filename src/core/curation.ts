@@ -1,5 +1,5 @@
 import { fermetureDatee } from './fermetures'
-import { estUnObjetOsm } from './position-osm'
+import { estUnObjetOsm, urlObjetOsm } from './position-osm'
 import { normaliser } from './recherche'
 import { z } from './zod'
 import { CATEGORIES, ORDRE_CATEGORIES } from './categories'
@@ -73,6 +73,10 @@ const changementsSchema = brasserieObjetSchema
   // L'`id` (S492) se donne seul : glissé dans une autre proposition, il
   // passerait sous les sources et l'extrait d'une autre affirmation.
   .refine((c) => c.id === undefined || Object.keys(c).length === 1, { error: 'un identifiant se propose seul' })
+  // De même pour ceux d'OpenStreetMap et de Wikidata (S412) : l'objet en est la seule preuve.
+  .refine((c) => (c.osm === undefined && c.wikidata === undefined) || (c.osm !== undefined && Object.keys(c).every((k) => k === 'osm' || k === 'wikidata')), {
+    error: '« osm » se propose seul, ou avec le « wikidata » que l’objet porte',
+  })
 
 export const propositionSchema = z
   .object({
@@ -124,13 +128,15 @@ export const ajoutSchema = z
   })
   // L'`id` n'est pas une affirmation du vérificateur (S492) : il se calcule à l'entrée.
   .refine((a) => a.fiche.id === undefined, { error: 'une fiche nouvelle ne porte pas d’identifiant : il lui est donné à son entrée dans data/' })
+  // Ils ont leur lot, que `controler` relit sur l'objet (S412, `outils/identifiants-osm.ts`).
+  .refine((a) => a.fiche.osm === undefined && a.fiche.wikidata === undefined, { error: '« osm » et « wikidata » se donnent par leur propre lot, pas dans une fiche nouvelle' })
   // Le centre IGN cite sa requête de commune, comme pour une proposition (S269).
   .refine((a) => a.fiche.coordPrecision !== 'centre' || a.sources.some(estUneRequeteDeCommune), {
     error: 'une fiche nouvelle au centre IGN cite une requête de commune au géocodeur (type=municipality)',
   })
   // Même règle que pour une proposition (S261) : le contact cite une page lue, ce jour-là.
   .superRefine((a, ctx) => {
-    for (const message of blocsMalPrisDesSources(blocsDates(a.fiche.contact, a.fiche.horaires, a.fiche.acces, a.fiche.cuisine), a.sources, a.verifieLe)) {
+    for (const message of blocsMalPrisDesSources(blocsDates(a.fiche), a.sources, a.verifieLe)) {
       ctx.addIssue({ code: 'custom', message })
     }
   })
@@ -155,7 +161,7 @@ export function estUneRequeteDeCommune(url: string): boolean {
 function preuvesCoherentes(p: Proposition): string[] {
   const erreurs: string[] = []
   const lues = new Set(p.sources)
-  const { src, contact, horaires, acces, cuisine } = p.changements
+  const { src } = p.changements
     if (src !== undefined && src !== '' && !lues.has(src)) erreurs.push('src n’est pas une des sources lues')
   // Une position « à l'adresse » vient du géocodeur de l'IGN (S52) : sa
   // requête est une des sources, pour que la position se rejoue.
@@ -170,14 +176,18 @@ function preuvesCoherentes(p: Proposition): string[] {
   if (p.changements.coordPrecision === 'osm' && !(p.sources.length === 1 && p.sources.every(estUnObjetOsm))) {
     erreurs.push('une position « osm » a pour seule source son objet sur l’API d’OpenStreetMap (urlObjetOsm)')
   }
-  erreurs.push(...blocsMalPrisDesSources(blocsDates(contact, horaires, acces, cuisine), p.sources, p.verifieLe))
+  const { osm } = p.changements
+  if (osm !== undefined && p.sources.join() !== urlObjetOsm(osm)) erreurs.push('« osm » a pour seule source son objet sur l’API d’OpenStreetMap (urlObjetOsm)')
+  erreurs.push(...blocsMalPrisDesSources(blocsDates(p.changements), p.sources, p.verifieLe))
   return erreurs
 }
 
 type BlocDate = { source: string; verifieLe: string }
 
-function blocsDates(contact: BlocDate | undefined, horaires: readonly BlocDate[] | undefined, acces: BlocDate | undefined, cuisine: BlocDate | undefined): { nom: string; b: BlocDate }[] {
-  return [...(contact === undefined ? [] : [{ nom: 'contact', b: contact }]), ...(horaires ?? []).map((b, i) => ({ nom: `horaires.${String(i)}`, b })), ...(acces === undefined ? [] : [{ nom: 'acces', b: acces }]), ...(cuisine === undefined ? [] : [{ nom: 'cuisine', b: cuisine }])]
+const BLOCS_SEULS = ['contact', 'acces', 'cuisine', 'visite'] as const
+
+function blocsDates(o: { [cle in (typeof BLOCS_SEULS)[number]]?: BlocDate | undefined } & { horaires?: readonly BlocDate[] | undefined }): { nom: string; b: BlocDate }[] {
+  return [...BLOCS_SEULS.flatMap((nom) => (o[nom] === undefined ? [] : [{ nom, b: o[nom] }])), ...(o.horaires ?? []).map((b, i) => ({ nom: `horaires.${String(i)}`, b }))]
 }
 
 /**
@@ -208,6 +218,13 @@ export const retraitSchema = z
     // été cherché (revue adverse S298).
     sources: z.array(lienSchema).min(1),
     verifieLe: z.iso.date(),
+    /**
+     * Le nom de la fiche qu'elle devient (S811, #192) : une fiche du fichier
+     * qui la réunit, ou une fiche nouvelle du même lot qui la renomme. Le
+     * carnet et les liens suivent (`noms-de-data.ts`). Absent : personne ne
+     * la remplace.
+     */
+    devient: z.string().min(1).optional(),
   })
   .strict()
 
@@ -227,7 +244,7 @@ export const lotSchema = z
     retraits: z.array(retraitSchema).optional(),
   })
   .strict()
-  .refine((l) => l.revues === undefined || l.propositions.every((p) => donneUnIdentifiant(p) || l.revues?.includes(p.n)), {
+  .refine((l) => l.revues === undefined || l.propositions.every((p) => sansRelecture(p) || l.revues?.includes(p.n)), {
     error: 'chaque fiche proposée figure dans « revues »',
   })
 
@@ -242,9 +259,12 @@ export function donneUnIdentifiant(p: { changements: { id?: string | undefined }
   return p.changements.id !== undefined
 }
 
-/** Les fiches qu'un lot a revues : son champ `revues`, ou à défaut ses propositions, hors celles qui ne donnent qu'un `id`. */
+/** Ni un `id`, ni un objet OpenStreetMap (S412) ne disent que quelqu'un a relu la fiche. */
+const sansRelecture = (p: { changements: { id?: string | undefined; osm?: string | undefined } }): boolean => donneUnIdentifiant(p) || p.changements.osm !== undefined
+
+/** Les fiches qu'un lot a revues : son champ `revues`, ou à défaut ses propositions, hors celles qui ne donnent qu'un identifiant. */
 export function revuesDuLot(lot: Pick<Lot, 'propositions' | 'revues'>): string[] {
-  return lot.revues ?? lot.propositions.filter((p) => !donneUnIdentifiant(p)).map((p) => p.n)
+  return lot.revues ?? lot.propositions.filter((p) => !sansRelecture(p)).map((p) => p.n)
 }
 
 /**
@@ -294,7 +314,7 @@ export function lireLot(
  * Revue métier S11 : un téléphone ajouté faisait lire « vérifiée le 16/10 »
  * sur une catégorie que personne n'avait revue.
  */
-const DATES_PROPRES = new Set(['contact', 'horaires', 'acces', 'cuisine', 'lat', 'lon', 'coordPrecision', 'id'])
+const DATES_PROPRES = new Set(['contact', 'horaires', 'acces', 'cuisine', 'visite', 'osm', 'wikidata', 'lat', 'lon', 'coordPrecision', 'id'])
 
 /**
  * Le fichier qui résulterait des propositions acceptées (numérotées à partir
@@ -353,6 +373,20 @@ export function appliquerLot(
     else if (parNom.has(r.n) || retires.has(r.n) || nomsAjoutes.has(r.n)) erreurs.push(`proposition ${String(numero)} : « ${r.n} » est déjà visée par une autre acceptée`)
     else retires.add(r.n)
   })
+  // S811 : une fiche qui devient une autre. L'une sans l'autre ferait un
+  // doublon, ou un carnet qui ne mène nulle part.
+  const remplacees = new Map<string, string>()
+  ;(lot.retraits ?? []).forEach((r, i) => {
+    if (r.devient === undefined) return
+    const numero = lot.propositions.length + ajouts.length + i + 1
+    const deja = brasseries.some((b) => b.n === r.devient)
+    if (!acceptees.has(numero)) {
+      const k = lot.propositions.length + ajouts.findIndex((a) => a.fiche.n === r.devient) + 1
+      if (!deja && nomsAjoutes.has(r.devient)) erreurs.push(`proposition ${String(k)} (${r.devient}) : remplace « ${r.n} » ; accepter aussi le retrait n° ${String(numero)}`)
+    } else if (!nomsAjoutes.has(r.devient) && (!deja || retires.has(r.devient))) {
+      erreurs.push(`proposition ${String(numero)} : « ${r.n} » deviendrait « ${r.devient} », qui n’est pas une fiche`)
+    } else if (!deja && !remplacees.has(r.devient)) remplacees.set(r.devient, r.n)
+  })
   // Un nom sans lettre ni chiffre ne donnerait que « 69-lyon » pour `id`
   // (revue adverse S492) : la fiche est refusée, nommée.
   ajouts.forEach((a, i) => {
@@ -381,7 +415,9 @@ export function appliquerLot(
     .map((a) => {
       const fiche = { ...a.fiche, verifieLe: a.verifieLe }
       if (!avecIdentifiants) return fiche
-      const id = identifiantDeFiche(fiche, pris)
+      // Une fiche renommée garde le sien, et l'adresse de sa page (S811).
+      const ancien = remplacees.get(fiche.n)
+      const id = brasseries.find((b) => b.n === ancien)?.id ?? identifiantDeFiche(fiche, pris)
       pris.add(id)
       return { id, ...fiche }
     })
@@ -529,6 +565,7 @@ export function diffLisible(
         `### ${String(numero)}. RETRAIT : ${r.n}${fiche === undefined ? ' — aucune fiche de ce nom dans les données' : ` (${fiche.c})`}`,
         '',
         `- raison : ${r.raison}`,
+        `- favoris, visites, notes et liens partagés : ${r.devient === undefined ? 'ne mènent plus à aucune fiche' : `suivent « ${r.devient} »`}`,
         '',
         `Recherches (le ${r.verifieLe}) : ${r.sources.length > 0 ? r.sources.join(' ; ') : '(aucune)'}`,
       ].join('\n'),
@@ -685,6 +722,18 @@ export function contactSurLaPage(
   return { absents, parLaPageMeme }
 }
 
+/** Les balises qui finissent la ligne que la page affiche ; les autres (`<b>`, `<sup>`, `<span>`…) la continuent. */
+const FIN_DE_LIGNE =
+  /<\/?(?:address|article|aside|blockquote|br|dd|div|dl|dt|figcaption|figure|footer|form|h[1-6]|header|hr|li|main|nav|ol|option|p|pre|section|table|tbody|td|tfoot|th|thead|tr|ul)(?![\w-])[^>]*>/gi
+
+/**
+ * Le texte d'une page, une ligne par ligne affichée (S812). Un retour à la
+ * ligne du code source n'est qu'une espace, comme dans un navigateur.
+ */
+function lignesDeLaPage(page: string): string {
+  return page.replace(/\s+/g, ' ').replace(FIN_DE_LIGNE, '\n').replace(/<[^>]*>/g, ' ').replace(/&nbsp;/g, ' ')
+}
+
 const JOURS_DE_LA_SEMAINE = ['lun', 'mar', 'mer', 'jeu', 'ven', 'sam', 'dim'] as const
 
 /** Une heure « 14:30 » telle qu'une page l'écrit : « 14h30 », « 14:30 », « 14 h 30 » ; « 14h » ou « 14h00 » pour l'heure pleine ; « minuit », « midi ». */
@@ -700,8 +749,11 @@ function heureSurLaPage(heure: string, texte: string): boolean {
   // minutes (S297, Estran) ; « 19h 00 30 » reste refusé (revue adverse S297).
   // « 14:00 19:00 » : une heure qui suit, en tableau, n'est pas des minutes (S346).
   const telephone = '\\s*0\\d(?:[\\s.]?\\d{2}){4}(?!\\d)'
+  // « 18h », puis l'adresse à la ligne suivante, « 33, rue… » : les minutes
+  // sont sur la ligne de leur heure (S812, Dauphiné).
+  const espaces = '[^\\S\\n]*'
   const minutes =
-    mm === '00' ? `(?:\\s*00)?(?:(?!\\s*[0-5]\\d(?!\\d))|(?=\\s+\\d{1,2}:\\d{2})|(?=${telephone}))` : `\\s*${mm}(?!\\d)`
+    mm === '00' ? `(?:${espaces}00)?(?:(?!${espaces}[0-5]\\d(?!\\d))|(?=\\s+\\d{1,2}:\\d{2})|(?=${telephone}))` : `${espaces}${mm}(?!\\d)`
   const ecrite = new RegExp(`(?<!\\d)0?${h}\\s*${separateur}${minutes}`, 'i')
   // « midi », « minuit » en mots isolés : « Midi-Pyrénées » n'est pas midi.
   const enMots = (heure === '00:00' && /(?<!\p{L})minuit(?![\p{L}-])/iu.test(texte)) || (heure === '12:00' && /(?<!\p{L})midi(?![\p{L}-])/iu.test(texte))
@@ -735,13 +787,14 @@ function heuresAnglaises(texte: string): string {
  * Les heures d'un bloc d'horaires que sa page ne montre pas (S262), sous la
  * forme « ven 22:00 ». Contrôle de présence, pas de sens : il attrape une
  * heure inventée ou mal recopiée, pas un jour interverti. Un jour fermé ou
- * « heures non précisées » ne demande rien.
+ * « heures non précisées » ne demande rien. `page` garde ses balises : elles
+ * disent où finit une ligne.
  */
 export function horairesSurLaPage(bloc: Readonly<Record<string, unknown>>, page: string, autres: readonly Readonly<Record<string, unknown>>[] = []): string[] {
   // « 17-22 h », « de 17 à 22h » : la première heure de la plage prend le
   // « h » de la seconde. Seulement à partir de 6 h : en dessous, c'est une
   // durée (« visite 2-3 h »), pas une heure d'ouverture (revue adverse S262).
-  const texte = heuresAnglaises(page.replace(/<[^>]*>/g, ' ').replace(/&nbsp;/g, ' '))
+  const texte = heuresAnglaises(lignesDeLaPage(page))
     .replace(/(?<!\d)(\d{1,2})(\s*(?:[-–]|à)\s*\d{1,2}\s*h(?![a-zà-ÿ]))/gi, (m, debut: string, reste: string) =>
       Number(debut) >= 6 ? `${debut}h${reste}` : m,
     )

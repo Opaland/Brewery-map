@@ -2,6 +2,7 @@ import { defautsDeLExtrait } from './acces-du-site'
 import { estGrilleDatee } from './fermetures'
 import { MOTIF_IDENTIFIANT } from './identifiant'
 import { estLienWeb } from './lien'
+import { defautsDeVisite } from './visite-regles'
 import { z } from './zod'
 
 // Zod est configuré sans compilation à la volée dans `./zod` (S24, S38).
@@ -49,7 +50,7 @@ export const categorieSchema = z.union([
  * Qualité des preuves, pas une probabilité. Valeurs du fichier ; critères à
  * écrire dans `docs/DONNEES.md` (S3). Vide = aucune preuve évaluée.
  */
-export const confianceSchema = z.enum(['solide', 'moyenne', 'faible', ''])
+export const confianceSchema = /* @__PURE__ */ (() => z.enum(['solide', 'moyenne', 'faible', '']))()
 
 /**
  * `commune` : point qui n'est pas l'adresse : ni un centre de commune, ni
@@ -68,7 +69,7 @@ export const confianceSchema = z.enum(['solide', 'moyenne', 'faible', ''])
  * - `osm` : posé par un contributeur d'OpenStreetMap ; un point de la couche, ou
  *   celui d'une fiche dont l'adresse n'a pas été trouvée (S557, décision #36).
  */
-export const precisionSchema = z.enum(['address', 'centre', 'commune', 'osm'])
+export const precisionSchema = /* @__PURE__ */ (() => z.enum(['address', 'centre', 'commune', 'osm']))()
 
 export const typeDeBiereSchema = z.enum([
   'blonde',
@@ -96,13 +97,13 @@ export const typeChercheSchema = z.enum([...typeDeBiereSchema.exclude(['autre'])
  * mutation sur Sentiers (CLAUDE.md §6bis). On lit donc le protocole sur l'URL
  * analysée, et le préfixe écrit en tête (`estLienWeb`, S425).
  */
-export const lienSchema = z.string().refine(estLienWeb, { error: 'lien http(s) attendu' })
+export const lienSchema = /* @__PURE__ */ (() => z.string().refine(estLienWeb, { error: 'lien http(s) attendu' }))()
 
 /** Un lien vers une page d'untappd.com (ou www.untappd.com), rien d'autre. */
-const lienUntappdSchema = lienSchema.refine(
+const lienUntappdSchema = /* @__PURE__ */ (() => lienSchema.refine(
   (valeur) => /^(www\.)?untappd\.com$/.test(new URL(valeur).hostname),
   { error: 'lien untappd.com attendu' },
-)
+))()
 
 /**
  * Comment joindre la brasserie (S4). Chaque contact porte sa source et sa
@@ -116,7 +117,7 @@ const lienUntappdSchema = lienSchema.refine(
  */
 export const TELEPHONE_APPELABLE = /^0[1-79]( \d{2}){4}$/
 
-export const contactSchema = z
+export const contactSchema = /* @__PURE__ */ (() => z
   .object({
     /**
      * Numéro français en paires : « 04 72 50 88 53 ». Les 08 (numéros
@@ -148,7 +149,7 @@ export const contactSchema = z
   // La marque dit d'où vient le numéro : sans numéro, elle ne dit rien.
   .refine((c) => c.officeDeTourisme === undefined || c.tel !== undefined, {
     error: '« officeDeTourisme » ne se pose que sur un contact avec un téléphone',
-  })
+  }))()
 
 const HEURE = /^([01]\d|2[0-3]):[0-5]\d$/
 
@@ -158,9 +159,9 @@ const HEURE = /^([01]\d|2[0-3]):[0-5]\d$/
  * ["17:00", "01:00"], « 17h-0h » ["17:00", "00:00"] (Platypus, Brasserie des
  * Roches — revue code S6). Seul le créneau nul est refusé.
  */
-const creneauSchema = z
+const creneauSchema = /* @__PURE__ */ (() => z
   .tuple([z.string().regex(HEURE), z.string().regex(HEURE)])
-  .refine(([debut, fin]) => debut !== fin, { error: 'créneau nul' })
+  .refine(([debut, fin]) => debut !== fin, { error: 'créneau nul' }))()
 
 /** Un créneau qui passe minuit ne peut être que le dernier de la journée. */
 const passeMinuit = ([debut, fin]: readonly [string, string]) => fin <= debut
@@ -170,7 +171,7 @@ const passeMinuit = ([debut, fin]: readonly [string, string]) => fin <= debut
  * « heures-non-precisees » = ouvert, la source ne dit pas à quelle heure ;
  * absent = la source ne dit rien de ce jour.
  */
-const jourSchema = z
+const jourSchema = /* @__PURE__ */ (() => z
   .union([
     z.array(creneauSchema).refine(
       (cr) =>
@@ -183,13 +184,13 @@ const jourSchema = z
     ),
     z.literal('heures-non-precisees'),
   ])
-  .optional()
+  .optional())()
 
 /** Les jours de chaque mois, 29 février compris (une année bissextile). */
 const JOURS_DU_MOIS = [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]
 
 /** « MM-JJ » : une date de l'année, sans l'année (S299). */
-const moisJourSchema = z
+const moisJourSchema = /* @__PURE__ */ (() => z
   .string()
   .regex(/^\d{2}-\d{2}$/)
   .refine(
@@ -198,13 +199,13 @@ const moisJourSchema = z
       return m >= 1 && m <= 12 && j >= 1 && j <= (JOURS_DU_MOIS[m - 1] ?? 0)
     },
     { error: 'date « MM-JJ » impossible' },
-  )
+  ))()
 
 /**
  * La période de l'année où un bloc vaut (S299, issue #51), bornes comprises.
  * Elle peut passer le 1er janvier : du « 10-01 » au « 03-31 ».
  */
-export const periodeSchema = z.object({ du: moisJourSchema, au: moisJourSchema }).strict()
+export const periodeSchema = /* @__PURE__ */ (() => z.object({ du: moisJourSchema, au: moisJourSchema }).strict())()
 
 /** Le rang dans l'année (1 à 366) d'une date « MM-JJ ». */
 export function rangDuJour(mmjj: string): number {
@@ -235,7 +236,7 @@ export function dansLaPeriode(periode: { du: string; au: string }, mmjj: string)
  * ce que les créneaux ne savent pas dire (« fermée d'octobre à mai », « sur
  * rendez-vous »), affichée au-dessus du tableau (revue métier S6).
  */
-const blocHorairesSchema = z
+const blocHorairesSchema = /* @__PURE__ */ (() => z
   .object({
     nature: z.enum(['accueil', 'vente']),
     lun: jourSchema,
@@ -262,7 +263,7 @@ const blocHorairesSchema = z
     source: lienSchema,
     verifieLe: z.iso.date(),
   })
-  .strict()
+  .strict())()
 
 /**
  * Un seul bloc par nature, sauf des blocs de saison (S299) : chacun a sa
@@ -300,12 +301,12 @@ function moisJourDuRang(x: number): string {
   return '12-31'
 }
 
-export const horairesSchema = z
+export const horairesSchema = /* @__PURE__ */ (() => z
   .array(blocHorairesSchema)
   .min(1)
   .refine(blocsCompatibles, {
     error: 'un seul bloc par nature (accueil, vente), sauf des blocs de saison aux périodes distinctes',
-  })
+  }))()
 
 /**
  * L'entrée et les toilettes, d'après acceslibre (S701) ou le site de la
@@ -339,14 +340,32 @@ export const accesSchema = /* @__PURE__ */ (() => z
  * sa page et le jour. Le bloc n'existe que si le site le dit ; absent, la
  * fiche n'en dit rien.
  */
-export const cuisineSchema = z
+export const cuisineSchema = /* @__PURE__ */ (() => z
   .object({
     /** Recopié de la page : `controler` l'y relit. */
     extrait: z.string().trim().min(1),
     source: lienSchema,
     verifieLe: z.iso.date(),
   })
+  .strict())()
+
+/**
+ * La brasserie se visite-t-elle (S415, #384, Cédric le 04/12) : ce qu'une page
+ * publique en dit, ses mots et le jour. Absent : pas encore renseigné, jamais « non ».
+ * Une visite ne change pas la catégorie de vente (leçon du 06/11).
+ */
+export const visiteSchema = /* @__PURE__ */ (() => z
+  .object({
+    /** `oui` : la page ne parle pas de réservation. */
+    possible: z.enum(['oui', 'sur-reservation', 'non']),
+    extrait: z.string().trim().min(1),
+    source: lienSchema,
+    verifieLe: z.iso.date(),
+  })
   .strict()
+  .superRefine((v, ctx) => {
+    for (const message of defautsDeVisite(v)) ctx.addIssue({ code: 'custom', message, path: ['extrait'] })
+  }))()
 
 /**
  * Les hôtes partagés par des milliers de pages : y être ne dit pas qu'on est
@@ -355,12 +374,12 @@ export const cuisineSchema = z
 export const PLATEFORMES: ReadonlySet<string> = new Set(['facebook.com', 'instagram.com', 'untappd.com', 'linktr.ee', 'sites.google.com'])
 
 /** Vide pour ce qui n'est pas une adresse : `lienSchema` le refuse déjà, avec son message (S809). */
-const hote = (url: string) => (estLienWeb(url) ? new URL(url).hostname.replace(/^www\./, '') : '')
+export const hote = (url: string) => (estLienWeb(url) ? new URL(url).hostname.replace(/^www\./, '') : '')
 
 /** Une page du site que la fiche donne pour celui de la brasserie (S780, S805). */
 const surSonSite = (source: string, site: string | undefined) => site !== undefined && hote(source) === hote(site) && !PLATEFORMES.has(hote(source))
 
-export const biereSchema = z
+export const biereSchema = /* @__PURE__ */ (() => z
   .object({
     type: typeDeBiereSchema,
     /** Libellé affiché ; obligatoire pour `autre`, qui ne dit rien seul. */
@@ -371,7 +390,7 @@ export const biereSchema = z
   .strict()
   .refine((b) => b.type !== 'autre' || b.libelle !== undefined, {
     error: 'un type « autre » doit porter un libellé',
-  })
+  }))()
 
 /**
  * L'objet nu, sans les règles croisées : sert à décrire une partie d'une
@@ -385,6 +404,10 @@ export const biereSchema = z
  * reprennent.
  */
 export const MOTIF_DEPARTEMENT = '\\d{2}|2[AB]'
+
+/** Un objet d'OpenStreetMap et un élément de Wikidata, comme ces sites les écrivent (S412). */
+const MOTIF_OSM = /^(node|way|relation)\/[1-9]\d*$/
+export const MOTIF_WIKIDATA = /^Q[1-9]\d*$/
 
 export const brasserieObjetSchema = /* @__PURE__ */ (() => z
   .object({
@@ -420,6 +443,7 @@ export const brasserieObjetSchema = /* @__PURE__ */ (() => z
     horaires: horairesSchema.optional(),
     acces: accesSchema.optional(),
     cuisine: cuisineSchema.optional(),
+    visite: visiteSchema.optional(),
     /**
      * Fermée (décision #35, `docs/DECISIONS.md`) : la source qui le dit, et
      * quand on l'a lue. Une fiche fermée sort de la liste par défaut et
@@ -427,6 +451,13 @@ export const brasserieObjetSchema = /* @__PURE__ */ (() => z
      * `data/` : un lot, accepté par Cédric (CLAUDE.md §0).
      */
     fermee: z.object({ source: lienSchema, verifieLe: z.iso.date() }).strict().optional(),
+    /**
+     * La même brasserie sur OpenStreetMap (« node/123 ») et sur Wikidata
+     * (S412, #381), quand le rapprochement est sûr :
+     * `core/identifiants-externes.ts`. Absent n'est pas « elle n'y est pas ».
+     */
+    osm: z.string().regex(MOTIF_OSM, 'objet attendu : « node/123 »').optional(),
+    wikidata: z.string().regex(MOTIF_WIKIDATA, 'élément attendu : « Q123 »').optional(),
   })
   .strict())()
 
@@ -461,6 +492,7 @@ export const brasseriesSchema = /* @__PURE__ */ (() => z.array(brasserieSchema).
   const vus = new Map<string, number>()
   // Deux fiches n'ont jamais le même `id` (S492) : c'est l'adresse de leur page.
   const ids = new Map<string, number>()
+  const objets = new Map<string, number>()
   lignes.forEach((b, i) => {
     const avant = vus.get(b.n)
     if (avant !== undefined) {
@@ -468,6 +500,9 @@ export const brasseriesSchema = /* @__PURE__ */ (() => z.array(brasserieSchema).
     } else {
       vus.set(b.n, i)
     }
+    const memeObjet = b.osm === undefined ? undefined : objets.get(b.osm)
+    if (memeObjet !== undefined) ctx.addIssue({ code: 'custom', path: [i, 'osm'], message: `objet OpenStreetMap déjà pris ligne ${String(memeObjet)}` })
+    else if (b.osm !== undefined) objets.set(b.osm, i)
     if (b.id === undefined) return
     const memeId = ids.get(b.id)
     if (memeId !== undefined) {

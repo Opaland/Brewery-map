@@ -4162,6 +4162,30 @@ Cédric : « Sur toutes, en activité ». Une fiche établie dit, hors du repli,
 
 Choix de Cédric : « Oui, « Fermée » ». Lot `beer-fabrique-fermee` : son site dit le local de Lyon fermé pour une durée indéterminée. Elle quitte la liste et la carte, et se retrouve par son nom ; la capture de la carte est refaite (le groupe de Lyon passe de 11 à 10).
 
+## S810 — Les propositions de recherche sortent d'`App.tsx`, et la version 1.4.0 *(30/12, #588)*
+
+Premier de six lots lancés en parallèle par Cédric : « 1 lot = 1PR = 1 release ». `usePropositions.ts` décide quoi proposer, `PropositionsDepart.tsx` l'affiche, `App` fait les gestes. L'affichage se charge à part dès l'ouverture : le découpage seul portait le premier écran à 205 271 octets pour un budget de 205 000 ; il est à 204 673, le nouveau fichier (1,1 Ko) arrivant juste après. La version 1.4.0 reprend aussi tout ce qui est entré depuis la 1.3.0.
+
+## S413 — Une note sur OpenStreetMap, sans compte, et la version 1.5.0 *(30/12, #382)*
+
+Sur un point venu d'OpenStreetMap, et sur ceux-là seulement (Cédric : « Oui, seulement sur celles-là »), la fiche propose de laisser une note là-bas, au point de la brasserie, jamais à la position de la personne. La note et la correction avec un compte forment un seul bloc, avant GitHub, qui ne se dit plus seul moyen. Forme de l'adresse et note anonyme vérifiées sur openstreetmap.org, sans rien y envoyer. Marie et la revue adverse ont fait dire qu'une note ne change rien tant qu'un bénévole ne l'a pas traitée. Reste de #382 : lire les notes laissées en France.
+
+## S415 — Les visites, avec leur filtre, et la version 1.6.0 *(30/12, #384)*
+
+La fiche dit si la brasserie se visite, dans les mots d'une page, avec son adresse et le jour ; un filtre ne garde que celles-là et dit combien de fiches le savent. Une visite ne change jamais la catégorie. Premier lot : 22 fiches (4 oui, 15 sur réservation, 3 non). La revue adverse a vu la règle de lecture deviner « non » sur « ne se visite que sur rendez-vous » : elle refuse maintenant toute tournure douteuse. Marie a fait ajouter le Domaine du Manchot, dont la note parlait de visites, et dire que le filtre n'a pas encore l'information pour les autres.
+
+## S412 — Les identifiants OpenStreetMap et Wikidata des fiches, et la version 1.7.0 *(30/12, #381)*
+
+433 fiches sur 991 portent leur objet OpenStreetMap, et 8 leur élément Wikidata, seulement quand le rapprochement est sûr et que l'objet est là où est la fiche : même nom au même endroit (313), numéro noté par un lot (87), même site au même endroit (20), même nom, site et commune (13). 110 fiches qu'un objet désigne sans que ce soit sûr n'ont rien, et le lot dit pourquoi. La revue adverse avait trouvé dans le premier jet des liens faux ou vers un ancien lieu (Marcoussis, Sainte Colombe, La Rieuse) : 22 lignes corrigées avant toute publication, et `controler` applique la même règle.
+
+## S811 — Une fiche renommée garde le carnet et les liens, et la version 1.7.1 *(30/12, #192)*
+
+Une fiche de `data/` renommée ou réunie à une autre garde favoris, visites, notes et liens : le lot dit ce qu'elle `devient`, l'outil écrit l'ancien nom dans la table de S553, et la fiche renommée garde son `id`. Relevé sur 87 versions du fichier : aucun renommage à ce jour, dix retraits décidés le 19/10 ; « 3 Brasseurs (Poitiers) » était un point OpenStreetMap, déjà suivi. Une liste figée des 1 001 noms connus fait rougir la porte si un nom se perd. La page ne change pas.
+
+## S812 — 19 fiches relues, et la version 1.7.2 *(30/12, #620, #44, #257, #630)*
+
+19 fiches relues sur une page qui répond : grilles pour L'Escource, La Drache et la Brasserie du Dauphiné, L'Etincelle à Nantua, Fabrik2Bulles fermée d'après l'annonce légale, la tap house Paname de Saint-Denis sur la fiche Demory Paris (même société, même adresse : une seule fiche, sur l'avis de la persona Cédric). Elle a aussi fait retirer les liens morts de La Grange du Seigneur et de Free Mousse, et vu le samedi du Dauphiné manquer : `controler` lisait « 18h » puis « 33, rue » comme 18 h 33 ; les minutes se lisent maintenant sur la même ligne. 13 autres fiches relues sans changement, leur page ne répondant pas ou refusant la lecture.
+
 ## La boucle vélo 227 dans deux fiches *(30/12, données, #389)*
 
 Choix de Cédric : « Oui, dans la note des deux fiches ». Lot `s389-boucle-velo-227` : Meteor (Hochfelden) et La Houblonnière (Wingersheim) signalent la boucle « Bières et houblonnières », lue sur Alsace à vélo. Le fichier de circuits prévu par S420 est abandonné : un seul circuit français trouvé, deux fiches concernées.

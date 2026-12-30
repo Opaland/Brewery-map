@@ -15,7 +15,7 @@ import {
   VERSION_DU_SCHEMA,
 } from '../../src/core/donnees-ouvertes'
 import { fichierLlms } from '../../src/core/llms'
-import { accesSchema, biereSchema, cuisineSchema, dansLaPeriode, horairesSchema, type Brasserie } from '../../src/core/schema'
+import { accesSchema, biereSchema, cuisineSchema, dansLaPeriode, horairesSchema, visiteSchema, type Brasserie } from '../../src/core/schema'
 
 /**
  * S791 (#610) : le format publié, figé. Un test rouge ici veut dire qu'un
@@ -29,11 +29,15 @@ const COLONNES = [
   'note', 'source', 'verifie_le', 'site', 'untappd', 'contact_source', 'contact_verifie_le', 'bieres', 'horaires_connus',
   'acces_entree', 'acces_toilettes', 'acces_source', 'acces_verifie_le', 'cuisine_extrait', 'cuisine_source', 'cuisine_verifie_le',
   'fermee_source', 'fermee_verifie_le', 'page',
+  // S415 : à la fin, la version ne bouge pas.
+  'visite_possible', 'visite_extrait', 'visite_source', 'visite_verifie_le',
+  // S412 : de même.
+  'osm', 'wikidata',
 ]
 const ENTETE = ['titre', 'version', 'licence', 'attribution', 'date', 'documentation']
 const CLES = [
   'id', 'nom', 'commune', 'departement', 'adresse', 'latitude', 'longitude', 'precision', 'categorie', 'categorie_libelle', 'confiance',
-  'note', 'source', 'verifie_le', 'site', 'untappd', 'contact_source', 'contact_verifie_le', 'bieres', 'horaires', 'acces', 'cuisine', 'fermee', 'page',
+  'note', 'source', 'verifie_le', 'site', 'untappd', 'contact_source', 'contact_verifie_le', 'bieres', 'horaires', 'acces', 'cuisine', 'fermee', 'page', 'visite', 'osm', 'wikidata',
 ]
 const JOURS = ['lun', 'mar', 'mer', 'jeu', 'ven', 'sam', 'dim']
 const IMBRIQUEES = {
@@ -42,6 +46,7 @@ const IMBRIQUEES = {
   acces: ['entree', 'marches', 'rampe', 'toilettes', 'extrait', 'source', 'verifie_le'],
   cuisine: ['extrait', 'source', 'verifie_le'],
   fermee: ['source', 'verifie_le'],
+  visite: ['possible', 'extrait', 'source', 'verifie_le'],
 } as const
 
 const FICHES = JSON.parse(readFileSync('data/breweries.json', 'utf8')) as Brasserie[]
@@ -87,6 +92,7 @@ describe('CA7 : le format figé', () => {
     expect(publiees(horairesSchema.element.shape)).toEqual(triees([...IMBRIQUEES.horaires, 'remarqueSimple']))
     expect(publiees(accesSchema.shape)).toEqual(triees(IMBRIQUEES.acces))
     expect(publiees(cuisineSchema.shape)).toEqual(triees(IMBRIQUEES.cuisine))
+    expect(publiees(visiteSchema.shape)).toEqual(triees(IMBRIQUEES.visite))
     expect(publiees(biereSchema.shape)).toEqual(triees(IMBRIQUEES.bieres))
   })
 })
@@ -108,6 +114,16 @@ describe('CA8 : la page des données', () => {
 
   it('S805 CA8 : un ajout sans changement de version se dit aussi, daté', () => {
     expect(texte.split('Ajouté depuis, sans changer la version')[1]).toMatch(/30 décembre 2026, « extrait » dans « acces ».*Le CSV ne change pas/)
+    expect(texte.split('Ajouté depuis, sans changer la version')[1]).toContain('« visite » (JSON et GeoJSON) et ses quatre colonnes « visite_… », à la fin du CSV')
+  })
+
+  it('S412 CA7 : « osm » et « wikidata » s’ajoutent, datés, et portent ce que dit la fiche', () => {
+    expect(texte.split('Ajouté depuis, sans changer la version')[1]).toMatch(/30 décembre 2026, « osm » et « wikidata ».*deux dernières colonnes/)
+    const lien = FICHES.find((b) => b.wikidata !== undefined)
+    if (lien?.osm === undefined) throw new Error('aucune fiche avec « wikidata »')
+    expect(ficheOuverte(lien)).toMatchObject({ osm: lien.osm, wikidata: lien.wikidata })
+    expect(exportCsv([lien]).trimEnd().endsWith(`,${lien.osm},${lien.wikidata ?? ''}`)).toBe(true)
+    expect(ficheOuverte({ ...lien, osm: undefined, wikidata: undefined })).toMatchObject({ osm: null, wikidata: null })
   })
 
   it('dit ce que « horaires_connus » compte, et le fichier s’y tient', () => {

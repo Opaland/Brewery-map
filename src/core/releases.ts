@@ -17,17 +17,71 @@ export interface Release {
  * version, celle-ci descend en tête de `RELEASES`, sous `DERNIERE`.
  */
 export const DERNIERE: Release = {
-  version: '1.3.0',
-  date: '2026-12-29',
+  version: '1.7.2',
+  date: '2026-12-30',
   points: [
-    'L’application s’ouvre hors connexion même si une mise à jour n’est arrivée qu’à moitié.',
-    'Reprendre une sauvegarde du carnet ne perd plus de note, et dit ce qui a changé.',
-    'Une tournée sans jour commun dit le meilleur jour, et qui y manque.',
+    '19 brasseries relues : horaires, téléphones et adresses remis à jour.',
+    'À Saint-Denis, la fiche Demory Paris dit qu’on peut aussi boire sur place.',
+    'Fabrik2Bulles, en Normandie, est dite fermée, d’après l’annonce légale.',
   ],
 }
 
 export const RELEASES: readonly [Release, ...Release[]] = [
   DERNIERE,
+  {
+    version: '1.7.1',
+    date: '2026-12-30',
+    points: [
+      'Si une brasserie change de nom, vos favoris, vos visites et vos notes la suivront.',
+      'Un lien partagé sous l’ancien nom ouvrira la bonne fiche.',
+      'Si deux fiches n’en font plus qu’une, ce que vous y aviez gardé suit aussi.',
+    ],
+  },
+  {
+    version: '1.7.0',
+    date: '2026-12-30',
+    points: [
+      'De nombreuses fiches ont un lien vers la même brasserie sur OpenStreetMap.',
+      'Ce lien permet de la voir et de la corriger là-bas, avec un compte gratuit.',
+      'Il n’est posé que quand c’est sûrement la même brasserie, au même endroit.',
+    ],
+  },
+  {
+    version: '1.6.0',
+    date: '2026-12-30',
+    points: [
+      'Un filtre montre les brasseries qui se visitent, quand une page le dit.',
+      'La fiche cite la page qui parle de la visite, avec son adresse et le jour où elle a été lue.',
+      'Le filtre dit combien de fiches sont renseignées : pour les autres, il n’a pas encore l’information.',
+    ],
+  },
+  {
+    version: '1.5.0',
+    date: '2026-12-30',
+    points: [
+      'Une brasserie d’OpenStreetMap est fausse ? Laissez une note là-bas, sans compte.',
+      'Le lien de la note ne donne que le point de la brasserie, jamais votre position.',
+      'L’aide « Corriger une fiche » explique comment laisser cette note.',
+    ],
+  },
+  {
+    version: '1.4.0',
+    date: '2026-12-30',
+    points: [
+      '« Brasseries Lyon » montre toutes les brasseries de la ville.',
+      'La tournée s’envoie au groupe en texte, avec les adresses et les liens.',
+      'L’écran prévient quand l’appareil n’a pas pu garder un favori ou une note.',
+    ],
+  },
+  {
+    version: '1.3.0',
+    date: '2026-12-29',
+    points: [
+      'L’application s’ouvre hors connexion même si une mise à jour n’est arrivée qu’à moitié.',
+      'Reprendre une sauvegarde du carnet ne perd plus de note, et dit ce qui a changé.',
+      'Une tournée sans jour commun dit le meilleur jour, et qui y manque.',
+    ],
+  },
   {
     version: '1.2.0',
     date: '2026-12-29',

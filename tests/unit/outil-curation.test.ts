@@ -5,6 +5,7 @@ import { join, resolve } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import type { Brasserie } from '../../src/core/schema'
 import { TSX_CLI } from '../../outils/tsx'
+import { ecartDeVisite } from '../../outils/visite-sur-la-page'
 import { dossierSansReseau, sansChamps } from './faux-reseau'
 import { LIGNES_REELLES } from './lignes-reelles'
 
@@ -35,6 +36,11 @@ beforeEach(() => {
   dossier = mkdtempSync(join(tmpdir(), 'curation-'))
   mkdirSync(join(dossier, 'data'))
   copyFileSync(join(RACINE, 'data', 'breweries.json'), join(dossier, 'data', 'breweries.json'))
+  // Ce qu'« appliquer » tient à jour avec data/ (S811).
+  for (const f of ['src/donnees-osm/noms-devenus.json', 'curation/noms-connus.json']) {
+    mkdirSync(join(dossier, f, '..'), { recursive: true })
+    copyFileSync(join(RACINE, f), join(dossier, f))
+  }
 })
 afterEach(() => {
   rmSync(dossier, { recursive: true, force: true })
@@ -79,7 +85,7 @@ describe('l’outil n’écrit data/ qu’avec l’empreinte du lot lu (revue co
   })
 
   it('« lot » ignore les candidats OSM bruts rangés dans curation/ (vu en S15 : il refusait de tourner)', () => {
-    mkdirSync(join(dossier, 'curation'))
+    mkdirSync(join(dossier, 'curation'), { recursive: true })
     writeFileSync(join(dossier, 'curation', 'osm-2026-10-16.json'), JSON.stringify({ source: 'x', lu: '2026-10-16', requetes: 1, candidats: [] }))
     const r = lancer('lot', '3')
     expect(r.code).toBe(0)
@@ -87,7 +93,7 @@ describe('l’outil n’écrit data/ qu’avec l’empreinte du lot lu (revue co
   })
 
   it('la découverte n’écrase jamais un lot existant, en attente de Cédric (revue code S15)', () => {
-    mkdirSync(join(dossier, 'curation'))
+    mkdirSync(join(dossier, 'curation'), { recursive: true })
     const brut = join(dossier, 'curation', 'osm-2026-10-16.json')
     copyFileSync(join(RACINE, 'curation', 'osm-2026-10-16.json'), brut)
     const decouvrir = (...a: string[]) => {
@@ -127,6 +133,28 @@ describe('l’outil n’écrit data/ qu’avec l’empreinte du lot lu (revue co
       else expect(b).toEqual(avant[i])
     })
   })
+
+  it('S811 CA3 : un renommage écrit la table et la liste des noms avec data/', () => {
+    const avant = (JSON.parse(donnees()) as Brasserie[]).find((b) => b.n === 'GreDam')
+    if (avant === undefined) throw new Error('GreDam attendue')
+    // La fiche nouvelle se relit en entier : ici, sans ses blocs datés.
+    const fiche = Object.fromEntries(Object.entries(avant).filter(([k]) => !['id', 'verifieLe', 'contact', 'horaires', 'acces'].includes(k)))
+    const lot = join(dossier, 'curation', 'renommer.json')
+    const [ailleurs, sources] = ['Un nom d’essai', ['https://exemple.fr/']]
+    writeFileSync(lot, JSON.stringify({
+      lot: 'renommer',
+      propositions: [],
+      ajouts: [{ fiche: { ...fiche, n: ailleurs }, verifieLe: '2026-10-16', sources: [avant.src], extrait: 'x' }],
+      retraits: [{ n: 'GreDam', devient: ailleurs, raison: 'nouveau nom', sources, verifieLe: '2026-10-16' }],
+    }))
+    const e = /Empreinte du lot : ([0-9a-f]{12})/.exec(lancer('diff', lot).sortie)?.[1] ?? ''
+    parole = 'j’accepte 1 et 2'
+    const r = lancer('appliquer', lot, '1,2', '--ecrire', e)
+    expect(r.code, r.sortie).toBe(0)
+    const lire = (f: string) => JSON.parse(readFileSync(join(dossier, f), 'utf8')) as Record<string, unknown>
+    expect(lire('src/donnees-osm/noms-devenus.json')).toMatchObject({ GreDam: avant.id, Météor: '67-hochfelden-brasserie-meteor' })
+    expect(lire('curation/noms-connus.json').noms).toEqual(expect.arrayContaining(['GreDam', ailleurs]))
+  })
 })
 
 describe('S804 (#618) : controler et trier, sans réseau', { timeout: 30_000 }, () => {
@@ -151,6 +179,36 @@ describe('S804 (#618) : controler et trier, sans réseau', { timeout: 30_000 }, 
     const md = readFileSync(join(d.dossier, 'curation', 'decision-regle.md'), 'utf8')
     expect(md).toMatch(/\| dep-48 \| [0-9a-f]{12} \| 1 \| 1 \|/)
     expect(md).toContain('| dep-48 | 2 | Brasserie du Gévaudan | controler signale un écart |')
+  })
+
+  it('S415 CA4 : la visite se relit sur sa page ; absente, ou coupée d’une phrase qui la nie, c’est un écart', () => {
+    const src = 'https://causse.example/'
+    const visite = { possible: 'oui', extrait: 'visite le samedi', source: src, verifieLe: '2026-10-16' }
+    const proposition = { n: LIGNES_REELLES[0].n, changements: { visite }, verifieLe: '2026-10-16', sources: [src], extrait: 'visite le samedi' }
+    const nouvelle = ajout('Brasserie du Causse', src)
+    for (const [page, attendu] of [['<p>vente à la ferme</p><p>Une visite le samedi.</p>', 'trouvée'], ['<p>vente à la ferme</p><p>Pas de visite le samedi.</p>', 'CONTREDITE'], ['<p>vente à la ferme</p>', 'ABSENTE']] as const) {
+      const d = essai({ propositions: [proposition], ajouts: [{ ...nouvelle, fiche: { ...nouvelle.fiche, visite } }] }, { [src]: { texte: page } })
+      const r = d.lancer('curation.ts', 'controler', 'curation/dep-48.json')
+      expect(r.sortie).toContain(`1. ${LIGNES_REELLES[0].n} — visite sur ${src} : ${attendu}`)
+      expect(r.sortie).toContain(`2. Brasserie du Causse — visite sur ${src} : ${attendu}`)
+      expect(r.code, attendu).toBe(attendu === 'trouvée' ? 0 : 1)
+      d.effacer()
+    }
+  })
+
+  it('S415 : la règle juge la phrase entière de la page, pas l’extrait seul', () => {
+    const e = 'visite sur rendez-vous'
+    const lit = (page: string, possible: 'oui' | 'sur-reservation' | 'non' = 'sur-reservation', extrait = e) => ecartDeVisite({ possible, extrait }, page)
+    expect(lit('<p>Aucune visite sur rendez-vous.</p>')).toBe('CONTREDITE par sa phrase')
+    expect(lit('<p>Visite sur rendez-vous suspendue.</p>')).toBe('CONTREDITE par sa phrase')
+    expect(lit('<p>Aucune\n <b>visite</b> sur rendez&#8209;vous.</p>')).toBe('CONTREDITE par sa phrase')
+    expect(lit('<p>Visite sur rendez-vous.</p><p>Groupes : visite sur rendez-vous par 10 personnes minimum.</p>')).toBe('CONTREDITE par sa phrase')
+    expect(lit('<p>Pas de visite le dimanche.</p>', 'non', 'Pas de visite')).toBe('CONTREDITE par sa phrase')
+    expect(lit('<p>Vente à la ferme</p>')).toBe('ABSENTE')
+    expect(lit('<p>Pas de parking.</p><p>Une visite sur rendez-vous, le samedi.</p><p>Boutique fermée.</p>')).toBeUndefined()
+    // Un extrait de deux phrases, et le texte rendu sans balises, une ligne par bloc.
+    expect(lit('<p>Nous brassons le week-end. Des visites sont\norganisées sur RDV à ces moments-là. La vente aussi.</p>', 'sur-reservation', 'le week-end. Des visites sont organisées sur RDV à ces moments-là.')).toBeUndefined()
+    expect(lit('Pas de bar\nVisite sur rendez-vous\nFermée le lundi')).toBeUndefined()
   })
 
   it('CA5 : un lot que « tout accepter » casserait est montré en entier', () => {

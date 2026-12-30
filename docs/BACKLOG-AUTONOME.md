@@ -133,7 +133,7 @@ Demande de Cédric du 04/12 (mot pour mot dans `docs/DECISIONS.md`) : chercher s
 | 10 | #377 (V5) | données ouvertes sous ODbL : JSON, CSV, GeoJSON | S408 |
 | 11 | #346 (D7) | ordinateur en trois zones | — |
 | 12 | #376 (V4) | tournée : GPX, jours où tout est ouvert | S407 |
-| 13 | #382 (V10) | « Signaler sur OpenStreetMap », sur les points de la couche OSM seulement | S413 |
+| 13 | #382 (V10) | « Signaler sur OpenStreetMap », sur les points de la couche OSM seulement (le lien, fait le 30/12 ; reste la lecture des notes) | S413 |
 | 14 | #381 (V9) | champs `osm` et `wikidata`, quand le rapprochement est sûr (règle du 21/10) | S412 |
 | 15 | #384 (V12) | champ `visite` et son filtre (règle du 21/10) | S415 |
 | 16 | #383 (V11) | champ d'accès (fauteuil) et persona « mobilité réduite » (règle du 21/10) | S414 |
@@ -210,5 +210,5 @@ L'étiquette `attend-Cédric` fait foi ; ce tableau dit pourquoi.
 | Champ | Valeur |
 |---|---|
 | Dernier déclenchement | 29/12 à 13 h 23 (S785 : test WebKit du département lié, version 1.2.0), après trois passages demandés par Cédric le matin (#593, #594, #597) |
-| Dernier item traité | S801 à S806, six lots en parallèle demandés par Cédric le 30/12 (#595, #613, #617, #618, #629, #630) ; prochain : la première case de #588, puis #620 |
+| Dernier item traité | S801 à S809 le 30/12 au matin ; puis six lots en parallèle demandés par Cédric le même jour, une PR et une version chacun : S810 (#588), S413 (#382), S415 (#384), S412 (#381), S811 (#192), et la relecture de fiches S812 (#620, #44, #257, #630) |
 | Déclenchements sans item codable d'affilée | 0 |

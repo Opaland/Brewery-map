@@ -1,0 +1,357 @@
+{
+ "lot": "s415-visites",
+ "propositions": [
+  {
+   "n": "Hoodo",
+   "changements": {
+    "visite": {
+     "possible": "sur-reservation",
+     "extrait": "Vous pouvez désormais visiter la brasserie ainsi que son Chai à barriques sur RDV",
+     "source": "https://hoodo.fr/qui-sommes-nous/",
+     "verifieLe": "2026-12-30"
+    }
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://hoodo.fr/qui-sommes-nous/"
+   ],
+   "extrait": "Vous pouvez désormais visiter la brasserie ainsi que son Chai à barriques sur RDV"
+  },
+  {
+   "n": "Brasserie du Val d'Ainan (La Dauphine)",
+   "changements": {
+    "visite": {
+     "possible": "oui",
+     "extrait": "Visite gratuite : samedi à 15 h",
+     "source": "https://www.la-dauphine.fr/la-brasserie/",
+     "verifieLe": "2026-12-30"
+    }
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://www.la-dauphine.fr/la-brasserie/"
+   ],
+   "extrait": "Visite gratuite : samedi à 15 h"
+  },
+  {
+   "n": "Brasserie du Pilat",
+   "changements": {
+    "visite": {
+     "possible": "oui",
+     "extrait": "VISITES COMMENTÉES à 17h les jours d’ouverture",
+     "source": "https://www.brasseriedupilat.com/horaires-visites/",
+     "verifieLe": "2026-12-30"
+    }
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://www.brasseriedupilat.com/horaires-visites/"
+   ],
+   "extrait": "VISITES COMMENTÉES à 17h les jours d’ouverture"
+  },
+  {
+   "n": "Brasserie du Jugement Dernier",
+   "changements": {
+    "visite": {
+     "possible": "sur-reservation",
+     "extrait": "Visite commentée gratuite de la brasserie, le mercredi à 17h (durée 30 minutes) sur réservation par sms (places limitées).",
+     "source": "https://jugementdernier.beer/",
+     "verifieLe": "2026-12-30"
+    }
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://jugementdernier.beer/"
+   ],
+   "extrait": "Visite commentée gratuite de la brasserie, le mercredi à 17h (durée 30 minutes) sur réservation par sms (places limitées)."
+  },
+  {
+   "n": "Brasserie Coreff",
+   "changements": {
+    "visite": {
+     "possible": "sur-reservation",
+     "extrait": "Visites toute l’année sur RDV",
+     "source": "https://www.brasserie-coreff.com/la-brasserie/elle-se-boit-et-elle-se-visite/",
+     "verifieLe": "2026-12-30"
+    }
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://www.brasserie-coreff.com/la-brasserie/elle-se-boit-et-elle-se-visite/"
+   ],
+   "extrait": "Visites toute l’année sur RDV"
+  },
+  {
+   "n": "Beer'Berry",
+   "changements": {
+    "visite": {
+     "possible": "sur-reservation",
+     "extrait": "ouvert au public lors de visites organisées sur rendez-vous",
+     "source": "https://www.beerberry.fr/",
+     "verifieLe": "2026-12-30"
+    }
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://www.beerberry.fr/"
+   ],
+   "extrait": "ouvert au public lors de visites organisées sur rendez-vous"
+  },
+  {
+   "n": "Brasserie Nemeto",
+   "changements": {
+    "visite": {
+     "possible": "oui",
+     "extrait": "Les samedi d'ouverture, une visite gratuite d'une heure est organisée à 15H30 (sauf en décembre).",
+     "source": "https://www.brasserienemeto.fr/boutique",
+     "verifieLe": "2026-12-30"
+    }
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://www.brasserienemeto.fr/boutique"
+   ],
+   "extrait": "Les samedi d'ouverture, une visite gratuite d'une heure est organisée à 15H30 (sauf en décembre)."
+  },
+  {
+   "n": "Brasserie du Pavé",
+   "changements": {
+    "visite": {
+     "possible": "sur-reservation",
+     "extrait": "Des visites sont organisées les samedis matin sur rendez-vous.",
+     "source": "https://www.brasserie-du-pave.fr",
+     "verifieLe": "2026-12-30"
+    }
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://www.brasserie-du-pave.fr"
+   ],
+   "extrait": "Des visites sont organisées les samedis matin sur rendez-vous."
+  },
+  {
+   "n": "Brasserie des Sources",
+   "changements": {
+    "visite": {
+     "possible": "non",
+     "extrait": "la brasserie ne se visite pas pour le moment, il s’agit uniquement d’un site de production.",
+     "source": "https://brasseriedessources.fr",
+     "verifieLe": "2026-12-30"
+    }
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://brasseriedessources.fr"
+   ],
+   "extrait": "la brasserie ne se visite pas pour le moment, il s’agit uniquement d’un site de production."
+  },
+  {
+   "n": "Brasserie St Rieul",
+   "changements": {
+    "visite": {
+     "possible": "non",
+     "extrait": "Nous ne proposons cependant pas de visites.",
+     "source": "http://www.st-rieul.com/",
+     "verifieLe": "2026-12-30"
+    }
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "http://www.st-rieul.com/"
+   ],
+   "extrait": "Nous ne proposons cependant pas de visites."
+  },
+  {
+   "n": "Les Brasseurs de l'Adour",
+   "changements": {
+    "visite": {
+     "possible": "non",
+     "extrait": "Nous ne faisons pas de visite",
+     "source": "https://lesbrasseursdeladour.fr",
+     "verifieLe": "2026-12-30"
+    }
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://lesbrasseursdeladour.fr"
+   ],
+   "extrait": "Nous ne faisons pas de visite"
+  },
+  {
+   "n": "La Plume et l'Épi",
+   "changements": {
+    "visite": {
+     "possible": "sur-reservation",
+     "extrait": "Visites sur rendez-vous.",
+     "source": "https://www.plumepi.com/",
+     "verifieLe": "2026-12-30"
+    }
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://www.plumepi.com/"
+   ],
+   "extrait": "Visites sur rendez-vous."
+  },
+  {
+   "n": "Brasserie Le Père l'Amer",
+   "changements": {
+    "visite": {
+     "possible": "sur-reservation",
+     "extrait": "Visite de la brasserie sur rendez-vous",
+     "source": "https://leperelamer.fr/",
+     "verifieLe": "2026-12-30"
+    }
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://leperelamer.fr/"
+   ],
+   "extrait": "Visite de la brasserie sur rendez-vous"
+  },
+  {
+   "n": "Brasserie de l'Arrec",
+   "changements": {
+    "visite": {
+     "possible": "sur-reservation",
+     "extrait": "Visites de la brasserie et de la houblonnière sur rendez-vous.",
+     "source": "https://brasseriedelarrec.fr",
+     "verifieLe": "2026-12-30"
+    }
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://brasseriedelarrec.fr"
+   ],
+   "extrait": "Visites de la brasserie et de la houblonnière sur rendez-vous."
+  },
+  {
+   "n": "Brasserie Borgne",
+   "changements": {
+    "visite": {
+     "possible": "sur-reservation",
+     "extrait": "Les visites, la vente directe et les dégustations sont possibles sur rendez-vous.",
+     "source": "https://www.brasserieborgne.fr/",
+     "verifieLe": "2026-12-30"
+    }
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://www.brasserieborgne.fr/"
+   ],
+   "extrait": "Les visites, la vente directe et les dégustations sont possibles sur rendez-vous."
+  },
+  {
+   "n": "Les Brasseurs de la Cité",
+   "changements": {
+    "visite": {
+     "possible": "sur-reservation",
+     "extrait": "Les visites de l’atelier & dégustations se font exclusivement sur rendez-vous.",
+     "source": "https://brasseursdelacite.com/contact",
+     "verifieLe": "2026-12-30"
+    }
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://brasseursdelacite.com/contact"
+   ],
+   "extrait": "Les visites de l’atelier & dégustations se font exclusivement sur rendez-vous."
+  },
+  {
+   "n": "Brasserie des Anges",
+   "changements": {
+    "visite": {
+     "possible": "sur-reservation",
+     "extrait": "Les visites se font sur rendez-vous",
+     "source": "https://brasseriedesanges.com/",
+     "verifieLe": "2026-12-30"
+    }
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://brasseriedesanges.com/"
+   ],
+   "extrait": "Les visites se font sur rendez-vous"
+  },
+  {
+   "n": "Rosny Beer",
+   "changements": {
+    "visite": {
+     "possible": "sur-reservation",
+     "extrait": "Visites sur réservation, boutique ouverte du lundi au vendredi.",
+     "source": "https://www.rosny-beer.com/visite-brasserie-seignosse-landes",
+     "verifieLe": "2026-12-30"
+    }
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://www.rosny-beer.com/visite-brasserie-seignosse-landes"
+   ],
+   "extrait": "Visites sur réservation, boutique ouverte du lundi au vendredi."
+  },
+  {
+   "n": "Brasserie La Moujasse",
+   "changements": {
+    "visite": {
+     "possible": "sur-reservation",
+     "extrait": "Nous produisons nos bières toutes les 3 semaines, le week-end. Des visites sont organisées sur RDV à ces moments-là.",
+     "source": "https://www.la-moujasse.fr",
+     "verifieLe": "2026-12-30"
+    }
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://www.la-moujasse.fr"
+   ],
+   "extrait": "Nous produisons nos bières toutes les 3 semaines, le week-end. Des visites sont organisées sur RDV à ces moments-là."
+  },
+  {
+   "n": "Brasserie La Déviation",
+   "changements": {
+    "visite": {
+     "possible": "oui",
+     "extrait": "VISITE ET DÉGUSTATION TOUS LES VENDREDIS SOIRS",
+     "source": "https://brasserie-ladeviation.fr",
+     "verifieLe": "2026-12-30"
+    }
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://brasserie-ladeviation.fr"
+   ],
+   "extrait": "VISITE ET DÉGUSTATION TOUS LES VENDREDIS SOIRS"
+  },
+  {
+   "n": "Signy Bière d'Abbaye",
+   "changements": {
+    "visite": {
+     "possible": "sur-reservation",
+     "extrait": "Visite guidée avec dégustation (sur rendez-vous)",
+     "source": "https://signy.fr/visites/",
+     "verifieLe": "2026-12-30"
+    }
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://signy.fr/visites/"
+   ],
+   "extrait": "Visite guidée avec dégustation (sur rendez-vous)"
+  },
+  {
+   "n": "Domaine du Manchot",
+   "changements": {
+    "visite": {
+     "possible": "sur-reservation",
+     "extrait": "votre brasseur peut également vous proposer des visites de la brasserie, sur demande.",
+     "source": "https://www.domainedumanchot.com/la-brasserie/",
+     "verifieLe": "2026-12-30"
+    }
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://www.domainedumanchot.com/la-brasserie/"
+   ],
+   "extrait": "votre brasseur peut également vous proposer des visites de la brasserie, sur demande."
+  }
+ ]
+}

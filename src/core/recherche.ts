@@ -8,6 +8,7 @@ import { seulementSurPlace } from './categories'
 import { jourFerie, nommerFerie } from './feries'
 import { ceSoir, dateEnMots, jourDeParis, nomDuJour, ouvertLe, ouvertLeSoir, ouvertMaintenant, prochainJour, type MomentDuJour, type Ouverture } from './horaires'
 import type { Brasserie, Categorie } from './schema'
+import { seVisite } from './visite'
 
 export interface Criteres {
   /**
@@ -22,6 +23,8 @@ export interface Criteres {
   categories: readonly Categorie[]
   /** Un type de bière proposé ; absent = tous. */
   type?: TypeCherche
+  /** Ne garder que celles dont une page dit qu'elles se visitent (S415) ; absent = toutes. */
+  seVisite?: boolean
   /** Ne garder que ces noms (« mes favoris seulement », S9) ; absent = tous. */
   seulement?: ReadonlySet<string>
   /** Écarter ces noms (« pas encore visitées », S35) ; absent = aucun. */
@@ -244,7 +247,7 @@ export function plusProche(brasseries: readonly Brasserie[], origine: Point, fil
 }
 
 /** Les filtres qui ne dépendent ni du lieu ni du texte. */
-export type Filtres = Pick<Criteres, 'categories' | 'type' | 'seulement' | 'exclure' | 'carnet' | 'moment'>
+export type Filtres = Pick<Criteres, 'categories' | 'type' | 'seVisite' | 'seulement' | 'exclure' | 'carnet' | 'moment'>
 
 /**
  * Ce qui écarte une brasserie de la liste (S301, issue #53) : la liste dit
@@ -257,6 +260,8 @@ export type Raison =
   | { type: 'visitee' }
   | { type: 'hors-carnet' }
   | { type: 'type' }
+  | { type: 'visite-inconnue' }
+  | { type: 'sans-visite' }
   | { type: 'departement' }
   | { type: 'fermee' }
   | { type: 'texte' }
@@ -277,6 +282,7 @@ function raisonsDesFiltres(brasserie: Brasserie, f: Filtres): Raison[] {
   if (f.exclure?.has(brasserie.n) === true) raisons.push({ type: 'visitee' })
   if (f.carnet !== undefined && !f.carnet.has(brasserie.n)) raisons.push({ type: 'hors-carnet' })
   if (type !== undefined && !brasserie.beers.some((b) => typesCherches(b).includes(type))) raisons.push({ type: 'type' })
+  if (f.seVisite === true && !seVisite(brasserie)) raisons.push({ type: brasserie.visite === undefined ? 'visite-inconnue' : 'sans-visite' })
   // Une fiche fermée définitivement n'est pas écartée par le moment : la
   // décision #35 la montre à qui la cherche par son nom, et le compte disait
   // d'elle « dite fermée samedi par ses horaires publiés », ce qui est faux
@@ -571,6 +577,10 @@ export function libelleRaison(r: Raison): string {
       return t('sa catégorie est décochée')
     case 'type':
       return t('aucune bière connue du type choisi')
+    case 'visite-inconnue':
+      return t('visite pas encore renseignée')
+    case 'sans-visite':
+      return t('ne se visite pas')
     case 'texte':
       return t('ne répond pas au texte cherché')
     case 'departement':

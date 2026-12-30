@@ -1,0 +1,5210 @@
+{
+ "lot": "s412-identifiants-osm",
+ "revues": [],
+ "propositions": [
+  {
+   "n": "Brasserie Georges",
+   "changements": {
+    "osm": "node/828579675",
+    "wikidata": "Q10939"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/828579675.json"
+   ],
+   "extrait": "« Brasserie Georges », wikidata=Q10939",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Ferme de la Quintillière",
+   "changements": {
+    "osm": "way/138335054"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/way/138335054/full.json"
+   ],
+   "extrait": "« Ferme de la Quintillière - Bière Busard »",
+   "choix": "Rapprochement sûr : même site, au même endroit (S412)."
+  },
+  {
+   "n": "La Soyeuse",
+   "changements": {
+    "osm": "node/11594867014"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/11594867014.json"
+   ],
+   "extrait": "« La Soyeuse »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Nomade Brewery",
+   "changements": {
+    "osm": "node/12852782429"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/12852782429.json"
+   ],
+   "extrait": "« Nomade »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "La Farlodoise",
+   "changements": {
+    "osm": "node/4041646051"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/4041646051.json"
+   ],
+   "extrait": "« La Farlodoise »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie Kachmar",
+   "changements": {
+    "osm": "node/13200279683"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/13200279683.json"
+   ],
+   "extrait": "« Brasserie Kachmar »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Terre de Bières",
+   "changements": {
+    "osm": "way/150069038"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/way/150069038/full.json"
+   ],
+   "extrait": "« Terre de Bières »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "L'Affoleuse",
+   "changements": {
+    "osm": "node/7950028324"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/7950028324.json"
+   ],
+   "extrait": "« L'Affoleuse »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie Stéphanoise",
+   "changements": {
+    "osm": "node/4343465583"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/4343465583.json"
+   ],
+   "extrait": "« La Brasserie Stéphanoise »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "L'Ours qui brasse",
+   "changements": {
+    "osm": "node/3886172353"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/3886172353.json"
+   ],
+   "extrait": "« L'Ours qui brasse »",
+   "choix": "Rapprochement sûr : même nom, même site, même commune (S412)."
+  },
+  {
+   "n": "Brasserie des Ursulines",
+   "changements": {
+    "osm": "node/1083416094"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/1083416094.json"
+   ],
+   "extrait": "« Brasserie des Ursulines »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie de la Loire",
+   "changements": {
+    "osm": "way/643827357"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/way/643827357/full.json"
+   ],
+   "extrait": "« Brasserie de la Loire »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Les Bières du Temps",
+   "changements": {
+    "osm": "node/5705298290"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/5705298290.json"
+   ],
+   "extrait": "« Les Bières du Temps »",
+   "choix": "Rapprochement sûr : même nom, même site, même commune (S412)."
+  },
+  {
+   "n": "Brasserie du Pilat",
+   "changements": {
+    "osm": "node/5095193371"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/5095193371.json"
+   ],
+   "extrait": "« La brasserie du Pilat »",
+   "choix": "Rapprochement sûr : même nom, même site, même commune (S412)."
+  },
+  {
+   "n": "BIM Brasserie Indépendante Montbrisonnaise",
+   "changements": {
+    "osm": "node/7816207070"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/7816207070.json"
+   ],
+   "extrait": "« BIM »",
+   "choix": "Rapprochement sûr : même site, au même endroit (S412)."
+  },
+  {
+   "n": "La Canaille",
+   "changements": {
+    "osm": "node/2665151591"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/2665151591.json"
+   ],
+   "extrait": "« Brasserie La Canaille »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Les Brasseurs du Sornin",
+   "changements": {
+    "osm": "way/311319863"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/way/311319863/full.json"
+   ],
+   "extrait": "« Les Brasseurs du Sornin »",
+   "choix": "Rapprochement sûr : même nom, même site, même commune (S412)."
+  },
+  {
+   "n": "Les Deux Branches",
+   "changements": {
+    "osm": "node/13788368998"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/13788368998.json"
+   ],
+   "extrait": "« Les Deux Branches »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie L'Attract'Yves",
+   "changements": {
+    "osm": "node/3084894727"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/3084894727.json"
+   ],
+   "extrait": "« Micro Brasserie Attract'Yves »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "L'Écume du Guiers",
+   "changements": {
+    "osm": "node/6659874286"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/6659874286.json"
+   ],
+   "extrait": "« L'écume du Guier »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "L'Agrivoise",
+   "changements": {
+    "osm": "node/5635690114"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/5635690114.json"
+   ],
+   "extrait": "« L'Agrivoise »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie de Chanaz",
+   "changements": {
+    "osm": "node/9399667864"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/9399667864.json"
+   ],
+   "extrait": "« Brasserie de Chanaz »",
+   "choix": "Rapprochement sûr : même nom, même site, même commune (S412)."
+  },
+  {
+   "n": "Brasserie de la Pleine Lune",
+   "changements": {
+    "osm": "way/889170773"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/way/889170773/full.json"
+   ],
+   "extrait": "« Brasserie de la Pleine Lune »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie La Furieuse",
+   "changements": {
+    "osm": "node/9905372699"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/9905372699.json"
+   ],
+   "extrait": "« La Furieuse »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie Irvoy",
+   "changements": {
+    "osm": "node/14503963101"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/14503963101.json"
+   ],
+   "extrait": "« Irvoy »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie Archimalt",
+   "changements": {
+    "osm": "node/4535492293"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/4535492293.json"
+   ],
+   "extrait": "« Archimalt »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "La Barbue",
+   "changements": {
+    "osm": "way/292684260"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/way/292684260/full.json"
+   ],
+   "extrait": "« Brasserie La Barbue »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie Grésiv'ale",
+   "changements": {
+    "osm": "node/5901138391"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/5901138391.json"
+   ],
+   "extrait": "« Brasserie Grésiv'Ale »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie Paillette",
+   "changements": {
+    "osm": "node/13176942306"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/13176942306.json"
+   ],
+   "extrait": "« Paillette »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie La Lie",
+   "changements": {
+    "osm": "node/6239953103"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/6239953103.json"
+   ],
+   "extrait": "« Brasserie La Lie »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie de l'Odon",
+   "changements": {
+    "osm": "node/10350280045"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/10350280045.json"
+   ],
+   "extrait": "« Brasserie de l'Odon »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "La JJAP – Les 2 Terres",
+   "changements": {
+    "osm": "node/11286480742"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/11286480742.json"
+   ],
+   "extrait": "« Brasserie JJAP »",
+   "choix": "Rapprochement sûr : même site, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie des 9 Mondes",
+   "changements": {
+    "osm": "node/6055961590"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/6055961590.json"
+   ],
+   "extrait": "« Brasserie des 9 Mondes »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Trip-Hop",
+   "changements": {
+    "osm": "node/12896732478"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/12896732478.json"
+   ],
+   "extrait": "« Trip Hop Microbrasserie »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Baya",
+   "changements": {
+    "osm": "node/10017827471"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/10017827471.json"
+   ],
+   "extrait": "« Brasserie Baya »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie de Sutter",
+   "changements": {
+    "osm": "node/10979240449"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/10979240449.json"
+   ],
+   "extrait": "« Brasserie De Sutter »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie Insulaire",
+   "changements": {
+    "osm": "node/14056913418"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/14056913418.json"
+   ],
+   "extrait": "« Brasserie insulaire »",
+   "choix": "Rapprochement sûr : même nom, même site, même commune (S412)."
+  },
+  {
+   "n": "Les Deux Amants",
+   "changements": {
+    "osm": "node/11917657217"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/11917657217.json"
+   ],
+   "extrait": "« Les Deux Amants »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Fée d'Orge",
+   "changements": {
+    "osm": "node/10211767570"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/10211767570.json"
+   ],
+   "extrait": "« Fée d'Orge »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Le Bercail",
+   "changements": {
+    "osm": "node/12296090080"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/12296090080.json"
+   ],
+   "extrait": "« Le Bercail »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Château de la Bière",
+   "changements": {
+    "osm": "way/473969755"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/way/473969755/full.json"
+   ],
+   "extrait": "« Le Château de la Bière »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie du Perche",
+   "changements": {
+    "osm": "node/14206102015"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/14206102015.json"
+   ],
+   "extrait": "« Brasserie du Perche »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Union-B",
+   "changements": {
+    "osm": "node/6593943858"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/6593943858.json"
+   ],
+   "extrait": "« Union-B »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Fabrik2Bulles",
+   "changements": {
+    "osm": "way/511497025"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/way/511497025/full.json"
+   ],
+   "extrait": "« Fabrik2bulles »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie BakPaker",
+   "changements": {
+    "osm": "way/283759092"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/way/283759092/full.json"
+   ],
+   "extrait": "« Brasserie Bakpaker »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie de Guerlédan",
+   "changements": {
+    "osm": "node/12097842828"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/12097842828.json"
+   ],
+   "extrait": "« Brasserie de Guerlédan »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "L'Armateur",
+   "changements": {
+    "osm": "node/13926492186"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/13926492186.json"
+   ],
+   "extrait": "« L’Armateur »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasstillerie KanArFoll",
+   "changements": {
+    "osm": "node/7489748142"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/7489748142.json"
+   ],
+   "extrait": "« Brasstillerie KanArFoll »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie de Launay",
+   "changements": {
+    "osm": "node/13299563772"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/13299563772.json"
+   ],
+   "extrait": "« Brasserie de Launay »",
+   "choix": "Rapprochement sûr : objet noté par un lot (S412)."
+  },
+  {
+   "n": "Brasserie Philomenn",
+   "changements": {
+    "osm": "node/6503738019"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/6503738019.json"
+   ],
+   "extrait": "« Philomenn - Brasserie Artisanale Touken »",
+   "choix": "Rapprochement sûr : objet noté par un lot (S412)."
+  },
+  {
+   "n": "Brasserie Uncle",
+   "changements": {
+    "osm": "node/6650042721"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/6650042721.json"
+   ],
+   "extrait": "« Brasserie Uncle »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "La Fréheloise",
+   "changements": {
+    "osm": "node/8915666271"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/8915666271.json"
+   ],
+   "extrait": "« La Fréheloise »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie Dimezell",
+   "changements": {
+    "osm": "node/7491754420"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/7491754420.json"
+   ],
+   "extrait": "« Brasserie Malterie Dimezell »",
+   "choix": "Rapprochement sûr : objet noté par un lot (S412)."
+  },
+  {
+   "n": "Brasserie des 7 Îles",
+   "changements": {
+    "osm": "node/13039830603"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/13039830603.json"
+   ],
+   "extrait": "« Brasserie des 7 Iles »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie de La Ville Porte Amour",
+   "changements": {
+    "osm": "node/7491767353"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/7491767353.json"
+   ],
+   "extrait": "« Brasserie de La Ville Porte Amour »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie Nautica",
+   "changements": {
+    "osm": "node/11393879103"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/11393879103.json"
+   ],
+   "extrait": "« Nautica »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "La Riposte",
+   "changements": {
+    "osm": "node/8269542396"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/8269542396.json"
+   ],
+   "extrait": "« La Riposte »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie An Alarc'h",
+   "changements": {
+    "osm": "node/3558601597"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/3558601597.json"
+   ],
+   "extrait": "« Brasserie An Alarc'h »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie Coreff",
+   "changements": {
+    "osm": "way/144466527"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/way/144466527/full.json"
+   ],
+   "extrait": "« Brasserie Coreff »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie Tri Martolod",
+   "changements": {
+    "osm": "node/6813781760",
+    "wikidata": "Q2924032"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/6813781760.json"
+   ],
+   "extrait": "« Brasserie Tri Martolod », wikidata=Q2924032",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie D'Istribilh",
+   "changements": {
+    "osm": "way/54022033"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/way/54022033/full.json"
+   ],
+   "extrait": "« Brasserie D’istribilh »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Merlin Brasserie artisanale",
+   "changements": {
+    "osm": "node/7511124744"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/7511124744.json"
+   ],
+   "extrait": "« Merlin »",
+   "choix": "Rapprochement sûr : objet noté par un lot (S412)."
+  },
+  {
+   "n": "Le Grain du Ponant",
+   "changements": {
+    "osm": "way/126538756"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/way/126538756/full.json"
+   ],
+   "extrait": "« Le grain du Ponant »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Sklent",
+   "changements": {
+    "osm": "node/11288786294"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/11288786294.json"
+   ],
+   "extrait": "« Brasserie Sklent »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Microbrasserie PAB",
+   "changements": {
+    "osm": "node/12985439390"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/12985439390.json"
+   ],
+   "extrait": "« PAB »",
+   "choix": "Rapprochement sûr : objet noté par un lot (S412)."
+  },
+  {
+   "n": "Kauri Brewery",
+   "changements": {
+    "osm": "node/12789013325"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/12789013325.json"
+   ],
+   "extrait": "« kauri »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie de Trévarn",
+   "changements": {
+    "osm": "node/5075303526"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/5075303526.json"
+   ],
+   "extrait": "« Brasserie de Trévarn »",
+   "choix": "Rapprochement sûr : objet noté par un lot (S412)."
+  },
+  {
+   "n": "Brasserie Síbín",
+   "changements": {
+    "osm": "node/14127970242"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/14127970242.json"
+   ],
+   "extrait": "« Sibin »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie Kerav'ale",
+   "changements": {
+    "osm": "node/5589940922"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/5589940922.json"
+   ],
+   "extrait": "« Brasserie Kerav'ale, Cidrerie Rosko »",
+   "choix": "Rapprochement sûr : objet noté par un lot (S412)."
+  },
+  {
+   "n": "Le Brasseur Bavarois",
+   "changements": {
+    "osm": "node/11146069022"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/11146069022.json"
+   ],
+   "extrait": "« Le Brasseur Bavarois »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie l'Embardée",
+   "changements": {
+    "osm": "node/6820098489"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/6820098489.json"
+   ],
+   "extrait": "« Brasserie l'Embardée »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie Plouc",
+   "changements": {
+    "osm": "node/7491942730"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/7491942730.json"
+   ],
+   "extrait": "« Brasserie Plouc »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Skumenn",
+   "changements": {
+    "osm": "node/9349452771"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/9349452771.json"
+   ],
+   "extrait": "« Brasserie Skumenn »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie de la Bizhhh",
+   "changements": {
+    "osm": "node/6495267125"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/6495267125.json"
+   ],
+   "extrait": "« Brasserie de la Bizhhh »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie du Vieux Singe",
+   "changements": {
+    "osm": "node/6110669743"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/6110669743.json"
+   ],
+   "extrait": "« Brasserie du Vieux Singe »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Draenek",
+   "changements": {
+    "osm": "node/14292714001"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/14292714001.json"
+   ],
+   "extrait": "« Draenek »",
+   "choix": "Rapprochement sûr : même nom, même site, même commune (S412)."
+  },
+  {
+   "n": "Brasserie Minimum",
+   "changements": {
+    "osm": "way/49644207"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/way/49644207/full.json"
+   ],
+   "extrait": "« Brasserie Minimum »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie Smash",
+   "changements": {
+    "osm": "node/12941704513"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/12941704513.json"
+   ],
+   "extrait": "« Smash »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "La brasserie des Marais",
+   "changements": {
+    "osm": "way/135589728"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/way/135589728/full.json"
+   ],
+   "extrait": "« La brasserie des Marais »",
+   "choix": "Rapprochement sûr : même nom, même site, même commune (S412)."
+  },
+  {
+   "n": "Brasserie de l'Estran (Grand Coeff)",
+   "changements": {
+    "osm": "node/12409587194"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/12409587194.json"
+   ],
+   "extrait": "« Brasserie de l’Estran - Grand Coeff »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Microbrasserie VOL 56",
+   "changements": {
+    "osm": "node/13202136482"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/13202136482.json"
+   ],
+   "extrait": "« Microbrasserie VOL 56 »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie La Bambelle",
+   "changements": {
+    "osm": "node/4477695357"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/4477695357.json"
+   ],
+   "extrait": "« Brasserie La Bambelle »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Malterie-Brasserie Saint-Georges",
+   "changements": {
+    "osm": "node/6813884809"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/6813884809.json"
+   ],
+   "extrait": "« Malterie-Brasserie Saint-Georges »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "L'âne Brasseur",
+   "changements": {
+    "osm": "node/7935469837"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/7935469837.json"
+   ],
+   "extrait": "« L'âne Brasseur »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie Kerpiton",
+   "changements": {
+    "osm": "node/7489736738"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/7489736738.json"
+   ],
+   "extrait": "« Brasserie Kerpiton »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Microbrasserie Barque",
+   "changements": {
+    "osm": "node/6484561666"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/6484561666.json"
+   ],
+   "extrait": "« Barque! »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie Domani",
+   "changements": {
+    "osm": "node/13712266887"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/13712266887.json"
+   ],
+   "extrait": "« Domani »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie Lancelot",
+   "changements": {
+    "osm": "node/6419074234",
+    "wikidata": "Q2924020"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/6419074234.json"
+   ],
+   "extrait": "« Brasserie Lancelot », wikidata=Q2924020",
+   "choix": "Rapprochement sûr : objet noté par un lot (S412)."
+  },
+  {
+   "n": "Brasserie de l'Ouche",
+   "changements": {
+    "osm": "node/10840277210"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/10840277210.json"
+   ],
+   "extrait": "« Brasserie de l'Ouche »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie San Roce",
+   "changements": {
+    "osm": "node/6813865426"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/6813865426.json"
+   ],
+   "extrait": "« Brasserie San Roce »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie La Hulotte",
+   "changements": {
+    "osm": "node/7492071434"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/7492071434.json"
+   ],
+   "extrait": "« Brasserie La Hulotte »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie du Bouffay",
+   "changements": {
+    "osm": "node/1776401875"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/1776401875.json"
+   ],
+   "extrait": "« La Brasserie du Bouffay »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie Plormel",
+   "changements": {
+    "osm": "node/9998994373"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/9998994373.json"
+   ],
+   "extrait": "« Brasserie Plormel »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "BUBAR",
+   "changements": {
+    "osm": "node/4321343189"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/4321343189.json"
+   ],
+   "extrait": "« Bubar »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Les Brassés",
+   "changements": {
+    "osm": "node/4066680344"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/4066680344.json"
+   ],
+   "extrait": "« Les Brassés »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Little Atlantique Brewery",
+   "changements": {
+    "osm": "node/7106620281"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/7106620281.json"
+   ],
+   "extrait": "« Little Atlantique Brewery »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie Nautile",
+   "changements": {
+    "osm": "node/6495364347"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/6495364347.json"
+   ],
+   "extrait": "« Brasserie Nautile »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie Vestibule",
+   "changements": {
+    "osm": "node/13920988115"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/13920988115.json"
+   ],
+   "extrait": "« Vestibule »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "AERoFAB",
+   "changements": {
+    "osm": "node/10299468152"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/10299468152.json"
+   ],
+   "extrait": "« AERoFAB »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie Tête Haute",
+   "changements": {
+    "osm": "way/171221997"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/way/171221997/full.json"
+   ],
+   "extrait": "« Brasserie Tête Haute »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Les Papas Brasseurs",
+   "changements": {
+    "osm": "way/79179105"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/way/79179105/full.json"
+   ],
+   "extrait": "« Les Papas Brasseurs »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie La Maison Blanche",
+   "changements": {
+    "osm": "way/72125603"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/way/72125603/full.json"
+   ],
+   "extrait": "« La Maison Blanche »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie Deux Béliers",
+   "changements": {
+    "osm": "node/12328738866"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/12328738866.json"
+   ],
+   "extrait": "« Deux Béliers »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "La Turbulente",
+   "changements": {
+    "osm": "node/14089238015"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/14089238015.json"
+   ],
+   "extrait": "« La Turbulente »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "3 Brasseurs Saint-Sébastien-sur-Loire",
+   "changements": {
+    "osm": "way/65505066"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/way/65505066/full.json"
+   ],
+   "extrait": "« 3 Brasseurs »",
+   "choix": "Rapprochement sûr : même site, au même endroit (S412)."
+  },
+  {
+   "n": "La Piautre",
+   "changements": {
+    "osm": "node/4278587091"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/4278587091.json"
+   ],
+   "extrait": "« La Piautre »",
+   "choix": "Rapprochement sûr : objet noté par un lot (S412)."
+  },
+  {
+   "n": "Sterne & Mousse",
+   "changements": {
+    "osm": "node/6395824703"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/6395824703.json"
+   ],
+   "extrait": "« Brasserie Sterne et Mousse »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie Penrose",
+   "changements": {
+    "osm": "node/9124286281"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/9124286281.json"
+   ],
+   "extrait": "« Penrose »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie Les Deux Brunes",
+   "changements": {
+    "osm": "node/12400982165"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/12400982165.json"
+   ],
+   "extrait": "« Les deux brunes »",
+   "choix": "Rapprochement sûr : objet noté par un lot (S412)."
+  },
+  {
+   "n": "Guibs Beer",
+   "changements": {
+    "osm": "node/13322285730"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/13322285730.json"
+   ],
+   "extrait": "« Guibs Beer »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Mage Malte",
+   "changements": {
+    "osm": "way/103036921"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/way/103036921/full.json"
+   ],
+   "extrait": "« Mage Malte »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie Septante-Deux",
+   "changements": {
+    "osm": "node/7577451268"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/7577451268.json"
+   ],
+   "extrait": "« Brasserie Septante-deux »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie de Montmirail",
+   "changements": {
+    "osm": "node/10281244982"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/10281244982.json"
+   ],
+   "extrait": "« Brew Pub Artisanat »",
+   "choix": "Rapprochement sûr : objet noté par un lot (S412)."
+  },
+  {
+   "n": "La Chaloupe Brasserie",
+   "changements": {
+    "osm": "node/12185022882"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/12185022882.json"
+   ],
+   "extrait": "« La Chaloupe Brasserie »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Les Brasseurs de la Vie",
+   "changements": {
+    "osm": "node/11089223507"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/11089223507.json"
+   ],
+   "extrait": "« Les Brasseurs de la Vie »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie La Cibulle",
+   "changements": {
+    "osm": "node/4485264669"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/4485264669.json"
+   ],
+   "extrait": "« La Cibulle »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie La N'O",
+   "changements": {
+    "osm": "node/5401552281"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/5401552281.json"
+   ],
+   "extrait": "« Brasserie La N'O »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie Mélusine",
+   "changements": {
+    "osm": "node/7082485555",
+    "wikidata": "Q2924018"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/7082485555.json"
+   ],
+   "extrait": "« Brasserie Mélusine », wikidata=Q2924018",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie Garatelle",
+   "changements": {
+    "osm": "way/127664018"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/way/127664018/full.json"
+   ],
+   "extrait": "« Brasserie Garatelle »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Les Fous Brassant",
+   "changements": {
+    "osm": "way/151834375"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/way/151834375/full.json"
+   ],
+   "extrait": "« Les Fous Brassant »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "3 Brasseurs La Roche-sur-Yon",
+   "changements": {
+    "osm": "way/1003170882"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/way/1003170882/full.json"
+   ],
+   "extrait": "« 3 Brasseurs »",
+   "choix": "Rapprochement sûr : même site, au même endroit (S412)."
+  },
+  {
+   "n": "Art Is An Ale Brewing",
+   "changements": {
+    "osm": "node/4746982422"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/4746982422.json"
+   ],
+   "extrait": "« Art Is An Ale Brewing »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie du Vauret",
+   "changements": {
+    "osm": "node/4432511296"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/4432511296.json"
+   ],
+   "extrait": "« Brasserie du Vauret »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "La Brasserie des Écluses",
+   "changements": {
+    "osm": "node/7218292289"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/7218292289.json"
+   ],
+   "extrait": "« La Brasserie des écluses »",
+   "choix": "Rapprochement sûr : objet noté par un lot (S412)."
+  },
+  {
+   "n": "Mouss'bat",
+   "changements": {
+    "osm": "node/7218412884"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/7218412884.json"
+   ],
+   "extrait": "« Mouss’bat »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "La Brasserie du Four à Briques",
+   "changements": {
+    "osm": "node/12209214341"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/12209214341.json"
+   ],
+   "extrait": "« La brasserie du Four à Briques »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "HopRock",
+   "changements": {
+    "osm": "node/7218406989"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/7218406989.json"
+   ],
+   "extrait": "« Brasserie HopRock »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Ouche Nanon",
+   "changements": {
+    "osm": "node/12104447275"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/12104447275.json"
+   ],
+   "extrait": "« Ouche Nanon »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie Bos",
+   "changements": {
+    "osm": "node/4374265179"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/4374265179.json"
+   ],
+   "extrait": "« Brasserie Bos »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie de l'Arnon",
+   "changements": {
+    "osm": "way/1472195010"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/way/1472195010/full.json"
+   ],
+   "extrait": "« Brasserie de l’Arnon »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie artisanale du Contrevent",
+   "changements": {
+    "osm": "way/203703300"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/way/203703300/full.json"
+   ],
+   "extrait": "« Brasserie du Contrevent »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie La Palisse",
+   "changements": {
+    "osm": "node/13810711759"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/13810711759.json"
+   ],
+   "extrait": "« Brasserie La Palisse »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Beer'Berry",
+   "changements": {
+    "osm": "node/9482244127"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/9482244127.json"
+   ],
+   "extrait": "« Beer'Berry »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie de Chandres (L'Eurélienne)",
+   "changements": {
+    "osm": "node/4530278391"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/4530278391.json"
+   ],
+   "extrait": "« Micro-brasserie l'Eurélienne »",
+   "choix": "Rapprochement sûr : objet noté par un lot (S412)."
+  },
+  {
+   "n": "Brasserie Bacquet et Cie",
+   "changements": {
+    "osm": "node/13358748900"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/13358748900.json"
+   ],
+   "extrait": "« Brasserie Bacquet »",
+   "choix": "Rapprochement sûr : objet noté par un lot (S412)."
+  },
+  {
+   "n": "Brasserie du Père Saint'Oy",
+   "changements": {
+    "osm": "node/10929096211"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/10929096211.json"
+   ],
+   "extrait": "« Brasserie du pèreSaint'Oy »",
+   "choix": "Rapprochement sûr : objet noté par un lot (S412)."
+  },
+  {
+   "n": "Back in Malt",
+   "changements": {
+    "osm": "node/10865053092"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/10865053092.json"
+   ],
+   "extrait": "« Back in Malt »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie du Jugement Dernier",
+   "changements": {
+    "osm": "node/7568278437"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/7568278437.json"
+   ],
+   "extrait": "« Brasserie du jugement dernier »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brew-Vernet",
+   "changements": {
+    "osm": "way/391271892"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/way/391271892/full.json"
+   ],
+   "extrait": "« Brew Vernet »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie des Estives",
+   "changements": {
+    "osm": "node/13012188555"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/13012188555.json"
+   ],
+   "extrait": "« Brasserie des Estives »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie des Montagnes",
+   "changements": {
+    "osm": "node/13702345820"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/13702345820.json"
+   ],
+   "extrait": "« Brasserie des Montagnes »",
+   "choix": "Rapprochement sûr : objet noté par un lot (S412)."
+  },
+  {
+   "n": "Brasserie du Sancy",
+   "changements": {
+    "osm": "node/13810536073"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/13810536073.json"
+   ],
+   "extrait": "« Brasserie du Sancy »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Dark Lab Brewing",
+   "changements": {
+    "osm": "node/13061456701"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/13061456701.json"
+   ],
+   "extrait": "« Dark Lab »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Micro Brasserie de Chamonix",
+   "changements": {
+    "osm": "node/278074798"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/278074798.json"
+   ],
+   "extrait": "« Micro Brasserie de Chamonix »",
+   "choix": "Rapprochement sûr : objet noté par un lot (S412)."
+  },
+  {
+   "n": "Brasserie La Rochoise",
+   "changements": {
+    "osm": "node/7699915797"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/7699915797.json"
+   ],
+   "extrait": "« Brasserie La Rochoise »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Micro-brasserie K&G",
+   "changements": {
+    "osm": "node/7457615701"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/7457615701.json"
+   ],
+   "extrait": "« K&G Green Valley »",
+   "choix": "Rapprochement sûr : même site, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie du Mont Salève",
+   "changements": {
+    "osm": "way/78492082",
+    "wikidata": "Q106634481"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/way/78492082/full.json"
+   ],
+   "extrait": "« Brasserie du Mont Salève », wikidata=Q106634481",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie des sources de l'Ouche",
+   "changements": {
+    "osm": "node/11403951214"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/11403951214.json"
+   ],
+   "extrait": "« Brasserie des sources de l’Ouche »",
+   "choix": "Rapprochement sûr : objet noté par un lot (S412)."
+  },
+  {
+   "n": "Brasserie Bouillant",
+   "changements": {
+    "osm": "node/13022400333"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/13022400333.json"
+   ],
+   "extrait": "« Brasserie Bouillant »",
+   "choix": "Rapprochement sûr : objet noté par un lot (S412)."
+  },
+  {
+   "n": "Brasserie de la Roche Aigüe",
+   "changements": {
+    "osm": "node/5459201557"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/5459201557.json"
+   ],
+   "extrait": "« Brasserie de la Roche Aigüe »",
+   "choix": "Rapprochement sûr : objet noté par un lot (S412)."
+  },
+  {
+   "n": "Brasserie Burgonde",
+   "changements": {
+    "osm": "node/4779992963"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/4779992963.json"
+   ],
+   "extrait": "« Brasserie Burgonde »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Belenium",
+   "changements": {
+    "osm": "node/5462389367"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/5462389367.json"
+   ],
+   "extrait": "« Brasserie Belenium »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie Elixkir",
+   "changements": {
+    "osm": "way/121739814"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/way/121739814/full.json"
+   ],
+   "extrait": "« Brasserie Elixkir »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie La Kanopée",
+   "changements": {
+    "osm": "node/6765218586"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/6765218586.json"
+   ],
+   "extrait": "« La Kanopée »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Microbrasserie La Clé de Voûte",
+   "changements": {
+    "osm": "node/13902349703"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/13902349703.json"
+   ],
+   "extrait": "« Microbrasserie La Clé de Voute »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "90 BPM Brewing Co.",
+   "changements": {
+    "osm": "node/9787547437"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/9787547437.json"
+   ],
+   "extrait": "« 90 BPM Brewing Co. »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Hélie, microbrasserie solaire",
+   "changements": {
+    "osm": "node/11960475502"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/11960475502.json"
+   ],
+   "extrait": "« Hélie - Microbrasserie Solaire »",
+   "choix": "Rapprochement sûr : objet noté par un lot (S412)."
+  },
+  {
+   "n": "Terra Comtix",
+   "changements": {
+    "osm": "node/8040405920"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/8040405920.json"
+   ],
+   "extrait": "« Terra Comtix »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Bière du Doubs",
+   "changements": {
+    "osm": "node/3046783333"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/3046783333.json"
+   ],
+   "extrait": "« Bière du Doubs »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie La Bonne Bouille",
+   "changements": {
+    "osm": "node/7402136665"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/7402136665.json"
+   ],
+   "extrait": "« La Bonne Bouille »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie Gangloff",
+   "changements": {
+    "osm": "node/6039450606"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/6039450606.json"
+   ],
+   "extrait": "« Gangloff Brasserie »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Les 2 Fûts",
+   "changements": {
+    "osm": "node/11811658227"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/11811658227.json"
+   ],
+   "extrait": "« Les 2 Fûts »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie Backporte",
+   "changements": {
+    "osm": "node/9246694337"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/9246694337.json"
+   ],
+   "extrait": "« Brasserie Backporte »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie de la Quiotte",
+   "changements": {
+    "osm": "node/8762268374"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/8762268374.json"
+   ],
+   "extrait": "« Brasserie de la Quiotte »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "La Chauffouillarde",
+   "changements": {
+    "osm": "node/8891128698"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/8891128698.json"
+   ],
+   "extrait": "« La Chauffouillarde »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie Levain",
+   "changements": {
+    "osm": "node/11466041614"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/11466041614.json"
+   ],
+   "extrait": "« Brasserie Levain »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "La Rouget de Lisle",
+   "changements": {
+    "osm": "way/480687423"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/way/480687423/full.json"
+   ],
+   "extrait": "« Brasserie La Rouget de Lisle »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "La Franche",
+   "changements": {
+    "osm": "node/3901175170"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/3901175170.json"
+   ],
+   "extrait": "« La Franche »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie Vachement Jura",
+   "changements": {
+    "osm": "node/5924898483"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/5924898483.json"
+   ],
+   "extrait": "« Brasserie Vachement Jura »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie Frizon",
+   "changements": {
+    "osm": "node/11308281785"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/11308281785.json"
+   ],
+   "extrait": "« Brasserie Frizon »",
+   "choix": "Rapprochement sûr : objet noté par un lot (S412)."
+  },
+  {
+   "n": "Le Franc Brasseur",
+   "changements": {
+    "osm": "node/12553658965"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/12553658965.json"
+   ],
+   "extrait": "« Le Fanc Brasseur »",
+   "choix": "Rapprochement sûr : objet noté par un lot (S412)."
+  },
+  {
+   "n": "Bières de la Colline",
+   "changements": {
+    "osm": "node/8090252861"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/8090252861.json"
+   ],
+   "extrait": "« Bar Brasserie Bières de la colline »",
+   "choix": "Rapprochement sûr : objet noté par un lot (S412)."
+  },
+  {
+   "n": "Brasserie Larché",
+   "changements": {
+    "osm": "way/72814443"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/way/72814443/full.json"
+   ],
+   "extrait": "« Brasserie Larché »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie de Vézelay",
+   "changements": {
+    "osm": "node/2449887380"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/2449887380.json"
+   ],
+   "extrait": "« Brasserie de Vézelay »",
+   "choix": "Rapprochement sûr : même nom, même site, même commune (S412)."
+  },
+  {
+   "n": "Grand Duc Microbrasserie",
+   "changements": {
+    "osm": "node/10582464131"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/10582464131.json"
+   ],
+   "extrait": "« Grand Duc Microbrasserie »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Fayyar",
+   "changements": {
+    "osm": "node/11219289861"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/11219289861.json"
+   ],
+   "extrait": "« Fayyar »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "La Jurassique",
+   "changements": {
+    "osm": "node/5924870966"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/5924870966.json"
+   ],
+   "extrait": "« La Jurassique »",
+   "choix": "Rapprochement sûr : objet noté par un lot (S412)."
+  },
+  {
+   "n": "Brasserie du Lizon",
+   "changements": {
+    "osm": "node/8841549976"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/8841549976.json"
+   ],
+   "extrait": "« Brasserie du Lizon »",
+   "choix": "Rapprochement sûr : objet noté par un lot (S412)."
+  },
+  {
+   "n": "Brasserie Hoptimalt",
+   "changements": {
+    "osm": "node/7431276429"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/7431276429.json"
+   ],
+   "extrait": "« Brasserie Hoptimalt »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie l’Origine du Monde",
+   "changements": {
+    "osm": "node/12857497160"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/12857497160.json"
+   ],
+   "extrait": "« L’Origine du Monde »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie La Nocturne",
+   "changements": {
+    "osm": "node/5924933401"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/5924933401.json"
+   ],
+   "extrait": "« Brasserie artisanale La Nocturne »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie des Trois Épis",
+   "changements": {
+    "osm": "way/202657780"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/way/202657780/full.json"
+   ],
+   "extrait": "« Brasserie des Trois Épis »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie 1551",
+   "changements": {
+    "osm": "node/12893698260"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/12893698260.json"
+   ],
+   "extrait": "« Brasserie 1551 »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "La Vaugermaine",
+   "changements": {
+    "osm": "node/11378658936"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/11378658936.json"
+   ],
+   "extrait": "« La Vaugermaine »",
+   "choix": "Rapprochement sûr : objet noté par un lot (S412)."
+  },
+  {
+   "n": "La Sauvage (Brasserie des Hautes Vallées)",
+   "changements": {
+    "osm": "node/6269302527"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/6269302527.json"
+   ],
+   "extrait": "« La Sauvage »",
+   "choix": "Rapprochement sûr : objet noté par un lot (S412)."
+  },
+  {
+   "n": "Brasserie Cordoeil",
+   "changements": {
+    "osm": "way/196652351"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/way/196652351/full.json"
+   ],
+   "extrait": "« Brasserie Cordœil »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie de l'Aubrée",
+   "changements": {
+    "osm": "node/12787997815"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/12787997815.json"
+   ],
+   "extrait": "« Brasserie de l'Aubrée »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Bière de la Durance",
+   "changements": {
+    "osm": "way/1341793435"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/way/1341793435/full.json"
+   ],
+   "extrait": "« Bière de la Durance »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "B3 Brasserie Bio de Briançon",
+   "changements": {
+    "osm": "node/10007300294"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/10007300294.json"
+   ],
+   "extrait": "« B3 Brasserie Bio de Briançon »",
+   "choix": "Rapprochement sûr : objet noté par un lot (S412)."
+  },
+  {
+   "n": "Brasserie Interstellaire du Dévoluy",
+   "changements": {
+    "osm": "node/11459867968"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/11459867968.json"
+   ],
+   "extrait": "« Brasserie Interstellaire du Dévoluy »",
+   "choix": "Rapprochement sûr : objet noté par un lot (S412)."
+  },
+  {
+   "n": "Brasserie Tourmente",
+   "changements": {
+    "osm": "node/2311670513"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/2311670513.json"
+   ],
+   "extrait": "« La Tourmente »",
+   "choix": "Rapprochement sûr : objet noté par un lot (S412)."
+  },
+  {
+   "n": "Brasserie d'Ancelle",
+   "changements": {
+    "osm": "way/69689919"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/way/69689919/full.json"
+   ],
+   "extrait": "« Brasserie d'Ancelle »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Le Monde d'Après - Brewpub",
+   "changements": {
+    "osm": "node/10124387987"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/10124387987.json"
+   ],
+   "extrait": "« Le monde d'après »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie Artisanale de Serre-Ponçon",
+   "changements": {
+    "osm": "way/1044149663"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/way/1044149663/full.json"
+   ],
+   "extrait": "« Brasserie Artisanale de Serre-Ponçon »",
+   "choix": "Rapprochement sûr : objet noté par un lot (S412)."
+  },
+  {
+   "n": "Brass.Art",
+   "changements": {
+    "osm": "node/13584735889"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/13584735889.json"
+   ],
+   "extrait": "« Brass.Art’ »",
+   "choix": "Rapprochement sûr : objet noté par un lot (S412)."
+  },
+  {
+   "n": "Aquae Maltae",
+   "changements": {
+    "osm": "node/9931817876"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/9931817876.json"
+   ],
+   "extrait": "« Aquae Maltae »",
+   "choix": "Rapprochement sûr : objet noté par un lot (S412)."
+  },
+  {
+   "n": "La Petite Aixoise",
+   "changements": {
+    "osm": "node/12083301444"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/12083301444.json"
+   ],
+   "extrait": "« La Petite aixoise »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie Zoumaï",
+   "changements": {
+    "osm": "node/6387251925"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/6387251925.json"
+   ],
+   "extrait": "« Zoumaï »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Keg & Can Brewpub",
+   "changements": {
+    "osm": "node/11171082684"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/11171082684.json"
+   ],
+   "extrait": "« Keg & Can »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "La Camaraderie",
+   "changements": {
+    "osm": "node/14190681815"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/14190681815.json"
+   ],
+   "extrait": "« La Camaraderie »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "La Snook",
+   "changements": {
+    "osm": "node/7274140076"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/7274140076.json"
+   ],
+   "extrait": "« La Snook »",
+   "choix": "Rapprochement sûr : objet noté par un lot (S412)."
+  },
+  {
+   "n": "Bière de la Rade",
+   "changements": {
+    "osm": "node/5469422321"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/5469422321.json"
+   ],
+   "extrait": "« Bière de la rade »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie artisanale La Blonde et la Brune",
+   "changements": {
+    "osm": "node/14122464254"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/14122464254.json"
+   ],
+   "extrait": "« Brasserie artisanale la blonde & la brune »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "La Brasserie d'à côté (Madame Dusse)",
+   "changements": {
+    "osm": "node/7281937910"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/7281937910.json"
+   ],
+   "extrait": "« Brasserie d'à côté »",
+   "choix": "Rapprochement sûr : même site, au même endroit (S412)."
+  },
+  {
+   "n": "La Tuf (Le Tailleur de Bières)",
+   "changements": {
+    "osm": "node/6662669739"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/6662669739.json"
+   ],
+   "extrait": "« La Tuf Le Tailleur De Bieres »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie Neuja",
+   "changements": {
+    "osm": "way/205054010"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/way/205054010/full.json"
+   ],
+   "extrait": "« Brasserie Neuja »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "La Tchouc",
+   "changements": {
+    "osm": "node/11401868369"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/11401868369.json"
+   ],
+   "extrait": "« La Tchouc »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie Artisanale du Luberon",
+   "changements": {
+    "osm": "way/653751325"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/way/653751325/full.json"
+   ],
+   "extrait": "« Brasserie Artisanale du Luberon »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie Artisanale du Mont Ventoux",
+   "changements": {
+    "osm": "way/90927651",
+    "wikidata": "Q96943417"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/way/90927651/full.json"
+   ],
+   "extrait": "« Brasserie artisanale du mont Ventoux », wikidata=Q96943417",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Améno",
+   "changements": {
+    "osm": "way/996274090"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/way/996274090/full.json"
+   ],
+   "extrait": "« Brasserie Ameno »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie Epicentre",
+   "changements": {
+    "osm": "node/13875880501"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/13875880501.json"
+   ],
+   "extrait": "« Brasserie Epicentre Pertuis »",
+   "choix": "Rapprochement sûr : même site, au même endroit (S412)."
+  },
+  {
+   "n": "Les Dÿades",
+   "changements": {
+    "osm": "node/4329293489"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/4329293489.json"
+   ],
+   "extrait": "« Les Dyades »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "La Brasserie Artisanale de Nice",
+   "changements": {
+    "osm": "node/4009780894"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/4009780894.json"
+   ],
+   "extrait": "« La Brasserie Artisanale de Nice »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie Les 3 Loups",
+   "changements": {
+    "osm": "node/4853114407"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/4853114407.json"
+   ],
+   "extrait": "« Brasserie des 3 loups »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie Castelain",
+   "changements": {
+    "osm": "way/1115007564"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/way/1115007564/full.json"
+   ],
+   "extrait": "« Brasserie Castelain »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie Saint-Germain (Page 24)",
+   "changements": {
+    "osm": "way/241533750"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/way/241533750/full.json"
+   ],
+   "extrait": "« Brasserie Saint-Germain »",
+   "choix": "Rapprochement sûr : même site, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie du Funquet",
+   "changements": {
+    "osm": "node/13169111714"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/13169111714.json"
+   ],
+   "extrait": "« Brasserie du Funquet »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie Quentovic",
+   "changements": {
+    "osm": "node/6067309743"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/6067309743.json"
+   ],
+   "extrait": "« Brasserie Quentovic »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie de Mai",
+   "changements": {
+    "osm": "node/9429423288"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/9429423288.json"
+   ],
+   "extrait": "« Brasserie de Mai »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Wattbeer (La Drache)",
+   "changements": {
+    "osm": "node/9248658524"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/9248658524.json"
+   ],
+   "extrait": "« Brasserie Wattbeer »",
+   "choix": "Rapprochement sûr : même site, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie Delbeke",
+   "changements": {
+    "osm": "node/12459628201"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/12459628201.json"
+   ],
+   "extrait": "« Brasserie Delbeke »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Bears' Tavern",
+   "changements": {
+    "osm": "node/9952959651"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/9952959651.json"
+   ],
+   "extrait": "« Bears' Tavern - Microbrasserie »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie de la Somme",
+   "changements": {
+    "osm": "node/6332099593"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/6332099593.json"
+   ],
+   "extrait": "« Brasserie de la Somme »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie Hommelpap",
+   "changements": {
+    "osm": "node/10730714849"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/10730714849.json"
+   ],
+   "extrait": "« Brasserie Hommelpap »",
+   "choix": "Rapprochement sûr : objet noté par un lot (S412)."
+  },
+  {
+   "n": "Brasserie du Pays Flamand",
+   "changements": {
+    "osm": "node/11991484027"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/11991484027.json"
+   ],
+   "extrait": "« Brasserie du Pays Flamand »",
+   "choix": "Rapprochement sûr : objet noté par un lot (S412)."
+  },
+  {
+   "n": "Monsieur Paon",
+   "changements": {
+    "osm": "node/12513030601"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/12513030601.json"
+   ],
+   "extrait": "« Monsieur Paon / Brasserie Craft »",
+   "choix": "Rapprochement sûr : objet noté par un lot (S412)."
+  },
+  {
+   "n": "Brasserie de Saint-Sylvestre (3 Monts)",
+   "changements": {
+    "osm": "way/100997989"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/way/100997989/full.json"
+   ],
+   "extrait": "« Brasserie de Saint-Sylvestre »",
+   "choix": "Rapprochement sûr : même site, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie La Choulette",
+   "changements": {
+    "osm": "node/6067309744",
+    "wikidata": "Q2924012"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/6067309744.json"
+   ],
+   "extrait": "« Brasserie La Choulette », wikidata=Q2924012",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie Thiriez",
+   "changements": {
+    "osm": "node/6067309792"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/6067309792.json"
+   ],
+   "extrait": "« Brasserie Thiriez »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie au Baron",
+   "changements": {
+    "osm": "node/2407350987"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/2407350987.json"
+   ],
+   "extrait": "« Brasserie Au baron »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie Breweppes",
+   "changements": {
+    "osm": "node/9243491714"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/9243491714.json"
+   ],
+   "extrait": "« Breweppes »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie des Sources",
+   "changements": {
+    "osm": "node/12459647701"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/12459647701.json"
+   ],
+   "extrait": "« Brasserie des Sources »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Célestin - La Micro-Brasserie du Vieux-Lille",
+   "changements": {
+    "osm": "way/48633944"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/way/48633944/full.json"
+   ],
+   "extrait": "« Célestin »",
+   "choix": "Rapprochement sûr : même site, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie Cambier",
+   "changements": {
+    "osm": "node/4688439590"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/4688439590.json"
+   ],
+   "extrait": "« Brasserie Cambier »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Micro Brasserie Hardy",
+   "changements": {
+    "osm": "node/11338554723"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/11338554723.json"
+   ],
+   "extrait": "« Brasserie Hardy »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie Lilloise",
+   "changements": {
+    "osm": "node/6924345335"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/6924345335.json"
+   ],
+   "extrait": "« Brasserie Lilloise »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie Motte Cordonnier",
+   "changements": {
+    "osm": "node/12459628301"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/12459628301.json"
+   ],
+   "extrait": "« Brasserie Motte-Cordonnier »",
+   "choix": "Rapprochement sûr : même nom, même site, même commune (S412)."
+  },
+  {
+   "n": "Brasserie Tandem",
+   "changements": {
+    "osm": "node/10276271181"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/10276271181.json"
+   ],
+   "extrait": "« Tandem »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie de la Villette",
+   "changements": {
+    "osm": "way/1040447470"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/way/1040447470/full.json"
+   ],
+   "extrait": "« Brasserie de la Villette »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie des Lions",
+   "changements": {
+    "osm": "node/11338554724"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/11338554724.json"
+   ],
+   "extrait": "« Brasserie des Lions »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie du Gorguechon",
+   "changements": {
+    "osm": "node/12459213502"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/12459213502.json"
+   ],
+   "extrait": "« Brasserie du Gorguechon »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie de Vaucelles",
+   "changements": {
+    "osm": "way/842455670"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/way/842455670/full.json"
+   ],
+   "extrait": "« Brasserie de l'Abbaye de Vaucelles »",
+   "choix": "Rapprochement sûr : même site, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie d'Amblise",
+   "changements": {
+    "osm": "node/12778809916"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/12778809916.json"
+   ],
+   "extrait": "« Brasserie d'Amblise »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie Brewbaix",
+   "changements": {
+    "osm": "node/6949765472"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/6949765472.json"
+   ],
+   "extrait": "« Brasserie BrewBaix »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Aux Enfants Terribles",
+   "changements": {
+    "osm": "way/152061847"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/way/152061847/full.json"
+   ],
+   "extrait": "« Aux Enfants Terribles »",
+   "choix": "Rapprochement sûr : objet noté par un lot (S412)."
+  },
+  {
+   "n": "Brasserie L'Intemporelle",
+   "changements": {
+    "osm": "way/640597055"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/way/640597055/full.json"
+   ],
+   "extrait": "« Brasserie L'intemporelle »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Soquee Brewing",
+   "changements": {
+    "osm": "node/14005957401"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/14005957401.json"
+   ],
+   "extrait": "« Soquee Brewing »",
+   "choix": "Rapprochement sûr : objet noté par un lot (S412)."
+  },
+  {
+   "n": "Brasserie La Baleine",
+   "changements": {
+    "osm": "node/3515250017"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/3515250017.json"
+   ],
+   "extrait": "« La Baleine »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie Nemeto",
+   "changements": {
+    "osm": "way/1024690864"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/way/1024690864/full.json"
+   ],
+   "extrait": "« Nemeto »",
+   "choix": "Rapprochement sûr : objet noté par un lot (S412)."
+  },
+  {
+   "n": "Brasserie Gallia",
+   "changements": {
+    "osm": "node/4449883375"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/4449883375.json"
+   ],
+   "extrait": "« Brasserie Gallia »",
+   "choix": "Rapprochement sûr : objet noté par un lot (S412)."
+  },
+  {
+   "n": "Brasserie du Grand Paris",
+   "changements": {
+    "osm": "way/63986250"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/way/63986250/full.json"
+   ],
+   "extrait": "« Brasserie du Grand Paris »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie Outland",
+   "changements": {
+    "osm": "node/7692044873"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/7692044873.json"
+   ],
+   "extrait": "« Brasserie Outland »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie Parisis",
+   "changements": {
+    "osm": "node/10024333612"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/10024333612.json"
+   ],
+   "extrait": "« Parisis »",
+   "choix": "Rapprochement sûr : objet noté par un lot (S412)."
+  },
+  {
+   "n": "L'Instant",
+   "changements": {
+    "osm": "node/8075481374"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/8075481374.json"
+   ],
+   "extrait": "« Bières L'Instant »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "La Bière de Provins",
+   "changements": {
+    "osm": "node/10720582405"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/10720582405.json"
+   ],
+   "extrait": "« La Bière de Provins »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Les Bières de Papa",
+   "changements": {
+    "osm": "node/12880432481"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/12880432481.json"
+   ],
+   "extrait": "« Les Bières de Papa »",
+   "choix": "Rapprochement sûr : même nom, même site, même commune (S412)."
+  },
+  {
+   "n": "La P'tite Sœur",
+   "changements": {
+    "osm": "node/4139006665"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/4139006665.json"
+   ],
+   "extrait": "« La P'tite Sœur »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie O'Clock Brewing",
+   "changements": {
+    "osm": "node/8569824217"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/8569824217.json"
+   ],
+   "extrait": "« O'clock Brewing »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie Toussaint",
+   "changements": {
+    "osm": "node/12403272878"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/12403272878.json"
+   ],
+   "extrait": "« Brasserie Toussaint »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie artisanale de Marcoussis (OX)",
+   "changements": {
+    "osm": "way/146093848"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/way/146093848/full.json"
+   ],
+   "extrait": "« Brasserie Ox »",
+   "choix": "Rapprochement sûr : même site, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie d'Orville",
+   "changements": {
+    "osm": "node/10287680510"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/10287680510.json"
+   ],
+   "extrait": "« Brasserie d'Orville »",
+   "choix": "Rapprochement sûr : objet noté par un lot (S412)."
+  },
+  {
+   "n": "Ferme Brasserie du Vexin",
+   "changements": {
+    "osm": "node/1392664965"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/1392664965.json"
+   ],
+   "extrait": "« Ferme Brasserie du Vexin »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Terrabière",
+   "changements": {
+    "osm": "way/146946125"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/way/146946125/full.json"
+   ],
+   "extrait": "« Terrabière »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie de Monthermé",
+   "changements": {
+    "osm": "node/13104039484"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/13104039484.json"
+   ],
+   "extrait": "« Brasserie artisanale de Monthermé »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Les Anges Déchus",
+   "changements": {
+    "osm": "way/225205516"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/way/225205516/full.json"
+   ],
+   "extrait": "« Les Anges Déchus »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Senses Brewing",
+   "changements": {
+    "osm": "node/7905575381"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/7905575381.json"
+   ],
+   "extrait": "« Senses Brewing »",
+   "choix": "Rapprochement sûr : objet noté par un lot (S412)."
+  },
+  {
+   "n": "Bières et Tentations",
+   "changements": {
+    "osm": "way/381272627"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/way/381272627/full.json"
+   ],
+   "extrait": "« Bières et Tentations »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie Tête de Chou",
+   "changements": {
+    "osm": "node/11874043074"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/11874043074.json"
+   ],
+   "extrait": "« Tête de chou - La Taproom »",
+   "choix": "Rapprochement sûr : même site, au même endroit (S412)."
+  },
+  {
+   "n": "La Lorraine Perdue",
+   "changements": {
+    "osm": "node/7485822506"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/7485822506.json"
+   ],
+   "extrait": "« La Lorraine Perdue »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie Cheval",
+   "changements": {
+    "osm": "node/5115954707"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/5115954707.json"
+   ],
+   "extrait": "« Brasserie Cheval »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "The Piggy Brewing Company",
+   "changements": {
+    "osm": "node/1295457131"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/1295457131.json"
+   ],
+   "extrait": "« The Piggy Brewing Company »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Hoppy Road",
+   "changements": {
+    "osm": "way/113948286"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/way/113948286/full.json"
+   ],
+   "extrait": "« Hoppy Road »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "La Châouette",
+   "changements": {
+    "osm": "node/7452541100"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/7452541100.json"
+   ],
+   "extrait": "« La Châouette »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie Tumulte",
+   "changements": {
+    "osm": "node/7364577884"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/7364577884.json"
+   ],
+   "extrait": "« Brasserie Tumulte »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie d'Austrasie",
+   "changements": {
+    "osm": "node/11119444703"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/11119444703.json"
+   ],
+   "extrait": "« Brasserie d'Austrasie »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "La Fabrique des GrÔ",
+   "changements": {
+    "osm": "node/4762462372"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/4762462372.json"
+   ],
+   "extrait": "« La BrÂss' - La Fabrique des GrÔ »",
+   "choix": "Rapprochement sûr : même site, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie de Clémery",
+   "changements": {
+    "osm": "node/12081626755"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/12081626755.json"
+   ],
+   "extrait": "« Brasserie de Clémery »",
+   "choix": "Rapprochement sûr : même nom, même site, même commune (S412)."
+  },
+  {
+   "n": "Brasserie Coincoin",
+   "changements": {
+    "osm": "node/5425376404"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/5425376404.json"
+   ],
+   "extrait": "« Brasserie Coincoin »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie Grenaille",
+   "changements": {
+    "osm": "node/2049873481"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/2049873481.json"
+   ],
+   "extrait": "« Microbrasserie Grenaille »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie de la Saulx",
+   "changements": {
+    "osm": "node/5250142772"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/5250142772.json"
+   ],
+   "extrait": "« Brasserie de la Saulx »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Hop Farmer",
+   "changements": {
+    "osm": "node/9374669717"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/9374669717.json"
+   ],
+   "extrait": "« Hop Farmer »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "La Bière de Metz",
+   "changements": {
+    "osm": "node/5670534585"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/5670534585.json"
+   ],
+   "extrait": "« La Bière de Metz »",
+   "choix": "Rapprochement sûr : objet noté par un lot (S412)."
+  },
+  {
+   "n": "La Grenouille Assoiffée",
+   "changements": {
+    "osm": "node/9212474016"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/9212474016.json"
+   ],
+   "extrait": "« La Grenouille Assoiffée »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie La Tuilerie",
+   "changements": {
+    "osm": "node/12104672114"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/12104672114.json"
+   ],
+   "extrait": "« Brasserie La Tuilerie »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie Papyllon",
+   "changements": {
+    "osm": "node/10855708905"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/10855708905.json"
+   ],
+   "extrait": "« Brasserie Papyllon »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie Galibot",
+   "changements": {
+    "osm": "node/11543788229"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/11543788229.json"
+   ],
+   "extrait": "« Brasserie Galibot »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie Régal Potes",
+   "changements": {
+    "osm": "way/285570943"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/way/285570943/full.json"
+   ],
+   "extrait": "« Brasserie Régal'potes »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie Perle",
+   "changements": {
+    "osm": "way/1103210412"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/way/1103210412/full.json"
+   ],
+   "extrait": "« Perle »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie La Mercière",
+   "changements": {
+    "osm": "way/198022482"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/way/198022482/full.json"
+   ],
+   "extrait": "« Brasserie La Mercière »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Les Brasseurs du Ried",
+   "changements": {
+    "osm": "node/5386621145"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/5386621145.json"
+   ],
+   "extrait": "« Les Brasseurs du Ried »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brassin des Frangins",
+   "changements": {
+    "osm": "node/9963847419"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/9963847419.json"
+   ],
+   "extrait": "« Le Brassin des Frangins »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie Le Centième Singe",
+   "changements": {
+    "osm": "node/11096764625"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/11096764625.json"
+   ],
+   "extrait": "« Brasserie le Centième Singe »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie Guilhéon",
+   "changements": {
+    "osm": "node/9149988606"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/9149988606.json"
+   ],
+   "extrait": "« Brasserie Guilhéon »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie Bendorf",
+   "changements": {
+    "osm": "node/4382759721"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/4382759721.json"
+   ],
+   "extrait": "« Brasserie Bendorf »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "BroBrew",
+   "changements": {
+    "osm": "node/13872061602"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/13872061602.json"
+   ],
+   "extrait": "« BroBrew »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie Les Semblables",
+   "changements": {
+    "osm": "node/10566109380"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/10566109380.json"
+   ],
+   "extrait": "« Brasserie Les Semblables »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Microbrasserie du Septénaire",
+   "changements": {
+    "osm": "node/14333358383"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/14333358383.json"
+   ],
+   "extrait": "« Microbrasserie du Septénaire »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Timothy's Le Brasseur du Pape",
+   "changements": {
+    "osm": "node/11051096104"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/11051096104.json"
+   ],
+   "extrait": "« Timothy's Le Brasseur du Pape »",
+   "choix": "Rapprochement sûr : objet noté par un lot (S412)."
+  },
+  {
+   "n": "Brasserie du Pays Welche",
+   "changements": {
+    "osm": "node/4546189348"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/4546189348.json"
+   ],
+   "extrait": "« Brasserie du Pays Welche »",
+   "choix": "Rapprochement sûr : objet noté par un lot (S412)."
+  },
+  {
+   "n": "Brasserie de Lutterbach",
+   "changements": {
+    "osm": "node/7543738929"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/7543738929.json"
+   ],
+   "extrait": "« Brasserie de Lutterbach »",
+   "choix": "Rapprochement sûr : objet noté par un lot (S412)."
+  },
+  {
+   "n": "Cabrio",
+   "changements": {
+    "osm": "node/9169561387"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/9169561387.json"
+   ],
+   "extrait": "« Cabrio »",
+   "choix": "Rapprochement sûr : objet noté par un lot (S412)."
+  },
+  {
+   "n": "Brasserie de Saint-Louis",
+   "changements": {
+    "osm": "node/4690227192"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/4690227192.json"
+   ],
+   "extrait": "« Brasserie de Saint-Louis »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie Sainte Cru",
+   "changements": {
+    "osm": "node/4552780132"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/4552780132.json"
+   ],
+   "extrait": "« Brasserie Sainte Cru »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie du Rhin",
+   "changements": {
+    "osm": "node/8252503683"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/8252503683.json"
+   ],
+   "extrait": "« Brasserie du Rhin »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie du Marcaire",
+   "changements": {
+    "osm": "node/6586226505"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/6586226505.json"
+   ],
+   "extrait": "« Brasserie du Marcaire »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie artisanale des Quatre Pays",
+   "changements": {
+    "osm": "node/5983901622"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/5983901622.json"
+   ],
+   "extrait": "« Brasserie des Quatre Pays »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie TAAL",
+   "changements": {
+    "osm": "node/8069402085"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/8069402085.json"
+   ],
+   "extrait": "« Brasserie de Munster TAAL »",
+   "choix": "Rapprochement sûr : même site, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie du Grillen",
+   "changements": {
+    "osm": "node/9275198698"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/9275198698.json"
+   ],
+   "extrait": "« Brasserie du Grillen »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "La Brasserie des Buissons",
+   "changements": {
+    "osm": "node/10703720341"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/10703720341.json"
+   ],
+   "extrait": "« La Brasserie des Buissons »",
+   "choix": "Rapprochement sûr : objet noté par un lot (S412)."
+  },
+  {
+   "n": "La Golaye",
+   "changements": {
+    "osm": "node/12825759716"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/12825759716.json"
+   ],
+   "extrait": "« La Golaye »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie La Fouillotte",
+   "changements": {
+    "osm": "node/11047993690"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/11047993690.json"
+   ],
+   "extrait": "« La Fouillotte »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "L'Opercule",
+   "changements": {
+    "osm": "node/5953022875"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/5953022875.json"
+   ],
+   "extrait": "« L'Opercule »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie La Bourlingueuse",
+   "changements": {
+    "osm": "node/13365499837"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/13365499837.json"
+   ],
+   "extrait": "« Brasserie La Bourlingueuse »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "La Val Heureuse",
+   "changements": {
+    "osm": "node/6618022288"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/6618022288.json"
+   ],
+   "extrait": "« Val Heureuse »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "La Goule",
+   "changements": {
+    "osm": "node/7809995244"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/7809995244.json"
+   ],
+   "extrait": "« La Goule »",
+   "choix": "Rapprochement sûr : objet noté par un lot (S412)."
+  },
+  {
+   "n": "Brasserie La Débauche",
+   "changements": {
+    "osm": "way/64576852",
+    "wikidata": "Q98664051"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/way/64576852/full.json"
+   ],
+   "extrait": "« Brasserie La Débauche », wikidata=Q98664051",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "CharentAles",
+   "changements": {
+    "osm": "node/7809857531"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/7809857531.json"
+   ],
+   "extrait": "« CharentAles »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie Jukebox",
+   "changements": {
+    "osm": "way/65531730"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/way/65531730/full.json"
+   ],
+   "extrait": "« Brasserie Jukebox »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "La Nouge",
+   "changements": {
+    "osm": "way/128988244"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/way/128988244/full.json"
+   ],
+   "extrait": "« La Nouge »",
+   "choix": "Rapprochement sûr : objet noté par un lot (S412)."
+  },
+  {
+   "n": "Brasserie des Gabariers",
+   "changements": {
+    "osm": "way/88434184"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/way/88434184/full.json"
+   ],
+   "extrait": "« Brasserie des Gabariers »",
+   "choix": "Rapprochement sûr : objet noté par un lot (S412)."
+  },
+  {
+   "n": "La Beun'aise",
+   "changements": {
+    "osm": "way/71919084"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/way/71919084/full.json"
+   ],
+   "extrait": "« La Beun'aise »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Les Brasseurs Cueilleurs",
+   "changements": {
+    "osm": "node/7419565007"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/7419565007.json"
+   ],
+   "extrait": "« Brasseurs Cueilleurs »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie des 3 Phares",
+   "changements": {
+    "osm": "node/7357375265"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/7357375265.json"
+   ],
+   "extrait": "« Brasserie des 3 Phares »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie de la Vézère",
+   "changements": {
+    "osm": "node/8088298517"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/8088298517.json"
+   ],
+   "extrait": "« Brasserie de la Vézère »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie des Anges",
+   "changements": {
+    "osm": "node/9361027139"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/9361027139.json"
+   ],
+   "extrait": "« La Brasserie des Anges »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie Corrézienne",
+   "changements": {
+    "osm": "node/5861421328"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/5861421328.json"
+   ],
+   "extrait": "« Brasserie Corrézienne »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie du Causse",
+   "changements": {
+    "osm": "way/166604292"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/way/166604292/full.json"
+   ],
+   "extrait": "« Brasserie du Causse »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie Sostra",
+   "changements": {
+    "osm": "node/11375506782"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/11375506782.json"
+   ],
+   "extrait": "« Brasserie Sostra »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie Le Père l'Amer",
+   "changements": {
+    "osm": "node/6718353768"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/6718353768.json"
+   ],
+   "extrait": "« Brasserie Le Père l'Amer »",
+   "choix": "Rapprochement sûr : objet noté par un lot (S412)."
+  },
+  {
+   "n": "La Lutine de Limeuil",
+   "changements": {
+    "osm": "node/13006964025"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/13006964025.json"
+   ],
+   "extrait": "« La Lutine »",
+   "choix": "Rapprochement sûr : même site, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie Les 2 Ours",
+   "changements": {
+    "osm": "node/9826983413"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/9826983413.json"
+   ],
+   "extrait": "« Brasserie Les 2 Ours »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie Dobla",
+   "changements": {
+    "osm": "node/7171939000"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/7171939000.json"
+   ],
+   "extrait": "« Dobla »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "La Plume et l'Épi",
+   "changements": {
+    "osm": "way/443249876"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/way/443249876/full.json"
+   ],
+   "extrait": "« La Plume et l'Épi »",
+   "choix": "Rapprochement sûr : objet noté par un lot (S412)."
+  },
+  {
+   "n": "Brasserie artisanale Lémovice",
+   "changements": {
+    "osm": "node/9022692882"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/9022692882.json"
+   ],
+   "extrait": "« Bières Lémovice »",
+   "choix": "Rapprochement sûr : objet noté par un lot (S412)."
+  },
+  {
+   "n": "KM5 Bière",
+   "changements": {
+    "osm": "node/10920203822"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/10920203822.json"
+   ],
+   "extrait": "« KM5 »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie Gasconha",
+   "changements": {
+    "osm": "way/754253082"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/way/754253082/full.json"
+   ],
+   "extrait": "« Brasserie Gasconha »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie Mascaret",
+   "changements": {
+    "osm": "node/7282069392"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/7282069392.json"
+   ],
+   "extrait": "« Brasserie Artisanale Mascaret »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie Garona",
+   "changements": {
+    "osm": "node/9163317608"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/9163317608.json"
+   ],
+   "extrait": "« Garona »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie Burdigala",
+   "changements": {
+    "osm": "node/8851304034"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/8851304034.json"
+   ],
+   "extrait": "« Brasserie Burdigala »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Naùera",
+   "changements": {
+    "osm": "way/365331314"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/way/365331314/full.json"
+   ],
+   "extrait": "« Nauera »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Maison PIP",
+   "changements": {
+    "osm": "node/9161952831"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/9161952831.json"
+   ],
+   "extrait": "« Maison PIP »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie Effet Papillon",
+   "changements": {
+    "osm": "node/8843313037"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/8843313037.json"
+   ],
+   "extrait": "« Effet Papillon »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie Winterholer",
+   "changements": {
+    "osm": "node/8084606137"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/8084606137.json"
+   ],
+   "extrait": "« Winterholer »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie du Sabot",
+   "changements": {
+    "osm": "node/8392078751"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/8392078751.json"
+   ],
+   "extrait": "« Brasserie du Sabot »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Laca Boiates",
+   "changements": {
+    "osm": "node/9457524155"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/9457524155.json"
+   ],
+   "extrait": "« Laca Boïates »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "La Petite Landaise",
+   "changements": {
+    "osm": "node/12098838389"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/12098838389.json"
+   ],
+   "extrait": "« La Petite Landaise »",
+   "choix": "Rapprochement sûr : objet noté par un lot (S412)."
+  },
+  {
+   "n": "Brasserie de Lugazaut",
+   "changements": {
+    "osm": "node/12551335591"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/12551335591.json"
+   ],
+   "extrait": "« Brasserie de Lugazaut »",
+   "choix": "Rapprochement sûr : objet noté par un lot (S412)."
+  },
+  {
+   "n": "Brasserie Cath'",
+   "changements": {
+    "osm": "node/12571210452"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/12571210452.json"
+   ],
+   "extrait": "« Brasserie Cath' »",
+   "choix": "Rapprochement sûr : objet noté par un lot (S412)."
+  },
+  {
+   "n": "Brasserie La Séquère",
+   "changements": {
+    "osm": "node/8589568891"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/8589568891.json"
+   ],
+   "extrait": "« Brasserie La Séquère »",
+   "choix": "Rapprochement sûr : objet noté par un lot (S412)."
+  },
+  {
+   "n": "L'Escource",
+   "changements": {
+    "osm": "node/8752472171"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/8752472171.json"
+   ],
+   "extrait": "« L'Escource »",
+   "choix": "Rapprochement sûr : objet noté par un lot (S412)."
+  },
+  {
+   "n": "Rosny Beer",
+   "changements": {
+    "osm": "node/8589568892"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/8589568892.json"
+   ],
+   "extrait": "« Brasserie Rosny Beer »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Kanaha Beer",
+   "changements": {
+    "osm": "node/12571154780"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/12571154780.json"
+   ],
+   "extrait": "« Kanaha Beer »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie Bruel",
+   "changements": {
+    "osm": "node/6473153122"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/6473153122.json"
+   ],
+   "extrait": "« Brasserie Bruel »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "La Gang",
+   "changements": {
+    "osm": "node/12726113797"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/12726113797.json"
+   ],
+   "extrait": "« La Gang »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "La Clouque",
+   "changements": {
+    "osm": "node/12231286488"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/12231286488.json"
+   ],
+   "extrait": "« La Clouque »",
+   "choix": "Rapprochement sûr : objet noté par un lot (S412)."
+  },
+  {
+   "n": "Les 3 Brasseurs Lescar",
+   "changements": {
+    "osm": "node/6124679053"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/6124679053.json"
+   ],
+   "extrait": "« Les 3 Brasseurs »",
+   "choix": "Rapprochement sûr : objet noté par un lot (S412)."
+  },
+  {
+   "n": "Brasserie Béarnaise",
+   "changements": {
+    "osm": "way/62881977"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/way/62881977/full.json"
+   ],
+   "extrait": "« Brasserie Béarnaise »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "La Brasserie du Pays Basque",
+   "changements": {
+    "osm": "way/891958877"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/way/891958877/full.json"
+   ],
+   "extrait": "« La Brasserie du Pays Basque »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "La Grange",
+   "changements": {
+    "osm": "node/10221392554"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/10221392554.json"
+   ],
+   "extrait": "« La Grange »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie Luma",
+   "changements": {
+    "osm": "node/12643108386"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/12643108386.json"
+   ],
+   "extrait": "« Brasserie Luma »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie de l'Arrec",
+   "changements": {
+    "osm": "way/232511958"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/way/232511958/full.json"
+   ],
+   "extrait": "« Brasserie de l'Arrec »",
+   "choix": "Rapprochement sûr : objet noté par un lot (S412)."
+  },
+  {
+   "n": "La Brasserie Pelboise",
+   "changements": {
+    "osm": "node/7809242017"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/7809242017.json"
+   ],
+   "extrait": "« La Brasserie Pelboise »",
+   "choix": "Rapprochement sûr : objet noté par un lot (S412)."
+  },
+  {
+   "n": "La Gabarde",
+   "changements": {
+    "osm": "node/7809052902"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/7809052902.json"
+   ],
+   "extrait": "« La Gabarde »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Pirates du Clain",
+   "changements": {
+    "osm": "node/6948670803"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/6948670803.json"
+   ],
+   "extrait": "« Pirates du Clain »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "La Manufacture de Bières",
+   "changements": {
+    "osm": "node/6945486169"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/6945486169.json"
+   ],
+   "extrait": "« La manufacture de bières »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Globe Trotter Brasserie",
+   "changements": {
+    "osm": "node/11383719966"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/11383719966.json"
+   ],
+   "extrait": "« Globe Trotter Brasserie »",
+   "choix": "Rapprochement sûr : objet noté par un lot (S412)."
+  },
+  {
+   "n": "Le Grand Bison",
+   "changements": {
+    "osm": "node/7523800106"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/7523800106.json"
+   ],
+   "extrait": "« Brasserie Le Grand Bison »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie La Boussole",
+   "changements": {
+    "osm": "way/383247561"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/way/383247561/full.json"
+   ],
+   "extrait": "« Brasserie La Boussole »",
+   "choix": "Rapprochement sûr : même nom, même site, même commune (S412)."
+  },
+  {
+   "n": "La Brouche",
+   "changements": {
+    "osm": "node/13004048954"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/13004048954.json"
+   ],
+   "extrait": "« La Brouche »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie Les Trois Clochers",
+   "changements": {
+    "osm": "node/12806454428"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/12806454428.json"
+   ],
+   "extrait": "« Les Trois Clochers »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie de l'Éphémère (BIM)",
+   "changements": {
+    "osm": "way/168580816"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/way/168580816/full.json"
+   ],
+   "extrait": "« Brasserie de l'éphémère »",
+   "choix": "Rapprochement sûr : même site, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie La Mer à Boire",
+   "changements": {
+    "osm": "node/2990273292"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/2990273292.json"
+   ],
+   "extrait": "« La Mer à Boire »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "BDQ Taproom & Kitchen",
+   "changements": {
+    "osm": "way/125881530"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/way/125881530/full.json"
+   ],
+   "extrait": "« BDQ Taproom & Kitchen »",
+   "choix": "Rapprochement sûr : objet noté par un lot (S412)."
+  },
+  {
+   "n": "BDQ Beer Co.",
+   "changements": {
+    "osm": "way/286722500"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/way/286722500/full.json"
+   ],
+   "extrait": "« BDQ Beer Co. »",
+   "choix": "Rapprochement sûr : objet noté par un lot (S412)."
+  },
+  {
+   "n": "La Calmettoise",
+   "changements": {
+    "osm": "node/11919904531"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/11919904531.json"
+   ],
+   "extrait": "« La Calmettoise »",
+   "choix": "Rapprochement sûr : objet noté par un lot (S412)."
+  },
+  {
+   "n": "Brasserie d'Olt",
+   "changements": {
+    "osm": "way/186966872"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/way/186966872/full.json"
+   ],
+   "extrait": "« Brasserie d'Olt »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "La Grande Casserole",
+   "changements": {
+    "osm": "node/14131506107"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/14131506107.json"
+   ],
+   "extrait": "« la grande casserole »",
+   "choix": "Rapprochement sûr : objet noté par un lot (S412)."
+  },
+  {
+   "n": "Brasserie des Garrigues",
+   "changements": {
+    "osm": "node/8000830085"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/8000830085.json"
+   ],
+   "extrait": "« Brasserie des Garrigues »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie artisanale d'Avèze",
+   "changements": {
+    "osm": "node/8354640447"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/8354640447.json"
+   ],
+   "extrait": "« Brasserie Artisanale D’Avèze »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie Nova Céleste",
+   "changements": {
+    "osm": "node/11742753944"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/11742753944.json"
+   ],
+   "extrait": "« Brasserie Nova Céleste »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Hoppycampe",
+   "changements": {
+    "osm": "node/14049394906"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/14049394906.json"
+   ],
+   "extrait": "« Hoppycampe »",
+   "choix": "Rapprochement sûr : objet noté par un lot (S412)."
+  },
+  {
+   "n": "Brasserie du Vénasque",
+   "changements": {
+    "osm": "node/14071105661"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/14071105661.json"
+   ],
+   "extrait": "« Brasserie du Vénasque »",
+   "choix": "Rapprochement sûr : objet noté par un lot (S412)."
+  },
+  {
+   "n": "Brasserie du Midi",
+   "changements": {
+    "osm": "node/4130601014"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/4130601014.json"
+   ],
+   "extrait": "« Brasserie du Midi »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie Caporal",
+   "changements": {
+    "osm": "way/479497918"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/way/479497918/full.json"
+   ],
+   "extrait": "« Brasserie Caporal »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie d'Augusta",
+   "changements": {
+    "osm": "node/11862637484"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/11862637484.json"
+   ],
+   "extrait": "« Brasserie d'Augusta »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "La Braxéenne",
+   "changements": {
+    "osm": "node/12912754859"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/12912754859.json"
+   ],
+   "extrait": "« La Braxéenne »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Fauve Craft Bière",
+   "changements": {
+    "osm": "node/13238899978"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/13238899978.json"
+   ],
+   "extrait": "« Fauve Craft Bière »",
+   "choix": "Rapprochement sûr : objet noté par un lot (S412)."
+  },
+  {
+   "n": "La MatCé",
+   "changements": {
+    "osm": "node/7134332662"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/7134332662.json"
+   ],
+   "extrait": "« La MatCé »",
+   "choix": "Rapprochement sûr : objet noté par un lot (S412)."
+  },
+  {
+   "n": "Brasserie Le Détour",
+   "changements": {
+    "osm": "node/8000704194"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/8000704194.json"
+   ],
+   "extrait": "« Brasserie Le Détour »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie Brescou",
+   "changements": {
+    "osm": "node/14323388346"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/14323388346.json"
+   ],
+   "extrait": "« Brescou »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "ZooBrew",
+   "changements": {
+    "osm": "node/6151883427"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/6151883427.json"
+   ],
+   "extrait": "« Zoobrew Brasserie Animale »",
+   "choix": "Rapprochement sûr : même site, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie La Singulière",
+   "changements": {
+    "osm": "node/5607626221"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/5607626221.json"
+   ],
+   "extrait": "« La Singulière »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie du Petit Caboulot",
+   "changements": {
+    "osm": "node/7236616786"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/7236616786.json"
+   ],
+   "extrait": "« La Brasserie du Petit Caboulot »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie de Raspailhac",
+   "changements": {
+    "osm": "node/10931864555"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/10931864555.json"
+   ],
+   "extrait": "« Brasserie de Raspailhac »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "La Brasserie du Lez",
+   "changements": {
+    "osm": "node/8677581396"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/8677581396.json"
+   ],
+   "extrait": "« Brasserie du Lez »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie La Malpolon",
+   "changements": {
+    "osm": "node/4674732267"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/4674732267.json"
+   ],
+   "extrait": "« Malpolon »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie La Vacqueroise",
+   "changements": {
+    "osm": "node/13800822371"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/13800822371.json"
+   ],
+   "extrait": "« La Vacqueroise »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie Làsarde",
+   "changements": {
+    "osm": "node/7997137285"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/7997137285.json"
+   ],
+   "extrait": "« Brasserie Lasarde »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie Artisanale Ratz",
+   "changements": {
+    "osm": "node/6617820661"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/6617820661.json"
+   ],
+   "extrait": "« Brasserie Artisanale Ratz »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie Malt'O'Vadrouille",
+   "changements": {
+    "osm": "node/8958881592"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/8958881592.json"
+   ],
+   "extrait": "« Malt'O Vadrouille »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie du Tarnon",
+   "changements": {
+    "osm": "node/9900294170"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/9900294170.json"
+   ],
+   "extrait": "« Brasserie du Tarnon »",
+   "choix": "Rapprochement sûr : objet noté par un lot (S412)."
+  },
+  {
+   "n": "Les Brasseurs de la Jonte",
+   "changements": {
+    "osm": "way/1007057796"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/way/1007057796/full.json"
+   ],
+   "extrait": "« Les Brasseurs de la Jonte »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie de la Naine",
+   "changements": {
+    "osm": "node/13311754451"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/13311754451.json"
+   ],
+   "extrait": "« Brasserie de la Naine »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "La Brasserie du Pépère",
+   "changements": {
+    "osm": "node/9218351216"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/9218351216.json"
+   ],
+   "extrait": "« La Brasserie du Pépère »",
+   "choix": "Rapprochement sûr : objet noté par un lot (S412)."
+  },
+  {
+   "n": "Brasserie du Pays Toy",
+   "changements": {
+    "osm": "way/200358687"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/way/200358687/full.json"
+   ],
+   "extrait": "« Brasserie du Pays Toy »",
+   "choix": "Rapprochement sûr : objet noté par un lot (S412)."
+  },
+  {
+   "n": "Cap d'Ona",
+   "changements": {
+    "osm": "node/12625778905"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/12625778905.json"
+   ],
+   "extrait": "« Cap d'Ona »",
+   "choix": "Rapprochement sûr : objet noté par un lot (S412)."
+  },
+  {
+   "n": "L'Atelier Gabriel",
+   "changements": {
+    "osm": "node/9525437312"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/9525437312.json"
+   ],
+   "extrait": "« L'Atelier Gabriel »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie La Canya",
+   "changements": {
+    "osm": "node/9525343000"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/9525343000.json"
+   ],
+   "extrait": "« La Canya »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie Pyrénéiste",
+   "changements": {
+    "osm": "node/14367129353"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/14367129353.json"
+   ],
+   "extrait": "« Brasserie pyrénéiste »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie Tanis",
+   "changements": {
+    "osm": "node/13817936452"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/13817936452.json"
+   ],
+   "extrait": "« Brasserie Tanis »",
+   "choix": "Rapprochement sûr : objet noté par un lot (S412)."
+  },
+  {
+   "n": "Brasserie Margot",
+   "changements": {
+    "osm": "node/13108769750"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/13108769750.json"
+   ],
+   "extrait": "« Brasserie Margot »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Sabotage",
+   "changements": {
+    "osm": "node/10997305144"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/10997305144.json"
+   ],
+   "extrait": "« Sabotage »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Iron",
+   "changements": {
+    "osm": "way/127748637"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/way/127748637/full.json"
+   ],
+   "extrait": "« Iron »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "La Cabane",
+   "changements": {
+    "osm": "node/8775971350"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/8775971350.json"
+   ],
+   "extrait": "« La Cabane »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "HopDuck Brewery",
+   "changements": {
+    "osm": "way/1058890481"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/way/1058890481/full.json"
+   ],
+   "extrait": "« HopDuck Brewery »",
+   "choix": "Rapprochement sûr : objet noté par un lot (S412)."
+  },
+  {
+   "n": "Brasserie la Perle Noire",
+   "changements": {
+    "osm": "node/11328875090"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/11328875090.json"
+   ],
+   "extrait": "« Brasserie la Perle Noire »",
+   "choix": "Rapprochement sûr : objet noté par un lot (S412)."
+  },
+  {
+   "n": "Brasserie Artisanale du Léman",
+   "changements": {
+    "osm": "node/8923062535"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/8923062535.json"
+   ],
+   "extrait": "« Brasserie artisanale du Léman »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie Les Tours du Malt",
+   "changements": {
+    "osm": "node/8705315658"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/8705315658.json"
+   ],
+   "extrait": "« Les tours du malt »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie 925",
+   "changements": {
+    "osm": "node/13714542867"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/13714542867.json"
+   ],
+   "extrait": "« Brasserie 925 - Goub'z »",
+   "choix": "Rapprochement sûr : objet noté par un lot (S412)."
+  },
+  {
+   "n": "Crazy Hops",
+   "changements": {
+    "osm": "node/3515448663"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/3515448663.json"
+   ],
+   "extrait": "« Crazy Hops »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Microbrasserie Second Degré",
+   "changements": {
+    "osm": "node/8075481373"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/8075481373.json"
+   ],
+   "extrait": "« Microbrasserie Second Degré »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie Artésienne",
+   "changements": {
+    "osm": "node/9568937120"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/9568937120.json"
+   ],
+   "extrait": "« Brasserie Artésienne »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "La Brasserie du Goulot",
+   "changements": {
+    "osm": "node/12459628202"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/12459628202.json"
+   ],
+   "extrait": "« La Brasserie du Goulot »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie Paysanne de l'Artois",
+   "changements": {
+    "osm": "way/641318870"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/way/641318870/full.json"
+   ],
+   "extrait": "« Brasserie Paysanne de l'Artois »",
+   "choix": "Rapprochement sûr : objet noté par un lot (S412)."
+  },
+  {
+   "n": "La Margoulette",
+   "changements": {
+    "osm": "way/559069640"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/way/559069640/full.json"
+   ],
+   "extrait": "« La Margoulette »",
+   "choix": "Rapprochement sûr : objet noté par un lot (S412)."
+  },
+  {
+   "n": "Les Brasseurs de Lorraine",
+   "changements": {
+    "osm": "way/144925140"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/way/144925140/full.json"
+   ],
+   "extrait": "« Les Brasseurs de Lorraine »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie Artisanale de Rodemack",
+   "changements": {
+    "osm": "node/4935952224"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/4935952224.json"
+   ],
+   "extrait": "« Brasserie Artisanale de Rodemack »",
+   "choix": "Rapprochement sûr : objet noté par un lot (S412)."
+  },
+  {
+   "n": "Brasserie Meteor",
+   "changements": {
+    "osm": "node/3419542697"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/3419542697.json"
+   ],
+   "extrait": "« Météor »",
+   "choix": "Rapprochement sûr : objet noté par un lot (S412)."
+  },
+  {
+   "n": "Brasserie du Vallon",
+   "changements": {
+    "osm": "node/12110786783"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/12110786783.json"
+   ],
+   "extrait": "« Brasserie du Vallon »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie du Pays des Lacs",
+   "changements": {
+    "osm": "node/14161386749"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/14161386749.json"
+   ],
+   "extrait": "« Brasserie du Pays de Lacs »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie La Bonlohi",
+   "changements": {
+    "osm": "way/169066911"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/way/169066911/full.json"
+   ],
+   "extrait": "« La Bonlohi »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie Georgette",
+   "changements": {
+    "osm": "node/12133776698"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/12133776698.json"
+   ],
+   "extrait": "« Brasserie Georgette »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  },
+  {
+   "n": "Brasserie La 23",
+   "changements": {
+    "osm": "node/10973918535"
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/10973918535.json"
+   ],
+   "extrait": "« Brasserie La 23 »",
+   "choix": "Rapprochement sûr : même nom, au même endroit (S412)."
+  }
+ ]
+}

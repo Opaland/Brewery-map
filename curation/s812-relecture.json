@@ -1,0 +1,831 @@
+{
+ "lot": "s812-relecture",
+ "propositions": [
+  {
+   "n": "L'Orge Folle",
+   "changements": {
+    "note": "Microbrasserie du centre de Rimont, avec une boutique ouverte du mardi au samedi, d'après l'agence de tourisme de l'Ariège. Son tableau d'horaires coche aussi le dimanche, que la phrase sur la boutique ne cite pas : appelez avant de venir ce jour-là.",
+    "contact": {
+     "tel": "07 84 05 54 88",
+     "officeDeTourisme": true,
+     "source": "https://www.ariegepyrenees.com/commerces-et-services/brasserie-lorge-folle/",
+     "verifieLe": "2026-12-30"
+    },
+    "horaires": [
+     {
+      "nature": "vente",
+      "mar": [
+       [
+        "15:00",
+        "19:00"
+       ]
+      ],
+      "mer": [
+       [
+        "15:00",
+        "19:00"
+       ]
+      ],
+      "jeu": [
+       [
+        "15:00",
+        "19:00"
+       ]
+      ],
+      "ven": [
+       [
+        "15:00",
+        "19:00"
+       ]
+      ],
+      "sam": [
+       [
+        "15:00",
+        "19:00"
+       ]
+      ],
+      "periode": {
+       "du": "10-01",
+       "au": "06-12"
+      },
+      "source": "https://www.ariegepyrenees.com/commerces-et-services/brasserie-lorge-folle/",
+      "verifieLe": "2026-12-30"
+     }
+    ]
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://www.ariegepyrenees.com/commerces-et-services/brasserie-lorge-folle/"
+   ],
+   "extrait": "Boutique ouverte du mardi au samedi de 15h à 19h",
+   "choix": "L'ancienne page des horaires (16 h, et 17 h le samedi) répond 404. Celle-ci publie les mêmes heures du 1er octobre au 31 décembre et du 1er janvier au 12 juin ; rien pour l'été. Le dimanche, coché au tableau mais absent de la phrase, reste non précisé. Les visites et dégustations n'y sont plus dites : retirées de la note."
+  },
+  {
+   "n": "Brasserie Kamris",
+   "changements": {
+    "addr": "45 Faubourg St Croix, lieu-dit Calvaire, 09240 La Bastide-de-Sérou",
+    "note": "Vente directe à la brasserie le jeudi et le vendredi, bar et pizzas du vendredi au dimanche, concerts annoncés, d'après son site. Il fait fermer le bar à 22 h à un endroit et à 23 h à un autre : 22 h est retenu ici.",
+    "horaires": [
+     {
+      "nature": "vente",
+      "jeu": [
+       [
+        "10:00",
+        "17:00"
+       ]
+      ],
+      "ven": [
+       [
+        "10:00",
+        "17:00"
+       ]
+      ],
+      "remarque": "Magasin de la brasserie.",
+      "source": "https://www.brasseriekamris.fr/",
+      "verifieLe": "2026-12-30"
+     },
+     {
+      "nature": "accueil",
+      "ven": [
+       [
+        "16:00",
+        "22:00"
+       ]
+      ],
+      "sam": [
+       [
+        "16:00",
+        "22:00"
+       ]
+      ],
+      "dim": [
+       [
+        "16:00",
+        "22:00"
+       ]
+      ],
+      "remarque": "Bar et pizzas ; concerts et soirées annoncés sur le site.",
+      "source": "https://www.brasseriekamris.fr/",
+      "verifieLe": "2026-12-30"
+     }
+    ]
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://www.brasseriekamris.fr/"
+   ],
+   "extrait": "du vendredi au dimanche de 16H à 22H",
+   "choix": "La même page écrit « 16h00 – 23h00 » plus bas : 22 h est le seul horaire que les deux phrases garantissent. L'adresse est celle du site ; le géocodeur ne connaît pas le numéro, la position ne change pas."
+  },
+  {
+   "n": "L'Escource",
+   "changements": {
+    "cat": 4,
+    "conf": "faible",
+    "src": "https://www.tourismelandes.com/les-activites-populaires/shopping-dans-les-landes/rencontrer-des-producteurs-landais/brasserie-lescource-escource-fr-6362174/",
+    "note": "La brasserie ouvre au public le jeudi pour déguster et échanger autour de la bière, d'après le site du tourisme des Landes. Il ne parle pas de vente à emporter.",
+    "contact": {
+     "tel": "06 36 16 91 03",
+     "officeDeTourisme": true,
+     "source": "https://www.tourismelandes.com/les-activites-populaires/shopping-dans-les-landes/rencontrer-des-producteurs-landais/brasserie-lescource-escource-fr-6362174/",
+     "verifieLe": "2026-12-30"
+    },
+    "horaires": [
+     {
+      "nature": "accueil",
+      "jeu": [
+       [
+        "10:00",
+        "12:00"
+       ],
+       [
+        "14:00",
+        "19:30"
+       ]
+      ],
+      "source": "https://www.tourismelandes.com/les-activites-populaires/shopping-dans-les-landes/rencontrer-des-producteurs-landais/brasserie-lescource-escource-fr-6362174/",
+      "verifieLe": "2026-12-30"
+     }
+    ]
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://www.tourismelandes.com/les-activites-populaires/shopping-dans-les-landes/rencontrer-des-producteurs-landais/brasserie-lescource-escource-fr-6362174/"
+   ],
+   "extrait": "Ouverte au public le Jeudi de 10h à 12h et de 14h à 19h30. La brasserie vous accueille pour déguster et échanger autour de la bière !",
+   "choix": "Règle de Cédric du 26/12 : un « À confirmer » dont la source établit qu'on y boit passe en catégorie 4. Confiance faible : une seule phrase, d'un office. La page a changé d'adresse."
+  },
+  {
+   "n": "Wattbeer (La Drache)",
+   "changements": {
+    "horaires": [
+     {
+      "nature": "accueil",
+      "sam": [
+       [
+        "10:00",
+        "19:00"
+       ]
+      ],
+      "remarque": "Seulement le premier samedi de chaque mois.",
+      "source": "https://www.ladrache.fr/visites-ouvertures/",
+      "verifieLe": "2026-12-30"
+     },
+     {
+      "nature": "vente",
+      "sam": [
+       [
+        "10:00",
+        "19:00"
+       ]
+      ],
+      "remarque": "Seulement le premier samedi de chaque mois.",
+      "source": "https://www.ladrache.fr/visites-ouvertures/",
+      "verifieLe": "2026-12-30"
+     }
+    ]
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://www.ladrache.fr/visites-ouvertures/"
+   ],
+   "extrait": "La Brasserie La Drache vous accueille chaque premier samedi du mois de 10h à 19h, au 67 rue Victor Hugo à Carvin.",
+   "choix": "La remarque a la forme que l'application compte (S616) : les autres samedis sont dits fermés."
+  },
+  {
+   "n": "Brasserie du Dauphiné",
+   "changements": {
+    "src": "https://brasseriedudauphine.fr/cave-bar/",
+    "note": "Boutique et bar de la brasserie, d'après son site.",
+    "horaires": [
+     {
+      "nature": "accueil",
+      "jeu": [
+       [
+        "11:30",
+        "20:00"
+       ]
+      ],
+      "ven": [
+       [
+        "15:00",
+        "20:00"
+       ]
+      ],
+      "sam": [
+       [
+        "15:00",
+        "18:00"
+       ]
+      ],
+      "source": "https://brasseriedudauphine.fr/cave-bar/",
+      "verifieLe": "2026-12-30"
+     },
+     {
+      "nature": "vente",
+      "jeu": [
+       [
+        "11:30",
+        "20:00"
+       ]
+      ],
+      "ven": [
+       [
+        "15:00",
+        "20:00"
+       ]
+      ],
+      "sam": [
+       [
+        "15:00",
+        "18:00"
+       ]
+      ],
+      "source": "https://brasseriedudauphine.fr/cave-bar/",
+      "verifieLe": "2026-12-30"
+     }
+    ]
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://brasseriedudauphine.fr/cave-bar/"
+   ],
+   "extrait": "Venez découvrir nos bières au bar de la brasserie. La cave vous permettra également de découvrir nos bières en coffret ou en gros conditionnement.",
+   "choix": "L'office (alpes-isere.com) donne d'autres heures, valables jusqu'au 31/12/2025 : celles de la brasserie l'emportent, et sa page devient la source. « La boutique et le bar » ont les mêmes heures, samedi compris (15 h à 18 h)."
+  },
+  {
+   "n": "La Grange du Seigneur",
+   "changements": {
+    "src": "https://www.ardeche-guide.com/producteur/la-grange-du-seigneur-brasserie-artisanale-96485/",
+    "conf": "moyenne",
+    "note": "Visite et dégustation, sur rendez-vous hors juillet et août, d'après l'agence de tourisme de l'Ardèche, qui ne parle pas de la vente. Bières Libertane.",
+    "contact": {
+     "tel": "04 75 58 01 08",
+     "officeDeTourisme": true,
+     "source": "https://www.ardeche-guide.com/producteur/la-grange-du-seigneur-brasserie-artisanale-96485/",
+     "verifieLe": "2026-12-30"
+    },
+    "horaires": [
+     {
+      "nature": "accueil",
+      "mar": [
+       [
+        "15:00",
+        "19:00"
+       ]
+      ],
+      "mer": [
+       [
+        "15:00",
+        "19:00"
+       ]
+      ],
+      "jeu": [
+       [
+        "15:00",
+        "19:00"
+       ]
+      ],
+      "ven": [
+       [
+        "15:00",
+        "19:00"
+       ]
+      ],
+      "sam": [
+       [
+        "15:00",
+        "19:00"
+       ]
+      ],
+      "dim": [
+       [
+        "15:00",
+        "19:00"
+       ]
+      ],
+      "remarque": "Le reste de l'année, sur rendez-vous.",
+      "periode": {
+       "du": "07-01",
+       "au": "08-31"
+      },
+      "source": "https://www.ardeche-guide.com/producteur/la-grange-du-seigneur-brasserie-artisanale-96485/",
+      "verifieLe": "2026-12-30"
+     }
+    ],
+    "beers": [
+     {
+      "type": "lager",
+      "libelle": "Libertane Lager blonde"
+     },
+     {
+      "type": "blonde",
+      "libelle": "Libertane Blonde"
+     },
+     {
+      "type": "ambree",
+      "libelle": "Libertane Ambrée"
+     },
+     {
+      "type": "brune",
+      "libelle": "Libertane Brune"
+     },
+     {
+      "type": "blonde",
+      "libelle": "Envie de Printemps"
+     },
+     {
+      "type": "blanche",
+      "libelle": "Blanche d'été"
+     },
+     {
+      "type": "autre",
+      "libelle": "Libertane Ambrune Triple"
+     },
+     {
+      "type": "autre",
+      "libelle": "Libertane Dorée Triple"
+     }
+    ]
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://www.ardeche-guide.com/producteur/la-grange-du-seigneur-brasserie-artisanale-96485/"
+   ],
+   "extrait": "Visite et dégustation possibles toute l’année – sur rendez-vous.",
+   "choix": "Le site de la brasserie rend une page vide (« www21 »), et sa page d'horaires comme les huit pages de bières répondent 404 (relu deux fois le 30/12) : le site et ces liens sont retirés, les bières restent, sans lien. La catégorie reste : rien n'écrit que la vente a cessé ; la confiance passe de solide à moyenne. La grille « vente » n'a plus de source : retirée."
+  },
+  {
+   "n": "La Dinardaise Brasserie",
+   "changements": {
+    "src": "https://www.dinardemeraudetourisme.com/fiche/micro-brasserie-dinardaise-5V52O3JK/",
+    "note": "Bières vendues dans des boutiques et des caves de Dinard et servies dans ses cafés et restaurants, d'après l'office de tourisme. Il écrit « du mardi au samedi », sans heures, et ne dit pas si l'on achète ou si l'on boit à la brasserie.",
+    "contact": {
+     "tel": "06 23 67 50 58",
+     "officeDeTourisme": true,
+     "source": "https://www.dinardemeraudetourisme.com/fiche/micro-brasserie-dinardaise-5V52O3JK/",
+     "verifieLe": "2026-12-30"
+    }
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://www.dinardemeraudetourisme.com/fiche/micro-brasserie-dinardaise-5V52O3JK/"
+   ],
+   "extrait": "Quelle soit Blonde, Rousse ou Brune, l’élégante vous attend dans l'une des boutiques et caves d'ici.",
+   "choix": "La page a changé d'adresse. « Du mardi au samedi » sans heures ne fait pas une grille."
+  },
+  {
+   "n": "Fabrik2Bulles",
+   "changements": {
+    "fermee": {
+     "source": "https://bodacc-datadila.opendatasoft.com/api/explore/v2.1/catalog/datasets/annonces-commerciales/records?where=id%3D%22B202602142641%22",
+     "verifieLe": "2026-12-30"
+    }
+   },
+   "verifieLe": "2026-10-17",
+   "sources": [
+    "https://bodacc-datadila.opendatasoft.com/api/explore/v2.1/catalog/datasets/annonces-commerciales/records?where=id%3D%22B202602142641%22",
+    "https://recherche-entreprises.api.gouv.fr/search?q=850829789"
+   ],
+   "extrait": "cessation d'activité, dissolution de la société",
+   "choix": "Lu le 30/12/2026, date que porte la fermeture. La date de la proposition est celle que la fiche avait (17/10/2026) : elle devient « Vérifiée le », et le reste de la fiche n'a pas été relu (sa source répond 404) ; la note ne change donc pas. Règles du 20/10 (« oui fermé ») et du 21/10 : son seul établissement, à l'adresse de la fiche, est fermé au registre depuis le 16/10/2026, et l'annonce légale (Bodacc, 6/11/2026) dit la cessation d'activité. La société, en liquidation, n'est pas encore radiée."
+  },
+  {
+   "n": "Brasserie Blüeme",
+   "changements": {
+    "src": "https://www.visit.alsace/sit/243002450-brasserie-blueme/",
+    "note": "L'office de tourisme d'Alsace dit que la brasserie vend sur rendez-vous seulement et ouvre son atelier le premier samedi du mois. L'heure, de 14 h 30 à 17 h, vient du site de la brasserie. Rien ne dit qu'on y boive.",
+    "contact": {
+     "tel": "06 82 93 05 48",
+     "site": "https://brasserie.blueme.fr/",
+     "officeDeTourisme": true,
+     "source": "https://www.visit.alsace/sit/243002450-brasserie-blueme/",
+     "verifieLe": "2026-12-30"
+    }
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://www.visit.alsace/sit/243002450-brasserie-blueme/"
+   ],
+   "extrait": "Les ventes à la brasserie se font uniquement sur RDV, par SMS au 06 82 93 05 48",
+   "choix": "Le site de la brasserie n'a pas répondu le 30/12, ni au recontrôle ni à cette lecture : l'office devient la source ; la grille, déjà juste, ne change pas."
+  },
+  {
+   "n": "Ninkasi Fabriques",
+   "changements": {
+    "note": "Brasserie, bar-restaurant et boutique de bouteilles. Horaires d'un guide lyonnais, à vérifier : mar-mer 11h-15h, jeu-ven aussi 18h-23h, sam 11h-23h.",
+    "contact": {
+     "site": "https://www.ninkasi.fr/lieux/ninkasi-tarare-2/",
+     "source": "https://www.ninkasi.fr/lieux/ninkasi-tarare-2/",
+     "verifieLe": "2026-12-30"
+    }
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://www.toolyon.com/bars/brasserie-artisanale/ninkasi/ninkasi-tarare/",
+    "https://www.ninkasi.fr/lieux/ninkasi-tarare-2/"
+   ],
+   "extrait": "pour se procurer des bouteilles de gamme et des coffrets-cadeaux auprès de la boutique",
+   "choix": "« Horaires 2024 » n'est plus écrit sur la page, qui donne les mêmes heures. Un guide commercial ne suffit pas à une grille."
+  },
+  {
+   "n": "L'Etincelle",
+   "changements": {
+    "c": "Nantua",
+    "d": "01",
+    "lat": 46.1548,
+    "lon": 5.5995,
+    "addr": "9002 route de Genève, ZI du Pardon, 01130 Nantua",
+    "coordPrecision": "centre",
+    "src": "https://www.brasserie-letincelle.fr/",
+    "note": "Vente directe et brewpub, en terrasse seulement, d'après son site. L'office de tourisme écrit qu'elle n'a pas de licence pour boire sur place, sauf en visite : appelez avant."
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://www.brasserie-letincelle.fr/",
+    "https://www.hautbugey-tourisme.com/producteur/brasserie-letincelle/",
+    "https://data.geopf.fr/geocodage/search?q=Nantua&type=municipality&limit=5"
+   ],
+   "extrait": "vente en direct & brewpub*",
+   "choix": "La fiche était à Belleydoux avec une adresse à Nantua : « la brasserie a déménagé à l’été 2022 à Nantua (01) », écrit son site. Catégorie gardée, et sa source devient la page qui la porte : « vente en direct & brewpub* … *terrasse uniquement ». L'office de tourisme, source d'avant, dit qu'elle n'a pas de licence. Le géocodeur ne connaît pas le numéro : centre de Nantua."
+  },
+  {
+   "n": "Brasserie Entre 2 Mondes",
+   "changements": {
+    "contact": {
+     "tel": "03 81 60 07 15",
+     "officeDeTourisme": true,
+     "source": "https://www.doubs.travel/savoir-faire-produits-regionaux/brasserie-entre-2-mondes",
+     "verifieLe": "2026-12-30"
+    }
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://www.doubs.travel/savoir-faire-produits-regionaux/brasserie-entre-2-mondes"
+   ],
+   "extrait": "03 81 60 07 15",
+   "choix": "Éditeur de la page : Doubs Tourisme, comité départemental du tourisme du Doubs (mentions légales)."
+  },
+  {
+   "n": "Brasserie Akerbeltz",
+   "changements": {
+    "contact": {
+     "tel": "05 59 23 84 21",
+     "site": "http://www.akerbeltz.fr",
+     "source": "https://www.akerbeltz.fr/contacter-brasserie-akerbeltz.php",
+     "verifieLe": "2026-12-30"
+    }
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://www.akerbeltz.fr/contacter-brasserie-akerbeltz.php"
+   ],
+   "extrait": "Tél : 05 59 23 84 21",
+   "choix": "Le numéro est aussi celui que la brasserie publie elle-même : sa page remplace celle de l'office (tourisme64.com refuse la lecture, 403)."
+  },
+  {
+   "n": "Brasserie Free Mousse",
+   "changements": {
+    "note": "Vente à l'unité ou en carton, bière à la pression, dégustation payante sur demande, d'après l'office de tourisme.",
+    "contact": {
+     "tel": "04 75 06 58 78",
+     "officeDeTourisme": true,
+     "source": "https://www.ardeche-hermitage.com/fr/catalogue/detail/bar-free-mousse-6360872/",
+     "verifieLe": "2026-12-30"
+    },
+    "horaires": [
+     {
+      "nature": "accueil",
+      "lun": [],
+      "mar": [
+       [
+        "10:00",
+        "18:00"
+       ]
+      ],
+      "mer": [
+       [
+        "10:00",
+        "18:00"
+       ]
+      ],
+      "jeu": [
+       [
+        "10:00",
+        "22:00"
+       ]
+      ],
+      "ven": [
+       [
+        "10:00",
+        "22:00"
+       ]
+      ],
+      "sam": [
+       [
+        "15:00",
+        "21:00"
+       ]
+      ],
+      "dim": [],
+      "jusquau": "2026-12-31",
+      "source": "https://www.ardeche-hermitage.com/fr/catalogue/detail/bar-free-mousse-6360872/",
+      "verifieLe": "2026-12-30"
+     },
+     {
+      "nature": "vente",
+      "lun": [],
+      "mar": [
+       [
+        "10:00",
+        "18:00"
+       ]
+      ],
+      "mer": [
+       [
+        "10:00",
+        "18:00"
+       ]
+      ],
+      "jeu": [
+       [
+        "10:00",
+        "22:00"
+       ]
+      ],
+      "ven": [
+       [
+        "10:00",
+        "22:00"
+       ]
+      ],
+      "sam": [
+       [
+        "15:00",
+        "21:00"
+       ]
+      ],
+      "dim": [],
+      "jusquau": "2026-12-31",
+      "source": "https://www.ardeche-hermitage.com/fr/catalogue/detail/bar-free-mousse-6360872/",
+      "verifieLe": "2026-12-30"
+     }
+    ],
+    "beers": [
+     {
+      "type": "blanche",
+      "libelle": "Free-Skette"
+     },
+     {
+      "type": "blonde",
+      "libelle": "Free-Meuse"
+     },
+     {
+      "type": "ambree",
+      "libelle": "Free-Pouille"
+     },
+     {
+      "type": "brune",
+      "libelle": "Free-Ken"
+     },
+     {
+      "type": "autre",
+      "libelle": "Free-Son (Bière Blonde Triple de fermentation haute)"
+     },
+     {
+      "type": "ipa",
+      "libelle": "Free-Style"
+     },
+     {
+      "type": "ipa",
+      "libelle": "Free-M' (Session)"
+     },
+     {
+      "type": "ambree",
+      "libelle": "Free-Leuse"
+     }
+    ]
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://www.ardeche-hermitage.com/fr/catalogue/detail/bar-free-mousse-6360872/"
+   ],
+   "extrait": "Vente bières à l'unité et en carton / Coffrets cadeaux",
+   "choix": "Le site de la brasserie et sa page de bières répondent 404, en http comme en https, avec et sans « www. » (relu deux fois le 30/12) : le site et les huit liens sont retirés, les bières restent, sans lien. L'office donne d'autres heures que celles lues le 19/10, du 01/12/2025 au 31/12/2026 : date de fin posée."
+  },
+  {
+   "n": "Brasserie Les Trois Clochers",
+   "changements": {
+    "contact": {
+     "tel": "06 47 07 82 39",
+     "officeDeTourisme": true,
+     "source": "https://www.ariegepyrenees.com/commerces-et-services/brasserie-les-trois-clochers/",
+     "verifieLe": "2026-12-30"
+    },
+    "horaires": [
+     {
+      "nature": "vente",
+      "jeu": [
+       [
+        "16:00",
+        "19:30"
+       ]
+      ],
+      "ven": [
+       [
+        "16:00",
+        "19:30"
+       ]
+      ],
+      "sam": [
+       [
+        "16:00",
+        "19:30"
+       ]
+      ],
+      "source": "https://www.ariegepyrenees.com/commerces-et-services/brasserie-les-trois-clochers/",
+      "verifieLe": "2026-12-30"
+     }
+    ]
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://www.ariegepyrenees.com/commerces-et-services/brasserie-les-trois-clochers/"
+   ],
+   "extrait": "Ouvert de 16h à 19h30",
+   "choix": "Mêmes heures, relues sur la page de la brasserie : l'ancienne répond 404."
+  },
+  {
+   "n": "AERoFAB",
+   "changements": {
+    "contact": {
+     "site": "https://aerofab.fr/",
+     "source": "https://aerofab.fr/bar-sautron",
+     "verifieLe": "2026-12-30"
+    },
+    "horaires": [
+     {
+      "nature": "accueil",
+      "lun": [],
+      "mar": [],
+      "mer": [],
+      "jeu": [
+       [
+        "17:00",
+        "22:00"
+       ]
+      ],
+      "ven": [
+       [
+        "12:00",
+        "22:00"
+       ]
+      ],
+      "sam": [
+       [
+        "15:00",
+        "21:00"
+       ]
+      ],
+      "dim": [],
+      "remarque": "Bar et boutique.",
+      "source": "https://aerofab.fr/bar-sautron",
+      "verifieLe": "2026-12-30"
+     }
+    ]
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://aerofab.fr/bar-sautron"
+   ],
+   "extrait": "LE BAR & LA BOUTIQUE SONT OUVERTS DU JEUDI AU SAMEDI",
+   "choix": "Mêmes heures : l'adresse en « www. » répond 404, celle sans « www. » répond."
+  },
+  {
+   "n": "Brasserie La Stour",
+   "changements": {
+    "contact": {
+     "tel": "09 54 42 75 23",
+     "site": "https://www.brasserie-la-stour.fr/",
+     "source": "https://www.brasserie-la-stour.fr/la-brasserie/",
+     "verifieLe": "2026-12-30"
+    }
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://www.brasserie-la-stour.fr/la-brasserie/"
+   ],
+   "extrait": "0609573942 / 0954427523",
+   "choix": "Même numéro, lu chez la brasserie : la page de l'office répond 404."
+  },
+  {
+   "n": "Brasserie Les 2 Ours",
+   "changements": {
+    "src": "https://www.dordogne-perigord-tourisme.fr/offres/brasserie-les-2-ours-saint-medard-de-mussidan-saint-medard-de-mussidan-fr-3452540/",
+    "contact": {
+     "tel": "06 63 86 51 00",
+     "officeDeTourisme": true,
+     "source": "https://www.dordogne-perigord-tourisme.fr/offres/brasserie-les-2-ours-saint-medard-de-mussidan-saint-medard-de-mussidan-fr-3452540/",
+     "verifieLe": "2026-12-30"
+    }
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://www.dordogne-perigord-tourisme.fr/offres/brasserie-les-2-ours-saint-medard-de-mussidan-saint-medard-de-mussidan-fr-3452540/"
+   ],
+   "extrait": "24, rue marcel Janet, 24400 Saint-Médard-de-Mussidan",
+   "choix": "La boutique en ligne ne montre plus qu'un titre, et le site est privé : le lien est retiré, le numéro de l'office le remplace."
+  },
+  {
+   "n": "Demory Paris",
+   "changements": {
+    "cat": 1,
+    "conf": "moyenne",
+    "note": "La tap house y est à l'enseigne Paname Brewing Company : bar et restaurant, ses bières s'y achètent, visite sur réservation, d'après le site de Paname. Celui de Demory dit que ses bières s'achètent aussi sur place, à l'unité.",
+    "src": "https://www.panamebrewingcompany.com/faq/",
+    "horaires": [
+     {
+      "nature": "accueil",
+      "lun": [],
+      "mar": [
+       [
+        "16:00",
+        "23:00"
+       ]
+      ],
+      "mer": [
+       [
+        "16:00",
+        "23:00"
+       ]
+      ],
+      "jeu": [
+       [
+        "16:00",
+        "00:00"
+       ]
+      ],
+      "ven": [
+       [
+        "16:00",
+        "00:00"
+       ]
+      ],
+      "sam": [
+       [
+        "16:00",
+        "00:00"
+       ]
+      ],
+      "dim": [],
+      "source": "https://www.panamebrewingcompany.com/saint-denis/",
+      "verifieLe": "2026-12-30"
+     }
+    ]
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://www.panamebrewingcompany.com/faq/",
+    "https://www.panamebrewingcompany.com/saint-denis/",
+    "https://demoryparis.com/collections/biere"
+   ],
+   "extrait": "Il est possible d’acheter de la bière Paname directement à la tap house, dans le 19e arrondissement de Paris ou sans notre tap house de Saint-Denis.",
+   "choix": "Même adresse et même société au registre (DPBC, SIREN 518903695) que la tap house de Paname : une seule fiche, qui garde son nom. « Sans » est une coquille du site pour « dans » : confiance moyenne. Les heures sont celles de la page du lieu ; les 11 h à 1 h de la FAQ sont celles de Paris."
+  }
+ ],
+ "revues": [
+  "L'Orge Folle",
+  "Brasserie Kamris",
+  "L'Escource",
+  "Wattbeer (La Drache)",
+  "Brasserie du Dauphiné",
+  "La Grange du Seigneur",
+  "La Dinardaise Brasserie",
+  "Fabrik2Bulles",
+  "Brasserie Blüeme",
+  "Ninkasi Fabriques",
+  "L'Etincelle",
+  "Brasserie Entre 2 Mondes",
+  "Brasserie Akerbeltz",
+  "Brasserie Free Mousse",
+  "Brasserie Les Trois Clochers",
+  "AERoFAB",
+  "Brasserie La Stour",
+  "Brasserie Les 2 Ours",
+  "Demory Paris",
+  "Two Hats Brewing",
+  "La Val Heureuse",
+  "Brasserie Delbeke",
+  "Mozel'âne",
+  "Brasserie Shakespeare",
+  "Brasserie Co-Hop",
+  "SOS Bière",
+  "Brasserie La Dourbie",
+  "Microbrasserie Guth",
+  "Brasserie de la Quiotte",
+  "Naùera",
+  "Brasserie de l'Ours Barbu",
+  "Brasserie Saint-Clair (La Bressane)",
+  "L'Écume des Falaises"
+ ]
+}

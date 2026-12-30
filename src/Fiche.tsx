@@ -1,4 +1,4 @@
-import { useRef } from 'react'
+import { lazy, Suspense, useRef } from 'react'
 import { ouvrirAide } from './ouvrirAide'
 import { usePartage } from './partager'
 import { Titre } from './Titre'
@@ -9,6 +9,7 @@ import { EnFrancais } from './EnFrancais'
 import { AnglaisAbsent } from './AnglaisAbsent'
 import { proposerAnglais, useDemandeDeLangue } from './langue'
 import { LienExterne } from './LienExterne'
+import { LimiteDeChargement } from './LimiteDeChargement'
 import { Icone } from './Icone'
 import { mouvementReduit } from './mouvement'
 import { motsExpliques } from './core/lexique'
@@ -39,10 +40,15 @@ import { Acces } from './Acces'
 import { Cuisine } from './Cuisine'
 import { EnBref } from './EnBref'
 import { Horaires } from './Horaires'
+import { Visite } from './Visite'
 import { YAller } from './YAller'
+
+const CorrigerOsm = lazy(() => import('./CorrigerOsm'))
 
 /** À combien de caractères de la fin la note prévient (S670) : une demi-phrase, au jugé. */
 const NOTE_PREVIENT = 50
+
+const VoirOsm = lazy(() => import('./VoirOsm'))
 
 /**
  * Un bouton au libellé court pour l'œil, au nom complet pour qui écoute
@@ -517,6 +523,7 @@ export function Fiche({
       <Contact brasserie={brasserie} horsActions />
       <Horaires brasserie={brasserie} />
       <Cuisine brasserie={brasserie} />
+      <Visite brasserie={brasserie} />
       <Titre partie className="fiche-titre" id={idYAller} tabIndex={-1} data-testid="fiche-y-aller-titre">
         {t('Y aller')}
       </Titre>
@@ -595,11 +602,20 @@ export function Fiche({
       <details className="fiche-repli-final" data-testid="fiche-repli-final">
         <summary>{t('D’où vient cette fiche, la signaler, l’imprimer')}</summary>
         <Provenance brasserie={brasserie} sansConfiance />
+        {/* Avant GitHub : l'erreur se corrige là-bas (S413). Non chargé, il
+            laisse le lien vers l'objet OSM, dans la provenance. */}
+        {estDeOsm(brasserie) && (
+          <LimiteDeChargement secours={null}>
+            <Suspense fallback={null}>
+              <CorrigerOsm brasserie={brasserie} />
+            </Suspense>
+          </LimiteDeChargement>
+        )}
         <p className="fiche-signaler" data-testid="fiche-signaler">
           <LienExterne href={lienSignalement(brasserie)}>
             {t('Signaler une erreur sur cette fiche')}
           </LienExterne>
-          <span className="fiche-aide">{mentionSignalement(true)}</span>
+          <span className="fiche-aide">{mentionSignalement(true, estDeOsm(brasserie))}</span>
           {/* Corrigée ici seulement, l'erreur reviendrait à la lecture
               suivante (S560, #292). */}
           {(brasserie.src !== '' || brasserie.fermee !== undefined) && !estDeOsm(brasserie) && (
@@ -608,17 +624,12 @@ export function Fiche({
             </span>
           )}
         </p>
-        {/* Une fiche OSM se corrige d'abord à la source, pour tout le monde
-            (revue persona S25 ; idée vue sur OpenBeerMap, veille S27). */}
-        {estDeOsm(brasserie) && (
-          <p className="fiche-aide" data-testid="corriger-osm">
-            {t('Elle vient d’OpenStreetMap : vous pouvez aussi la corriger à la source, sur')}{' '}
-            <LienExterne href={brasserie.src}>
-              openstreetmap.org
-            </LienExterne>{' '}
-            {t('(compte OpenStreetMap gratuit).')}
-          </p>
-        )}
+        {/* Un lien de plus : la fiche se lit sans lui s'il ne se charge pas (S412). */}
+        <LimiteDeChargement secours={null}>
+          <Suspense>
+            <VoirOsm brasserie={brasserie} />
+          </Suspense>
+        </LimiteDeChargement>
         {/* L'affichette de comptoir (S38) : pour la brasserie elle-même.
             Pas sur une fermée : elle imprimait « À confirmer » (S600). */}
         {brasserie.fermee === undefined && (

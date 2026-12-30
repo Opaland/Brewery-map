@@ -294,6 +294,14 @@ export function dejaDansLeFichier(
   return fichier.find((b) => designeLaFiche(c, b))?.n
 }
 
+const coeurs = (c: PointNomme, b: Pick<Brasserie, 'n'>): [string, string] => [auSingulier(coeurDuNom(sansCommune(c))), auSingulier(coeurDuNom(b.n))]
+
+/** Le même cœur de nom, sans regarder la distance (S412). */
+export function memeCoeur(c: PointNomme, b: Pick<Brasserie, 'n'>): boolean {
+  const [k, kb] = coeurs(c, b)
+  return k !== '' && k === kb
+}
+
 /**
  * La règle de `dejaDansLeFichier`, pour une paire : même cœur de nom à moins
  * de 20 km, ou l'un contient l'autre à moins de 5 km. Partagée avec le rapprochement
@@ -303,8 +311,7 @@ export function designeLaFiche(
   c: PointNomme,
   b: Pick<Brasserie, 'n' | 'lat' | 'lon'>,
 ): boolean {
-  const k = auSingulier(coeurDuNom(sansCommune(c)))
-  const kb = auSingulier(coeurDuNom(b.n))
+  const [k, kb] = coeurs(c, b)
   if (k === '' || kb === '') return false
   if (kb === k) return distanceKm(c, b) < RAYON_MEME_BRASSERIE_KM
   return (contientMot(kb, k) || contientMot(k, kb)) && distanceKm(c, b) < RAYON_NOM_CONTENU_KM

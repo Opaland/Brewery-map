@@ -20,6 +20,15 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 
 #### Nouveauté feature
 
+- Version 1.7.2, avec ses trois points.
+- Version 1.7.1, avec ses trois points.
+- Version 1.7.0, avec ses trois points.
+- S412 : un lien vers la même brasserie sur OpenStreetMap, au bas de 433 fiches ; `osm` et `wikidata` dans les données ouvertes (#381).
+- Version 1.6.0, avec ses trois points.
+- S415 : la fiche dit si la brasserie se visite, et un filtre ne garde que celles-là ; 22 fiches renseignées (#384).
+- Version 1.5.0, avec ses trois points.
+- S413 : « Laisser une note sur OpenStreetMap », sans compte, sur les brasseries venues d'OpenStreetMap (#382).
+- Version 1.4.0, avec ses trois points : tout ce qui est entré depuis la 1.3.0.
 - S808 : « Vous êtes cette brasserie ? » sur toutes les fiches en activité, avec le lien pour corriger ; le signalement recopie aussi le site affiché (#439).
 - S807 : une brasserie de plus en Creuse (La 23, à Vallière).
 - S803 : hors connexion, une page jamais ouverte le dit et ramène à l'application, et le fond de carte gardé se rafraîchit (#617).
@@ -31,6 +40,7 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 
 #### Nouveauté bug
 
+- S812 : 19 fiches relues et corrigées, dont une fermée ; la tap house Paname de Saint-Denis se lit sur la fiche Demory Paris (#620, #44, #257, #630).
 - S801 : l'écran prévient quand l'appareil n'a pas pu garder un favori, une visite ou une note ; ouvrir une sauvegarde dit ce qui peut revenir (#629).
 - S802 : « brasseries Lyon » montre toutes les brasseries de la ville ; un type de bière retiré se dit là où on le voit ; « Tout effacer » lève aussi le département et « Quand ? » (#595).
 - S803 : « Prête hors connexion » n'est dit que quand c'est vrai, et une nouvelle version qui attend se propose à chaque ouverture (#617).
@@ -41,6 +51,8 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 
 #### Nouveauté technical enabler
 
+- S811 : un lot qui renomme ou réunit une fiche fait suivre le carnet et les liens ; un test refuse un nom perdu (#192).
+- S810 : les propositions de recherche sortent d'`App.tsx`, dans deux fichiers (#588).
 - S804 : dans les outils de campagne, une lecture perdue ou un lot déjà appliqué arrête `rendre` ; les pages des horaires et du contact se relisent aussi (#618, #620).
 - S805 : la veille relit les relevés de l'entrée et des toilettes (#613).
 - S799 : le champ `km`, une distance que rien ne lisait, quitte les fiches (#622).

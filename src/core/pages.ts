@@ -11,6 +11,7 @@ import { MENTION_SANITAIRE } from './registre-evin'
 import { estLienWeb } from './lien'
 import type { Brasserie } from './schema'
 import { lienSignalement, mentionSignalement } from './signalement'
+import { phraseVisite } from './visite'
 
 /**
  * Les pages de brasserie (S411, #380) : une par fiche, écrites au build
@@ -388,6 +389,12 @@ export function pageDeBrasserie(fiche: Brasserie, id: string, le: Date = new Dat
       `<p>« ${echapper(b.cuisine.extrait)} »</p><p class="aide">D’après ${lienSortant(b.cuisine.source, hoteDeSource(b.cuisine.source) ?? b.cuisine.source)}, lu le ${dateEnMots(b.cuisine.verifieLe)}.</p>`,
     )
   }
+  if (actif && b.visite !== undefined) {
+    parties.push(
+      '<h2>Visite de la brasserie</h2>',
+      `<p>${echapper(phraseVisite(b.visite.possible))}</p><p>« ${echapper(b.visite.extrait)} »</p><p class="aide">D’après ${lienSortant(b.visite.source, hoteDeSource(b.visite.source) ?? b.visite.source)}, lu le ${dateEnMots(b.visite.verifieLe)}.</p>`,
+    )
+  }
   if (b.beers.length > 0) parties.push('<h2>Bières</h2>', bieresEnHtml(b))
   const hote = hoteDeSource(b.src)
   const quand = b.verifieLe === undefined ? '' : ` le ${dateEnMots(b.verifieLe)}`
@@ -402,6 +409,7 @@ export function pageDeBrasserie(fiche: Brasserie, id: string, le: Date = new Dat
     '<h2>Une erreur, ou c’est votre brasserie&nbsp;?</h2>',
     `<p class="signaler">${lien(lienSignalement(fiche), 'Signaler une erreur sur cette fiche', ' rel="noopener noreferrer nofollow"')}</p>`,
     `<p class="aide">${echapper(mentionSignalement(false))}</p>`,
+    ...(b.osm === undefined ? [] : [`<p>${lienSortant(`https://www.openstreetmap.org/${b.osm}`, 'Voir et corriger sur OpenStreetMap')}</p><p class="aide">Il faut un compte OpenStreetMap, gratuit. Une correction là-bas n’arrive pas ici : signalez-la aussi ci-dessus.</p>`]),
   )
   return gabaritDePage({
     chemin,
