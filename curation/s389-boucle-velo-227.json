@@ -1,0 +1,31 @@
+{
+ "lot": "s389-boucle-velo-227",
+ "propositions": [
+  {
+   "n": "Brasserie Meteor",
+   "changements": {
+    "note": "La Villa Meteor, lieu de visite de la brasserie, a une boutique où l'on retrouve toute la gamme de bières ; la visite se termine au bar par une dégustation. Les jours d'ouverture changent selon la saison, le samedi n'est pas toujours ouvert, et la Villa fait une trêve en hiver : en 2026, elle a commencé le 25 décembre, avec une réouverture annoncée en 2027 sans date. Vérifier avant de venir. Téléphone de la Villa d'après le site : 03 88 02 22 44. La boucle vélo 227 « Bières et houblonnières » (25 km) peut partir de Hochfelden, d'après Alsace à vélo."
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://www.alsaceavelo.fr/itineraires/boucles/boucles-locales/bl227-bieres-et-houblonnieres-125.html",
+    "https://www.brasserie-meteor.fr/villa-meteor/"
+   ],
+   "extrait": "Cette boucle au départ de Waltenheim-sur-Zorn ou de Hochfelden, haut-lieu brassicole, permet de découvrir les collines",
+   "choix": "Choix de Cédric du 30/12 (#389) : « Oui, dans la note des deux fiches »."
+  },
+  {
+   "n": "Brasserie La Houblonnière",
+   "changements": {
+    "note": "D'après Visit Alsace, la brasserie, dont le houblon vient de la ferme familiale, vend ses bières à son magasin à la ferme, ouvert le vendredi en fin de journée et le samedi matin. La boucle vélo 227 « Bières et houblonnières » (25 km) fait découvrir la culture du houblon à Wingersheim, d'après Alsace à vélo."
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://www.alsaceavelo.fr/itineraires/boucles/boucles-locales/bl227-bieres-et-houblonnieres-125.html",
+    "https://www.visit.alsace/243001621-brasserie-la-houblonniere/"
+   ],
+   "extrait": "Wingersheim, capitale du houblon, permet de découvrir la culture et les vertus de cette plante",
+   "choix": "Choix de Cédric du 30/12 (#389) : « Oui, dans la note des deux fiches »."
+  }
+ ]
+}

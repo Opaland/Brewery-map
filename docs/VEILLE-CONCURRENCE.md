@@ -112,7 +112,7 @@ Les issues portent l'étiquette `veille`, et l'epic E39 les reprend. Elles sont 
 | V14 | Événements, `.ics` | #386 | S417, décision |
 | V15 | Bio (Agence Bio) | #387 | S418, décision |
 | V16 | Arrêt de transport le plus proche | #388 | S419, décision |
-| V17 | Circuits balisés | #389 | S420, décision |
+| V17 | Circuits balisés | #389 | réglé le 30/12 dans la note de deux fiches |
 | V18 | Cidre, spiritueux, vin | #390 | S421, décision de périmètre |
 | V19 | Loi Évin, avis d'un juriste | #391 | question |
 | — | Accords mets-bières | #61 | commentaire ajouté à l'issue existante |

@@ -4185,3 +4185,7 @@ Une fiche de `data/` renommée ou réunie à une autre garde favoris, visites, n
 ## S812 — 19 fiches relues, et la version 1.7.2 *(30/12, #620, #44, #257, #630)*
 
 19 fiches relues sur une page qui répond : grilles pour L'Escource, La Drache et la Brasserie du Dauphiné, L'Etincelle à Nantua, Fabrik2Bulles fermée d'après l'annonce légale, la tap house Paname de Saint-Denis sur la fiche Demory Paris (même société, même adresse : une seule fiche, sur l'avis de la persona Cédric). Elle a aussi fait retirer les liens morts de La Grange du Seigneur et de Free Mousse, et vu le samedi du Dauphiné manquer : `controler` lisait « 18h » puis « 33, rue » comme 18 h 33 ; les minutes se lisent maintenant sur la même ligne. 13 autres fiches relues sans changement, leur page ne répondant pas ou refusant la lecture.
+
+## La boucle vélo 227 dans deux fiches *(30/12, données, #389)*
+
+Choix de Cédric : « Oui, dans la note des deux fiches ». Lot `s389-boucle-velo-227` : Meteor (Hochfelden) et La Houblonnière (Wingersheim) signalent la boucle « Bières et houblonnières », lue sur Alsace à vélo. Le fichier de circuits prévu par S420 est abandonné : un seul circuit français trouvé, deux fiches concernées.
