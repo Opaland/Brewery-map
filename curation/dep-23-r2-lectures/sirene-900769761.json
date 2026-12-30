@@ -1,0 +1,84 @@
+{
+ "candidat": "sirene:900769761",
+ "ajout": {
+  "fiche": {
+   "n": "Brasserie La 23",
+   "c": "Vallière",
+   "d": "23",
+   "lat": 45.88482,
+   "lon": 2.05942,
+   "cat": 1,
+   "conf": "faible",
+   "note": "Micro-brasserie à Murat. Une page de son site invite à venir déguster ses bières, et un formulaire permet d'en commander en bouteille. Aucune heure d'accueil publiée, samedi compris : appeler avant de venir.",
+   "addr": "3 Murat, 23120 Vallière",
+   "src": "https://www.brasseriela23.fr/biere-artisanale-gueret-creuse",
+   "coordPrecision": "address",
+   "beers": [
+    {
+     "type": "autre",
+     "libelle": "La 23 Biere Bio Blonde (Farmhouse Ale - Bière de Garde)",
+     "url": "https://untappd.com/b/brasserie-la-23-la-23-biere-bio-blonde/3072881"
+    },
+    {
+     "type": "ipa",
+     "libelle": "La 23 IPA",
+     "url": "https://untappd.com/b/brasserie-la-23-la-23-ipa/2976418"
+    },
+    {
+     "type": "ambree",
+     "libelle": "La 23 Ambrée",
+     "url": "https://untappd.com/b/brasserie-la-23-la-23-ambree/2672233"
+    },
+    {
+     "type": "blanche",
+     "libelle": "La 23 Blanche",
+     "url": "https://untappd.com/b/brasserie-la-23-la-23-blanche/2484586"
+    },
+    {
+     "type": "autre",
+     "libelle": "La 23 Triple (Belgian Tripel)",
+     "url": "https://untappd.com/b/brasserie-la-23-la-23-triple/2976422"
+    },
+    {
+     "type": "autre",
+     "libelle": "Félis Blonde (Farmhouse Ale - Bière de Garde)",
+     "url": "https://untappd.com/b/brasserie-la-23-felis-blonde/420435"
+    },
+    {
+     "type": "autre",
+     "libelle": "Félis Ambrée (Farmhouse Ale - Bière de Garde)",
+     "url": "https://untappd.com/b/brasserie-la-23-felis-ambree/420440"
+    },
+    {
+     "type": "autre",
+     "libelle": "Félis Brune (Farmhouse Ale - Bière de Garde)",
+     "url": "https://untappd.com/b/brasserie-la-23-felis-brune/420441"
+    },
+    {
+     "type": "autre",
+     "libelle": "Félis Triple (Belgian Tripel)",
+     "url": "https://untappd.com/b/brasserie-la-23-felis-triple/1566140"
+    },
+    {
+     "type": "blanche",
+     "libelle": "Félis Blanche Des Batisseurs",
+     "url": "https://untappd.com/b/brasserie-la-23-felis-blanche-des-batisseurs/411987"
+    }
+   ],
+   "contact": {
+    "tel": "06 82 42 91 90",
+    "site": "https://www.brasseriela23.fr/",
+    "source": "https://www.brasseriela23.fr/contact",
+    "verifieLe": "2026-12-30"
+   }
+  },
+  "verifieLe": "2026-12-30",
+  "sources": [
+   "https://www.brasseriela23.fr/biere-artisanale-gueret-creuse",
+   "https://www.brasseriela23.fr/contact",
+   "https://data.geopf.fr/geocodage/search?q=3+Murat%2C+23120+Valli%C3%A8re&limit=5"
+  ],
+  "extrait": "Viens nous rendre visite pour déguster nos créations uniques.",
+  "choix": "Catégorie 1, confiance faible (persona Cédric : la section « Où nous trouver » du site ne cite que des points de vente et des événements) : l'invitation à déguster est sur une page de présentation du site, sans jour ni heure ; la vente en bouteille sur le formulaire « Commande bière bouteille » de la page contact, et l'office de tourisme (https://www.tourisme-creuse.com/offres/brasserie-la-23-valliere-valliere-fr-2647829/, lu le 30/12) signale une boutique. Portable publié par la brasserie. 10 bières reprises sur les 28 d'Untappd. Le point OSM node/10973918535 est le même lieu."
+ }
+}

@@ -4145,3 +4145,8 @@ Choix de Cédric : « Ajouter Mash Pit, garder La Séquère ». Lot `mash-pit-se
 ## La Beer Fabrique et La Sun, « À confirmer » *(30/12, #622, données)*
 
 Choix de Cédric : « Oui, les deux ». Lot `s622-pas-de-vente` : aucune source ne disait qu'on n'y vend rien. Au contrôle, le site de La Beer Fabrique annonce son local de Lyon fermé pour une durée indéterminée, sans date : la note le dit ; le statut « fermée » reste à Cédric.
+
+## S807 — La Creuse relancée *(30/12, routine « Département du jour »)*
+
+Lot 23-r2 : la Brasserie La 23 (Vallière), « Acheter et consommer sur place » en confiance **faible**, sur son site (invitation à déguster, commande en bouteille). Aucune heure publiée. La persona Cédric a fait baisser la confiance : la section « Où nous trouver » du site ne cite que des points de vente. Son point OpenStreetMap, sous le même nom, est la même brasserie. 991 fiches.
+

@@ -10,9 +10,9 @@
  */
 export const DONNEES = {
   /** Les 16 premiers caractères du SHA-256 de `data/breweries.json`. */
-  empreinte: 'ab25fdfc1d84cfa9',
+  empreinte: '1a385549456b0656',
   phrase:
-    'Fiches vérifiées : 151 complétées les 18 et 19 octobre 2026, d’après leur propre site ; 90 placées sur leur point OpenStreetMap et, faute d’adresse vérifiée, 229 placées au centre de leur commune selon l’IGN ; 834 brasseries ajoutées en Normandie, en Bretagne, dans les Pays de la Loire, en Centre-Val de Loire, en Auvergne-Rhône-Alpes, en Bourgogne-Franche-Comté, en Provence-Alpes-Côte d’Azur, en Corse, dans les Hauts-de-France, en Île-de-France, dans le Grand Est, en Nouvelle-Aquitaine et en Occitanie.',
+    'Fiches vérifiées : 151 complétées les 18 et 19 octobre 2026, d’après leur propre site ; 90 placées sur leur point OpenStreetMap et, faute d’adresse vérifiée, 229 placées au centre de leur commune selon l’IGN ; 835 brasseries ajoutées en Normandie, en Bretagne, dans les Pays de la Loire, en Centre-Val de Loire, en Auvergne-Rhône-Alpes, en Bourgogne-Franche-Comté, en Provence-Alpes-Côte d’Azur, en Corse, dans les Hauts-de-France, en Île-de-France, dans le Grand Est, en Nouvelle-Aquitaine et en Occitanie.',
 } as const
 
 export interface Nouveaute {
@@ -23,6 +23,7 @@ export interface Nouveaute {
 
 /** Les plus récentes d'abord. */
 export const NOUVEAUTES: readonly Nouveaute[] = [
+  { date: '2026-12-30', texte: '1 brasserie de plus en Creuse (La 23, à Vallière), d’après son site.' },
   { date: '2026-12-29', texte: 'Dans la liste, la raison d’un « À confirmer » se lit sur deux lignes : elle est moins souvent coupée.' },
   { date: '2026-12-29', texte: 'Les pages web des brasseries et des départements disent, en anglais, que l’application se lit aussi en anglais.' },
   { date: '2026-12-29', texte: '« Partager » envoie la page web de la brasserie, quand elle en a une : l’aperçu du lien peut porter son nom.' },

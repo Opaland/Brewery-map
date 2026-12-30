@@ -1,0 +1,32 @@
+[
+ [
+  {
+   "cle": "sirene:900769761",
+   "enseigne": "BRASSERIE LA 23",
+   "dep": "23",
+   "communes": [
+    "VALLIERE"
+   ],
+   "adresses": [
+    "MURAT 23120 VALLIERE"
+   ],
+   "osm": [],
+   "statut": "nouveau"
+  },
+  {
+   "cle": "node/10973918535",
+   "enseigne": "Brasserie La 23",
+   "dep": "23",
+   "communes": [
+    "Saint-Yrieix-la-Montagne"
+   ],
+   "adresses": [
+    ""
+   ],
+   "osm": [
+    "node/10973918535"
+   ],
+   "statut": "ambigu"
+  }
+ ]
+]

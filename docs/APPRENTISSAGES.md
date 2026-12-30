@@ -543,3 +543,9 @@ pourquoi.
   `GIT_DIR` ; le dire aux agents ; relire `.git/config` après eux.
 - **Deux sessions ont pris S772 le même jour** (29/12) : annoncer ses numéros
   à l'autre fil avant d'écrire la première story, pas après la PR.
+- **Une invitation sur une page de présentation ne fait pas une confiance
+  « moyenne »** (30/12, La 23 : « viens déguster » sur une page à gabarit, et
+  « Où nous trouver » ne cite que cavistes, bars et événements ; persona
+  Cédric). Parade : lire la page « nous trouver » ; sans jour, heure ni lieu
+  d'accueil nommé, confiance faible.
+
