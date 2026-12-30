@@ -62,6 +62,7 @@
     "src/cacheTuiles.ts",
     "src/theme.ts",
     "src/ChampOuQuoi.tsx",
+    "src/usePropositions.ts",
     "src/crochets.ts",
     "src/horsLigne.ts", "src/MiseAJour.tsx",
     "src/communesFrance.ts",
