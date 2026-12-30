@@ -45,7 +45,7 @@ export const LICENCE_D_ACCESLIBRE = {
 /**
  * Demandée à qui reprend les champs `acces` lus sur acceslibre, et à eux seuls
  * (pas ceux lus sur le site d'une brasserie, S805) : la licence veut la source
- * nommée. Retenu en attendant l'avis de Cédric (#610) ;
+ * nommée. Cédric l'a confirmée le 30/12 (#610) ;
  * `ATTRIBUTION`, sa décision du 04/12, ne change pas.
  */
 export const MENTION_ACCES = 'accès : acceslibre (Licence Ouverte 2.0), lu aux dates indiquées'
