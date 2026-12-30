@@ -4161,3 +4161,7 @@ Cédric : « Sur toutes, en activité ». Une fiche établie dit, hors du repli,
 ## La Beer Fabrique, « Fermée » *(30/12, données)*
 
 Choix de Cédric : « Oui, « Fermée » ». Lot `beer-fabrique-fermee` : son site dit le local de Lyon fermé pour une durée indéterminée. Elle quitte la liste et la carte, et se retrouve par son nom ; la capture de la carte est refaite (le groupe de Lyon passe de 11 à 10).
+
+## S810 — Les propositions de recherche sortent d'`App.tsx`, et la version 1.4.0 *(30/12, #588)*
+
+Premier de six lots lancés en parallèle par Cédric : « 1 lot = 1PR = 1 release ». `usePropositions.ts` décide quoi proposer, `PropositionsDepart.tsx` l'affiche, `App` fait les gestes. L'affichage se charge à part dès l'ouverture : le découpage seul portait le premier écran à 205 271 octets pour un budget de 205 000 ; il est à 204 673. La version 1.4.0 reprend aussi tout ce qui est entré depuis la 1.3.0.

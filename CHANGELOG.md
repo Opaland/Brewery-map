@@ -20,6 +20,7 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 
 #### Nouveauté feature
 
+- Version 1.4.0, avec ses trois points : tout ce qui est entré depuis la 1.3.0.
 - S808 : « Vous êtes cette brasserie ? » sur toutes les fiches en activité, avec le lien pour corriger ; le signalement recopie aussi le site affiché (#439).
 - S807 : une brasserie de plus en Creuse (La 23, à Vallière).
 - S803 : hors connexion, une page jamais ouverte le dit et ramène à l'application, et le fond de carte gardé se rafraîchit (#617).
@@ -40,6 +41,7 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 
 #### Nouveauté technical enabler
 
+- S810 : les propositions de recherche sortent d'`App.tsx`, dans deux fichiers (#588).
 - S804 : dans les outils de campagne, une lecture perdue ou un lot déjà appliqué arrête `rendre` ; les pages des horaires et du contact se relisent aussi (#618, #620).
 - S805 : la veille relit les relevés de l'entrée et des toilettes (#613).
 - S799 : le champ `km`, une distance que rien ne lisait, quitte les fiches (#622).

@@ -17,17 +17,26 @@ export interface Release {
  * version, celle-ci descend en tête de `RELEASES`, sous `DERNIERE`.
  */
 export const DERNIERE: Release = {
-  version: '1.3.0',
-  date: '2026-12-29',
+  version: '1.4.0',
+  date: '2026-12-30',
   points: [
-    'L’application s’ouvre hors connexion même si une mise à jour n’est arrivée qu’à moitié.',
-    'Reprendre une sauvegarde du carnet ne perd plus de note, et dit ce qui a changé.',
-    'Une tournée sans jour commun dit le meilleur jour, et qui y manque.',
+    '« Brasseries Lyon » montre toutes les brasseries de la ville.',
+    'La tournée s’envoie au groupe en texte, avec les adresses et les liens.',
+    'L’écran prévient quand l’appareil n’a pas pu garder un favori ou une note.',
   ],
 }
 
 export const RELEASES: readonly [Release, ...Release[]] = [
   DERNIERE,
+  {
+    version: '1.3.0',
+    date: '2026-12-29',
+    points: [
+      'L’application s’ouvre hors connexion même si une mise à jour n’est arrivée qu’à moitié.',
+      'Reprendre une sauvegarde du carnet ne perd plus de note, et dit ce qui a changé.',
+      'Une tournée sans jour commun dit le meilleur jour, et qui y manque.',
+    ],
+  },
   {
     version: '1.2.0',
     date: '2026-12-29',
