@@ -27,7 +27,10 @@ test('s’il manque, la recherche marche ; revenu, il se redemande à la frappe 
   await champ.fill('dans le Morbihan')
   await expect(page.getByRole('listitem').filter({ hasText: 'Caribrew' })).toHaveCount(0)
   await expect(page.getByTestId('voir-departement')).toHaveCount(0)
+  // Le compte n'envoie pas vers un bouton qui n'est pas là (revue adverse).
+  await expect(page.getByTestId('compte')).not.toContainText('Choisissez un département')
   coupe = false
   await champ.fill('dans le Morbihan ')
   await expect(page.getByTestId('voir-departement')).toBeVisible()
+  await expect(page.getByTestId('compte')).toContainText('Choisissez un département')
 })

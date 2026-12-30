@@ -2210,7 +2210,7 @@ export function App({
             reponseAilleurs ? 'ailleurs' : videParTexte,
             accueilSeul,
             filtresActifs({ ...etatFiltres, favorisSeulement: false }).length > 0,
-            (region !== undefined || departementCherche !== undefined) && communesProposees.length === 0,
+            affichage !== undefined && (region !== undefined || departementCherche !== undefined) && communesProposees.length === 0,
           )}
           {/* Le moment choisi (S487) : combien s'annoncent ouvertes, parmi celles qui restent. */}
           {quand !== 'tout' && resultats.length > 0 && <span data-testid="compte-moment">, {phraseOuvertesAuMoment(auMoment.ouvertes, quand, { aConfirmer: auMoment.aConfirmer, accueilSeul })}</span>}
