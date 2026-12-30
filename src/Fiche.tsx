@@ -140,21 +140,24 @@ export function CeQuiManque({ brasserie }: { brasserie: Brasserie }) {
 }
 
 /**
- * Une fiche « À confirmer » invite la brasserie à dire ce qu'on peut faire
- * chez elle (S500, #412) : à la vue, hors du repli final où est « Signaler
- * une erreur ». La phrase, puis le lien à part : un lien de la fiche a 44 px
+ * Une fiche en activité invite la brasserie à la corriger (S808, #439) ou,
+ * « À confirmer », à dire ce qu'on peut faire chez elle (S500, #412) : à la
+ * vue, hors du repli final où est « Signaler une erreur ». La phrase, puis le lien à part : un lien de la fiche a 44 px
  * de haut et étire la ligne qui le porte (S308).
  */
 export function InvitationBrasserie({ brasserie }: { brasserie: Brasserie }) {
-  if (brasserie.cat !== 0 || !enActivite(brasserie)) return null
+  if (!enActivite(brasserie)) return null
+  const aConfirmer = brasserie.cat === 0
   return (
     <div className="fiche-manque" data-testid="fiche-invitation">
       <p className="fiche-aide">
-        {t('Vous êtes cette brasserie ? Dites ce qu’on peut faire chez vous (vente, bar, horaires), avec un lien vers votre site. Il faut un compte GitHub, gratuit, et votre message sera public.')}
+        {aConfirmer
+          ? t('Vous êtes cette brasserie ? Dites ce qu’on peut faire chez vous (vente, bar, horaires), avec un lien vers votre site. Il faut un compte GitHub, gratuit, et votre message sera public.')
+          : t('Vous êtes cette brasserie ? Dites ce qui est faux ou manque (compte GitHub gratuit, message public).')}
       </p>
       <p className="fiche-liens">
         <LienExterne href={lienSignalement(brasserie)} testid="fiche-inviter">
-          {t('Compléter cette fiche')}
+          {aConfirmer ? t('Compléter cette fiche') : t('Corriger cette fiche')}
           <span className="lecteur-seul"> {brasserie.n}</span>
         </LienExterne>
       </p>

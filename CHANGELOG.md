@@ -20,6 +20,7 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 
 #### Nouveauté feature
 
+- S808 : « Vous êtes cette brasserie ? » sur toutes les fiches en activité, avec le lien pour corriger ; le signalement recopie aussi le site affiché (#439).
 - S807 : une brasserie de plus en Creuse (La 23, à Vallière).
 - S803 : hors connexion, une page jamais ouverte le dit et ramène à l'application, et le fond de carte gardé se rafraîchit (#617).
 - S805 : un lien en haut de la fiche mène à l'entrée et aux toilettes, et le site de la brasserie peut être cité (#613).
