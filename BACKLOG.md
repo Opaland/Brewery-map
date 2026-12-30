@@ -617,7 +617,7 @@ Le détail et les preuves sont dans `docs/REVUE-ENSEMBLE.md`.
 
 ## Restes de S490 (26/12)
 
-- ~~La Beer Fabrique et La Sun Microbrasserie en « Pas de vente »~~ : « À confirmer » (Cédric, 30/12, #622). Question à Cédric : La Beer Fabrique annonce son local de Lyon fermé pour une durée indéterminée ; faut-il la marquer « fermée » ?
+- ~~La Beer Fabrique et La Sun Microbrasserie en « Pas de vente »~~ : « À confirmer » (Cédric, 30/12, #622). La Beer Fabrique est « fermée » depuis (Cédric, 30/12), son site disant le local de Lyon fermé pour une durée indéterminée ; à rouvrir s'il annonce la reprise.
 
 ## Restes de S601 (27/12)
 

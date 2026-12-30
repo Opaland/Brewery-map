@@ -587,6 +587,7 @@ Des cartes de décision dans le projet ; les libellés sont ceux qu'il a choisis
 | #622, retirer de toutes les fiches `km`, la distance depuis Brignais que rien ne lit ? | « Oui, le retirer » | S799 |
 | #622, La Beer Fabrique (Lyon) et La Sun (Montauban), de « Pas de vente » à « À confirmer » ? | « Oui, les deux » | `curation/s622-pas-de-vente.json`, appliqué |
 | #439, montrer « Vous êtes cette brasserie ? » sur quelles fiches ? | « Sur toutes, en activité » | S808 |
+| La Beer Fabrique (Lyon), « Fermée » d'après son site ? | « Oui, « Fermée » » | `curation/beer-fabrique-fermee.json`, appliqué |
 | #382, « Signaler sur OpenStreetMap » seulement sur les brasseries venues d'OpenStreetMap ? | « Oui, seulement sur celles-là » | S413, à son rang du backlog autonome |
 | Reste de S347 (#188), retirer de `curation/campagne/`, public, les enseignes d'entrepreneurs individuels recopiées de SIRENE, parfois un nom de personne ? | « Non, garder tel quel » | rien à changer (S789) |
 

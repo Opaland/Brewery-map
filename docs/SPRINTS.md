@@ -4154,3 +4154,7 @@ Lot 23-r2 : la Brasserie La 23 (Vallière), « Acheter et consommer sur place »
 ## S808 — « Vous êtes cette brasserie ? » sur toutes les fiches *(30/12, #439)*
 
 Cédric : « Sur toutes, en activité ». Une fiche établie dit, hors du repli, comment la corriger ; « À confirmer » garde ses mots. Le signalement prérempli recopie aussi le site affiché : il y est, ou sa page citée comme source, pour 640 fiches sur 725. L'entrée et les toilettes n'y tiennent pas (4 fiches sur 232).
+
+## La Beer Fabrique, « Fermée » *(30/12, données)*
+
+Choix de Cédric : « Oui, « Fermée » ». Lot `beer-fabrique-fermee` : son site dit le local de Lyon fermé pour une durée indéterminée. Elle quitte la liste et se retrouve par son nom.

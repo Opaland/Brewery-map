@@ -1,0 +1,22 @@
+{
+ "lot": "beer-fabrique-fermee",
+ "propositions": [
+  {
+   "n": "La Beer Fabrique",
+   "changements": {
+    "fermee": {
+     "source": "https://www.labeerfabrique.com/lyon/stage-maitre-brasseur-lyon/",
+     "verifieLe": "2026-12-30"
+    },
+    "note": "Atelier où l'on brassait sa bière : son site dit le local lyonnais fermé pour une durée indéterminée, sans en donner la date. Il cite deux adresses, celle-ci et le 44 avenue Paul Kruger à Villeurbanne."
+   },
+   "verifieLe": "2026-12-30",
+   "sources": [
+    "https://www.labeerfabrique.com/lyon/stage-maitre-brasseur-lyon/",
+    "https://www.labeerfabrique.com/"
+   ],
+   "extrait": "Le local lyonnais étant fermé, les ateliers de brassage de bière sont momentanément indisponibles sur Lyon pour une durée indéterminée.",
+   "choix": "Choix de Cédric du 30/12 : « Oui, « Fermée » ». À rouvrir si son site annonce la reprise."
+  }
+ ]
+}

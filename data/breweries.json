@@ -733,7 +733,7 @@
   "lon": 4.832,
   "cat": 0,
   "conf": "",
-  "note": "Atelier où l'on brassait sa bière, fermé pour une durée indéterminée d'après son site, qui n'en donne pas la date : appelez avant de venir. Rien ne dit si l'on pouvait y acheter de la bière. Le site donne deux adresses, celle-ci et le 44 avenue Paul Kruger à Villeurbanne.",
+  "note": "Atelier où l'on brassait sa bière : son site dit le local lyonnais fermé pour une durée indéterminée, sans en donner la date. Il cite deux adresses, celle-ci et le 44 avenue Paul Kruger à Villeurbanne.",
   "addr": "10 rue Saint-Polycarpe, 69001 Lyon",
   "src": "https://www.labeerfabrique.com/lyon/stage-maitre-brasseur-lyon/",
   "coordPrecision": "commune",
@@ -744,6 +744,10 @@
    "site": "https://www.labeerfabrique.com/",
    "source": "https://www.labeerfabrique.com/",
    "verifieLe": "2026-10-18"
+  },
+  "fermee": {
+   "source": "https://www.labeerfabrique.com/lyon/stage-maitre-brasseur-lyon/",
+   "verifieLe": "2026-12-30"
   }
  },
  {
