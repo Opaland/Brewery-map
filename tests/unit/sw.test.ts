@@ -447,6 +447,23 @@ describe('les communes, à part du précache tout ou rien', () => {
     expect(await garde(coupe.sw)).toBeUndefined()
   })
 
+  it('S809 (#642) : la neuve n’arrive pas, l’ancienne sert, survit à une autre version, puis cède la place', async () => {
+    let communes = () => Promise.reject<Response>(new TypeError('coupé'))
+    const { sw } = avec(() => communes())
+    sw.caches.set('mousse-app-avant', new Map([[COMMUNES, new Response('anciennes')]]))
+    await sw.installer(LISTE, EMPREINTES)
+    sw.caches.delete('mousse-app-avant')
+    // Pas à son adresse : la page lirait « Prête » (`horsLigne.ts`).
+    expect(await garde(sw)).toBeUndefined()
+    expect(await (await sw.demander(COMMUNES))?.text()).toBe('anciennes')
+    // Une version de plus, toujours sans la neuve.
+    await sw.installer(LISTE, EMPREINTES)
+    expect(await (await sw.demander(COMMUNES))?.text()).toBe('anciennes')
+    communes = () => Promise.resolve(new Response(TEXTE))
+    expect(await (await sw.demander(COMMUNES))?.text()).toBe(TEXTE)
+    expect([...sw.contenu.keys()]).toEqual(['https://exemple.fr/index.html', COMMUNES])
+  })
+
   it('CA3 : absentes, elles se gardent à la première demande qui aboutit, et ne se réécrivent plus', async () => {
     let communes = () => Promise.reject<Response>(new TypeError('coupé'))
     const { sw } = avec(() => communes())

@@ -77,6 +77,14 @@ describe('« brasseries Lyon » (S802, #595)', () => {
     ])
   })
 
+  it('S809 (#642) : « brasseries Aix » propose toutes les communes que la liste montre, l’exacte d’abord', () => {
+    const communes = (texte: string) => pour(texte).flatMap((g) => g.options).flatMap((o) => (o.genre === 'commune' ? [o.commune[0]] : []))
+    expect(communes('brasseries Aix')).toEqual(['Aix', 'Aix-en-Provence'])
+    // Un mot entier : « Lyon » n'ouvre pas Lyons-la-Forêt, ni « Ger » Gerstheim.
+    expect(communes('brasseries Lyon')).toEqual(['Lyon'])
+    expect(communes('brasserie Ger')).toEqual([])
+  })
+
   it('un nom de brasserie en cours de frappe n’appelle pas les communes qui commencent ainsi ; un numéro reste au bouton', () => {
     expect(pour('brasserie gerst')).toEqual([])
     expect(pour('brasserie 42')).toEqual([])

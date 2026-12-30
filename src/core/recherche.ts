@@ -123,17 +123,25 @@ const ARTICLES: ReadonlySet<string> = new Set(['le', 'la', 'les', 'l', 'de', 'du
 /** Devant une commune et son numéro, ils ne trient rien : « brasserie st etienne 42 » n'en montrait qu'une sur quatre (Marie, S773). Liste fermée. */
 const METIER: ReadonlySet<string> = new Set(['brasserie', 'brasseries', 'microbrasserie', 'microbrasseries', 'biere', 'bieres', 'brewery', 'breweries'])
 
+/** L'article d'un nom de commune, seul ou contracté : « du Mans » est Le Mans (S809). */
+const ARTICLE_DU_NOM: Readonly<Record<string, string>> = { le: 'le', la: 'la', les: 'les', l: 'l', du: 'le', au: 'le', des: 'les', aux: 'les' }
+
 /**
- * « Brasseries Lyon », « brasserie de Lyon » (S802, #595) : ce qui reste sans
- * le mot du métier, avec puis sans les articles de tête (« La Rochelle »).
- * Vide si aucun mot du métier n'est tapé.
+ * « Brasseries Lyon », « brasserie de Lyon » (S802, #595) : le lieu qui reste
+ * sans le mot du métier, avec son article (« la Villette » n'est pas
+ * Villette-d'Anthon, S809), puis sans. Vide si aucun mot du métier n'est tapé.
  */
-export function apresLeMetier(mots: readonly string[]): string[] {
-  const reste = mots.filter((mot) => !METIER.has(mot)).map((mot) => ABREVIATIONS[mot] ?? mot)
-  if (reste.length === mots.length) return []
-  const debut = reste.findIndex((mot) => !ARTICLES.has(mot))
-  return debut < 0 ? [] : [...new Set([reste.join(' '), reste.slice(debut).join(' ')])]
+export function apresLeMetier(mots: readonly string[]): [] | [lieu: string, nu: string] {
+  const debut = mots.findIndex((mot) => !ARTICLES.has(mot) && !METIER.has(mot))
+  if (debut < 0 || !mots.some((mot) => METIER.has(mot))) return []
+  const nu = mots.slice(debut).filter((mot) => !METIER.has(mot)).map((mot) => ABREVIATIONS[mot] ?? mot).join(' ')
+  // Collé au lieu : l'article de « les brasseries Lyon » est celui du métier.
+  const article = ARTICLE_DU_NOM[mots[debut - 1] ?? '']
+  return [article === undefined ? nu : `${article} ${nu}`, nu]
 }
+
+/** Le lieu ouvre-t-il le nom de cette commune, en mots entiers ? « Aix » ouvre Aix-les-Bains. */
+export const ouvreLeNom = (lieu: string, commune: string): boolean => `${commune} `.startsWith(`${lieu} `)
 
 /**
  * La forme normale, plus celle où les apostrophes sont collées (« Le
@@ -155,7 +163,9 @@ const formes = (brut: string): string => ` ${normaliser(brut)} ${normaliser(brut
  *
  * Sans numéro, le mot du métier tombe si le reste commence le nom de la
  * commune (S802). Pas « un de ses mots » : « Brasserie de la Loire » aurait
- * ramené toutes les communes « -sur-Loire ».
+ * ramené toutes les communes « -sur-Loire ». Pour la même raison, à côté du mot
+ * du métier, ce qui suit « sur » ou « lès » ne nomme pas seul la commune : au
+ * singulier, « brasserie Lyon » montrait Chazelles-sur-Lyon (S809).
  */
 export function repondAuxMots(brasserie: Pick<Brasserie, 'n' | 'c'> & { d?: string }, mots: readonly string[]): boolean {
   const nom = formes(brasserie.n)
@@ -166,14 +176,22 @@ export function repondAuxMots(brasserie: Pick<Brasserie, 'n' | 'c'> & { d?: stri
   const duDepartement = (mot: string) => brasserie.d !== undefined && departementDuMot(mot) === brasserie.d
   const communeEtNumero = () => mots.some(duDepartement) && nommeLaCommune()
   const nommeLeLieu = () => {
-    const lieux = apresLeMetier(mots)
-    return lieux.length > 0 && [normaliser(brasserie.c), normaliser(brasserie.c.replace(APOSTROPHES, ''))].some((c) => lieux.some((l) => `${c} `.startsWith(`${l} `)))
+    const [lieu] = apresLeMetier(mots)
+    return lieu !== undefined && [brasserie.c, brasserie.c.replace(APOSTROPHES, '')].some((c) => ouvreLeNom(lieu, normaliser(c)))
   }
-  return mots.every(
+  const nommeAutreChose = () => {
+    if (!mots.some((mot) => METIER.has(mot))) return true
+    const dits = mots.filter((mot) => !METIER.has(mot) && !ARTICLES.has(mot))
+    const avant = commune.replace(/ (sur|les|lez) .*/, ' $1')
+    return dits.length === 0 || dits.some((mot) => ou(mot, (m) => nom.includes(m) || avant.includes(` ${m}`)) || duDepartement(mot))
+  }
+  return (mots.every(
     (mot) =>
       ou(mot, (m) => nom.includes(m) || dansLaCommune(m)) ||
+      // « brasseries de la Divatte » : au pluriel, le même nom (S809).
+      (METIER.has(mot) && nom.includes(mot.replace(/s$/, ''))) ||
       ((duDepartement(mot) || METIER.has(mot) || ARTICLES.has(mot)) && communeEtNumero()),
-  ) || nommeLeLieu()
+  ) && nommeAutreChose()) || nommeLeLieu()
 }
 
 /**

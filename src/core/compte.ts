@@ -30,7 +30,8 @@ export function texteDuCompte(
   nbCarnetSansOsm = 0,
   nbOsm = 0,
   departementLieEnAttente = false,
-  videParTexte = false,
+  /** « ailleurs » : sans le département, la recherche et ses filtres montrent quelque chose (S809). */
+  videParTexte: boolean | 'ailleurs' = false,
   accueilSeul = false,
   autresFiltres = false,
   /** Un département ou une région tapés se proposent au-dessus, et rien d'autre ne répond. */
@@ -105,6 +106,11 @@ export function texteDuCompte(
     // Sauf quand ce sont les mots tapés qui la vident (« Vannes » dans le
     // Morbihan) : rien n'est coché, et le message envoyait aux filtres
     // (Marie, S466, #501).
+    if (n === 0 && departement !== undefined && videParTexte === 'ailleurs') {
+      return t('Aucune brasserie du département {dep} ne correspond à votre recherche, mais il y en a ailleurs : quittez ce département pour les voir.', {
+        dep: libelleDepartement(departement),
+      })
+    }
     if (n === 0 && departement !== undefined && videParTexte) {
       // Le texte tapé n'est pas cité : le compte est une région vivante,
       // qui se serait redite à chaque frappe, et un long collage débordait
