@@ -239,6 +239,13 @@ pourquoi.
 - **Une page lue par `curl` peut être refusée à `controler`** (31/12, Bière de
   la Bastide : 202 sans la page, deux fois). Parade : lancer `controler` avant
   de compter sur une lecture ; un 202 se traite comme un refus, « à relancer ».
+- **Une fermeture lue sur une page d’office peut être celle de l’office**
+  (31/12, Free Mousse : « Fermé du 21 décembre au 3 janvier » en pied de page,
+  sous l’adresse des bureaux). Parade : lire les lignes qui entourent la date.
+- **Lire tout l’agenda d’un site, le jour même compris** (31/12, AERoFAB : le
+  lot retenait les 1er et 2/01 et manquait « Jeu. 31 décembre, boutique
+  ouverte 10h-16h » ; revue adverse et Hugo). Parade : partir de la date du
+  jour dans la liste, pas du premier mot « Fermé ».
 
 
 ## Le dépôt et la CI

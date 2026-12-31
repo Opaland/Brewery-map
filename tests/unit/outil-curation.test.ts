@@ -205,6 +205,10 @@ describe('S804 (#618) : controler et trier, sans réseau', { timeout: 30_000 }, 
     expect(lit('<p>Visite sur rendez-vous.</p><p>Groupes : visite sur rendez-vous par 10 personnes minimum.</p>')).toBe('CONTREDITE par sa phrase')
     expect(lit('<p>Pas de visite le dimanche.</p>', 'non', 'Pas de visite')).toBe('CONTREDITE par sa phrase')
     expect(lit('<p>Vente à la ferme</p>')).toBe('ABSENTE')
+    // S814 (#654) : un <br> ne sépare pas la visite de sa condition.
+    expect(lit('<p>Visite sur rendez-vous<br>pour les groupes</p>')).toBe('CONTREDITE par sa phrase')
+    // Ni lue d'un trait : la réservation de la ligne suivante est celle d'autre chose (revue adverse).
+    expect(lit('<p>Visite le samedi<br>Vente sur rendez-vous</p>', 'sur-reservation', 'Visite le samedi Vente sur rendez-vous')).toBe('CONTREDITE par sa phrase')
     expect(lit('<p>Pas de parking.</p><p>Une visite sur rendez-vous, le samedi.</p><p>Boutique fermée.</p>')).toBeUndefined()
     // Un extrait de deux phrases, et le texte rendu sans balises, une ligne par bloc.
     expect(lit('<p>Nous brassons le week-end. Des visites sont\norganisées sur RDV à ces moments-là. La vente aussi.</p>', 'sur-reservation', 'le week-end. Des visites sont organisées sur RDV à ces moments-là.')).toBeUndefined()

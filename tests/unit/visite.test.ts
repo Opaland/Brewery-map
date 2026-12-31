@@ -110,8 +110,32 @@ describe('S415 CA2 : l’extrait porte ce que le champ affirme', () => {
     'Visites sans rendez-vous le samedi, sur réservation en semaine',
     'Visite le samedi. Vente sur rendez-vous.',
     'Visite le samedi, réservation de tireuses',
+    // S814 (#654).
+    'Les visites sont stoppées',
+    'Visite de la brasserie une fois par an',
+    'Visite de la brasserie lors de la Fête de la bière',
+    'La brasserie ouvrira ses visites en 2027',
+    'Visites pour les abonnés',
+    'Visite deux fois par an',
+    'Une visite par an',
+    'Visites 1 fois par an',
+    'Visite le samedi lors de notre fête annuelle',
+    'Visite le samedi et lors de vos événements',
+    'Visite lors de nos fêtes',
+    'Visites à partir de 2027',
+    'Visites proposées aux membres sur rendez-vous',
   ])('aucune des trois : « %s »', (extrait) => {
     for (const p of ['oui', 'sur-reservation', 'non'] as const) expect(defauts(p, extrait), p).toBeGreaterThan(0)
+  })
+
+  // S814, revue adverse : des mots proches qui ne restreignent pas la visite.
+  it.each([
+    'Visite le samedi. Lors de la visite, vous goûtez nos bières',
+    'Un des membres de l’équipe vous fait visiter la brasserie',
+    'Les membres de notre équipe vous font visiter la brasserie le samedi',
+    'Devenez membres du club ! Visite de la brasserie le samedi',
+  ])('reste « oui » : « %s »', (extrait) => {
+    expect(lireVisite(extrait)).toBe('oui')
   })
 
   it('refuse un extrait qui ne parle pas de visite', () => {

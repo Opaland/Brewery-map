@@ -1,0 +1,196 @@
+{
+ "lot": "s814-fermetures",
+ "propositions": [
+  {
+   "n": "L'Écume des Falaises",
+   "changements": {
+    "horaires": [
+     {
+      "nature": "accueil",
+      "lun": [],
+      "mar": [],
+      "mer": [],
+      "jeu": [],
+      "ven": [],
+      "sam": [],
+      "dim": [],
+      "periode": {
+       "du": "12-30",
+       "au": "01-04"
+      },
+      "jusquau": "2027-01-04",
+      "source": "https://www.lecume-des-falaises.fr/",
+      "verifieLe": "2026-12-31"
+     },
+     {
+      "nature": "vente",
+      "lun": [],
+      "mar": [],
+      "mer": [],
+      "jeu": [],
+      "ven": [],
+      "sam": [],
+      "dim": [],
+      "periode": {
+       "du": "12-30",
+       "au": "01-04"
+      },
+      "jusquau": "2027-01-04",
+      "source": "https://www.lecume-des-falaises.fr/",
+      "verifieLe": "2026-12-31"
+     }
+    ]
+   },
+   "verifieLe": "2026-12-31",
+   "sources": [
+    "https://www.lecume-des-falaises.fr/"
+   ],
+   "extrait": "du mercredi 30 décembre au lundi 4 janvier"
+  },
+  {
+   "n": "AERoFAB",
+   "changements": {
+    "horaires": [
+     {
+      "nature": "accueil",
+      "lun": [],
+      "mar": [],
+      "mer": [],
+      "jeu": [],
+      "ven": [],
+      "sam": [],
+      "dim": [],
+      "periode": {
+       "du": "01-01",
+       "au": "01-02"
+      },
+      "jusquau": "2027-01-02",
+      "source": "https://aerofab.fr/bar-sautron",
+      "verifieLe": "2026-12-31"
+     },
+     {
+      "nature": "vente",
+      "lun": [],
+      "mar": [],
+      "mer": [],
+      "jeu": [],
+      "ven": [],
+      "sam": [],
+      "dim": [],
+      "periode": {
+       "du": "01-01",
+       "au": "01-02"
+      },
+      "jusquau": "2027-01-02",
+      "source": "https://aerofab.fr/bar-sautron",
+      "verifieLe": "2026-12-31"
+     },
+     {
+      "nature": "accueil",
+      "lun": [],
+      "mar": [],
+      "mer": [],
+      "ven": [],
+      "sam": [],
+      "dim": [],
+      "periode": {
+       "du": "12-31",
+       "au": "12-31"
+      },
+      "jusquau": "2026-12-31",
+      "source": "https://aerofab.fr/bar-sautron",
+      "verifieLe": "2026-12-31"
+     },
+     {
+      "nature": "vente",
+      "lun": [],
+      "mar": [],
+      "mer": [],
+      "jeu": [
+       [
+        "10:00",
+        "12:30"
+       ],
+       [
+        "14:00",
+        "16:00"
+       ]
+      ],
+      "ven": [],
+      "sam": [],
+      "dim": [],
+      "periode": {
+       "du": "12-31",
+       "au": "12-31"
+      },
+      "jusquau": "2026-12-31",
+      "source": "https://aerofab.fr/bar-sautron",
+      "verifieLe": "2026-12-31"
+     },
+     {
+      "nature": "accueil",
+      "lun": [],
+      "mar": [],
+      "mer": [],
+      "jeu": [
+       [
+        "17:00",
+        "22:00"
+       ]
+      ],
+      "ven": [
+       [
+        "12:00",
+        "22:00"
+       ]
+      ],
+      "sam": [
+       [
+        "15:00",
+        "21:00"
+       ]
+      ],
+      "dim": [],
+      "remarque": "Bar et boutique.",
+      "source": "https://aerofab.fr/bar-sautron",
+      "verifieLe": "2026-12-31"
+     },
+     {
+      "nature": "vente",
+      "lun": [],
+      "mar": [],
+      "mer": [],
+      "jeu": [
+       [
+        "17:00",
+        "22:00"
+       ]
+      ],
+      "ven": [
+       [
+        "12:00",
+        "22:00"
+       ]
+      ],
+      "sam": [
+       [
+        "15:00",
+        "21:00"
+       ]
+      ],
+      "dim": [],
+      "remarque": "Bar et boutique.",
+      "source": "https://aerofab.fr/bar-sautron",
+      "verifieLe": "2026-12-31"
+     }
+    ]
+   },
+   "verifieLe": "2026-12-31",
+   "sources": [
+    "https://aerofab.fr/bar-sautron"
+   ],
+   "extrait": "Boutique ouverte",
+   "choix": "La page liste « Jeu. 31 décembre, Boutique ouverte 10h - 12h30 / 14h - 16h », puis « Ven. 01 janvier, Fermeture » et « Sam. 02 janvier, Fermeture exceptionnelle ». Le 31, rien n'est dit du bar : heures non dites. Heures ordinaires relues le même jour : « le bar & la boutique sont ouverts du jeudi au samedi »."
+  }
+ ]
+}

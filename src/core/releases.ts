@@ -17,17 +17,26 @@ export interface Release {
  * version, celle-ci descend en tête de `RELEASES`, sous `DERNIERE`.
  */
 export const DERNIERE: Release = {
-  version: '1.7.2',
-  date: '2026-12-30',
+  version: '1.7.3',
+  date: '2026-12-31',
   points: [
-    '19 brasseries relues : horaires, téléphones et adresses remis à jour.',
-    'À Saint-Denis, la fiche Demory Paris dit qu’on peut aussi boire sur place.',
-    'Fabrik2Bulles, en Normandie, est dite fermée, d’après l’annonce légale.',
+    'L’Écume des Falaises et AERoFAB ont annoncé des jours de fermeture : la fiche les dit.',
+    'Une brasserie de plus en Dordogne : Grung, à Grun-Bordas.',
+    'Deux brasseries gagnent leurs horaires, et deux fiches citent la boucle vélo 227.',
   ],
 }
 
 export const RELEASES: readonly [Release, ...Release[]] = [
   DERNIERE,
+  {
+    version: '1.7.2',
+    date: '2026-12-30',
+    points: [
+      '19 brasseries relues : horaires, téléphones et adresses remis à jour.',
+      'À Saint-Denis, la fiche Demory Paris dit qu’on peut aussi boire sur place.',
+      'Fabrik2Bulles, en Normandie, est dite fermée, d’après l’annonce légale.',
+    ],
+  },
   {
     version: '1.7.1',
     date: '2026-12-30',
