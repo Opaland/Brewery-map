@@ -19,7 +19,7 @@ chaque déploiement, `tests/e2e/page-deployee.spec.ts`).
 ## Où en sont les fiches
 
 `curation/A-CHERCHER.md`, écrit par `outils/completude.ts` et tenu à jour
-par un test. Au 30/12 :
+par un test. Au 31/12 :
 **196 fiches complètes sur 992** ; 312 « À confirmer » ; 450 sans bières, 375 sans téléphone, 570 sans horaires.
 `outils/contacts-du-site.ts` (S570) lit le téléphone manquant sur le site déjà noté ; à relancer après une campagne.
 `curation/RECONTROLE.md`, écrit par `outils/recontrole.ts` (S550), dit quelles sources ne répondent plus.

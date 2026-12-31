@@ -1,0 +1,19 @@
+{
+ "lot": "s813-point",
+ "propositions": [
+  {
+   "n": "Brasserie Grung",
+   "changements": {
+    "lat": 45.04768,
+    "lon": 0.6411,
+    "coordPrecision": "osm"
+   },
+   "verifieLe": "2026-12-31",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/11716283969.json"
+   ],
+   "extrait": "« Brasserie GRUNG », Impasse du Châtenet : 45.04768, 0.6411.",
+   "choix": "Adresse non trouvée : 0,8 km du point d'avant (décision #36, S557)."
+  }
+ ]
+}

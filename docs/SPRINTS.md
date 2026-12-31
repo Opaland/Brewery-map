@@ -4200,5 +4200,5 @@ Les lignes réglées, vérifiées dans le code ou les décisions, sont retirées
 
 ## S813 — La Dordogne relancée *(31/12, routine « Département du jour »)*
 
-Lot 24-r2 : la Brasserie Grung (Grun-Bordas), « Acheter seulement » en confiance faible, d'après l'office du Grand Périgueux (boutique, sur rendez-vous). Six candidats : la Brasserie des 3 Croquants est écartée (domaine détourné, vu par la persona Cédric) ; La Chavagn', FAB, Champdoré et la Bière de la Bastide restent « à relancer » (503, nom non résolu, 429, et 202 à l'outil de contrôle). 992 fiches.
+Lot 24-r2 : la Brasserie Grung (Grun-Bordas), « Acheter seulement » en confiance faible, d'après l'office du Grand Périgueux (boutique, sur rendez-vous). Six candidats : la Brasserie des 3 Croquants est écartée (domaine détourné, vu par la persona Cédric) ; La Chavagn', FAB, Champdoré et la Bière de la Bastide restent « à relancer » (503, nom non résolu, 429, et 202 à l'outil de contrôle). La code review a vu que son point OpenStreetMap, retiré de la couche, la placerait mieux que le centre de la commune : lots `s813-point` (décision #36) et `s813-note`. 992 fiches.
 

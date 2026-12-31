@@ -53198,14 +53198,14 @@
   "n": "Brasserie Grung",
   "c": "Grun-Bordas",
   "d": "24",
-  "lat": 45.04678,
-  "lon": 0.65136,
+  "lat": 45.04768,
+  "lon": 0.6411,
   "cat": 2,
   "conf": "faible",
-  "note": "L'office de tourisme signale une boutique et demande de prendre rendez-vous : le numéro est sur sa page. Il ne dit ni quels jours venir ni si l'on peut boire sur place.",
+  "note": "L'office de tourisme signale une boutique et demande de prendre rendez-vous : le numéro est sur la page de l'office, liée dans cette fiche. Il ne dit ni quels jours venir ni si l'on peut boire sur place.",
   "addr": "impasse du Châtenet, 24380 Grun-Bordas",
   "src": "https://www.tourisme-grandperigueux.fr/fiche/brasserie-grung",
-  "coordPrecision": "centre",
+  "coordPrecision": "osm",
   "beers": [
    {
     "type": "blonde",

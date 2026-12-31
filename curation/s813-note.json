@@ -1,0 +1,17 @@
+{
+ "lot": "s813-note",
+ "propositions": [
+  {
+   "n": "Brasserie Grung",
+   "changements": {
+    "note": "L'office de tourisme signale une boutique et demande de prendre rendez-vous : le numéro est sur la page de l'office, liée dans cette fiche. Il ne dit ni quels jours venir ni si l'on peut boire sur place."
+   },
+   "verifieLe": "2026-12-31",
+   "sources": [
+    "https://www.tourisme-grandperigueux.fr/fiche/brasserie-grung"
+   ],
+   "extrait": "Sur rdv au",
+   "choix": "Persona Marie : « sa page » pouvait désigner trois pages."
+  }
+ ]
+}
