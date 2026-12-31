@@ -14,6 +14,14 @@ Demande de Cédric du 26/12 : quatre rubriques, et l'application à part du mote
 
 Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/SPRINTS.md`.
 
+## 2026-12-31
+
+### Application
+
+#### Nouveauté feature
+
+- S813 : une brasserie de plus en Dordogne (Grung, à Grun-Bordas).
+
 ## 2026-12-30
 
 ### Application

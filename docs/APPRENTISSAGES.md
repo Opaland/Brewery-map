@@ -231,6 +231,15 @@ pourquoi.
   « Où nous trouver » ne cite que cavistes, bars et événements ; persona
   Cédric). Parade : lire la page « nous trouver » ; sans jour, heure ni lieu
   d'accueil nommé, confiance faible.
+- **Regarder `src/core/sites-detournes.ts` avant de lire un candidat** (31/12,
+  3 Croquants : domaine déjà listé, le lecteur l'a lu et la phrase « on y
+  goûte » venait du référenceur ; persona Cédric). Parade : un domaine listé
+  n'est pas une source. Le test de S574 l'aurait arrêté à l'application,
+  trop tard pour la lecture.
+- **Une page lue par `curl` peut être refusée à `controler`** (31/12, Bière de
+  la Bastide : 202 sans la page, deux fois). Parade : lancer `controler` avant
+  de compter sur une lecture ; un 202 se traite comme un refus, « à relancer ».
+
 
 ## Le dépôt et la CI
 - **Un correctif de défilement à l'image suivante a rendu un autre test
