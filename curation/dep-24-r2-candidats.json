@@ -1,0 +1,152 @@
+[
+ {
+  "cle": "sirene:812164135",
+  "nom": "LA CHAVAGN'",
+  "communes": [
+   "LES COTEAUX PERIGOURDINS",
+   "COLY-SAINT-AMAND"
+  ],
+  "departement": "24",
+  "adresses": [
+   "LA FAUCONNIE BASSE 24120 LES COTEAUX PERIGOURDINS",
+   "LE BOURG 24120 COLY-SAINT-AMAND"
+  ],
+  "sources": [
+   "sirene"
+  ],
+  "personne": false,
+  "siren": "812164135",
+  "sirets": [
+   "81216413500012",
+   "81216413500020"
+  ],
+  "osm": [],
+  "lat": 45.084404475,
+  "lon": 1.3721462501,
+  "statut": "nouveau"
+ },
+ {
+  "cle": "sirene:818722746",
+  "nom": "BRASSERIE DES 3 CROQUANTS",
+  "communes": [
+   "BOULAZAC ISLE MANOIRE"
+  ],
+  "departement": "24",
+  "adresses": [
+   "PIARROT 14 IMP PIERRE CORNEILLE 24330 BOULAZAC ISLE MANOIRE",
+   "ZAE DE LANDRY 1499 ALL JACQUES DUCLOS 24330 BOULAZAC ISLE MANOIRE"
+  ],
+  "sources": [
+   "sirene",
+   "osm"
+  ],
+  "personne": false,
+  "siren": "818722746",
+  "sirets": [
+   "81872274600018",
+   "81872274600026"
+  ],
+  "osm": [
+   "node/5063410058"
+  ],
+  "lat": 45.147479541,
+  "lon": 0.7421159408,
+  "site": "https://www.brasseriedes3croquants.com/",
+  "statut": "nouveau"
+ },
+ {
+  "cle": "sirene:841069636",
+  "nom": "FAB",
+  "communes": [
+   "SIORAC-DE-RIBERAC"
+  ],
+  "departement": "24",
+  "adresses": [
+   "RUE LE GRAND BOST 24600 SIORAC-DE-RIBERAC"
+  ],
+  "sources": [
+   "sirene",
+   "osm"
+  ],
+  "personne": false,
+  "siren": "841069636",
+  "sirets": [
+   "84106963600014"
+  ],
+  "osm": [
+   "node/9827042984"
+  ],
+  "lat": 45.201678357,
+  "lon": 0.3344220496,
+  "site": "https://www.fab-perigord.fr/fr/bieres-locales/",
+  "statut": "nouveau"
+ },
+ {
+  "cle": "sirene:818316457",
+  "nom": "BRASSERIE CHAMPDORE",
+  "communes": [
+   "SARRAZAC"
+  ],
+  "departement": "24",
+  "adresses": [
+   "MOULIN DE BETOULE 24800 SARRAZAC"
+  ],
+  "sources": [
+   "sirene"
+  ],
+  "personne": false,
+  "siren": "818316457",
+  "sirets": [
+   "81831645700014"
+  ],
+  "osm": [],
+  "lat": 45.429760687,
+  "lon": 1.0399528493,
+  "statut": "nouveau"
+ },
+ {
+  "cle": "personne:12",
+  "nom": "BRASSERIE GRUNG",
+  "communes": [
+   "GRUN-BORDAS"
+  ],
+  "departement": "24",
+  "adresses": [
+   "IMPASSE DU CHATENET 24380 GRUN-BORDAS"
+  ],
+  "sources": [
+   "sirene",
+   "osm"
+  ],
+  "personne": true,
+  "sirets": [],
+  "osm": [
+   "node/11716283969"
+  ],
+  "site": "http://grung-beer.fr",
+  "statut": "nouveau"
+ },
+ {
+  "cle": "node/10998481738",
+  "nom": "Biere de la Bastide",
+  "communes": [
+   "Monpazier"
+  ],
+  "departement": "24",
+  "adresses": [
+   ""
+  ],
+  "sources": [
+   "osm"
+  ],
+  "personne": false,
+  "sirets": [],
+  "osm": [
+   "node/10998481738"
+  ],
+  "lat": 44.68212,
+  "lon": 0.8957,
+  "site": "https://bierebastide.com/",
+  "statut": "nouveau"
+ }
+]

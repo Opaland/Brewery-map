@@ -1,0 +1,35 @@
+{
+ "lot": "dep-24-r2",
+ "propositions": [],
+ "ajouts": [
+  {
+   "fiche": {
+    "n": "Brasserie Grung",
+    "c": "Grun-Bordas",
+    "d": "24",
+    "lat": 45.04678,
+    "lon": 0.65136,
+    "cat": 2,
+    "conf": "faible",
+    "note": "L'office de tourisme signale une boutique et demande de prendre rendez-vous : le numéro est sur sa page. Il ne dit ni quels jours venir ni si l'on peut boire sur place.",
+    "addr": "impasse du Châtenet, 24380 Grun-Bordas",
+    "src": "https://www.tourisme-grandperigueux.fr/fiche/brasserie-grung",
+    "coordPrecision": "centre",
+    "beers": [
+     {
+      "type": "blonde",
+      "libelle": "La Blondinette",
+      "url": "https://untappd.com/b/brasserie-grung-le-chatenet-la-blondinette/5612270"
+     }
+    ]
+   },
+   "verifieLe": "2026-12-31",
+   "sources": [
+    "https://www.tourisme-grandperigueux.fr/fiche/brasserie-grung",
+    "https://data.geopf.fr/geocodage/search?q=Grun-Bordas&type=municipality&limit=5"
+   ],
+   "extrait": "Sur rdv au",
+   "choix": "Catégorie 2, confiance faible : la vente ne tient qu'aux mots « Boutique » et « Sur rdv » de l'office. Aucun contact : le seul numéro est un portable publié par l'office, et le site de la brasserie répond 503."
+  }
+ ]
+}

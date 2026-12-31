@@ -1,0 +1,7 @@
+{
+  "sirene:812164135": "La Chavagn' : son site répond 503 et la page de l'office 404 : à relancer",
+  "sirene:841069636": "FAB : son site ne se résout pas depuis le conteneur, rien de récent ailleurs : à relancer",
+  "sirene:818316457": "Champdoré : son site limite les lectures (429) : à relancer",
+  "node/10998481738": "Bière de la Bastide : bar et vente lus sur son site, mais il répond 202 à l'outil de contrôle, qui n'a pas la page : à relancer",
+  "sirene:818722746": "Brasserie des 3 Croquants : son domaine est détourné (liste des sites détournés), aucune autre source lue ne dit la vente ni l'accueil"
+}

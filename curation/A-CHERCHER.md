@@ -14,7 +14,7 @@ d’accueil. La définition revient à Cédric (`docs/DECISIONS.md`).
 
 | | Fiches | Complètes | Sans source | À confirmer | Sans site | Sans adresse vérifiée | Sans téléphone | Sans horaires | Sans bières |
 |---|---|---|---|---|---|---|---|---|---|
-| **Total** | 991 | 196 (20 %) | 41 | 312 | 267 | 330 | 374 | 569 | 450 |
+| **Total** | 992 | 196 (20 %) | 41 | 312 | 268 | 331 | 375 | 570 | 450 |
 | 01 · Ain | 14 | 0 (0 %) | 5 | 8 | 9 | 12 | 10 | 12 | 10 |
 | 02 · Aisne | 3 | 0 (0 %) | 0 | 0 | 0 | 1 | 0 | 1 | 1 |
 | 03 · Allier | 4 | 4 (100 %) | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -37,7 +37,7 @@ d’accueil. La définition revient à Cédric (`docs/DECISIONS.md`).
 | 21 · Côte-d'Or | 14 | 3 (21 %) | 0 | 4 | 2 | 3 | 4 | 8 | 7 |
 | 22 · Côtes-d'Armor | 22 | 2 (9 %) | 0 | 9 | 6 | 16 | 9 | 13 | 6 |
 | 23 · Creuse | 5 | 2 (40 %) | 0 | 1 | 0 | 0 | 1 | 3 | 0 |
-| 24 · Dordogne | 10 | 1 (10 %) | 0 | 2 | 1 | 2 | 1 | 7 | 8 |
+| 24 · Dordogne | 11 | 1 (9 %) | 0 | 2 | 2 | 3 | 2 | 8 | 8 |
 | 25 · Doubs | 19 | 6 (32 %) | 0 | 4 | 5 | 2 | 6 | 9 | 8 |
 | 26 · Drôme | 7 | 1 (14 %) | 3 | 3 | 5 | 5 | 5 | 6 | 6 |
 | 27 · Eure | 4 | 1 (25 %) | 0 | 1 | 1 | 1 | 1 | 1 | 1 |

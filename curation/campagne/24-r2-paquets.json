@@ -1,0 +1,99 @@
+[
+ [
+  {
+   "cle": "sirene:812164135",
+   "enseigne": "LA CHAVAGN'",
+   "dep": "24",
+   "communes": [
+    "LES COTEAUX PERIGOURDINS",
+    "COLY-SAINT-AMAND"
+   ],
+   "adresses": [
+    "LA FAUCONNIE BASSE 24120 LES COTEAUX PERIGOURDINS",
+    "LE BOURG 24120 COLY-SAINT-AMAND"
+   ],
+   "osm": [],
+   "statut": "nouveau"
+  },
+  {
+   "cle": "sirene:818722746",
+   "enseigne": "BRASSERIE DES 3 CROQUANTS",
+   "dep": "24",
+   "communes": [
+    "BOULAZAC ISLE MANOIRE"
+   ],
+   "adresses": [
+    "PIARROT 14 IMP PIERRE CORNEILLE 24330 BOULAZAC ISLE MANOIRE",
+    "ZAE DE LANDRY 1499 ALL JACQUES DUCLOS 24330 BOULAZAC ISLE MANOIRE"
+   ],
+   "osm": [
+    "node/5063410058"
+   ],
+   "site": "https://www.brasseriedes3croquants.com/",
+   "statut": "nouveau"
+  },
+  {
+   "cle": "sirene:841069636",
+   "enseigne": "FAB",
+   "dep": "24",
+   "communes": [
+    "SIORAC-DE-RIBERAC"
+   ],
+   "adresses": [
+    "RUE LE GRAND BOST 24600 SIORAC-DE-RIBERAC"
+   ],
+   "osm": [
+    "node/9827042984"
+   ],
+   "site": "https://www.fab-perigord.fr/fr/bieres-locales/",
+   "statut": "nouveau"
+  },
+  {
+   "cle": "sirene:818316457",
+   "enseigne": "BRASSERIE CHAMPDORE",
+   "dep": "24",
+   "communes": [
+    "SARRAZAC"
+   ],
+   "adresses": [
+    "MOULIN DE BETOULE 24800 SARRAZAC"
+   ],
+   "osm": [],
+   "statut": "nouveau"
+  },
+  {
+   "cle": "personne:12",
+   "enseigne": "BRASSERIE GRUNG (entrepreneur individuel : ne recopie jamais le nom de la personne ni son SIREN)",
+   "dep": "24",
+   "communes": [
+    "GRUN-BORDAS"
+   ],
+   "adresses": [
+    "IMPASSE DU CHATENET 24380 GRUN-BORDAS"
+   ],
+   "osm": [
+    "node/11716283969"
+   ],
+   "site": "http://grung-beer.fr",
+   "statut": "nouveau"
+  }
+ ],
+ [
+  {
+   "cle": "node/10998481738",
+   "enseigne": "Biere de la Bastide",
+   "dep": "24",
+   "communes": [
+    "Monpazier"
+   ],
+   "adresses": [
+    ""
+   ],
+   "osm": [
+    "node/10998481738"
+   ],
+   "site": "https://bierebastide.com/",
+   "statut": "nouveau"
+  }
+ ]
+]
