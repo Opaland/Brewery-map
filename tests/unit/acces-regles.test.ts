@@ -19,6 +19,8 @@ it('CA4 : le site se relit par son extrait, acceslibre par ses mots', () => {
 it('CA4 : un extrait coupé d’une phrase qui le nie est un écart', () => {
   const court: Acces = { ...DU_SITE, extrait: 'de plain-pied' }
   expect(ecartsDAcces(court, '<p>Notre local n’est pas de plain-pied</p>')).toEqual(['extrait coupé d’une phrase qui le nie'])
+  // S814 (#654) : un retour à la ligne du HTML ne coupe pas la phrase.
+  expect(ecartsDAcces(court, '<p>Notre local n’est pas\n de plain-pied</p>')).toEqual(['extrait coupé d’une phrase qui le nie'])
   expect(ecartsDAcces(court, '<p>Pas de chien.</p><p>Notre local est de plain-pied.</p>')).toEqual([])
 })
 

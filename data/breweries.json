@@ -8643,7 +8643,43 @@
    "site": "https://www.lecume-des-falaises.fr/",
    "source": "https://www.lecume-des-falaises.fr/",
    "verifieLe": "2026-10-19"
-  }
+  },
+  "horaires": [
+   {
+    "nature": "accueil",
+    "lun": [],
+    "mar": [],
+    "mer": [],
+    "jeu": [],
+    "ven": [],
+    "sam": [],
+    "dim": [],
+    "periode": {
+     "du": "12-30",
+     "au": "01-04"
+    },
+    "jusquau": "2027-01-04",
+    "source": "https://www.lecume-des-falaises.fr/",
+    "verifieLe": "2026-12-31"
+   },
+   {
+    "nature": "vente",
+    "lun": [],
+    "mar": [],
+    "mer": [],
+    "jeu": [],
+    "ven": [],
+    "sam": [],
+    "dim": [],
+    "periode": {
+     "du": "12-30",
+     "au": "01-04"
+    },
+    "jusquau": "2027-01-04",
+    "source": "https://www.lecume-des-falaises.fr/",
+    "verifieLe": "2026-12-31"
+   }
+  ]
  },
  {
   "id": "61-alencon-le-bercail",
@@ -14443,6 +14479,82 @@
     "lun": [],
     "mar": [],
     "mer": [],
+    "jeu": [],
+    "ven": [],
+    "sam": [],
+    "dim": [],
+    "periode": {
+     "du": "01-01",
+     "au": "01-02"
+    },
+    "jusquau": "2027-01-02",
+    "source": "https://aerofab.fr/bar-sautron",
+    "verifieLe": "2026-12-31"
+   },
+   {
+    "nature": "vente",
+    "lun": [],
+    "mar": [],
+    "mer": [],
+    "jeu": [],
+    "ven": [],
+    "sam": [],
+    "dim": [],
+    "periode": {
+     "du": "01-01",
+     "au": "01-02"
+    },
+    "jusquau": "2027-01-02",
+    "source": "https://aerofab.fr/bar-sautron",
+    "verifieLe": "2026-12-31"
+   },
+   {
+    "nature": "accueil",
+    "lun": [],
+    "mar": [],
+    "mer": [],
+    "ven": [],
+    "sam": [],
+    "dim": [],
+    "periode": {
+     "du": "12-31",
+     "au": "12-31"
+    },
+    "jusquau": "2026-12-31",
+    "source": "https://aerofab.fr/bar-sautron",
+    "verifieLe": "2026-12-31"
+   },
+   {
+    "nature": "vente",
+    "lun": [],
+    "mar": [],
+    "mer": [],
+    "jeu": [
+     [
+      "10:00",
+      "12:30"
+     ],
+     [
+      "14:00",
+      "16:00"
+     ]
+    ],
+    "ven": [],
+    "sam": [],
+    "dim": [],
+    "periode": {
+     "du": "12-31",
+     "au": "12-31"
+    },
+    "jusquau": "2026-12-31",
+    "source": "https://aerofab.fr/bar-sautron",
+    "verifieLe": "2026-12-31"
+   },
+   {
+    "nature": "accueil",
+    "lun": [],
+    "mar": [],
+    "mer": [],
     "jeu": [
      [
       "17:00",
@@ -14464,7 +14576,35 @@
     "dim": [],
     "remarque": "Bar et boutique.",
     "source": "https://aerofab.fr/bar-sautron",
-    "verifieLe": "2026-12-30"
+    "verifieLe": "2026-12-31"
+   },
+   {
+    "nature": "vente",
+    "lun": [],
+    "mar": [],
+    "mer": [],
+    "jeu": [
+     [
+      "17:00",
+      "22:00"
+     ]
+    ],
+    "ven": [
+     [
+      "12:00",
+      "22:00"
+     ]
+    ],
+    "sam": [
+     [
+      "15:00",
+      "21:00"
+     ]
+    ],
+    "dim": [],
+    "remarque": "Bar et boutique.",
+    "source": "https://aerofab.fr/bar-sautron",
+    "verifieLe": "2026-12-31"
    }
   ],
   "osm": "node/10299468152"

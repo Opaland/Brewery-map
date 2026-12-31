@@ -208,6 +208,6 @@ L'étiquette `attend-Cédric` fait foi ; ce tableau dit pourquoi.
 
 | Champ | Valeur |
 |---|---|
-| Dernier déclenchement | 30/12 à 14 h 23 : #623 (XS), pendant les six lots demandés par Cédric, menés par une autre session |
-| Dernier item traité | S801 à S809 le 30/12 au matin ; puis six lots en parallèle demandés par Cédric le même jour, une PR et une version chacun : S810 (#588), S413 (#382), S415 (#384), S412 (#381), S811 (#192), et la relecture de fiches S812 (#620, #44, #257, #630) |
+| Dernier déclenchement | 31/12 à 14 h 23 : restes de #654 (S814), version 1.7.3 |
+| Dernier item traité | S814 le 31/12 : deux fermetures, trois règles de lecture, `sameAs` ; avant lui, les six lots du 30/12 (S810 à S812, S412, S413, S415) |
 | Déclenchements sans item codable d'affilée | 0 |

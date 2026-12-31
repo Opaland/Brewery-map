@@ -225,6 +225,10 @@ describe('données structurées (CA5)', () => {
     expect(donneesStructurees(fiche({ coordPrecision: 'commune' }), 'u')).not.toHaveProperty('geo')
   })
 
+  it('S814 (#654) : sameAs porte la fiche OpenStreetMap et l’élément Wikidata', () => {
+    expect(donneesStructurees(fiche({ osm: 'way/12', wikidata: 'Q42' }), 'u')?.sameAs).toEqual(expect.arrayContaining(['https://www.openstreetmap.org/way/12', 'https://www.wikidata.org/wiki/Q42']))
+  })
+
   it('l’adresse de rue seulement quand la fiche en a une', () => {
     expect(donneesStructurees(fiche(), 'u')?.address).toMatchObject({ streetAddress: '3 rue du Port', postalCode: '29000', addressLocality: 'Quimper' })
     expect(donneesStructurees(fiche({ addr: 'Quimper' }), 'u')?.address).not.toHaveProperty('streetAddress')

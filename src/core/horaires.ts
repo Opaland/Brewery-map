@@ -163,6 +163,8 @@ export function blocDuJour(
   const valables = couvrants.filter((b) => b.jusquau === undefined || date <= b.jusquau)
   const bloc = valables.find(estGrilleDatee) ?? valables[0]
   if (bloc !== undefined) return { bloc, horsPeriode: false }
+  // Des fermetures seules ne sont pas des horaires : passées, rien n'est « hors saison » ni périmé (S814).
+  if (blocs.every((b) => fermetureDatee(b) !== undefined)) return { horsPeriode: false }
   const perime = couvrants[0]?.jusquau
   return perime === undefined ? { horsPeriode: true } : { horsPeriode: false, perimeLe: perime }
 }

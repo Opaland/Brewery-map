@@ -180,7 +180,12 @@ export function donneesStructurees(fiche: Brasserie, adresse: string, le: Date =
   if (!enActivite(b)) return undefined
   // Un moteur ne lirait pas « non vérifié sur place » : le point d'OpenStreetMap n'y va pas (S557).
   const precis = b.coordPrecision === 'address'
-  const memes = [b.contact?.site, b.contact?.untappd].filter((x): x is string => x !== undefined && estLienWeb(x))
+  const memes = [
+    b.contact?.site,
+    b.contact?.untappd,
+    b.osm === undefined ? undefined : `https://www.openstreetmap.org/${b.osm}`,
+    b.wikidata === undefined ? undefined : `https://www.wikidata.org/wiki/${b.wikidata}`,
+  ].filter((x): x is string => x !== undefined && estLienWeb(x))
   const heures = heuresStructurees(b)
   return {
     '@context': 'https://schema.org',

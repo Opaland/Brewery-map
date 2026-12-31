@@ -18,9 +18,19 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 
 ### Application
 
+#### Nouveauté bug
+
+- S814 : les fermetures de fin d’année de L’Écume des Falaises et d’AERoFAB sont dites (#654).
+
 #### Nouveauté feature
 
 - S813 : une brasserie de plus en Dordogne (Grung, à Grun-Bordas).
+
+### Moteur
+
+#### Nouveauté bug
+
+- S814 : visites douteuses refusées, condition après un `<br>` prise en compte, fermeture seule qui ne passe plus pour des horaires, phrase niée coupée par un retour à la ligne, `sameAs` avec OpenStreetMap et Wikidata (#654).
 
 ## 2026-12-30
 

@@ -11,7 +11,9 @@ import { verdictDe, type Relecture } from './recontrole-regles'
 function phraseNiee(extrait: string, page: string): boolean {
   const e = texteComparable(extrait)
   // Les blocs et la ponctuation forte ferment une phrase ; `texteComparable` les efface.
-  const phrases = page.replace(/<\/?(?:p|div|li|h\d|br|td|section)\b[^>]*>/gi, '\n').split(/[\n.!?;]+/).map(texteComparable)
+  // Un retour à la ligne du source HTML n'en finit pas une (S814) ; dans un texte sans balises, si.
+  const source = /<\w+[^>]*>/.test(page) ? page.replace(/\s+/g, ' ') : page
+  const phrases = source.replace(/<\/?(?:p|div|li|h\d|br|td|section)\b[^>]*>/gi, '\n').split(/[\n.!?;]+/).map(texteComparable)
   return phrases.some((p) => p.includes(e) && /(?<![\p{L}])(?:pas|plus|non|jamais|bientot|bientôt|sauf)(?![\p{L}])/u.test(p.replaceAll(e, ' ')))
 }
 

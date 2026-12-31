@@ -4202,3 +4202,7 @@ Les lignes réglées, vérifiées dans le code ou les décisions, sont retirées
 
 Lot 24-r2 : la Brasserie Grung (Grun-Bordas), « Acheter seulement » en confiance faible, d'après l'office du Grand Périgueux (boutique, sur rendez-vous). Six candidats : la Brasserie des 3 Croquants est écartée (domaine détourné, vu par la persona Cédric) ; La Chavagn', FAB, Champdoré et la Bière de la Bastide restent « à relancer » (503, nom non résolu, 429, et 202 à l'outil de contrôle). La code review a vu que son point OpenStreetMap, retiré de la couche, la placerait mieux que le centre de la commune : lots `s813-point` (décision #36) et `s813-note`. 992 fiches.
 
+## S814 — Fermetures de fin d’année et visites douteuses *(31/12, routine « Backlog autonome », version 1.7.3)*
+
+Restes de #654. Lot `s814-fermetures` : L’Écume des Falaises (30/12 au 4/01) et AERoFAB (boutique seule le 31/12, fermé les 1er et 2/01), lues sur leur site ; la date de fin avec son année n’y est pas écrite, comme au lot du 27/12. Free Mousse n’est pas saisie : la fermeture vue sur sa page est celle de l’office. Visites « stoppées », « une fois par an », « lors de la Fête », « ouvrira », réservées aux membres : plus ni oui ni sur réservation. Un `<br>` ne sépare plus la visite de sa condition. `sameAs` porte OpenStreetMap et Wikidata. Les revues (adverse et Hugo) ont trouvé la boutique du 31/12, le `<br>` lu d’un seul trait et la fermeture seule prise pour des horaires : corrigés. #660 reste ouvert : Firefox n’est pas dans le conteneur.
+

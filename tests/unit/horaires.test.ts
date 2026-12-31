@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { grillesAMontrer, ceSoir, etatAuMoment, formaterCreneaux, JOURS, ouvertLe, ouvertLeSoir, prochainJour, ouvertMaintenant, etatPourLaListe, etatDeLaLigne, natureEnTete, phraseEtatInconnu, phraseFerme, phraseInconnu, phraseProchaine, prochaineOuverture, type Horaires } from '../../src/core/horaires'
+import { blocDuJour, grillesAMontrer, ceSoir, etatAuMoment, formaterCreneaux, JOURS, ouvertLe, ouvertLeSoir, prochainJour, ouvertMaintenant, etatPourLaListe, etatDeLaLigne, natureEnTete, phraseEtatInconnu, phraseFerme, phraseInconnu, phraseProchaine, prochaineOuverture, type Horaires } from '../../src/core/horaires'
 import { validerBrasseries, type Brasserie } from '../../src/core/schema'
 import { choisirLangue } from '../../src/i18n'
 import brutes from '../../data/breweries.json'
@@ -965,5 +965,18 @@ describe('S616 (#450) : « seulement le premier samedi de chaque mois »', () =>
   it('« ouvert aussi le 1er samedi » ne ferme rien', () => {
     const aussi = [{ ...h[0], remarque: 'Ouvert aussi le 1er samedi de chaque mois, de 10h30 à 13h.' }]
     expect(ouvertMaintenant(aussi, new Date('2027-02-13T09:00:00Z'), 'vente').etat).toBe('sous-reserve')
+  })
+})
+
+describe('S814 : une fermeture seule n’est pas des horaires', () => {
+  const ferme = { nature: 'accueil', lun: [], mar: [], mer: [], jeu: [], ven: [], sam: [], dim: [], periode: { du: '12-30', au: '01-04' }, jusquau: '2027-01-04', source: 'https://exemple.fr/', verifieLe: '2026-12-31' } as const
+  const horaires = [ferme] as unknown as Parameters<typeof blocDuJour>[0]
+
+  it('pendant la fermeture, elle décide', () => {
+    expect(blocDuJour(horaires, 'accueil', '2027-01-02').bloc).toBeDefined()
+  })
+
+  it.each(['2027-01-05', '2027-12-31', '2028-06-01'])('le %s, ni « hors saison » ni horaires périmés', (date) => {
+    expect(blocDuJour(horaires, 'accueil', date)).toEqual({ horsPeriode: false })
   })
 })
