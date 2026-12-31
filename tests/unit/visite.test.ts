@@ -117,6 +117,10 @@ describe('S415 CA2 : l’extrait porte ce que le champ affirme', () => {
     'La brasserie ouvrira ses visites en 2027',
     'Visites pour les abonnés',
     'Visite deux fois par an',
+    'Une visite par an',
+    'Visites 1 fois par an',
+    'Visite le samedi lors de notre fête annuelle',
+    'Visite le samedi et lors de vos événements',
     'Visite lors de nos fêtes',
     'Visites à partir de 2027',
     'Visites proposées aux membres sur rendez-vous',
@@ -128,6 +132,7 @@ describe('S415 CA2 : l’extrait porte ce que le champ affirme', () => {
   it.each([
     'Visite le samedi. Lors de la visite, vous goûtez nos bières',
     'Un des membres de l’équipe vous fait visiter la brasserie',
+    'Les membres de notre équipe vous font visiter la brasserie le samedi',
     'Devenez membres du club ! Visite de la brasserie le samedi',
   ])('reste « oui » : « %s »', (extrait) => {
     expect(lireVisite(extrait)).toBe('oui')

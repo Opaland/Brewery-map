@@ -1,6 +1,7 @@
 /** S415 (#384) — la visite, relue sur la page par `controler`. Sans réseau. */
 import { extraitSurLaPage, texteComparable } from '../src/core/curation'
 import { lireVisite, type Possible } from '../src/core/visite-regles'
+import { BALISES_DE_BLOC } from './balises-de-bloc'
 
 /**
  * Les phrases de la page. Un retour à la ligne du source HTML n'en finit pas
@@ -10,7 +11,7 @@ function phrasesDeLaPage(page: string, coupeAuBr: boolean): string[] {
   const html = /<\w+[^>]*>/.test(page)
   return (html ? page.replace(/\s+/g, ' ') : page)
     .replace(/<br\b[^>]*>/gi, coupeAuBr ? '\n' : ' ')
-    .replace(/<\/?(?:p|div|li|ul|ol|h\d|td|th|tr|section|article|header|footer|nav|button|option|label|title)\b[^>]*>/gi, '\n')
+    .replace(BALISES_DE_BLOC, '\n')
     .split(/[.!?;]+(?=\s|<|$)|\n/)
     .map(texteComparable)
     .filter((p) => p !== '')

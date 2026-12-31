@@ -21,6 +21,10 @@ it('CA4 : un extrait coupé d’une phrase qui le nie est un écart', () => {
   expect(ecartsDAcces(court, '<p>Notre local n’est pas de plain-pied</p>')).toEqual(['extrait coupé d’une phrase qui le nie'])
   // S814 (#654) : un retour à la ligne du HTML ne coupe pas la phrase.
   expect(ecartsDAcces(court, '<p>Notre local n’est pas\n de plain-pied</p>')).toEqual(['extrait coupé d’une phrase qui le nie'])
+  expect(ecartsDAcces(court, '<p>Notre local n’est pas<br>de plain-pied</p>')).toEqual(['extrait coupé d’une phrase qui le nie'])
+  // Un bloc voisin qui nie autre chose ne contamine pas l'extrait (code review).
+  expect(ecartsDAcces(court, '<tr><th>Animaux non admis</th></tr>\n<tr><th>Local de plain-pied</th></tr>')).toEqual([])
+  expect(ecartsDAcces(court, '<ul><span>Pas de chien</span></ul>\n<article>Local de plain-pied</article>')).toEqual([])
   expect(ecartsDAcces(court, '<p>Pas de chien.</p><p>Notre local est de plain-pied.</p>')).toEqual([])
 })
 

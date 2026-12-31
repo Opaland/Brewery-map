@@ -24,7 +24,7 @@ const HORS_SUJET = /* @__PURE__ */ (() => [
   '(?:venez|pour|passez) nous visiter',
 ].join('|'))()
 const GROUPES =
-  'groupes?|scolaires?|seminaires?|comites? d entreprise|cse|team building|reservee?s? (?:a|aux?)|(?:aux|les|nos) (?:membres|abonnes|adherents|societaires)|(?:pour|aux)(?: les)? (?:entreprises|professionnels|pros|associations|ecoles)|\\d+ (?:personnes?|pers|participants?) (?:minimum|mini|min|au moins)|(?:minimum|au moins|a partir)(?: de)? \\d+ (?:personnes?|pers|participants?)'
+  'groupes?|scolaires?|seminaires?|comites? d entreprise|cse|team building|reservee?s? (?:a|aux?)|(?:aux|pour (?:les|nos)) (?:membres|abonnes|adherents|societaires)|(?:pour|aux)(?: les)? (?:entreprises|professionnels|pros|associations|ecoles)|\\d+ (?:personnes?|pers|participants?) (?:minimum|mini|min|au moins)|(?:minimum|au moins|a partir)(?: de)? \\d+ (?:personnes?|pers|participants?)'
 const PARTICULIERS = 'particuliers?|individuels?|tout public|pour tous|familles?'
 
 /** Des négations qui n'en sont pas pour la visite. */
@@ -53,7 +53,7 @@ const NEGATION_NUE = '(?:pas de|aucune) visites?'
 const BORNE = `${RESERVATION}|${JOUR}|${GROUPES}|${VISITE}|sauf|hors|en dehors|guidee?s?|gratuites?|libres?|commentees?|individuel\\p{L}*|enfants?|mineurs?|animaux|chiens?|\\d+`
 
 const DOUTE =
-  'ne|n|pas|aucune?|non|sans|jamais|ni|plus de visites?|suspend\\p{L}*|annul\\p{L}*|fermees?|ferme (?:a la|aux?|pour)|fermetures?|interromp\\p{L}*|interrupt\\p{L}*|arret\\p{L}*|complets|completes|report\\p{L}*|impossibles?|indisponibles?|interdit\\p{L}*|bientot|prochainement|visites? a venir|seront (?:possibles|proposees|organisees)|etai(?:t|ent)|travaux|termine\\p{L}*|projet|repri\\p{L}*|reprendr\\p{L}*|exceptionnel\\p{L}*|portes ouvertes|patrimoine|stopp\\p{L}*|(?:une|deux|trois) (?:seule )?fois (?:par|l) an|lors d(?:e la|e l|u) (?!visite|degustation)\\p{L}+|lors d(?:e|es|e nos) (?:portes|fetes?|evenements?)|a partir de 20\\d\\d|ouvrira|ouvriront|ouvrirons|reserves?|reservee?s?'
+  'ne|n|pas|aucune?|non|sans|jamais|ni|plus de visites?|suspend\\p{L}*|annul\\p{L}*|fermees?|ferme (?:a la|aux?|pour)|fermetures?|interromp\\p{L}*|interrupt\\p{L}*|arret\\p{L}*|complets|completes|report\\p{L}*|impossibles?|indisponibles?|interdit\\p{L}*|bientot|prochainement|visites? a venir|seront (?:possibles|proposees|organisees)|etai(?:t|ent)|travaux|termine\\p{L}*|projet|repri\\p{L}*|reprendr\\p{L}*|exceptionnel\\p{L}*|portes ouvertes|patrimoine|stopp\\p{L}*|(?:une|deux|trois|1|2|3) (?:seule )?(?:fois|visite) (?:par|l) an|lors d(?:e la|e l|u) (?!visite|degustation)\\p{L}+|lors d(?:e|es|e nos|e notre|e vos|e votre|e chaque) (?:portes|fetes?|evenements?)|a partir de 20\\d\\d|ouvrira|ouvriront|ouvrirons|reserves?|reservee?s?'
 /** La réservation ni exigée ni écartée, ou celle d'autre chose. */
 const RESERVATION_FLOUE =
   'reservation (?:est )?(?:\\p{L}+ )?(?:conseill|recommand|souhait|possible|facultat|prefer)\\p{L}*|(?:conseill|recommand)\\p{L}* de reserver|reserv(?:ations?|er|ez) (?:de |d |des |votre |vos |une? |la |les? )(?:tireuses?|tables?|futs?|salles?|gites?|chambres?|bieres?|ateliers?|brassins?|repas)'

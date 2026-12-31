@@ -2,6 +2,7 @@
  * S805 (#613) — l'entrée et les toilettes, relues : ce que `controler` et le
  * recontrôle (`outils/recontrole.ts`) comparent à la page citée. Sans réseau.
  */
+import { BALISES_DE_BLOC } from './balises-de-bloc'
 import { accesSurLaPage, type Acces } from '../src/core/acces'
 import { enActivite } from '../src/core/activite'
 import { extraitSurLaPage, texteComparable } from '../src/core/curation'
@@ -11,10 +12,18 @@ import { verdictDe, type Relecture } from './recontrole-regles'
 function phraseNiee(extrait: string, page: string): boolean {
   const e = texteComparable(extrait)
   // Les blocs et la ponctuation forte ferment une phrase ; `texteComparable` les efface.
-  // Un retour à la ligne du source HTML n'en finit pas une (S814) ; dans un texte sans balises, si.
+  // Un retour à la ligne du source HTML n'en finit pas une ; dans un texte sans balises, si.
   const source = /<\w+[^>]*>/.test(page) ? page.replace(/\s+/g, ' ') : page
-  const phrases = source.replace(/<\/?(?:p|div|li|h\d|br|td|section)\b[^>]*>/gi, '\n').split(/[\n.!?;]+/).map(texteComparable)
-  return phrases.some((p) => p.includes(e) && /(?<![\p{L}])(?:pas|plus|non|jamais|bientot|bientôt|sauf)(?![\p{L}])/u.test(p.replaceAll(e, ' ')))
+  // Un <br> sépare deux phrases, ou la négation de ses mots : les deux lectures, le doute l'emporte (S814).
+  return ['\n', ' '].some((br) =>
+    source
+      .replace(/<br\b[^>]*>/gi, br)
+      .replace(BALISES_DE_BLOC, '\n')
+      // La ponctuation forte ferme une phrase ; `texteComparable` l'efface.
+      .split(/[\n.!?;]+/)
+      .map(texteComparable)
+      .some((p) => p.includes(e) && /(?<![\p{L}])(?:pas|plus|non|jamais|bientot|bientôt|sauf)(?![\p{L}])/u.test(p.replaceAll(e, ' '))),
+  )
 }
 
 /** Ce que la page ne dit pas, ou plus : les mots du site s'il est cité, sinon ceux d'acceslibre. */
