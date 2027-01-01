@@ -85,6 +85,10 @@ du fichier).
   © contributeurs OpenStreetMap, licence ODbL, extraites par
   `outils/osm-france.ts` (`craft=brewery`). Seul le fait d'être repérée comme
   brasserie vient d'OSM : rien d'autre n'est vérifié.
+- **Arrêts de transport** (`src/donnees-transport/arrets.json`) : « Arrêts de
+  transport en France » ([data.gouv.fr](https://www.data.gouv.fr/datasets/arrets-de-transport-en-france),
+  Licence Ouverte 2.0), export du 13/01/2026. Refait à la main par
+  `npx tsx outils/arrets.ts <…export-AAAA-MM-JJ.csv>`.
 - **Fond de carte** : © contributeurs
   [OpenStreetMap](https://www.openstreetmap.org/copyright) (ODbL), servi
   par les tuiles d'OpenStreetMap ; rendu par MapLibre GL JS (BSD-3).

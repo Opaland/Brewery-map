@@ -4209,3 +4209,12 @@ Restes de #654. Lot `s814-fermetures` : L’Écume des Falaises (30/12 au 4/01) 
 ## S815 — La Haute-Vienne relancée *(1/01, routine « Département du jour »)*
 
 Lot 87-r2 : la Brasserie Michard, à Limoges depuis 1987, manquait. Deux fiches, comme BDQ : l’usine, allée de Faugeras (du lundi au vendredi), et le bar du centre-ville, place Denis-Dussoubs (ouvert le samedi ; persona Cédric). La première passe l’avait écartée sous son nom SIRENE « Le Brasseur » ; le point OpenStreetMap de Panazol menait à son ancien site. 994 fiches. La revue de code a fait corriger le renvoi du point OpenStreetMap (la fiche la plus proche, pas la première) et le lundi du bar (non précisé, pas fermé).
+
+## S419 — L’arrêt de transport *(1/01, backlog autonome, #388)*
+
+« Arrêts de transport en France » (Licence Ouverte 2.0, export du 13/01/2026) : 512 fiches ont un arrêt à 500 m ou moins, chargé à l’ouverture d’une fiche. Samir : la source ne dit ni lignes ni horaires, la fiche le dit. Elle n’a visiblement pas les arrêts TCL de Lyon : là, la fiche se tait.
+
+## S816 — Restes des revues *(1/01, backlog autonome, #654, #367)*
+
+Pages des fiches réunies redirigées, extraits visite et cuisine relus chaque mois, compte « se visite » (la revue adverse l’a fait taire « toute la France » tant que tout n’est pas chargé), tuiles de la fiche immobiles, Motte Cordonnier replacée à son adresse d’après OpenStreetMap. Guth : domaine expiré, à Cédric. Version 1.8.0.
+

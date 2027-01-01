@@ -1,0 +1,19 @@
+{
+ "lot": "s816-motte",
+ "propositions": [
+  {
+   "n": "Brasserie Motte Cordonnier",
+   "changements": {
+    "lat": 50.68919,
+    "lon": 2.86491,
+    "coordPrecision": "osm"
+   },
+   "verifieLe": "2027-01-01",
+   "sources": [
+    "https://api.openstreetmap.org/api/0.6/node/12459628301.json"
+   ],
+   "extrait": "« Brasserie Motte-Cordonnier », 4 Avenue Pierre Mauroy : 50.68919, 2.86491.",
+   "choix": "Le géocodeur ne trouvait pas l'avenue et avait placé la fiche rue Pierre Curie, 2 km à l'est (relevé en revue de code, #654). Point OpenStreetMap à la même adresse (décision #36)."
+  }
+ ]
+}

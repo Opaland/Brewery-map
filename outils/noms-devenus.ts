@@ -15,7 +15,7 @@ import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
 import { estFichierDeLotDepartemental } from '../src/core/campagne'
 import type { Retrait } from '../src/core/curation'
-import { completerNomsConnus, suivreRetraits, tenirLesNoms } from '../src/core/noms-de-data'
+import { completerNomsConnus, suivrePages, suivreRetraits, tenirLesNoms } from '../src/core/noms-de-data'
 import { relever } from '../src/core/noms-devenus'
 import { equivalencesDesLots, fichierOsmSchema, memeBrasserieSurement, retirerCeQuiADesFiches, type FichierOsm } from '../src/core/osm-france'
 import { validerBrasseries, type Brasserie } from '../src/core/schema'
@@ -47,22 +47,26 @@ export function memesBrasseries(fiches: readonly Brasserie[]): Map<string, strin
 
 /** Tous les noms que `data/` a portés (S811) : le test s'en sert sans l'historique git. */
 export const NOMS_CONNUS = 'curation/noms-connus.json'
+/** S816 : ancien `id` d'une fiche réunie à une autre → le nouveau ; le build en fait des pages. */
+export const PAGES_REUNIES = 'curation/pages-reunies.json'
 const lireJson = (chemin: string): unknown => JSON.parse(readFileSync(chemin, 'utf8'))
 const lireTable = () => lireJson(NOMS_DEVENUS) as Record<string, string>
 const lireConnus = () => (lireJson(NOMS_CONNUS) as { noms: string[] }).noms
 const ecrire = (chemin: string, contenu: unknown) => { writeFileSync(chemin, `${JSON.stringify(contenu, null, 1)}\n`) }
 
 /**
- * S811 — la table et la liste des noms après un lot, sans l'historique git :
+ * S811 — la table, la liste des noms et les pages réunies (S816) après un lot, sans l'historique git :
  * `curation.ts appliquer` les écrit avec `data/`. Rend l'écriture, à faire
  * une fois tout calculé.
  */
 export function nomsApresLot(retraits: readonly Retrait[], avant: readonly Brasserie[], apres: readonly Brasserie[]): () => void {
   const table = suivreRetraits(lireTable(), retraits, avant, apres)
   const noms = completerNomsConnus(lireConnus(), [...avant, ...apres])
+  const pages = suivrePages(lireJson(PAGES_REUNIES) as Record<string, string>, retraits, avant, apres)
   return () => {
     ecrire(NOMS_DEVENUS, table)
     ecrire(NOMS_CONNUS, { noms })
+    ecrire(PAGES_REUNIES, pages)
   }
 }
 

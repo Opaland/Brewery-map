@@ -37,7 +37,7 @@ beforeEach(() => {
   mkdirSync(join(dossier, 'data'))
   copyFileSync(join(RACINE, 'data', 'breweries.json'), join(dossier, 'data', 'breweries.json'))
   // Ce qu'« appliquer » tient à jour avec data/ (S811).
-  for (const f of ['src/donnees-osm/noms-devenus.json', 'curation/noms-connus.json']) {
+  for (const f of ['src/donnees-osm/noms-devenus.json', 'curation/noms-connus.json', 'curation/pages-reunies.json']) {
     mkdirSync(join(dossier, f, '..'), { recursive: true })
     copyFileSync(join(RACINE, f), join(dossier, f))
   }
@@ -154,6 +154,23 @@ describe('l’outil n’écrit data/ qu’avec l’empreinte du lot lu (revue co
     const lire = (f: string) => JSON.parse(readFileSync(join(dossier, f), 'utf8')) as Record<string, unknown>
     expect(lire('src/donnees-osm/noms-devenus.json')).toMatchObject({ GreDam: avant.id, Météor: '67-hochfelden-brasserie-meteor' })
     expect(lire('curation/noms-connus.json').noms).toEqual(expect.arrayContaining(['GreDam', ailleurs]))
+  })
+
+  it('S816 CA1 : une fiche réunie à une autre écrit la redirection de sa page', () => {
+    const fiches = JSON.parse(donnees()) as Brasserie[]
+    const ancienne = fiches.find((b) => b.n === 'GreDam')
+    const cible = fiches.find((b) => b.id === '67-hochfelden-brasserie-meteor')
+    const lot = join(dossier, 'curation', 'reunir.json')
+    writeFileSync(lot, JSON.stringify({
+      lot: 'reunir',
+      propositions: [],
+      retraits: [{ n: 'GreDam', devient: cible?.n, raison: 'même brasserie', sources: ['https://exemple.fr/'], verifieLe: '2026-10-16' }],
+    }))
+    const e = /Empreinte du lot : ([0-9a-f]{12})/.exec(lancer('diff', lot).sortie)?.[1] ?? ''
+    parole = 'j’accepte 1'
+    const r = lancer('appliquer', lot, '1', '--ecrire', e)
+    expect(r.code, r.sortie).toBe(0)
+    expect(JSON.parse(readFileSync(join(dossier, 'curation/pages-reunies.json'), 'utf8'))).toEqual({ [ancienne?.id ?? '']: cible?.id })
   })
 })
 

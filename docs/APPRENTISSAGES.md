@@ -252,6 +252,9 @@ pourquoi.
   redirection du site d’un point OpenStreetMap voisin.
 - **Une seule fiche à l’usine cache le bar ouvert le samedi** (1/01, Michard ;
   persona Cédric). Parade : deux lieux aux jours différents font deux fiches.
+- **Un géocodeur peut rendre une autre rue et dire « à l’adresse »** (1/01,
+  Motte Cordonnier, 2 km à côté, score 0,55). Parade : sous 0,6, comparer le
+  nom de la rue rendue à celui demandé, ou le point OpenStreetMap.
 
 
 ## Le dépôt et la CI

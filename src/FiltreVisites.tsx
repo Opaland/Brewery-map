@@ -6,12 +6,14 @@ interface Props {
   renseignees: number
   possibles: number
   total: number
+  /** Toutes les fiches sont là : sans elles, le compte n’est pas celui de la France. */
+  entier: boolean
   valeur: boolean
   onChange: (v: boolean) => void
 }
 
 /** Le filtre « visites » (S415, #384) : il dit combien de fiches le savent. */
-export function FiltreVisites({ renseignees, possibles, total, valeur, onChange }: Props) {
+export function FiltreVisites({ renseignees, possibles, total, entier, valeur, onChange }: Props) {
   return (
     <div className="champ">
       <label className="case">
@@ -23,7 +25,9 @@ export function FiltreVisites({ renseignees, possibles, total, valeur, onChange 
           }}
           data-testid="se-visite"
         />
-        {t('Seulement les brasseries qui se visitent ({n})', { n: possibles })}
+        {entier
+          ? t('Seulement les brasseries qui se visitent ({n} dans toute la France)', { n: possibles })
+          : t('Seulement les brasseries qui se visitent ({n})', { n: possibles })}
       </label>
       <span className="champ-aide" data-testid="visites-part">
         {phraseVisitesConnues(renseignees, total)}

@@ -49,6 +49,7 @@ const CorrigerOsm = lazy(() => import('./CorrigerOsm'))
 const NOTE_PREVIENT = 50
 
 const VoirOsm = lazy(() => import('./VoirOsm'))
+const ArretProche = lazy(() => import('./ArretProche'))
 
 /**
  * Un bouton au libellé court pour l'œil, au nom complet pour qui écoute
@@ -528,6 +529,11 @@ export function Fiche({
         {t('Y aller')}
       </Titre>
       <YAller brasserie={brasserie} />
+      <LimiteDeChargement secours={null}>
+        <Suspense>
+          <ArretProche brasserie={brasserie} />
+        </Suspense>
+      </LimiteDeChargement>
       <Acces brasserie={brasserie} />
       <Bieres brasserie={brasserie} />
       {/* La confiance porte sur la catégorie, jamais sur les horaires (revue

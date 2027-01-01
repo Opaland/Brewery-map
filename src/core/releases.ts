@@ -17,17 +17,26 @@ export interface Release {
  * version, celle-ci descend en tête de `RELEASES`, sous `DERNIERE`.
  */
 export const DERNIERE: Release = {
-  version: '1.7.3',
-  date: '2026-12-31',
+  version: '1.8.0',
+  date: '2027-01-01',
   points: [
-    'L’Écume des Falaises et AERoFAB ont annoncé des jours de fermeture : la fiche les dit.',
-    'Une brasserie de plus en Dordogne : Grung, à Grun-Bordas.',
-    'Deux brasseries gagnent leurs horaires, et deux fiches citent la boucle vélo 227.',
+    'Une fiche dit s’il y a un arrêt de transport à moins de 500 m.',
+    'La Brasserie Michard, à Limoges, entre : l’usine et le bar du centre-ville.',
+    'La Brasserie Motte Cordonnier, à Armentières, est replacée au bon endroit.',
   ],
 }
 
 export const RELEASES: readonly [Release, ...Release[]] = [
   DERNIERE,
+  {
+    version: '1.7.3',
+    date: '2026-12-31',
+    points: [
+      'L’Écume des Falaises et AERoFAB ont annoncé des jours de fermeture : la fiche les dit.',
+      'Une brasserie de plus en Dordogne : Grung, à Grun-Bordas.',
+      'Deux brasseries gagnent leurs horaires, et deux fiches citent la boucle vélo 227.',
+    ],
+  },
   {
     version: '1.7.2',
     date: '2026-12-30',

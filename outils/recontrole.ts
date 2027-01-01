@@ -12,13 +12,15 @@
  * aucun refus contourné. Les sources d'un même hôte (« www. » ou non) se
  * lisent l'une après l'autre, `PAUSE_MS` entre deux.
  * Les pages citées pour l'entrée et les toilettes (S805, #613) se relisent
- * avec elles, et ont leur partie du rapport.
+ * avec elles, et ont leur partie du rapport ; de même les extraits de la
+ * visite et de la cuisine (S816, #654).
  * Ne change rien dans `data/`.
  */
 import { readFileSync, writeFileSync } from 'node:fs'
 import { validerBrasseries } from '../src/core/schema'
 import { accesARelire, rapportAcces } from './acces-regles'
 import { lirePageAvec } from './lire-page'
+import { motsARelire, rapportMots } from './mots-regles'
 import { aRelire, hoteDe, pagesDesBlocs, rapport, rapportDesBlocs, verdicts, verdictsDesBlocs, type Relecture } from './recontrole-regles'
 import { fetchCompte } from './requetes'
 
@@ -34,7 +36,7 @@ if (!valide.ok) throw new Error('data/breweries.json invalide')
 const fiches = valide.brasseries
 
 const parHote = new Map<string, string[]>()
-for (const src of new Set([...aRelire(fiches), ...pagesDesBlocs(fiches).map((p) => p.src), ...accesARelire(fiches)])) {
+for (const src of new Set([...aRelire(fiches), ...pagesDesBlocs(fiches).map((p) => p.src), ...accesARelire(fiches), ...motsARelire(fiches)])) {
   const hote = hoteDe(src)
   parHote.set(hote, [...(parHote.get(hote) ?? []), src])
 }
@@ -61,7 +63,8 @@ await Promise.all(
 
 const date = new Date().toISOString().slice(0, 10)
 const acces = rapportAcces(fiches, relectures)
-const texte = rapport(fiches, relectures, date) + rapportDesBlocs(fiches, relectures) + acces.texte
+const mots = rapportMots(fiches, relectures)
+const texte = rapport(fiches, relectures, date) + rapportDesBlocs(fiches, relectures) + acces.texte + mots.texte
 if (process.argv.includes('--ecrire')) {
   writeFileSync('curation/RECONTROLE.md', texte)
   console.log('curation/RECONTROLE.md réécrit.')
@@ -74,3 +77,4 @@ const bilan = (classees: readonly { verdict: string }[]) => {
 console.log(`sources — ${bilan(verdicts(fiches, relectures))}`)
 console.log(`horaires et contact — ${bilan(verdictsDesBlocs(fiches, relectures))}`)
 console.log(acces.bilan)
+console.log(mots.bilan)

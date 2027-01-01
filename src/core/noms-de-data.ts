@@ -38,6 +38,30 @@ export function suivreRetraits(table: NomsDevenus, retraits: readonly Retrait[],
 }
 
 /**
+ * S816 (#654) — les pages des fiches réunies à une autre : ancien `id` →
+ * `id` de celle qui la réunit. Le nom seul ne dit pas l'`id` d'une fiche
+ * partie (un homonyme a un suffixe) : il se note au moment du lot, dans
+ * `curation/pages-reunies.json`. Une fiche renommée garde son `id` (S811).
+ */
+export function suivrePages(table: Record<string, string>, retraits: readonly Retrait[], avant: Fiches, apres: Fiches): Record<string, string> {
+  const id = (fiches: Fiches, n: string | undefined) => fiches.find((b) => b.n === n)?.id
+  const suivie = new Map(Object.entries(table))
+  for (const r of retraits) {
+    const [ancien, cible] = [id(avant, r.n), id(apres, r.devient)]
+    if (ancien === undefined) continue
+    for (const [de, vers] of suivie) {
+      if (vers !== ancien) continue
+      if (cible === undefined) suivie.delete(de)
+      else suivie.set(de, cible)
+    }
+    if (cible !== undefined && cible !== ancien) suivie.set(ancien, cible)
+  }
+  // Un `id` porté a sa page : rien ne la redirige.
+  for (const b of apres) if (b.id !== undefined) suivie.delete(b.id)
+  return parNom(suivie)
+}
+
+/**
  * La table recalculée sur l'historique de la couche OpenStreetMap, sans
  * perdre un nom déjà suivi : la fiche a pu déménager loin du point, être
  * réunie à une autre, ou son nom venir de `data/`, que l'historique de la

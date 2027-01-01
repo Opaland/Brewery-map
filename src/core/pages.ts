@@ -209,12 +209,14 @@ export interface Gabarit {
   description: string
   corps: string
   donnees?: unknown
+  /** Une redirection sans script (S816) : le chemin relatif où aller, dès l'arrivée. */
+  vers?: string
   /** La page 404 et le repli hors ligne : servis à d'autres adresses que la leur (S648, S803). */
   sansAdresse?: true
 }
 
 /** Le gabarit de toute page statique : brasserie ici, département et sommaire dans `build/pages-departements.ts` (S442). */
-export function gabaritDePage({ chemin, racine, titre, description, corps, donnees, sansAdresse }: Gabarit): string {
+export function gabaritDePage({ chemin, racine, titre, description, corps, donnees, sansAdresse, vers }: Gabarit): string {
   const adresse = `${ADRESSE_PUBLIQUE}${chemin}`
   return `<!doctype html>
 <html lang="fr">
@@ -222,7 +224,7 @@ export function gabaritDePage({ chemin, racine, titre, description, corps, donne
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta http-equiv="Content-Security-Policy" content="${POLITIQUE_DES_PAGES}">
-<title>${echapper(titre)}</title>
+${vers === undefined ? '' : `<meta http-equiv="refresh" content="0; url=${echapper(vers)}">\n`}<title>${echapper(titre)}</title>
 <meta name="description" content="${echapper(description)}">
 ${sansAdresse === true ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${echapper(adresse)}">`}
 <meta name="color-scheme" content="light dark">
@@ -457,6 +459,35 @@ export function pagesDeBrasseries(brasseries: readonly Brasserie[]): PageEcrite[
   return brasseries.map((b) => {
     const chemin = cheminDeBrasserie(b)
     return { chemin: `${chemin}index.html`, contenu: pageDeBrasserie(b, b.id ?? '') }
+  })
+}
+
+/**
+ * S816 (#654) — à l'adresse d'une fiche réunie à une autre, une page qui mène
+ * à la nouvelle, sans script (`curation/pages-reunies.json`). Une ligne qui ne
+ * mène à aucune fiche, ou qui écraserait sa page, arrête le build (§6quater).
+ */
+export function pagesReunies(table: Record<string, string>, brasseries: readonly Brasserie[]): PageEcrite[] {
+  const parId = new Map(brasseries.map((b) => [identifiantPublie(b), b]))
+  return Object.entries(table).map(([ancien, nouveau]) => {
+    const cible = parId.get(nouveau)
+    if (cible === undefined) throw new Error(`pages : « ${ancien} » mène à « ${nouveau} », qui n’est pas une fiche`)
+    if (parId.has(ancien)) throw new Error(`pages : « ${ancien} » a sa propre page, rien à rediriger`)
+    const vers = `../${nouveau}/`
+    return {
+      chemin: `${DOSSIER_DES_BRASSERIES}/${ancien}/index.html`,
+      contenu: gabaritDePage({
+        // L'adresse canonique est celle de la nouvelle page.
+        chemin: `${DOSSIER_DES_BRASSERIES}/${nouveau}/`,
+        racine: '../../',
+        titre: `${cible.n} · Mousse de Poche`,
+        description: `Cette fiche a rejoint celle de ${cible.n}.`,
+        vers,
+        corps: `<h1>Cette fiche a changé d’adresse</h1>
+<p>Elle a rejoint celle de ${lien(vers, cible.n)}.</p>
+<p class="aide" lang="en">This page has moved. ${lien(vers, 'Go to the brewery’s page')}.</p>`,
+      }),
+    }
   })
 }
 

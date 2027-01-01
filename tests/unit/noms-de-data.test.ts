@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest'
 import { fichiersDeLots, lireTexte } from '../../outils/lots'
 import { appliquerLot, diffLisible, lireLot, type Lot, type Retrait } from '../../src/core/curation'
 import { accordSchema } from '../../src/core/garde-donnees'
-import { completerNomsConnus, nomsPerdus, retraitsAcceptes, suivreRetraits, tenirLesNoms } from '../../src/core/noms-de-data'
+import { completerNomsConnus, nomsPerdus, retraitsAcceptes, suivrePages, suivreRetraits, tenirLesNoms } from '../../src/core/noms-de-data'
 import { favorisSuivis, nomsActuels } from '../../src/core/noms-devenus'
 import { trierParRegle } from '../../src/core/regle'
 import type { Brasserie } from '../../src/core/schema'
@@ -148,5 +148,31 @@ describe('un nom disparu sans suite se voit (CA5)', () => {
     expect(nomsPerdus(noms, portes, table, retraits)).toEqual([])
     // Le témoin : sans les accords, les retraits du 19/10 se voient.
     expect(nomsPerdus(noms, portes, table, [])).toContain('Brasserie Polack')
+  })
+})
+
+/** S816 CA1 (#654) : la page d'une fiche réunie à une autre mène à la nouvelle. */
+describe('les pages des fiches réunies (S816 CA1)', () => {
+  const C = FICHES[2]
+
+  it('réunie à une autre : son ancien `id` mène à celle qui la réunit, ceux qui menaient à elle aussi', () => {
+    const { fiches, retraits } = appliquer(FICHES, { lot: 'x', propositions: [], retraits: [retrait(A.n, B.n)] }, [1])
+    expect(suivrePages({ 'plus-ancienne': A.id }, retraits, FICHES, fiches)).toEqual({ 'plus-ancienne': B.id, [A.id]: B.id })
+  })
+
+  it('renommée : l’`id` ne change pas, rien à rediriger', () => {
+    const { fiches, retraits } = appliquer(FICHES, renommer, [1, 2])
+    expect(suivrePages({}, retraits, FICHES, fiches)).toEqual({})
+  })
+
+  it('deux fiches en une nouvelle : la seconde mène à l’`id` gardé', () => {
+    const lot: Lot = { ...renommer, retraits: [retrait(A.n, 'Nouveau Nom'), retrait(B.n, 'Nouveau Nom')] }
+    const { fiches, retraits } = appliquer(FICHES, lot, [1, 2, 3])
+    expect(suivrePages({}, retraits, FICHES, fiches)).toEqual({ [B.id]: A.id })
+  })
+
+  it('retirée sans suite : ce qui menait à elle s’en va ; un `id` repris par une fiche n’est plus redirigé', () => {
+    const { fiches, retraits } = appliquer(FICHES, { lot: 'x', propositions: [], retraits: [retrait(A.n)] }, [1])
+    expect(suivrePages({ vieille: A.id, [C.id]: B.id }, retraits, FICHES, fiches)).toEqual({})
   })
 })
