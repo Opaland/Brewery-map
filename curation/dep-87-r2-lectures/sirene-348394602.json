@@ -1,0 +1,72 @@
+{
+ "candidat": "sirene:348394602",
+ "ajout": {
+  "fiche": {
+   "n": "Brasserie Michard (en ville)",
+   "c": "Limoges",
+   "d": "87",
+   "lat": 45.83312,
+   "lon": 1.25588,
+   "cat": 1,
+   "conf": "solide",
+   "note": "Le bar-restaurant de la maison Michard en centre-ville, avec terrasse. La bière est brassée à l'usine, allée de Faugeras ; ici les cuves sont à l'arrêt. Le site dit tantôt du mardi, tantôt du lundi au samedi.",
+   "addr": "8 place Denis-Dussoubs, 87000 Limoges",
+   "src": "https://www.maison-michard.fr/la-maison-michard-bieres-whisky/la-brasserie",
+   "coordPrecision": "address",
+   "beers": [],
+   "contact": {
+    "tel": "09 62 60 37 98",
+    "site": "https://www.maison-michard.fr/",
+    "source": "https://www.maison-michard.fr/contact",
+    "verifieLe": "2027-01-01"
+   },
+   "horaires": [
+    {
+     "nature": "accueil",
+     "source": "https://www.maison-michard.fr/contact",
+     "mar": [
+      [
+       "16:00",
+       "01:00"
+      ]
+     ],
+     "mer": [
+      [
+       "16:00",
+       "01:00"
+      ]
+     ],
+     "jeu": [
+      [
+       "16:00",
+       "01:00"
+      ]
+     ],
+     "ven": [
+      [
+       "16:00",
+       "01:00"
+      ]
+     ],
+     "sam": [
+      [
+       "16:00",
+       "01:00"
+      ]
+     ],
+     "lun": [],
+     "dim": [],
+     "verifieLe": "2027-01-01"
+    }
+   ]
+  },
+  "verifieLe": "2027-01-01",
+  "sources": [
+   "https://www.maison-michard.fr/la-maison-michard-bieres-whisky/la-brasserie",
+   "https://www.maison-michard.fr/contact",
+   "https://data.geopf.fr/geocodage/search?q=8+place+Denis-Dussoubs%2C+87000+Limoges&limit=5"
+  ],
+  "extrait": "gourmandises sucrées sont à déguster en famille, entre amis et avec les collègues",
+  "choix": "Heures de la page contact et du pied de page (mardi à samedi) ; la page du lieu ajoute le lundi. Aucune liste des bières servies."
+ }
+}

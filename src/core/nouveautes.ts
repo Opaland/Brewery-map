@@ -10,9 +10,9 @@
  */
 export const DONNEES = {
   /** Les 16 premiers caractères du SHA-256 de `data/breweries.json`. */
-  empreinte: '1183193a01839da8',
+  empreinte: '06858b0111c82476',
   phrase:
-    'Fiches vérifiées : 151 complétées les 18 et 19 octobre 2026, d’après leur propre site ; 91 placées sur leur point OpenStreetMap et, faute d’adresse vérifiée, 229 placées au centre de leur commune selon l’IGN ; 836 brasseries ajoutées en Normandie, en Bretagne, dans les Pays de la Loire, en Centre-Val de Loire, en Auvergne-Rhône-Alpes, en Bourgogne-Franche-Comté, en Provence-Alpes-Côte d’Azur, en Corse, dans les Hauts-de-France, en Île-de-France, dans le Grand Est, en Nouvelle-Aquitaine et en Occitanie.',
+    'Fiches vérifiées : 151 complétées les 18 et 19 octobre 2026, d’après leur propre site ; 91 placées sur leur point OpenStreetMap et, faute d’adresse vérifiée, 229 placées au centre de leur commune selon l’IGN ; 838 brasseries ajoutées en Normandie, en Bretagne, dans les Pays de la Loire, en Centre-Val de Loire, en Auvergne-Rhône-Alpes, en Bourgogne-Franche-Comté, en Provence-Alpes-Côte d’Azur, en Corse, dans les Hauts-de-France, en Île-de-France, dans le Grand Est, en Nouvelle-Aquitaine et en Occitanie.',
 } as const
 
 export interface Nouveaute {
@@ -23,6 +23,7 @@ export interface Nouveaute {
 
 /** Les plus récentes d'abord. */
 export const NOUVEAUTES: readonly Nouveaute[] = [
+  { date: '2027-01-01', texte: '2 fiches de plus en Haute-Vienne : la brasserie Michard, à Limoges, à l’usine et en ville.' },
   { date: '2026-12-31', texte: '1 brasserie de plus en Dordogne (Grung, à Grun-Bordas), d’après l’office de tourisme.' },
   { date: '2026-12-30', texte: '19 fiches corrigées, dont une brasserie fermée.' },
   { date: '2026-12-30', texte: 'De nombreuses fiches ont un lien vers la même brasserie sur OpenStreetMap.' },

@@ -1,0 +1,29 @@
+{
+ "lot": "s815-notes",
+ "propositions": [
+  {
+   "n": "Brasserie Michard (en ville)",
+   "changements": {
+    "note": "Le bar-restaurant et la boutique de la maison Michard en centre-ville, avec terrasse. La bière n'est pas brassée ici, mais à l'usine, allée de Faugeras. Lundi à confirmer : le site annonce tantôt du mardi au samedi, tantôt du lundi au samedi."
+   },
+   "verifieLe": "2027-01-01",
+   "sources": [
+    "https://www.maison-michard.fr/la-maison-michard-bieres-whisky/la-brasserie"
+   ],
+   "extrait": "LA BRASSERIE, LA BOUTIQUE",
+   "choix": "Persona Marie : la note se comprend mieux."
+  },
+  {
+   "n": "Brasserie Michard (usine)",
+   "changements": {
+    "note": "La bière est brassée ici. Restaurant, dégustation et boutique du lundi au vendredi, fermé le samedi et le dimanche. Le samedi, allez au bar-restaurant Michard du centre-ville, 8 place Denis-Dussoubs (fiche « Brasserie Michard (en ville) »)."
+   },
+   "verifieLe": "2027-01-01",
+   "sources": [
+    "https://www.maison-michard.fr/la-maison-michard-bieres-whisky/l-usine"
+   ],
+   "extrait": "déguster la production",
+   "choix": "Persona Marie : la note se comprend mieux."
+  }
+ ]
+}

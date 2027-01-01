@@ -9,18 +9,18 @@ chaque déploiement, `tests/e2e/page-deployee.spec.ts`).
 ## Ce qui est fait
 
 - L'application : liste, carte, fiche, filtres, favoris, carnet, notes,
-  hors connexion, anglais, accessibilité mesurée (S1 → S814).
-- 992 fiches dans `data/` (Auvergne-Rhône-Alpes, Bourgogne-Franche-Comté, Normandie,
+  hors connexion, anglais, accessibilité mesurée (S1 → S815).
+- 994 fiches dans `data/` (Auvergne-Rhône-Alpes, Bourgogne-Franche-Comté, Normandie,
   Bretagne, Pays de la Loire, Centre-Val de Loire, Provence-Alpes-Côte d'Azur,
-  Corse, Hauts-de-France, Île-de-France, Grand Est, Nouvelle-Aquitaine et une partie de l'Occitanie), et 515 points OpenStreetMap « À confirmer ».
+  Corse, Hauts-de-France, Île-de-France, Grand Est, Nouvelle-Aquitaine et une partie de l'Occitanie), et 514 points OpenStreetMap « À confirmer ».
 - La règle du 18/10 (« site officiel + contrôlé ») appliquée :
   `docs/DECISIONS.md`.
 
 ## Où en sont les fiches
 
 `curation/A-CHERCHER.md`, écrit par `outils/completude.ts` et tenu à jour
-par un test. Au 31/12 :
-**196 fiches complètes sur 992** ; 312 « À confirmer » ; 450 sans bières, 375 sans téléphone, 570 sans horaires.
+par un test. Au 1/01 :
+**197 fiches complètes sur 994** ; 312 « À confirmer » ; 451 sans bières, 375 sans téléphone, 570 sans horaires.
 `outils/contacts-du-site.ts` (S570) lit le téléphone manquant sur le site déjà noté ; à relancer après une campagne.
 `curation/RECONTROLE.md`, écrit par `outils/recontrole.ts` (S550), dit quelles sources ne répondent plus.
 Le 19/10, 10 fiches sans aucune trace ont été retirées (S298, méthode de Cédric).

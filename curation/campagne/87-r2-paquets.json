@@ -1,0 +1,34 @@
+[
+  [
+    {
+      "cle": "way/70373966",
+      "enseigne": "Brasserie Michard",
+      "dep": "87",
+      "communes": [
+        "Panazol"
+      ],
+      "adresses": [
+        ""
+      ],
+      "osm": [
+        "way/70373966"
+      ],
+      "site": "http://www.bieres-michard.com",
+      "statut": "nouveau"
+    },
+    {
+      "cle": "sirene:348394602",
+      "enseigne": "LE BRASSEUR",
+      "dep": "87",
+      "communes": [
+        "LIMOGES"
+      ],
+      "adresses": [
+        "8 PLACE DENIS DUSSOUBS 87000 LIMOGES",
+        "39 ALLEE DE FAUGERAS 87100 LIMOGES"
+      ],
+      "osm": [],
+      "statut": "nouveau"
+    }
+  ]
+]

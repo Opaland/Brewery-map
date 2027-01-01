@@ -246,6 +246,12 @@ pourquoi.
   lot retenait les 1er et 2/01 et manquait « Jeu. 31 décembre, boutique
   ouverte 10h-16h » ; revue adverse et Hugo). Parade : partir de la date du
   jour dans la liste, pas du premier mot « Fermé ».
+- **Un nom SIRENE peut cacher une brasserie connue** (1/01, Michard à Limoges,
+  écartée comme « Le Brasseur : un annuaire seul, l’adresse d’un restaurant »).
+  Parade : avant d’écarter, chercher l’adresse elle-même, et suivre la
+  redirection du site d’un point OpenStreetMap voisin.
+- **Une seule fiche à l’usine cache le bar ouvert le samedi** (1/01, Michard ;
+  persona Cédric). Parade : deux lieux aux jours différents font deux fiches.
 
 
 ## Le dépôt et la CI

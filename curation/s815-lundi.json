@@ -1,0 +1,54 @@
+{
+ "lot": "s815-lundi",
+ "propositions": [
+  {
+   "n": "Brasserie Michard (en ville)",
+   "changements": {
+    "horaires": [
+     {
+      "nature": "accueil",
+      "mar": [
+       [
+        "16:00",
+        "01:00"
+       ]
+      ],
+      "mer": [
+       [
+        "16:00",
+        "01:00"
+       ]
+      ],
+      "jeu": [
+       [
+        "16:00",
+        "01:00"
+       ]
+      ],
+      "ven": [
+       [
+        "16:00",
+        "01:00"
+       ]
+      ],
+      "sam": [
+       [
+        "16:00",
+        "01:00"
+       ]
+      ],
+      "dim": [],
+      "source": "https://www.maison-michard.fr/contact",
+      "verifieLe": "2027-01-01"
+     }
+    ]
+   },
+   "verifieLe": "2027-01-01",
+   "sources": [
+    "https://www.maison-michard.fr/contact"
+   ],
+   "extrait": "Du mardi au samedi",
+   "choix": "Le lundi n'est pas établi (le site se contredit) : non précisé, pas fermé (revue de code)."
+  }
+ ]
+}

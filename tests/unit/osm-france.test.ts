@@ -459,3 +459,12 @@ describe('equivalencesDesLots (revue adverse S271 : le lot dit « même brasseri
     ])
   })
 })
+
+describe('dejaDansLeFichier, deux fiches du même nom (S815)', () => {
+  const fiche = (n: string, lat: number) => ({ n, c: 'X', d: '87', lat, lon: 1.28 }) as unknown as import('../../src/core/schema').Brasserie
+
+  it('désigne la plus proche, pas la première du fichier', () => {
+    const point = { nom: 'Brasserie Michard', commune: 'Panazol', lat: 45.854, lon: 1.28 }
+    expect(dejaDansLeFichier(point, [fiche('Brasserie Michard (en ville)', 45.833), fiche('Brasserie Michard (usine)', 45.854)])).toBe('Brasserie Michard (usine)')
+  })
+})
