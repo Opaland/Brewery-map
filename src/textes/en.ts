@@ -926,7 +926,7 @@ export const EN: Readonly<Record<string, string>> = {
   "« Partager » envoie la page web de la brasserie, quand elle en a une : l’aperçu du lien peut porter son nom.": "“Share” sends the brewery’s own web page (in French), when it has one: the link preview can carry its name.",
   "Les pages web des brasseries et des départements disent, en anglais, que l’application se lit aussi en anglais.": "The web pages of breweries and départements now say, in English, that the app is available in English.",
   "19 fiches corrigées, dont une brasserie fermée.": "19 listings corrected, including one closed brewery.",
-  "2 fiches de plus en Haute-Vienne : la brasserie Michard, à Limoges, à l’usine et en ville.": "2 more pages in Haute-Vienne: Michard brewery in Limoges, at the works and in town.",
+  "2 fiches de plus en Haute-Vienne : la brasserie Michard, à Limoges, à l’usine et en ville.": "2 more listings in Haute-Vienne: Michard brewery in Limoges, at the production site and in town.",
   "1 brasserie de plus en Dordogne (Grung, à Grun-Bordas), d’après l’office de tourisme.": "1 more brewery in Dordogne (Grung, in Grun-Bordas), from the tourist office.",
   "1 brasserie de plus en Creuse (La 23, à Vallière), d’après son site.": "1 more brewery in Creuse (La 23, in Vallière), from its website.",
   "Dans la liste, la raison d’un « À confirmer » se lit sur deux lignes : elle est moins souvent coupée.": "In the list, the reason for a “To be confirmed” now takes two lines: it is cut off less often.",

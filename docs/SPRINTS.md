@@ -4208,5 +4208,4 @@ Restes de #654. Lot `s814-fermetures` : L’Écume des Falaises (30/12 au 4/01) 
 
 ## S815 — La Haute-Vienne relancée *(1/01, routine « Département du jour »)*
 
-Lot 87-r2 : la Brasserie Michard, à Limoges depuis 1987, manquait. Deux fiches, comme BDQ : l’usine, allée de Faugeras (du lundi au vendredi), et le bar du centre-ville, place Denis-Dussoubs (ouvert le samedi ; persona Cédric). La première passe l’avait écartée sous son nom SIRENE « Le Brasseur » ; le point OpenStreetMap de Panazol menait à son ancien site. 994 fiches.
-
+Lot 87-r2 : la Brasserie Michard, à Limoges depuis 1987, manquait. Deux fiches, comme BDQ : l’usine, allée de Faugeras (du lundi au vendredi), et le bar du centre-ville, place Denis-Dussoubs (ouvert le samedi ; persona Cédric). La première passe l’avait écartée sous son nom SIRENE « Le Brasseur » ; le point OpenStreetMap de Panazol menait à son ancien site. 994 fiches. La revue de code a fait corriger le renvoi du point OpenStreetMap (la fiche la plus proche, pas la première) et le lundi du bar (non précisé, pas fermé).

@@ -291,7 +291,8 @@ export function dejaDansLeFichier(
   c: PointNomme,
   fichier: readonly Brasserie[],
 ): string | undefined {
-  return fichier.find((b) => designeLaFiche(c, b))?.n
+  // La plus proche (S815) : deux lieux d'une même maison portent le même nom.
+  return fichier.filter((b) => designeLaFiche(c, b)).sort((a, b) => distanceKm(c, a) - distanceKm(c, b))[0]?.n
 }
 
 const coeurs = (c: PointNomme, b: Pick<Brasserie, 'n'>): [string, string] => [auSingulier(coeurDuNom(sansCommune(c))), auSingulier(coeurDuNom(b.n))]
