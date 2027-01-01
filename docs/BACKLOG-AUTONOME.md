@@ -208,6 +208,6 @@ L'étiquette `attend-Cédric` fait foi ; ce tableau dit pourquoi.
 
 | Champ | Valeur |
 |---|---|
-| Dernier déclenchement | 31/12 à 14 h 23 : restes de #654 (S814), version 1.7.3 |
-| Dernier item traité | S814 le 31/12 : deux fermetures, trois règles de lecture, `sameAs` ; avant lui, les six lots du 30/12 (S810 à S812, S412, S413, S415) |
+| Dernier déclenchement | 1/01 à 14 h 23 : #388 (S419) et restes de #654 et #367 (S816), version 1.8.0 |
+| Dernier item traité | S816 le 1/01 ; non faits : #623, #382 (lecture des notes), #660, #387 (l’Agence Bio refuse la lecture, 403) |
 | Déclenchements sans item codable d'affilée | 0 |

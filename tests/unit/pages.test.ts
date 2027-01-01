@@ -14,6 +14,7 @@ import {
   pastilleDeCategorie,
   cheminDeBrasserie,
   pagesDeBrasseries,
+  pagesReunies,
 } from '../../src/core/pages'
 import { MENTION_SANITAIRE } from '../../src/core/registre-evin'
 import { validerBrasseries, type Brasserie } from '../../src/core/schema'
@@ -340,5 +341,26 @@ describe('S803 : la page de repli hors ligne', () => {
     const liens = [...contenu.matchAll(/(?:href|src)="([^"]*)"/g)].map((m) => m[1])
     expect(liens.length).toBeGreaterThan(8)
     expect(liens.filter((l) => l !== '' && !l.startsWith('./') && !l.startsWith('https://'))).toEqual([])
+  })
+})
+
+/** S816 CA1 (#654) : l'adresse d'une fiche réunie à une autre mène à la nouvelle, sans script. */
+describe('les pages des fiches réunies (S816 CA1)', () => {
+  const nouvelle = fiche({ id: '29-quimper-nouvelle', n: 'Nouvelle & Co' })
+
+  it('une page à l’ancienne adresse, qui renvoie à la nouvelle sans script', () => {
+    const [page, ...autres] = pagesReunies({ '29-quimper-ancienne': '29-quimper-nouvelle' }, [nouvelle])
+    expect(autres).toEqual([])
+    expect(page.chemin).toBe('brasseries/29-quimper-ancienne/index.html')
+    expect(page.contenu).toContain('<meta http-equiv="refresh" content="0; url=../29-quimper-nouvelle/">')
+    expect(page.contenu).toContain(`<link rel="canonical" href="${ADRESSE_PUBLIQUE}brasseries/29-quimper-nouvelle/">`)
+    expect(page.contenu).toContain('<a href="../29-quimper-nouvelle/">Nouvelle &amp; Co</a>')
+    expect(page.contenu).toContain('lang="en"')
+    expect(page.contenu).not.toContain('<script')
+  })
+
+  it('une table qui ne mène à aucune fiche, ou qui écraserait une page, arrête le build', () => {
+    expect(() => pagesReunies({ ancienne: 'absente' }, [nouvelle])).toThrow(/absente/)
+    expect(() => pagesReunies({ '29-quimper-nouvelle': '29-quimper-nouvelle' }, [nouvelle])).toThrow(/29-quimper-nouvelle/)
   })
 })

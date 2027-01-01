@@ -30608,14 +30608,14 @@
   "n": "Brasserie Motte Cordonnier",
   "c": "Armentières",
   "d": "59",
-  "lat": 50.68598,
-  "lon": 2.8935,
+  "lat": 50.68919,
+  "lon": 2.86491,
   "cat": 2,
   "conf": "solide",
   "note": "Le site de la brasserie annonce la vente directe à la brasserie, le vendredi. La dégustation n'est dite que pour des groupes, sur demande.",
   "addr": "4 avenue Pierre Mauroy, 59280 Armentières",
   "src": "https://bieresmottecordonnier.fr/nous-trouver/",
-  "coordPrecision": "address",
+  "coordPrecision": "osm",
   "beers": [
    {
     "type": "blonde",

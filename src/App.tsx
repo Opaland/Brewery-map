@@ -1933,7 +1933,7 @@ export function App({
               onChange={setType}
             />
 
-            <FiltreVisites {...nbVisitables} total={fiches.length} valeur={seVisite} onChange={setSeVisite} />
+            <FiltreVisites entier={suite.etat === 'pret'} {...nbVisitables} total={fiches.length} valeur={seVisite} onChange={setSeVisite} />
 
             {mesFavoris}
           </div>

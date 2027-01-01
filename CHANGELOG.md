@@ -20,7 +20,18 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 
 #### Nouveauté feature
 
+- S419 : l’arrêt de transport à 500 m ou moins d’une brasserie, sur sa fiche (#388).
 - S815 : la Brasserie Michard, à Limoges, à l’usine et en ville.
+
+#### Nouveauté bug
+
+- S816 : Motte Cordonnier replacée ; le compte « se visite » dit sa portée ; les tuiles de la fiche ne bougent plus.
+
+### Moteur
+
+#### Nouveauté technical enabler
+
+- S816 : les pages des fiches réunies mènent à la nouvelle ; les extraits visite et cuisine sont relus chaque mois.
 
 ## 2026-12-31
 

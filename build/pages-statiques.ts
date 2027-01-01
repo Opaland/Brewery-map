@@ -5,7 +5,7 @@ import { nouveautesDuDepot } from './nouveautes.ts'
 import { DOSSIER_DE_LA_COUVERTURE, pageDeCouverture } from '../src/core/couverture.ts'
 import { fichiersDesDonnees } from '../src/core/donnees-ouvertes.ts'
 import { fichierLlms } from '../src/core/llms.ts'
-import { pageHorsLigne, pageIntrouvable, pagesDeBrasseries } from '../src/core/pages.ts'
+import { pageHorsLigne, pageIntrouvable, pagesDeBrasseries, pagesReunies } from '../src/core/pages.ts'
 import type { Brasserie } from '../src/core/schema.ts'
 
 /**
@@ -19,7 +19,7 @@ import type { Brasserie } from '../src/core/schema.ts'
  * est l'`id` figé de la fiche (S492) ; une fiche sans `id` arrête le build
  * (§6quater).
  */
-export function pagesStatiques(): Plugin {
+export function pagesStatiques(reunies = 'curation/pages-reunies.json'): Plugin {
   return {
     name: 'mousse-pages-statiques',
     apply: 'build',
@@ -28,6 +28,9 @@ export function pagesStatiques(): Plugin {
       // échouer s'il était invalide (§6quater).
       const fiches = JSON.parse(await readFile(path.resolve('data/breweries.json'), 'utf8')) as Brasserie[]
       for (const page of pagesDeBrasseries(fiches)) this.emitFile({ type: 'asset', fileName: page.chemin, source: page.contenu })
+      // Les adresses des fiches réunies à une autre (S816, #654).
+      const table = JSON.parse(await readFile(path.resolve(reunies), 'utf8')) as Record<string, string>
+      for (const page of pagesReunies(table, fiches)) this.emitFile({ type: 'asset', fileName: page.chemin, source: page.contenu })
       for (const page of [pageIntrouvable(), pageHorsLigne()]) this.emitFile({ type: 'asset', fileName: page.chemin, source: page.contenu })
       // Les données ouvertes (S408, #377) : trois fichiers et leur page, hors du précache eux aussi.
       for (const f of fichiersDesDonnees(fiches)) this.emitFile({ type: 'asset', fileName: f.chemin, source: f.contenu })
