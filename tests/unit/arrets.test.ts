@@ -77,3 +77,12 @@ describe('une fiche placée sur son point OpenStreetMap', () => {
     expect(arretsLesPlusProches([f], [{ nom: 'Mairie', lat: 45, lon: 4 }])).toHaveProperty(['Là', 0], 'Mairie')
   })
 })
+
+describe('un arrêt provisoire', () => {
+  it('n’est pas retenu : il peut avoir disparu', () => {
+    const lire = lecteurDArrets('stop_name,stop_lat,stop_lon,location_type')
+    expect(lire('ARRET PROVISOIRE 5,45,4,0')).toBeUndefined()
+    expect(lire('Mairie (provisoire),45,4,0')).toBeUndefined()
+    expect(lire('Mairie,45,4,0')?.nom).toBe('Mairie')
+  })
+})

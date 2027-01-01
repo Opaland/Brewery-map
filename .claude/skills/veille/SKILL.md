@@ -45,7 +45,8 @@ une PR qui propose quelque chose, fermer une issue sans y répondre
    « injoignable » deux veilles de suite passent en tête de la liste 2 ou 3 ;
    le rapport seul ne change aucune fiche. Il relit aussi les pages citées pour
    l'entrée et les toilettes (S805) : un écart se relit à la main, et passe en
-   liste 2.
+   liste 2. De même pour « La visite et la cuisine » (S816) : un extrait disparu
+   ou contredit se relit à la main, et passe en liste 2.
 
 7. **Les liens détournés** (S574) : `npx tsx outils/liens-detournes.ts` lit un
    lien par hôte cité par la carte et désigne les pages de jeux d'argent,

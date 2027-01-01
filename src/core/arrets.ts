@@ -50,7 +50,7 @@ export function champsCsv(ligne: string): string[] {
 /**
  * Lit les enregistrements d'un export d'après son en-tête. Ne rend que les
  * arrêts (`location_type` 0 ou vide, au sens GTFS) nommés et placés : ni les
- * zones, ni les entrées.
+ * zones, ni les entrées, ni les arrêts provisoires (l'export est d'un jour).
  */
 export function lecteurDArrets(entete: string): (ligne: string) => Arret | undefined {
   const colonnes = champsCsv(entete.replace(/^\uFEFF/, ''))
@@ -65,7 +65,7 @@ export function lecteurDArrets(entete: string): (ligne: string) => Arret | undef
     const type = champs[iType]?.trim() ?? ''
     const nom = (champs[iNom] ?? '').replace(/\s+/g, ' ').trim()
     const [lat, lon] = [Number(champs[iLat] || Number.NaN), Number(champs[iLon] || Number.NaN)]
-    if ((type !== '' && type !== '0') || nom === '' || !Number.isFinite(lat) || !Number.isFinite(lon)) return undefined
+    if ((type !== '' && type !== '0') || nom === '' || /provisoire/i.test(nom) || !Number.isFinite(lat) || !Number.isFinite(lon)) return undefined
     return { nom, lat, lon }
   }
 }
