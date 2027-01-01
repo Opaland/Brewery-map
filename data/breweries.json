@@ -53354,5 +53354,205 @@
    }
   ],
   "verifieLe": "2026-12-31"
+ },
+ {
+  "id": "87-limoges-brasserie-michard-en-ville",
+  "n": "Brasserie Michard (en ville)",
+  "c": "Limoges",
+  "d": "87",
+  "lat": 45.83312,
+  "lon": 1.25588,
+  "cat": 1,
+  "conf": "solide",
+  "note": "Le bar-restaurant et la boutique de la maison Michard en centre-ville, avec terrasse. La bière n'est pas brassée ici, mais à l'usine, allée de Faugeras. Lundi à confirmer : le site annonce tantôt du mardi au samedi, tantôt du lundi au samedi.",
+  "addr": "8 place Denis-Dussoubs, 87000 Limoges",
+  "src": "https://www.maison-michard.fr/la-maison-michard-bieres-whisky/la-brasserie",
+  "coordPrecision": "address",
+  "beers": [],
+  "verifieLe": "2027-01-01",
+  "contact": {
+   "tel": "09 62 60 37 98",
+   "site": "https://www.maison-michard.fr/",
+   "source": "https://www.maison-michard.fr/contact",
+   "verifieLe": "2027-01-01"
+  },
+  "horaires": [
+   {
+    "nature": "accueil",
+    "lun": [],
+    "mar": [
+     [
+      "16:00",
+      "01:00"
+     ]
+    ],
+    "mer": [
+     [
+      "16:00",
+      "01:00"
+     ]
+    ],
+    "jeu": [
+     [
+      "16:00",
+      "01:00"
+     ]
+    ],
+    "ven": [
+     [
+      "16:00",
+      "01:00"
+     ]
+    ],
+    "sam": [
+     [
+      "16:00",
+      "01:00"
+     ]
+    ],
+    "dim": [],
+    "source": "https://www.maison-michard.fr/contact",
+    "verifieLe": "2027-01-01"
+   }
+  ]
+ },
+ {
+  "id": "87-limoges-brasserie-michard-usine",
+  "n": "Brasserie Michard (usine)",
+  "c": "Limoges",
+  "d": "87",
+  "lat": 45.85397,
+  "lon": 1.28751,
+  "cat": 1,
+  "conf": "solide",
+  "note": "La bière est brassée ici. Restaurant, dégustation et boutique du lundi au vendredi, fermé le samedi et le dimanche. Le samedi, allez au bar-restaurant Michard du centre-ville, 8 place Denis-Dussoubs (fiche « Brasserie Michard (en ville) »).",
+  "addr": "39 allée de Faugeras, 87100 Limoges",
+  "src": "https://www.maison-michard.fr/la-maison-michard-bieres-whisky/l-usine",
+  "coordPrecision": "address",
+  "beers": [
+   {
+    "type": "ambree",
+    "libelle": "Michard Ambrée",
+    "url": "https://www.maison-michard.fr/nos-productions/bieres-michard/biere-michard-ambree"
+   },
+   {
+    "type": "blanche",
+    "libelle": "Michard Blanche",
+    "url": "https://www.maison-michard.fr/nos-productions/bieres-michard/biere-michard-blanche"
+   },
+   {
+    "type": "blonde",
+    "libelle": "Michard Blonde",
+    "url": "https://www.maison-michard.fr/nos-productions/bieres-michard/biere-michard-blonde"
+   },
+   {
+    "type": "brune",
+    "libelle": "Michard Brune",
+    "url": "https://www.maison-michard.fr/nos-productions/bieres-michard/biere-michard-brune"
+   },
+   {
+    "type": "ipa",
+    "libelle": "Michard IPA",
+    "url": "https://www.maison-michard.fr/nos-productions/bieres-michard/biere-michard-ipa"
+   },
+   {
+    "type": "autre",
+    "libelle": "Michard de Noël",
+    "url": "https://www.maison-michard.fr/nos-productions/bieres-michard/biere-michard-noel"
+   },
+   {
+    "type": "autre",
+    "libelle": "Michard de printemps",
+    "url": "https://www.maison-michard.fr/nos-productions/bieres-michard/biere-michard-printemps"
+   },
+   {
+    "type": "ambree",
+    "libelle": "Michard Saint-Martial",
+    "url": "https://www.maison-michard.fr/nos-productions/bieres-michard/biere-saint-martial-michard"
+   }
+  ],
+  "verifieLe": "2027-01-01",
+  "contact": {
+   "tel": "05 55 04 02 78",
+   "site": "https://www.maison-michard.fr/",
+   "source": "https://www.maison-michard.fr/la-maison-michard-bieres-whisky/l-usine",
+   "verifieLe": "2027-01-01"
+  },
+  "horaires": [
+   {
+    "nature": "accueil",
+    "lun": [
+     [
+      "08:00",
+      "20:30"
+     ]
+    ],
+    "mar": [
+     [
+      "08:00",
+      "20:30"
+     ]
+    ],
+    "mer": [
+     [
+      "08:00",
+      "20:30"
+     ]
+    ],
+    "jeu": [
+     [
+      "08:00",
+      "20:30"
+     ]
+    ],
+    "ven": [
+     [
+      "08:00",
+      "20:30"
+     ]
+    ],
+    "sam": [],
+    "dim": [],
+    "source": "https://www.maison-michard.fr/la-maison-michard-bieres-whisky/l-usine",
+    "verifieLe": "2027-01-01"
+   },
+   {
+    "nature": "vente",
+    "lun": [
+     [
+      "08:00",
+      "20:30"
+     ]
+    ],
+    "mar": [
+     [
+      "08:00",
+      "20:30"
+     ]
+    ],
+    "mer": [
+     [
+      "08:00",
+      "20:30"
+     ]
+    ],
+    "jeu": [
+     [
+      "08:00",
+      "20:30"
+     ]
+    ],
+    "ven": [
+     [
+      "08:00",
+      "20:30"
+     ]
+    ],
+    "sam": [],
+    "dim": [],
+    "source": "https://www.maison-michard.fr/la-maison-michard-bieres-whisky/l-usine",
+    "verifieLe": "2027-01-01"
+   }
+  ]
  }
 ]

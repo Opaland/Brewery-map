@@ -14,7 +14,7 @@ d’accueil. La définition revient à Cédric (`docs/DECISIONS.md`).
 
 | | Fiches | Complètes | Sans source | À confirmer | Sans site | Sans adresse vérifiée | Sans téléphone | Sans horaires | Sans bières |
 |---|---|---|---|---|---|---|---|---|---|
-| **Total** | 992 | 196 (20 %) | 41 | 312 | 268 | 331 | 375 | 570 | 450 |
+| **Total** | 994 | 197 (20 %) | 41 | 312 | 268 | 331 | 375 | 570 | 451 |
 | 01 · Ain | 14 | 0 (0 %) | 5 | 8 | 9 | 12 | 10 | 12 | 10 |
 | 02 · Aisne | 3 | 0 (0 %) | 0 | 0 | 0 | 1 | 0 | 1 | 1 |
 | 03 · Allier | 4 | 4 (100 %) | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -101,7 +101,7 @@ d’accueil. La définition revient à Cédric (`docs/DECISIONS.md`).
 | 84 · Vaucluse | 21 | 4 (19 %) | 0 | 10 | 8 | 8 | 12 | 14 | 16 |
 | 85 · Vendée | 17 | 6 (35 %) | 0 | 2 | 6 | 5 | 5 | 8 | 7 |
 | 86 · Vienne | 4 | 0 (0 %) | 0 | 1 | 1 | 1 | 1 | 4 | 1 |
-| 87 · Haute-Vienne | 5 | 0 (0 %) | 0 | 0 | 2 | 2 | 3 | 5 | 3 |
+| 87 · Haute-Vienne | 7 | 1 (14 %) | 0 | 0 | 2 | 2 | 3 | 5 | 4 |
 | 88 · Vosges | 10 | 4 (40 %) | 0 | 2 | 1 | 0 | 1 | 6 | 2 |
 | 89 · Yonne | 9 | 2 (22 %) | 0 | 4 | 1 | 2 | 1 | 4 | 3 |
 | 90 · Territoire de Belfort | 2 | 0 (0 %) | 0 | 1 | 2 | 1 | 1 | 2 | 1 |
