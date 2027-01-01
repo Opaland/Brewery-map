@@ -24006,12 +24006,12 @@
   "lon": 5.60182,
   "cat": 0,
   "conf": "",
-  "note": "Brasserie bio d’Orgelet, d’après l’office de tourisme du Jura, qui liste « Boutique » et « Dégustation » mais dit que toutes ses périodes d’ouverture sont passées : à confirmer, se renseigner avant de venir.",
+  "note": "Brasserie bio d’Orgelet, d’après l’office de tourisme du Jura, qui liste « Boutique » et « Dégustation » et donne une période d’ouverture du 1er décembre 2026 au 31 décembre 2027, ouvert de 16h à 19h : à confirmer, se renseigner avant de venir.",
   "addr": "10 chemin des Alamans, 39270 Orgelet",
   "src": "https://www.jura-tourism.com/?p=175229",
   "coordPrecision": "address",
   "beers": [],
-  "verifieLe": "2026-10-26",
+  "verifieLe": "2027-01-01",
   "osm": "node/12857497160"
  },
  {

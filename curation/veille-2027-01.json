@@ -1,0 +1,16 @@
+{
+  "lot": "veille-2027-01",
+  "propositions": [
+    {
+      "n": "Brasserie l’Origine du Monde",
+      "changements": {
+        "note": "Brasserie bio d’Orgelet, d’après l’office de tourisme du Jura, qui liste « Boutique » et « Dégustation » et donne une période d’ouverture du 1er décembre 2026 au 31 décembre 2027, ouvert de 16h à 19h : à confirmer, se renseigner avant de venir."
+      },
+      "verifieLe": "2027-01-01",
+      "sources": ["https://www.jura-tourism.com/?p=175229"],
+      "extrait": "Ouvert de 16h à 19h",
+      "choix": "La note actuelle disait que toutes les périodes d'ouverture étaient passées. Ni horaires structurés (la page ne dit pas si ces heures sont celles de l'accueil ou de la vente), ni catégorie, ni téléphone (portable lu sur l'office seulement)."
+    }
+  ],
+  "revues": ["Brasserie des Ursulines","Brasserie Stéphanoise","La Canaille","La Piautre","Brasserie La Cibulle","Brasserie Bizarre","Mage Malte","Brasserie La Bestiole","Brasserie Mortania","L'Éco-Pain","Brasserie Popihn","Brasserie des Trois Épis","Brasserie l’Origine du Monde","Brasserie La Cascade","Brasserie La Nocturne","La Jurassique","Brasserie Plume Jurassienne","Brasserie 1551","Brasserie Les Petites Bulles","Brasserie Chante Grenouille"]
+}
