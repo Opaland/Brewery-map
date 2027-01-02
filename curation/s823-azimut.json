@@ -1,0 +1,68 @@
+{
+ "lot": "s823-azimut",
+ "propositions": [
+  {
+   "n": "Azimut Brasserie",
+   "changements": {
+    "beers": [
+     {
+      "type": "autre",
+      "libelle": "Zero Zero",
+      "url": "https://www.azimutbrasserie.com/shop"
+     },
+     {
+      "type": "blanche",
+      "libelle": "Blanche Lime Basilic",
+      "url": "https://www.azimutbrasserie.com/shop"
+     },
+     {
+      "type": "lager",
+      "libelle": "Premium Pils",
+      "url": "https://www.azimutbrasserie.com/shop"
+     },
+     {
+      "type": "autre",
+      "libelle": "Triple Mesure",
+      "url": "https://www.azimutbrasserie.com/shop"
+     },
+     {
+      "type": "autre",
+      "libelle": "Session Atlantique",
+      "url": "https://www.azimutbrasserie.com/shop"
+     },
+     {
+      "type": "ipa",
+      "libelle": "Easy NEIPA",
+      "url": "https://www.azimutbrasserie.com/shop"
+     },
+     {
+      "type": "ipa",
+      "libelle": "American IPA",
+      "url": "https://www.azimutbrasserie.com/shop"
+     },
+     {
+      "type": "autre",
+      "libelle": "Fruits Rouges",
+      "url": "https://www.azimutbrasserie.com/shop"
+     },
+     {
+      "type": "ambree",
+      "libelle": "Sarrasin Ambrée",
+      "url": "https://www.azimutbrasserie.com/shop"
+     },
+     {
+      "type": "stout",
+      "libelle": "Choco Stout",
+      "url": "https://www.azimutbrasserie.com/shop"
+     }
+    ]
+   },
+   "verifieLe": "2027-01-02",
+   "sources": [
+    "https://www.azimutbrasserie.com/shop"
+   ],
+   "extrait": "GAMME PERMANENTE",
+   "choix": "Revue de code : « sans alcool » n'était tiré que du nom « Zero Zero » ; la boutique ne le dit pas."
+  }
+ ]
+}

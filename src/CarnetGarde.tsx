@@ -375,7 +375,8 @@ export function CarnetGarde({
             {t(PHRASE_DU_RETOUR)}
           </p>
           {/* D'où repartir sans conduire (S819) : le fichier des arrêts n'est
-              demandé que carnet à l'écran, jamais au premier chargement. */}
+              demandé que carnet à l'écran. Sur ordinateur il l'est d'emblée : une
+              tournée posée s'y voit dès l'ouverture. */}
           {montre && (
             <LimiteDeChargement secours={null}>
               <Suspense>

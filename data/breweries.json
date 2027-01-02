@@ -53654,7 +53654,7 @@
   "coordPrecision": "address",
   "beers": [
    {
-    "type": "sans-alcool",
+    "type": "autre",
     "libelle": "Zero Zero",
     "url": "https://www.azimutbrasserie.com/shop"
    },
