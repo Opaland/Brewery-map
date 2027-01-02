@@ -53654,59 +53654,54 @@
   "coordPrecision": "address",
   "beers": [
    {
-    "type": "ipa",
-    "libelle": "American IPA",
-    "url": "https://untappd.com/AzimutBrasserie/beer"
+    "type": "sans-alcool",
+    "libelle": "Zero Zero",
+    "url": "https://www.azimutbrasserie.com/shop"
+   },
+   {
+    "type": "blanche",
+    "libelle": "Blanche Lime Basilic",
+    "url": "https://www.azimutbrasserie.com/shop"
+   },
+   {
+    "type": "lager",
+    "libelle": "Premium Pils",
+    "url": "https://www.azimutbrasserie.com/shop"
+   },
+   {
+    "type": "autre",
+    "libelle": "Triple Mesure",
+    "url": "https://www.azimutbrasserie.com/shop"
+   },
+   {
+    "type": "autre",
+    "libelle": "Session Atlantique",
+    "url": "https://www.azimutbrasserie.com/shop"
    },
    {
     "type": "ipa",
     "libelle": "Easy NEIPA",
-    "url": "https://untappd.com/AzimutBrasserie/beer"
+    "url": "https://www.azimutbrasserie.com/shop"
    },
    {
     "type": "ipa",
-    "libelle": "Black NEIPA",
-    "url": "https://untappd.com/AzimutBrasserie/beer"
-   },
-   {
-    "type": "ipa",
-    "libelle": "New Zealand DDH IPA",
-    "url": "https://untappd.com/AzimutBrasserie/beer"
-   },
-   {
-    "type": "ipa",
-    "libelle": "Vanilla Milkshake IPA",
-    "url": "https://untappd.com/AzimutBrasserie/beer"
+    "libelle": "American IPA",
+    "url": "https://www.azimutbrasserie.com/shop"
    },
    {
     "type": "autre",
-    "libelle": "Hoppy Blonde",
-    "url": "https://untappd.com/AzimutBrasserie/beer"
-   },
-   {
-    "type": "blanche",
-    "libelle": "Double Blanche Lime & Basilic",
-    "url": "https://untappd.com/AzimutBrasserie/beer"
-   },
-   {
-    "type": "sour",
-    "libelle": "Sour Ale Ananas & Gingembre",
-    "url": "https://untappd.com/AzimutBrasserie/beer"
-   },
-   {
-    "type": "sour",
-    "libelle": "Red Smoothie Sour Ale",
-    "url": "https://untappd.com/AzimutBrasserie/beer"
-   },
-   {
-    "type": "lager",
-    "libelle": "Cryo Simcoe India Pils",
-    "url": "https://untappd.com/AzimutBrasserie/beer"
+    "libelle": "Fruits Rouges",
+    "url": "https://www.azimutbrasserie.com/shop"
    },
    {
     "type": "ambree",
     "libelle": "Sarrasin Ambrée",
-    "url": "https://untappd.com/AzimutBrasserie/beer"
+    "url": "https://www.azimutbrasserie.com/shop"
+   },
+   {
+    "type": "stout",
+    "libelle": "Choco Stout",
+    "url": "https://www.azimutbrasserie.com/shop"
    }
   ],
   "verifieLe": "2027-01-02",

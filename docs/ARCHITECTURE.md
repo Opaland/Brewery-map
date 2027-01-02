@@ -16,6 +16,7 @@ réglages vivent dans le navigateur.
 | Source | Fichier | Qui l'écrit | Validation |
 |---|---|---|---|
 | Fiches vérifiées | `data/breweries.json` | Cédric, ou ses règles du 18/10 et du 21/10 (`AGENTS.md` §0) ; les agents proposent dans `curation/` | `src/core/schema.ts` (Zod), **dans le build** (`build/valider-donnees.ts`) : un fichier invalide ne se publie pas |
+| Événements (S417) | `data/evenements.json` | la règle du 21/10 ; la page lue et ses mots dans `curation/*-evenements.json` | `validerDonneesEvenements`, au build ; la garde de `data/` |
 | Brasseries OpenStreetMap | `src/donnees-osm/brasseries-osm.json` (ODbL) | `outils/osm-france.ts` (Overpass, filtres, pays vérifié) | `validerDonneesOsm`, au build |
 | Communes de France | `public/communes-france.json`, `public/communes/` | `outils/communes.ts` (INSEE via Etalab, points Wikidata) | au build |
 
@@ -29,7 +30,9 @@ confirmer ».
 dans git, empreinte fixée), auquel on rejoue les accords écrits de Cédric
 (`curation/accords/`). `outils/garde-donnees.ts` le vérifie en CI à chaque
 envoi sur une PR et sur `main` ; `.github/CODEOWNERS` désigne Cédric pour `data/` et les
-accords, sans imposer sa revue (sa décision du 31/10, #209).
+accords, sans imposer sa revue (sa décision du 31/10, #209). La même garde
+refuse un événement qui n'est pas dans un lot `curation/*-evenements.json`
+avec les mots lus (S417).
 
 ## 3. Le code
 

@@ -16,7 +16,7 @@ describe('les bières de la fiche', () => {
     expect(rendu(base)).toBe('')
   })
 
-  it('page produit, fiche d’annuaire, ou « non référencé » — dans cet ordre', () => {
+  it('page produit, fiche d’annuaire, ou « pas de page à lier » — dans cet ordre', () => {
     const html = rendu({
       ...base,
       directoryUrl: 'https://annuaire.example/caribrew',
@@ -33,9 +33,9 @@ describe('les bières de la fiche', () => {
     expect(html).toContain(' — très houblonnée, souvent amère')
   })
 
-  it('sans annuaire, une bière sans page dit « non référencé »', () => {
+  it('sans annuaire, une bière sans page dit « pas de page à lier »', () => {
     const html = rendu({ ...base, beers: [{ type: 'stout' }] })
-    expect(html).toContain('Stout <span class="fiche-aide-inline">(non référencé)</span>')
+    expect(html).toContain('Stout <span class="fiche-aide-inline">(pas de page à lier)</span>')
     // Une piste pour la trouver ailleurs (S295, Karim).
     expect(html).toContain('Chercher ses bières sur Untappd')
     expect(html.match(/href=/g)).toHaveLength(1)
@@ -62,6 +62,35 @@ describe('les bières de la fiche', () => {
     expect(html).not.toContain('page des bières de la brasserie')
   })
 
+  it('S818 : une page Untappd partagée par toutes est nommée, annuaire tenu par ses utilisateurs (#670)', () => {
+    const page = 'https://untappd.com/AzimutBrasserie/beer'
+    const b = { ...base, beers: [{ type: 'ipa', url: page }, { type: 'blonde', url: page }] } as Brasserie
+    const html = rendu(b)
+    expect(html).toContain('Les bières de la brasserie sur Untappd, un annuaire tenu par ses utilisateurs')
+    expect(html).not.toContain('La page des bières de la brasserie')
+    poserAnglais(EN)
+    choisirLangue('en')
+    try {
+      expect(rendu(b)).toContain('The brewery’s beers on Untappd, a directory kept by its users')
+    } finally {
+      choisirLangue('fr')
+    }
+  })
+
+  it('S818 : partagée par une partie des bières, ou sous une seule, la page Untappd de la brasserie est nommée', () => {
+    const mention = '(page Untappd de la brasserie, un annuaire tenu par ses utilisateurs, pas de cette seule bière)'
+    const page = 'https://untappd.com/w/brasserie-x/66640/beer'
+    expect(rendu({ ...base, beers: [{ type: 'ipa', url: page }, { type: 'blonde', url: page }, { type: 'stout' }] })).toContain(mention)
+    expect(rendu({ ...base, beers: [{ type: 'ipa', url: 'https://untappd.com/Paname-Brewing-Company' }] })).toContain(
+      'Les bières de la brasserie sur Untappd',
+    )
+  })
+
+  it('S818 : la page d’une bière sur Untappd reste la sienne, sans mention', () => {
+    const html = rendu({ ...base, beers: [{ type: 'ipa', url: 'https://untappd.com/b/brasserie-x-la-une/5612270' }] })
+    expect(html).toContain('>IPA<span class="lecteur-seul">')
+  })
+
   it('S572 : un nom qui dit le style ne le répète pas, sa glose reste (Karim)', () => {
     const html = rendu({ ...base, beers: [{ type: 'blonde', libelle: 'La BLONDE' }, { type: 'ipa', libelle: 'La Blanche Neige' }] })
     expect(html).not.toContain('La BLONDE · ')
@@ -78,10 +107,10 @@ describe('les bières de la fiche', () => {
       ],
     })
     expect(html).toContain(
-      'Cluny 4 · Blonde <span class="fiche-aide-inline">(non référencé)</span>',
+      'Cluny 4 · Blonde <span class="fiche-aide-inline">(pas de page à lier)</span>',
     )
     expect(html).toContain(' — claire et légère')
-    expect(html).toContain('Baye (rouge) <span class="fiche-aide-inline">(non référencé)</span>')
+    expect(html).toContain('Baye (rouge) <span class="fiche-aide-inline">(pas de page à lier)</span>')
     expect(html).not.toContain('Baye (rouge) · ')
   })
 })

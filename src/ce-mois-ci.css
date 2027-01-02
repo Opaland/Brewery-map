@@ -1,0 +1,8 @@
+/* S417 : chargée avec la rubrique, hors de la feuille du premier écran. */
+.ce-mois-ci summary { font-weight: 600; min-height: 44px; line-height: 44px; }
+.ce-mois-ci ul { list-style: none; padding: 0; margin: var(--espace-4) 0; }
+.ce-mois-ci li { display: flex; flex-direction: column; align-items: flex-start; gap: var(--espace-2); margin-bottom: var(--espace-6); overflow-wrap: anywhere; }
+.ce-mois-ci a { display: inline-block; min-height: 44px; line-height: 44px; }
+
+/* 44 px hors de la carte (WCAG 2.5.5). */
+.ce-mois-ci button { min-height: 44px; }

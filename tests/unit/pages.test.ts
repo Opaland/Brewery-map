@@ -116,7 +116,7 @@ describe('page d’une brasserie (CA3 à CA6)', () => {
     expect(html).toContain('Fermée en janvier.')
     expect(html).toContain('La source les donne jusqu’au 31 décembre 2026.')
     expect(html).toContain('>La Dorée (Blonde)</a>')
-    expect(html).toContain('<li>IPA <span class="aide">(non référencé)</span></li>')
+    expect(html).toContain('<li>IPA <span class="aide">(pas de page à lier)</span></li>')
   })
 
   it('S578 CA4 : une fermeture datée dit son année', () => {

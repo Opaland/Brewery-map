@@ -1,0 +1,126 @@
+{
+  "lecture": "Pages lues le 2 janvier 2027 par curl, sans User-Agent de navigateur (S417). Règle du 21/10, décision du 04/12.",
+  "evenements": [
+    {
+      "id": "2027-01-fete-des-bieres-bretonnes",
+      "titre": "Fête des bières bretonnes",
+      "du": "2027-01-15",
+      "au": "2027-01-17",
+      "lieu": "Salle Hermine, Landrévarzec (29)",
+      "source": "https://www.fetedesbieresbretonnes.com/",
+      "verifieLe": "2027-01-02",
+      "extraits": [
+        "Week end du 15, 16 et 17 Janvier 2027",
+        "Salle Hermine",
+        "Landrévarzec (29)"
+      ]
+    },
+    {
+      "id": "2027-01-festival-bieres-chatillon",
+      "titre": "Festival des Bières Artisanales de Châtillon",
+      "du": "2027-01-29",
+      "au": "2027-01-31",
+      "lieu": "Espace Maison Blanche, Châtillon",
+      "source": "https://www.festival-bieres-artisanales.com/",
+      "verifieLe": "2027-01-02",
+      "extraits": [
+        "29 · 30 · 31 janvier 2027",
+        "Espace Maison Blanche · Châtillon · Entrée libre"
+      ]
+    },
+    {
+      "id": "2027-03-saint-malo-craft-beer-expo",
+      "titre": "Saint-Malo Craft Beer Expo",
+      "du": "2027-03-19",
+      "au": "2027-03-21",
+      "lieu": "Quai Saint-Malo, Saint-Malo",
+      "precision": "Vendredi 19 mars de 9 h 30 à 18 h : réservé aux professionnels.",
+      "source": "https://www.saintmalocraftbeerexpo.com/",
+      "verifieLe": "2027-01-02",
+      "extraits": [
+        "19-20-21 mars 2027 - Saint-Malo",
+        "se tient chaque année au Quai Saint-Malo",
+        "Vendredi 19 mars de 9h30 à 18h",
+        "Pour les professionnels"
+      ]
+    },
+    {
+      "id": "2027-04-fete-des-bieres-nancy",
+      "titre": "Fête des Bières Nancy",
+      "du": "2027-04-02",
+      "au": "2027-04-03",
+      "lieu": "Parc Expo de Nancy, 12 route de Mirecourt, Vandœuvre-lès-Nancy",
+      "source": "https://fetedesbieres.com/",
+      "verifieLe": "2027-01-02",
+      "extraits": [
+        "RDV : 2 & 3 AVRIL 2027",
+        "Parc Expo de Nancy • 12 route de Mirecourt",
+        "54500 Vandœuvre-lès-Nancy"
+      ]
+    },
+    {
+      "id": "2027-04-portes-ouvertes-brasserie-de-chandres",
+      "titre": "Portes ouvertes annuelles de la Brasserie de Chandres",
+      "du": "2027-04-03",
+      "au": "2027-04-04",
+      "lieu": "3 rue Parmentier, Sours",
+      "fiche": "28-sours-brasserie-de-chandres-l-eurelienne",
+      "source": "https://leurelienne.fr/visite-brasserie/",
+      "verifieLe": "2027-01-02",
+      "extraits": [
+        "PORTES OUVERTES ANNUELLES DE LA BRASSERIE : RDV les 03-04 avril 2027 !",
+        "Brasserie de Chandres",
+        "3, rue Parmentier, 28630 Sours"
+      ]
+    },
+    {
+      "id": "2027-04-festival-blib-bordeaux",
+      "titre": "Festival BLIB, Bordeaux",
+      "du": "2027-04-12",
+      "au": "2027-04-18",
+      "lieu": "Lieux partenaires à Bordeaux, puis Les Vivres de l’Art, 4 rue Achard, les 17 et 18 avril",
+      "source": "https://festivalbieresbordeaux.fr/",
+      "verifieLe": "2027-01-02",
+      "extraits": [
+        "12 au 18 avril 2027",
+        "samedi 17 & dimanche 18 avril Le Grand Final aux Vivres de l’Art",
+        "4 rue Achard, 33300 Bordeaux"
+      ]
+    },
+    {
+      "id": "2027-05-aix-biere-festival",
+      "titre": "Aix Bière Festival",
+      "du": "2027-05-27",
+      "au": "2027-05-29",
+      "lieu": "6MIC, 160 rue Pascal Duverger, Aix-en-Provence",
+      "source": "https://aixbierefestival.fr/",
+      "verifieLe": "2027-01-02",
+      "extraits": [
+        "DU 27 AU 29 MAI 2027",
+        "160 rue Pascal Duverger, 13090 Aix-en-Provence"
+      ]
+    }
+  ],
+  "ecartes": [
+    {
+      "titre": "Salon de la bière artisanale, Salaise-sur-Sanne, 7 février 2027",
+      "source": "https://mairie-salaise-sur-sanne.com/evenement/salon-de-la-biere/",
+      "raison": "Lu sur la page de la mairie seulement, pas sur celle de l’association organisatrice."
+    },
+    {
+      "titre": "Planète Bière, Lyon (21 au 25 janvier) et Marseille (14 au 16 février)",
+      "source": "https://www.planete-biere.com/",
+      "raison": "Salons réservés aux professionnels."
+    },
+    {
+      "titre": "Bières à Troyes, 5 et 6 juin 2027",
+      "source": "https://bieresatroyes.fr/",
+      "raison": "La page donne les dates, pas le lieu."
+    },
+    {
+      "titre": "Berry Bière Festival 2027",
+      "source": "https://www.festivalenfrance.com/festival/berry-biere-festival",
+      "raison": "Vu dans un annuaire seulement, aucune page de l’organisateur trouvée."
+    }
+  ]
+}

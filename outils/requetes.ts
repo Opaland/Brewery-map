@@ -11,6 +11,9 @@ export const AGENT = 'MousseDePoche/1.0 (https://github.com/Opaland/Brewery-map)
 /** Celui de la découverte (Nominatim) : un autre nom, laissé tel quel (S776). */
 export const AGENT_CURATION = 'MousseDePoche-curation/1.0 (https://github.com/Opaland/Brewery-map)'
 
+/** Celui de la lecture des notes OSM (S820) : le projet et sa version, sans adresse ni nom. */
+export const AGENT_NOTES = 'MousseDePoche-veille/1.0'
+
 /** Les requêtes envoyées, par hôte. */
 export const COMPTE = new Map<string, number>()
 

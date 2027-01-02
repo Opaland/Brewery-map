@@ -4,7 +4,7 @@ import react from '@vitejs/plugin-react'
 import { politiqueDeSecurite } from './build/csp.ts'
 import { prechargerCoucheOsm } from './build/precharger.ts'
 import { precacheServiceWorker } from './build/precache-sw.ts'
-import { validerDonnees, validerDonneesOsm } from './build/valider-donnees.ts'
+import { validerDonnees, validerDonneesEvenements, validerDonneesOsm } from './build/valider-donnees.ts'
 import { themeAuChoixPlugin } from './build/theme.ts'
 import { viderDist } from './build/vider-dist.ts'
 import { decouperDonnees } from './build/decouper-donnees.ts'
@@ -22,7 +22,7 @@ export default defineConfig({
   base: './',
   // Un port par arbre de travail (S789), et jamais celui d'à côté s'il est pris (S302).
   preview: { port: PORT_LOCAL, strictPort: true },
-  plugins: [viderDist(), themeAuChoixPlugin(), react(), validerDonnees(), decouperDonnees(), validerDonneesOsm(), precacheServiceWorker(), politiqueDeSecurite(), prechargerCoucheOsm(), motDuMois(), pagesParDepartement(), pagesStatiques(), policesDesPages(), sansCle()],
+  plugins: [viderDist(), themeAuChoixPlugin(), react(), validerDonnees(), decouperDonnees(), validerDonneesOsm(), validerDonneesEvenements(), precacheServiceWorker(), politiqueDeSecurite(), prechargerCoucheOsm(), motDuMois(), pagesParDepartement(), pagesStatiques(), policesDesPages(), sansCle()],
   test: {
     // S236 : l'étage « composants » (jsdom, choisi par fichier).
     // Les deux extensions partout : un test `.ts` posé parmi les composants ne tournait pas, sans rien dire (S504).

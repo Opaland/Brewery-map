@@ -91,6 +91,8 @@ import { rechargerLaPage } from './recharger'
 // L'affichette et son QR (S38) : chargés au premier clic, hors du chemin
 // d'ouverture (revue adverse S38 : ~57 ko de source dans le paquet principal).
 const AffichetteDifferee = lazy(() => import('./Affichette'))
+// « Ce mois-ci » (S417) : avec ses événements, après le premier écran.
+const CeMoisCi = lazy(() => import('./CeMoisCi'))
 // L'écran « Mon carnet » (S721) : hors du premier écran, demandé dès l'ouverture
 // pour que la barre du bas le trouve prêt. Demandé par `lazy` au premier rendu
 // et par l'effet d'ouverture : un seul `import()`. Avec deux, WebKit demandait
@@ -2290,6 +2292,12 @@ export function App({
             </label>
           ))}
         </Groupe>
+        {/* « Ce mois-ci » (S417) : absente sans événement, comme sans connexion. */}
+        <LimiteDeChargement secours={null}>
+          <Suspense fallback={null}>
+            <CeMoisCi />
+          </Suspense>
+        </LimiteDeChargement>
         {/* « Quoi de neuf ? » (S44) : l'application, et les fiches. */}
         <details className="quoi-de-neuf" data-testid="quoi-de-neuf">
           <summary>{t('Quoi de neuf ?')}</summary>

@@ -218,3 +218,24 @@ n'a que ce bloc compte toujours comme sans horaires.
   notes ni avis.
 - Absent : la fiche le dit une fois, en tête, avec le reste de ce qui
   manque (« Pas encore connus : son adresse, son téléphone… », S308).
+
+## Les événements (`data/evenements.json`, S417)
+
+Portes ouvertes et fêtes de la bière, montrées sous « Ce mois-ci ». Schéma :
+`src/core/evenements.ts` ; le build échoue sur une ligne invalide.
+
+| Champ | Sens |
+|---|---|
+| `id` | `AAAA-MM-nom`, unique ; nomme aussi le fichier `.ics` |
+| `titre`, `lieu` | les mots de la source |
+| `du`, `au` | premier et dernier jour, compris ; `au` absent : un seul jour |
+| `fiche` | facultatif : l'`id` de la brasserie qui l'organise (connue, non fermée) |
+| `source`, `verifieLe` | la page lue, et le jour |
+
+**Règle d'entrée** (règle du 21/10, décision du 04/12) : un événement à venir,
+ouvert au public, lu sur la page de l'organisateur ou de la brasserie (un
+annuaire ou la presse ne suffisent pas) ; les mots exacts de la date et du lieu
+vont dans `curation/<lot>-evenements.json` (`extraits`). Aucun nom de personne.
+Un site qui refuse la lecture n'est pas contourné. La garde de `data/` refuse
+un événement qui n'est pas, champ pour champ, dans un de ces lots. Un événement
+passé n'est plus affiché ; sa ligne peut être retirée.

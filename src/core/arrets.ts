@@ -117,6 +117,29 @@ export function arretsLesPlusProches(fiches: readonly Fiche[], arrets: Iterable<
   )
 }
 
+const SIGLES: ReadonlySet<string> = new Set(['BV', 'CAT', 'CC', 'CD', 'CFA', 'EHPAD', 'LR', 'MJC', 'PMA', 'RD', 'RN', 'SNCF', 'TAD', 'ZA', 'ZAC', 'ZI'])
+const PETITS_MOTS: ReadonlySet<string> = new Set(['à', 'au', 'aux', 'd', 'de', 'des', 'du', 'en', 'et', 'l', 'la', 'le', 'les', 'sous', 'sur'])
+
+/**
+ * Le nom d'arrêt tel qu'on l'affiche (S819, #666). Une règle de présentation
+ * (AGENTS.md §2) : les soulignés d'un code deviennent des espaces, et un nom
+ * sans aucune minuscule passe en casse de titre. Rien n'est ajouté, ni accent
+ * ni mot. Douteux, donc laissés : un mot seul de quatre lettres au plus (un
+ * sigle ?), les sigles connus, les numéros de route, une lettre isolée.
+ */
+export function nomLisible(source: string): string {
+  const nom = source.replace(/_+/g, ' ').replace(/\s+/g, ' ').trim()
+  if (/\p{Ll}/u.test(nom) || /^\p{L}{1,4}$/u.test(nom)) return nom
+  return nom.replace(/[\p{L}\p{M}\d]+/gu, (mot, rang: number) => {
+    // « RD900 », « D999 », « PMA1 » ; « DURBESSON1 » est un nom.
+    if (SIGLES.has(mot) || (/\d/.test(mot) && mot.replace(/\d/g, '').length <= 3)) return mot
+    const bas = mot.toLocaleLowerCase('fr')
+    // Un petit mot reste en minuscules au milieu d'un nom, pas après « - » ou « ( ».
+    if (PETITS_MOTS.has(bas) && /[\p{L}\d'’][ -]$/u.test(nom.slice(0, rang))) return bas
+    return mot.slice(0, 1) + bas.slice(1)
+  })
+}
+
 /**
  * Ce que la fiche peut dire. Rien si elle a bougé, été fermée ou replacée
  * ailleurs depuis le calcul : la distance gardée ne serait plus la sienne.
@@ -125,7 +148,7 @@ export function arretDeLaFiche(arrets: ArretsParFiche, fiche: Fiche): { nom: str
   const garde = Object.hasOwn(arrets, fiche.n) ? arrets[fiche.n] : undefined
   if (garde === undefined || !mesurable(fiche)) return undefined
   const [nom, metres, lat, lon] = garde
-  return lat === fiche.lat && lon === fiche.lon ? { nom, metres } : undefined
+  return lat === fiche.lat && lon === fiche.lon ? { nom: nomLisible(nom), metres } : undefined
 }
 
 /** « environ » : à la dizaine de mètres, au jugé (AGENTS.md §2, présentation), jamais « 0 m ». */

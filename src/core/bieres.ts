@@ -39,8 +39,9 @@ export const TYPES_BIERE = [
 /**
  * Le lien d'une bière, dans l'ordre du cahier des charges (§1.4) : la page
  * de la bière sur le site de la brasserie, sinon la fiche d'annuaire de la
- * brasserie, sinon rien — « non référencé ». Une page d'accueil où la
- * brasserie présente ses bières est dite comme telle (`estUnAccueil`, S572).
+ * brasserie, sinon rien — « pas de page à lier ». Une page d'accueil où la
+ * brasserie présente ses bières est dite comme telle (`estUnAccueil`, S572),
+ * et un lien untappd.com est nommé (S818, #670).
  */
 export function lienDeBiere(
   biere: Biere,
@@ -49,8 +50,12 @@ export function lienDeBiere(
   if (biere.url !== undefined) {
     // Partagée par plusieurs bières de la fiche, l'adresse est la page des
     // bières de la brasserie, pas celle de cette bière (S295, Karim). La page
-    // d'accueil non plus, même pour une seule bière (S788, #607).
-    const commune = estUnAccueil(biere.url) || brasserie.beers.filter((b) => b.url === biere.url).length > 1
+    // d'accueil non plus, même pour une seule bière (S788, #607), ni la page
+    // Untappd d'une brasserie : seules ses adresses `/b/…` sont des bières.
+    const commune =
+      estUnAccueil(biere.url) ||
+      (estUntappd(biere.url) && !new URL(biere.url).pathname.startsWith('/b/')) ||
+      brasserie.beers.filter((b) => b.url === biere.url).length > 1
     return { url: biere.url, nature: commune ? 'catalogue' : 'produit' }
   }
   if (brasserie.directoryUrl !== undefined) return { url: brasserie.directoryUrl, nature: 'annuaire' }
@@ -72,6 +77,7 @@ export function liensDesBieres(brasserie: Brasserie): { liens: LienDeBiere[]; ca
 
 /** Le texte du lien unique : où il mène vraiment (S572, Karim). */
 export function phraseDuCatalogue(url: string): string {
+  if (estUntappd(url)) return t('Les bières de la brasserie sur Untappd, un annuaire tenu par ses utilisateurs')
   return estUnAccueil(url) ? t('Le site de la brasserie, où elle présente ses bières') : t('La page des bières de la brasserie')
 }
 
@@ -80,9 +86,10 @@ export function phraseDuCatalogue(url: string): string {
  * il mène à la page de cette bière. Pour la fiche et sa page statique (S791).
  */
 export function mentionDuLien(lien: LienDeBiere): string {
-  if (lien === null) return t('(non référencé)')
+  if (lien === null) return t('(pas de page à lier)')
   if (lien.nature === 'annuaire') return t(' (page de la brasserie dans un annuaire, pas de cette bière)')
   if (lien.nature === 'produit') return ''
+  if (estUntappd(lien.url)) return t(' (page Untappd de la brasserie, un annuaire tenu par ses utilisateurs, pas de cette seule bière)')
   return estUnAccueil(lien.url)
     ? t(' (page d’accueil de la brasserie, pas de cette seule bière)')
     : t(' (page des bières de la brasserie, pas de cette seule bière)')
@@ -119,6 +126,11 @@ const REGLES_UNTAPPD: readonly (readonly [RegExp, TypeDeBiere])[] = [
 
 export function typeDuStyleUntappd(style: string): TypeDeBiere {
   return REGLES_UNTAPPD.find(([motif]) => motif.test(style))?.[1] ?? 'autre'
+}
+
+/** Untappd est un annuaire tenu par ses utilisateurs, pas le site de la brasserie (S818, #670). */
+function estUntappd(url: string): boolean {
+  return /^(www\.)?untappd\.com$/.test(new URL(url).hostname)
 }
 
 /** L'adresse est la page d'accueil d'un site, pas une page de bières (S572, Karim). */

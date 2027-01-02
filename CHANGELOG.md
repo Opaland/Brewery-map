@@ -21,6 +21,26 @@ Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/
 #### Nouveauté feature
 
 - S817 : six brasseries de plus en Gironde ; la carte passe à 1000 fiches.
+- S417 (#386) : les fêtes de la bière et les portes ouvertes du mois, avec « Ajouter à mon agenda ».
+- S819 (#666) : « Ma tournée » dit quelles étapes ont un arrêt de transport.
+
+#### Nouveauté bug
+
+- S818 (#670) : Untappd nommé comme un annuaire ; « pas de page à lier ».
+- S819 (#666) : noms d’arrêt plus lisibles.
+- S821 (#250) : les tuiles de la fiche ne bougent plus sous WebKit.
+- Azimut : les bières de la gamme publiée par la brasserie (#670, #672).
+
+### Moteur
+
+#### Nouveauté enabler
+
+- S820 (#382) : un outil lit les notes OpenStreetMap ; non branché sur la veille.
+
+#### Nouveauté technical enabler
+
+- Les annotations refusées par la nouvelle version du lint sont retirées (#669).
+- La routine rappelle de refaire les arrêts de transport (#666).
 
 ## 2027-01-01
 

@@ -17,17 +17,26 @@ export interface Release {
  * version, celle-ci descend en tête de `RELEASES`, sous `DERNIERE`.
  */
 export const DERNIERE: Release = {
-  version: '1.8.0',
-  date: '2027-01-01',
+  version: '1.9.0',
+  date: '2027-01-02',
   points: [
-    'Une fiche dit s’il y a un arrêt de transport à moins de 500 m.',
-    'La Brasserie Michard, à Limoges, entre : l’usine et le bar du centre-ville.',
-    'La Brasserie Motte Cordonnier, à Armentières, est replacée au bon endroit.',
+    'Les fêtes de la bière et les portes ouvertes du mois, à ajouter à votre agenda.',
+    'La carte passe à 1000 fiches, avec six brasseries de plus en Gironde.',
+    '« Ma tournée » dit quelles étapes ont un arrêt de transport à 500 m.',
   ],
 }
 
 export const RELEASES: readonly [Release, ...Release[]] = [
   DERNIERE,
+  {
+    version: '1.8.0',
+    date: '2027-01-01',
+    points: [
+      'Une fiche dit s’il y a un arrêt de transport à moins de 500 m.',
+      'La Brasserie Michard, à Limoges, entre : l’usine et le bar du centre-ville.',
+      'La Brasserie Motte Cordonnier, à Armentières, est replacée au bon endroit.',
+    ],
+  },
   {
     version: '1.7.3',
     date: '2026-12-31',

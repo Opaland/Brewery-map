@@ -34,7 +34,7 @@ describe('lienDeBiere', () => {
     })
   })
 
-  it('sinon, rien : « non référencé », jamais une page d’accueil inventée', () => {
+  it('sinon, rien : « pas de page à lier », jamais une page d’accueil inventée', () => {
     expect(lienDeBiere({ type: 'ipa' }, avecBieres('A', []))).toBeNull()
   })
 

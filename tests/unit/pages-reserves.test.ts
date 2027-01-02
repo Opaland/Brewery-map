@@ -93,8 +93,8 @@ it('S805 CA6 : ni téléphone ni site : la page le dit au lieu de renvoyer à la
 })
 
 describe('CA4 : les bières', () => {
-  it('sans page : « non référencé »', () => {
-    expect(texte(page({ beers: [{ type: 'ipa' }] }))).toContain('IPA (non référencé)')
+  it('sans page : « pas de page à lier »', () => {
+    expect(texte(page({ beers: [{ type: 'ipa' }] }))).toContain('IPA (pas de page à lier)')
   })
   it('une page d’accueil, une page partagée, un annuaire sont dits ; la page de la bière, sans mention', () => {
     const bieres = texte(page({
@@ -111,6 +111,12 @@ describe('CA4 : les bières', () => {
     expect(bieres).toContain('La Deux (Brune) (page des bières de la brasserie, pas de cette seule bière)')
     expect(bieres).toContain('La Quatre (IPA)La Cinq')
     expect(bieres).toContain('La Cinq (Sour) (page de la brasserie dans un annuaire, pas de cette bière)')
+  })
+  it('S818 : un lien untappd.com est nommé, jamais « la page des bières de la brasserie » (#670)', () => {
+    const url = 'https://untappd.com/AzimutBrasserie/beer'
+    const html = page({ beers: [{ type: 'blonde', url }, { type: 'ipa', url }] })
+    expect(html).toContain('>Les bières de la brasserie sur Untappd, un annuaire tenu par ses utilisateurs</a>')
+    expect(html).not.toContain('La page des bières de la brasserie')
   })
   it('toutes à la même adresse : un seul lien, dit pour ce qu’il est', () => {
     const url = 'https://www.exemple.fr/gamme'
@@ -181,7 +187,7 @@ describe('CA6 : page et fiche d’accord, sur toutes les fiches de data/', () =>
         expect(lue, b.n).toContain(inconnu)
         vus.entree++
       }
-      const mentions = /\((?:non référencé|page [^)]*bière)\)|La page des bières de la brasserie|Le site de la brasserie, où elle présente ses bières/g
+      const mentions = /\((?:pas de page à lier|page [^)]*bière)\)|La page des bières de la brasserie|Les bières de la brasserie sur Untappd|Le site de la brasserie, où elle présente ses bières/g
       const deLaFiche = texte(rendu(Bieres, b)).match(mentions) ?? []
       const debut = lue.indexOf('Bières')
       expect((debut < 0 ? '' : lue).match(mentions) ?? [], b.n).toEqual(deLaFiche)

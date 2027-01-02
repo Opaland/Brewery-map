@@ -1,7 +1,8 @@
 import { ouvrirAide } from './ouvrirAide'
 import { t } from './i18n'
 import { LienExterne } from './LienExterne'
-import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import { LimiteDeChargement } from './LimiteDeChargement'
+import { lazy, Suspense, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { flushSync } from 'react-dom'
 import { PHRASE_DU_RETOUR } from './core/itineraire'
 import type { Point } from './core/distance'
@@ -13,6 +14,8 @@ import { libelleVerification } from './core/fiche'
 import type { Preferences } from './core/preferences'
 import type { Brasserie } from './core/schema'
 import { ETAPES_MAX, etapesAVerifier, preparerTournee } from './core/tournee'
+
+const ArretsDeTournee = lazy(() => import('./ArretProche').then((m) => ({ default: m.ArretsDeTournee })))
 
 /** Seuil de présentation (AGENTS.md §2) : plus long qu'un double toucher (300 ms au plus sur Android), trop court pour gêner. */
 const DELAI_AVANT_OUI_MS = 700
@@ -371,6 +374,15 @@ export function CarnetGarde({
           <p className="champ-aide" data-testid="tournee-retour">
             {t(PHRASE_DU_RETOUR)}
           </p>
+          {/* D'où repartir sans conduire (S819) : le fichier des arrêts n'est
+              demandé que carnet à l'écran, jamais au premier chargement. */}
+          {montre && (
+            <LimiteDeChargement secours={null}>
+              <Suspense>
+                <ArretsDeTournee etapes={tournee.fiches} />
+              </Suspense>
+            </LimiteDeChargement>
+          )}
           {/* Le lien envoie des lieux que la carte n'a pas situés : le dire avant lui (S508, Hugo). */}
           {aVerifier.length > 0 && (
             <p className="champ-aide" data-testid="tournee-a-verifier">
