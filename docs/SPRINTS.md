@@ -4220,5 +4220,5 @@ Pages des fiches réunies redirigées, extraits visite et cuisine relus chaque m
 
 ## S817 — La Gironde relancée, et la 1000e fiche *(2/01, routine « Département du jour »)*
 
-Lot 33-r2 : six brasseries (Cabestan, Mira, Azimut, Les 3 Tertres, Mad Occ’, Tribu Zytha), dont trois « À confirmer ». Y’a une sorcière dans ma bière n’entre pas : fermeture annoncée à l’automne 2026. La persona Cédric a fait réécrire trois notes, qui citaient des pages absentes de leurs sources. 1000 fiches.
+Lot 33-r2 : six brasseries (Cabestan, Mira, Azimut, Les 3 Tertres, Mad Occ’, Tribu Zytha), dont quatre « À confirmer ». Y’a une sorcière dans ma bière n’entre pas : fermeture annoncée à l’automne 2026. La persona Cédric a fait réécrire quatre notes avant l’application (deux citaient des pages absentes de leurs sources) ; la persona « brasserie » en a fait reprendre deux, et un nom de bière. 1000 fiches.
 
