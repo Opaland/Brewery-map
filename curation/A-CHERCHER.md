@@ -14,7 +14,7 @@ d’accueil. La définition revient à Cédric (`docs/DECISIONS.md`).
 
 | | Fiches | Complètes | Sans source | À confirmer | Sans site | Sans adresse vérifiée | Sans téléphone | Sans horaires | Sans bières |
 |---|---|---|---|---|---|---|---|---|---|
-| **Total** | 994 | 197 (20 %) | 41 | 312 | 268 | 332 | 375 | 570 | 451 |
+| **Total** | 1000 | 197 (20 %) | 41 | 316 | 270 | 332 | 379 | 576 | 452 |
 | 01 · Ain | 14 | 0 (0 %) | 5 | 8 | 9 | 12 | 10 | 12 | 10 |
 | 02 · Aisne | 3 | 0 (0 %) | 0 | 0 | 0 | 1 | 0 | 1 | 1 |
 | 03 · Allier | 4 | 4 (100 %) | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -48,7 +48,7 @@ d’accueil. La définition revient à Cédric (`docs/DECISIONS.md`).
 | 30 · Gard | 14 | 6 (43 %) | 0 | 2 | 1 | 5 | 1 | 5 | 5 |
 | 31 · Haute-Garonne | 14 | 4 (29 %) | 0 | 5 | 3 | 7 | 7 | 9 | 5 |
 | 32 · Gers | 3 | 0 (0 %) | 0 | 0 | 1 | 1 | 1 | 2 | 1 |
-| 33 · Gironde | 16 | 5 (31 %) | 0 | 5 | 0 | 2 | 1 | 9 | 6 |
+| 33 · Gironde | 22 | 5 (23 %) | 0 | 9 | 2 | 2 | 5 | 15 | 7 |
 | 34 · Hérault | 24 | 3 (13 %) | 0 | 5 | 5 | 5 | 9 | 16 | 9 |
 | 35 · Ille-et-Vilaine | 17 | 4 (24 %) | 0 | 8 | 5 | 8 | 6 | 10 | 6 |
 | 36 · Indre | 2 | 1 (50 %) | 0 | 0 | 0 | 1 | 1 | 1 | 1 |
@@ -113,7 +113,7 @@ d’accueil. La définition revient à Cédric (`docs/DECISIONS.md`).
 
 ## Les « À confirmer » à chercher
 
-312 fiches, par département, puis par ce qui manque en premier. Chacune manque de ce qu’on peut y faire ; la ligne dit le reste.
+316 fiches, par département, puis par ce qui manque en premier. Chacune manque de ce qu’on peut y faire ; la ligne dit le reste.
 
 ### 01 · Ain
 
@@ -292,8 +292,12 @@ d’accueil. La définition revient à Cédric (`docs/DECISIONS.md`).
 
 ### 33 · Gironde
 
+- Tribu Zytha (Asques) : sans site, sans téléphone, sans horaires
 - Brasserie Garona (Saint-Médard-en-Jalles) : sans adresse vérifiée, sans horaires, sans bières
+- Brasserie Mira (La Teste-de-Buch) : sans téléphone, sans horaires
 - La Plagiste (Vensac) : sans téléphone, sans horaires, sans bières
+- Azimut Brasserie (Bordeaux) : sans horaires
+- Brasserie Distillerie du Cabestan (Sainte-Croix-du-Mont) : sans horaires
 - Brasserie Lalune (Bordeaux) : sans horaires
 - Ici On Brasse (Auriolles) : sans horaires
 - Laca Boiates (La Teste-de-Buch) : sans horaires, sans bières

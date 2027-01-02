@@ -14,6 +14,14 @@ Demande de Cédric du 26/12 : quatre rubriques, et l'application à part du mote
 
 Une rubrique vide ne s'écrit pas. L'historique d'avant le 26/12 est dans `docs/SPRINTS.md`.
 
+## 2027-01-02
+
+### Application
+
+#### Nouveauté feature
+
+- S817 : six brasseries de plus en Gironde ; la carte passe à 1000 fiches.
+
 ## 2027-01-01
 
 ### Application

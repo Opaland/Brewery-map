@@ -1,0 +1,121 @@
+[
+ [
+  {
+   "cle": "sirene:878086388",
+   "enseigne": "Y'A UNE SORCIERE DANS MA BIERE",
+   "dep": "33",
+   "communes": [
+    "BARIE",
+    "LA REOLE"
+   ],
+   "adresses": [
+    "10 PIGNOT NORD 33190 BARIE",
+    "92 RUE ARMAND CADUC 33190 LA REOLE"
+   ],
+   "osm": [
+    "node/11104119702"
+   ],
+   "site": "https://fairemescourses.fr/la-reole/y-a-une-sorciere-dans-ma-biere-microbrasserie",
+   "statut": "nouveau"
+  },
+  {
+   "cle": "sirene:821152444",
+   "enseigne": "AZIMUT BRASSERIE",
+   "dep": "33",
+   "communes": [
+    "BORDEAUX"
+   ],
+   "adresses": [
+    "5 AVENUE DU DOCTEUR SCHINAZI 33300 BORDEAUX"
+   ],
+   "osm": [],
+   "statut": "nouveau"
+  },
+  {
+   "cle": "sirene:830900650",
+   "enseigne": "MAD OCC'",
+   "dep": "33",
+   "communes": [
+    "MACAU"
+   ],
+   "adresses": [
+    "30 AVENUE DE LA GARE 33460 MACAU"
+   ],
+   "osm": [],
+   "statut": "nouveau"
+  },
+  {
+   "cle": "sirene:814010641",
+   "enseigne": "BRASSERIE DISTILLERIE DU CABESTAN",
+   "dep": "33",
+   "communes": [
+    "SAINTE-CROIX-DU-MONT"
+   ],
+   "adresses": [
+    "9 MOUNET SUD 33410 SAINTE-CROIX-DU-MONT"
+   ],
+   "osm": [],
+   "statut": "nouveau"
+  },
+  {
+   "cle": "sirene:822102794",
+   "enseigne": "LA 3 TERTRES BRASSERIE ARTISANALE",
+   "dep": "33",
+   "communes": [
+    "FRONSAC"
+   ],
+   "adresses": [
+    "3 CHEMIN DE RICHELIEU 33126 FRONSAC"
+   ],
+   "osm": [],
+   "statut": "nouveau"
+  }
+ ],
+ [
+  {
+   "cle": "sirene:819497942",
+   "enseigne": "BRASSERIE MIRA",
+   "dep": "33",
+   "communes": [
+    "LA TESTE-DE-BUCH"
+   ],
+   "adresses": [
+    "370 AVENUE VULCAIN 33260 LA TESTE-DE-BUCH"
+   ],
+   "osm": [
+    "way/623724742"
+   ],
+   "site": "https://brasseriemira.fr/pub",
+   "statut": "nouveau"
+  },
+  {
+   "cle": "sirene:839008786",
+   "enseigne": "TRIBU ZYTHA",
+   "dep": "33",
+   "communes": [
+    "ASQUES"
+   ],
+   "adresses": [
+    "6 RUE DE L''ECOLE 33240 ASQUES"
+   ],
+   "osm": [],
+   "statut": "nouveau"
+  },
+  {
+   "cle": "node/7282082685",
+   "enseigne": "Azimut",
+   "dep": "33",
+   "communes": [
+    "Lormont"
+   ],
+   "adresses": [
+    "5 Avenue du Docteur Schinazi, 33000"
+   ],
+   "osm": [
+    "node/7282082685"
+   ],
+   "site": "https://www.azimutbrasserie.com/",
+   "statut": "nouveau"
+  }
+ ]
+]

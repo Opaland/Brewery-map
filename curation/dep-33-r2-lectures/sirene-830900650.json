@@ -1,0 +1,67 @@
+{
+ "candidat": "sirene:830900650",
+ "ajout": {
+  "fiche": {
+   "n": "Brasserie Mad Occ'",
+   "c": "Macau",
+   "d": "33",
+   "lat": 45.00277,
+   "lon": -0.61656,
+   "cat": 2,
+   "conf": "moyenne",
+   "note": "L'office de tourisme Margaux Médoc cite une boutique, sans horaires. Son numéro est sur la page de l'office : appelez avant de venir.",
+   "addr": "30 avenue de la Gare, 33460 Macau",
+   "src": "https://www.margaux-medoc-tourisme.com/offres/brasserie-artisanale-mad-occ-macau-fr-5873893/",
+   "coordPrecision": "address",
+   "beers": [
+    {
+     "type": "stout",
+     "libelle": "Garde Ton Calme",
+     "url": "https://untappd.com/w/brasserie-artisanale-mad-occ/278952"
+    },
+    {
+     "type": "autre",
+     "libelle": "Occitane Pale Ale",
+     "url": "https://untappd.com/w/brasserie-artisanale-mad-occ/278952"
+    },
+    {
+     "type": "autre",
+     "libelle": "La Frénétik",
+     "url": "https://untappd.com/w/brasserie-artisanale-mad-occ/278952"
+    },
+    {
+     "type": "autre",
+     "libelle": "Folie Légère",
+     "url": "https://untappd.com/w/brasserie-artisanale-mad-occ/278952"
+    },
+    {
+     "type": "stout",
+     "libelle": "Keep Calm",
+     "url": "https://untappd.com/w/brasserie-artisanale-mad-occ/278952"
+    },
+    {
+     "type": "autre",
+     "libelle": "Imperial Scotch Ale",
+     "url": "https://untappd.com/w/brasserie-artisanale-mad-occ/278952"
+    },
+    {
+     "type": "ipa",
+     "libelle": "Black Manda",
+     "url": "https://untappd.com/w/brasserie-artisanale-mad-occ/278952"
+    },
+    {
+     "type": "stout",
+     "libelle": "El Chocoloco",
+     "url": "https://untappd.com/w/brasserie-artisanale-mad-occ/278952"
+    }
+   ]
+  },
+  "verifieLe": "2027-01-02",
+  "sources": [
+   "https://www.margaux-medoc-tourisme.com/offres/brasserie-artisanale-mad-occ-macau-fr-5873893/",
+   "https://data.geopf.fr/geocodage/search?q=30+avenue+de+la+Gare%2C+33460+Macau&limit=5"
+  ],
+  "extrait": "Cette brasserie, première créée dans le Médoc, propose une gamme de six breuvages avec des styles bien différents.",
+  "choix": "« Boutique » dans les prestations de l'office ; un bar n'est cité que par un annuaire, donc pas de catégorie 1. Portable lu sur l'office seul : non repris."
+ }
+}

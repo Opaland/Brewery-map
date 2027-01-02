@@ -1,0 +1,30 @@
+{
+ "candidat": "sirene:839008786",
+ "ajout": {
+  "fiche": {
+   "n": "Tribu Zytha",
+   "c": "Asques",
+   "d": "33",
+   "lat": 44.95149,
+   "lon": -0.41263,
+   "cat": 0,
+   "conf": "",
+   "note": "L'office de tourisme du Fronsadais annonce une visite et une dégustation, sans jours ni heures ; il ne dit pas qu'on y achète.",
+   "addr": "15 route de Saint Romain, 33240 Asques",
+   "src": "https://www.tourisme-fronsadais.com/degustation/tribu-zytha/",
+   "coordPrecision": "address",
+   "beers": [
+    {
+     "type": "blanche"
+    }
+   ]
+  },
+  "verifieLe": "2027-01-02",
+  "sources": [
+   "https://www.tourisme-fronsadais.com/degustation/tribu-zytha/",
+   "https://data.geopf.fr/geocodage/search?q=15+route+de+Saint+Romain%2C+33240+Asques&limit=5"
+  ],
+  "extrait": "la brasserie artisanale Tribu Zytha vous accueille pour une visite de la brasserie",
+  "choix": "Adresse de l'office (données du 14/12/2026), différente du registre. Le numéro de la page est celui de l'office."
+ }
+}

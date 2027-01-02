@@ -14,7 +14,7 @@ où reprendre.
 | Département en cours | la suivante des autres « à relancer », la plus ancienne d'abord |
 | Essais sur ce département | 0 |
 | Issue du département | aucune ouverte pour les relances sans fiche ; #311 (Jura) attend Cédric |
-| Dernier département terminé | relance de la Haute-Vienne, 87-r2 (1/01, S815) : 2 fiches (Brasserie Michard, à l’usine et en ville), rien « à relancer » ; avant elle, la Dordogne, 24-r2 (S813 ; La Chavagn', FAB, Champdoré et la Bière de la Bastide « à relancer »), la Creuse, 23-r2 (S807), la Corrèze, 19-r2, la Charente-Maritime, 17-r2, et la Charente, 16-r2 (Garvoul, Brasserie Autrement, Science Infuse et Big Hop « à relancer ») ; **994 fiches dans 95 départements**. « À relancer » aussi : Le Van à Bières (Dinozé), dont le site refuse la lecture. Suivante : la « à relancer » la plus ancienne encore ouverte, à établir dans `curation/campagne/*-raisons.json` |
+| Dernier département terminé | relance de la Gironde, 33-r2 (2/01, S817) : 6 fiches, rien « à relancer » ; avant elle, la Haute-Vienne, 87-r2 (S815), la Dordogne, 24-r2 (S813 ; La Chavagn', FAB, Champdoré et la Bière de la Bastide « à relancer »), la Creuse, 23-r2 (S807), la Corrèze, 19-r2, la Charente-Maritime, 17-r2, et la Charente, 16-r2 (Garvoul, Brasserie Autrement, Science Infuse et Big Hop « à relancer ») ; **1000 fiches dans 95 départements**. « À relancer » aussi : Le Van à Bières (Dinozé), dont le site refuse la lecture. Suivante : les « à relancer » du 6/11, les Landes (40), puis 47, 64, 79, 86 |
 
 **File** : les relances « à relancer », un département par jour, puis
 compléter les fiches existantes (téléphones, horaires, bières).

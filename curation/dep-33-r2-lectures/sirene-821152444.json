@@ -1,0 +1,88 @@
+{
+ "candidat": "sirene:821152444",
+ "ajout": {
+  "fiche": {
+   "n": "Azimut Brasserie",
+   "c": "Bordeaux",
+   "d": "33",
+   "lat": 44.88635,
+   "lon": -0.54127,
+   "cat": 0,
+   "conf": "",
+   "note": "Son site vend en ligne ; il ne dit pas si l'on peut acheter ou boire sur place.",
+   "addr": "5 avenue du Docteur Schinazi, 33300 Bordeaux",
+   "src": "https://www.azimutbrasserie.com/contact-2",
+   "coordPrecision": "address",
+   "beers": [
+    {
+     "type": "ipa",
+     "libelle": "American IPA",
+     "url": "https://untappd.com/AzimutBrasserie/beer"
+    },
+    {
+     "type": "ipa",
+     "libelle": "Easy NEIPA",
+     "url": "https://untappd.com/AzimutBrasserie/beer"
+    },
+    {
+     "type": "ipa",
+     "libelle": "Black NEIPA",
+     "url": "https://untappd.com/AzimutBrasserie/beer"
+    },
+    {
+     "type": "ipa",
+     "libelle": "New Zealand DDH IPA",
+     "url": "https://untappd.com/AzimutBrasserie/beer"
+    },
+    {
+     "type": "ipa",
+     "libelle": "Vanilla Milkshake IPA",
+     "url": "https://untappd.com/AzimutBrasserie/beer"
+    },
+    {
+     "type": "autre",
+     "libelle": "Hoppy Blonde",
+     "url": "https://untappd.com/AzimutBrasserie/beer"
+    },
+    {
+     "type": "blanche",
+     "libelle": "Double Blanche Lime & Basilic",
+     "url": "https://untappd.com/AzimutBrasserie/beer"
+    },
+    {
+     "type": "sour",
+     "libelle": "Sour Ale Ananas & Gingembre",
+     "url": "https://untappd.com/AzimutBrasserie/beer"
+    },
+    {
+     "type": "sour",
+     "libelle": "Red Smoothie Sour Ale",
+     "url": "https://untappd.com/AzimutBrasserie/beer"
+    },
+    {
+     "type": "lager",
+     "libelle": "Cryo Simcoe India Pils",
+     "url": "https://untappd.com/AzimutBrasserie/beer"
+    },
+    {
+     "type": "ambree",
+     "libelle": "Sarrasin Ambrée",
+     "url": "https://untappd.com/AzimutBrasserie/beer"
+    }
+   ],
+   "contact": {
+    "tel": "06 63 26 24 19",
+    "site": "https://www.azimutbrasserie.com/",
+    "source": "https://www.azimutbrasserie.com/contact-2",
+    "verifieLe": "2027-01-02"
+   }
+  },
+  "verifieLe": "2027-01-02",
+  "sources": [
+   "https://www.azimutbrasserie.com/contact-2",
+   "https://data.geopf.fr/geocodage/search?q=5+avenue+du+Docteur+Schinazi%2C+33300+Bordeaux&limit=5"
+  ],
+  "extrait": "5 avenue du Dr Schinazi",
+  "choix": "Même lieu que le point OpenStreetMap « Azimut » (node/7282082685), placé à Lormont. Portable de la page Contact."
+ }
+}

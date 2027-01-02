@@ -4218,3 +4218,7 @@ Lot 87-r2 : la Brasserie Michard, à Limoges depuis 1987, manquait. Deux fiches,
 
 Pages des fiches réunies redirigées, extraits visite et cuisine relus chaque mois, compte « se visite » (la revue adverse l’a fait taire « toute la France » tant que tout n’est pas chargé), tuiles de la fiche immobiles, Motte Cordonnier replacée à son adresse d’après OpenStreetMap. Guth : domaine expiré, à Cédric. Version 1.8.0.
 
+## S817 — La Gironde relancée, et la 1000e fiche *(2/01, routine « Département du jour »)*
+
+Lot 33-r2 : six brasseries (Cabestan, Mira, Azimut, Les 3 Tertres, Mad Occ’, Tribu Zytha), dont trois « À confirmer ». Y’a une sorcière dans ma bière n’entre pas : fermeture annoncée à l’automne 2026. La persona Cédric a fait réécrire trois notes, qui citaient des pages absentes de leurs sources. 1000 fiches.
+
