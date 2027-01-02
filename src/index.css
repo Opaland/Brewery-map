@@ -867,7 +867,9 @@ button:disabled { opacity: 0.75; border-style: dashed; cursor: not-allowed; }
   flex: 1 1 3.75rem;
   /* Icône et deux lignes de mot, toujours (S816) : « J'y suis allé·e » devenu
      « Visitée » reprenait une ligne, et la suite de la fiche remontait. */
-  min-height: calc(3.9em + 2 * var(--espace-4) + var(--espace-1) + 2px);
+  /* +4 px et non +2 (S821) : WebKit arrondit deux lignes au pixel au-dessus,
+     et la rangée perdait 1 px au clic. */
+  min-height: calc(3.9em + 2 * var(--espace-4) + var(--espace-1) + 4px);
   display: inline-flex;
   flex-direction: column;
   align-items: center;

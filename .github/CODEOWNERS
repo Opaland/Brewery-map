@@ -14,6 +14,7 @@
 /src/core/garde-donnees.ts @Opaland
 /src/core/curation.ts @Opaland
 /src/core/schema.ts @Opaland
+/src/core/evenements.ts @Opaland
 /build/valider-donnees.ts @Opaland
 /.github/ @Opaland
 /.claude/hooks/ @Opaland

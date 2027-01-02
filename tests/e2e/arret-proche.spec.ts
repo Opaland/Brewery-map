@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { type Page } from '@playwright/test'
+import { nomLisible } from '../../src/core/arrets'
 import { expect, test } from './position'
 import { sansTuiles, TUILE_OSM } from './reseau'
 
@@ -10,7 +11,8 @@ const fiches = lire('data/breweries.json') as { n: string; coordPrecision: strin
 // Des données, pas des noms en dur : un nouvel export ou une fiche déplacée les change.
 const avec = fiches.find((b) => b.n === 'Brasserie Georges' && arrets[b.n] !== undefined) ?? fiches.find((b) => b.fermee === undefined && arrets[b.n] !== undefined)
 const sans = fiches.find((b) => b.fermee === undefined && b.coordPrecision === 'address' && arrets[b.n] === undefined)
-const [arret, metres] = arrets[avec?.n ?? ''] ?? ['', 0]
+const [source, metres] = arrets[avec?.n ?? ''] ?? ['', 0]
+const arret = nomLisible(source)
 const environ = String(Math.max(10, Math.round(metres / 10) * 10))
 
 const ouvrir = async (page: Page, nom: string | undefined) => {
@@ -49,7 +51,7 @@ test.describe('en anglais', () => {
     const bloc = page.getByTestId('fiche-arret')
     await expect(bloc).toContainText(`“${arret}” stop about ${environ} m away as the crow flies.`)
     await expect(bloc).toContainText('Open Licence 2.0')
-    await expect(bloc).toContainText('check your way back')
+    await expect(bloc).toContainText('Check your way back')
     await expect(bloc).toContainText('13 January 2026')
   })
 })

@@ -22,7 +22,7 @@ export const ETAPES_MAX = 4
 export function ordonnerTournee(etapes: readonly Brasserie[], depart: Point): Brasserie[] {
   const reste = [...etapes]
   const ordre: Brasserie[] = []
-  let ici: Point = depart
+  let ici = depart
   while (reste.length > 0 && ordre.length < ETAPES_MAX) {
     let meilleur = 0
     for (let i = 1; i < reste.length; i++) {

@@ -47,6 +47,7 @@
     "src/mouvement.ts",
     "src/EnFrancais.tsx",
     "src/MotDuMois.tsx",
+    "src/CeMoisCi.tsx",
     "src/EnBref.tsx",
     "src/Fiche.tsx",
     "src/Titre.tsx",

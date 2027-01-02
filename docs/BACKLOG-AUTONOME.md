@@ -133,12 +133,12 @@ Demande de Cédric du 04/12 (mot pour mot dans `docs/DECISIONS.md`) : chercher s
 | 10 | #377 (V5) | données ouvertes sous ODbL : JSON, CSV, GeoJSON | S408 |
 | 11 | #346 (D7) | ordinateur en trois zones | — |
 | 12 | #376 (V4) | tournée : GPX, jours où tout est ouvert | S407 |
-| 13 | #382 (V10) | « Signaler sur OpenStreetMap », sur les points de la couche OSM seulement (le lien, fait le 30/12 ; reste la lecture des notes) | S413 |
+| 13 | #382 (V10) | « Signaler sur OpenStreetMap », sur les points de la couche OSM seulement (le lien, fait le 30/12 ; la lecture, outil fait le 2/01, attend sa réponse) | S413 |
 | 14 | #381 (V9) | champs `osm` et `wikidata`, quand le rapprochement est sûr (règle du 21/10) | S412 |
 | 15 | #384 (V12) | champ `visite` et son filtre (règle du 21/10) | S415 |
 | 16 | #383 (V11) | champ d'accès (fauteuil) et persona « mobilité réduite » (règle du 21/10) | S414 |
 | 17 | #388 (V16) | l'arrêt de transport à 500 m à vol d'oiseau, licence de la source vérifiée d'abord | S419 |
-| 18 | #386 (V14) | `data/evenements.json` et `.ics` (règle du 21/10) | S417 |
+| 18 | #386 (V14) | `data/evenements.json` et `.ics` (règle du 21/10) — fait le 2/01 | S417 |
 | 19 | #389 (V17) | circuits — réglé le 30/12 par la note de deux fiches | — |
 
 Les champs ajoutés au schéma (#381, #383, #384) se remplissent ensuite pendant les relances de la routine « Département du jour ». Chaque champ ajouté se mesure contre le budget du premier écran (S294).
@@ -208,6 +208,6 @@ L'étiquette `attend-Cédric` fait foi ; ce tableau dit pourquoi.
 
 | Champ | Valeur |
 |---|---|
-| Dernier déclenchement | 1/01 à 14 h 23 : #388 (S419) et restes de #654 et #367 (S816), version 1.8.0 |
-| Dernier item traité | S816 le 1/01 ; non faits : #623, #382 (lecture des notes), #660, #387 (l’Agence Bio refuse la lecture, 403) |
+| Dernier déclenchement | 2/01 à 14 h 23 : #386 (S417), #670 (S818), arrêts de #666 (S819), #382 (S820), tuiles de #250 (S821), version 1.9.0 |
+| Dernier item traité | S821 le 2/01 ; non faits : #620 (sources muettes, après le 12/01), #250 et #595 (WebKit absent du conteneur), #387 (l’Agence Bio refuse la lecture) |
 | Déclenchements sans item codable d'affilée | 0 |

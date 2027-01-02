@@ -84,7 +84,7 @@ describe('la fiche (S308)', () => {
     const html = rendu(vide)
     expect(html.match(/data-testid="fiche-manque"/g)).toHaveLength(1)
     expect(texteVu(html)).toContain('Pas encore dans la fiche : son adresse, son téléphone, ses horaires et ses bières. Chercher sur Google Maps Ses bières sur Untappd Google Maps cherche par le nom et la commune : vérifiez que c’est la bonne brasserie.')
-    expect(texteVu(html)).not.toMatch(/non renseigné|non référencé|non connue/i)
+    expect(texteVu(html)).not.toMatch(/non renseigné|non référencé|pas de page à lier|non connue/i)
   })
 
   it('CA2 : une partie sans contenu disparaît ; avec du contenu, elle est là', () => {

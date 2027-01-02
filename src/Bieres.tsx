@@ -11,7 +11,7 @@ const LIBELLE = new Map(TYPES_BIERE.map((ty) => [ty.type, ty]))
 /**
  * Les bières de la fiche (S5). Chaque type est un lien quand une page existe
  * — celle de la bière, sinon la fiche d'annuaire de la brasserie — et dit
- * « non référencé » sinon. Une adresse que toutes partagent est la page des
+ * « pas de page à lier » sinon. Une adresse que toutes partagent est la page des
  * bières de la brasserie : un seul lien (S295).
  */
 export function Bieres({ brasserie }: { brasserie: Brasserie }) {

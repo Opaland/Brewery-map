@@ -109,11 +109,11 @@ Demande de Cédric du 06/11 : chaque matin, la routine « Région du jour » (7 
 
 ## Restes de S347, deuxième partie (06/11, issue #188)
 
-- À relancer : Azimut (429), Bon Voyage (injoignable), Brasserie du Bahus et Brasserie Naturelle des Landes (pages de l'office des Landes en 403), Aguiana (guide seul), La Ménagerie (brewpub sans adresse), le Centre de brassothérapie (vérification d'âge), Mad Occ', Cabestan, Les 3 Tertres, Mira, Tribu Zytha, « Y'a une sorcière dans ma bière » (plateforme seule), Natural Mystick (503), Zebull'in.
+- À relancer : Bon Voyage (injoignable), Brasserie du Bahus et Brasserie Naturelle des Landes (pages de l'office des Landes en 403), Aguiana (guide seul), La Ménagerie (brewpub sans adresse), le Centre de brassothérapie (vérification d'âge), Natural Mystick (503), Zebull'in.
 
 ## Restes de S347, première partie (06/11, issue #188)
 
-- À relancer (`campagne.ts relancer 16-r2` … `87-r2`) : Brasserie des Gabariers (son bar de Cognac), Big Hop, La Rainette, Fort Boyard, Garvoul, Science Infuse, Thiéfine, La Rieuse, Brasserie Autrement, Georgette, Petit Monde, La 23, La Chavagn', Les 3 Croquants, FAB, Grung, Bière de la Bastide, Champdoré, Michard.
+- À relancer (`campagne.ts relancer 16-r2` … `87-r2`) : Brasserie des Gabariers (son bar de Cognac), Big Hop, La Rainette, Fort Boyard, Garvoul, Science Infuse, Thiéfine, La Rieuse, Brasserie Autrement, Georgette, Petit Monde, La 23, La Chavagn', Les 3 Croquants, FAB, Grung, Bière de la Bastide, Champdoré.
 - Les guides commerciaux (guide-du-perigord.com, guide-de-la-correze.com, guide-charente-maritime.com) ressemblent à des offices mais sont des annuaires : la consigne des agents ne les nomme pas. À ajouter à la consigne avant la deuxième partie.
 
 ## Restes de S346, seconde partie (03/11, issue #187)
@@ -122,7 +122,6 @@ Demande de Cédric du 06/11 : chaque matin, la routine « Région du jour » (7 
 - Bicéphale (Blotzheim) : les sites de tourisme la placent à Sierentz ; la fiche reste à Blotzheim en confiance « faible », adresse à établir (persona Cédric).
 - Saint-Louis : fixe et horaires lus sur la fiche de l'office du Pays de Barr, repris par la règle du 31/10.
 - L'Altenbière : l'office écrit ses heures à l'anglaise (« Thu-Fri 4-7pm »). `controler` les relit depuis S804 : les sortir de la note par un lot.
-- Réécrire un lot après `appliquer` le vide (il voit ses fiches dans `data/`) : vu le 03/11 sur dep-67 et dep-68, réparé en défaisant l'application. L'outil pourrait refuser `rendre` sur un lot déjà appliqué.
 
 ## Restes de S345, seconde partie (30/10, issue #186)
 
@@ -132,7 +131,6 @@ Demande de Cédric du 06/11 : chaque matin, la routine « Région du jour » (7 
 - `src/donnees-osm/brasseries-osm.json` : le point `node/13098373138` portait un nom de personne ; écarté le 31/10 (S372).
 ## Restes de S345, première partie (29/10, issue #186)
 
-- `campagne.ts rendre` écrit le compte rendu même quand `assembler` refuse une lecture (téléphone hors format, commune qui ne se géocode pas) : le lot annonce alors plus de fiches qu'il n'en porte, et `appliquer` n'en écrit qu'une partie, sans erreur. Vu le 29/10 (Soquee, Frogbeer). `rendre` devrait s'arrêter sur toute lecture refusée.
 - Communes fusionnées : Pierrefitte-sur-Seine n'existe plus pour le géocodeur de l'IGN (Saint-Denis). Une lecture dont la commune a fusionné ne se géocode pas ; la fiche prend la commune nouvelle, et sa note le dit.
 - À relancer : La Goutte d'Or (vérification de l'âge), Paname, La Montreuilloise, La Parisienne (sites injoignables depuis le conteneur), 3ienchs, Brasserie 925, Artemus, Demory, Homing Birds, Kintsugi.
 
@@ -148,7 +146,6 @@ Demande de Cédric du 06/11 : chaque matin, la routine « Région du jour » (7 
 
 ## Restes de S365-S366 (27/10, issues #224 et #231)
 
-- ~~`controler` ne sait pas lire un site derrière une page de vérification de l'âge~~ : fait en S386 (02/12, décision de Cédric) pour le formulaire « Age Gate ». Respekt, La Goutte d'Or, Bellenaert et le Léman se relisent à leur prochaine relance ; une autre forme de vérification se traitera quand une brasserie en aura besoin.
 - Encore « à relancer » : L'Artense (63, site en 520), BE HERE Factory (74, 503), Brasserie du Comtat (84, 503).
 
 ## Restes de S363 (27/10, issue #221)
@@ -188,8 +185,6 @@ Demande de Cédric du 06/11 : chaque matin, la routine « Région du jour » (7 
 
 ## Revue du 21/10 (S333)
 
-- **Rattacher plutôt qu'effacer** les visites et notes d'une fiche
-  renommée (revue Bernard S333) : fait en S553 pour un point OSM devenu fiche.
 - **Une couche OSM qui a échoué** ne se réessaie qu'au rechargement.
 
 ## Revue du 21/10 (S332)
@@ -236,17 +231,11 @@ D8 à D10 : traités dans #44, close.
 - Le point de départ (Brignais) est masqué par le groupe qui contient les
   brasseries de Brignais au zoom d'ouverture (constaté sur capture le 15/10).
   Il réapparaît en zoomant. À traiter si une revue de persona le juge gênant.
-- ~~Contact : numéros d'outre-mer non gérés~~ — fait en S295 (#47) :
-  `lienTelephone` donne son indicatif à l'outre-mer (`tests/unit/contact.test.ts`).
-  Reste Saint-Pierre-et-Miquelon (+508), dont la numérotation nationale n'a
-  pas été vérifiée ; aucune fiche n'y est.
-- ~~« Tout effacer » (S295) : si le stockage et le cache des tuiles échouent l'un sans l'autre~~ : fait en S330 (effacement séquencé, phrase juste ; `tests/e2e/ecran-vrai.spec.ts`).
 - ~~Contact : Brasserie Animus et Pleine Lune~~ : relues en S326 (`curation/s326-relues-du-poste.md`) : le numéro de Pleine Lune est déjà celui de sa fiche ; le déménagement d'Animus est proposé, son portable attend la réponse de Cédric.
 - Les cinq numéros d'exemple de S4 attendent l'accord de Cédric
   (SPRINTS.md, S4).
 - Types de bière : saison, triple/dubbel, porter, NEIPA, lambic/gose restent
   sous « Autre » et ne se filtrent pas séparément (revue métier S5).
-- ~~Filtre « ouvert samedi »~~ : fait en S70 (« Ouvertes ce week-end », `docs/stories/S70.md`).
 - Une brasserie choisie qui est dans un groupe n'a pas de retour visuel sur
   la carte (revue adverse S2).
 - La carte (MapLibre) pèse 282 ko gzip, chargée à part de la liste (mesuré
@@ -299,7 +288,6 @@ D8 à D10 : traités dans #44, close.
   - DWYN Brewing : site en 503 et Untappd en 404 le 16/10 ; à rouvrir.
   - La Fabrique du Faubourg : brasse les Bières Georges à Vénissieux ;
     aucune page sur l'accueil ou la vente.
-- ~~Curation : **changer la commune ou la position** d'une fiche~~ : fait en S322 (un déménagement par lot, accord de Cédric du 20/10).
 - Curation : 16 fiches n'ont aucune page à leur nom (liste dans
   SPRINTS.md §S12) ; la recherche web des agents n'ouvre ni Facebook, ni
   Instagram, ni Google Maps. Piste : les demander aux brasseries voisines,
@@ -332,7 +320,6 @@ D8 à D10 : traités dans #44, close.
 - Liste : la confiance (dite en phrase depuis S320) n'apparaît que dans la
   fiche dépliée ; sur la ligne, le badge et le filtre de catégorie sont les
   mêmes quelle que soit la preuve (revue métier S13). Décision de Cédric.
-- ~~Horaires : le schéma n'a pas de saisons~~ : fait en S299 (`periodeSchema`, `src/core/schema.ts`).
 - **e2e instable `hors-ligne.spec.ts:60`** (S17, S18) : cause trouvée en
   S18 (écoute de `offline` attachée après la lecture de l'état), corrigée
   dans l'application et le test. Si l'échec revient, la cause était autre.
@@ -342,13 +329,6 @@ D8 à D10 : traités dans #44, close.
   Montagnarde, Vellavia, Kiltin', Two Dudes). Horaires d'été de La Grange du
   Seigneur : saisons dans la remarque, comme les Ursulines.
 
-- ~~**Ouvert maintenant dans la liste** (revue Hugo S19)~~ : fait en S295
-  (`etatPourLaListe`, `tests/e2e/horaires.spec.ts`). Reste un filtre
-  « ouvert maintenant », utile quand plus de 48 fiches sur 358 auront des
-  horaires.
-- ~~**« Centre de la commune »** (revue code S19)~~ : fait en S59. Les points
-  ne sont pas des centres (mesure dans `docs/PRECISION.md`) ; la fiche ne le
-  promet plus. Reste la question à Cédric : d'où viennent ces points ?
 
 - Revue globale S22 — restes :
   - ~~la liste commence encore à 1,98 écran sur téléphone~~ : fait en S29
@@ -361,7 +341,6 @@ D8 à D10 : traités dans #44, close.
 - Revue UI/UX du 16/10 — restes :
   - ~~« Confiance : faible » donne la définition, pas quoi en faire~~ : fait en S27 (#39), puis S320 (une phrase par niveau) ;
 
-- ~~S27 — restes de la revue adverse~~ : faits en S31.
 
 - S28 — proposé par la revue UI/UX, pas fait :
   - ~~sur téléphone, la liste avant la carte, filtres repliés~~ : fait en S29 ;
@@ -467,7 +446,6 @@ Le détail et les preuves sont dans `docs/REVUE-ENSEMBLE.md`.
 
 - **W5** (mineur) : `outils/captures.ts` appelle `ffmpeg`, à installer à la main sous Windows. Le reste est fait (S334, S789).
 - **Un réglage changé juste avant de fermer l'onglet peut se perdre** : `garderSaufVersionFuture` (`src/stockage.ts`) lit puis écrit dans une transaction que la fermeture interrompt. Vu par deux e2e qui rechargeaient trop tôt sous Windows (S302). Rien n'est perdu au-delà de quelques millisecondes ; à mesurer avant d'y toucher.
-- ~~**C2 reste ouvert**~~ : fait en S306 (`estUnCommit`, filtre `if` retiré).
 - **Restes de la revue adverse S306** : un alias git (`git ci`) n'est pas résolu ; une ligne `git commit` dans un heredoc ou un corps de PR lance la porte pour rien (côté sûr) ; la garde de `data/` dans un clone superficiel sans le commit `31cbd21` lèverait une pile au lieu d'un message lisible (inféré, non mesuré) ; le crochet de commit coûte ~225 ms par commande Bash (mesuré).
 - **`gh` introuvable pour Node** quand Claude Code est lancé d'un terminal ouvert avant l'installation de `gh` : le crochet de démarrage dit alors « gh absent ». Ouvrir un nouveau terminal (noté dans `docs/REPRISE-POWERSHELL.md`).
 
@@ -497,10 +475,7 @@ Le détail et les preuves sont dans `docs/REVUE-ENSEMBLE.md`.
 
 ## Revue adverse S303 — restes
 
-- ~~« Pas encore visitées » accuse le carnet à tort~~ — fait en S315 (`videAussiSans`). Constat d'origine : (`texteDuCompte`, `src/App.tsx`) : avec « Ouvertes ce week-end » aussi coché, ou un carnet vide, une liste vide dit « Toutes celles qui correspondent sont dans votre carnet ». Même classe que A11 : ne le dire que si la liste serait non vide sans `exclure`.
-- ~~« La plus proche » et le carnet~~ — fait en S315 (« La plus proche pas encore visitée »). Constat d'origine : : « pas encore visitées » coché et tout le rayon visité, le compte dit « tout est dans votre carnet » et, dessous, « La plus proche : X, à 280 km » (une non visitée). Vrai, mais se lit comme une contradiction ; à formuler (« la plus proche pas encore visitée »).
 - **« Aucune brasserie dans le département … avec ces filtres » n'a plus d'e2e** : le test S31 (`idees.spec.ts`) y arrivait en décochant toutes les catégories, cas qui a désormais son propre message (S303). Le retrouver par un autre filtre qui vide un département, et vérifier qu'il n'accuse pas les filtres quand c'est le texte qui vide la liste.
-- ~~Une annonce identique ne se ré-annonce pas~~ — fait en S317 (nouveau nœud à chaque annonce). Constat d'origine : (région live de `annonce`) : un second échec de l'affichette, ou deux fois le même geste, ne dit rien au lecteur d'écran. Vaut pour toutes les annonces.
 
 ## S322 — restes
 
@@ -508,13 +483,9 @@ Le détail et les preuves sont dans `docs/REVUE-ENSEMBLE.md`.
 
 ## S308 — restes (revues du 20/10 : adverse, persona Marie)
 
-- ~~Trois dates sur une fiche riche~~ — fait en S312 (une phrase par site, chaque lecture avec sa date et sa page). Constat d'origine : : « Lu le 16 octobre » (contact), « Lus le 18 octobre » (horaires), « Vérifiée le 17 octobre » (fiche) ; 14 fiches complètes sur 32 ont trois dates différentes. Marie ne sait pas laquelle compte. Piste : une seule date, la plus ancienne, dans la provenance.
-- ~~« Maintenant » dit deux fois~~ — fait en S312 (`natureEnTete` : « En bref » le dit avec l'heure ; le tableau, seulement pour l'autre nature).
 - **Signaler sans compte GitHub** : la fiche demande à la brasserie d'envoyer son site par « Signaler une erreur », qui exige GitHub (rejoint la décision de Cédric sur une voie hors GitHub, S10).
 - **L'affichette de comptoir** ferme chaque fiche avec un texte adressé à la brasserie, pas à la personne.
-- ~~Bières « autre »~~ — fait en S316 (lexique des styles, glose une fois par type). Constat d'origine : (« L'A Cha Peu (ginger Ale) », « L'Ébariole (tourbée) ») sans explication ; huit gloses pour huit bières, lourd sur un petit écran.
 - **L'aperçu des lots** (`src/apercu.ts`) rend la tête de fiche et la provenance (S312), pas « Y aller » : le renvoi « Ce que dit la source, plus haut » n'y a pas de cible.
-- ~~**Les captures du README**~~ : refaites en S313.
 
 ## CI — navigateurs informatifs rouges (vu le 21/10)
 
@@ -600,7 +571,6 @@ Suivis dans #250 (WebKit) et #595.
 ## Restes de S492 (#192, identifiant figé)
 
 - L'`id` d'une fiche retirée par un lot antérieur n'est plus dans le fichier : une homonyme de la même commune, entrée plus tard, le recevrait, et avec lui l'adresse de sa page (revue adverse S492). Il faudrait un registre des `id` retirés ; un retrait reste rare et à Cédric.
-- ~~Renommer une fiche par un lot~~ : fait en S811 (`devient`). Le carnet et le lien `#fiche=` tiennent encore au nom, que la table suit. Reste : la page web d'une fiche réunie à une autre (`brasseries/<id>/`) disparaît sans redirection ; aucun cas à ce jour.
 
 ## Restes de S490 (26/12)
 

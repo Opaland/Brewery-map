@@ -574,3 +574,12 @@ pourquoi.
 - **Deux sessions ont pris S772 le même jour** (29/12) : annoncer ses numéros
   à l'autre fil avant d'écrire la première story, pas après la PR.
 
+## Le message de commit et le crochet (2/01)
+
+- **Un crochet qui refuse une commande la refuse en entier** : le fichier de
+  message écrit par la même commande ne l'est pas, et le commit suivant
+  reprend l'ancien message. Parade : écrire le message dans une commande à
+  part, puis le relire (`head -1`) avant `git commit -F`.
+- **Ne pas supprimer une copie d'agent pendant que la porte tourne** : le lint
+  la lit, et échoue. Les retirer avant de la lancer.
+

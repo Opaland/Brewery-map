@@ -384,7 +384,7 @@ export const biereSchema = /* @__PURE__ */ (() => z
     type: typeDeBiereSchema,
     /** Libellé affiché ; obligatoire pour `autre`, qui ne dit rien seul. */
     libelle: z.string().min(1).optional(),
-    /** Page de la bière (site officiel) ou fiche d'annuaire. Absent = « non référencé ». */
+    /** Page de la bière (site officiel) ou fiche d'annuaire. Absent = « pas de page à lier ». */
     url: lienSchema.optional(),
   })
   .strict()

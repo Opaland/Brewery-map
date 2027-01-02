@@ -45,6 +45,9 @@ paragraphe de `docs/SPRINTS.md` suffisent. L'état se tient **ici**, pas dans
    corriger dans la journée, cocher la case.
 6. **Appliquer, mettre les chiffres à jour, ouvrir la PR** qui liste chaque
    fiche ; la CI tourne.
+   Après l’application, **refaire les arrêts de transport** (S419) :
+   `npx tsx outils/arrets.ts <export CSV>` (export : https://static.data.gouv.fr/resources/arrets-de-transport-en-france/20260113-104155/gtfs-stops-france-export-2026-01-13.csv ; le fichier, gros, va dans le dossier temporaire et
+   s’efface ensuite).
 7. **Décider** :
    - CI verte (`porte` et `visuel`) et aucune case
      ouverte : merger, vérifier le déploiement et la sonde ; le département

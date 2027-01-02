@@ -66,7 +66,7 @@ L'installation est lourde et tout ou rien (#617).
 Amateur de bière. Filtre par type et veut la page de la bière.
 
 **Critère.** Les types sont justes, leurs liens mènent à la bière, sinon
-« non référencé ».
+« pas de page à lier ».
 
 *Constats du 29/12/2026.* 537 fiches sur 985 ont des bières (aucune le 15/10).
 Cinq pages d'accueil passent pour la page d'une bière (#607). Le filtre

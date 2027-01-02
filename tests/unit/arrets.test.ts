@@ -1,9 +1,15 @@
 import { describe, expect, it } from 'vitest'
-import { arretDeLaFiche, arretsLesPlusProches, champsCsv, dateDeLExport, lecteurDArrets, metresAffiches } from '../../src/core/arrets'
+import { arretDeLaFiche, arretsLesPlusProches, champsCsv, dateDeLExport, lecteurDArrets, metresAffiches, nomLisible } from '../../src/core/arrets'
 
 const ICI = { n: 'Ici', lat: 45, lon: 4, coordPrecision: 'address' as const }
 /** 0,001° de latitude ≈ 111 m. */
 const arret = (nom: string, degres: number) => ({ nom, lat: 45 + degres, lon: 4 })
+
+describe('S819, revue adverse : après une abréviation', () => {
+  it('l’article garde sa majuscule', () => {
+    expect(nomLisible('CAPESTANG - BV. LA FAYETTE')).toBe('Capestang - BV. La Fayette')
+  })
+})
 
 describe('le fichier des arrêts (S419)', () => {
   it('CA1 : le plus proche à 500 m ou moins, avec sa distance et le point de la fiche', () => {
@@ -84,5 +90,37 @@ describe('un arrêt provisoire', () => {
     expect(lire('ARRET PROVISOIRE 5,45,4,0')).toBeUndefined()
     expect(lire('Mairie (provisoire),45,4,0')).toBeUndefined()
     expect(lire('Mairie,45,4,0')?.nom).toBe('Mairie')
+  })
+})
+
+describe('S819 : le nom d’un arrêt, lisible', () => {
+  it.each([
+    ['CARPENTRAS_DURBESSON1', 'Carpentras Durbesson1'],
+    ['LOUIS MALBÈTE', 'Louis Malbète'],
+    ['CENTRE BOURG', 'Centre Bourg'],
+    ['PLACE DE LA POSTE', 'Place de la Poste'],
+    ['CHAPELLE - LA ROCHE', 'Chapelle - La Roche'],
+    ['LA VACQUERIE-ET-SAINT-MARTIN-DE-CASTRIES - CENTRE', 'La Vacquerie-et-Saint-Martin-de-Castries - Centre'],
+    ["CHEMIN DU CHATEU D'EAU", "Chemin du Chateu d'Eau"],
+    ["L'ERMITAGE 2", "L'Ermitage 2"],
+    ['CLUSES - ZI FOLLEREAU', 'Cluses - ZI Follereau'],
+    ['BEAUVAIS-SUR-TESCOU - D999', 'Beauvais-sur-Tescou - D999'],
+    ['PMA1 (ARQUES)', 'PMA1 (Arques)'],
+    ['PONT NEUF (R)', 'Pont Neuf (R)'],
+    ["LYCEE H.D'URFE", "Lycee H.D'Urfe"],
+  ])('%s se lit %s', (source, lu) => {
+    expect(nomLisible(source)).toBe(lu)
+  })
+
+  it.each(['CFA', 'CAT', 'RD900', 'ROYAN - 5 Janvier', 'Rte de Beaune D970 -', 'LR BERGERAC-Coll. J. Prévert (2)', 'Gare SNCF'])(
+    'douteux, laissé tel quel : %s',
+    (nom) => {
+      expect(nomLisible(nom)).toBe(nom)
+    },
+  )
+
+  it('la fiche dit le nom lisible, le fichier garde celui de la source', () => {
+    const fiche = { n: 'A', lat: 45, lon: 4, coordPrecision: 'address' } as const
+    expect(arretDeLaFiche({ A: ['GRAND PRE', 100, 45, 4] }, fiche)).toEqual({ nom: 'Grand Pre', metres: 100 })
   })
 })

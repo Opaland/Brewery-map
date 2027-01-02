@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { communesDeFrance } from './communesFrance'
 import { TYPES_BIERE, type TypeCherche } from './core/bieres'
-import { communeCommencePar, communeDeBrasseries, DEBUTS_VAGUES, nomExact, type CommuneFrance, type CommuneIndexee } from './core/communes'
+import { communeCommencePar, communeDeBrasseries, DEBUTS_VAGUES, nomExact, type CommuneIndexee } from './core/communes'
 import { departementTape } from './core/departements'
 import { communeExacte, communesConnues } from './core/origine'
 import { RAYON, rayonPourInclure } from './core/preferences'
@@ -185,7 +185,7 @@ export function usePropositions({ texte, type, sansDep, fiches, nbParType, cherc
         // Partir de là doit montrer quelque chose, filtres compris (S605, CA2) :
         // sans brasserie à portée du curseur, pas de proposition ; au-delà du
         // rayon choisi, `partirDeLa` l'élargit jusqu'à la plus proche.
-        .flatMap((commune: CommuneFrance) => {
+        .flatMap((commune) => {
           const depuis: Criteres = { ...partoutEnFrance, texte: '', origine: { lat: commune[2], lon: commune[3] }, rayonKm: RAYON.max }
           const rayonAvec = (c: Criteres) => rayonPourInclure(Math.min(...rechercher(cherchees, c).map((r) => r.distanceKm ?? Infinity)))
           // Le style tapé, s'il s'en trouve à portée ; sinon le lieu seul (S764).

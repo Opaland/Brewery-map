@@ -4222,3 +4222,7 @@ Pages des fiches réunies redirigées, extraits visite et cuisine relus chaque m
 
 Lot 33-r2 : six brasseries (Cabestan, Mira, Azimut, Les 3 Tertres, Mad Occ’, Tribu Zytha), dont quatre « À confirmer ». Y’a une sorcière dans ma bière n’entre pas : fermeture annoncée à l’automne 2026. La persona Cédric a fait réécrire quatre notes avant l’application (deux citaient des pages absentes de leurs sources) ; la persona « brasserie » en a fait reprendre deux, et un nom de bière. 1000 fiches.
 
+
+## S417, S818 à S821 — Le backlog du 2/01, version 1.9.0
+
+« Ce mois-ci » (#386) : sept fêtes et portes ouvertes lues sur la page de qui organise, dont deux en janvier, avec un `.ics` fabriqué dans le navigateur. Les liens Untappd sont nommés pour ce qu'ils sont (#670), Azimut porte sa gamme publiée, la tournée dit les arrêts (#666), les tuiles ne bougent plus sous WebKit (#250), et un outil lit les notes OpenStreetMap sans être lancé par la veille (#382 : la politique de l'API). Trois sous-agents ont codé ; la revue adverse, Cédric et Samir ont fait corriger l'échappement de l'agenda, le jour de la semaine, le vendredi réservé aux professionnels à Saint-Malo, la tournée muette et le masquage des numéros.

@@ -18,12 +18,56 @@ export default function ArretProche({ brasserie }: { brasserie: Brasserie }) {
   return (
     <div data-testid="fiche-arret">
       <p>{t('Arrêt « {nom} » à environ {metres} m à vol d’oiseau.', { nom: arret.nom, metres: metresAffiches(arret.metres) })}</p>
-      <p className="fiche-aide">{t('La source ne dit ni les lignes ni les horaires : vérifiez votre retour avant de partir.')}</p>
-      <p className="fiche-aide fiche-provenance">
-        {t('D’après ')}
-        <LienExterne href={SOURCE}>{t('Arrêts de transport en France (data.gouv.fr)')}</LienExterne>
-        {t(', Licence Ouverte 2.0, export du {date}.', { date: libelleVerification(fichier.export) })}
-      </p>
+      <p className="fiche-aide">{t('La source ne dit ni les lignes, ni les jours, ni les horaires : un arrêt peut ne pas être desservi quand vous repartez. Vérifiez votre retour avant de partir.')}</p>
+      <Provenance />
+    </div>
+  )
+}
+
+/** La source et sa licence, sur la fiche comme dans la tournée. */
+function Provenance() {
+  return (
+    <p className="fiche-aide fiche-provenance">
+      {t('D’après ')}
+      <LienExterne href={SOURCE}>{t('Arrêts de transport en France (data.gouv.fr)')}</LienExterne>
+      {t(', Licence Ouverte 2.0, export du {date}.', { date: libelleVerification(fichier.export) })}
+    </p>
+  )
+}
+
+/**
+ * Les étapes de la tournée d'où repartir sans conduire (S819, #666, Samir).
+ * Une étape tue n'est pas une étape sans transport : cela se dit (revue Samir).
+ */
+export function ArretsDeTournee({ etapes }: { etapes: readonly Brasserie[] }) {
+  const avec = etapes.flatMap((b) => {
+    const arret = arretDeLaFiche(fichier.fiches as unknown as ArretsParFiche, b)
+    return arret === undefined ? [] : [{ brasserie: b.n, ...arret }]
+  })
+  if (etapes.length === 0) return null
+  if (avec.length === 0) {
+    return (
+      <div className="champ-aide" data-testid="tournee-arrets">
+        <p>{t('Aucun arrêt de transport retenu à 500 m de ces étapes : cela ne veut pas dire qu’il n’y en a pas. Vérifiez votre retour avant de partir.')}</p>
+        <Provenance />
+      </div>
+    )
+  }
+  return (
+    <div className="champ-aide" data-testid="tournee-arrets">
+      <p>{t('Étapes avec un arrêt de transport à 500 m au plus, à vol d’oiseau :')}</p>
+      <ul>
+        {avec.map((a) => (
+          <li key={a.brasserie} data-etape={a.brasserie}>
+            {t('{brasserie} : arrêt « {nom} » à environ {metres} m', { brasserie: a.brasserie, nom: a.nom, metres: metresAffiches(a.metres) })}
+          </li>
+        ))}
+      </ul>
+      {avec.length < etapes.length && (
+        <p>{t('Une étape absente de cette liste peut quand même en avoir un : la source n’a pas tous les réseaux, et la distance n’est pas calculée quand la carte ne situe pas la brasserie assez précisément.')}</p>
+      )}
+      <p>{t('La source ne dit ni les lignes, ni les jours, ni les horaires : un arrêt peut ne pas être desservi quand vous repartez. Vérifiez votre retour avant de partir.')}</p>
+      <Provenance />
     </div>
   )
 }

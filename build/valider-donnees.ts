@@ -1,6 +1,7 @@
 import { readFile } from 'node:fs/promises'
 import path from 'node:path'
 import type { Plugin } from 'vite'
+import { validerEvenements } from '../src/core/evenements.ts'
 import { erreursDesNomsDevenus, nomsActuels, type NomsDevenus } from '../src/core/noms-devenus.ts'
 import { validerFichierOsm, type FichierOsm } from '../src/core/osm-france.ts'
 import { fichesSansIdentifiant, validerBrasseries } from '../src/core/schema.ts'
@@ -84,6 +85,33 @@ export function validerDonneesOsm(motif: RegExp = MOTIF_OSM): Plugin {
       const erreurs = erreursDesNomsDevenus(table, fichier, points)
       if (erreurs.length > 0) this.error(`${NOMS_DEVENUS} : lancer « npx tsx outils/noms-devenus.ts »\n  ${erreurs.slice(0, 20).join('\n  ')}`)
       return { code: JSON.stringify({ ...(contenu as FichierOsm), devenus: nomsActuels(table, fichier, points) }), map: null }
+    },
+  }
+}
+
+export const MOTIF_EVENEMENTS = /[\\/]data[\\/]evenements\.json$/
+
+/**
+ * Le même garde pour les événements (S417) : schéma strict, fiches liées
+ * connues et ouvertes. Y joint le nom de la fiche, que la page ne retrouverait
+ * pas depuis l'`id` (`src/CeMoisCi.tsx`).
+ */
+export function validerDonneesEvenements(motif: RegExp = MOTIF_EVENEMENTS): Plugin {
+  return {
+    name: 'mousse-valider-evenements',
+    enforce: 'pre',
+    async transform(code, id) {
+      if (!motif.test(id.split('?')[0] ?? id)) return null
+      let contenu: unknown
+      try {
+        contenu = JSON.parse(code)
+      } catch (e) {
+        this.error(`${id} : JSON illisible — ${String(e)}`)
+      }
+      const fiches = JSON.parse(await readFile(path.resolve('data/breweries.json'), 'utf-8')) as { n: string; id?: string; fermee?: unknown }[]
+      const verdict = validerEvenements(contenu, fiches)
+      if (!verdict.ok) this.error(`${id} : ${String(verdict.erreurs.length)} erreur(s)\n  ${verdict.erreurs.slice(0, 20).join('\n  ')}`)
+      return { code: JSON.stringify(verdict.evenements), map: null }
     },
   }
 }
