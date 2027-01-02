@@ -1,0 +1,52 @@
+{
+ "candidat": "sirene:819497942",
+ "ajout": {
+  "fiche": {
+   "n": "Brasserie Mira",
+   "c": "La Teste-de-Buch",
+   "d": "33",
+   "lat": 44.61456,
+   "lon": -1.12248,
+   "cat": 0,
+   "conf": "",
+   "note": "Brasserie de production : son site parle de déguster « chez nous », mais n'annonce ni bar, ni boutique, ni horaires. Ne vous déplacez pas sans avoir vérifié.",
+   "addr": "370 avenue Vulcain, 33260 La Teste-de-Buch",
+   "src": "https://brasseriemira.fr/brasserie/",
+   "coordPrecision": "address",
+   "beers": [
+    {
+     "type": "blonde",
+     "libelle": "Rimshot Blonde"
+    },
+    {
+     "type": "blanche",
+     "libelle": "Olympic White"
+    },
+    {
+     "type": "ipa",
+     "libelle": "Passion IPA"
+    },
+    {
+     "type": "ipa",
+     "libelle": "Citrus IPA"
+    },
+    {
+     "type": "ipa",
+     "libelle": "Black Oak IPA"
+    }
+   ],
+   "contact": {
+    "site": "https://brasseriemira.fr",
+    "source": "https://brasseriemira.fr/brasserie/",
+    "verifieLe": "2027-01-02"
+   }
+  },
+  "verifieLe": "2027-01-02",
+  "sources": [
+   "https://brasseriemira.fr/brasserie/",
+   "https://data.geopf.fr/geocodage/search?q=370+avenue+Vulcain%2C+33260+La+Teste-de-Buch&limit=5"
+  ],
+  "extrait": "vous pourrez les déguster chez nous, ou les faire voyager",
+  "choix": "La page du pub répond 404 ; la fiche ancienne d'une marque territoriale est écartée."
+ }
+}

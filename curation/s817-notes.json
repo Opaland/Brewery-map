@@ -1,0 +1,46 @@
+{
+ "lot": "s817-notes",
+ "propositions": [
+  {
+   "n": "Brasserie Les 3 Tertres",
+   "changements": {
+    "note": "Taverne le vendredi soir, de 17h à 22h, selon l'office de tourisme du Libournais ; il n'annonce pas d'accueil le samedi et ne dit rien de la vente à emporter. Son numéro est sur la page de l'office : appelez avant de venir."
+   },
+   "verifieLe": "2027-01-02",
+   "sources": [
+    "https://www.tourisme-libournais.com/degustations/brasserie-les-3-tertres/"
+   ],
+   "extrait": "Chaque vendredi soir, de 17h à 22h",
+   "choix": "Persona « une brasserie découvre sa fiche » : la note dit ce que la source dit, sans chasser le client."
+  },
+  {
+   "n": "Brasserie Mira",
+   "changements": {
+    "note": "Son site parle de déguster « chez nous », sans annoncer de bar, de boutique ni d'horaires. Contactez la brasserie par son site avant de venir."
+   },
+   "verifieLe": "2027-01-02",
+   "sources": [
+    "https://brasseriemira.fr/brasserie/"
+   ],
+   "extrait": "vous pourrez les déguster chez nous",
+   "choix": "Persona « une brasserie découvre sa fiche » : la note dit ce que la source dit, sans chasser le client."
+  },
+  {
+   "n": "Tribu Zytha",
+   "changements": {
+    "beers": [
+     {
+      "type": "blanche",
+      "libelle": "Bière blanche au miel"
+     }
+    ]
+   },
+   "verifieLe": "2027-01-02",
+   "sources": [
+    "https://www.tourisme-fronsadais.com/degustation/tribu-zytha/"
+   ],
+   "extrait": "bière blanche",
+   "choix": "Persona « une brasserie découvre sa fiche » : la note dit ce que la source dit, sans chasser le client."
+  }
+ ]
+}

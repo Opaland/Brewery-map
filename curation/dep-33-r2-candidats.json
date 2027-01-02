@@ -1,0 +1,197 @@
+[
+ {
+  "cle": "sirene:878086388",
+  "nom": "Y'A UNE SORCIERE DANS MA BIERE",
+  "communes": [
+   "BARIE",
+   "LA REOLE"
+  ],
+  "departement": "33",
+  "adresses": [
+   "10 PIGNOT NORD 33190 BARIE",
+   "92 RUE ARMAND CADUC 33190 LA REOLE"
+  ],
+  "sources": [
+   "sirene",
+   "osm"
+  ],
+  "personne": false,
+  "siren": "878086388",
+  "sirets": [
+   "87808638800013",
+   "87808638800021"
+  ],
+  "osm": [
+   "node/11104119702"
+  ],
+  "lat": 44.573122453,
+  "lon": -0.111078538,
+  "site": "https://fairemescourses.fr/la-reole/y-a-une-sorciere-dans-ma-biere-microbrasserie",
+  "statut": "nouveau"
+ },
+ {
+  "cle": "sirene:821152444",
+  "nom": "AZIMUT BRASSERIE",
+  "communes": [
+   "BORDEAUX"
+  ],
+  "departement": "33",
+  "adresses": [
+   "5 AVENUE DU DOCTEUR SCHINAZI 33300 BORDEAUX"
+  ],
+  "sources": [
+   "sirene"
+  ],
+  "personne": false,
+  "siren": "821152444",
+  "sirets": [
+   "82115244400021"
+  ],
+  "osm": [],
+  "lat": 44.886305834,
+  "lon": -0.540687627,
+  "statut": "nouveau"
+ },
+ {
+  "cle": "sirene:830900650",
+  "nom": "MAD OCC'",
+  "communes": [
+   "MACAU"
+  ],
+  "departement": "33",
+  "adresses": [
+   "30 AVENUE DE LA GARE 33460 MACAU"
+  ],
+  "sources": [
+   "sirene"
+  ],
+  "personne": false,
+  "siren": "830900650",
+  "sirets": [
+   "83090065000011"
+  ],
+  "osm": [],
+  "lat": 45.00269837,
+  "lon": -0.616573853,
+  "statut": "nouveau"
+ },
+ {
+  "cle": "sirene:814010641",
+  "nom": "BRASSERIE DISTILLERIE DU CABESTAN",
+  "communes": [
+   "SAINTE-CROIX-DU-MONT"
+  ],
+  "departement": "33",
+  "adresses": [
+   "9 MOUNET SUD 33410 SAINTE-CROIX-DU-MONT"
+  ],
+  "sources": [
+   "sirene"
+  ],
+  "personne": false,
+  "siren": "814010641",
+  "sirets": [
+   "81401064100029"
+  ],
+  "osm": [],
+  "lat": 44.593259521,
+  "lon": -0.274310636,
+  "statut": "nouveau"
+ },
+ {
+  "cle": "sirene:822102794",
+  "nom": "LA 3 TERTRES BRASSERIE ARTISANALE",
+  "communes": [
+   "FRONSAC"
+  ],
+  "departement": "33",
+  "adresses": [
+   "3 CHEMIN DE RICHELIEU 33126 FRONSAC"
+  ],
+  "sources": [
+   "sirene"
+  ],
+  "personne": false,
+  "siren": "822102794",
+  "sirets": [
+   "82210279400010"
+  ],
+  "osm": [],
+  "lat": 44.926228823,
+  "lon": -0.270896506,
+  "statut": "nouveau"
+ },
+ {
+  "cle": "sirene:819497942",
+  "nom": "BRASSERIE MIRA",
+  "communes": [
+   "LA TESTE-DE-BUCH"
+  ],
+  "departement": "33",
+  "adresses": [
+   "370 AVENUE VULCAIN 33260 LA TESTE-DE-BUCH"
+  ],
+  "sources": [
+   "sirene",
+   "osm"
+  ],
+  "personne": false,
+  "siren": "819497942",
+  "sirets": [
+   "81949794200022"
+  ],
+  "osm": [
+   "way/623724742"
+  ],
+  "lat": 44.614244784,
+  "lon": -1.122663746,
+  "site": "https://brasseriemira.fr/pub",
+  "statut": "nouveau"
+ },
+ {
+  "cle": "sirene:839008786",
+  "nom": "TRIBU ZYTHA",
+  "communes": [
+   "ASQUES"
+  ],
+  "departement": "33",
+  "adresses": [
+   "6 RUE DE L''ECOLE 33240 ASQUES"
+  ],
+  "sources": [
+   "sirene"
+  ],
+  "personne": false,
+  "siren": "839008786",
+  "sirets": [
+   "83900878600015"
+  ],
+  "osm": [],
+  "lat": 44.951475301,
+  "lon": -0.4129584,
+  "statut": "nouveau"
+ },
+ {
+  "cle": "node/7282082685",
+  "nom": "Azimut",
+  "communes": [
+   "Lormont"
+  ],
+  "departement": "33",
+  "adresses": [
+   "5 Avenue du Docteur Schinazi, 33000"
+  ],
+  "sources": [
+   "osm"
+  ],
+  "personne": false,
+  "sirets": [],
+  "osm": [
+   "node/7282082685"
+  ],
+  "lat": 44.88633,
+  "lon": -0.54105,
+  "site": "https://www.azimutbrasserie.com/",
+  "statut": "nouveau"
+ }
+]

@@ -1,0 +1,241 @@
+[
+  {
+    "cle": "sirene:830900650",
+    "n": "Brasserie Mad Occ'",
+    "c": "Macau",
+    "adresse": "30 avenue de la Gare, 33460 Macau",
+    "cat": 2,
+    "conf": "moyenne",
+    "note": "L'office de tourisme Margaux Médoc cite une boutique, sans horaires. Son numéro est sur la page de l'office : appelez avant de venir.",
+    "src": "https://www.margaux-medoc-tourisme.com/offres/brasserie-artisanale-mad-occ-macau-fr-5873893/",
+    "extrait": "Cette brasserie, première créée dans le Médoc, propose une gamme de six breuvages avec des styles bien différents.",
+    "beers": [
+      {
+        "type": "stout",
+        "libelle": "Garde Ton Calme",
+        "url": "https://untappd.com/w/brasserie-artisanale-mad-occ/278952"
+      },
+      {
+        "type": "autre",
+        "libelle": "Occitane Pale Ale",
+        "url": "https://untappd.com/w/brasserie-artisanale-mad-occ/278952"
+      },
+      {
+        "type": "autre",
+        "libelle": "La Frénétik",
+        "url": "https://untappd.com/w/brasserie-artisanale-mad-occ/278952"
+      },
+      {
+        "type": "autre",
+        "libelle": "Folie Légère",
+        "url": "https://untappd.com/w/brasserie-artisanale-mad-occ/278952"
+      },
+      {
+        "type": "stout",
+        "libelle": "Keep Calm",
+        "url": "https://untappd.com/w/brasserie-artisanale-mad-occ/278952"
+      },
+      {
+        "type": "autre",
+        "libelle": "Imperial Scotch Ale",
+        "url": "https://untappd.com/w/brasserie-artisanale-mad-occ/278952"
+      },
+      {
+        "type": "ipa",
+        "libelle": "Black Manda",
+        "url": "https://untappd.com/w/brasserie-artisanale-mad-occ/278952"
+      },
+      {
+        "type": "stout",
+        "libelle": "El Chocoloco",
+        "url": "https://untappd.com/w/brasserie-artisanale-mad-occ/278952"
+      }
+    ],
+    "choix": "« Boutique » dans les prestations de l'office ; un bar n'est cité que par un annuaire, donc pas de catégorie 1. Portable lu sur l'office seul : non repris."
+  },
+  {
+    "cle": "sirene:814010641",
+    "n": "Brasserie Distillerie du Cabestan",
+    "c": "Sainte-Croix-du-Mont",
+    "adresse": "9 Mounet Sud, 33410 Sainte-Croix-du-Mont",
+    "cat": 0,
+    "conf": "",
+    "note": "Son site vend ses bières en ligne ; il ne dit pas si l'on peut acheter ou boire sur place.",
+    "src": "https://maisoncabestan.com/brasserie/",
+    "extrait": "Les alcools issus de la Brasserie Distillerie du Cabestan sont des produits de spécialité et de dégustation.",
+    "beers": [
+      {
+        "type": "blonde",
+        "libelle": "La Blonde",
+        "url": "https://maisoncabestan.com/brasserie/"
+      },
+      {
+        "type": "autre",
+        "libelle": "La Blanche-Brune",
+        "url": "https://maisoncabestan.com/brasserie/"
+      },
+      {
+        "type": "ambree",
+        "libelle": "L'Ambrée",
+        "url": "https://maisoncabestan.com/brasserie/"
+      },
+      {
+        "type": "ipa",
+        "libelle": "L'IPA",
+        "url": "https://maisoncabestan.com/brasserie/"
+      }
+    ],
+    "contact": {
+      "tel": "06 63 18 69 16",
+      "site": "https://maisoncabestan.com/",
+      "source": "https://maisoncabestan.com/contact/"
+    },
+    "choix": "Aussi appelée Maison Cabestan. Portable publié par la brasserie (règle du 21/10)."
+  },
+  {
+    "cle": "sirene:822102794",
+    "n": "Brasserie Les 3 Tertres",
+    "c": "Fronsac",
+    "adresse": "4 route de Libourne, 33126 Fronsac",
+    "cat": 4,
+    "conf": "moyenne",
+    "note": "Taverne annoncée le vendredi soir, de 17h à 22h, par l'office de tourisme du Libournais ; il n'annonce pas d'accueil le samedi. Son numéro est sur la page de l'office : vérifiez avant de venir.",
+    "src": "https://www.tourisme-libournais.com/degustations/brasserie-les-3-tertres/",
+    "extrait": "Chaque vendredi soir, de 17h à 22h, elle se transforme en une taverne accueillante",
+    "beers": [],
+    "contact": {
+      "source": "https://www.tourisme-libournais.com/degustations/brasserie-les-3-tertres/",
+      "site": "https://www.lebassindutertre.fr/"
+    },
+    "choix": "Catégorie 4 : on y boit, aucune vente à emporter citée (règle du 26/12). Pas de grille : l'accueil de janvier n'est pas confirmé. Adresse de l'office, le registre dit 3 chemin de Richelieu. Portable de l'office non repris."
+  },
+  {
+    "cle": "sirene:821152444",
+    "n": "Azimut Brasserie",
+    "c": "Bordeaux",
+    "adresse": "5 avenue du Docteur Schinazi, 33300 Bordeaux",
+    "cat": 0,
+    "conf": "",
+    "note": "Son site vend en ligne ; il ne dit pas si l'on peut acheter ou boire sur place.",
+    "src": "https://www.azimutbrasserie.com/contact-2",
+    "extrait": "5 avenue du Dr Schinazi",
+    "beers": [
+      {
+        "type": "ipa",
+        "libelle": "American IPA",
+        "url": "https://untappd.com/AzimutBrasserie/beer"
+      },
+      {
+        "type": "ipa",
+        "libelle": "Easy NEIPA",
+        "url": "https://untappd.com/AzimutBrasserie/beer"
+      },
+      {
+        "type": "ipa",
+        "libelle": "Black NEIPA",
+        "url": "https://untappd.com/AzimutBrasserie/beer"
+      },
+      {
+        "type": "ipa",
+        "libelle": "New Zealand DDH IPA",
+        "url": "https://untappd.com/AzimutBrasserie/beer"
+      },
+      {
+        "type": "ipa",
+        "libelle": "Vanilla Milkshake IPA",
+        "url": "https://untappd.com/AzimutBrasserie/beer"
+      },
+      {
+        "type": "autre",
+        "libelle": "Hoppy Blonde",
+        "url": "https://untappd.com/AzimutBrasserie/beer"
+      },
+      {
+        "type": "blanche",
+        "libelle": "Double Blanche Lime & Basilic",
+        "url": "https://untappd.com/AzimutBrasserie/beer"
+      },
+      {
+        "type": "sour",
+        "libelle": "Sour Ale Ananas & Gingembre",
+        "url": "https://untappd.com/AzimutBrasserie/beer"
+      },
+      {
+        "type": "sour",
+        "libelle": "Red Smoothie Sour Ale",
+        "url": "https://untappd.com/AzimutBrasserie/beer"
+      },
+      {
+        "type": "lager",
+        "libelle": "Cryo Simcoe India Pils",
+        "url": "https://untappd.com/AzimutBrasserie/beer"
+      },
+      {
+        "type": "ambree",
+        "libelle": "Sarrasin Ambrée",
+        "url": "https://untappd.com/AzimutBrasserie/beer"
+      }
+    ],
+    "contact": {
+      "tel": "06 63 26 24 19",
+      "site": "https://www.azimutbrasserie.com/",
+      "source": "https://www.azimutbrasserie.com/contact-2"
+    },
+    "choix": "Même lieu que le point OpenStreetMap « Azimut » (node/7282082685), placé à Lormont. Portable de la page Contact."
+  },
+  {
+    "cle": "sirene:819497942",
+    "n": "Brasserie Mira",
+    "c": "La Teste-de-Buch",
+    "adresse": "370 avenue Vulcain, 33260 La Teste-de-Buch",
+    "cat": 0,
+    "conf": "",
+    "note": "Brasserie de production : son site parle de déguster « chez nous », mais n'annonce ni bar, ni boutique, ni horaires. Ne vous déplacez pas sans avoir vérifié.",
+    "src": "https://brasseriemira.fr/brasserie/",
+    "extrait": "vous pourrez les déguster chez nous, ou les faire voyager",
+    "beers": [
+      {
+        "type": "blonde",
+        "libelle": "Rimshot Blonde"
+      },
+      {
+        "type": "blanche",
+        "libelle": "Olympic White"
+      },
+      {
+        "type": "ipa",
+        "libelle": "Passion IPA"
+      },
+      {
+        "type": "ipa",
+        "libelle": "Citrus IPA"
+      },
+      {
+        "type": "ipa",
+        "libelle": "Black Oak IPA"
+      }
+    ],
+    "contact": {
+      "site": "https://brasseriemira.fr",
+      "source": "https://brasseriemira.fr/brasserie/"
+    },
+    "choix": "La page du pub répond 404 ; la fiche ancienne d'une marque territoriale est écartée."
+  },
+  {
+    "cle": "sirene:839008786",
+    "n": "Tribu Zytha",
+    "c": "Asques",
+    "adresse": "15 route de Saint Romain, 33240 Asques",
+    "cat": 0,
+    "conf": "",
+    "note": "L'office de tourisme du Fronsadais annonce une visite et une dégustation, sans jours ni heures ; il ne dit pas qu'on y achète.",
+    "src": "https://www.tourisme-fronsadais.com/degustation/tribu-zytha/",
+    "extrait": "la brasserie artisanale Tribu Zytha vous accueille pour une visite de la brasserie",
+    "beers": [
+      {
+        "type": "blanche"
+      }
+    ],
+    "choix": "Adresse de l'office (données du 14/12/2026), différente du registre. Le numéro de la page est celui de l'office."
+  }
+]

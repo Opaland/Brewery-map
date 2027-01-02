@@ -53553,5 +53553,267 @@
     "verifieLe": "2027-01-01"
    }
   ]
+ },
+ {
+  "id": "33-sainte-croix-du-mont-brasserie-distillerie-du-cabestan",
+  "n": "Brasserie Distillerie du Cabestan",
+  "c": "Sainte-Croix-du-Mont",
+  "d": "33",
+  "lat": 44.59362,
+  "lon": -0.27433,
+  "cat": 0,
+  "conf": "",
+  "note": "Son site vend ses bières en ligne ; il ne dit pas si l'on peut acheter ou boire sur place.",
+  "addr": "9 Mounet Sud, 33410 Sainte-Croix-du-Mont",
+  "src": "https://maisoncabestan.com/brasserie/",
+  "coordPrecision": "address",
+  "beers": [
+   {
+    "type": "blonde",
+    "libelle": "La Blonde",
+    "url": "https://maisoncabestan.com/brasserie/"
+   },
+   {
+    "type": "autre",
+    "libelle": "La Blanche-Brune",
+    "url": "https://maisoncabestan.com/brasserie/"
+   },
+   {
+    "type": "ambree",
+    "libelle": "L'Ambrée",
+    "url": "https://maisoncabestan.com/brasserie/"
+   },
+   {
+    "type": "ipa",
+    "libelle": "L'IPA",
+    "url": "https://maisoncabestan.com/brasserie/"
+   }
+  ],
+  "verifieLe": "2027-01-02",
+  "contact": {
+   "tel": "06 63 18 69 16",
+   "site": "https://maisoncabestan.com/",
+   "source": "https://maisoncabestan.com/contact/",
+   "verifieLe": "2027-01-02"
+  }
+ },
+ {
+  "id": "33-la-teste-de-buch-brasserie-mira",
+  "n": "Brasserie Mira",
+  "c": "La Teste-de-Buch",
+  "d": "33",
+  "lat": 44.61456,
+  "lon": -1.12248,
+  "cat": 0,
+  "conf": "",
+  "note": "Son site parle de déguster « chez nous », sans annoncer de bar, de boutique ni d'horaires. Contactez la brasserie par son site avant de venir.",
+  "addr": "370 avenue Vulcain, 33260 La Teste-de-Buch",
+  "src": "https://brasseriemira.fr/brasserie/",
+  "coordPrecision": "address",
+  "beers": [
+   {
+    "type": "blonde",
+    "libelle": "Rimshot Blonde"
+   },
+   {
+    "type": "blanche",
+    "libelle": "Olympic White"
+   },
+   {
+    "type": "ipa",
+    "libelle": "Passion IPA"
+   },
+   {
+    "type": "ipa",
+    "libelle": "Citrus IPA"
+   },
+   {
+    "type": "ipa",
+    "libelle": "Black Oak IPA"
+   }
+  ],
+  "verifieLe": "2027-01-02",
+  "contact": {
+   "site": "https://brasseriemira.fr",
+   "source": "https://brasseriemira.fr/brasserie/",
+   "verifieLe": "2027-01-02"
+  }
+ },
+ {
+  "id": "33-bordeaux-azimut-brasserie",
+  "n": "Azimut Brasserie",
+  "c": "Bordeaux",
+  "d": "33",
+  "lat": 44.88635,
+  "lon": -0.54127,
+  "cat": 0,
+  "conf": "",
+  "note": "Son site vend en ligne ; il ne dit pas si l'on peut acheter ou boire sur place.",
+  "addr": "5 avenue du Docteur Schinazi, 33300 Bordeaux",
+  "src": "https://www.azimutbrasserie.com/contact-2",
+  "coordPrecision": "address",
+  "beers": [
+   {
+    "type": "ipa",
+    "libelle": "American IPA",
+    "url": "https://untappd.com/AzimutBrasserie/beer"
+   },
+   {
+    "type": "ipa",
+    "libelle": "Easy NEIPA",
+    "url": "https://untappd.com/AzimutBrasserie/beer"
+   },
+   {
+    "type": "ipa",
+    "libelle": "Black NEIPA",
+    "url": "https://untappd.com/AzimutBrasserie/beer"
+   },
+   {
+    "type": "ipa",
+    "libelle": "New Zealand DDH IPA",
+    "url": "https://untappd.com/AzimutBrasserie/beer"
+   },
+   {
+    "type": "ipa",
+    "libelle": "Vanilla Milkshake IPA",
+    "url": "https://untappd.com/AzimutBrasserie/beer"
+   },
+   {
+    "type": "autre",
+    "libelle": "Hoppy Blonde",
+    "url": "https://untappd.com/AzimutBrasserie/beer"
+   },
+   {
+    "type": "blanche",
+    "libelle": "Double Blanche Lime & Basilic",
+    "url": "https://untappd.com/AzimutBrasserie/beer"
+   },
+   {
+    "type": "sour",
+    "libelle": "Sour Ale Ananas & Gingembre",
+    "url": "https://untappd.com/AzimutBrasserie/beer"
+   },
+   {
+    "type": "sour",
+    "libelle": "Red Smoothie Sour Ale",
+    "url": "https://untappd.com/AzimutBrasserie/beer"
+   },
+   {
+    "type": "lager",
+    "libelle": "Cryo Simcoe India Pils",
+    "url": "https://untappd.com/AzimutBrasserie/beer"
+   },
+   {
+    "type": "ambree",
+    "libelle": "Sarrasin Ambrée",
+    "url": "https://untappd.com/AzimutBrasserie/beer"
+   }
+  ],
+  "verifieLe": "2027-01-02",
+  "contact": {
+   "tel": "06 63 26 24 19",
+   "site": "https://www.azimutbrasserie.com/",
+   "source": "https://www.azimutbrasserie.com/contact-2",
+   "verifieLe": "2027-01-02"
+  }
+ },
+ {
+  "id": "33-fronsac-brasserie-les-3-tertres",
+  "n": "Brasserie Les 3 Tertres",
+  "c": "Fronsac",
+  "d": "33",
+  "lat": 44.92316,
+  "lon": -0.27077,
+  "cat": 4,
+  "conf": "moyenne",
+  "note": "Taverne le vendredi soir, de 17h à 22h, selon l'office de tourisme du Libournais ; il n'annonce pas d'accueil le samedi et ne dit rien de la vente à emporter. Son numéro est sur la page de l'office : appelez avant de venir.",
+  "addr": "4 route de Libourne, 33126 Fronsac",
+  "src": "https://www.tourisme-libournais.com/degustations/brasserie-les-3-tertres/",
+  "coordPrecision": "address",
+  "beers": [],
+  "verifieLe": "2027-01-02",
+  "contact": {
+   "site": "https://www.lebassindutertre.fr/",
+   "source": "https://www.tourisme-libournais.com/degustations/brasserie-les-3-tertres/",
+   "verifieLe": "2027-01-02"
+  }
+ },
+ {
+  "id": "33-macau-brasserie-mad-occ",
+  "n": "Brasserie Mad Occ'",
+  "c": "Macau",
+  "d": "33",
+  "lat": 45.00277,
+  "lon": -0.61656,
+  "cat": 2,
+  "conf": "moyenne",
+  "note": "L'office de tourisme Margaux Médoc cite une boutique, sans horaires. Son numéro est sur la page de l'office : appelez avant de venir.",
+  "addr": "30 avenue de la Gare, 33460 Macau",
+  "src": "https://www.margaux-medoc-tourisme.com/offres/brasserie-artisanale-mad-occ-macau-fr-5873893/",
+  "coordPrecision": "address",
+  "beers": [
+   {
+    "type": "stout",
+    "libelle": "Garde Ton Calme",
+    "url": "https://untappd.com/w/brasserie-artisanale-mad-occ/278952"
+   },
+   {
+    "type": "autre",
+    "libelle": "Occitane Pale Ale",
+    "url": "https://untappd.com/w/brasserie-artisanale-mad-occ/278952"
+   },
+   {
+    "type": "autre",
+    "libelle": "La Frénétik",
+    "url": "https://untappd.com/w/brasserie-artisanale-mad-occ/278952"
+   },
+   {
+    "type": "autre",
+    "libelle": "Folie Légère",
+    "url": "https://untappd.com/w/brasserie-artisanale-mad-occ/278952"
+   },
+   {
+    "type": "stout",
+    "libelle": "Keep Calm",
+    "url": "https://untappd.com/w/brasserie-artisanale-mad-occ/278952"
+   },
+   {
+    "type": "autre",
+    "libelle": "Imperial Scotch Ale",
+    "url": "https://untappd.com/w/brasserie-artisanale-mad-occ/278952"
+   },
+   {
+    "type": "ipa",
+    "libelle": "Black Manda",
+    "url": "https://untappd.com/w/brasserie-artisanale-mad-occ/278952"
+   },
+   {
+    "type": "stout",
+    "libelle": "El Chocoloco",
+    "url": "https://untappd.com/w/brasserie-artisanale-mad-occ/278952"
+   }
+  ],
+  "verifieLe": "2027-01-02"
+ },
+ {
+  "id": "33-asques-tribu-zytha",
+  "n": "Tribu Zytha",
+  "c": "Asques",
+  "d": "33",
+  "lat": 44.95149,
+  "lon": -0.41263,
+  "cat": 0,
+  "conf": "",
+  "note": "L'office de tourisme du Fronsadais annonce une visite et une dégustation, sans jours ni heures ; il ne dit pas qu'on y achète.",
+  "addr": "15 route de Saint Romain, 33240 Asques",
+  "src": "https://www.tourisme-fronsadais.com/degustation/tribu-zytha/",
+  "coordPrecision": "address",
+  "beers": [
+   {
+    "type": "blanche",
+    "libelle": "Bière blanche au miel"
+   }
+  ],
+  "verifieLe": "2027-01-02"
  }
 ]

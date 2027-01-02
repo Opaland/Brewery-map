@@ -1,0 +1,54 @@
+{
+ "candidat": "sirene:814010641",
+ "ajout": {
+  "fiche": {
+   "n": "Brasserie Distillerie du Cabestan",
+   "c": "Sainte-Croix-du-Mont",
+   "d": "33",
+   "lat": 44.59362,
+   "lon": -0.27433,
+   "cat": 0,
+   "conf": "",
+   "note": "Son site vend ses bières en ligne ; il ne dit pas si l'on peut acheter ou boire sur place.",
+   "addr": "9 Mounet Sud, 33410 Sainte-Croix-du-Mont",
+   "src": "https://maisoncabestan.com/brasserie/",
+   "coordPrecision": "address",
+   "beers": [
+    {
+     "type": "blonde",
+     "libelle": "La Blonde",
+     "url": "https://maisoncabestan.com/brasserie/"
+    },
+    {
+     "type": "autre",
+     "libelle": "La Blanche-Brune",
+     "url": "https://maisoncabestan.com/brasserie/"
+    },
+    {
+     "type": "ambree",
+     "libelle": "L'Ambrée",
+     "url": "https://maisoncabestan.com/brasserie/"
+    },
+    {
+     "type": "ipa",
+     "libelle": "L'IPA",
+     "url": "https://maisoncabestan.com/brasserie/"
+    }
+   ],
+   "contact": {
+    "tel": "06 63 18 69 16",
+    "site": "https://maisoncabestan.com/",
+    "source": "https://maisoncabestan.com/contact/",
+    "verifieLe": "2027-01-02"
+   }
+  },
+  "verifieLe": "2027-01-02",
+  "sources": [
+   "https://maisoncabestan.com/brasserie/",
+   "https://maisoncabestan.com/contact/",
+   "https://data.geopf.fr/geocodage/search?q=9+Mounet+Sud%2C+33410+Sainte-Croix-du-Mont&limit=5"
+  ],
+  "extrait": "Les alcools issus de la Brasserie Distillerie du Cabestan sont des produits de spécialité et de dégustation.",
+  "choix": "Aussi appelée Maison Cabestan. Portable publié par la brasserie (règle du 21/10)."
+ }
+}
